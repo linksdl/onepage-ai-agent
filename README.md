@@ -4,6 +4,13 @@
 **Hugo 静态站 + 自研 skillpath 主题（科幻 HUD 风 · 中英双语）+ GitHub Pages 部署**，
 内容 99.99% 由 AI Agent 维护。
 
+## Contributors
+
+| 贡献者 | 角色 |
+|---|---|
+| [Daolin Sheng](https://github.com/linksdl) | 项目作者 · 内容判断与方向把关 |
+| <img src="assets/claude-code.svg" width="18" alt="Claude Code"> [Claude Code](https://claude.ai/code) | AI Agent · 站点代码与 99.99% 内容维护 |
+
 - 知识体系：四层（领域 → 子领域 → 技能体系 → 原子技能）× 五级（入门/基础/进阶/高阶/资深）
   八大领域：人工智能 / 大小模型 / 自动驾驶 / 具身智能 / 物理 AI / AI Agent / 工具平台 / 算法基础
   （算法基础 = 数学基础 + 算法与数据结构，2026-11-25 从人工智能独立成域；

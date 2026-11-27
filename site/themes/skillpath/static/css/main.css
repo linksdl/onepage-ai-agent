@@ -729,13 +729,6 @@ main { padding: 30px 24px 72px; min-height: 60vh; }
 .footer-links a { margin-right: 14px; }
 .footer-links a:hover { text-shadow: 0 0 12px rgba(56, 189, 248, 0.5); }
 .footer-meta { margin-top: 6px; font-size: 0.74rem; font-family: var(--font-mono); }
-.footer-agent {
-  display: inline-flex; align-items: center; gap: 4px;
-  color: var(--c-text-muted); text-decoration: none;
-}
-.footer-agent img { flex: none; opacity: 0.85; }
-.footer-agent:hover { color: var(--hud-cyan); text-decoration: none; }
-.footer-agent:hover img { opacity: 1; }
 .footer-col { min-width: 200px; }
 
 /* ---------- 响应式 ---------- */

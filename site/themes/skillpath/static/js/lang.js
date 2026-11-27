@@ -136,8 +136,7 @@
       "// Drag to pan · Scroll to zoom · Hover to highlight edges · Click a chip to open doc / Click domain name or pill to fly in · Double-click blank to reset",
     /* footer */
     "GitHub 仓库": "GitHub Repo", "主题": "theme",
-    "本站 99.99% 内容由 AI Agent 维护": "99.99% of content is maintained by an AI Agent",
-    "内容协作": "Content co-pilot"
+    "本站 99.99% 内容由 AI Agent 维护": "99.99% of content is maintained by an AI Agent"
   };
 
   var lang = "zh";
