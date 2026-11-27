@@ -584,9 +584,11 @@ KaTeX 等静态资源按子路径服务。**不要给 server 传 --baseURL 覆�
     复合类名（历史 bug 教训）
   - GitHub Star / 赞助胶囊（header `.hd-link`）：star 用 hugo.toml
     [params] github（octicon 内联 SVG，不显示数字）；赞助 = [params]
-    sponsorUrl **有值直接外链；为空渲染按钮 → 点击弹赞赏二维码浮层**
-    （site/static/img/sponsor-qr.png 投图即显示，图缺失自动降级提示
-    文案，site.js 弹层开合/Esc/背板点击）
+    sponsorUrl **有值直接外链；为空渲染按钮 → 点击弹双收款码浮层**
+    （微信/支付宝双码：site/static/img/sponsor-wechatpay.png +
+    sponsor-alipay.jpeg；根目录 assets/wechatpay.jpeg / alipay.jpeg
+    为原始投喂留档，微信那张实为 PNG 故站内改名 .png；site.js 弹层
+    开合/Esc/背板点击）
   - **页头双语零跳变**：lang.js 启动时 reserveWidths() 量每项两种语言
     文字 max 宽写 minWidth（导航 a/风格钮/赞助胶囊），中英切换横向布局
     不重排；lang.js 里 textContent 替换法勿用于含子元素按钮（svg 会被

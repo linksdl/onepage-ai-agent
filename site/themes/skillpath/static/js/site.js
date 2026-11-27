@@ -2,8 +2,8 @@
    skillpath v3 —— 全站交互件（2026-11-26 改版新增）
    ① backtop：悬浮回顶（滚出 600px 显现，smooth 回顶）
    ② likes：文末红心点赞（每文章独立计数，localStorage 本浏览器计数）
-   ③ sponsor：页头赞助 → 二维码弹层（sponsorUrl 为空时；图片缺失自动
-     降级提示文案，投图 site/static/img/sponsor-qr.png 即显示）
+   ③ sponsor：页头赞助 → 微信/支付宝双收款码弹层（sponsorUrl 为空时；
+     图片在 site/static/img/sponsor-wechatpay.png / sponsor-alipay.jpeg）
    ④ visitor-stats：页脚总访客/总浏览（UV = 首访 UUID 标记，恒为 1 个
      本浏览器访客；PV = 每次页面加载累加；纯静态站无后端，语义诚实）
    ⑤ nav-edge：主导航溢出态（2026-11-26 菜单 10 项 + 等宽格子后，EN 或
@@ -73,11 +73,6 @@
       spClose.addEventListener("click", function () { spToggle(false); });
       spPop.addEventListener("click", function (e) { if (e.target === spPop) spToggle(false); });
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !spPop.hidden) spToggle(false); });
-      var qr = document.getElementById("sponsor-qr");
-      if (qr) {
-        qr.addEventListener("error", function () { qr.classList.add("fallback"); });
-        if (qr.complete && qr.naturalWidth === 0) qr.classList.add("fallback");
-      }
     }
 
     /* ---------- ④ visitor-stats（页脚 footer-stats） ---------- */

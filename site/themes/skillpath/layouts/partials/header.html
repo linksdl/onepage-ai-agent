@@ -41,11 +41,19 @@
 </header>
 {{ if not .Site.Params.sponsorUrl }}
 <div class="sponsor-pop" id="sponsor-pop" hidden>
-  <div class="sponsor-card">
+  <div class="sponsor-card" role="dialog" aria-modal="true" aria-labelledby="sponsor-title">
     <button class="sponsor-close" type="button" id="sponsor-close" aria-label="关闭">×</button>
-    <div class="sponsor-title" data-i18n>赞赏支持</div>
-    <img class="sponsor-qr" id="sponsor-qr" src="{{ "img/sponsor-qr.png" | relURL }}" alt="赞赏二维码" width="220" height="220">
-    <div class="sponsor-qr-hint" data-i18n>二维码维护中，即将上线</div>
+    <div class="sponsor-title" id="sponsor-title" data-i18n>赞赏支持</div>
+    <div class="sponsor-qrs">
+      <figure class="sponsor-qr-item">
+        <img class="sponsor-qr" src="{{ "img/sponsor-wechatpay.png" | relURL }}" alt="微信支付收款码" loading="lazy">
+        <figcaption data-i18n>微信支付</figcaption>
+      </figure>
+      <figure class="sponsor-qr-item">
+        <img class="sponsor-qr" src="{{ "img/sponsor-alipay.jpeg" | relURL }}" alt="支付宝收款码" loading="lazy">
+        <figcaption data-i18n>支付宝</figcaption>
+      </figure>
+    </div>
     <div class="sponsor-note" data-i18n>扫码赞赏 · 支持本站持续维护</div>
   </div>
 </div>

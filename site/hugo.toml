@@ -92,7 +92,7 @@ summaryLength = 60
   recruitApp = { name = "Agent 招聘 App（建设中）", url = "https://example.com/" }
   # GitHub 仓库（外网推送时替换 linksdl；页头 Star 按钮与文章反馈模块共用此链接）
   github = "https://github.com/linksdl/onepage-ai-agent"
-  # 赞助链接（留空 = 页头不显示赞助按钮）
+  # 赞助链接（留空 = 页头赞助按钮弹出微信/支付宝双收款码；有值 = 直接外链）
   sponsorUrl = ""
   # 文章反馈模块：GitHub issue 模板文件名（仓库 .github/ISSUE_TEMPLATE/ 下，上线后创建；
   # 模板缺失时 GitHub 自动回退普通新建 issue 表单，占位期链接不 404）

@@ -258,24 +258,25 @@ hr { border: 0; border-top: 1px solid var(--c-border-soft); margin: 2rem 0; }
   position: relative; text-align: center;
   background: var(--c-panel-solid); border: 1px solid var(--c-border);
   padding: 28px 32px 22px;
+  max-height: calc(100vh - 40px); overflow-y: auto;
   clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
 }
 .sponsor-title {
   font-family: var(--font-mono); font-size: 0.95rem; font-weight: 700;
   color: var(--hud-cyan-bright); letter-spacing: 0.12em; margin-bottom: 16px;
 }
+.sponsor-qrs {
+  display: flex; justify-content: center; align-items: flex-start; gap: 20px;
+}
+.sponsor-qr-item { margin: 0; }
 .sponsor-qr {
-  display: block; width: 220px; height: 220px;
-  background: var(--c-accent-soft); border: 1px solid var(--c-border-soft);
+  display: block; width: 200px; height: auto;
+  background: var(--c-panel-solid); border: 1px solid var(--c-border);
 }
-.sponsor-qr.fallback { display: none; }
-.sponsor-qr-hint {
-  display: none; width: 220px; height: 220px;
-  align-items: center; justify-content: center; padding: 16px;
-  font-size: 0.8rem; color: var(--c-text-muted);
-  border: 1px dashed var(--c-border); line-height: 1.8;
+.sponsor-qr-item figcaption {
+  margin-top: 8px; font-family: var(--font-mono); font-size: 0.78rem;
+  color: var(--c-text-muted); letter-spacing: 0.08em;
 }
-.sponsor-qr.fallback + .sponsor-qr-hint { display: flex; }
 .sponsor-note {
   margin-top: 14px; font-size: 0.78rem; color: var(--c-text-muted);
   font-family: var(--font-mono);
@@ -290,6 +291,9 @@ hr { border: 0; border-top: 1px solid var(--c-border-soft); margin: 2rem 0; }
 @media (max-width: 720px) {
   .header-right { flex-wrap: wrap; row-gap: 6px; }
   .header-style-switch { order: 5; }
+  .sponsor-card { padding: 24px 18px 18px; max-width: calc(100vw - 24px); }
+  .sponsor-qrs { flex-direction: column; align-items: center; gap: 14px; }
+  .sponsor-qr { width: min(220px, 62vw); }
 }
 
 /* ---------- 首页 HERO ---------- */

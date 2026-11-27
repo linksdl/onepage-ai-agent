@@ -119,7 +119,7 @@
     "赞助": "Sponsor",
     /* 赞赏二维码弹层 */
     "赞赏支持": "Support This Site",
-    "二维码维护中，即将上线": "QR code coming soon",
+    "微信支付": "WeChat Pay", "支付宝": "Alipay",
     "扫码赞赏 · 支持本站持续维护": "Scan to sponsor · keep this site running",
     /* 文末反馈模块 */
     "// 反馈": "// Feedback", "报告错误": "Report a Bug",
