@@ -593,11 +593,12 @@ KaTeX 等静态资源按子路径服务。**不要给 server 传 --baseURL 覆�
     文字 max 宽写 minWidth（导航 a/风格钮/赞助胶囊），中英切换横向布局
     不重排；lang.js 里 textContent 替换法勿用于含子元素按钮（svg 会被
     清掉），等宽量取只动纯文本节点
-  - `static/js/site.js` 三模块：①悬浮回顶 backtop（滚出 600px 显现，
+  - `static/js/site.js` 模块：①悬浮回顶 backtop（滚出 600px 显现，
     smooth 回顶）②文末红心点赞（localStorage 键 like-counts/liked-pages，
-    data-like-key=RelPermalink）③页脚访客/浏览（UV = 首访 UUID 恒显 1 /
-    PV = page-views 累加）——纯静态站无后端，**本浏览器本地计数语义
-    诚实标注**（页脚与点赞旁固定文案）
+    data-like-key=RelPermalink）③赞助双收款码弹层开关 ④页脚**全站**
+    访客/浏览（2026-11-27 改：不蒜子 busuanzi，footer.html 引入
+    busuanzi.pure.mini.js，元素 id `busuanzi_value_site_uv` / `site_pv`；
+    旧 localStorage 本地计数已移除，页脚文案改「站点统计 / 全站访客累计」）
   - 文末反馈模块 partials/feedback.html：四入口 = GitHub Issues（报告
     错误/修改建议/推荐论文 三模板 + query 预填【标题】与本页回链及分节
     骨架；[params.feedback] 配模板文件名，仓库上线后建

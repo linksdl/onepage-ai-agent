@@ -4,8 +4,8 @@
    ② likes：文末红心点赞（每文章独立计数，localStorage 本浏览器计数）
    ③ sponsor：页头赞助 → 微信/支付宝双收款码弹层（sponsorUrl 为空时；
      图片在 site/static/img/sponsor-wechatpay.png / sponsor-alipay.jpeg）
-   ④ visitor-stats：页脚总访客/总浏览（UV = 首访 UUID 标记，恒为 1 个
-     本浏览器访客；PV = 每次页面加载累加；纯静态站无后端，语义诚实）
+   ④ visitor-stats：全站计数由不蒜子 busuanzi 提供（footer 引入脚本，
+     元素 busuanzi_value_site_uv / site_pv；全局累计，非本地计数）
    ⑤ nav-edge：主导航溢出态（2026-11-26 菜单 10 项 + 等宽格子后，EN 或
      窄窗口下 nav 内容超宽）——右缘渐隐 mask 提示可滑（滑到底自动摘除），
      悬停导航时滚轮纵向转横向滚动
@@ -75,26 +75,7 @@
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !spPop.hidden) spToggle(false); });
     }
 
-    /* ---------- ④ visitor-stats（页脚 footer-stats） ---------- */
-    var uvEl = document.getElementById("stat-uv");
-    var pvEl = document.getElementById("stat-pv");
-    if (uvEl || pvEl) {
-      var id = null;
-      try { id = localStorage.getItem("visitor-id"); } catch (e) {}
-      if (!id) {
-        id = (window.crypto && crypto.randomUUID)
-          ? crypto.randomUUID()
-          : "u-" + Date.now() + "-" + Math.random().toString(36).slice(2, 10);
-        try { localStorage.setItem("visitor-id", id); } catch (e) {}
-      }
-      var views = 0;
-      try { views = parseInt(localStorage.getItem("page-views") || "0", 10) || 0; } catch (e) {}
-      views++;
-      try { localStorage.setItem("page-views", String(views)); } catch (e) {}
-      /* 本地语义：本浏览器 = 1 位访客（诚实计数，靠页脚标注说明） */
-      if (uvEl) uvEl.textContent = "1";
-      if (pvEl) pvEl.textContent = String(views);
-    }
+    /* ---------- ④ visitor-stats：交给不蒜子（footer 脚本），此处不再本地计数 ---------- */
 
     /* ---------- ⑤ nav-edge：主导航溢出渐隐提示 + 滚轮横向转发 ---------- */
     var nav = document.querySelector(".site-nav");

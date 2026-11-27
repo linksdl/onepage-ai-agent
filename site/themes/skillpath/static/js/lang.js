@@ -125,9 +125,9 @@
     "// 反馈": "// Feedback", "报告错误": "Report a Bug",
     "修改建议": "Suggest an Edit", "参与讨论": "Join Discussion",
     "推荐论文": "Recommend a Paper", "点赞": "Like",
-    "（本浏览器本地计数）": "(counts in this browser)",
-    /* 回顶 + 页脚本地统计 */
-    "回到顶部": "Back to Top", "本地统计": "Local Stats",
+    "（全站访客累计）": "(site-wide cumulative)",
+    /* 回顶 + 页脚全站统计（不蒜子） */
+    "回到顶部": "Back to Top", "站点统计": "Site Stats",
     "访客": "Visitors", "浏览": "Views",
     /* 图谱页控件 */
     "等级": "Level", "进度": "Status",
