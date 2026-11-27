@@ -94,6 +94,10 @@ summaryLength = 60
   github = "https://github.com/linksdl/onepage-ai-agent"
   # 赞助链接（留空 = 页头赞助按钮弹出微信/支付宝双收款码；有值 = 直接外链）
   sponsorUrl = ""
+  # GitHub Sponsors（与双收款码并存：弹层内独立入口）
+  githubSponsorUrl = "https://github.com/sponsors/linksdl"
+  # 内容协作 Agent（页脚贡献者鸣谢图标）
+  contentAgent = { name = "Claude Code", url = "https://claude.ai/code" }
   # 文章反馈模块：GitHub issue 模板文件名（仓库 .github/ISSUE_TEMPLATE/ 下，上线后创建；
   # 模板缺失时 GitHub 自动回退普通新建 issue 表单，占位期链接不 404）
   [params.feedback]

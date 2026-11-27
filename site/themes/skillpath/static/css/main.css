@@ -281,6 +281,15 @@ hr { border: 0; border-top: 1px solid var(--c-border-soft); margin: 2rem 0; }
   margin-top: 14px; font-size: 0.78rem; color: var(--c-text-muted);
   font-family: var(--font-mono);
 }
+.sponsor-gh {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-top: 14px; padding: 5px 12px;
+  font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.04em;
+  color: var(--c-text-muted); text-decoration: none;
+  border: 1px solid var(--c-border); background: transparent;
+  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+}
+.sponsor-gh:hover { color: var(--hud-cyan); border-color: var(--hud-cyan); text-decoration: none; }
 .sponsor-close {
   position: absolute; top: 4px; right: 8px;
   background: transparent; border: none; cursor: pointer;
@@ -720,6 +729,13 @@ main { padding: 30px 24px 72px; min-height: 60vh; }
 .footer-links a { margin-right: 14px; }
 .footer-links a:hover { text-shadow: 0 0 12px rgba(56, 189, 248, 0.5); }
 .footer-meta { margin-top: 6px; font-size: 0.74rem; font-family: var(--font-mono); }
+.footer-agent {
+  display: inline-flex; align-items: center; gap: 4px;
+  color: var(--c-text-muted); text-decoration: none;
+}
+.footer-agent img { flex: none; opacity: 0.85; }
+.footer-agent:hover { color: var(--hud-cyan); text-decoration: none; }
+.footer-agent:hover img { opacity: 1; }
 .footer-col { min-width: 200px; }
 
 /* ---------- 响应式 ---------- */

@@ -12,6 +12,11 @@
       <div class="footer-meta">
         Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> · <span data-i18n>主题</span> <em>skillpath</em>（自研）
         · <span data-i18n>本站 99% 内容由 AI Agent 维护</span>
+        {{ with .Site.Params.contentAgent }} · <span data-i18n>内容协作</span>
+        <a class="footer-agent" href="{{ .url }}" target="_blank" rel="noopener" title="{{ .name }}" aria-label="{{ .name }}">
+          <img src="{{ "img/claude.svg" | relURL }}" alt="" width="13" height="13">
+          <span>{{ .name }}</span>
+        </a>{{ end }}
       </div>
       <div class="footer-stats">
         <span data-i18n>本地统计</span> · <span data-i18n>访客</span> <b id="stat-uv">–</b>
