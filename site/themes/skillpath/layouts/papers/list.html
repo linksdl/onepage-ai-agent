@@ -1,0 +1,123 @@
+{{ define "main" }}
+{{/* 论文导航页：data/papers.toml（Agent 按 agents/frontier-papers 流程维护
+     sources/papers.md → sync 生成）。[[paper]] 全量字段 + [[tag]] 预计算分组
+     （标签 = 技能点 id，命中 skilltree 时带技能名/等级/领域/领域色，
+     可直达 /skills 技能墙锚点 #sk-<id>）。 */}}
+{{ $papers := hugo.Data.papers.paper | default slice }}
+{{ $tags := hugo.Data.papers.tag | default slice }}
+{{ $byAbbr := dict }}
+{{ range $papers }}{{ $byAbbr = merge $byAbbr (dict .abbr .) }}{{ end }}
+{{/* 精读文章（site/content/paper-notes/，源头 sources/content/paper-notes/）：
+     与论文台账同板块展示——front matter paper = <abbr> 挂接对应论文卡片 */}}
+{{ $notes := slice }}
+{{ with site.GetPage "/paper-notes" }}{{ $notes = .RegularPages.ByDate.Reverse }}{{ end }}
+
+{{ $withCode := 0 }}{{ $latest := "" }}
+{{ range $papers }}
+  {{ if or .github .project }}{{ $withCode = add $withCode 1 }}{{ end }}
+  {{ if and .date (gt .date $latest) }}{{ $latest = .date }}{{ end }}
+{{ end }}
+{{ $palette := slice "#38bdf8" "#a78bfa" "#ff9f43" "#00ff9d" "#f472b6" "#facc15" "#60a5fa" "#7dd3fc" "#c084fc" }}
+{{ $lvlChar := dict "入门" "门" "基础" "基" "进阶" "进" "高阶" "高" "资深" "资" }}
+
+<div class="page-head">
+  <h1 class="page-title">{{ .LinkTitle }}</h1>
+  {{ with .Description }}<p class="page-desc">{{ . }}</p>{{ end }}
+</div>
+
+{{ with .Content }}<div class="post-content research-intro">{{ . }}</div>{{ end }}
+
+<div class="rs-summary panel panel-corners">
+  <div class="rs-sum-item">
+    <span class="rs-sum-num">{{ len $papers }}</span>
+    <span class="rs-sum-label" data-i18n>篇论文</span>
+  </div>
+  <div class="rs-sum-item">
+    <span class="rs-sum-num">{{ len $tags }}</span>
+    <span class="rs-sum-label" data-i18n>个领域标签</span>
+  </div>
+  <div class="rs-sum-item">
+    <span class="rs-sum-num">{{ $withCode }}</span>
+    <span class="rs-sum-label" data-i18n>篇有代码/主页</span>
+  </div>
+  <div class="rs-sum-item">
+    <span class="rs-sum-num">{{ $latest | default "—" }}</span>
+    <span class="rs-sum-label" data-i18n>最新收录</span>
+  </div>
+</div>
+
+{{ with $tags }}
+<div class="pp-chips">
+  {{ range $i, $t := . }}
+    <a class="pp-chip" href="#tag-{{ $t.id }}" style="--dcb: {{ $t.color | default (index $palette (mod $i (len $palette))) }}">
+      {{ $t.skill | default $t.id }}<em>{{ $t.count }}</em>
+    </a>
+  {{ end }}
+</div>
+{{ end }}
+
+<div class="pp-tags">
+  {{ range $i, $t := $tags }}
+    <section class="pp-tag panel panel-corners" id="tag-{{ $t.id }}" style="--dcb: {{ $t.color | default (index $palette (mod $i (len $palette))) }}">
+      <div class="rs-head">
+        <span class="rs-name">
+          {{ with $t.skill }}
+            <a class="pp-tag-link" href="{{ "skills/#sk-" | relURL }}{{ $t.id }}" title="直达技能墙 · {{ $t.id }}">
+              {{ $t.skill }}{{ with $t.level }}<sup class="pp-lv">{{ index $lvlChar . | default "?" }}</sup>{{ end }}
+            </a>
+          {{ else }}{{ $t.id }}{{ end }}
+        </span>
+        <span class="rs-meta">{{ $t.count }} <span data-i18n>篇</span>{{ with $t.domain }} · {{ . }}{{ end }} · {{ $t.id }}</span>
+      </div>
+      <div class="pp-cards">
+        {{ range $t.papers }}
+          {{ $p := index $byAbbr . }}
+          {{ with $p }}
+            {{/* 小卡片：简写 + 日期 + Paper/GitHub；其余信息悬浮提示 */}}
+            <article class="pp-card" id="pp-{{ $p.abbr }}" tabindex="0">
+              <span class="pp-abbr">{{ $p.abbr }}</span>
+              {{ with $p.date }}<span class="pp-date">{{ . }}</span>{{ end }}
+              <div class="pp-links">
+                {{ with $p.link }}<a href="{{ . }}" target="_blank" rel="noopener">Paper</a>{{ end }}
+                {{ with $p.github }}<a href="{{ . }}" target="_blank" rel="noopener">GitHub</a>{{ end }}
+                {{ $note := index (where $notes ".Params.paper" $p.abbr) 0 }}
+                {{ with $note }}<a class="pp-note" href="{{ .RelPermalink }}" title="{{ .LinkTitle }}"><span data-i18n>精读</span> →</a>{{ end }}
+              </div>
+              <div class="pp-tip" role="tooltip">
+                <div class="pp-tip-title">{{ $p.title }}</div>
+                {{ with $p.title_zh }}<div class="pp-tip-zh">{{ . }}</div>{{ end }}
+                {{ if or $p.authors $p.org }}<div class="pp-tip-meta">{{ $p.authors }}{{ with $p.org }} · {{ $p.org }}{{ end }}{{ with $p.source }} · 来源 {{ $p.source }}{{ end }}</div>{{ end }}
+                {{ with $p.summary }}<p class="pp-tip-sum">{{ . }}</p>{{ end }}
+                {{ if or $p.project $p.tags }}
+                  <div class="pp-tip-foot">
+                    {{ with $p.project }}<a class="pp-tip-link" href="{{ . }}" target="_blank" rel="noopener">Project ↗</a>{{ end }}
+                    {{ range $p.tags }}<span class="pp-tip-tag">{{ . }}</span>{{ end }}
+                  </div>
+                {{ end }}
+              </div>
+            </article>
+          {{ end }}
+        {{ end }}
+      </div>
+    </section>
+  {{ end }}
+</div>
+
+{{ with $notes }}
+<section class="pp-notes panel panel-corners">
+  <div class="rs-head">
+    <span class="rs-name" data-i18n>精读文章</span>
+    <span class="rs-meta">{{ len . }} <span data-i18n>篇</span> · sources/content/paper-notes/</span>
+  </div>
+  <div class="pp-note-list">
+    {{ range . }}
+    <a class="pp-note-item" href="{{ .RelPermalink }}">
+      <span class="pn-title">{{ .LinkTitle }}</span>
+      <span class="pn-meta">{{ .Date.Format "2006-01-02" }}{{ with .Params.paper }} · {{ . }}{{ end }}</span>
+    </a>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+<script defer src="{{ "js/papers.js" | relURL }}"></script>
+{{ end }}

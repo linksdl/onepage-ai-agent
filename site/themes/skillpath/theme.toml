@@ -1,0 +1,9 @@
+name = "skillpath"
+license = "MIT"
+licenselink = ""
+description = "为《一个具身智能算法工程师的觉悟》定制的轻量主题：领域 x 等级技能路线图、等级徽章、零外部依赖。"
+tags = ["blog", "learning", "chinese"]
+min_version = "0.134.0"
+
+[author]
+  name = "shengdaolin (AI Agent maintained)"

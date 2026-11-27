@@ -1,0 +1,280 @@
+{{ define "main" }}
+{{ $domains := hugo.Data.skilltree.domain }}
+{{ $skillLib := hugo.Data.skilltree.skill }}
+{{ $skillCount := 0 }}
+{{ $masteredCount := 0 }}
+{{ $learningCount := 0 }}
+{{ $edgeCount := 0 }}
+{{ range $skillLib }}
+  {{ $skillCount = add $skillCount 1 }}
+  {{ if eq .status "mastered" }}{{ $masteredCount = add $masteredCount 1 }}{{ end }}
+  {{ if eq .status "learning" }}{{ $learningCount = add $learningCount 1 }}{{ end }}
+  {{ with .subskills }}{{ $edgeCount = add $edgeCount (len .) }}{{ end }}
+{{ end }}
+{{ $pct := mul (div (float $masteredCount) (float $skillCount)) 100.0 }}
+{{ $skills := dict }}
+{{ range $skillLib }}{{ $skills = merge $skills (dict .id .) }}{{ end }}
+{{ $posts := where .Site.RegularPages "Section" "posts" }}
+{{ $rArts := where .Site.RegularPages "Section" "research" }}
+{{ $rDirs := hugo.Data.research.direction | default slice }}
+{{ $rCount := 0 }}
+{{ range $rDirs }}{{ $rCount = add $rCount (len (.item | default slice)) }}{{ end }}
+{{ $papersData := hugo.Data.papers.paper | default slice }}
+{{ $pLatest := "" }}
+{{ range $papersData }}{{ if and .date (gt .date $pLatest) }}{{ $pLatest = .date }}{{ end }}{{ end }}
+{{ $levelCounts := dict }}
+{{ range $skillLib }}
+  {{ $levelCounts = merge $levelCounts (dict .level (add 1 (index $levelCounts .level | default 0))) }}
+{{ end }}
+{{ $lvlMap := dict "入门" "entry" "基础" "basic" "进阶" "adv" "高阶" "high" "资深" "senior" }}
+{{ $posPalette := slice "#38bdf8" "#a78bfa" "#ff9f43" "#00ff9d" "#f472b6" "#facc15" "#60a5fa" "#7dd3fc" "#c084fc" }}
+{{ $domColors := dict }}
+{{ range $i, $d := $domains }}{{ $domColors = merge $domColors (dict .name ($d.color | default (index $posPalette (mod $i (len $posPalette))))) }}{{ end }}
+
+<section class="hero">
+  <canvas id="hero-net" aria-hidden="true"></canvas>
+  <div class="hero-main">
+    <h1 class="hero-title">一个<span class="fun-slot">具身智能</span>算法工程师的觉悟</h1>
+    <p class="hero-sub">{{ .Site.Params.subtitle }}</p>
+    <div class="hero-content">
+      {{ .Content }}
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{{ "skills" | relURL }}">进入技能库</a>
+      <a class="btn" href="{{ "graph" | relURL }}">技能图谱</a>
+      <a class="btn" href="{{ "papers" | relURL }}">论文</a>
+    </div>
+  </div>
+  <aside class="hero-side">
+    <div class="sys-title">SYSTEM ONLINE</div>
+    <div class="sys-row"><span data-i18n>知识图谱节点</span><b>{{ $skillCount }}</b></div>
+    <div class="sys-row"><span data-i18n>子领域簇</span><b>{{ len hugo.Data.skilltree.subdomain }}</b></div>
+    <div class="sys-row"><span data-i18n>领域</span><b>{{ len $domains }}</b></div>
+    <div class="sys-row"><span data-i18n>体系连线</span><b>{{ $edgeCount }}</b></div>
+    <div class="sys-row"><span data-i18n>已点亮 / 学习中</span><b><span class="sys-ok">{{ $masteredCount }}</span> / {{ $learningCount }}</b></div>
+    <div class="sys-row"><span data-i18n>点亮进度</span><b>{{ printf "%.1f%%" $pct }}</b></div>
+    <div class="sys-bar"><span style="width: {{ printf "%.1f%%" $pct }}"></span></div>
+    <div class="sys-foot">AGENT-MAINTAINED · SKILLPATH v3</div>
+  </aside>
+</section>
+
+{{/* 薪资 · 技能 · 水平：左 = 薪资 × 技能栈关系（positions.md「参考年薪」列，
+     机制先行——无真实样本显示空态，投喂后自动散点：横轴技能栈规模、
+     纵轴薪资中值、领域配色）；右 = 五级水平分布（skilltree 真实数据） */}}
+{{ $posPaid := where .Site.Data.positions.position "salary_min" "gt" 0 }}
+<section class="home-salary panel">
+  <h2 class="section-title" data-i18n>薪资 · 技能 · 水平</h2>
+  <p class="matrix-hint" data-i18n>读图：一个点 = 一个岗位——越靠右，JD 要求的技能点越多；越靠上，参考年薪越高；颜色 = 领域，绿环 = 该岗位技能栈里已有你点亮的点（悬停看详情）。右栏 = 技能库五级水平现状。</p>
+  <div class="hs-grid">
+    <div class="hs-chart">
+      {{ if $posPaid }}
+        {{ $maxSal := 0 }}{{ $maxSkl := 1 }}
+        {{ range $posPaid }}
+          {{ $mid := div (add .salary_min .salary_max) 2 }}
+          {{ if gt $mid $maxSal }}{{ $maxSal = $mid }}{{ end }}
+          {{ if gt (len .skills) $maxSkl }}{{ $maxSkl = len .skills }}{{ end }}
+        {{ end }}
+        <div class="hs-plot">
+          {{ range $posPaid }}
+            {{ $mid := div (add .salary_min .salary_max) 2 }}
+            {{ $xp := mul (div (float (len .skills)) (float $maxSkl)) 100.0 }}
+            {{ $yp := mul (div (float $mid) (float $maxSal)) 100.0 }}
+            {{ $m := 0 }}
+            {{ range .skills }}{{ with index $skills . }}{{ if eq .status "mastered" }}{{ $m = add $m 1 }}{{ end }}{{ end }}{{ end }}
+            <span class="hs-dot{{ if gt $m 0 }} hs-dot-lit{{ end }}" style="left: {{ $xp }}%; bottom: {{ $yp }}%; --dcb: {{ index $domColors .domain | default "#38bdf8" }};" title="{{ .name }}（{{ .domain }}）· 技能栈 {{ len .skills }} 点（已点亮 {{ $m }}）· 参考年薪 {{ .salary_min }}{{ if lt .salary_min .salary_max }}-{{ .salary_max }}{{ end }} 万"></span>
+          {{ end }}
+          <span class="hs-tick-y hs-ty-top">{{ $maxSal }}</span>
+          <span class="hs-tick-y hs-ty-mid">{{ math.Round (div $maxSal 2) }}</span>
+          <span class="hs-tick-y hs-ty-bottom">0</span>
+        </div>
+        <div class="hs-ticks-x"><span>0</span><span>{{ math.Round (div $maxSkl 2) }}</span><span>{{ $maxSkl }}</span></div>
+        <div class="hs-axis hs-axis-x" data-i18n>JD 要求的技能点数 →</div>
+        <div class="hs-axis hs-axis-y" data-i18n>参考年薪中值（万）↑</div>
+      {{ else }}
+        <div class="hs-empty">
+          <div class="hs-empty-title" data-i18n>薪资 × 技能栈 关系图</div>
+          <p class="hs-empty-note" data-i18n>在岗位表（sources/positions.md）补「参考年薪（万）」列——取招聘平台 / JD 的真实参考区间，sync 后此处自动生成：每岗位一个点，横轴 = 技能栈规模，纵轴 = 参考年薪，颜色按领域。数据未投喂前不展示任何臆测数字。</p>
+          <div class="hs-empty-hint"><span data-i18n>岗位</span> {{ len .Site.Data.positions.position }}<span data-i18n> 个已登记</span> · <span data-i18n>薪资样本</span> 0</div>
+        </div>
+      {{ end }}
+    </div>
+    <aside class="hs-levels">
+      <h3 data-i18n>技能水平 · 五级分布</h3>
+      {{ range slice "入门" "基础" "进阶" "高阶" "资深" }}
+        {{ $n := index $levelCounts . | default 0 }}
+        {{ $lvDone := len (where (where $skillLib "level" .) "status" "mastered") }}
+        <div class="hs-lv">
+          <span class="hs-lv-name">{{ . }}</span>
+          <span class="hs-lv-bar"><i style="width: {{ mul (div (float $n) (float $skillCount)) 100.0 }}%"></i><b style="width: {{ mul (div (float $lvDone) (float $skillCount)) 100.0 }}%"></b></span>
+          <span class="hs-lv-meta">{{ $n }} 点 · {{ $lvDone }} 亮</span>
+        </div>
+      {{ end }}
+      <p class="hs-lv-note"><span data-i18n>—— 数据源：技能库</span> {{ $skillCount }} <span data-i18n>点实时统计，五级即技能水平维度</span></p>
+    </aside>
+  </div>
+</section>
+
+{{/* 三轨学习路线：A 按技能领域 · B 按等级进阶 · C 按岗位需求（图谱规模统计见 hero 系统面板） */}}
+{{ $subLib := hugo.Data.skilltree.subdomain }}
+{{ $lvDesc := dict "入门" "原子级知识点" "基础" "基础技能" "进阶" "主流方法与框架" "高阶" "前沿方向与深度原理" "资深" "体系性决策与架构" }}
+{{ $jobsStack := slice }}
+{{ range hugo.Data.positions.position }}{{ if gt (len .skills) 0 }}{{ $jobsStack = append . $jobsStack }}{{ end }}{{ end }}
+<section class="home-latest">
+  <h2 class="section-title" data-i18n>学习路线</h2>
+  <p class="matrix-hint" data-i18n>三种切入方式：按技能领域逐域攻克、按等级自底向上，或按目标岗位的真实技能栈直取技能包。</p>
+  <div class="tracks">
+    <div class="track track-a panel">
+      <div class="track-head" data-i18n>A · 技能领域路线</div>
+      <p class="track-sub" data-i18n>// 八大领域逐域攻克——领域内技能点成体系</p>
+      <div class="track-domains">
+        {{ $palette := slice "#38bdf8" "#a78bfa" "#ff9f43" "#00ff9d" "#f472b6" "#facc15" "#60a5fa" "#7dd3fc" "#c084fc" }}
+        {{ range $i, $d := $domains }}
+          {{ $sdCount := 0 }}
+          {{ range $subLib }}{{ if in .areas $d.name }}{{ $sdCount = add $sdCount 1 }}{{ end }}{{ end }}
+          {{ $jobs := where hugo.Data.positions.position "domain" $d.name }}
+          {{ $color := $d.color | default (index $palette (mod $i (len $palette))) }}
+          <a class="track-domain" style="--dcb: {{ $color }}" href="{{ "skills" | relURL }}#dom-{{ anchorize $d.name }}">
+            <span class="td-name">{{ $d.name }}</span>
+            <span class="td-meta">{{ len $d.skills }} 技能点 · {{ $sdCount }} 子领域 · {{ len $jobs }} 岗位</span>
+            <span class="td-note">{{ $d.note }}</span>
+          </a>
+        {{ end }}
+      </div>
+    </div>
+    <div class="track track-b panel">
+      <div class="track-head" data-i18n>B · 等级进阶路线</div>
+      <p class="track-sub" data-i18n>// 自底向上：入门夯基 → 资深封顶</p>
+      <div class="track-levels">
+        {{ range slice "入门" "基础" "进阶" "高阶" "资深" }}
+          {{ $n := index $levelCounts . | default 0 }}
+          {{ $cls := index $lvlMap . | default "misc" }}
+          <a class="track-step ts-c-{{ $cls }}" href="{{ printf "levels/%s" . | relURL }}">
+            <span class="ts-name">{{ . }}</span>
+            <span class="ts-desc" data-i18n>{{ index $lvDesc . }}</span>
+            <span class="ts-count">{{ $n }} 点</span>
+          </a>
+        {{ end }}
+      </div>
+    </div>
+    {{/* C 轨：岗位需求路线——已投喂 JD 的真实技能栈（jd-extractor 数据驱动）。
+           技能 chips 悬停展开（卡内手风琴，面板 clip-path 不裁内容）；
+           领域色徽章 + 最多 15 卡，更多走 /positions 岗位导航页 */}}
+    <div class="track track-c panel">
+      <div class="track-head" data-i18n>C · 岗位需求路线</div>
+      <p class="track-sub" data-i18n>// 已投喂 JD 的真实技能栈——按目标岗位直取技能包</p>
+      {{ if $jobsStack }}
+        <div class="tj-grid">
+          {{ range first 15 $jobsStack }}
+            {{ $n := len .skills }}
+            {{ $m := 0 }}
+            {{ range .skills }}{{ with index $skills . }}{{ if eq .status "mastered" }}{{ $m = add $m 1 }}{{ end }}{{ end }}{{ end }}
+            <div class="tj-card" style="--dcb: {{ index $domColors .domain | default "#38bdf8" }}">
+              <div class="tj-top">
+                <span class="tj-dom">{{ .domain }}</span>
+                <span class="tj-name">{{ .name }}</span>
+                {{ if .salary_min }}<span class="tj-sal">{{ .salary_min }}{{ if lt .salary_min .salary_max }}-{{ .salary_max }}{{ end }} 万</span>{{ end }}
+              </div>
+              <div class="tj-meta">
+                <span>技能栈 {{ $n }} 点 · 已点亮 {{ $m }} · <span data-i18n>悬停展开</span></span>
+                <span class="tj-bar"><i style="width: {{ mul (div (float $m) (float $n)) 100.0 }}%"></i></span>
+              </div>
+              <div class="tj-chips">
+                {{ range .skills }}
+                  {{ $s := index $skills . }}
+                  {{ if $s }}
+                    {{ $href := printf "skills#sk-%s" $s.id | relURL }}
+                    {{ with $.Site.GetPage (printf "/skills/%s" $s.id) }}{{ $href = .RelPermalink }}{{ end }}
+                    <a class="tjs tjs-{{ $s.status | default "planned" }}" href="{{ $href }}">{{ $s.name }}</a>
+                  {{ end }}
+                {{ end }}
+              </div>
+            </div>
+          {{ end }}
+        </div>
+      {{ else }}
+        <p class="matrix-hint" data-i18n>岗位 JD 投喂后（agents/jd-extractor），此处按岗位生成真实技能包卡：技能栈 chips + 点亮进度。</p>
+      {{ end }}
+      {{ if gt (len $jobsStack) 15 }}
+        <p class="tj-more"><span data-i18n>已投喂</span> {{ len $jobsStack }} <span data-i18n>个岗位，本栏展示前 15</span></p>
+      {{ end }}
+      {{ with sub (len hugo.Data.positions.position) (len $jobsStack) }}
+        <p class="tj-more"><span data-i18n>其余</span> {{ . }} <span data-i18n>个岗位未投喂 JD——粘贴 JD 即自动生成技能包卡</span></p>
+      {{ end }}
+      <a class="tj-more-link" href="{{ "positions" | relURL }}"><span data-i18n>岗位导航 · 全部</span> {{ len hugo.Data.positions.position }} <span data-i18n>个岗位 →</span></a>
+    </div>
+  </div>
+</section>
+
+{{/* 技能点亮矩阵（五级统计与入口见上方 B 轨，此处只保留矩阵本体） */}}
+<section class="home-matrix">
+  <h2 class="section-title" data-i18n>技能点亮矩阵</h2>
+  <p class="matrix-hint" data-i18n>每格是一个技术点：学完一个，点亮一格。悬停查看名称，点击进入对应技能文档。</p>
+  <div class="matrix">
+    {{ range $i, $d := $domains }}
+      {{ $catURL := "" }}
+      {{ with $.Site.GetPage (printf "/categories/%s" $d.name) }}{{ $catURL = .RelPermalink }}{{ end }}
+      {{ $color := $d.color | default (index (slice "#38bdf8" "#a78bfa" "#ff9f43" "#00ff9d" "#f472b6" "#facc15" "#60a5fa" "#7dd3fc" "#c084fc") (mod $i 9)) }}
+      <div class="matrix-row" style="--dcb: {{ $color }}">
+        <a class="matrix-domain" href="{{ $catURL }}">{{ $d.name }}</a>
+        <div class="matrix-cells">
+          {{ range $d.skills }}
+            {{ $s := index $skills . }}
+            {{ if $s }}
+              {{ $href := $catURL }}
+              {{ with $.Site.GetPage (printf "/skills/%s" $s.id) }}{{ $href = .RelPermalink }}{{ end }}
+              <a class="matrix-cell m-{{ $s.status | default "planned" }}" href="{{ $href }}"
+                 title="{{ $s.name }} · {{ $s.status | default "planned" }}"></a>
+            {{ end }}
+          {{ end }}
+        </div>
+      </div>
+    {{ end }}
+  </div>
+  <p class="roadmap-legend">
+    <span class="legend-dot legend-mastered"></span><span data-i18n>已点亮</span>
+    <span class="legend-dot legend-learning"></span><span data-i18n>学习中</span>
+    <span class="legend-dot legend-planned"></span><span data-i18n>待攻克</span>
+    <span data-i18n>—— 全部基本技能点与组合关系见</span><a href="{{ "skills" | relURL }}" data-i18n>技能库</a>
+  </p>
+</section>
+
+{{/* 技能关系图谱入口（规模统计见 hero 系统面板） */}}
+<section class="home-latest">
+  <h2 class="section-title" data-i18n>技能关系图谱</h2>
+  <div class="panel graph-teaser">
+    <p>八大领域分列排布、技能名称全部可见的分区连线图——
+    复合技能与原子技能的父子关系用流光弧线连接，五级配色、点亮进度一目了然。</p>
+    <a class="btn btn-primary" href="{{ "graph" | relURL }}">打开技能图谱 →</a>
+  </div>
+</section>
+
+{{/* 研究与博客最新内容：有文章才渲染（无内容不占位） */}}
+{{ $latest := first 5 (union $rArts $posts).ByDate.Reverse }}
+{{ with $latest }}
+<section class="home-latest">
+  <h2 class="section-title" data-i18n>研究 · 论文 · 博客</h2>
+  <div class="rs-summary panel panel-corners">
+    <div class="rs-sum-item">
+      <span class="rs-sum-num">{{ len $rDirs }}</span>
+      <span class="rs-sum-label" data-i18n>个研究方向</span>
+    </div>
+    <div class="rs-sum-item">
+      <span class="rs-sum-num">{{ $rCount }}</span>
+      <span class="rs-sum-label" data-i18n>篇文献</span>
+    </div>
+    <div class="rs-sum-item">
+      <span class="rs-sum-num">{{ len $papersData }}</span>
+      <span class="rs-sum-label" data-i18n>篇论文</span>
+    </div>
+    <div class="rs-sum-item">
+      <span class="rs-sum-num">{{ $pLatest | default "—" }}</span>
+      <span class="rs-sum-label" data-i18n>最新收录</span>
+    </div>
+  </div>
+  {{ range . }}{{ partial "post_card.html" . }}{{ end }}
+  <p class="more-link">
+    <a href="{{ "research" | relURL }}" data-i18n>查看研究 →</a>　<a href="{{ "papers" | relURL }}" data-i18n>查看论文 →</a>　<a href="{{ "posts" | relURL }}" data-i18n>查看博客 →</a>
+  </p>
+</section>
+{{ end }}
+{{ end }}

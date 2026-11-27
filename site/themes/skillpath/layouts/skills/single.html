@@ -1,0 +1,145 @@
+{{ define "main" }}
+{{ $id := .Params.skill_id }}
+{{ $skills := dict }}
+{{ range hugo.Data.skilltree.skill }}{{ $skills = merge $skills (dict .id .) }}{{ end }}
+{{ $lvlMap := dict "入门" "lv-entry" "基础" "lv-basic" "进阶" "lv-adv" "高阶" "lv-high" "资深" "lv-senior" }}
+{{ $stMap := dict "mastered" "已点亮" "learning" "学习中" "planned" "待攻克" }}
+
+{{/* 预估阅读时间（hasCJKLanguage：WordCount 含 CJK 字数，按约 400 字/分钟） */}}
+{{ $min := div .WordCount 400 }}{{ if lt $min 1 }}{{ $min = 1 }}{{ end }}
+{{/* 所属领域/子领域（标签 chips，数据源 skilltree） */}}
+{{ $sk := index $skills $id }}
+{{ $dom := "" }}
+{{ range hugo.Data.skilltree.domain }}{{ if in .skills $id }}{{ $dom = .name }}{{ end }}{{ end }}
+
+{{/* 所属模块/子领域 → 面包屑与上下篇导航 */}}
+{{ $seq := slice }}
+{{ $ctxName := "" }}
+{{ $ms := where hugo.Data.skilltree.module "skills" "intersect" (slice $id) }}
+{{ with index $ms 0 }}{{ $seq = .skills }}{{ $ctxName = .name }}{{ end }}
+{{ if not $seq }}
+  {{/* 优先按第一个所属子领域组序列；无子领域再回退领域聚合 */}}
+  {{ $sk := index $skills $id }}
+  {{ $sd0 := "" }}
+  {{ with $sk }}{{ with .subdomains }}{{ $sd0 = index . 0 }}{{ end }}{{ end }}
+  {{ if $sd0 }}
+    {{ $ctxName = $sd0 }}
+    {{ range where hugo.Data.skilltree.skill "subdomains" "intersect" (slice $sd0) }}
+      {{ $seq = append .id $seq }}
+    {{ end }}
+  {{ else }}
+    {{ $ds := where hugo.Data.skilltree.domain "skills" "intersect" (slice $id) }}
+    {{ with index $ds 0 }}{{ $seq = .skills }}{{ $ctxName = .name }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ $prev := "" }}{{ $next := "" }}
+{{ range $i, $sid := $seq }}
+  {{ if eq $sid $id }}
+    {{ if gt $i 0 }}{{ $prev = index $seq (sub $i 1) }}{{ end }}
+    {{ if lt (add $i 1) (len $seq) }}{{ $next = index $seq (add $i 1) }}{{ end }}
+  {{ end }}
+{{ end }}
+
+{{/* 阅读进度条（docs.js 按滚动驱动，固定于视口顶部） */}}
+<div class="read-progress" aria-hidden="true"><span id="read-bar"></span></div>
+
+<div class="docs-layout" id="docs-layout">
+  {{ partial "sidebar.html" . }}
+
+  <article class="doc-content panel post">
+    {{/* 侧栏收起后的恢复入口（CSS 默认隐藏，仅 .sb-fold 态显示） */}}
+    <button class="sb-restore" id="sb-restore" type="button" data-i18n>» 展开导航</button>
+
+    <header class="doc-head">
+      <nav class="doc-breadcrumb">
+        <a href="{{ "skills" | relURL }}" data-i18n>技能</a>{{ with $ctxName }} / {{ . }}{{ end }}
+      </nav>
+      <div class="doc-badges">
+        <span class="badge {{ index $lvlMap .Params.level | default "lv-misc" }}" data-i18n>{{ .Params.level }}</span>
+        <span class="badge st-badge st-{{ .Params.status | default "planned" }}" data-i18n>{{ index $stMap (.Params.status | default "planned") }}</span>
+      </div>
+      <h1 class="doc-title">{{ .Title }}</h1>
+      {{ with .Description }}<p class="doc-desc">{{ . }}</p>{{ end }}
+      {{/* 内容标签：阅读时间 + 领域（链接技能墙锚点）+ 子领域 */}}
+      <div class="doc-tagbar">
+        <span class="dt-chip dt-time" title="预估阅读时间">⏱ <b>{{ $min }}</b> <span data-i18n>分钟</span></span>
+        {{ with $dom }}<a class="dt-chip dt-dom" href="{{ "skills" | relURL }}#dom-{{ anchorize . }}">{{ . }}</a>{{ end }}
+        {{ with $sk }}{{ range .subdomains }}<span class="dt-chip dt-sub">{{ . }}</span>{{ end }}{{ end }}
+      </div>
+    </header>
+
+    {{ partial "doc_meta.html" . }}
+
+    {{/* 参考资源（技能 ↔ 资源反向索引，sync 从 resources.md/papers.md 聚合；
+         改资源表挂技能即自动出现，零双份维护） */}}
+    {{ $sr := index (where hugo.Data.resources.skill_resource "id" $id) 0 }}
+    {{ with $sr }}
+      <aside class="doc-res">
+        <span class="doc-res-label" data-i18n>参考资源</span>
+        <div class="doc-res-chips">
+          {{ range .res }}
+            {{ if .link }}
+              <a class="dr-chip" href="{{ .link }}" target="_blank" rel="noopener">{{ .name }}<em>{{ .type }}</em><span class="res-ext">↗</span></a>
+            {{ else }}
+              <span class="dr-chip dr-chip-off">{{ .name }}<em>{{ .type }}</em></span>
+            {{ end }}
+          {{ end }}
+          {{ range .paper }}
+            {{ $p := index (where hugo.Data.papers.paper "abbr" .) 0 }}
+            {{ with $p }}
+              <a class="dr-chip dr-paper" href="{{ "papers/#pp-" | relURL }}{{ $p.abbr }}">📄 {{ $p.abbr }}<em>{{ $p.title_zh | default $p.title }}</em></a>
+            {{ end }}
+          {{ end }}
+        </div>
+      </aside>
+    {{ end }}
+
+    {{/* 移动端内联章节目录（窄屏隐藏侧栏时兜底，<1024px 显示） */}}
+    {{ with .TableOfContents }}
+    <details class="toc doc-toc-inline" open>
+      <summary data-i18n>本文目录</summary>
+      {{ . }}
+    </details>
+    {{ end }}
+
+    <div class="doc-body post-content">
+      {{ .Content }}
+    </div>
+
+    {{/* 相关笔记（skilltree 的 post 字段） */}}
+    {{ with $sk.post }}
+      <aside class="doc-related">
+        <span class="doc-related-label" data-i18n>// 相关笔记</span>
+        <a href="{{ printf "posts/%s" . | relURL }}">{{ with $.Site.GetPage (printf "/posts/%s" .) }}{{ .Title }}{{ end }}</a>
+      </aside>
+    {{ end }}
+
+    {{ if or $prev $next }}
+      <nav class="doc-nav">
+        {{ with $prev }}
+          {{ $ps := index $skills . }}
+          <a class="doc-nav-item doc-nav-prev" href="{{ printf "skills/%s" . | relURL }}">
+            <span class="doc-nav-label" data-i18n>← 上一技术点</span>
+            <span class="doc-nav-name">{{ $ps.name }}</span>
+          </a>
+        {{ else }}<span class="doc-nav-item doc-nav-empty"></span>{{ end }}
+        {{ with $next }}
+          {{ $ns := index $skills . }}
+          <a class="doc-nav-item doc-nav-next" href="{{ printf "skills/%s" . | relURL }}">
+            <span class="doc-nav-label" data-i18n>下一技术点 →</span>
+            <span class="doc-nav-name">{{ $ns.name }}</span>
+          </a>
+        {{ else }}<span class="doc-nav-item doc-nav-empty"></span>{{ end }}
+      </nav>
+    {{ end }}
+    {{ partial "feedback.html" . }}
+  </article>
+</div>
+
+<script defer src="{{ "js/docs.js" | relURL }}"></script>
+{{/* 流程图：正文含 mermaid 块才加载本地 vendor（零外联） */}}
+{{ if findRE `language-mermaid` .Content 1 }}
+<script defer src="{{ "js/vendor/mermaid.min.js" | relURL }}"></script>
+<script defer src="{{ "js/diagram.js" | relURL }}"></script>
+{{ end }}
+{{ end }}

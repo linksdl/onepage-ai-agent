@@ -1,0 +1,20 @@
+{{- /* 上下文：带分页的列表页 */ -}}
+{{- if gt .Paginator.TotalPages 1 -}}
+<nav class="pagination" aria-label="分页">
+  {{ if .Paginator.HasPrev }}
+    <a class="page-btn" href="{{ .Paginator.Prev.URL }}">上一页</a>
+  {{ end }}
+  {{ range .Paginator.Pagers }}
+    {{ if eq $.Paginator.PageNumber .PageNumber }}
+      <span class="page-btn page-current" aria-current="page">{{ .PageNumber }}</span>
+    {{ else if (or (le .PageNumber 2) (ge .PageNumber (sub $.Paginator.TotalPages 1)) (and (gt .PageNumber (sub $.Paginator.PageNumber 2)) (lt .PageNumber (add $.Paginator.PageNumber 2)))) }}
+      <a class="page-btn" href="{{ .URL }}">{{ .PageNumber }}</a>
+    {{ else if (or (eq .PageNumber 3) (eq .PageNumber (sub $.Paginator.TotalPages 2))) }}
+      <span class="page-ellipsis">…</span>
+    {{ end }}
+  {{ end }}
+  {{ if .Paginator.HasNext }}
+    <a class="page-btn" href="{{ .Paginator.Next.URL }}">下一页</a>
+  {{ end }}
+</nav>
+{{- end -}}

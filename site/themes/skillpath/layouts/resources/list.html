@@ -1,0 +1,141 @@
+{{ define "main" }}
+{{/* 资源导航页：data/resources.toml（sources/resources.md → sync 生成）按类型分组。
+     「论文」组直接聚合 data/papers.toml——论文类资源不双份维护，
+     链接即 arXiv 一手原文。每张卡 = 一手外部链接 ↗ + 关联技能点 chip
+     （直达 /skills 技能墙锚点 #sk-<id>）。 */}}
+{{ $resources := hugo.Data.resources.resource | default slice }}
+{{ $papers := hugo.Data.papers.paper | default slice }}
+{{ $tagmap := dict }}
+{{ range hugo.Data.papers.tag | default slice }}{{ $tagmap = merge $tagmap (dict .id .) }}{{ end }}
+
+{{ $typeOrder := slice "博客" "论文" "学术" "专栏" "课程" "公号" "视频" "开源项目" "文档" "社区" }}
+{{ $palette := slice "#38bdf8" "#a78bfa" "#ff9f43" "#00ff9d" "#f472b6" "#facc15" "#60a5fa" "#7dd3fc" "#c084fc" }}
+{{ $lvlChar := dict "入门" "门" "基础" "基" "进阶" "进" "高阶" "高" "资深" "资" }}
+
+{{/* 统计：非空类型数（论文按论文台账计）；关联技能点 = 资源技能 ∪ 论文标签（去重） */}}
+{{ $typeCount := 0 }}
+{{ $skillLinked := slice }}
+{{ range $resources }}{{ range .skill }}{{ $skillLinked = union $skillLinked (slice .id) }}{{ end }}{{ end }}
+{{ $paperSkill := slice }}
+{{ range $papers }}
+  {{ range .tags }}
+    {{ $t := index $tagmap . }}
+    {{ if and $t $t.skill }}{{ $paperSkill = union $paperSkill (slice .) }}{{ end }}
+  {{ end }}
+{{ end }}
+{{ range $typeOrder }}
+  {{ if eq . "论文" }}
+    {{ if $papers }}{{ $typeCount = add $typeCount 1 }}{{ end }}
+  {{ else if where $resources "type" . }}
+    {{ $typeCount = add $typeCount 1 }}
+  {{ end }}
+{{ end }}
+
+<div class="page-head">
+  <h1 class="page-title">{{ .LinkTitle }}</h1>
+  {{ with .Description }}<p class="page-desc">{{ . }}</p>{{ end }}
+</div>
+
+{{ with .Content }}<div class="post-content research-intro">{{ . }}</div>{{ end }}
+
+<div class="rs-summary panel panel-corners">
+  <div class="rs-sum-item">
+    <span class="rs-sum-num">{{ len $resources }}</span>
+    <span class="rs-sum-label" data-i18n>条资源</span>
+  </div>
+  <div class="rs-sum-item">
+    <span class="rs-sum-num">{{ $typeCount }}</span>
+    <span class="rs-sum-label" data-i18n>个类型</span>
+  </div>
+  <div class="rs-sum-item">
+    <span class="rs-sum-num">{{ len $papers }}</span>
+    <span class="rs-sum-label" data-i18n>篇论文联动</span>
+  </div>
+  <div class="rs-sum-item">
+    <span class="rs-sum-num">{{ len (union $skillLinked $paperSkill) }}</span>
+    <span class="rs-sum-label" data-i18n>个技能关联</span>
+  </div>
+</div>
+
+{{/* 类型 chips：仅列非空类型，锚点跳分组 */}}
+<div class="pp-chips">
+  {{ $i := 0 }}
+  {{ range $typeOrder }}
+    {{ $n := 0 }}
+    {{ if eq . "论文" }}{{ $n = len $papers }}{{ else }}{{ $n = len (where $resources "type" .) }}{{ end }}
+    {{ if gt $n 0 }}
+      <a class="pp-chip" href="#type-{{ . }}" style="--dcb: {{ index $palette (mod $i (len $palette)) }}">
+        <span data-i18n>{{ . }}</span><em>{{ $n }}</em>
+      </a>
+      {{ $i = add $i 1 }}
+    {{ end }}
+  {{ end }}
+</div>
+
+<div class="pp-tags">
+  {{ $i := 0 }}
+  {{ range $typeOrder }}
+    {{ $isPaper := eq . "论文" }}
+    {{ $items := where $resources "type" . }}
+    {{ $n := 0 }}
+    {{ if $isPaper }}{{ $n = len $papers }}{{ else }}{{ $n = len $items }}{{ end }}
+    {{ if gt $n 0 }}
+    <section class="pp-tag panel panel-corners res-group" id="type-{{ . }}" style="--dcb: {{ index $palette (mod $i (len $palette)) }}">
+      <div class="rs-head">
+        <span class="rs-name" data-i18n>{{ . }}</span>
+        <span class="rs-meta">{{ $n }} <span data-i18n>条</span>{{ if $isPaper }} · <span data-i18n>聚合自论文台账</span> · <a href="{{ "papers" | relURL }}">/papers</a>{{ end }}</span>
+      </div>
+      <div class="res-grid">
+        {{ if $isPaper }}
+          {{/* 论文卡：arXiv 原文 + 标签 chip（命中技能点才带链接与领域色） */}}
+          {{ range $papers }}
+            {{ $p := . }}
+            <article class="res-card">
+              {{ with $p.link }}
+                <a class="res-name" href="{{ . }}" target="_blank" rel="noopener">{{ $p.abbr }}<span class="res-ext">↗</span></a>
+              {{ else }}
+                <span class="res-name">{{ $p.abbr }}</span>
+              {{ end }}
+              <p class="res-note">{{ $p.title_zh | default $p.title }}</p>
+              {{ with $p.tags }}
+                <div class="res-chips">
+                  {{ range . }}
+                    {{ $t := index $tagmap . }}
+                    {{ if and $t $t.skill }}
+                      <a class="res-chip" href="{{ "skills/#sk-" | relURL }}{{ . }}" style="--dcb: {{ $t.color | default "#38bdf8" }}">{{ $t.skill }}</a>
+                    {{ else }}
+                      <span class="res-chip res-chip-free">{{ . }}</span>
+                    {{ end }}
+                  {{ end }}
+                </div>
+              {{ end }}
+            </article>
+          {{ end }}
+        {{ else }}
+          {{/* 资源卡：一手链接 + 关联技能点 chip（等级尾字同论文页） */}}
+          {{ range $items }}
+            {{ $r := . }}
+            <article class="res-card">
+              {{ with $r.link }}
+                <a class="res-name" href="{{ . }}" target="_blank" rel="noopener">{{ $r.name }}<span class="res-ext">↗</span></a>
+              {{ else }}
+                <span class="res-name">{{ $r.name }}</span>
+              {{ end }}
+              <p class="res-note">{{ $r.note }}</p>
+              {{ with $r.skill }}
+                <div class="res-chips">
+                  {{ range . }}
+                    <a class="res-chip" href="{{ "skills/#sk-" | relURL }}{{ .id }}" style="--dcb: {{ .color | default "#38bdf8" }}" title="{{ .domain }}">{{ .name }}{{ with .level }}<sup class="pp-lv">{{ index $lvlChar . | default "?" }}</sup>{{ end }}</a>
+                  {{ end }}
+                </div>
+              {{ end }}
+            </article>
+          {{ end }}
+        {{ end }}
+      </div>
+    </section>
+    {{ $i = add $i 1 }}
+    {{ end }}
+  {{ end }}
+</div>
+{{ end }}

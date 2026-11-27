@@ -1,0 +1,72 @@
+{{ define "main" }}
+<article class="post">
+  <header class="post-header">
+    <h1 class="post-title">{{ .LinkTitle }}</h1>
+    <div class="post-meta">
+      {{ with .GetTerms "levels" }}{{ range . }}{{ partial "level_badge.html" . }}{{ end }}{{ end }}
+      {{ with .GetTerms "categories" }}{{ range . }}<a class="cat-chip" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}{{ end }}
+      {{ with .GetTerms "topics" }}{{ range . }}<a class="topic-chip" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}{{ end }}
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+      <span class="read-time">{{ .ReadingTime }} 分钟阅读</span>
+    </div>
+  </header>
+
+  {{ partial "doc_meta.html" . }}
+
+  {{ with .TableOfContents }}
+    {{ if gt (len .) 40 }}
+      <details class="toc" open>
+        <summary>目录</summary>
+        {{ . }}
+      </details>
+    {{ end }}
+  {{ end }}
+
+  <div class="post-content">
+    {{ .Content }}
+  </div>
+
+  {{ with .GetTerms "tags" }}
+    <div class="post-tags">
+      {{ range . }}<a class="tag-chip" href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}
+    </div>
+  {{ end }}
+
+  {{ with .GetTerms "series" }}
+    {{ $series := index . 0 }}
+    {{ if gt (len $series.Pages) 1 }}
+      <aside class="series-box">
+        <div class="series-title">系列：{{ $series.LinkTitle }}</div>
+        <ol class="series-list">
+          {{ range $series.Pages.ByDate }}
+            {{ if eq $.File.Path .File.Path }}
+              <li class="series-current">{{ .LinkTitle }}（本文）</li>
+            {{ else }}
+              <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+            {{ end }}
+          {{ end }}
+        </ol>
+      </aside>
+    {{ end }}
+  {{ end }}
+
+  <nav class="post-nav" aria-label="上一篇下一篇">
+    {{ with .PrevInSection }}
+      <a class="post-nav-prev" href="{{ .RelPermalink }}">← {{ .LinkTitle }}</a>
+    {{ end }}
+    {{ with .NextInSection }}
+      <a class="post-nav-next" href="{{ .RelPermalink }}">{{ .LinkTitle }} →</a>
+    {{ end }}
+  </nav>
+  {{ partial "feedback.html" . }}
+</article>
+{{/* 文档页交互（docs.js，渐进增强）：正文章节折叠（.ch-sec）+
+     文首目录层级折叠（.post > .toc）；各模块对缺失元素自带空值守卫，
+     posts/paper-notes 与技能文档页行为一致 */}}
+<script defer src="{{ "js/docs.js" | relURL }}"></script>
+{{/* 流程图：正文含 mermaid 块才加载本地 vendor（零外联） */}}
+{{ if findRE `language-mermaid` .Content 1 }}
+<script defer src="{{ "js/vendor/mermaid.min.js" | relURL }}"></script>
+<script defer src="{{ "js/diagram.js" | relURL }}"></script>
+{{ end }}
+{{ end }}

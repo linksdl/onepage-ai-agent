@@ -1,0 +1,9 @@
+{{- /* 上下文：term 页面对象（来自 .GetTerms "levels"），渲染等级徽章 */ -}}
+{{- $cls := "lv-misc" -}}
+{{- $name := .LinkTitle -}}
+{{- if eq $name "基础" }}{{ $cls = "lv-basic" }}
+{{- else if eq $name "进阶" }}{{ $cls = "lv-adv" }}
+{{- else if eq $name "高阶" }}{{ $cls = "lv-high" }}
+{{- else if eq $name "资深" }}{{ $cls = "lv-senior" }}
+{{- end -}}
+<a class="badge {{ $cls }}" href="{{ .RelPermalink }}" title="等级：{{ $name }}">{{ $name }}</a>

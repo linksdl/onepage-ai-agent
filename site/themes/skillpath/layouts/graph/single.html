@@ -1,0 +1,56 @@
+{{ define "main" }}
+{{/* 技能关系图谱：数据由 skilltree 同步生成，SVG 分区连线图渲染（js/graph.js） */}}
+{{ $skillList := slice }}
+{{ range hugo.Data.skilltree.skill }}
+  {{ $href := "" }}
+  {{ with $.Site.GetPage (printf "/skills/%s" .id) }}{{ $href = .RelPermalink }}{{ end }}
+  {{ $skillList = $skillList | append (dict
+      "id" .id
+      "name" .name
+      "note" (.note | default "")
+      "level" (.level | default "入门")
+      "status" (.status | default "planned")
+      "subdomains" (.subdomains | default slice)
+      "subskills" (.subskills | default slice)
+      "href" $href) }}
+{{ end }}
+{{ $domainList := slice }}{{ range hugo.Data.skilltree.domain }}{{ $domainList = $domainList | append (dict "name" .name "color" (.color | default "")) }}{{ end }}
+{{ $subList := slice }}{{ range hugo.Data.skilltree.subdomain }}{{ $subList = $subList | append (dict "name" .name "areas" (.areas | default slice)) }}{{ end }}
+{{ $payload := dict "skills" $skillList "domains" $domainList "subdomains" $subList }}
+
+<div class="page-head">
+  <h1 class="page-title">{{ .Title }}</h1>
+  <p class="page-desc">{{ .Description }}</p>
+</div>
+
+<section class="panel graph-stage panel-corners">
+  {{ with .Content }}<div class="post-content graph-intro">{{ . }}</div>{{ end }}
+
+  <div class="graph-ctrl" id="graph-ctrl">
+    <span class="g-ctrl-label" data-i18n>等级</span>
+    <button class="g-chip lv-c-entry"  data-level="入门" aria-pressed="true"><span class="g-dot"></span><span data-i18n>入门</span></button>
+    <button class="g-chip lv-c-basic"  data-level="基础" aria-pressed="true"><span class="g-dot"></span><span data-i18n>基础</span></button>
+    <button class="g-chip lv-c-adv"    data-level="进阶" aria-pressed="true"><span class="g-dot"></span><span data-i18n>进阶</span></button>
+    <button class="g-chip lv-c-high"   data-level="高阶" aria-pressed="true"><span class="g-dot"></span><span data-i18n>高阶</span></button>
+    <button class="g-chip lv-c-senior" data-level="资深" aria-pressed="true"><span class="g-dot"></span><span data-i18n>资深</span></button>
+    <span class="g-ctrl-label" data-i18n>进度</span>
+    <button class="g-chip" data-status="mastered" aria-pressed="true"><span class="g-dot"></span><span data-i18n>已点亮</span></button>
+    <button class="g-chip" data-status="learning" aria-pressed="true"><span class="g-dot"></span><span data-i18n>学习中</span></button>
+    <button class="g-chip" data-status="planned" aria-pressed="true"><span class="g-dot"></span><span data-i18n>待攻克</span></button>
+    <button class="g-btn" id="graph-edges" aria-pressed="true" data-i18n>≡ 父子连线</button>
+    <button class="g-btn" id="graph-reset" data-i18n>重置视图</button>
+  </div>
+
+  <div class="g-dom-nav" id="g-dom-nav" aria-label="领域分区快捷导航"></div>
+
+  <div class="graph-canvas-wrap">
+    <svg id="skill-graph-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+    <div class="graph-tooltip" id="graph-tooltip" role="tooltip"></div>
+  </div>
+
+  <p class="graph-hint" data-i18n>// 拖拽平移 · 滚轮缩放 · 悬停高亮连线 · 点击技能进文档 / 点领域名或胶囊飞入分区 · 双击空白复位</p>
+</section>
+
+<script id="skill-graph-data" type="application/json">{{ $payload | jsonify | safeJS }}</script>
+<script defer src="{{ "js/graph.js" | relURL }}"></script>
+{{ end }}

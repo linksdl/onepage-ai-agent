@@ -1,0 +1,9 @@
+{{/* 全站排版风格三色点（hud 青 / paper 金棕 / terminal 荧光绿），与太阳/月亮亮暗正交；
+     2026-11-26 文字三钮改色点图标（用户令：页头空间不够，切换器变颜色图标）；
+     交互仍由 js/docstyle.js 的 [data-docstyle-switch] 委托接管，本 partial 只出 DOM。
+     按钮文字保留作无障碍名（CSS 视觉隐藏），title 双语并列 */}}
+<div class="docstyle-switch header-style-switch" data-docstyle-switch role="group" aria-label="排版风格 / Layout">
+  <button class="ds-btn ds-dot" data-ds="hud" type="button" title="HUD 科幻风 · HUD (default)">HUD</button>
+  <button class="ds-btn ds-dot" data-ds="paper" type="button" title="纸墨书卷风 · Paper">纸墨</button>
+  <button class="ds-btn ds-dot" data-ds="terminal" type="button" title="终端 CRT 风 · Terminal">终端</button>
+</div>

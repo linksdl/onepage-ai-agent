@@ -1,0 +1,23 @@
+{{ define "main" }}
+{{/* 等级总览：五级入口（技能点数与点亮进度数据驱动） */}}
+{{ $skillLib := hugo.Data.skilltree.skill }}
+{{ $lvDesc := dict "入门" "原子级知识点" "基础" "基础技能" "进阶" "主流方法与框架" "高阶" "前沿方向与深度原理" "资深" "体系性决策与架构" }}
+<div class="page-head">
+  <h1 class="page-title">{{ .LinkTitle }}</h1>
+  {{ with .Description }}<p class="page-desc">{{ . }}</p>{{ end }}
+</div>
+<section class="home-latest">
+  <div class="track-levels">
+    {{ range slice "入门" "基础" "进阶" "高阶" "资深" }}
+      {{ $mine := where $skillLib "level" . }}
+      {{ $done := len (where $mine "status" "mastered") }}
+      {{ $lvlMap := dict "入门" "entry" "基础" "basic" "进阶" "adv" "高阶" "high" "资深" "senior" }}
+      <a class="track-step ts-c-{{ index $lvlMap . }}" href="{{ printf "levels/%s" . | relURL }}">
+        <span class="ts-name">{{ . }}</span>
+        <span class="ts-desc" data-i18n>{{ index $lvDesc . }}</span>
+        <span class="ts-count">{{ len $mine }} 点 · {{ $done }} 亮</span>
+      </a>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

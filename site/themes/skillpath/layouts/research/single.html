@@ -1,0 +1,64 @@
+{{ define "main" }}
+{{/* 研究文献解读文章页：左 = 同方向文章导航（research.toml），右 = 内容。
+     文章 = content/research/<slug>.md；front matter 的 direction 与方向名、
+     title 与 sources/research.md 条目标题精确匹配（匹配上即被列表/导航链接，
+     元信息（日期/时长）以 research.toml 为准）。 */}}
+{{ $dirs := hugo.Data.research.direction | default slice }}
+{{ $cur := .Params.direction | default "" }}
+{{ $di := -1 }}{{ $curDir := dict }}
+{{ range $i, $d := $dirs }}{{ if eq $d.name $cur }}{{ $di = $i }}{{ $curDir = . }}{{ end }}{{ end }}
+{{ $artByTitle := dict }}
+{{ range where (where .Site.RegularPages "Section" "research") "Params.direction" $cur }}
+  {{ $artByTitle = merge $artByTitle (dict .Title .) }}
+{{ end }}
+{{ $meta := dict }}
+{{ range $curDir.item }}{{ if eq .title $.Title }}{{ $meta = . }}{{ end }}{{ end }}
+
+<div class="page-head">
+  <h1 class="page-title">{{ .Title }}</h1>
+  {{ with .Description }}<p class="page-desc">{{ . }}</p>{{ end }}
+</div>
+
+<div class="ra-layout{{ if lt $di 0 }} ra-no-nav{{ end }}"{{ if ge $di 0 }} style="--dc: var(--acc{{ add (mod $di 7) 1 }})"{{ end }}>
+  {{ if ge $di 0 }}
+  <aside class="ra-nav panel panel-corners">
+    <a class="ra-back" href="{{ "research/" | relURL }}" data-i18n>← 全部方向</a>
+    <div class="ra-nav-head">
+      <span class="ra-nav-dir">{{ $cur }}</span>
+      <span class="ra-nav-meta">{{ len ($curDir.item | default slice) }} <span data-i18n>篇</span></span>
+    </div>
+    <div class="ra-nav-list">
+      {{ range $curDir.item }}
+        {{ $art := index $artByTitle .title }}
+        {{ if $art }}
+          <a class="ra-nav-item{{ if eq $.Title .title }} cur{{ end }}" href="{{ $art.RelPermalink }}">
+        {{ else }}
+          <span class="ra-nav-item muted">
+        {{ end }}
+          <span class="ra-nav-date">{{ .date }}</span>
+          <span class="ra-nav-title">{{ .title }}</span>
+        {{ if $art }}</a>{{ else }}</span>{{ end }}
+      {{ end }}
+    </div>
+  </aside>
+  {{ end }}
+
+  <article class="ra-content panel panel-corners">
+    <header class="ra-head">
+      <span class="ra-dir">{{ $cur }}</span>
+      <span class="ra-meta">
+        {{ with $meta.date }}{{ . }}{{ else }}{{ .Date.Format "2006-01-02" }}{{ end }}
+        {{ with $meta.minutes }} · {{ . }} <span data-i18n>分钟</span>{{ end }}
+      </span>
+    </header>
+    {{ partial "doc_meta.html" . }}
+    <div class="post-content">{{ .Content }}</div>
+    {{ partial "feedback.html" . }}
+  </article>
+</div>
+{{/* 流程图：正文含 mermaid 块才加载本地 vendor（零外联） */}}
+{{ if findRE `language-mermaid` .Content 1 }}
+<script defer src="{{ "js/vendor/mermaid.min.js" | relURL }}"></script>
+<script defer src="{{ "js/diagram.js" | relURL }}"></script>
+{{ end }}
+{{ end }}

@@ -1,0 +1,11 @@
+# Hugo 构建产物（站点在 site/ 子目录）
+site/public/
+site/resources/_gen/
+.hugo_build.lock
+
+# Python
+scripts/__pycache__/
+
+# 本机环境
+*.log
+.DS_Store

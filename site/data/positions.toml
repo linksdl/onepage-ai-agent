@@ -1,0 +1,264 @@
+# 岗位/职位清单 —— 本文件由 scripts/sync.py 从 sources/positions.md 生成
+# 【勿手改】增删岗位请改 sources/positions.md，然后：python3 scripts/sync.py
+# 结构：domain = 领域名；note = 一句话说明；skills = 关联技能点 id；
+#   salary_min/salary_max = 参考年薪（万/年，可选：positions.md 第 5 列
+#   「参考年薪（万）」，格式 数字 或 数字-数字，支持小数（如 37.5）；— = 未录不输出）
+# 渲染：首页「学习路线 · A 岗位领域路线」卡（前 3 + 溢出计数）；
+#   首页「薪资 · 技能」模块（有 salary 的岗位进散点，横轴 = 技能栈规模）
+
+
+[[position]]
+domain = "人工智能"
+name = "机器学习算法工程师"
+note = "经典 ML 建模与特征工程"
+skills = []
+
+[[position]]
+domain = "人工智能"
+name = "计算机视觉算法工程师"
+note = "检测/分割/3D 视觉"
+skills = []
+
+[[position]]
+domain = "人工智能"
+name = "多模态算法工程师"
+note = "视觉-语言模型与融合"
+skills = []
+
+[[position]]
+domain = "人工智能"
+name = "NLP 算法工程师"
+note = "文本理解、检索与对话"
+skills = []
+
+[[position]]
+domain = "人工智能"
+name = "AI 工程化工程师"
+note = "训练/部署流水线与 MLOps"
+skills = []
+
+[[position]]
+domain = "大小模型"
+name = "大模型预训练工程师"
+note = "数据管线、分布式训练与 Scaling"
+skills = []
+
+[[position]]
+domain = "大小模型"
+name = "大模型后训练工程师"
+note = "SFT/RLHF/DPO/推理模型训练"
+skills = []
+
+[[position]]
+domain = "大小模型"
+name = "推理优化工程师"
+note = "KV Cache/量化/服务框架"
+skills = []
+
+[[position]]
+domain = "大小模型"
+name = "大模型应用工程师"
+note = "RAG/Agent 应用与工程落地"
+skills = []
+
+[[position]]
+domain = "大小模型"
+name = "边缘模型部署工程师"
+note = "压缩、端侧推理与云边协同"
+skills = []
+
+[[position]]
+domain = "自动驾驶"
+name = "感知算法工程师"
+note = "检测/跟踪/占用网络"
+skills = []
+
+[[position]]
+domain = "自动驾驶"
+name = "预测决策算法工程师"
+note = "轨迹预测与行为决策"
+skills = []
+
+[[position]]
+domain = "自动驾驶"
+name = "规划控制算法工程师"
+note = "横纵向规划与控制"
+skills = []
+
+[[position]]
+domain = "自动驾驶"
+name = "端到端自动驾驶算法工程师"
+note = "世界模型与端到端范式"
+skills = []
+
+[[position]]
+domain = "自动驾驶"
+name = "自动驾驶大模型/端到端算法工程师"
+note = "LLM/VLM 多模态感知 · 端到端预测决策规划 · 车端准实时部署（25-50K/月 ×15薪）"
+skills = ["pytorch", "tensorflow", "llm", "vlm", "vla", "world-model", "e2e-ad", "dl-gen", "bev", "det-3d", "occupancy", "quant", "prune", "distill", "lora", "onnx-trt", "edge-infer", "data-loop", "auto-labeling"]
+salary_min = 37.5
+salary_max = 75
+
+[[position]]
+domain = "自动驾驶"
+name = "一段式端到端算法工程师"
+note = "One Model 统一多任务端到端 · 数据驱动迭代 · 车端嵌入式部署（40-70K/月 ×15薪）"
+skills = ["cpp", "python", "pytorch", "tensorflow", "cv-det", "sensors", "path-planning", "ad-control", "e2e-ad", "unified-ugp", "data-aug", "data-loop", "auto-labeling", "dist-train", "edge-infer", "rt-pipeline", "closed-loop-eval"]
+salary_min = 60
+salary_max = 105
+
+[[position]]
+domain = "自动驾驶"
+name = "数据闭环工程师"
+note = "标注/场景生成/回灌"
+skills = []
+
+[[position]]
+domain = "自动驾驶"
+name = "仿真测试工程师"
+note = "闭环仿真与评测"
+skills = []
+
+[[position]]
+domain = "具身智能"
+name = "具身智能算法工程师"
+note = "Embodied VLM/VLA/VLN/世界模型 · 训练微调部署"
+skills = ["python", "cpp", "pytorch", "vla", "vlm", "vln", "world-model", "lora", "quant", "prune", "distill", "slam", "manipulation"]
+salary_min = 80
+salary_max = 128
+
+[[position]]
+domain = "具身智能"
+name = "具身智能大模型算法专家"
+note = "VLA/世界模型体系设计 · Sim2Real/具身 RL · 从 0 到 1 搭建"
+skills = ["vla", "vlm", "world-model", "long-horizon-state", "ro-control", "manipulation", "dexterous", "rl-robot", "vla-rl", "sim2real", "offline-rl", "semi-sup", "distill", "embodied-data", "humanoid", "marl", "sft", "rlhf", "tf-attention", "pytorch", "isaac", "gazebo"]
+salary_min = 75
+salary_max = 120
+
+[[position]]
+domain = "具身智能"
+name = "具身算法工程师（VLA）"
+note = "端到端 VLA 训练/推理框架 · 机械臂压缩部署"
+skills = ["python", "cpp", "pytorch", "vla", "vlm", "tf-attention", "dp", "flow-match", "il", "rl-robot", "manipulation", "vla-efficient", "quant", "prune", "distill", "onnx-trt", "dist-train"]
+salary_min = 52
+salary_max = 91
+
+[[position]]
+domain = "具身智能"
+name = "VLA 算法工程师"
+note = "视触觉融合 VLA 基座 · 柔性操作/长时序任务 · Sim2Real 真机落地（40-65K/月 ×15薪）"
+skills = ["vla", "vlm", "dp", "flow-match", "il", "sft", "offline-rl", "tactile", "mm-fusion", "manipulation", "dexterous", "contact-mech", "ro-control", "sim2real", "isaac", "teleop", "embodied-data", "data-aug", "vla-efficient"]
+salary_min = 60
+salary_max = 97.5
+
+[[position]]
+domain = "具身智能"
+name = "机器人操作算法工程师"
+note = "抓取/长程操作/灵巧手"
+skills = []
+
+[[position]]
+domain = "具身智能"
+name = "机器人运动控制算法工程师"
+note = "RL 策略 × MPC · 动力学仿真/Sim2Real 校准（50-80K/月，薪数未标按 12 薪折算）"
+skills = ["python", "cpp", "kinematics", "ro-dyn", "ro-control", "mpc", "rl-robot", "rl-ppo", "sac", "mujoco", "isaac", "cuda", "sim2real", "domain-rand", "manipulation", "mobile-robots", "humanoid", "ros2", "rt-loop"]
+salary_min = 60
+salary_max = 96
+
+[[position]]
+domain = "具身智能"
+name = "运动控制算法工程师（灵巧手）"
+note = "灵巧手正逆运动学 · 力位混合控制 · 传感状态估计"
+skills = ["dexterous", "kinematics", "ro-kin", "ro-dyn", "ro-control", "contact-mech", "tactile", "sensors", "ad-filter", "manipulation"]
+salary_min = 75
+salary_max = 75
+
+[[position]]
+domain = "具身智能"
+name = "运动控制算法研发工程师"
+note = "人形步态 RL 训练平台 · 仿真真机（25-50K/月，薪数未标按 12 薪折算）"
+skills = ["humanoid", "zmp", "mobile-robots", "rl-robot", "rl-ppo", "dqn", "sim2real", "mujoco", "isaac"]
+salary_min = 30
+salary_max = 60
+
+[[position]]
+domain = "具身智能"
+name = "运动控制算法工程师（规控）"
+note = "机械臂/四足整机规控 · 轨迹规划与伺服控制全链路"
+skills = ["cpp", "python", "kinematics", "ro-kin", "ro-dyn", "sysid", "path-planning", "motion-control", "contact-mech", "zmp", "mobile-robots", "manipulation", "gazebo", "isaac", "ros2", "ethercat", "rt-loop", "dyn-lib", "ad-filter", "mpc", "il", "rl-robot"]
+salary_min = 28
+salary_max = 56
+
+[[position]]
+domain = "具身智能"
+name = "机器人感知算法工程师"
+note = "6D 位姿/场景理解"
+skills = []
+
+[[position]]
+domain = "具身智能"
+name = "机器人数据工程师"
+note = "遥操作采集/仿真合成数据"
+skills = []
+
+[[position]]
+domain = "具身智能"
+name = "机器人系统工程师"
+note = "ROS2/实时部署与集成"
+skills = []
+
+[[position]]
+domain = "AI Agent"
+name = "Agent 应用开发工程师"
+note = "Agent 框架与工作流编排"
+skills = []
+
+[[position]]
+domain = "AI Agent"
+name = "Agent 平台工程师"
+note = "多智能体平台与基建"
+skills = []
+
+[[position]]
+domain = "AI Agent"
+name = "工具协议工程师"
+note = "MCP/A2A/接口集成"
+skills = []
+
+[[position]]
+domain = "AI Agent"
+name = "Agent 评测工程师"
+note = "评测集/可观测/安全护栏"
+skills = []
+
+[[position]]
+domain = "AI Agent"
+name = "AI Agent 研发工程师"
+note = "业务问题定义与归因 · Agent 架构设计与核心闭环工程 · 评测与观测体系 · 性能成本与稳定性治理（45-60K/月 ×16薪）"
+skills = ["python", "prompt-eng", "ctx-window", "func-call", "react", "planning", "reflection", "memory", "rag", "embedding", "vecdb", "rerank", "agent-framework", "multi-agent", "mcp", "agent-skills", "hallucination", "agent-safety", "observability", "agent-eval", "llm-eval", "agentops", "cost-ctrl", "vllm", "infer-kv", "ai-coding", "sft", "dpo", "rlhf", "distill"]
+salary_min = 72
+salary_max = 96
+
+[[position]]
+domain = "工具平台"
+name = "工具链开发工程师"
+note = "训练/推理工具链与框架库"
+skills = []
+
+[[position]]
+domain = "工具平台"
+name = "仿真平台开发工程师"
+note = "物理仿真器与数字孪生"
+skills = []
+
+[[position]]
+domain = "工具平台"
+name = "高性能计算工程师"
+note = "CUDA/Triton/编译优化"
+skills = []
+
+[[position]]
+domain = "工具平台"
+name = "平台基建工程师"
+note = "K8s/存储/CI 与研发效能"
+skills = []

@@ -1,0 +1,102 @@
+# 站点配置 —— 《一个具身智能算法工程师的觉悟》
+# 由 AI Agent 维护：修改本文件后用 `hugo` 验证构建（详见 AGENTS.md）
+
+baseURL = "https://linksdl.github.io/onepage-ai-agent/"
+defaultContentLanguage = "zh-cn"
+title = "一个具身智能算法工程师的觉悟"
+theme = "skillpath"
+hasCJKLanguage = true            # 中文摘要/字数统计
+enableEmoji = true
+paginate = 12
+summaryLength = 60
+
+# 分类体系（对 Agent 维护至关重要，front matter 命名必须一致）：
+#   categories = 领域（机器学习/大模型/AI Agent/自动驾驶/具身智能）
+#   levels     = 等级（基础/进阶/高阶/资深）
+#   topics     = 专题（前沿研究/工程优化/行业跟踪/面试题库）
+#   tags       = 具体技能点（PyTorch、VLA、RLHF…）及内容形式（综述/论文解读…）
+#   series     = 学习系列（同一学习路径下的文章）
+[taxonomies]
+  category = "categories"
+  tag = "tags"
+  level = "levels"
+  topic = "topics"
+  series = "series"
+
+[permalinks]
+  posts = "/posts/:filename/"
+
+[menus]
+  [[menus.main]]
+    name = "首页"
+    pageRef = "/"
+    weight = 10
+  [[menus.main]]
+    name = "技能"
+    pageRef = "/skills"
+    weight = 20
+  [[menus.main]]
+    name = "图谱"
+    pageRef = "/graph"
+    weight = 25
+  [[menus.main]]
+    name = "研究"
+    pageRef = "/research"
+    weight = 30
+  [[menus.main]]
+    name = "论文"
+    pageRef = "/papers"
+    weight = 32
+  [[menus.main]]
+    name = "资源"
+    pageRef = "/resources"
+    weight = 34
+  [[menus.main]]
+    name = "博客"
+    pageRef = "/posts"
+    weight = 40
+  [[menus.main]]
+    name = "面试"
+    pageRef = "/interview"
+    weight = 45
+  [[menus.main]]
+    name = "岗位"
+    pageRef = "/positions"
+    weight = 46
+  [[menus.main]]
+    name = "关于"
+    pageRef = "/about"
+    weight = 50
+
+[markup]
+  [markup.highlight]
+    noClasses = false          # 用 class 输出 Chroma，由主题 CSS 控制配色
+    lineNos = false
+    tabWidth = 2
+  [markup.goldmark]
+    [markup.goldmark.parser]
+      wrapStandAloneImageWithinParagraph = false
+      [markup.goldmark.parser.attribute]
+        block = true           # 支持代码块/图片 {…} 属性
+    [markup.goldmark.renderer]
+      unsafe = false
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+
+[params]
+  subtitle = "从入门到资深：技能不断进阶精进之路"
+  description = "一个具身智能算法工程师的学习进阶博客，覆盖人工智能、大小模型、AI Agent、自动驾驶、具身智能、物理 AI、工具平台、算法基础 八大领域，按 入门/基础/进阶/高阶/资深 五级技能点逐点亮亮。"
+  author = "linksdl"
+  # 未来链接：全 Agent 运营的招聘 App（占位，上线后替换）
+  recruitApp = { name = "Agent 招聘 App（建设中）", url = "https://example.com/" }
+  # GitHub 仓库（外网推送时替换 linksdl；页头 Star 按钮与文章反馈模块共用此链接）
+  github = "https://github.com/linksdl/onepage-ai-agent"
+  # 赞助链接（留空 = 页头不显示赞助按钮）
+  sponsorUrl = ""
+  # 文章反馈模块：GitHub issue 模板文件名（仓库 .github/ISSUE_TEMPLATE/ 下，上线后创建；
+  # 模板缺失时 GitHub 自动回退普通新建 issue 表单，占位期链接不 404）
+  [params.feedback]
+    bugTemplate = "bug_report.md"
+    suggestionTemplate = "improvement.md"
+    paperTemplate = "paper_recommend.md"

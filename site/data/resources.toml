@@ -1,0 +1,1648 @@
+# 外部资源导航 —— 本文件由 scripts/sync.py 从 sources/resources.md 生成
+# 【勿手改】增删资源请改 sources/resources.md，然后：python3 scripts/sync.py
+# 结构：[[resource]] id/name/type/link/note + [[resource.skill]]（id/name/level/
+#   domain/color 可省 = 关联技能点预计算，直达 /skills 技能墙锚点）
+# 维护铁律：链接一律最原始一手出处，没有就填 —，不编造；
+#   论文类不在此表维护（走 sources/papers.md，页面「论文」组聚合 papers.toml）
+# 渲染：/resources 资源导航页（按类型分组 + 论文组联动 /papers）
+
+
+[[resource]]
+id = "pytorch-docs"
+name = "PyTorch 官方文档"
+type = "文档"
+link = "https://pytorch.org/docs/stable/"
+note = "深度学习框架一手文档：API、教程、性能调优"
+[[resource.skill]]
+id = "pytorch"
+name = "PyTorch"
+level = "进阶"
+domain = "工具平台"
+color = "#facc15"
+
+
+[[resource]]
+id = "hf-hub"
+name = "Hugging Face"
+type = "文档"
+link = "https://huggingface.co/"
+note = "模型 / 数据集 / Space 生态门户，多模态与具身模型集散地"
+[[resource.skill]]
+id = "hf-stack"
+name = "HuggingFace"
+level = "进阶"
+domain = "工具平台"
+color = "#facc15"
+
+
+[[resource]]
+id = "transformers"
+name = "Transformers 库"
+type = "开源项目"
+link = "https://github.com/huggingface/transformers"
+note = "HF 神经网络库官方仓：预训练模型事实标准"
+[[resource.skill]]
+id = "hf-stack"
+name = "HuggingFace"
+level = "进阶"
+domain = "工具平台"
+color = "#facc15"
+
+
+[[resource]]
+id = "ros2-docs"
+name = "ROS 2 文档"
+type = "文档"
+link = "https://docs.ros.org/"
+note = "机器人操作系统一手文档：节点 / 话题 / 导航栈"
+[[resource.skill]]
+id = "ros2"
+name = "ROS2"
+level = "基础"
+domain = "具身智能"
+color = "#00ff9d"
+
+
+[[resource]]
+id = "mujoco"
+name = "MuJoCo"
+type = "开源项目"
+link = "https://github.com/google-deepmind/mujoco"
+note = "DeepMind 物理仿真引擎，具身智能标准训练环境"
+[[resource.skill]]
+id = "mujoco"
+name = "MuJoCo"
+level = "基础"
+domain = "工具平台"
+color = "#facc15"
+
+
+[[resource]]
+id = "isaac-lab"
+name = "Isaac Lab"
+type = "开源项目"
+link = "https://github.com/isaac-sim/IsaacLab"
+note = "NVIDIA 基于 Isaac Sim 的机器人学习框架（RL / IL / 多传感器）"
+[[resource.skill]]
+id = "isaac"
+name = "Isaac Sim/Gym"
+level = "进阶"
+domain = "工具平台"
+color = "#facc15"
+
+
+[[resource]]
+id = "groot"
+name = "NVIDIA Isaac GR00T"
+type = "开源项目"
+link = "https://github.com/NVIDIA/Isaac-GR00T"
+note = "NVIDIA 人形机器人基础模型（GR00T N 系列）开源仓"
+[[resource.skill]]
+id = "humanoid"
+name = "人形机器人（GR00T 基座与数据管线）"
+level = "高阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+
+[[resource]]
+id = "cosmos"
+name = "NVIDIA Cosmos"
+type = "开源项目"
+link = "https://github.com/nvidia-cosmos"
+note = "物理 AI 世界基座模型官方组织仓（Tokenizer / Predict 等）"
+[[resource.skill]]
+id = "cosmos"
+name = "NVIDIA Cosmos"
+level = "高阶"
+domain = "物理 AI"
+color = "#c084fc"
+
+
+[[resource]]
+id = "lerobot"
+name = "LeRobot"
+type = "开源项目"
+link = "https://github.com/huggingface/lerobot"
+note = "HF 具身智能库：VLA 训练 / 数据集 / 真机示例"
+[[resource.skill]]
+id = "lerobot"
+name = "LeRobot；观测-动作交错格式（Cosmos Framework 适配）"
+level = "高阶"
+domain = "工具平台"
+color = "#facc15"
+
+
+[[resource]]
+id = "openx"
+name = "Open X-Embodiment"
+type = "开源项目"
+link = "https://github.com/google-deepmind/open_x_embodiment"
+note = "21 机构 22 种本体的机器人数据集体开源项目"
+[[resource.skill]]
+id = "cross-embod"
+name = "跨本体数据混训；开放视频→人类行为→机器人交互渐进课程"
+level = "高阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+
+[[resource]]
+id = "vllm"
+name = "vLLM"
+type = "开源项目"
+link = "https://github.com/vllm-project/vllm"
+note = "PagedAttention 高吞吐 LLM 推理引擎"
+[[resource.skill]]
+id = "vllm"
+name = "vLLM；vLLM-Omni 多模态生成推理"
+level = "高阶"
+domain = "大小模型"
+color = "#a78bfa"
+
+
+[[resource]]
+id = "mamba"
+name = "Mamba (S6)"
+type = "开源项目"
+link = "https://github.com/state-spaces/mamba"
+note = "选择性状态空间模型官方实现（线性注意力家族）"
+[[resource.skill]]
+id = "mamba"
+name = "Mamba 与 SSM；世界模型长序列 SWA+DSWA+GLA 分层时序记忆"
+level = "高阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+
+[[resource]]
+id = "genesis"
+name = "Genesis"
+type = "开源项目"
+link = "https://github.com/Genesis-Embodied-AI/Genesis"
+note = "生成式物理仿真平台：可微仿真 + 生成式场景"
+[[resource.skill]]
+id = "genesis"
+name = "Genesis；世界模型替代显式物理引擎（Cosmos3-H-Dreams 类生成式仿真）"
+level = "进阶"
+domain = "工具平台"
+color = "#facc15"
+
+
+[[resource]]
+id = "alphaxiv"
+name = "alphaXiv"
+type = "学术"
+link = "https://www.alphaxiv.org/"
+note = "arXiv 论文聚合与讨论（本站论文采集信息源之一）"
+
+[[resource]]
+id = "jiqizhixin"
+name = "机器之心"
+type = "社区"
+link = "https://www.jiqizhixin.com/"
+note = "AI 技术媒体：论文快讯与产业动态（中文）"
+
+[[resource]]
+id = "autodriving-heart"
+name = "自动驾驶之心"
+type = "课程"
+link = "https://www.zdjszx.com/"
+note = "自动驾驶 / 具身智能技术社区与课程平台（公众号生态），技能库部分技术点来源"
+
+[[resource]]
+id = "shenlan-academy"
+name = "深蓝学院"
+type = "课程"
+link = "https://www.shenlanxueyuan.com/"
+note = "机器人 / 自动驾驶在线课程学院，技能库部分技术点来源"
+
+[[resource]]
+id = "ml-survey"
+name = "机器学习综述"
+type = "专栏"
+link = "https://tingdeliu.github.io/Machine-Learning-Survey/"
+note = "研究系列 · 人工智能：机器学习基础体系综述"
+[[resource.skill]]
+id = "knn"
+name = "K 近邻"
+level = "基础"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "naive-bayes"
+name = "朴素贝叶斯"
+level = "基础"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "hmm"
+name = "隐马尔可夫模型"
+level = "基础"
+domain = "人工智能"
+color = "#38bdf8"
+
+
+[[resource]]
+id = "dl-survey"
+name = "深度学习综述"
+type = "专栏"
+link = "https://tingdeliu.github.io/Deep-Learning-Survey/"
+note = "研究系列 · 人工智能：深度学习体系综述"
+[[resource.skill]]
+id = "activation"
+name = "激活函数"
+level = "入门"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "loss-func"
+name = "损失函数"
+level = "基础"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "dl-opt"
+name = "深度学习优化"
+level = "进阶"
+domain = "算法基础"
+color = "#60a5fa"
+
+
+[[resource]]
+id = "rl-survey"
+name = "强化学习综述"
+type = "专栏"
+link = "https://tingdeliu.github.io/Reinforcement-Learning-Survey/"
+note = "研究系列 · 人工智能：强化学习综述"
+[[resource.skill]]
+id = "sparse-reward"
+name = "稀疏奖励与内在激励"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "diffusion-rl"
+name = "扩散策略 RL 微调"
+level = "高阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+[[resource.skill]]
+id = "vla-rl"
+name = "VLA 在线 RL 后训练"
+level = "高阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+
+[[resource]]
+id = "llm-survey"
+name = "LLM综述"
+type = "专栏"
+link = "https://tingdeliu.github.io/LLM-Training-Survey/"
+note = "研究系列 · 大小模型：LLM 训练综述"
+[[resource.skill]]
+id = "llm"
+name = "LLM"
+level = "进阶"
+domain = "大小模型"
+color = "#a78bfa"
+
+
+[[resource]]
+id = "vlm-survey"
+name = "VLM综述"
+type = "专栏"
+link = "https://tingdeliu.github.io/VLM-Survey/"
+note = "研究系列 · 大小模型：VLM 综述"
+[[resource.skill]]
+id = "vlm"
+name = "VLM"
+level = "进阶"
+domain = "大小模型"
+color = "#a78bfa"
+
+
+[[resource]]
+id = "vla-survey"
+name = "VLA综述"
+type = "专栏"
+link = "https://tingdeliu.github.io/VLA-Survey/"
+note = "研究系列 · 具身大脑：VLA 综述"
+[[resource.skill]]
+id = "vla"
+name = "VLA"
+level = "进阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+
+[[resource]]
+id = "vla-papers"
+name = "VLA论文精读"
+type = "专栏"
+link = "https://tingdeliu.github.io/VLA-Papers/"
+note = "研究系列 · 具身大脑：VLA 论文精读"
+[[resource.skill]]
+id = "vla"
+name = "VLA"
+level = "进阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+
+[[resource]]
+id = "vln-survey"
+name = "VLN综述"
+type = "专栏"
+link = "https://tingdeliu.github.io/VLN-Survey/"
+note = "研究系列 · 具身导航：VLN 综述"
+[[resource.skill]]
+id = "vln"
+name = "VLN"
+level = "高阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+
+[[resource]]
+id = "vln-papers"
+name = "VLN论文精读：指令跟随篇"
+type = "专栏"
+link = "https://tingdeliu.github.io/VLN-Papers/"
+note = "研究系列 · 具身导航：指令跟随论文精读"
+[[resource.skill]]
+id = "vln"
+name = "VLN"
+level = "高阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+
+[[resource]]
+id = "vln-papers-extended"
+name = "VLN论文精读：目标导航"
+type = "专栏"
+link = "https://tingdeliu.github.io/VLN-Papers-Extended/"
+note = "研究系列 · 具身导航：目标导航论文精读"
+[[resource.skill]]
+id = "vln"
+name = "VLN"
+level = "高阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+
+[[resource]]
+id = "vln-papers-outdoor"
+name = "VLN论文精读：户外导航"
+type = "专栏"
+link = "https://tingdeliu.github.io/VLN-Papers-Outdoor/"
+note = "研究系列 · 具身导航：户外导航论文精读"
+[[resource.skill]]
+id = "vln"
+name = "VLN"
+level = "高阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+
+[[resource]]
+id = "agentic-nav-papers"
+name = "VLN论文精读：Agent导航"
+type = "专栏"
+link = "https://tingdeliu.github.io/Agentic-Navigation-Papers/"
+note = "研究系列 · 具身导航：Agentic 导航论文精读"
+[[resource.skill]]
+id = "vln"
+name = "VLN"
+level = "高阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+
+[[resource]]
+id = "robot-nav-survey"
+name = "传统导航综述"
+type = "专栏"
+link = "https://tingdeliu.github.io/Robot-Navigation-Survey/"
+note = "研究系列 · 具身导航：经典机器人导航综述"
+[[resource.skill]]
+id = "slam"
+name = "SLAM"
+level = "进阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+[[resource.skill]]
+id = "path-planning"
+name = "路径规划"
+level = "基础"
+domain = "自动驾驶"
+color = "#ff9f43"
+
+
+[[resource]]
+id = "embodied-agent-survey"
+name = "Embodied Agent综述"
+type = "专栏"
+link = "https://tingdeliu.github.io/Embodied-Agent-Harness-Survey/"
+note = "研究系列 · 具身Agent：Embodied Agent 综述"
+[[resource.skill]]
+id = "harness"
+name = "Agent Harness 工程"
+level = "进阶"
+domain = "AI Agent"
+color = "#f472b6"
+
+[[resource.skill]]
+id = "ipc"
+name = "进程间通信"
+level = "基础"
+domain = "具身智能"
+color = "#00ff9d"
+
+[[resource.skill]]
+id = "fault-tolerance"
+name = "容错与故障恢复"
+level = "进阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+
+[[resource]]
+id = "embodied-agent-papers"
+name = "Embodied Agent论文精读"
+type = "专栏"
+link = "https://tingdeliu.github.io/Embodied-Agent-Papers/"
+note = "研究系列 · 具身Agent：论文精读"
+[[resource.skill]]
+id = "harness"
+name = "Agent Harness 工程"
+level = "进阶"
+domain = "AI Agent"
+color = "#f472b6"
+
+
+[[resource]]
+id = "spatial-survey"
+name = "空间智能综述"
+type = "专栏"
+link = "https://tingdeliu.github.io/Spatial-Intelligence-Survey/"
+note = "研究系列 · 物理AI：空间智能综述"
+[[resource.skill]]
+id = "spatial-reason"
+name = "空间推理"
+level = "高阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+[[resource.skill]]
+id = "ff-3d"
+name = "前馈几何基础模型"
+level = "高阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+[[resource.skill]]
+id = "3d-gen"
+name = "三维生成与单图重建"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "3d-llm"
+name = "三维场景语言模型"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+
+[[resource]]
+id = "spatial-papers"
+name = "空间智能论文精读"
+type = "专栏"
+link = "https://tingdeliu.github.io/Spatial-Intelligence-Papers/"
+note = "研究系列 · 物理AI：空间智能论文精读"
+[[resource.skill]]
+id = "ff-3d"
+name = "前馈几何基础模型"
+level = "高阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+[[resource.skill]]
+id = "3d-gen"
+name = "三维生成与单图重建"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "3d-llm"
+name = "三维场景语言模型"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+
+[[resource]]
+id = "world-models-survey"
+name = "世界模型"
+type = "专栏"
+link = "https://tingdeliu.github.io/World-Models-Survey/"
+note = "研究系列 · 物理AI：世界模型综述"
+[[resource.skill]]
+id = "world-model"
+name = "世界模型；视频世界模型扩散式/自回归两条路线"
+level = "高阶"
+domain = "自动驾驶"
+color = "#ff9f43"
+
+
+[[resource]]
+id = "ai-agent-survey"
+name = "AI Agent综述"
+type = "专栏"
+link = "https://tingdeliu.github.io/AI-Agent-Survey/"
+note = "研究系列 · AI Agent：AI Agent 综述"
+[[resource.skill]]
+id = "react"
+name = "ReAct"
+level = "基础"
+domain = "AI Agent"
+color = "#f472b6"
+
+[[resource.skill]]
+id = "code-as-action"
+name = "代码即行动"
+level = "进阶"
+domain = "AI Agent"
+color = "#f472b6"
+
+[[resource.skill]]
+id = "agent-framework"
+name = "Agent 框架工程"
+level = "进阶"
+domain = "AI Agent"
+color = "#f472b6"
+
+
+[[resource]]
+id = "harness-engineering"
+name = "Harness Engineering"
+type = "专栏"
+link = "https://tingdeliu.github.io/Harness-Engineering/"
+note = "研究系列 · AI Agent：Harness 工程指南"
+[[resource.skill]]
+id = "harness"
+name = "Agent Harness 工程"
+level = "进阶"
+domain = "AI Agent"
+color = "#f472b6"
+
+
+[[resource]]
+id = "ad-datasets"
+name = "自动驾驶数据集"
+type = "专栏"
+note = "研究系列 · 数据基石：自动驾驶数据集（占位，待补一手链接）"
+
+[[resource]]
+id = "embodied-datasets"
+name = "具身智能数据集"
+type = "专栏"
+note = "研究系列 · 数据基石：具身智能数据集（占位，待补一手链接）"
+[[resource.skill]]
+id = "embodied-data"
+name = "具身数据体系"
+level = "资深"
+domain = "具身智能"
+color = "#00ff9d"
+
+
+[[resource]]
+id = "embodied-benchmark"
+name = "具身Benchmark"
+type = "专栏"
+note = "研究系列 · 工程实践：具身 Benchmark（占位，待补一手链接）"
+
+[[resource]]
+id = "ad-benchmark"
+name = "自动驾驶Benchmark"
+type = "专栏"
+note = "研究系列 · 工程实践：自动驾驶 Benchmark（占位，待补一手链接）"
+
+[[resource]]
+id = "ros2-survey"
+name = "ROS/ROS2核心架构指南"
+type = "专栏"
+link = "https://tingdeliu.github.io/ROS2-Survey/"
+note = "研究系列 · 工程实践：ROS2 架构指南"
+[[resource.skill]]
+id = "ros2"
+name = "ROS2"
+level = "基础"
+domain = "具身智能"
+color = "#00ff9d"
+
+
+[[resource]]
+id = "python-eng-survey"
+name = "Python工程实践指南"
+type = "专栏"
+link = "https://tingdeliu.github.io/Python-Engineering-Survey/"
+note = "研究系列 · 工程实践：Python 工程指南"
+[[resource.skill]]
+id = "python"
+name = "Python"
+level = "基础"
+domain = "工具平台"
+color = "#facc15"
+
+
+[[resource]]
+id = "d2l"
+name = "动手学深度学习"
+type = "课程"
+link = "https://d2l.ai"
+note = "李沐等编著免费开源教材，Transformer 完整章节与 PyTorch 实现（中文版 zh.d2l.ai）"
+[[resource.skill]]
+id = "transformer"
+name = "Transformer"
+level = "基础"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "dl-cnn"
+name = "卷积神经网络"
+level = "基础"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "dl-rnn"
+name = "循环神经网络"
+level = "基础"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "dl-train"
+name = "训练范式"
+level = "基础"
+domain = "人工智能"
+color = "#38bdf8"
+
+
+[[resource]]
+id = "cs224n"
+name = "Stanford CS224N"
+type = "课程"
+link = "https://web.stanford.edu/class/cs224n/"
+note = "NLP 深度学习课程，涵盖 Transformer 原理与应用"
+[[resource.skill]]
+id = "transformer"
+name = "Transformer"
+level = "基础"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "tokenization"
+name = "分词与词表"
+level = "基础"
+domain = "大小模型"
+color = "#a78bfa"
+
+
+[[resource]]
+id = "cs25"
+name = "Stanford CS25"
+type = "课程"
+link = "https://web.stanford.edu/class/cs25/"
+note = "Transformers United：Transformer 各领域应用专题课"
+[[resource.skill]]
+id = "transformer"
+name = "Transformer"
+level = "基础"
+domain = "人工智能"
+color = "#38bdf8"
+
+
+[[resource]]
+id = "karpathy-z2h"
+name = "Neural Networks: Zero to Hero"
+type = "视频"
+link = "https://karpathy.ai/zero-to-hero.html"
+note = "Karpathy YouTube 系列，从零实现 GPT/nanoGPT"
+[[resource.skill]]
+id = "transformer"
+name = "Transformer"
+level = "基础"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "pytorch"
+name = "PyTorch"
+level = "进阶"
+domain = "工具平台"
+color = "#facc15"
+
+
+[[resource]]
+id = "b3-gpt"
+name = "3Blue1Brown"
+type = "视频"
+link = "https://www.3blue1brown.com"
+note = "神经网络 / GPT 可视化视频系列（But what is a GPT?）"
+[[resource.skill]]
+id = "transformer"
+name = "Transformer"
+level = "基础"
+domain = "人工智能"
+color = "#38bdf8"
+
+
+[[resource]]
+id = "illustrated-transformer"
+name = "The Illustrated Transformer"
+type = "博客"
+link = "https://jalammar.github.io/illustrated-transformer/"
+note = "Jay Alammar 图文可视化讲解，入门必读"
+[[resource.skill]]
+id = "transformer"
+name = "Transformer"
+level = "基础"
+domain = "人工智能"
+color = "#38bdf8"
+
+
+[[resource]]
+id = "illustrated-gpt2"
+name = "The Illustrated GPT-2"
+type = "博客"
+link = "https://jalammar.github.io/illustrated-gpt2/"
+note = "自回归 Transformer 可视化解读"
+[[resource.skill]]
+id = "transformer"
+name = "Transformer"
+level = "基础"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "lm-objective"
+name = "语言模型训练目标"
+level = "基础"
+domain = "大小模型"
+color = "#a78bfa"
+
+
+[[resource]]
+id = "lilian-attention"
+name = "Attention? Attention!"
+type = "博客"
+link = "https://lilianweng.github.io/posts/2018-06-24-attention/"
+note = "Lilian Weng 系统梳理 Attention 机制发展历史"
+[[resource.skill]]
+id = "tf-attention"
+name = "Attention"
+level = "基础"
+domain = "人工智能"
+color = "#38bdf8"
+
+
+[[resource]]
+id = "annotated-transformer"
+name = "The Annotated Transformer"
+type = "博客"
+link = "http://nlp.seas.harvard.edu/annotated-transformer/"
+note = "Harvard NLP 逐行注释的 Transformer PyTorch 实现"
+[[resource.skill]]
+id = "transformer"
+name = "Transformer"
+level = "基础"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "pytorch"
+name = "PyTorch"
+level = "进阶"
+domain = "工具平台"
+color = "#facc15"
+
+
+[[resource]]
+id = "deeplearningbook"
+name = "Deep Learning"
+type = "学术"
+link = "https://www.deeplearningbook.org"
+note = "Goodfellow 深度学习经典教材官方页"
+[[resource.skill]]
+id = "dl-cnn"
+name = "卷积神经网络"
+level = "基础"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "dl-rnn"
+name = "循环神经网络"
+level = "基础"
+domain = "人工智能"
+color = "#38bdf8"
+
+
+[[resource]]
+id = "arxiv"
+name = "arXiv"
+type = "学术"
+link = "https://arxiv.org"
+note = "预印本库（cs.CL / cs.LG / cs.CV 论文一手来源）"
+
+[[resource]]
+id = "semanticscholar"
+name = "Semantic Scholar"
+type = "学术"
+link = "https://www.semanticscholar.org"
+note = "AI 驱动学术搜索与引用网络分析"
+
+[[resource]]
+id = "pwc"
+name = "Papers with Code"
+type = "社区"
+link = "https://paperswithcode.com"
+note = "论文 + 代码 + 基准排行榜"
+
+[[resource]]
+id = "hf-daily-papers"
+name = "HF Daily Papers"
+type = "社区"
+link = "https://huggingface.co/papers"
+note = "社区投票每日热门论文精选"
+
+[[resource]]
+id = "nanogpt"
+name = "nanoGPT"
+type = "开源项目"
+link = "https://github.com/karpathy/nanoGPT"
+note = "~300 行完整 GPT 训练与推理，最佳入门实现"
+[[resource.skill]]
+id = "transformer"
+name = "Transformer"
+level = "基础"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "pytorch"
+name = "PyTorch"
+level = "进阶"
+domain = "工具平台"
+color = "#facc15"
+
+
+[[resource]]
+id = "minbpe"
+name = "minbpe"
+type = "开源项目"
+link = "https://github.com/karpathy/minbpe"
+note = "BPE tokenizer 最小实现"
+[[resource.skill]]
+id = "tokenization"
+name = "分词与词表"
+level = "基础"
+domain = "大小模型"
+color = "#a78bfa"
+
+
+[[resource]]
+id = "bertviz"
+name = "BertViz"
+type = "开源项目"
+link = "https://github.com/jessevig/bertviz"
+note = "Attention 交互可视化（Head / Model / Neuron View）"
+[[resource.skill]]
+id = "tf-attention"
+name = "Attention"
+level = "基础"
+domain = "人工智能"
+color = "#38bdf8"
+
+
+[[resource]]
+id = "transformerlens"
+name = "TransformerLens"
+type = "开源项目"
+link = "https://github.com/TransformerLensOrg/TransformerLens"
+note = "Transformer 机械化可解释性分析框架"
+[[resource.skill]]
+id = "tf-attention"
+name = "Attention"
+level = "基础"
+domain = "人工智能"
+color = "#38bdf8"
+
+
+[[resource]]
+id = "xformers"
+name = "xformers"
+type = "开源项目"
+link = "https://github.com/facebookresearch/xformers"
+note = "Meta 高效注意力组件库（FlashAttention 集成）"
+[[resource.skill]]
+id = "tf-attention"
+name = "Attention"
+level = "基础"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "triton"
+name = "Triton；硬件感知算子"
+level = "高阶"
+domain = "工具平台"
+color = "#facc15"
+
+
+[[resource]]
+id = "llama-cpp"
+name = "llama.cpp"
+type = "开源项目"
+link = "https://github.com/ggerganov/llama.cpp"
+note = "CPU/边缘友好 LLM 推理，GGUF 多精度量化"
+[[resource.skill]]
+id = "quant"
+name = "模型量化；BF16→FP8 显存梯度（Cosmos3-Nano 58→44GiB）"
+level = "高阶"
+domain = "大小模型"
+color = "#a78bfa"
+
+[[resource.skill]]
+id = "edge-infer"
+name = "端侧推理框架"
+level = "进阶"
+domain = "大小模型"
+color = "#a78bfa"
+
+
+[[resource]]
+id = "apollo"
+name = "Apollo"
+type = "文档"
+link = "https://apollo.baidu.com"
+note = "百度全栈自动驾驶开源平台官方教程（安装到模块开发）"
+[[resource.skill]]
+id = "e2e-ad"
+name = "端到端自动驾驶"
+level = "高阶"
+domain = "自动驾驶"
+color = "#ff9f43"
+
+[[resource.skill]]
+id = "path-planning"
+name = "路径规划"
+level = "基础"
+domain = "自动驾驶"
+color = "#ff9f43"
+
+[[resource.skill]]
+id = "ad-control"
+name = "控制理论（车辆）"
+level = "基础"
+domain = "自动驾驶"
+color = "#ff9f43"
+
+
+[[resource]]
+id = "autoware"
+name = "Autoware"
+type = "文档"
+link = "https://autoware.org"
+note = "Tier IV 主导开源自动驾驶框架，ROS2 生态学术友好"
+[[resource.skill]]
+id = "ad-overview"
+name = "自动驾驶概述"
+level = "基础"
+domain = "自动驾驶"
+color = "#ff9f43"
+
+[[resource.skill]]
+id = "ros2"
+name = "ROS2"
+level = "基础"
+domain = "具身智能"
+color = "#00ff9d"
+
+
+[[resource]]
+id = "openpilot"
+name = "openpilot"
+type = "开源项目"
+link = "https://github.com/commaai/openpilot"
+note = "Comma.ai 开源 L2 驾驶辅助，端到端工程实现参考"
+[[resource.skill]]
+id = "e2e-ad"
+name = "端到端自动驾驶"
+level = "高阶"
+domain = "自动驾驶"
+color = "#ff9f43"
+
+
+[[resource]]
+id = "carla-res"
+name = "CARLA"
+type = "开源项目"
+link = "https://carla.org"
+note = "开源自动驾驶仿真平台（Unreal Engine，CARLA Leaderboard 评估）"
+[[resource.skill]]
+id = "carla"
+name = "CARLA"
+level = "进阶"
+domain = "工具平台"
+color = "#facc15"
+
+[[resource.skill]]
+id = "e2e-ad"
+name = "端到端自动驾驶"
+level = "高阶"
+domain = "自动驾驶"
+color = "#ff9f43"
+
+
+[[resource]]
+id = "mit-sdcs"
+name = "MIT 6.S094"
+type = "课程"
+link = "https://selfdrivingcars.mit.edu"
+note = "Lex Fridman 深度学习与自动驾驶公开课"
+[[resource.skill]]
+id = "ad-overview"
+name = "自动驾驶概述"
+level = "基础"
+domain = "自动驾驶"
+color = "#ff9f43"
+
+
+[[skill_resource]]
+id = "3d-gen"
+[[skill_resource.res]]
+name = "空间智能综述"
+type = "专栏"
+link = "https://tingdeliu.github.io/Spatial-Intelligence-Survey/"
+[[skill_resource.res]]
+name = "空间智能论文精读"
+type = "专栏"
+link = "https://tingdeliu.github.io/Spatial-Intelligence-Papers/"
+
+[[skill_resource]]
+id = "3d-llm"
+[[skill_resource.res]]
+name = "空间智能综述"
+type = "专栏"
+link = "https://tingdeliu.github.io/Spatial-Intelligence-Survey/"
+[[skill_resource.res]]
+name = "空间智能论文精读"
+type = "专栏"
+link = "https://tingdeliu.github.io/Spatial-Intelligence-Papers/"
+
+[[skill_resource]]
+id = "activation"
+[[skill_resource.res]]
+name = "深度学习综述"
+type = "专栏"
+link = "https://tingdeliu.github.io/Deep-Learning-Survey/"
+
+[[skill_resource]]
+id = "ad-control"
+[[skill_resource.res]]
+name = "Apollo"
+type = "文档"
+link = "https://apollo.baidu.com"
+
+[[skill_resource]]
+id = "ad-overview"
+[[skill_resource.res]]
+name = "Autoware"
+type = "文档"
+link = "https://autoware.org"
+[[skill_resource.res]]
+name = "MIT 6.S094"
+type = "课程"
+link = "https://selfdrivingcars.mit.edu"
+
+[[skill_resource]]
+id = "agent-framework"
+[[skill_resource.res]]
+name = "AI Agent综述"
+type = "专栏"
+link = "https://tingdeliu.github.io/AI-Agent-Survey/"
+
+[[skill_resource]]
+id = "agent-skills"
+paper = ["Voyager"]
+
+[[skill_resource]]
+id = "carla"
+[[skill_resource.res]]
+name = "CARLA"
+type = "开源项目"
+link = "https://carla.org"
+
+[[skill_resource]]
+id = "code-as-action"
+paper = ["Voyager"]
+[[skill_resource.res]]
+name = "AI Agent综述"
+type = "专栏"
+link = "https://tingdeliu.github.io/AI-Agent-Survey/"
+
+[[skill_resource]]
+id = "cosmos"
+[[skill_resource.res]]
+name = "NVIDIA Cosmos"
+type = "开源项目"
+link = "https://github.com/nvidia-cosmos"
+
+[[skill_resource]]
+id = "cross-embod"
+[[skill_resource.res]]
+name = "Open X-Embodiment"
+type = "开源项目"
+link = "https://github.com/google-deepmind/open_x_embodiment"
+
+[[skill_resource]]
+id = "depth-est"
+paper = ["VGGT"]
+
+[[skill_resource]]
+id = "diffusion-rl"
+[[skill_resource.res]]
+name = "强化学习综述"
+type = "专栏"
+link = "https://tingdeliu.github.io/Reinforcement-Learning-Survey/"
+
+[[skill_resource]]
+id = "distill"
+paper = ["OmniBrain-0"]
+
+[[skill_resource]]
+id = "dl-cnn"
+[[skill_resource.res]]
+name = "动手学深度学习"
+type = "课程"
+link = "https://d2l.ai"
+[[skill_resource.res]]
+name = "Deep Learning"
+type = "学术"
+link = "https://www.deeplearningbook.org"
+
+[[skill_resource]]
+id = "dl-opt"
+[[skill_resource.res]]
+name = "深度学习综述"
+type = "专栏"
+link = "https://tingdeliu.github.io/Deep-Learning-Survey/"
+
+[[skill_resource]]
+id = "dl-rnn"
+[[skill_resource.res]]
+name = "动手学深度学习"
+type = "课程"
+link = "https://d2l.ai"
+[[skill_resource.res]]
+name = "Deep Learning"
+type = "学术"
+link = "https://www.deeplearningbook.org"
+
+[[skill_resource]]
+id = "dl-train"
+[[skill_resource.res]]
+name = "动手学深度学习"
+type = "课程"
+link = "https://d2l.ai"
+
+[[skill_resource]]
+id = "dp"
+paper = ["Diffusion Policy"]
+
+[[skill_resource]]
+id = "e2e-ad"
+[[skill_resource.res]]
+name = "Apollo"
+type = "文档"
+link = "https://apollo.baidu.com"
+[[skill_resource.res]]
+name = "openpilot"
+type = "开源项目"
+link = "https://github.com/commaai/openpilot"
+[[skill_resource.res]]
+name = "CARLA"
+type = "开源项目"
+link = "https://carla.org"
+
+[[skill_resource]]
+id = "edge-infer"
+[[skill_resource.res]]
+name = "llama.cpp"
+type = "开源项目"
+link = "https://github.com/ggerganov/llama.cpp"
+
+[[skill_resource]]
+id = "embodied-data"
+[[skill_resource.res]]
+name = "具身智能数据集"
+type = "专栏"
+
+[[skill_resource]]
+id = "fault-tolerance"
+[[skill_resource.res]]
+name = "Embodied Agent综述"
+type = "专栏"
+link = "https://tingdeliu.github.io/Embodied-Agent-Harness-Survey/"
+
+[[skill_resource]]
+id = "ff-3d"
+paper = ["VGGT", "DUSt3R"]
+[[skill_resource.res]]
+name = "空间智能综述"
+type = "专栏"
+link = "https://tingdeliu.github.io/Spatial-Intelligence-Survey/"
+[[skill_resource.res]]
+name = "空间智能论文精读"
+type = "专栏"
+link = "https://tingdeliu.github.io/Spatial-Intelligence-Papers/"
+
+[[skill_resource]]
+id = "genesis"
+[[skill_resource.res]]
+name = "Genesis"
+type = "开源项目"
+link = "https://github.com/Genesis-Embodied-AI/Genesis"
+
+[[skill_resource]]
+id = "gs"
+paper = ["3DGS"]
+
+[[skill_resource]]
+id = "harness"
+paper = ["OmniBrain-0", "WAM-Brain"]
+[[skill_resource.res]]
+name = "Embodied Agent综述"
+type = "专栏"
+link = "https://tingdeliu.github.io/Embodied-Agent-Harness-Survey/"
+[[skill_resource.res]]
+name = "Embodied Agent论文精读"
+type = "专栏"
+link = "https://tingdeliu.github.io/Embodied-Agent-Papers/"
+[[skill_resource.res]]
+name = "Harness Engineering"
+type = "专栏"
+link = "https://tingdeliu.github.io/Harness-Engineering/"
+
+[[skill_resource]]
+id = "hf-stack"
+[[skill_resource.res]]
+name = "Hugging Face"
+type = "文档"
+link = "https://huggingface.co/"
+[[skill_resource.res]]
+name = "Transformers 库"
+type = "开源项目"
+link = "https://github.com/huggingface/transformers"
+
+[[skill_resource]]
+id = "hmm"
+[[skill_resource.res]]
+name = "机器学习综述"
+type = "专栏"
+link = "https://tingdeliu.github.io/Machine-Learning-Survey/"
+
+[[skill_resource]]
+id = "humanoid"
+[[skill_resource.res]]
+name = "NVIDIA Isaac GR00T"
+type = "开源项目"
+link = "https://github.com/NVIDIA/Isaac-GR00T"
+
+[[skill_resource]]
+id = "ipc"
+[[skill_resource.res]]
+name = "Embodied Agent综述"
+type = "专栏"
+link = "https://tingdeliu.github.io/Embodied-Agent-Harness-Survey/"
+
+[[skill_resource]]
+id = "isaac"
+[[skill_resource.res]]
+name = "Isaac Lab"
+type = "开源项目"
+link = "https://github.com/isaac-sim/IsaacLab"
+
+[[skill_resource]]
+id = "knn"
+[[skill_resource.res]]
+name = "机器学习综述"
+type = "专栏"
+link = "https://tingdeliu.github.io/Machine-Learning-Survey/"
+
+[[skill_resource]]
+id = "lerobot"
+[[skill_resource.res]]
+name = "LeRobot"
+type = "开源项目"
+link = "https://github.com/huggingface/lerobot"
+
+[[skill_resource]]
+id = "llm"
+[[skill_resource.res]]
+name = "LLM综述"
+type = "专栏"
+link = "https://tingdeliu.github.io/LLM-Training-Survey/"
+
+[[skill_resource]]
+id = "lm-objective"
+[[skill_resource.res]]
+name = "The Illustrated GPT-2"
+type = "博客"
+link = "https://jalammar.github.io/illustrated-gpt2/"
+
+[[skill_resource]]
+id = "loss-func"
+[[skill_resource.res]]
+name = "深度学习综述"
+type = "专栏"
+link = "https://tingdeliu.github.io/Deep-Learning-Survey/"
+
+[[skill_resource]]
+id = "mamba"
+[[skill_resource.res]]
+name = "Mamba (S6)"
+type = "开源项目"
+link = "https://github.com/state-spaces/mamba"
+
+[[skill_resource]]
+id = "mujoco"
+[[skill_resource.res]]
+name = "MuJoCo"
+type = "开源项目"
+link = "https://github.com/google-deepmind/mujoco"
+
+[[skill_resource]]
+id = "naive-bayes"
+[[skill_resource.res]]
+name = "机器学习综述"
+type = "专栏"
+link = "https://tingdeliu.github.io/Machine-Learning-Survey/"
+
+[[skill_resource]]
+id = "path-planning"
+[[skill_resource.res]]
+name = "传统导航综述"
+type = "专栏"
+link = "https://tingdeliu.github.io/Robot-Navigation-Survey/"
+[[skill_resource.res]]
+name = "Apollo"
+type = "文档"
+link = "https://apollo.baidu.com"
+
+[[skill_resource]]
+id = "pointcloud"
+paper = ["VGGT"]
+
+[[skill_resource]]
+id = "python"
+[[skill_resource.res]]
+name = "Python工程实践指南"
+type = "专栏"
+link = "https://tingdeliu.github.io/Python-Engineering-Survey/"
+
+[[skill_resource]]
+id = "pytorch"
+[[skill_resource.res]]
+name = "PyTorch 官方文档"
+type = "文档"
+link = "https://pytorch.org/docs/stable/"
+[[skill_resource.res]]
+name = "Neural Networks: Zero to Hero"
+type = "视频"
+link = "https://karpathy.ai/zero-to-hero.html"
+[[skill_resource.res]]
+name = "The Annotated Transformer"
+type = "博客"
+link = "http://nlp.seas.harvard.edu/annotated-transformer/"
+[[skill_resource.res]]
+name = "nanoGPT"
+type = "开源项目"
+link = "https://github.com/karpathy/nanoGPT"
+
+[[skill_resource]]
+id = "quant"
+[[skill_resource.res]]
+name = "llama.cpp"
+type = "开源项目"
+link = "https://github.com/ggerganov/llama.cpp"
+
+[[skill_resource]]
+id = "react"
+paper = ["ReAct"]
+[[skill_resource.res]]
+name = "AI Agent综述"
+type = "专栏"
+link = "https://tingdeliu.github.io/AI-Agent-Survey/"
+
+[[skill_resource]]
+id = "ros2"
+[[skill_resource.res]]
+name = "ROS 2 文档"
+type = "文档"
+link = "https://docs.ros.org/"
+[[skill_resource.res]]
+name = "ROS/ROS2核心架构指南"
+type = "专栏"
+link = "https://tingdeliu.github.io/ROS2-Survey/"
+[[skill_resource.res]]
+name = "Autoware"
+type = "文档"
+link = "https://autoware.org"
+
+[[skill_resource]]
+id = "slam"
+[[skill_resource.res]]
+name = "传统导航综述"
+type = "专栏"
+link = "https://tingdeliu.github.io/Robot-Navigation-Survey/"
+
+[[skill_resource]]
+id = "sparse-reward"
+[[skill_resource.res]]
+name = "强化学习综述"
+type = "专栏"
+link = "https://tingdeliu.github.io/Reinforcement-Learning-Survey/"
+
+[[skill_resource]]
+id = "spatial-reason"
+[[skill_resource.res]]
+name = "空间智能综述"
+type = "专栏"
+link = "https://tingdeliu.github.io/Spatial-Intelligence-Survey/"
+
+[[skill_resource]]
+id = "tf-attention"
+[[skill_resource.res]]
+name = "Attention? Attention!"
+type = "博客"
+link = "https://lilianweng.github.io/posts/2018-06-24-attention/"
+[[skill_resource.res]]
+name = "BertViz"
+type = "开源项目"
+link = "https://github.com/jessevig/bertviz"
+[[skill_resource.res]]
+name = "TransformerLens"
+type = "开源项目"
+link = "https://github.com/TransformerLensOrg/TransformerLens"
+[[skill_resource.res]]
+name = "xformers"
+type = "开源项目"
+link = "https://github.com/facebookresearch/xformers"
+
+[[skill_resource]]
+id = "tokenization"
+[[skill_resource.res]]
+name = "Stanford CS224N"
+type = "课程"
+link = "https://web.stanford.edu/class/cs224n/"
+[[skill_resource.res]]
+name = "minbpe"
+type = "开源项目"
+link = "https://github.com/karpathy/minbpe"
+
+[[skill_resource]]
+id = "transformer"
+[[skill_resource.res]]
+name = "动手学深度学习"
+type = "课程"
+link = "https://d2l.ai"
+[[skill_resource.res]]
+name = "Stanford CS224N"
+type = "课程"
+link = "https://web.stanford.edu/class/cs224n/"
+[[skill_resource.res]]
+name = "Stanford CS25"
+type = "课程"
+link = "https://web.stanford.edu/class/cs25/"
+[[skill_resource.res]]
+name = "Neural Networks: Zero to Hero"
+type = "视频"
+link = "https://karpathy.ai/zero-to-hero.html"
+[[skill_resource.res]]
+name = "3Blue1Brown"
+type = "视频"
+link = "https://www.3blue1brown.com"
+[[skill_resource.res]]
+name = "The Illustrated Transformer"
+type = "博客"
+link = "https://jalammar.github.io/illustrated-transformer/"
+[[skill_resource.res]]
+name = "The Illustrated GPT-2"
+type = "博客"
+link = "https://jalammar.github.io/illustrated-gpt2/"
+[[skill_resource.res]]
+name = "The Annotated Transformer"
+type = "博客"
+link = "http://nlp.seas.harvard.edu/annotated-transformer/"
+[[skill_resource.res]]
+name = "nanoGPT"
+type = "开源项目"
+link = "https://github.com/karpathy/nanoGPT"
+
+[[skill_resource]]
+id = "triton"
+[[skill_resource.res]]
+name = "xformers"
+type = "开源项目"
+link = "https://github.com/facebookresearch/xformers"
+
+[[skill_resource]]
+id = "vla"
+paper = ["OmniBrain-0"]
+[[skill_resource.res]]
+name = "VLA综述"
+type = "专栏"
+link = "https://tingdeliu.github.io/VLA-Survey/"
+[[skill_resource.res]]
+name = "VLA论文精读"
+type = "专栏"
+link = "https://tingdeliu.github.io/VLA-Papers/"
+
+[[skill_resource]]
+id = "vla-rl"
+[[skill_resource.res]]
+name = "强化学习综述"
+type = "专栏"
+link = "https://tingdeliu.github.io/Reinforcement-Learning-Survey/"
+
+[[skill_resource]]
+id = "vllm"
+[[skill_resource.res]]
+name = "vLLM"
+type = "开源项目"
+link = "https://github.com/vllm-project/vllm"
+
+[[skill_resource]]
+id = "vlm"
+paper = ["CLIP"]
+[[skill_resource.res]]
+name = "VLM综述"
+type = "专栏"
+link = "https://tingdeliu.github.io/VLM-Survey/"
+
+[[skill_resource]]
+id = "vln"
+paper = ["OmniBrain-0"]
+[[skill_resource.res]]
+name = "VLN综述"
+type = "专栏"
+link = "https://tingdeliu.github.io/VLN-Survey/"
+[[skill_resource.res]]
+name = "VLN论文精读：指令跟随篇"
+type = "专栏"
+link = "https://tingdeliu.github.io/VLN-Papers/"
+[[skill_resource.res]]
+name = "VLN论文精读：目标导航"
+type = "专栏"
+link = "https://tingdeliu.github.io/VLN-Papers-Extended/"
+[[skill_resource.res]]
+name = "VLN论文精读：户外导航"
+type = "专栏"
+link = "https://tingdeliu.github.io/VLN-Papers-Outdoor/"
+[[skill_resource.res]]
+name = "VLN论文精读：Agent导航"
+type = "专栏"
+link = "https://tingdeliu.github.io/Agentic-Navigation-Papers/"
+
+[[skill_resource]]
+id = "wam"
+paper = ["WAM-Brain"]
+
+[[skill_resource]]
+id = "wfm"
+paper = ["WAM-Brain"]
+
+[[skill_resource]]
+id = "world-model"
+[[skill_resource.res]]
+name = "世界模型"
+type = "专栏"
+link = "https://tingdeliu.github.io/World-Models-Survey/"

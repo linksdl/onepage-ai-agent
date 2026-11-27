@@ -1,0 +1,80 @@
+{{- /* 技能板块左侧导航：领域（domain）→ 子领域分组（学习序列段已按
+       用户 2026-11-25 要求移除；// 领域导航置顶，与文章本身的「本文目录」
+       分区隔开、目录在下方且可折叠）。已有文档的技能点为链接；文档待建的
+       渲染为弱化条目（内容由用户提供后落盘）。 */ -}}
+{{- $skills := dict }}{{ range hugo.Data.skilltree.skill }}{{ $skills = merge $skills (dict .id .) }}{{ end -}}
+{{- $cur := "" }}{{ if eq .Kind "page" }}{{ with .Params.skill_id }}{{ $cur = . }}{{ end }}{{ end -}}
+{{- $lvlMap := dict "入门" "entry" "基础" "basic" "进阶" "adv" "高阶" "high" "资深" "senior" -}}
+<aside class="sidebar panel" id="sidebar">
+  <div class="sidebar-title">
+    <span class="sidebar-title-icon">▤</span> <span class="sidebar-title-text" data-i18n>技能库导航</span>
+    <button class="sb-fold-btn" id="sb-fold" type="button" data-i18n title="收起左侧导航">« 收起</button>
+  </div>
+
+  {{/* ---------- // 领域导航（置顶）：领域 → 子领域 ---------- */}}
+  <div class="sidebar-sec" data-i18n>// 领域</div>
+  {{ range $di, $d := hugo.Data.skilltree.domain }}
+    {{ $domainName := $d.name }}
+    {{ $open := in $d.skills $cur }}
+    {{/* 领域分组较长：仅展开当前页所属领域，其余收起；列表页默认展开首个领域。
+         子领域亦为可折叠分组（默认收起、当前技能所属子领域展开），保证
+         导航整体够短、免内滚滚动条 */}}
+    <details class="sb-group sb-domain" {{ if or $open (and (eq $cur "") (eq $di 0)) }}open{{ end }}>
+      <summary>
+        <span class="sb-group-name">{{ $domainName }}</span>
+        <span class="sb-count">{{ len $d.skills }}</span>
+      </summary>
+      {{ range $si, $sd := hugo.Data.skilltree.subdomain }}
+        {{ $sdName := $sd.name }}
+        {{ if in $sd.areas $domainName }}
+          {{ $members := where hugo.Data.skilltree.skill "subdomains" "intersect" (slice $sdName) }}
+          {{ with $members }}
+            {{ $subOpen := false }}
+            {{ range . }}{{ if eq .id $cur }}{{ $subOpen = true }}{{ end }}{{ end }}
+            {{ if and (eq $cur "") (eq $di 0) (eq $si 0) }}{{ $subOpen = true }}{{ end }}
+            <details class="sb-sub" {{ if $subOpen }}open{{ end }}>
+              <summary class="sb-sub-head">
+                <span class="sb-sub-name">{{ $sdName }}</span>
+                <span class="sb-count-sm">{{ len . }}</span>
+              </summary>
+              <div class="sb-list">
+              {{ $prevLevel := "" }}
+              {{ range . }}
+                {{ $s := . }}
+                {{ if ne $s.level $prevLevel }}
+                  <div class="sb-level lv-{{ index $lvlMap $s.level | default "misc" }}">{{ $s.level }}</div>
+                {{ end }}
+                {{ $prevLevel = $s.level }}
+                {{ $href := "" }}
+                {{ with $.Site.GetPage (printf "/skills/%s" $s.id) }}{{ $href = .RelPermalink }}{{ end }}
+                {{ if $href }}
+                  <a class="sb-skill {{ if eq $s.id $cur }}active{{ end }}" href="{{ $href }}">
+                    <span class="sb-dot sb-{{ $s.status | default "planned" }}"></span>
+                    <span class="sb-name">{{ $s.name }}</span>
+                  </a>
+                {{ else }}
+                  <div class="sb-skill sb-nodoc" title="文档待建（内容由用户提供）">
+                    <span class="sb-dot sb-{{ $s.status | default "planned" }}"></span>
+                    <span class="sb-name">{{ $s.name }}</span>
+                  </div>
+                {{ end }}
+              {{ end }}
+              </div>
+            </details>
+          {{ end }}
+        {{ end }}
+      {{ end }}
+    </details>
+  {{ end }}
+
+  {{/* ---------- 本文目录（页面级章节导航，与 // 领域导航分区隔开；
+         details 可折叠/展开，docs.js 记忆开合 + 滚动高亮） ---------- */}}
+  {{ if eq .Kind "page" }}
+    {{ with .TableOfContents }}
+    <details class="sb-toc" id="sb-toc" open>
+      <summary data-i18n>本文目录</summary>
+      {{ . }}
+    </details>
+    {{ end }}
+  {{ end }}
+</aside>

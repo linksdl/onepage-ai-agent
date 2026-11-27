@@ -1,0 +1,9 @@
+{{/* markdown 图片渲染钩子：src 以 / 开头的站内静态图（如论文插图
+     /paper-notes/<abbr>/…）自动补 baseURL 子路径——坑：Hugo relURL
+     对 / 开头的绝对路径原样返回不拼子路径，须 substr 去首字符成相对
+     路径再 relURL（TrimPrefix 实测输出异常）；外部 http(s) 与相对路径
+     原样透传。alt 文本作为 figcaption（论文图中文说明）。 */}}
+<figure class="md-fig">
+  <img src="{{ if strings.HasPrefix .Destination "/" }}{{ substr .Destination 1 | relURL }}{{ else }}{{ .Destination }}{{ end }}" alt="{{ .PlainText }}" loading="lazy" decoding="async" />
+  {{ with .PlainText }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>

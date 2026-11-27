@@ -1,0 +1,78 @@
+{{ define "main" }}
+{{ $skills := dict }}
+{{ range hugo.Data.skilltree.skill }}{{ $skills = merge $skills (dict .id .) }}{{ end }}
+
+<div class="page-head">
+  <h1 class="page-title">{{ .LinkTitle }}</h1>
+  {{ with .Description }}<p class="page-desc">{{ . }}</p>{{ end }}
+</div>
+{{ with .Content }}<div class="skills-intro post-content">{{ . }}</div>{{ end }}
+
+{{/* 统计 */}}
+{{ $total := 0 }}{{ $done := 0 }}{{ $learning := 0 }}{{ $planned := 0 }}
+{{ range hugo.Data.skilltree.skill }}
+  {{ $total = add $total 1 }}
+  {{ if eq .status "mastered" }}{{ $done = add $done 1 }}{{ end }}
+  {{ if eq .status "learning" }}{{ $learning = add $learning 1 }}{{ end }}
+  {{ if eq .status "planned" }}{{ $planned = add $planned 1 }}{{ end }}
+{{ end }}
+
+<section class="stats-row">
+  <div class="stat"><span class="stat-num">{{ len hugo.Data.skilltree.domain }}</span><span class="stat-label" data-i18n>个领域</span></div>
+  <div class="stat"><span class="stat-num">{{ len hugo.Data.skilltree.subdomain }}</span><span class="stat-label" data-i18n>个子领域</span></div>
+  <div class="stat"><span class="stat-num">{{ $total }}</span><span class="stat-label" data-i18n>个技能标签</span></div>
+  <div class="stat"><span class="stat-num">{{ $done }}</span><span class="stat-label" data-i18n>已点亮</span></div>
+  <div class="stat"><span class="stat-num">{{ $learning }}</span><span class="stat-label" data-i18n>学习中</span></div>
+  <div class="stat"><span class="stat-num">{{ $planned }}</span><span class="stat-label" data-i18n>待攻克</span></div>
+</section>
+
+{{/* 技能标签墙：领域 → 子领域 分组平铺（四层体系）；等级以标签尾字标色区分 */}}
+{{ $lvlMap := dict "入门" "entry" "基础" "basic" "进阶" "adv" "高阶" "high" "资深" "senior" }}
+{{ $lvChar := dict "入门" "门" "基础" "基" "进阶" "进" "高阶" "高" "资深" "资" }}
+{{ $palette := slice "#38bdf8" "#a78bfa" "#ff9f43" "#00ff9d" "#f472b6" "#facc15" "#60a5fa" "#7dd3fc" "#c084fc" }}
+{{ range $i, $d := hugo.Data.skilltree.domain }}
+  {{ $domainName := $d.name }}
+  <section class="tag-domain-sec" style="--dcb: {{ $d.color | default (index $palette (mod $i (len $palette))) }}" id="dom-{{ anchorize $domainName }}">
+    <h2 class="tag-domain-title">{{ $domainName }}<span class="tag-sec-count">{{ len $d.skills }}</span></h2>
+    {{ range $sd := hugo.Data.skilltree.subdomain }}
+      {{ $sdName := $sd.name }}
+      {{ if in $sd.areas $domainName }}
+        {{ $members := where hugo.Data.skilltree.skill "subdomains" "intersect" (slice $sdName) }}
+        {{ with $members }}
+          <div class="tag-section">
+            <h3 class="tag-sec-title">{{ $sdName }}<span class="tag-sec-count">{{ len . }}</span></h3>
+            <div class="tag-cloud">
+              {{ range . }}
+                {{ $href := "" }}
+                {{ with $.Site.GetPage (printf "/skills/%s" .id) }}{{ $href = .RelPermalink }}{{ end }}
+                {{ $lv := .level | default "入门" }}
+                {{ if $href }}
+                  <a class="skill-tag st-{{ .status | default "planned" }}" href="{{ $href }}" id="sk-{{ .id }}" title="{{ .note }} · 等级：{{ $lv }}">
+                    <span class="sb-dot sb-{{ .status | default "planned" }}"></span>
+                    <span class="tag-name">{{ .name }}</span>
+                    <span class="tag-lv lv-{{ index $lvlMap $lv | default "misc" }}">{{ index $lvChar $lv | default "门" }}</span>
+                  </a>
+                {{ else }}
+                  <span class="skill-tag skill-tag-nodoc st-{{ .status | default "planned" }}" id="sk-{{ .id }}" title="{{ .note }}（文档待建）· 等级：{{ $lv }}">
+                    <span class="sb-dot sb-{{ .status | default "planned" }}"></span>
+                    <span class="tag-name">{{ .name }}</span>
+                    <span class="tag-lv lv-{{ index $lvlMap $lv | default "misc" }}">{{ index $lvChar $lv | default "门" }}</span>
+                  </span>
+                {{ end }}
+              {{ end }}
+            </div>
+          </div>
+        {{ end }}
+      {{ end }}
+    {{ end }}
+  </section>
+{{ end }}
+
+<p class="roadmap-legend">
+  <span class="legend-dot legend-mastered"></span><span data-i18n>已点亮</span>
+  <span class="legend-dot legend-learning"></span><span data-i18n>学习中</span>
+  <span class="legend-dot legend-planned"></span><span data-i18n>待攻克</span>
+  <span data-i18n>—— 按领域 → 子领域分组平铺，标签尾字「门/基/进/高/资」= 等级；点击标签进入技能点，弱化标签文档待建。</span>
+  <span data-i18n>技能间的组合与跨领域关系见</span><a href="{{ "graph" | relURL }}" data-i18n>技能图谱</a>。
+</p>
+{{ end }}

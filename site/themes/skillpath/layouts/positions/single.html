@@ -1,0 +1,73 @@
+{{ define "main" }}
+{{/* 岗位导航页：八领域分节 × 岗位卡。已投喂 = 真实技能栈 chips 常显 + 点亮进度；
+     未投喂 = 弱化卡待 JD。数据：hugo.Data.positions（sources/positions.md → sync） */}}
+{{ $domains := hugo.Data.skilltree.domain }}
+{{ $skillLib := hugo.Data.skilltree.skill }}
+{{ $skills := dict }}
+{{ range $skillLib }}{{ $skills = merge $skills (dict .id .) }}{{ end }}
+{{ $posPalette := slice "#38bdf8" "#a78bfa" "#ff9f43" "#00ff9d" "#f472b6" "#facc15" "#60a5fa" "#7dd3fc" "#c084fc" }}
+{{ $positions := hugo.Data.positions.position | default slice }}
+{{ $fed := 0 }}
+{{ range $positions }}{{ if gt (len .skills) 0 }}{{ $fed = add $fed 1 }}{{ end }}{{ end }}
+{{ $salaryN := 0 }}
+{{ range $positions }}{{ if .salary_min }}{{ $salaryN = add $salaryN 1 }}{{ end }}{{ end }}
+
+<div class="page-head">
+  <h1 class="page-title">{{ .LinkTitle }}</h1>
+  {{ with .Description }}<p class="page-desc">{{ . }}</p>{{ end }}
+</div>
+<section class="pos-page home-latest">
+  <div class="pos-stats">
+    <div class="ps-item"><b>{{ len $positions }}</b><span data-i18n>个岗位</span></div>
+    <div class="ps-item"><b>{{ len $domains }}</b><span data-i18n>个领域</span></div>
+    <div class="ps-item"><b>{{ $fed }}</b><span data-i18n>已投喂 JD</span></div>
+    <div class="ps-item"><b>{{ $salaryN }}</b><span data-i18n>薪资样本</span></div>
+  </div>
+  {{ range $i, $d := $domains }}
+    {{ $jobs := where $positions "domain" $d.name }}
+    {{ with $jobs }}
+      <div class="pos-sec" style="--dcb: {{ $d.color | default (index $posPalette (mod $i (len $posPalette))) }}">
+        <div class="pos-sec-head">
+          <span class="pos-sec-name">{{ $d.name }}</span>
+          <span class="pos-sec-count">{{ len . }} <span data-i18n>个岗位</span></span>
+        </div>
+        <div class="tj-grid">
+          {{ range . }}
+            {{ $n := len .skills }}
+            {{ $m := 0 }}
+            {{ range .skills }}{{ with index $skills . }}{{ if eq .status "mastered" }}{{ $m = add $m 1 }}{{ end }}{{ end }}{{ end }}
+            <div class="tj-card{{ if eq $n 0 }} tj-unfed{{ end }}">
+              <div class="tj-top">
+                <span class="tj-name">{{ .name }}</span>
+                {{ if .salary_min }}
+                  <span class="tj-sal">{{ .salary_min }}{{ if lt .salary_min .salary_max }}-{{ .salary_max }}{{ end }} 万</span>
+                {{ else if eq $n 0 }}
+                  <span class="tj-sal tj-sal-none" data-i18n>未投喂 JD</span>
+                {{ end }}
+              </div>
+              {{ with .note }}<p class="tj-note">{{ . }}</p>{{ end }}
+              {{ if gt $n 0 }}
+                <div class="tj-meta">
+                  <span>技能栈 {{ $n }} 点 · 已点亮 {{ $m }}</span>
+                  <span class="tj-bar"><i style="width: {{ mul (div (float $m) (float $n)) 100.0 }}%"></i></span>
+                </div>
+                <div class="tj-chips">
+                  {{ range .skills }}
+                    {{ $s := index $skills . }}
+                    {{ if $s }}
+                      {{ $href := printf "skills#sk-%s" $s.id | relURL }}
+                      {{ with $.Site.GetPage (printf "/skills/%s" $s.id) }}{{ $href = .RelPermalink }}{{ end }}
+                      <a class="tjs tjs-{{ $s.status | default "planned" }}" href="{{ $href }}">{{ $s.name }}</a>
+                    {{ end }}
+                  {{ end }}
+                </div>
+              {{ end }}
+            </div>
+          {{ end }}
+        </div>
+      </div>
+    {{ end }}
+  {{ end }}
+  {{ .Content }}
+</section>
+{{ end }}

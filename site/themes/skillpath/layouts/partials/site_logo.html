@@ -1,0 +1,11 @@
+{{/* 站点 logo（HUD 风六边形星图：中心三节点呼应技能知识图谱，
+     颜色走 CSS 变量随亮暗/风格联动；替代原文字标语 */}}
+<a href="{{ "" | relURL }}" aria-label="{{ .Site.Title }}" title="{{ .Site.Title }}">
+  <svg class="site-logo" viewBox="0 0 32 32" width="24" height="24" aria-hidden="true">
+    <path fill="none" stroke="currentColor" stroke-width="1.5" d="M16 2.5 27.5 9v14L16 29.5 4.5 23V9z"/>
+    <path fill="none" stroke="currentColor" stroke-width="1" opacity="0.5" d="M16 10.5 10.5 19.5 21.5 19.5 16 10.5z"/>
+    <circle cx="16" cy="10.5" r="2.3" fill="var(--hud-cyan)"/>
+    <circle cx="10.5" cy="19.5" r="2.3" fill="var(--hud-green)"/>
+    <circle cx="21.5" cy="19.5" r="2.3" fill="var(--hud-purple)"/>
+  </svg>
+</a>

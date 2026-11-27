@@ -1,0 +1,20 @@
+{{ define "main" }}
+<div class="page-head">
+  <h1 class="page-title">{{ .LinkTitle }}</h1>
+</div>
+{{ $posts := where .Site.RegularPages "Section" "posts" }}
+{{ range $posts.ByDate.Reverse.GroupByDate "2006" }}
+  <section class="archive-year">
+    <h2 class="archive-year-title">{{ .Key }}<span class="page-count">{{ len .Pages }} 篇</span></h2>
+    <ul class="archive-list">
+      {{ range .Pages.ByDate.Reverse }}
+        <li>
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01-02" }}</time>
+          <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+          {{ with .GetTerms "levels" }}{{ range . }}{{ partial "level_badge.html" . }}{{ end }}{{ end }}
+        </li>
+      {{ end }}
+    </ul>
+  </section>
+{{ end }}
+{{ end }}

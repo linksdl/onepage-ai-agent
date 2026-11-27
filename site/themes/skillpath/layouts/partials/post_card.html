@@ -1,0 +1,24 @@
+{{- /* 上下文：文章 page，渲染列表卡片 */ -}}
+<article class="post-card">
+  <h2 class="post-card-title"><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>
+  <div class="post-card-meta">
+    {{ with .GetTerms "levels" }}{{ range . }}{{ partial "level_badge.html" . }}{{ end }}{{ end }}
+    {{ with .GetTerms "categories" }}
+      {{ range . }}<a class="cat-chip" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+    {{ end }}
+    {{ with .GetTerms "topics" }}
+      {{ range . }}<a class="topic-chip" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+    {{ end }}
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+  </div>
+  {{ with .Description }}
+    <p class="post-card-desc">{{ . }}</p>
+  {{ else }}
+    <p class="post-card-desc">{{ .Summary | plainify | truncate 120 }}</p>
+  {{ end }}
+  {{ with .GetTerms "tags" }}
+    <div class="post-card-tags">
+      {{ range . }}<span class="tag-chip">#{{ .LinkTitle }}</span>{{ end }}
+    </div>
+  {{ end }}
+</article>

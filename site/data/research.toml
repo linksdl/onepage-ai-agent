@@ -1,0 +1,248 @@
+# 文献学习记录 —— 本文件由 scripts/sync.py 从 sources/research.md 生成
+# 【勿手改】增删条目请改 sources/research.md，然后：python3 scripts/sync.py
+# 结构：[[direction]] 方向（name/note）→ [[direction.series]] 系列（name/link，
+#   link 可省 = 原始出处未定；=tingdeliu 等一手综述/精读系列页）→
+#   [[direction.item]] title/date/minutes（minutes 可省 = 未计时；
+#   方向顺序 = 方向说明表顺序；系列顺序 = 系列清单表顺序；条目按日期倒序）
+# 渲染：/research 研究页（方向 tab + 系列外链胶囊）+ 首页 teaser 统计
+
+
+[[direction]]
+name = "人工智能"
+note = "机器学习 / 深度学习 / 强化学习 三大基础综述"
+
+[[direction.series]]
+name = "机器学习综述"
+link = "https://tingdeliu.github.io/Machine-Learning-Survey/"
+
+[[direction.series]]
+name = "深度学习综述"
+link = "https://tingdeliu.github.io/Deep-Learning-Survey/"
+
+[[direction.series]]
+name = "强化学习综述"
+link = "https://tingdeliu.github.io/Reinforcement-Learning-Survey/"
+
+[[direction.item]]
+title = "强化学习综述"
+date = "2026-11-14"
+minutes = 78
+
+[[direction.item]]
+title = "深度学习综述"
+date = "2026-10-28"
+minutes = 88
+
+[[direction.item]]
+title = "机器学习综述"
+date = "2026-10-26"
+minutes = 64
+
+[[direction]]
+name = "大小模型"
+note = "LLM / VLM 综述"
+
+[[direction.series]]
+name = "LLM综述"
+link = "https://tingdeliu.github.io/LLM-Training-Survey/"
+
+[[direction.series]]
+name = "VLM综述"
+link = "https://tingdeliu.github.io/VLM-Survey/"
+
+[[direction.item]]
+title = "大语言模型训练综述"
+date = "2026-11-19"
+minutes = 201
+
+[[direction.item]]
+title = "VLM 综述"
+date = "2026-11-14"
+minutes = 156
+
+[[direction]]
+name = "具身大脑"
+note = "VLA 综述与论文精读（具身智能的大脑 / 策略层）"
+
+[[direction.series]]
+name = "VLA综述"
+link = "https://tingdeliu.github.io/VLA-Survey/"
+
+[[direction.series]]
+name = "VLA论文精读"
+link = "https://tingdeliu.github.io/VLA-Papers/"
+
+[[direction.item]]
+title = "VLA 论文精读"
+date = "2026-11-20"
+minutes = 173
+
+[[direction.item]]
+title = "VLA 综述"
+date = "2026-10-24"
+minutes = 49
+
+[[direction]]
+name = "具身导航"
+note = "VLN 综述 + 四路精读（指令跟随 / 目标导航 / 户外 / Agent导航）+ 传统导航综述"
+
+[[direction.series]]
+name = "VLN综述"
+link = "https://tingdeliu.github.io/VLN-Survey/"
+
+[[direction.series]]
+name = "VLN论文精读：指令跟随篇"
+link = "https://tingdeliu.github.io/VLN-Papers/"
+
+[[direction.series]]
+name = "VLN论文精读：目标导航"
+link = "https://tingdeliu.github.io/VLN-Papers-Extended/"
+
+[[direction.series]]
+name = "VLN论文精读：户外导航"
+link = "https://tingdeliu.github.io/VLN-Papers-Outdoor/"
+
+[[direction.series]]
+name = "VLN论文精读：Agent导航"
+link = "https://tingdeliu.github.io/Agentic-Navigation-Papers/"
+
+[[direction.series]]
+name = "传统导航综述"
+link = "https://tingdeliu.github.io/Robot-Navigation-Survey/"
+
+[[direction.item]]
+title = "VLN 论文精读：指令跟随篇"
+date = "2026-11-21"
+minutes = 450
+
+[[direction.item]]
+title = "传统导航综述"
+date = "2026-11-20"
+minutes = 107
+
+[[direction.item]]
+title = "VLN 论文精读：Agentic 导航"
+date = "2026-11-14"
+minutes = 223
+
+[[direction.item]]
+title = "VLN 论文精读：目标导航"
+date = "2026-11-14"
+minutes = 212
+
+[[direction.item]]
+title = "VLN 论文精读：户外导航"
+date = "2026-11-12"
+minutes = 66
+
+[[direction.item]]
+title = "VLN 综述"
+date = "2026-11-11"
+minutes = 111
+
+[[direction]]
+name = "具身Agent"
+note = "Embodied Agent 综述与论文精读"
+
+[[direction.series]]
+name = "Embodied Agent综述"
+link = "https://tingdeliu.github.io/Embodied-Agent-Harness-Survey/"
+
+[[direction.series]]
+name = "Embodied Agent论文精读"
+link = "https://tingdeliu.github.io/Embodied-Agent-Papers/"
+
+[[direction.item]]
+title = "Embodied Agent 论文精读"
+date = "2026-11-07"
+minutes = 245
+
+[[direction.item]]
+title = "Embodied Agent 综述"
+date = "2026-10-24"
+minutes = 34
+
+[[direction]]
+name = "物理AI"
+note = "空间智能综述/精读与世界模型综述"
+
+[[direction.series]]
+name = "空间智能综述"
+link = "https://tingdeliu.github.io/Spatial-Intelligence-Survey/"
+
+[[direction.series]]
+name = "空间智能论文精读"
+link = "https://tingdeliu.github.io/Spatial-Intelligence-Papers/"
+
+[[direction.series]]
+name = "世界模型"
+link = "https://tingdeliu.github.io/World-Models-Survey/"
+
+[[direction.item]]
+title = "世界模型综述"
+date = "2026-11-18"
+minutes = 162
+
+[[direction.item]]
+title = "空间智能综述"
+date = "2026-11-14"
+minutes = 54
+
+[[direction.item]]
+title = "空间智能论文精读"
+date = "2026-11-14"
+minutes = 173
+
+[[direction]]
+name = "AI Agent"
+note = "AI Agent 综述与 Harness Engineering"
+
+[[direction.series]]
+name = "AI Agent综述"
+link = "https://tingdeliu.github.io/AI-Agent-Survey/"
+
+[[direction.series]]
+name = "Harness Engineering"
+link = "https://tingdeliu.github.io/Harness-Engineering/"
+
+[[direction.item]]
+title = "AI Agent 综述"
+date = "2026-11-07"
+minutes = 204
+
+[[direction]]
+name = "数据基石"
+note = "自动驾驶 / 具身智能数据集（待补充）"
+
+[[direction.series]]
+name = "自动驾驶数据集"
+
+[[direction.series]]
+name = "具身智能数据集"
+
+[[direction]]
+name = "工程实践"
+note = "具身与自驾 Benchmark、ROS 2 架构指南、Python 工程实践指南"
+
+[[direction.series]]
+name = "具身Benchmark"
+
+[[direction.series]]
+name = "自动驾驶Benchmark"
+
+[[direction.series]]
+name = "ROS/ROS2核心架构指南"
+link = "https://tingdeliu.github.io/ROS2-Survey/"
+
+[[direction.series]]
+name = "Python工程实践指南"
+link = "https://tingdeliu.github.io/Python-Engineering-Survey/"
+
+[[direction.item]]
+title = "ROS 2 核心架构指南"
+date = "2026-10-24"
+minutes = 36
+
+[[direction.item]]
+title = "Python 工程实践指南"
+date = "2026-10-24"

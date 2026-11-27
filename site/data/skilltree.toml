@@ -1,0 +1,3397 @@
+# ============================================================
+# 技能图谱数据 —— 本文件由 scripts/sync.py 从 sources/skills.md 生成
+# 【勿手改】编辑/新增/删除技能请改 sources/skills.md（markdown 表格，
+# VSCode 直接编辑），然后：python3 scripts/sync.py && cd site && hugo
+# 知识体系四层粒度：
+#   [[domain]] 领域（8 大，skills 由子领域聚合反查生成）
+#   [[subdomain]] 子领域（areas = 所属领域，可跨领域）
+#   [[skill]] 技能点（level 入门/基础/进阶/高阶/资深，status planned/learning/
+#     mastered；带 subskills 的复合技能 = 技能体系；subdomains = 所属子领域）
+#   [[module]] 学习序列（有序）
+# ============================================================
+
+
+# ---------- 技能点 ----------
+
+[[skill]]
+id = "algo-complexity"
+name = "复杂度分析"
+note = "大 O 记号、递推式与主定理、均摊分析、空间复杂度与调用栈"
+level = "入门"
+status = "learning"
+subdomains = ["算法与数据结构"]
+
+[[skill]]
+id = "algo-array"
+name = "数组与双指针"
+note = "动态数组均摊扩容、前缀和/差分、双指针与滑动窗口"
+level = "入门"
+status = "learning"
+subdomains = ["算法与数据结构"]
+
+[[skill]]
+id = "algo-string"
+name = "字符串算法"
+note = "KMP（next 数组）、Rabin-Karp 滚动哈希、Manacher、回文判断"
+level = "入门"
+status = "planned"
+subdomains = ["算法与数据结构"]
+
+[[skill]]
+id = "algo-list"
+name = "链表"
+note = "虚拟头节点、快慢指针（Floyd 环检测/中点）、反转、跳表（Redis ZSet）"
+level = "入门"
+status = "learning"
+subdomains = ["算法与数据结构"]
+
+[[skill]]
+id = "algo-stack"
+name = "栈与队列"
+note = "括号匹配/表达式求值、单调栈（接雨水/柱状图）、优先队列、双端队列"
+level = "入门"
+status = "learning"
+subdomains = ["算法与数据结构"]
+
+[[skill]]
+id = "algo-hash"
+name = "哈希表"
+note = "哈希函数设计、链地址/开放寻址、负载因子与扩容、布隆过滤器"
+level = "入门"
+status = "learning"
+subdomains = ["算法与数据结构"]
+
+[[skill]]
+id = "algo-tree"
+name = "树"
+note = "四种遍历、BST 验证、AVL vs 红黑树、堆与 Top K"
+level = "入门"
+status = "learning"
+subdomains = ["算法与数据结构"]
+
+[[skill]]
+id = "algo-graph"
+name = "图论"
+note = "邻接矩阵/表、BFS/DFS、拓扑排序（Kahn）、最短路（Dijkstra/Bellman-Ford/Floyd）、MST（Kruskal/Prim）"
+level = "入门"
+status = "planned"
+subdomains = ["算法与数据结构"]
+
+[[skill]]
+id = "algo-sort"
+name = "排序算法"
+note = "快排/归并/堆排序对比、非比较排序（计数/基数/桶）、外部排序"
+level = "入门"
+status = "learning"
+subdomains = ["算法与数据结构"]
+
+[[skill]]
+id = "algo-search"
+name = "搜索算法"
+note = "二分变体（旋转数组/边界）、BFS vs DFS、A* 启发式搜索"
+level = "入门"
+status = "planned"
+subdomains = ["算法与数据结构"]
+
+[[skill]]
+id = "math-linear"
+name = "线性代数"
+note = "向量空间、SVD/特征分解、正定矩阵、范数、矩阵分解"
+level = "入门"
+status = "mastered"
+subdomains = ["数学基础"]
+
+[[skill]]
+id = "math-prob"
+name = "概率与统计"
+note = "贝叶斯定理、分布族、期望方差、MLE/MAP、假设检验、指数族、CLT"
+level = "入门"
+status = "mastered"
+subdomains = ["数学基础"]
+
+[[skill]]
+id = "math-calc"
+name = "多元微积分"
+note = "梯度、链式法则、Taylor 展开、Hessian、拉格朗日乘子/KKT"
+level = "入门"
+status = "mastered"
+subdomains = ["数学基础"]
+
+[[skill]]
+id = "ml-linear"
+name = "线性与逻辑回归"
+note = "闭式解/梯度求解、正则化、逻辑回归与最大似然"
+level = "入门"
+status = "learning"
+subdomains = ["机器学习"]
+
+[[skill]]
+id = "metrics"
+name = "评估指标体系"
+note = "AUC/F1/mAP 等指标的适用场景与陷阱"
+level = "入门"
+status = "planned"
+subdomains = ["机器学习"]
+
+[[skill]]
+id = "coord"
+name = "坐标变换与后处理"
+note = "欧拉角/四元数、齐次变换、NMS 与解码"
+level = "入门"
+status = "mastered"
+subdomains = ["感知"]
+
+[[skill]]
+id = "kinematics"
+name = "运动学"
+note = "正/逆运动学、URDF 建模、雅可比"
+level = "入门"
+status = "learning"
+subdomains = ["机器人数学"]
+
+[[skill]]
+id = "norm"
+name = "归一化层"
+note = "BN/LN/RMSNorm、训练稳定性与分布对齐"
+level = "入门"
+status = "planned"
+subdomains = ["深度学习"]
+
+[[skill]]
+id = "activation"
+name = "激活函数"
+note = "Sigmoid/Tanh/ReLU 家族、GELU/SiLU 选型、梯度消失视角"
+level = "入门"
+status = "planned"
+subdomains = ["深度学习"]
+
+[[skill]]
+id = "linux"
+name = "Linux"
+note = "文件系统与权限、进程管理、系统服务、性能排查"
+level = "基础"
+status = "mastered"
+subdomains = ["工具使用"]
+
+[[skill]]
+id = "shell"
+name = "Shell"
+note = "bash/zsh、管道与重定向、grep/sed/awk、脚本编程"
+level = "基础"
+status = "mastered"
+subdomains = ["工具使用"]
+
+[[skill]]
+id = "git"
+name = "Git"
+note = "分支模型、rebase/merge、PR 流程与代码评审、submodule"
+level = "基础"
+status = "mastered"
+subdomains = ["工具使用"]
+
+[[skill]]
+id = "docker"
+name = "Docker"
+note = "镜像与容器、Dockerfile 多阶段构建、compose、GPU 容器"
+level = "基础"
+status = "mastered"
+subdomains = ["工具使用"]
+
+[[skill]]
+id = "python"
+name = "Python"
+note = "推导式、生成器、上下文管理器、typing/mypy、装饰器与元编程、asyncio 协程、uv/poetry 与 ruff 工程化"
+level = "基础"
+status = "mastered"
+subdomains = ["编程语言"]
+
+[[skill]]
+id = "cpp"
+name = "C/C++"
+note = "智能指针、移动语义、模板与 STL；RAII、内存布局与对齐、并发内存序"
+level = "基础"
+status = "learning"
+subdomains = ["编程语言"]
+
+[[skill]]
+id = "numpy"
+name = "NumPy"
+note = "广播机制、einsum、视图与拷贝、向量化思维"
+level = "基础"
+status = "mastered"
+subdomains = ["工具使用"]
+
+[[skill]]
+id = "pandas"
+name = "Pandas"
+note = "数据清洗、groupby 聚合、大规模数据读写"
+level = "基础"
+status = "mastered"
+subdomains = ["工具使用"]
+
+[[skill]]
+id = "pt-autograd"
+name = "PyTorch autograd"
+note = "计算图、反向传播机制、自定义梯度、no_grad 语义"
+level = "基础"
+status = "learning"
+subdomains = ["深度学习"]
+
+[[skill]]
+id = "pt-data"
+name = "DataLoader"
+note = "数据管道：Dataset/Sampler/collate、多进程加载、流水线优化"
+level = "基础"
+status = "learning"
+subdomains = ["深度学习"]
+
+[[skill]]
+id = "pt-amp"
+name = "混合精度训练"
+note = "FP16/BF16、GradScaler、loss scaling、FP8 训练（E4M3/E5M2、细粒度分块缩放、DeepSeek-V3）"
+level = "基础"
+status = "planned"
+subdomains = ["预训练", "工程优化"]
+
+[[skill]]
+id = "math-opt"
+name = "优化理论"
+note = "凸函数/凸集、GD/SGD、牛顿法、拉格朗日对偶、L1/L2 正则化、近端梯度"
+level = "基础"
+status = "mastered"
+subdomains = ["数学基础"]
+
+[[skill]]
+id = "math-info"
+name = "信息论"
+note = "熵、条件熵/互信息、交叉熵、KL 散度、Jensen 不等式、最大熵"
+level = "基础"
+status = "mastered"
+subdomains = ["数学基础"]
+
+[[skill]]
+id = "ml-tree"
+name = "树模型与集成"
+note = "决策树、随机森林、GBDT/XGBoost/LightGBM"
+level = "基础"
+status = "learning"
+subdomains = ["机器学习"]
+
+[[skill]]
+id = "ml-svm"
+name = "支持向量机"
+note = "间隔最大化、对偶、核技巧、SVM 推导"
+level = "基础"
+status = "learning"
+subdomains = ["机器学习"]
+
+[[skill]]
+id = "ml-cluster"
+name = "聚类与降维"
+note = "KMeans/DBSCAN、层次聚类、PCA/t-SNE/UMAP"
+level = "基础"
+status = "planned"
+subdomains = ["机器学习"]
+
+[[skill]]
+id = "knn"
+name = "K 近邻"
+note = "距离度量与 K 选择、决策边界、维数灾难"
+level = "基础"
+status = "planned"
+subdomains = ["机器学习"]
+
+[[skill]]
+id = "naive-bayes"
+name = "朴素贝叶斯"
+note = "条件独立假设、拉普拉斯平滑、文本分类应用"
+level = "基础"
+status = "planned"
+subdomains = ["机器学习"]
+
+[[skill]]
+id = "hmm"
+name = "隐马尔可夫模型"
+note = "前向-后向算法、维特比解码、Baum-Welch 参数估计"
+level = "基础"
+status = "planned"
+subdomains = ["机器学习"]
+
+[[skill]]
+id = "dl-cnn"
+name = "卷积神经网络"
+note = "卷积/池化、感受野、经典结构（ResNet 系）、特征金字塔"
+level = "基础"
+status = "learning"
+subdomains = ["深度学习"]
+
+[[skill]]
+id = "dl-rnn"
+name = "循环神经网络"
+note = "RNN/LSTM/GRU、序列建模、梯度消失与截断 BPTT"
+level = "基础"
+status = "learning"
+subdomains = ["深度学习"]
+
+[[skill]]
+id = "transformer"
+name = "Transformer"
+note = "三谱系架构（Encoder-only/Decoder-only/Enc-Dec）、残差+Pre-Norm 骨架、FFN/SwiGLU 知识存储、MoE 混合专家、Teacher Forcing、BERT/GPT/ViT 谱系、nanoGPT 最小实现（注意力见 tf-attention、位置编码见 tf-pos）"
+level = "基础"
+status = "planned"
+subdomains = ["深度学习"]
+
+[[skill]]
+id = "dl-train"
+name = "训练范式"
+note = "正则化（Dropout/权重衰减）、优化器选择、过拟合诊断"
+level = "基础"
+status = "learning"
+subdomains = ["深度学习"]
+
+[[skill]]
+id = "cv-det"
+name = "2D 目标检测"
+note = "两阶段/单阶段、anchor-free、DETR 系列"
+level = "基础"
+status = "mastered"
+subdomains = ["感知", "计算机视觉"]
+
+[[skill]]
+id = "cv-seg"
+name = "图像分割"
+note = "语义/实例/全景分割、U-Net/Mask R-CNN/SAM"
+level = "基础"
+status = "learning"
+subdomains = ["计算机视觉", "感知"]
+
+[[skill]]
+id = "cv-track"
+name = "目标跟踪"
+note = "单目标跟踪、相关滤波、SDE/判别式跟踪（多目标跟踪见 mot）"
+level = "基础"
+status = "learning"
+subdomains = ["计算机视觉", "感知"]
+
+[[skill]]
+id = "cv-feature"
+name = "特征提取与匹配"
+note = "SIFT/ORB、特征匹配、RANSAC 几何验证"
+level = "基础"
+status = "mastered"
+subdomains = ["计算机视觉", "感知与表征"]
+
+[[skill]]
+id = "tf-attention"
+name = "Attention"
+note = "注意力公式推导、多头注意力、变体（MQA/GQA/FlashAttention/MLA、稀疏 NSA/DSA、混合线性注意力）"
+level = "基础"
+status = "learning"
+subdomains = ["深度学习", "推理与部署"]
+
+[[skill]]
+id = "tf-pos"
+name = "位置编码"
+note = "正弦编码、可学习 PE、RoPE、ALiBi"
+level = "基础"
+status = "learning"
+subdomains = ["深度学习", "预训练"]
+
+[[skill]]
+id = "tokenization"
+name = "分词与词表"
+note = "BPE/SentencePiece、token 成本、中文词表设计"
+level = "基础"
+status = "planned"
+subdomains = ["预训练"]
+
+[[skill]]
+id = "lm-objective"
+name = "语言模型训练目标"
+note = "CLM/MLM、FIM/MTP 多 Token 预测（DeepSeek-V3）、Scaling Law 直觉"
+level = "基础"
+status = "planned"
+subdomains = ["预训练"]
+
+[[skill]]
+id = "cot"
+name = "CoT"
+note = "zero-shot/few-shot CoT、自洽性、CoT 的适用边界"
+level = "基础"
+status = "learning"
+subdomains = ["模型与推理"]
+
+[[skill]]
+id = "react"
+name = "ReAct"
+note = "推理-行动交替、轨迹组织、失败恢复、CoT-only 幻觉/Act-only 规划缺失对照、扩展推理与工具调用原生统一"
+level = "基础"
+status = "learning"
+subdomains = ["模型与推理"]
+
+[[skill]]
+id = "struct-out"
+name = "结构化输出"
+note = "JSON schema 约束、函数式输出、输出校验"
+level = "基础"
+status = "learning"
+subdomains = ["模型与推理"]
+
+[[skill]]
+id = "func-call"
+name = "Function Calling"
+note = "工具 schema 设计、错误处理、循环终止条件"
+level = "基础"
+status = "learning"
+subdomains = ["工具与协议", "大模型应用与工程"]
+
+[[skill]]
+id = "mcp"
+name = "MCP"
+note = "工具/资源/提示三大原语与服务器开发、WebMCP（浏览器端原生语义交互）、MHS（物理硬件接口规范）"
+level = "基础"
+status = "planned"
+subdomains = ["工具与协议", "Agent 工具链"]
+
+[[skill]]
+id = "ad-proc"
+name = "概率与随机过程"
+note = "多元高斯、递归贝叶斯、马尔可夫性、SDE、GMM、粒子滤波"
+level = "基础"
+status = "learning"
+subdomains = ["数学与控制"]
+
+[[skill]]
+id = "ad-geo"
+name = "三维几何与旋转表示"
+note = "SO(3)/SE(3)、欧拉角/四元数、李代数扰动模型、变换链"
+level = "基础"
+status = "learning"
+subdomains = ["数学与控制"]
+
+[[skill]]
+id = "ad-control"
+name = "控制理论（车辆）"
+note = "PID/抗饱和、LQR/Riccati、纯追踪/Stanley、ACC 与串稳定性"
+level = "基础"
+status = "planned"
+subdomains = ["数学与控制", "规划与控制"]
+
+[[skill]]
+id = "ad-overview"
+name = "自动驾驶概述"
+note = "SAE L0-L5 分级、感知-定位-预测-规划-控制五大模块、行业格局（Waymo/Tesla/Apollo 路线）、纯视觉 vs 多传感器之争、数据闭环与影子模式、车路云一体化、功能安全概览（深入见 e2e-ad/ota-fleet/v2x/ad-safety）"
+level = "基础"
+status = "learning"
+subdomains = ["概述与体系"]
+
+[[skill]]
+id = "ad-hw"
+name = "自动驾驶硬件与计算平台"
+note = "线控系统、Orin/Thor/DriveOS、华为 MDC/地平线 J6 算力格局"
+level = "基础"
+status = "planned"
+subdomains = ["系统与工程", "智驾工具链"]
+
+[[skill]]
+id = "ad-localization"
+name = "高精度定位"
+note = "GNSS/RTK/PPP-RTK、组合导航、VIO、LiDAR 定位（ICP/NDT/Scan Context）"
+level = "基础"
+status = "planned"
+subdomains = ["定位"]
+
+[[skill]]
+id = "ad-datasets"
+name = "数据集与开源框架"
+note = "KITTI/nuScenes/Waymo/Argoverse2/nuPlan/ONCE、Apollo/Autoware、CARLA 闭环评估"
+level = "基础"
+status = "planned"
+subdomains = ["数据与仿真", "评测与安全", "智驾工具链"]
+
+[[skill]]
+id = "sensors"
+name = "传感器与标定"
+note = "相机/激光雷达/毫米波特性，内外参标定"
+level = "基础"
+status = "mastered"
+subdomains = ["感知"]
+
+[[skill]]
+id = "bev"
+name = "BEV"
+note = "LSS/BEVFormer 类视图变换的原理对比"
+level = "基础"
+status = "learning"
+subdomains = ["感知"]
+
+[[skill]]
+id = "path-planning"
+name = "路径规划"
+note = "图搜索（Dijkstra/A*/D*）、采样规划（RRT/RRT*/PRM）、反应式避障（DWA/势场）"
+level = "基础"
+status = "planned"
+subdomains = ["规划与控制", "动作空间与控制"]
+
+[[skill]]
+id = "ro-lie"
+name = "李群与李代数"
+note = "SO(3)/SE(3)、hat/vee、指数/对数映射（Rodrigues）、伴随表示"
+level = "基础"
+status = "learning"
+subdomains = ["机器人数学"]
+
+[[skill]]
+id = "ro-kin"
+name = "运动学（POE/雅可比）"
+note = "旋量正运动学、逆运动学、空间/体雅可比、奇异性、可操作度"
+level = "基础"
+status = "planned"
+subdomains = ["机器人数学"]
+
+[[skill]]
+id = "robot-overview"
+name = "机器人学概述"
+note = "感知-决策-执行闭环、机器人分类、五大子系统、四大坐标系"
+level = "基础"
+status = "learning"
+subdomains = ["系统与部署"]
+
+[[skill]]
+id = "ros2"
+name = "ROS2"
+note = "机器人中间件：话题/服务/动作、DDS、生命周期节点、Action 取消终态语义（取消确认≠已停止）、Zenoh 互联两路径（DDS 桥接 vs rmw_zenoh）"
+level = "基础"
+status = "planned"
+subdomains = ["系统与部署", "系统与工程", "机器人工具链"]
+
+[[skill]]
+id = "ipc"
+name = "进程间通信"
+note = "控制面/状态面/数据面分类、ZeroMQ 四模式（REQ-REP 重试/PUB-SUB 新鲜度/ROUTER-DEALER 路由）、共享内存帧描述符与零拷贝边界、套接字单线程所有权"
+level = "基础"
+status = "planned"
+subdomains = ["系统与部署", "工具使用"]
+
+[[skill]]
+id = "cuda"
+name = "CUDA"
+note = "GPU 并行线程模型、显存优化、Nsight 调优（JD P0）"
+level = "基础"
+status = "planned"
+subdomains = ["工程优化"]
+
+[[skill]]
+id = "tensorflow"
+name = "TensorFlow"
+note = "Keras 建模、TFLite/TFServing 工业部署（遗留栈）"
+level = "基础"
+status = "planned"
+subdomains = ["工具使用"]
+
+[[skill]]
+id = "scipy"
+name = "SciPy"
+note = "数值积分/插值/稀疏矩阵、scipy.optimize 优化器"
+level = "基础"
+status = "planned"
+subdomains = ["工具使用"]
+
+[[skill]]
+id = "vit"
+name = "ViT"
+note = "ViT/Swin/ConvNeXt 骨干、MAE/DINOv2 自监督预训练"
+level = "基础"
+status = "planned"
+subdomains = ["计算机视觉"]
+
+[[skill]]
+id = "gazebo"
+name = "Gazebo"
+note = "Gazebo/ROS 集成仿真、传感器插件与世界建模"
+level = "基础"
+status = "planned"
+subdomains = ["仿真平台"]
+
+[[skill]]
+id = "mujoco"
+name = "MuJoCo"
+note = "MJCF 建模、接触精度、MJX 并行、DM Control/RoboSuite/robomimic/MetaWorld 基准"
+level = "基础"
+status = "planned"
+subdomains = ["仿真平台"]
+
+[[skill]]
+id = "openapi"
+name = "OpenAPI / JSON-RPC"
+note = "接口描述协议、schema 驱动的工具生成、Postman/ApiFox 调试"
+level = "基础"
+status = "planned"
+subdomains = ["工具与协议", "Agent 工具链"]
+
+[[skill]]
+id = "nlp-cls"
+name = "文本分类"
+note = "预训练模型微调、多标签与层次分类"
+level = "基础"
+status = "planned"
+subdomains = ["自然语言处理"]
+
+[[skill]]
+id = "sentiment"
+name = "情感分析"
+note = "细粒度情感、方面级与立场检测"
+level = "基础"
+status = "planned"
+subdomains = ["自然语言处理"]
+
+[[skill]]
+id = "loss-func"
+name = "损失函数"
+note = "MSE/Huber/CE/BCE/Focal/KL/InfoNCE 选型、Label Smoothing"
+level = "基础"
+status = "planned"
+subdomains = ["深度学习"]
+
+[[skill]]
+id = "residual"
+name = "残差连接"
+note = "Skip Connection、Pre-Activation、DenseNet、梯度高速路"
+level = "基础"
+status = "planned"
+subdomains = ["深度学习"]
+
+[[skill]]
+id = "init"
+name = "参数初始化"
+note = "Xavier/Kaiming/正交初始化、预训练即初始化"
+level = "基础"
+status = "planned"
+subdomains = ["深度学习"]
+
+[[skill]]
+id = "data-aug"
+name = "数据增强"
+note = "Mixup/CutMix/RandAugment/AutoAugment、语义保持约束"
+level = "基础"
+status = "planned"
+subdomains = ["机器学习"]
+
+[[skill]]
+id = "cpp-perf"
+name = "C++ 性能调优"
+note = "profiling、缓存友好代码、零成本抽象、内联与编译优化"
+level = "进阶"
+status = "planned"
+subdomains = ["工程优化"]
+
+[[skill]]
+id = "pt-ckpt"
+name = "checkpoint 与显存优化"
+note = "模型保存恢复、梯度累积、显存分析与 offload"
+level = "进阶"
+status = "planned"
+subdomains = ["工程优化"]
+
+[[skill]]
+id = "algo-dp"
+name = "动态规划"
+note = "状态设计五步法、背包（0-1/完全/多重）、LCS/LIS/编辑距离、区间/状压/树形 DP、滚动数组优化"
+level = "进阶"
+status = "planned"
+subdomains = ["算法与数据结构"]
+
+[[skill]]
+id = "algo-greedy"
+name = "贪心算法"
+note = "区间调度、哈夫曼编码、跳跃游戏、交换论证证明"
+level = "进阶"
+status = "planned"
+subdomains = ["算法与数据结构"]
+
+[[skill]]
+id = "algo-divide"
+name = "分治"
+note = "归并、快速选择（第 k 大，平均 O(n)）、最近点对"
+level = "进阶"
+status = "planned"
+subdomains = ["算法与数据结构"]
+
+[[skill]]
+id = "algo-backtrack"
+name = "回溯"
+note = "回溯模板、全排列/子集/组合、N 皇后、剪枝优化"
+level = "进阶"
+status = "planned"
+subdomains = ["算法与数据结构"]
+
+[[skill]]
+id = "algo-adv"
+name = "高级数据结构"
+note = "线段树（懒标记）、树状数组、并查集（路径压缩）、Trie、LRU/LFU"
+level = "进阶"
+status = "planned"
+subdomains = ["算法与数据结构"]
+
+[[skill]]
+id = "dl-tensor"
+name = "张量运算与矩阵分解"
+note = "einsum、条件数与数值稳定性、正交初始化、低秩近似与 LoRA"
+level = "进阶"
+status = "learning"
+subdomains = ["数学基础"]
+
+[[skill]]
+id = "dl-matrixcalc"
+name = "矩阵微积分与自动微分"
+note = "Jacobian 链、反向传播的矩阵形式、vec/Kronecker、前向/反向模式 AD"
+level = "进阶"
+status = "learning"
+subdomains = ["数学基础"]
+
+[[skill]]
+id = "dl-opt"
+name = "深度学习优化"
+note = "Momentum/RMSProp/Adam/AdamW 解耦衰减、Warmup/Cosine/WSD 调度、Muon/SOAP 矩阵优化器、BN 与训练稳定性、梯度裁剪"
+level = "进阶"
+status = "planned"
+subdomains = ["数学基础"]
+
+[[skill]]
+id = "dl-num"
+name = "数值方法（混合精度/量化）"
+note = "FP16/BF16/FP32、Loss Scaling、LogSumExp、PTQ/QAT 量化数学"
+level = "进阶"
+status = "planned"
+subdomains = ["数学基础"]
+
+[[skill]]
+id = "rl-mdp"
+name = "MDP 与值函数"
+note = "马尔可夫决策过程、Bellman 方程、值迭代/策略迭代"
+level = "进阶"
+status = "planned"
+subdomains = ["强化学习"]
+
+[[skill]]
+id = "rl-pg"
+name = "策略梯度"
+note = "REINFORCE、基线与方差缩减、探索-利用（ε-greedy/熵正则/参数噪声）、GAE"
+level = "进阶"
+status = "planned"
+subdomains = ["强化学习"]
+
+[[skill]]
+id = "rl-ppo"
+name = "PPO 与 TRPO"
+note = "重要性采样、裁剪目标、信任域约束、Penalty 自适应 KL、多 epoch 复用"
+level = "进阶"
+status = "planned"
+subdomains = ["强化学习"]
+
+[[skill]]
+id = "tuning"
+name = "训练调参与诊断"
+note = "loss 看诊：过拟合、梯度爆炸、学习率策略"
+level = "进阶"
+status = "planned"
+subdomains = ["工程优化"]
+
+[[skill]]
+id = "sft"
+name = "SFT"
+note = "指令数据构造、全参微调流程（效果上限最高、数据充足/7B 以下首选）、损失掩码"
+level = "进阶"
+status = "planned"
+subdomains = ["后训练与对齐", "工程与部署"]
+
+[[skill]]
+id = "lora"
+name = "LoRA / QLoRA"
+note = "低秩分解、秩选择、QLoRA 量化基座、AdaLoRA SVD 动态分配秩、DoRA 幅值+方向分解、Prefix/Adapter/Prompt Tuning/P-Tuning v2/(IA)³ PEFT 谱系（参数效率 100%→0.01%）、全线性层覆盖、learns less/forgets less"
+level = "进阶"
+status = "planned"
+subdomains = ["后训练与对齐", "轻量化与压缩"]
+
+[[skill]]
+id = "rlhf"
+name = "RLHF"
+note = "偏好数据、奖励建模、PPO 对齐训练、RLAIF/Constitutional AI、对齐税"
+level = "进阶"
+status = "planned"
+subdomains = ["后训练与对齐", "工程与部署"]
+
+[[skill]]
+id = "dpo"
+name = "DPO"
+note = "直接偏好优化、无奖励模型的推导与应用、IPO/KTO/ORPO/SimPO 变体"
+level = "进阶"
+status = "planned"
+subdomains = ["后训练与对齐", "工程与部署"]
+
+[[skill]]
+id = "embedding"
+name = "Embedding"
+note = "句向量训练、对比目标、指令化 embedding"
+level = "进阶"
+status = "learning"
+subdomains = ["大模型应用与工程", "自然语言处理"]
+
+[[skill]]
+id = "vecdb"
+name = "向量库与检索"
+note = "ANN 索引（HNSW/IVF）、Milvus/faiss 选型"
+level = "进阶"
+status = "learning"
+subdomains = ["大模型应用与工程", "记忆与知识", "Agent 工具链"]
+
+[[skill]]
+id = "rerank"
+name = "重排序"
+note = "cross-encoder 重排、混合检索融合"
+level = "进阶"
+status = "planned"
+subdomains = ["大模型应用与工程"]
+
+[[skill]]
+id = "prompt-eng"
+name = "提示词工程"
+note = "结构化提示词、few-shot、思维链提示"
+level = "进阶"
+status = "planned"
+subdomains = ["模型与推理", "大模型应用与工程"]
+
+[[skill]]
+id = "decode-strategy"
+name = "自回归解码策略"
+note = "Greedy/Beam Search、Temperature/Top-k/Top-p（Nucleus）采样、Repetition Penalty、确定性与多样性权衡调参"
+level = "进阶"
+status = "planned"
+subdomains = ["大模型应用与工程", "模型与推理"]
+
+[[skill]]
+id = "llm-eval"
+name = "大模型评测"
+note = "评测集建设、自动化评测（LM Eval Harness/OpenCompass）、基准选择"
+level = "进阶"
+status = "planned"
+subdomains = ["大模型应用与工程"]
+
+[[skill]]
+id = "llm"
+name = "LLM"
+note = "预训练-微调-对齐全流程；VLA/VLN 的语言底座"
+level = "进阶"
+status = "learning"
+subdomains = ["预训练", "模型与学习范式"]
+
+[[skill]]
+id = "vlm"
+name = "VLM"
+note = "视觉编码器 + 投影层 + LLM 的组合设计"
+level = "进阶"
+status = "planned"
+subdomains = ["预训练", "模型与学习范式", "多模态"]
+
+[[skill]]
+id = "agent-framework"
+name = "Agent 框架工程"
+note = "LangGraph 等状态机式编排、断点恢复、人机协同、显式状态图（节点模型调用/边条件路由/共享 State，协作拓扑为特例）、行为树（恢复成功≠任务成功、重试预算与无进展检测）"
+level = "进阶"
+status = "planned"
+subdomains = ["多智能体编排", "工程与部署", "Agent 工具链"]
+
+[[skill]]
+id = "memory"
+name = "记忆与上下文管理"
+note = "分层记忆、上下文压缩、会话状态持久化、CoALA 四类记忆（工作=窗口/情节=轨迹/语义=事实图谱/程序=SOP）、失效治理（被取代/陈旧/幻觉污染、级联溯源清理）"
+level = "进阶"
+status = "planned"
+subdomains = ["记忆与知识"]
+
+[[skill]]
+id = "multi-agent"
+name = "多 Agent 协作"
+note = "角色分工、消息传递、冲突消解、五种协作拓扑（中心化/层级/流水线/群聊/状态图）、拆分判据（紧耦合→单 Agent，可并行→扇出隔离）、四失效模式（错误放大/上下文分裂/成本爆炸/责任扩散）"
+level = "进阶"
+status = "planned"
+subdomains = ["多智能体编排"]
+
+[[skill]]
+id = "ad-filter"
+name = "贝叶斯滤波与状态估计"
+note = "KF/EKF/UKF/ESKF、因子图优化、IMU 预积分、多传感器融合"
+level = "进阶"
+status = "planned"
+subdomains = ["数学与控制", "感知"]
+
+[[skill]]
+id = "ad-projgeo"
+name = "射影几何"
+note = "针孔模型/畸变、对极几何、单应、PnP/三角化、Bundle Adjustment、BEV 变换、Zhang 平面标定、SGM 半全局匹配与 Census 代价"
+level = "进阶"
+status = "planned"
+subdomains = ["数学与控制"]
+
+[[skill]]
+id = "hd-map"
+name = "高精地图"
+note = "OpenDRIVE/Lanelet2/Apollo 格式、重地图 vs 轻地图/无地图（MapTR/HDMapNet）"
+level = "进阶"
+status = "planned"
+subdomains = ["定位"]
+
+[[skill]]
+id = "v2x"
+name = "V2X"
+note = "V2V/V2I/V2P/V2N、C-V2X vs DSRC、路侧感知、云端协同"
+level = "进阶"
+status = "planned"
+subdomains = ["系统与工程"]
+
+[[skill]]
+id = "det-3d"
+name = "3D 目标检测"
+note = "DETR3D/PETR 系列、多视角融合、时序融合、LiDAR 体素路线（VoxelNet/SECOND 稀疏卷积/PointPillars 柱编码）"
+level = "进阶"
+status = "planned"
+subdomains = ["感知"]
+
+[[skill]]
+id = "mot"
+name = "多目标跟踪"
+note = "数据关联（匈牙利/JPDA）、卡尔曼滤波轨迹、ReID 关联"
+level = "进阶"
+status = "planned"
+subdomains = ["感知"]
+
+[[skill]]
+id = "occupancy"
+name = "Occupancy"
+note = "体素表达、类别无关的障碍物表达、表示演进（TPV 三平面→稀疏与自适应分辨率→高斯表示与 Mamba 线性骨干）、时序世界模型化"
+level = "进阶"
+status = "planned"
+subdomains = ["感知", "感知与表征"]
+
+[[skill]]
+id = "traj-pred"
+name = "轨迹预测"
+note = "多模态轨迹生成、地图先验融合"
+level = "进阶"
+status = "planned"
+subdomains = ["预测与决策"]
+
+[[skill]]
+id = "ro-diffgeo"
+name = "微分几何"
+note = "流形/坐标卡、切空间/切丛、微分映射（Jacobian 推广）、黎曼度量、完整/非完整约束"
+level = "进阶"
+status = "planned"
+subdomains = ["机器人数学"]
+
+[[skill]]
+id = "ro-dyn"
+name = "动力学（拉格朗日/RNEA）"
+note = "Euler-Lagrange、M/C/g 标准形式、牛顿-欧拉递推、接触动力学/互补问题"
+level = "进阶"
+status = "planned"
+subdomains = ["机器人数学"]
+
+[[skill]]
+id = "ro-control"
+name = "控制论（机器人）"
+note = "计算力矩法、阻抗/导纳控制、LQR、自适应控制、Lyapunov 稳定性"
+level = "进阶"
+status = "planned"
+subdomains = ["机器人数学", "动作空间与控制"]
+
+[[skill]]
+id = "slam"
+name = "SLAM"
+note = "前端-后端-回环架构、视觉 SLAM（ORB-SLAM3/VINS）、LiDAR SLAM（LOAM/LIO-SAM）、多传感器融合、离线 SfM/MVS 管线（COLMAP）对照"
+level = "进阶"
+status = "planned"
+subdomains = ["感知与表征"]
+
+[[skill]]
+id = "manipulation"
+name = "机械臂操作与抓取"
+note = "力封闭/形封闭、抓取采样与深度学习抓取（AnyGrasp）、灵巧手与触觉、接触力学"
+level = "进阶"
+status = "planned"
+subdomains = ["动作空间与控制"]
+
+[[skill]]
+id = "mobile-robots"
+name = "移动机器人"
+note = "差速/阿克曼/全向底盘、四足步态与 WBC、人形 ZMP/MPC、自主导航分层架构"
+level = "进阶"
+status = "planned"
+subdomains = ["动作空间与控制"]
+
+[[skill]]
+id = "vla"
+name = "VLA"
+note = "RT-1/RT-2/OpenVLA/π0 技术路线对比、残差 VLA（冻结骨干+RL 残差修正）"
+level = "进阶"
+status = "learning"
+subdomains = ["模型与学习范式", "端到端与学习范式"]
+
+[[skill]]
+id = "il"
+name = "模仿学习"
+note = "BC/Diffusion Policy、动作表征、多模态、数据效率"
+level = "进阶"
+status = "planned"
+subdomains = ["模型与学习范式", "端到端与学习范式"]
+
+[[skill]]
+id = "teleop"
+name = "遥操作与数据采集"
+note = "真机数据产线、ALOHA/UMI 采集方案、质量与多样性控制"
+level = "进阶"
+status = "planned"
+subdomains = ["数据与训练基建", "机器人工具链"]
+
+[[skill]]
+id = "simd"
+name = "SIMD 向量化"
+note = "NEON/SSE/AVX 向量化编程、CPU 推理加速"
+level = "进阶"
+status = "planned"
+subdomains = ["工程优化"]
+
+[[skill]]
+id = "onnx-trt"
+name = "ONNX/TensorRT"
+note = "ONNX 导出转换、TensorRT/TensorRT-LLM 引擎、OpenVINO"
+level = "进阶"
+status = "planned"
+subdomains = ["推理与部署", "大模型工具链"]
+
+[[skill]]
+id = "jax"
+name = "JAX"
+note = "jit/vmap/grad 变换、XLA 编译、Flax/Equinox"
+level = "进阶"
+status = "planned"
+subdomains = ["工具使用"]
+
+[[skill]]
+id = "geo-compute"
+name = "计算几何"
+note = "凸包/Voronoi/最近邻、碰撞检测与空间索引"
+level = "进阶"
+status = "planned"
+subdomains = ["机器人数学"]
+
+[[skill]]
+id = "contact-mech"
+name = "接触力学"
+note = "摩擦锥、接触动力学建模、软接触与抓取力学"
+level = "进阶"
+status = "planned"
+subdomains = ["动作空间与控制"]
+
+[[skill]]
+id = "nerf"
+name = "NeRF"
+note = "体渲染方程、位置编码、Instant-NGP 加速、Mip-NeRF 无界场景、Block-NeRF 城市级"
+level = "进阶"
+status = "planned"
+subdomains = ["计算机视觉", "感知与表征", "数据与仿真", "数字孪生与仿真"]
+
+[[skill]]
+id = "gs"
+name = "3D Gaussian Splatting"
+note = "高斯泼溅光栅化、重建与编辑、实时渲染、动态 4D（时间轨迹/变形场/非刚体形变）、语言嵌入可查询语义（LangSplat 系）"
+level = "进阶"
+status = "planned"
+subdomains = ["计算机视觉", "感知与表征", "数据与仿真", "数字孪生与仿真"]
+
+[[skill]]
+id = "pointcloud"
+name = "点云处理与学习"
+note = "PointNet 系与层级化变体、EdgeConv 动态图、Point Transformer 注意力、三维对比预训练、配准（ICP/NDT）、下采样与几何特征"
+level = "进阶"
+status = "planned"
+subdomains = ["计算机视觉", "感知", "感知与表征"]
+
+[[skill]]
+id = "video-underst"
+name = "视频理解"
+note = "时序建模、动作识别与时序动作定位"
+level = "进阶"
+status = "planned"
+subdomains = ["多模态"]
+
+[[skill]]
+id = "mpc"
+name = "MPC"
+note = "滚动时域优化、约束处理、OSQP/QP 求解器"
+level = "进阶"
+status = "planned"
+subdomains = ["数学与控制", "规划与控制", "动作空间与控制"]
+
+[[skill]]
+id = "visual-servo"
+name = "视觉伺服"
+note = "IBVS/PBVS、手眼标定、视觉闭环操作"
+level = "进阶"
+status = "planned"
+subdomains = ["动作空间与控制"]
+
+[[skill]]
+id = "zmp"
+name = "双足平衡控制"
+note = "ZMP/Capture Point、步态规划与全身平衡"
+level = "进阶"
+status = "planned"
+subdomains = ["动作空间与控制"]
+
+[[skill]]
+id = "dqn"
+name = "值函数强化学习"
+note = "DQN/Double/RAINBOW、经验回放与目标网络"
+level = "进阶"
+status = "planned"
+subdomains = ["强化学习"]
+
+[[skill]]
+id = "sac"
+name = "连续控制强化学习"
+note = "DDPG/TD3/SAC、最大熵与温度自动调节、FastTD3 大规模并行异策略"
+level = "进阶"
+status = "planned"
+subdomains = ["强化学习"]
+
+[[skill]]
+id = "a2c"
+name = "Actor-Critic"
+note = "A2C/A3C/IMPALA、并行采样与优势估计"
+level = "进阶"
+status = "planned"
+subdomains = ["强化学习"]
+
+[[skill]]
+id = "grpo"
+name = "GRPO"
+note = "组相对策略优化、LLM 推理强化（R1 路线）、DAPO/GSPO/VAPO/Dr.GRPO/CISPO 改进"
+level = "进阶"
+status = "planned"
+subdomains = ["后训练与对齐"]
+
+[[skill]]
+id = "dp"
+name = "Diffusion Policy"
+note = "扩散策略动作去噪、多模态动作分布、动作分块与滚动时域控制（JD P0）"
+level = "进阶"
+status = "planned"
+subdomains = ["模型与学习范式"]
+
+[[skill]]
+id = "act"
+name = "ACT"
+note = "CVAE 动作分块、高频双臂模仿（Action Chunking）"
+level = "进阶"
+status = "planned"
+subdomains = ["模型与学习范式", "动作空间与控制"]
+
+[[skill]]
+id = "dagger"
+name = "DAgger"
+note = "数据集聚合、模仿学习分布偏移修正"
+level = "进阶"
+status = "planned"
+subdomains = ["模型与学习范式"]
+
+[[skill]]
+id = "grasp-6dof"
+name = "6DoF 抓取"
+note = "抓取位姿估计（AnyGrasp/GraspNet）、碰撞检测"
+level = "进阶"
+status = "planned"
+subdomains = ["动作空间与控制"]
+
+[[skill]]
+id = "tactile"
+name = "触觉传感"
+note = "GelSight/DIGIT 视触融合策略（JD P1）"
+level = "进阶"
+status = "planned"
+subdomains = ["感知与表征"]
+
+[[skill]]
+id = "dexterous"
+name = "灵巧手操作"
+note = "Allegro/Shadow/LEAP 多指协调控制"
+level = "进阶"
+status = "planned"
+subdomains = ["动作空间与控制"]
+
+[[skill]]
+id = "domain-rand"
+name = "域随机化"
+note = "视觉/物理参数扰动、泛化训练"
+level = "进阶"
+status = "planned"
+subdomains = ["数据与训练基建", "数据与仿真", "数字孪生与仿真"]
+
+[[skill]]
+id = "sysid"
+name = "系统辨识"
+note = "参数估计、灰箱建模、Real2Sim"
+level = "进阶"
+status = "planned"
+subdomains = ["数据与训练基建"]
+
+[[skill]]
+id = "digital-twin"
+name = "数字孪生；本体孪生+世界孪生双轨（Cosmos 官方框架）"
+note = "Real2Sim/Sim2Real 双向数字孪生、Omniverse 体系"
+level = "进阶"
+status = "planned"
+subdomains = ["数据与训练基建", "数字孪生与仿真"]
+
+[[skill]]
+id = "isaac"
+name = "Isaac Sim/Gym"
+note = "GPU 并行仿真、Isaac Lab RL 训练环境"
+level = "进阶"
+status = "planned"
+subdomains = ["仿真平台"]
+
+[[skill]]
+id = "carla"
+name = "CARLA"
+note = "自动驾驶仿真、传感器与场景批量生成"
+level = "进阶"
+status = "planned"
+subdomains = ["仿真平台"]
+
+[[skill]]
+id = "sapien"
+name = "SAPIEN"
+note = "PartNet-Mobility 铰链物体、物理交互仿真"
+level = "进阶"
+status = "planned"
+subdomains = ["仿真平台"]
+
+[[skill]]
+id = "genesis"
+name = "Genesis；世界模型替代显式物理引擎（Cosmos3-H-Dreams 类生成式仿真）"
+note = "生成式物理仿真、并行速度与可微性"
+level = "进阶"
+status = "planned"
+subdomains = ["仿真平台", "数字孪生与仿真"]
+
+[[skill]]
+id = "moveit"
+name = "MoveIt2"
+note = "运动规划栈（OMPL/CHOMP/STOMP、cuRobo）、碰撞检测与轨迹执行"
+level = "进阶"
+status = "planned"
+subdomains = ["动作空间与控制", "机器人工具链"]
+
+[[skill]]
+id = "ethercat"
+name = "实时总线"
+note = "EtherCAT/CANopen 实时通信、伺服驱动集成"
+level = "进阶"
+status = "planned"
+subdomains = ["系统与部署"]
+
+[[skill]]
+id = "reflection"
+name = "Reflection"
+note = "生成-评审-修正循环、批评信号设计"
+level = "进阶"
+status = "planned"
+subdomains = ["模型与推理"]
+
+[[skill]]
+id = "reflexion"
+name = "Reflexion"
+note = "语言化经验、失败轨迹反馈与再尝试、Actor/Evaluator/Self-Reflection 三角分工、无梯度语言强化学习"
+level = "进阶"
+status = "planned"
+subdomains = ["模型与推理"]
+
+[[skill]]
+id = "tot"
+name = "Tree-of-Thought"
+note = "思维树分支搜索、价值评估与回溯、IO/CoT/ToT 推理结构对比、RAP（MCTS 引入 LLM 推理）"
+level = "进阶"
+status = "planned"
+subdomains = ["模型与推理"]
+
+[[skill]]
+id = "planning"
+name = "任务分解与规划"
+note = "子目标拆解、依赖排序、执行计划生成、ReWOO 计划先行（Planner/Worker/Solver 分离、证据占位符；外层粗规划+内层 ReAct）"
+level = "进阶"
+status = "planned"
+subdomains = ["模型与推理"]
+
+[[skill]]
+id = "dialog-mgmt"
+name = "多轮对话管理"
+note = "对话状态跟踪、槽位管理、上下文衔接"
+level = "进阶"
+status = "planned"
+subdomains = ["模型与推理", "自然语言处理"]
+
+[[skill]]
+id = "agent-skills"
+name = "Agent Skills"
+note = "SKILL.md 规范、渐进式披露、打包分发、Prompt/Tool/Skill/Subagent 四层边界、自由度分级（启发式/参数化/确定性）、三级发现优先级"
+level = "进阶"
+status = "planned"
+subdomains = ["工具与协议"]
+
+[[skill]]
+id = "tool-routing"
+name = "工具选择与路由"
+note = "语义匹配选工具、路由策略与降级"
+level = "进阶"
+status = "planned"
+subdomains = ["工具与协议"]
+
+[[skill]]
+id = "parallel-call"
+name = "并行工具调用"
+note = "并发调用编排、结果聚合与超时处理"
+level = "进阶"
+status = "planned"
+subdomains = ["工具与协议"]
+
+[[skill]]
+id = "idempotency"
+name = "幂等重试设计"
+note = "副作用控制、重试语义与去重"
+level = "进阶"
+status = "planned"
+subdomains = ["工具与协议"]
+
+[[skill]]
+id = "rag"
+name = "RAG"
+note = "（体系）混合检索 + 查询改写 + 重排的完整 RAG 链路（LlamaIndex 类框架）"
+level = "进阶"
+status = "planned"
+subskills = ["embedding", "vecdb", "rerank"]
+subdomains = ["大模型应用与工程", "记忆与知识"]
+
+[[skill]]
+id = "ctx-window"
+name = "上下文窗口管理"
+note = "窗口预算分配、分段策略与溢出处理、上下文工程四操作（写入/选择/压缩/隔离）、三类失效（污染/干扰/混淆）"
+level = "进阶"
+status = "planned"
+subdomains = ["记忆与知识"]
+
+[[skill]]
+id = "lt-memory"
+name = "跨会话持久记忆"
+note = "写入/检索策略、会话状态沉淀、生命周期四阶段（编码/组织/检索/遗忘）、三路混合检索（向量+BM25+图）、时近度×重要度×相关度加权、时态知识图谱/海马体索引"
+level = "进阶"
+status = "planned"
+subdomains = ["记忆与知识"]
+
+[[skill]]
+id = "tracing"
+name = "LLM 全链路追踪"
+note = "span 级调用链、LangSmith/Langfuse/Phoenix、轨迹分析与耗时归因"
+level = "进阶"
+status = "planned"
+subdomains = ["质量与安全", "Agent 工具链"]
+
+[[skill]]
+id = "hitl"
+name = "人工确认门"
+note = "审批流、升级策略与确认点设计"
+level = "进阶"
+status = "planned"
+subdomains = ["质量与安全"]
+
+[[skill]]
+id = "perm-tiers"
+name = "权限分级"
+note = "最小授权、作用域控制与分级策略"
+level = "进阶"
+status = "planned"
+subdomains = ["质量与安全"]
+
+[[skill]]
+id = "pose-6d"
+name = "6D 位姿估计"
+note = "PoseCNN/DenseFusion、模型法与学习法"
+level = "进阶"
+status = "planned"
+subdomains = ["感知与表征", "计算机视觉"]
+
+[[skill]]
+id = "depth-est"
+name = "深度估计"
+note = "单目/双目深度、Metric3D 类几何自适应、Depth Anything 半监督数据引擎（伪标签+强增强）、DPT ViT 密集预测、扩散先验（Marigold）"
+level = "进阶"
+status = "planned"
+subdomains = ["感知与表征", "感知", "计算机视觉"]
+
+[[skill]]
+id = "proprio-fusion"
+name = "本体感知融合"
+note = "关节状态/IMU/力矩反馈融合"
+level = "进阶"
+status = "planned"
+subdomains = ["感知与表征"]
+
+[[skill]]
+id = "mm-fusion"
+name = "多模态传感器融合"
+note = "视触/视深/惯性融合、模态对齐"
+level = "进阶"
+status = "planned"
+subdomains = ["感知与表征", "感知", "多模态"]
+
+[[skill]]
+id = "synthetic-data"
+name = "仿真合成数据"
+note = "生成式数据、场景与轨迹合成"
+level = "进阶"
+status = "planned"
+subdomains = ["数据与训练基建", "数据与仿真", "物理AI 数据工厂"]
+
+[[skill]]
+id = "demo-aug"
+name = "演示数据增广"
+note = "轨迹扰动、视角变换与域增广"
+level = "进阶"
+status = "planned"
+subdomains = ["数据与训练基建"]
+
+[[skill]]
+id = "fault-recovery"
+name = "故障恢复与重试"
+note = "异常检测-降级-恢复策略链"
+level = "进阶"
+status = "planned"
+subdomains = ["系统与部署"]
+
+[[skill]]
+id = "bench-embodied"
+name = "具身评测基准"
+note = "LIBERO/CALVIN/RoboCasa 与真机长程任务"
+level = "进阶"
+status = "planned"
+subdomains = ["评测与安全"]
+
+[[skill]]
+id = "anomaly-det"
+name = "异常行为检测"
+note = "执行异常与分布外行为识别"
+level = "进阶"
+status = "planned"
+subdomains = ["评测与安全"]
+
+[[skill]]
+id = "radar"
+name = "毫米波雷达感知"
+note = "4D 雷达点云、多普勒与径向速度"
+level = "进阶"
+status = "planned"
+subdomains = ["感知"]
+
+[[skill]]
+id = "lane-det"
+name = "车道线检测"
+note = "车道线参数化、拓扑关系与拟合"
+level = "进阶"
+status = "planned"
+subdomains = ["感知"]
+
+[[skill]]
+id = "traffic-elem"
+name = "交通要素感知"
+note = "红绿灯/标志牌识别与灯态判断"
+level = "进阶"
+status = "planned"
+subdomains = ["感知"]
+
+[[skill]]
+id = "data-pipeline"
+name = "预训练数据工程"
+note = "清洗/去重/配比/质量过滤、中期训练退火（Llama3/OLMo2/Qwen3）"
+level = "进阶"
+status = "planned"
+subdomains = ["预训练"]
+
+[[skill]]
+id = "scaling-law"
+name = "缩放定律"
+note = "Chinchilla 系、数据-参数配比"
+level = "进阶"
+status = "planned"
+subdomains = ["预训练"]
+
+[[skill]]
+id = "model-merge"
+name = "模型融合"
+note = "mergekit、Task Arithmetic"
+level = "进阶"
+status = "planned"
+subdomains = ["后训练与对齐"]
+
+[[skill]]
+id = "slm"
+name = "小模型专训"
+note = "1B–7B 高质量数据练小模型、Phi/Qwen 小杯"
+level = "进阶"
+status = "planned"
+subdomains = ["轻量化与压缩"]
+
+[[skill]]
+id = "edge-infer"
+name = "端侧推理框架"
+note = "MLC/MNN/llama.cpp/ExecuTorch、Ollama 与 NPU 适配"
+level = "进阶"
+status = "planned"
+subdomains = ["推理与部署", "大模型工具链"]
+
+[[skill]]
+id = "semantic-cache"
+name = "语义缓存"
+note = "GPTCache 类缓存增强推理"
+level = "进阶"
+status = "planned"
+subdomains = ["大小模型协同"]
+
+[[skill]]
+id = "feat-eng"
+name = "特征工程"
+note = "特征构造/交叉/选择与有效性评估"
+level = "进阶"
+status = "planned"
+subdomains = ["机器学习"]
+
+[[skill]]
+id = "imbalanced"
+name = "不平衡学习"
+note = "采样/代价敏感/ focal 类处理类别不平衡"
+level = "进阶"
+status = "planned"
+subdomains = ["机器学习"]
+
+[[skill]]
+id = "gan-vae"
+name = "GAN 与 VAE"
+note = "对抗训练、变分自编码与隐空间、自编码器家族（AE/去噪/稀疏 AE）"
+level = "进阶"
+status = "planned"
+subdomains = ["深度学习"]
+
+[[skill]]
+id = "diffusion"
+name = "扩散模型"
+note = "DDPM/DDIM/DiT、加噪去噪调度"
+level = "进阶"
+status = "planned"
+subdomains = ["深度学习"]
+
+[[skill]]
+id = "gnn"
+name = "图神经网络"
+note = "GCN/GAT/消息传递与图表征"
+level = "进阶"
+status = "planned"
+subdomains = ["深度学习"]
+
+[[skill]]
+id = "t2i"
+name = "文生图"
+note = "DiT 架构、提示对齐与可控生成"
+level = "进阶"
+status = "planned"
+subdomains = ["多模态"]
+
+[[skill]]
+id = "asr"
+name = "语音识别"
+note = "端到端 ASR、流式识别与热词"
+level = "进阶"
+status = "planned"
+subdomains = ["多模态"]
+
+[[skill]]
+id = "tts"
+name = "语音合成"
+note = "TTS、声音克隆与情感控制"
+level = "进阶"
+status = "planned"
+subdomains = ["多模态"]
+
+[[skill]]
+id = "ocr"
+name = "OCR"
+note = "检测识别、版面分析与多语言"
+level = "进阶"
+status = "planned"
+subdomains = ["计算机视觉"]
+
+[[skill]]
+id = "img-edit"
+name = "图像编辑"
+note = "inpainting、指令式编辑与身份保持"
+level = "进阶"
+status = "planned"
+subdomains = ["计算机视觉"]
+
+[[skill]]
+id = "ner"
+name = "命名实体识别"
+note = "序列标注、嵌套实体与少样本抽取"
+level = "进阶"
+status = "planned"
+subdomains = ["自然语言处理"]
+
+[[skill]]
+id = "mt"
+name = "机器翻译"
+note = "NMT、多语言翻译与译后编辑"
+level = "进阶"
+status = "planned"
+subdomains = ["自然语言处理"]
+
+[[skill]]
+id = "summ"
+name = "文本摘要"
+note = "抽取式/生成式、长文档摘要"
+level = "进阶"
+status = "planned"
+subdomains = ["自然语言处理"]
+
+[[skill]]
+id = "ie"
+name = "信息抽取"
+note = "事件抽取、关系抽取与结构化输出"
+level = "进阶"
+status = "planned"
+subdomains = ["自然语言处理"]
+
+[[skill]]
+id = "eval-ml"
+name = "模型评测与 A/B"
+note = "离线指标、在线 A/B 与实验设计、数据划分（训练/验证/测试）与防泄漏、基线对照"
+level = "进阶"
+status = "planned"
+subdomains = ["AI 工程化"]
+
+[[skill]]
+id = "go-lang"
+name = "Go"
+note = "云原生推理服务、goroutine/channel 并发模型"
+level = "进阶"
+status = "planned"
+subdomains = ["编程语言"]
+
+[[skill]]
+id = "java"
+name = "Java"
+note = "JVM 生态、企业级平台与大数据侧"
+level = "进阶"
+status = "planned"
+subdomains = ["编程语言"]
+
+[[skill]]
+id = "js-ts"
+name = "JavaScript/TypeScript"
+note = "Node 生态、Web demo 与 Agent 前端"
+level = "进阶"
+status = "planned"
+subdomains = ["编程语言"]
+
+[[skill]]
+id = "pytorch"
+name = "PyTorch"
+note = "（复合技能）研究标配训练框架：autograd/数据/精度/显存"
+level = "进阶"
+status = "learning"
+subskills = ["pt-autograd", "pt-data", "pt-amp", "pt-ckpt"]
+subdomains = ["工具使用"]
+
+[[skill]]
+id = "hf-stack"
+name = "HuggingFace"
+note = "transformers/datasets/accelerate/peft/trl、模型与数据集托管标准"
+level = "进阶"
+status = "planned"
+subdomains = ["大模型工具链"]
+
+[[skill]]
+id = "ft-tools"
+name = "微调与 RL 训练工具"
+note = "LLaMA-Factory/Axolotl/unsloth、veRL/OpenRLHF、Rollout 引擎（vLLM/SGLang）、权重同步、Reward 服务化"
+level = "进阶"
+status = "planned"
+subdomains = ["大模型工具链"]
+
+[[skill]]
+id = "agent-lowcode"
+name = "低代码 Agent 平台"
+note = "Dify/Coze/n8n 可视化编排"
+level = "进阶"
+status = "planned"
+subdomains = ["Agent 工具链"]
+
+[[skill]]
+id = "rl-lib"
+name = "RL 训练框架库"
+note = "rl_games/RSL-RL/Stable-Baselines3/CleanRL"
+level = "进阶"
+status = "planned"
+subdomains = ["强化学习", "机器人工具链"]
+
+[[skill]]
+id = "robot-sdk"
+name = "机器人本体 SDK"
+note = "unitree_sdk2/libfranka/ros2_control"
+level = "进阶"
+status = "planned"
+subdomains = ["机器人工具链", "系统与部署"]
+
+[[skill]]
+id = "jetson"
+name = "Jetson"
+note = "JetPack 工具链、功耗与传感器驱动"
+level = "进阶"
+status = "planned"
+subdomains = ["机器人工具链", "系统与部署"]
+
+[[skill]]
+id = "ad-percep-lib"
+name = "3D 感知开源框架"
+note = "MMDetection3D/OpenPCDet/detectron2/BEVFusion"
+level = "进阶"
+status = "planned"
+subdomains = ["感知", "智驾工具链"]
+
+[[skill]]
+id = "can-tools"
+name = "CAN"
+note = "CANoe/CANalyzer、车载总线与通信调试"
+level = "进阶"
+status = "planned"
+subdomains = ["系统与工程", "智驾工具链"]
+
+[[skill]]
+id = "semi-sup"
+name = "半监督学习"
+note = "Pseudo-Labeling、FixMatch、Mean Teacher 一致性正则"
+level = "进阶"
+status = "planned"
+subdomains = ["机器学习"]
+
+[[skill]]
+id = "forgetting"
+name = "灾难性遗忘与防遗忘"
+note = "遗忘机理与规律、经验回放（~5%）、伪经验回放（Magpie 自问自答）、Self-Output/Paraphrase、RL 天然抗遗忘"
+level = "进阶"
+status = "planned"
+subdomains = ["后训练与对齐", "预训练"]
+
+[[skill]]
+id = "sft-data"
+name = "指令数据合成"
+note = "Self-Instruct/Evol-Instruct、Magpie 无 prompt 合成、多智能体协同（生成/反思/改写/评判）、PPL+嵌入多样性+难度分级过滤"
+level = "进阶"
+status = "planned"
+subdomains = ["后训练与对齐"]
+
+[[skill]]
+id = "sparse-reward"
+name = "稀疏奖励与内在激励"
+note = "奖励塑形（接近性/接触力/姿态）、Reward Hacking、好奇心 ICM、课程学习/逆向课程生成、HER 事后重标记"
+level = "进阶"
+status = "planned"
+subdomains = ["强化学习"]
+
+[[skill]]
+id = "fault-tolerance"
+name = "容错与故障恢复"
+note = "看门狗靠近控制链路、心跳≠健康分层检查、租约/fencing 防双主、重试-退避-熔断区分、指令幂等与跨重启对账、单调时钟与时间同步预算"
+level = "进阶"
+status = "planned"
+subdomains = ["系统与部署", "工程与部署"]
+
+[[skill]]
+id = "harness"
+name = "Agent Harness 工程"
+note = "上下文准备/工具调度/进度保存/结果验证/中断恢复、Loop 反馈闭环（可验证完成条件/重试预算/人工接管）、类型化技能契约与指令幂等账本、后置条件评估（UNKNOWN 对账）、动作护栏四层、插件化与极简核心两路线"
+level = "进阶"
+status = "planned"
+subdomains = ["工程与部署"]
+
+[[skill]]
+id = "code-as-action"
+name = "代码即行动"
+note = "Code as Policies（生成可执行代码、报错反馈重生成）、Voyager 终身学习（技能库/自动课程/迭代提示）"
+level = "进阶"
+status = "planned"
+subdomains = ["模型与推理"]
+
+[[skill]]
+id = "3d-gen"
+name = "三维生成与单图重建"
+note = "Zero-1-to-3 视角生成、LRM 前馈单图重建、CAT3D 少图生成多视角、SAM 3D 真实场景单图（几何+纹理+布局）、可探索三维世界生成"
+level = "进阶"
+status = "planned"
+subdomains = ["多模态", "计算机视觉"]
+
+[[skill]]
+id = "3d-llm"
+name = "三维场景语言模型"
+note = "3D-LLM 点云 token 注入、ScanRefer 三维视觉定位、EmbodiedScan 第一人称多任务、多视角 LMM（位姿提升/重建目标）、几何编码器接入、场景图持久记忆（楼层-房间-物体层级索引、版本失效与执行前重验）"
+level = "进阶"
+status = "planned"
+subdomains = ["多模态", "感知与表征"]
+
+[[skill]]
+id = "video-tokenizer"
+name = "视频词元化器"
+note = "连续/离散 latent 两条路线、时空压缩率与重建质量权衡"
+level = "进阶"
+status = "planned"
+subdomains = ["世界基座模型"]
+
+[[skill]]
+id = "physics-eval"
+name = "物理理解评测"
+note = "物理常识一致性评测（Physics-IQ 类）、世界模型物理保真度基准"
+level = "进阶"
+status = "planned"
+subdomains = ["世界基座模型"]
+
+[[skill]]
+id = "pbr"
+name = "基于物理的渲染"
+note = "PBR 材质与光照模型、仿真保真度与实时渲染权衡"
+level = "进阶"
+status = "planned"
+subdomains = ["数字孪生与仿真"]
+
+[[skill]]
+id = "sensor-sim"
+name = "传感器仿真"
+note = "相机-LiDAR 联合生成、多视角同步与传感器噪声建模"
+level = "进阶"
+status = "planned"
+subdomains = ["数字孪生与仿真"]
+
+[[skill]]
+id = "video-curation"
+name = "视频数据策展管线"
+note = "动态密度+画质过滤、物理信息丰富度过滤（Cosmos 20M 小时→亿级片段）"
+level = "进阶"
+status = "planned"
+subdomains = ["物理AI 数据工厂"]
+
+[[skill]]
+id = "nodejs"
+name = "NodeJs"
+note = "事件循环与异步 I/O、npm 生态、Node 服务端工程"
+level = "高阶"
+status = "planned"
+subdomains = ["编程语言"]
+
+[[skill]]
+id = "dl-gen"
+name = "生成模型数学（变分推断/VAE/GAN/扩散）"
+note = "ELBO 推导、重参数化、GAN 博弈、Flow Matching、扩散过程与 Score Matching、自回归 vs 扩散生成范式对比"
+level = "高阶"
+status = "planned"
+subdomains = ["数学基础"]
+
+[[skill]]
+id = "dist-train"
+name = "分布式训练"
+note = "数据/模型/流水线并行（DDP/FSDP/DeepSpeed）、显存与通信优化"
+level = "高阶"
+status = "planned"
+subdomains = ["预训练", "工程优化"]
+
+[[skill]]
+id = "quant"
+name = "模型量化；BF16→FP8 显存梯度（Cosmos3-Nano 58→44GiB）"
+note = "PTQ/QAT、INT8/INT4、GPTQ/AWQ/SmoothQuant/bitsandbytes 工具链"
+level = "高阶"
+status = "planned"
+subdomains = ["轻量化与压缩", "工程优化", "工程与部署", "部署与共设计"]
+
+[[skill]]
+id = "prune"
+name = "剪枝"
+note = "结构化/非结构化剪枝、稀疏训练"
+level = "高阶"
+status = "planned"
+subdomains = ["轻量化与压缩", "工程优化"]
+
+[[skill]]
+id = "distill"
+name = "知识蒸馏"
+note = "软标签、特征蒸馏、大模型蒸馏、推理轨迹蒸馏（R1）、在线策略蒸馏（GKD）"
+level = "高阶"
+status = "planned"
+subdomains = ["轻量化与压缩", "工程优化"]
+
+[[skill]]
+id = "contrastive"
+name = "对比学习"
+note = "InfoNCE、MoCo/SimCLR、负样本策略"
+level = "高阶"
+status = "planned"
+subdomains = ["深度学习"]
+
+[[skill]]
+id = "mask-recon"
+name = "掩码重建预训练"
+note = "MAE、掩码策略、重建目标设计"
+level = "高阶"
+status = "planned"
+subdomains = ["深度学习"]
+
+[[skill]]
+id = "vllm"
+name = "vLLM；vLLM-Omni 多模态生成推理"
+note = "vLLM/SGLang 推理服务：PagedAttention、连续批处理、吞吐调优"
+level = "高阶"
+status = "planned"
+subdomains = ["推理与部署", "工程与部署", "大模型工具链", "部署与共设计"]
+
+[[skill]]
+id = "infer-kv"
+name = "KV Cache；KV 缓存感知路由"
+note = "KV Cache 原理与优化：PagedAttention、KV 量化、前缀缓存、显存与首 token 时延权衡"
+level = "高阶"
+status = "planned"
+subdomains = ["推理与部署", "记忆与知识", "部署与共设计"]
+
+[[skill]]
+id = "moe"
+name = "MoE"
+note = "路由机制、专家负载均衡、稀疏推理"
+level = "高阶"
+status = "planned"
+subdomains = ["预训练", "深度学习"]
+
+[[skill]]
+id = "long-ctx"
+name = "长上下文"
+note = "RoPE 外推变体（NTK/YaRN/PI/基频缩放）、Ring Attention、LongLoRA、StreamingLLM/Infini-Attention 记忆压缩、上下文压缩"
+level = "高阶"
+status = "planned"
+subdomains = ["预训练"]
+
+[[skill]]
+id = "vln"
+name = "VLN"
+note = "语言指令驱动的具身导航、指令-路径对齐（R2R/REVERIE）、地图记忆与前瞻探索"
+level = "高阶"
+status = "planned"
+subdomains = ["模型与学习范式"]
+
+[[skill]]
+id = "wam"
+name = "WAM（Video DiT+Action DiT 联合）"
+note = "世界模型与动作生成的融合形态"
+level = "高阶"
+status = "planned"
+subdomains = ["模型与学习范式", "世界基座模型"]
+
+[[skill]]
+id = "agent-eval"
+name = "Agent 评测"
+note = "任务成功率、轨迹分析、回归评测集、过程指标（恢复次数/人工介入率/结果待定率）、固定变量对比归因"
+level = "高阶"
+status = "planned"
+subdomains = ["质量与安全"]
+
+[[skill]]
+id = "rl-agent"
+name = "RL for Agent"
+note = "基于环境反馈的策略优化（含 verifiable reward）"
+level = "高阶"
+status = "planned"
+subdomains = ["模型与推理"]
+
+[[skill]]
+id = "agent-safety"
+name = "Agent 安全与可控性"
+note = "权限最小化、注入防护、审计日志、Agent 劫持（编排者默认信任 Worker 返回值、Agent Card 签名验证）"
+level = "高阶"
+status = "planned"
+subdomains = ["质量与安全"]
+
+[[skill]]
+id = "ad-trajopt"
+name = "凸优化与轨迹规划"
+note = "QP/SQP/MPC、Frenet 规划、EM Planner、安全走廊、PMP/HJB"
+level = "高阶"
+status = "planned"
+subdomains = ["数学与控制", "规划与控制"]
+
+[[skill]]
+id = "ad-safety"
+name = "功能安全与法规"
+note = "ISO 26262/ASIL 分级、SOTIF、冗余设计、L3+ 责任划分与各国法规"
+level = "高阶"
+status = "planned"
+subdomains = ["系统与工程", "评测与安全"]
+
+[[skill]]
+id = "e2e-ad"
+name = "端到端自动驾驶"
+note = "UniAD 范式、感知-决策全可微训练、中间监督设计"
+level = "高阶"
+status = "planned"
+subdomains = ["端到端与学习范式"]
+
+[[skill]]
+id = "world-model"
+name = "世界模型；视频世界模型扩散式/自回归两条路线"
+note = "视频生成式场景合成与隐式规划，自驾与具身通用"
+level = "高阶"
+status = "planned"
+subdomains = ["端到端与学习范式", "模型与学习范式", "世界基座模型"]
+
+[[skill]]
+id = "decision"
+name = "决策规划"
+note = "行为决策、POMDP 建模、时空联合规划"
+level = "高阶"
+status = "planned"
+subdomains = ["预测与决策"]
+
+[[skill]]
+id = "ro-probopt"
+name = "概率与优化（SLAM/运动规划）"
+note = "位姿图优化、RRT/RRT*/PRM、CHOMP/TrajOpt、高斯过程、贝叶斯优化、最优传输"
+level = "高阶"
+status = "planned"
+subdomains = ["机器人数学"]
+
+[[skill]]
+id = "rl-robot"
+name = "机器人强化学习"
+note = "sim2real、奖励设计、异步训练架构"
+level = "高阶"
+status = "planned"
+subdomains = ["强化学习"]
+
+[[skill]]
+id = "vla-efficient"
+name = "VLA 高效训练与推理"
+note = "动作分块、流式推理、机上部署"
+level = "高阶"
+status = "planned"
+subdomains = ["模型与学习范式", "系统与部署"]
+
+[[skill]]
+id = "motion-control"
+name = "运动控制"
+note = "伺服控制、阻抗/导纳控制、全身控制（WBC）"
+level = "高阶"
+status = "planned"
+subdomains = ["动作空间与控制"]
+
+[[skill]]
+id = "triton"
+name = "Triton；硬件感知算子"
+note = "GPU kernel 编写与调优、FlashAttention 类算子定制"
+level = "高阶"
+status = "planned"
+subdomains = ["工程优化", "部署与共设计"]
+
+[[skill]]
+id = "ilqr"
+name = "iLQR / DDP"
+note = "轨迹优化控制、LQ 近似与线性化、全身控制应用"
+level = "高阶"
+status = "planned"
+subdomains = ["数学与控制", "规划与控制", "动作空间与控制"]
+
+[[skill]]
+id = "robust-ctrl"
+name = "鲁棒控制"
+note = "LQG/H∞、滑模、自适应控制的鲁棒性设计"
+level = "高阶"
+status = "planned"
+subdomains = ["数学与控制", "规划与控制"]
+
+[[skill]]
+id = "model-rl"
+name = "模型基强化学习"
+note = "世界模型 RL（DreamerV3/TD-MPC2/Dreamer 4）、MuZero 表征学习、想象 rollout 与 RSSM"
+level = "高阶"
+status = "planned"
+subdomains = ["强化学习"]
+
+[[skill]]
+id = "offline-rl"
+name = "离线强化学习"
+note = "CQL/IQL/Decision Transformer、分布偏移与保守性"
+level = "高阶"
+status = "planned"
+subdomains = ["强化学习"]
+
+[[skill]]
+id = "marl"
+name = "多智能体强化学习"
+note = "QMIX/MAPPO、CTDE 训练范式与信用分配"
+level = "高阶"
+status = "planned"
+subdomains = ["强化学习"]
+
+[[skill]]
+id = "gail"
+name = "GAIL"
+note = "对抗模仿学习、判别器奖励引导"
+level = "高阶"
+status = "planned"
+subdomains = ["模型与学习范式"]
+
+[[skill]]
+id = "flow-match"
+name = "Flow Matching"
+note = "流匹配生成式策略（π0/GR00T 路线，JD P0）"
+level = "高阶"
+status = "planned"
+subdomains = ["深度学习", "模型与学习范式"]
+
+[[skill]]
+id = "artic-obj"
+name = "铰接物体操作"
+note = "关节类别与参数辨识、铰链物体交互策略"
+level = "高阶"
+status = "planned"
+subdomains = ["动作空间与控制"]
+
+[[skill]]
+id = "deformable"
+name = "柔性物体操作"
+note = "布/绳/电缆形变建模与操作策略"
+level = "高阶"
+status = "planned"
+subdomains = ["动作空间与控制"]
+
+[[skill]]
+id = "retarget"
+name = "跨本体动作重定向"
+note = "人体动作→机器人本体映射（JD P1）"
+level = "高阶"
+status = "planned"
+subdomains = ["动作空间与控制"]
+
+[[skill]]
+id = "nav-manip"
+name = "移动操作"
+note = "导航+操作协同、全身移动操作架构"
+level = "高阶"
+status = "planned"
+subdomains = ["动作空间与控制"]
+
+[[skill]]
+id = "humanoid"
+name = "人形机器人（GR00T 基座与数据管线）"
+note = "双足/全身控制/整机 RL 训练栈"
+level = "高阶"
+status = "planned"
+subdomains = ["动作空间与控制"]
+
+[[skill]]
+id = "sim2real"
+name = "Sim2Real"
+note = "仿真到真机迁移方法论、动力学一致性（JD 核心难点）"
+level = "高阶"
+status = "planned"
+subdomains = ["数据与训练基建", "数据与仿真", "数字孪生与仿真"]
+
+[[skill]]
+id = "think-budget"
+name = "推理预算控制"
+note = "思考 token 预算、成本-质量权衡、分级思考"
+level = "高阶"
+status = "planned"
+subdomains = ["模型与推理"]
+
+[[skill]]
+id = "a2a"
+name = "A2A"
+note = "Agent Card 发现与签名、跨 Agent 委托、Task 八态生命周期（中断等待/主动拒绝）、Message/Artifact 分离、与 MCP 分工（协作 vs 工具使用）"
+level = "高阶"
+status = "planned"
+subdomains = ["工具与协议", "Agent 工具链"]
+
+[[skill]]
+id = "sandbox"
+name = "沙箱执行"
+note = "容器级隔离、资源限制与文件系统边界"
+level = "高阶"
+status = "planned"
+subdomains = ["工具与协议"]
+
+[[skill]]
+id = "ctx-compress"
+name = "上下文压缩"
+note = "历史摘要化、选择性丢弃与信息保真"
+level = "高阶"
+status = "planned"
+subdomains = ["记忆与知识"]
+
+[[skill]]
+id = "kg"
+name = "知识图谱"
+note = "实体关系抽取、图谱构建、Neo4j 与 GraphRAG"
+level = "高阶"
+status = "planned"
+subdomains = ["知识图谱", "记忆与知识"]
+
+[[skill]]
+id = "orchestrator"
+name = "主从编排"
+note = "Orchestrator 模式、任务分派与结果汇总"
+level = "高阶"
+status = "planned"
+subdomains = ["多智能体编排"]
+
+[[skill]]
+id = "pipeline-orch"
+name = "流水线编排"
+note = "阶段衔接、失败重试与数据流"
+level = "高阶"
+status = "planned"
+subdomains = ["多智能体编排"]
+
+[[skill]]
+id = "blackboard"
+name = "共享黑板协作"
+note = "Blackboard 模式、共享状态与并发读写"
+level = "高阶"
+status = "planned"
+subdomains = ["多智能体编排"]
+
+[[skill]]
+id = "subagent-dispatch"
+name = "子 Agent 派发"
+note = "上下文隔离、任务下发与结果回传、静态 Worker 池 vs 运行时按需派生、worktree 文件隔离并行"
+level = "高阶"
+status = "planned"
+subdomains = ["多智能体编排"]
+
+[[skill]]
+id = "agent-handoff"
+name = "任务交接"
+note = "会话状态迁移、交接协议与连续性"
+level = "高阶"
+status = "planned"
+subdomains = ["多智能体编排"]
+
+[[skill]]
+id = "state-machine"
+name = "任务状态机"
+note = "状态机设计、断点恢复与循环控制"
+level = "高阶"
+status = "planned"
+subdomains = ["多智能体编排"]
+
+[[skill]]
+id = "consensus"
+name = "一致性裁决"
+note = "投票、共识机制与冲突消解"
+level = "高阶"
+status = "planned"
+subdomains = ["多智能体编排"]
+
+[[skill]]
+id = "guardrails"
+name = "护栏设计"
+note = "输入输出过滤、策略约束与违规兜底"
+level = "高阶"
+status = "planned"
+subdomains = ["质量与安全"]
+
+[[skill]]
+id = "hallucination"
+name = "幻觉抑制"
+note = "溯源约束、不确定性表达与事实校验"
+level = "高阶"
+status = "planned"
+subdomains = ["质量与安全"]
+
+[[skill]]
+id = "injection-defense"
+name = "提示注入防御"
+note = "指令隔离、内容净化与来源可信验证"
+level = "高阶"
+status = "planned"
+subdomains = ["质量与安全"]
+
+[[skill]]
+id = "spec-decode"
+name = "投机解码（生成式模型 NIM 2-3× 加速）"
+note = "draft-verify 加速、小模型草稿与验证"
+level = "高阶"
+status = "planned"
+subdomains = ["推理与部署", "工程与部署", "部署与共设计"]
+
+[[skill]]
+id = "model-routing"
+name = "模型分级路由"
+note = "按任务难度选模型、降级链路与成本控制、Bridge 跨厂商适配层（协议转换/上下文序列化/故障切换）"
+level = "高阶"
+status = "planned"
+subdomains = ["工程与部署", "大小模型协同"]
+
+[[skill]]
+id = "observability"
+name = "可观测性"
+note = "OpenTelemetry、指标/日志/追踪体系、指令级关联（task_id/command_id/世界版本）、关键时间点记录、五类故障来源区分"
+level = "高阶"
+status = "planned"
+subdomains = ["工程与部署", "Agent 工具链"]
+
+[[skill]]
+id = "ai-coding"
+name = "AI Coding"
+note = "Cursor/Claude Code 深度使用、项目规范注入（规则文件）、上下文裁剪与任务拆解、自动验证链路（测试/CI 反馈闭环）、AI 研发流程规范与效能度量"
+level = "高阶"
+status = "planned"
+subdomains = ["工具使用", "工程与部署"]
+
+[[skill]]
+id = "rlhf-robot"
+name = "RLHF 机器人策略对齐"
+note = "后训练对齐机器人策略、偏好反馈"
+level = "高阶"
+status = "planned"
+subdomains = ["模型与学习范式"]
+
+[[skill]]
+id = "lam"
+name = "LAM"
+note = "无动作标注视频学习潜在动作表征"
+level = "高阶"
+status = "planned"
+subdomains = ["模型与学习范式"]
+
+[[skill]]
+id = "jepa"
+name = "JEPA"
+note = "联合嵌入预测架构、表征空间预测"
+level = "高阶"
+status = "planned"
+subdomains = ["模型与学习范式"]
+
+[[skill]]
+id = "embodied-scaling"
+name = "Embodied Scaling Law"
+note = "数据/参数/算力缩放规律、跨本体泛化"
+level = "高阶"
+status = "planned"
+subdomains = ["模型与学习范式"]
+
+[[skill]]
+id = "generalist-policy"
+name = "通用策略基座"
+note = "多任务多本体通用策略、大规模预训练"
+level = "高阶"
+status = "planned"
+subdomains = ["模型与学习范式"]
+
+[[skill]]
+id = "hier-policy"
+name = "分层策略"
+note = "高层规划 + 低层控制、子目标分解"
+level = "高阶"
+status = "planned"
+subdomains = ["模型与学习范式"]
+
+[[skill]]
+id = "ttc-action"
+name = "动作推理时扩展"
+note = "Test-Time Compute、best-of-n 动作采样"
+level = "高阶"
+status = "planned"
+subdomains = ["模型与学习范式"]
+
+[[skill]]
+id = "unified-action"
+name = "统一动作空间"
+note = "跨具身维度规范化、离散化 token 化"
+level = "高阶"
+status = "planned"
+subdomains = ["动作空间与控制"]
+
+[[skill]]
+id = "fast-token"
+name = "FAST"
+note = "动作序列 token 化压缩、DCT 变换"
+level = "高阶"
+status = "planned"
+subdomains = ["动作空间与控制"]
+
+[[skill]]
+id = "vis-token"
+name = "视觉 Token 化"
+note = "视觉表征压缩、离散 token 与连续特征"
+level = "高阶"
+status = "planned"
+subdomains = ["感知与表征"]
+
+[[skill]]
+id = "spatial-reason"
+name = "空间推理"
+note = "VLM 空间理解、坐标关系与距离判断、VSI-Bench 空间记忆评测、可验证奖励 RL 空间推理（SpaceR）、分层空间认知（几何→物体→关系→抽象）"
+level = "高阶"
+status = "planned"
+subdomains = ["感知与表征"]
+
+[[skill]]
+id = "active-percep"
+name = "主动感知"
+note = "视点规划、探索式数据采集"
+level = "高阶"
+status = "planned"
+subdomains = ["感知与表征"]
+
+[[skill]]
+id = "ego-data"
+name = "第一人称数据管线"
+note = "EgoMimic 类 egocentric 视频数据工程"
+level = "高阶"
+status = "planned"
+subdomains = ["数据与训练基建"]
+
+[[skill]]
+id = "cross-embod"
+name = "跨本体数据混训；开放视频→人类行为→机器人交互渐进课程"
+note = "多机器人本体数据配比与统一训练"
+level = "高阶"
+status = "planned"
+subdomains = ["数据与训练基建", "物理AI 数据工厂"]
+
+[[skill]]
+id = "data-quality"
+name = "具身数据质量评估"
+note = "演示质量打分、多样性度量与清洗"
+level = "高阶"
+status = "planned"
+subdomains = ["数据与训练基建"]
+
+[[skill]]
+id = "human-video-pretrain"
+name = "人类视频预训练（EGO 动捕/意图信号，HumanCOIN 类）"
+note = "借人类操作视频学表征与动作先验"
+level = "高阶"
+status = "planned"
+subdomains = ["数据与训练基建", "物理AI 数据工厂"]
+
+[[skill]]
+id = "rt-loop"
+name = "实时控制回路；观测-动作-反馈低延迟入环"
+note = "高频 controller + 低频 policy 分层架构、时间尺度分层（规划事件级/控制 20-100Hz/伺服 1000Hz+）、本地保护不等待上层、决策时延与保护时延分离"
+level = "高阶"
+status = "planned"
+subdomains = ["系统与部署", "部署与共设计"]
+
+[[skill]]
+id = "policy-iface"
+name = "策略-控制接口设计"
+note = "模型输出到执行器的映射与平滑"
+level = "高阶"
+status = "planned"
+subdomains = ["系统与部署"]
+
+[[skill]]
+id = "safety-layer"
+name = "安全层与动作护栏"
+note = "动作钳位、力矩限制、急停逻辑（LEASH 类）"
+level = "高阶"
+status = "planned"
+subdomains = ["系统与部署", "评测与安全"]
+
+[[skill]]
+id = "eval-protocol"
+name = "评测协议设计"
+note = "可复现、低方差的评测流程"
+level = "高阶"
+status = "planned"
+subdomains = ["评测与安全"]
+
+[[skill]]
+id = "s2r-gap"
+name = "Sim2Real 差距量化"
+note = "仿真-真机指标差距度量与追踪"
+level = "高阶"
+status = "planned"
+subdomains = ["评测与安全"]
+
+[[skill]]
+id = "risk-pred"
+name = "风险预测"
+note = "RoboRisk 类轨迹风险评估"
+level = "高阶"
+status = "planned"
+subdomains = ["评测与安全", "预测与决策"]
+
+[[skill]]
+id = "hri-safety"
+name = "人机共处安全"
+note = "人机协作空间约束与安全距离"
+level = "高阶"
+status = "planned"
+subdomains = ["评测与安全"]
+
+[[skill]]
+id = "corner-case"
+name = "长尾场景挖掘"
+note = "corner case mining、场景覆盖度与数据筛选"
+level = "高阶"
+status = "planned"
+subdomains = ["感知", "评测与安全"]
+
+[[skill]]
+id = "occ-flow"
+name = "占用流预测"
+note = "Occupancy Flow、时序占用演化预测"
+level = "高阶"
+status = "planned"
+subdomains = ["预测与决策"]
+
+[[skill]]
+id = "behavior-pred"
+name = "行为预测"
+note = "驾驶意图识别、交互感知的行为预测"
+level = "高阶"
+status = "planned"
+subdomains = ["预测与决策"]
+
+[[skill]]
+id = "pred-plan-joint"
+name = "预测规划联合"
+note = "预测-规划联合优化、博弈交互建模"
+level = "高阶"
+status = "planned"
+subdomains = ["预测与决策", "规划与控制"]
+
+[[skill]]
+id = "closed-loop-eval"
+name = "闭环评估；生成环境×策略在线交互"
+note = "CARLA/仿真闭环、反应式环境评测"
+level = "高阶"
+status = "planned"
+subdomains = ["端到端与学习范式", "评测与安全", "数字孪生与仿真"]
+
+[[skill]]
+id = "driving-fm"
+name = "驾驶基础模型"
+note = "Driving Foundation Model、大规模多城预训练"
+level = "高阶"
+status = "planned"
+subdomains = ["端到端与学习范式"]
+
+[[skill]]
+id = "auto-labeling"
+name = "自动标注；VLM 自动打标字幕"
+note = "大模型蒸馏标注、4D 自动标注管线"
+level = "高阶"
+status = "planned"
+subdomains = ["数据与仿真", "物理AI 数据工厂"]
+
+[[skill]]
+id = "scenario-gen"
+name = "场景生成；WSM 世界场景图结构化条件、天气/光照/时辰条件化重生成"
+note = "驾驶场景合成、危险场景构造与回放"
+level = "高阶"
+status = "planned"
+subdomains = ["数据与仿真", "数字孪生与仿真"]
+
+[[skill]]
+id = "rt-pipeline"
+name = "实时感知规划流水线"
+note = "车端 pipeline 延迟预算、多任务调度"
+level = "高阶"
+status = "planned"
+subdomains = ["系统与工程", "部署与共设计"]
+
+[[skill]]
+id = "ota-fleet"
+name = "OTA"
+note = "车队学习：影子模式、数据回流与持续迭代"
+level = "高阶"
+status = "planned"
+subdomains = ["系统与工程"]
+
+[[skill]]
+id = "ad-guardrail"
+name = "驾驶安全护栏"
+note = "RSS 责任敏感安全、规则兜底与降级"
+level = "高阶"
+status = "planned"
+subdomains = ["评测与安全"]
+
+[[skill]]
+id = "ad-interpret"
+name = "可解释性与验证"
+note = "决策归因、行为验证与审计"
+level = "高阶"
+status = "planned"
+subdomains = ["评测与安全"]
+
+[[skill]]
+id = "hmi"
+name = "HMI"
+note = "人机共驾、接管请求设计（TOR）"
+level = "高阶"
+status = "planned"
+subdomains = ["评测与安全"]
+
+[[skill]]
+id = "train-framework"
+name = "训练框架"
+note = "Megatron-LM/DeepSpeed、ZeRO 与流水线并行"
+level = "高阶"
+status = "planned"
+subdomains = ["预训练", "大模型工具链"]
+
+[[skill]]
+id = "train-stability"
+name = "训练稳定性"
+note = "loss spike 处理、梯度裁剪、QK-Norm/QK-Clip、Adam β2=0.95、自动回滚"
+level = "高阶"
+status = "planned"
+subdomains = ["预训练"]
+
+[[skill]]
+id = "cpt"
+name = "继续预训练与持续学习"
+note = "CPT/增量预训练、防灾难性遗忘"
+level = "高阶"
+status = "planned"
+subdomains = ["预训练"]
+
+[[skill]]
+id = "rlvr"
+name = "可验证奖励 RL"
+note = "RLVR、数学/代码类推理训练、STaR/ReST 验证器数据飞轮"
+level = "高阶"
+status = "planned"
+subdomains = ["后训练与对齐"]
+
+[[skill]]
+id = "reasoning-train"
+name = "推理模型训练"
+note = "CoT 蒸馏、test-time scaling 训练范式、R1 四阶段对齐、PRM vs ORM、安全与推理解耦"
+level = "高阶"
+status = "planned"
+subdomains = ["后训练与对齐"]
+
+[[skill]]
+id = "safety-align"
+name = "安全对齐"
+note = "拒答训练、红队测试、越狱与注入攻击防御、安全评测"
+level = "高阶"
+status = "planned"
+subdomains = ["后训练与对齐", "AI 工程化"]
+
+[[skill]]
+id = "latency-tuning"
+name = "时延吞吐调优"
+note = "TTFT/TPOT 指标、批调度与并发调参"
+level = "高阶"
+status = "planned"
+subdomains = ["推理与部署"]
+
+[[skill]]
+id = "cascade"
+name = "级联推理"
+note = "小模型初筛、大模型兜底、置信度路由与成本-精度权衡"
+level = "高阶"
+status = "planned"
+subdomains = ["大小模型协同"]
+
+[[skill]]
+id = "cloud-edge"
+name = "端云协同（云端 rollout/端侧控制）"
+note = "云端大模型 + 端侧小模型分工"
+level = "高阶"
+status = "planned"
+subdomains = ["大小模型协同", "部署与共设计"]
+
+[[skill]]
+id = "cost-ctrl"
+name = "成本治理"
+note = "缓存/路由/批价与用量优化"
+level = "高阶"
+status = "planned"
+subdomains = ["大模型应用与工程"]
+
+[[skill]]
+id = "automl"
+name = "AutoML"
+note = "HPO 贝叶斯优化、NAS 神经架构搜索"
+level = "高阶"
+status = "planned"
+subdomains = ["机器学习"]
+
+[[skill]]
+id = "meta-learn"
+name = "元学习"
+note = "MAML、少样本学习与学习如何学习"
+level = "高阶"
+status = "planned"
+subdomains = ["机器学习"]
+
+[[skill]]
+id = "fed-learn"
+name = "联邦学习"
+note = "跨方数据不出域联合训练、聚合与隐私"
+level = "高阶"
+status = "planned"
+subdomains = ["机器学习"]
+
+[[skill]]
+id = "t2v"
+name = "视频生成"
+note = "文生视频、时序一致性与长视频扩展"
+level = "高阶"
+status = "planned"
+subdomains = ["多模态"]
+
+[[skill]]
+id = "audio-lm"
+name = "音频语言模型"
+note = "音频 token 化、语音对话模型"
+level = "高阶"
+status = "planned"
+subdomains = ["多模态"]
+
+[[skill]]
+id = "omni"
+name = "全模态模型"
+note = "文本/视觉/音频统一建模"
+level = "高阶"
+status = "planned"
+subdomains = ["多模态"]
+
+[[skill]]
+id = "open-vocab"
+name = "开放词表感知"
+note = "CLIP 文本对齐的开放类检测分割"
+level = "高阶"
+status = "planned"
+subdomains = ["计算机视觉"]
+
+[[skill]]
+id = "mlops"
+name = "MLOps"
+note = "MLflow/W&B、训练-注册-部署管线"
+level = "高阶"
+status = "planned"
+subdomains = ["AI 工程化", "大模型工具链"]
+
+[[skill]]
+id = "model-monitor"
+name = "模型监控"
+note = "数据漂移、性能衰减与告警"
+level = "高阶"
+status = "planned"
+subdomains = ["AI 工程化"]
+
+[[skill]]
+id = "rust"
+name = "Rust"
+note = "内存安全与所有权、candle/mistral.rs 推理生态"
+level = "高阶"
+status = "planned"
+subdomains = ["编程语言"]
+
+[[skill]]
+id = "k8s"
+name = "Kubernetes"
+note = "容器编排、GPU 调度与推理服务部署"
+level = "高阶"
+status = "planned"
+subdomains = ["工具使用"]
+
+[[skill]]
+id = "lerobot"
+name = "LeRobot；观测-动作交错格式（Cosmos Framework 适配）"
+note = "HF 机器人开源库、数据格式事实标准、ACT/DP 训练管线"
+level = "高阶"
+status = "planned"
+subdomains = ["机器人工具链", "数据与训练基建"]
+
+[[skill]]
+id = "dyn-lib"
+name = "动力学计算库"
+note = "Pinocchio/Drake 刚体动力学与轨迹优化"
+level = "高阶"
+status = "planned"
+subdomains = ["机器人工具链", "机器人数学"]
+
+[[skill]]
+id = "mamba"
+name = "Mamba 与 SSM；世界模型长序列 SWA+DSWA+GLA 分层时序记忆"
+note = "S4/选择性 SSM/SSD、RWKV/RetNet、线性注意力与混合架构"
+level = "高阶"
+status = "planned"
+subdomains = ["深度学习", "世界基座模型"]
+
+[[skill]]
+id = "mu-param"
+name = "μP 参数化"
+note = "Maximal Update Parameterization、宽度相关的初始化与学习率缩放、μTransfer 小模型调参迁移大模型"
+level = "高阶"
+status = "planned"
+subdomains = ["预训练"]
+
+[[skill]]
+id = "diffusion-rl"
+name = "扩散策略 RL 微调"
+note = "DPPO（去噪链 MDP 化+链内 PPO-Clip）、ReinFlow（注入噪声算精确似然、BC→RL）、FPO/FQL 免似然路线"
+level = "高阶"
+status = "planned"
+subdomains = ["模型与学习范式"]
+
+[[skill]]
+id = "vla-rl"
+name = "VLA 在线 RL 后训练"
+note = "SimpleVLA-RL（0/1 成功信号组内优势）、πRL（Flow-Noise/Flow-SDE）、专家干预 RL、HIL-SERL、数字孪生/生成式场景抗过拟合"
+level = "高阶"
+status = "planned"
+subdomains = ["模型与学习范式"]
+
+[[skill]]
+id = "ff-3d"
+name = "前馈几何基础模型"
+note = "DUSt3R/VGGT 点图前馈（相机/深度/点图/轨迹一次输出）、MapAnything 任意先验与度量尺度、流式长序列、寄存器注意力扩展"
+level = "高阶"
+status = "planned"
+subdomains = ["感知与表征", "计算机视觉"]
+
+[[skill]]
+id = "wfm"
+name = "世界基座模型（WFM）"
+note = "WFM 范式：可后训练定制的通用世界模型、Cosmos-Predict 开源权重"
+level = "高阶"
+status = "planned"
+subdomains = ["世界基座模型"]
+
+[[skill]]
+id = "cosmos"
+name = "NVIDIA Cosmos"
+note = "世界基座平台全家桶：Predict/Transfer/Sim 与 Framework 训练-后训练-推理全周期"
+level = "高阶"
+status = "planned"
+subdomains = ["世界基座模型"]
+
+[[skill]]
+id = "unified-ugp"
+name = "理解-生成-预测统一架构"
+note = "Mixture-of-Transformers 栈、统一 token 空间多任务"
+level = "高阶"
+status = "planned"
+subdomains = ["世界基座模型"]
+
+[[skill]]
+id = "wfm-native-pretrain"
+name = "世界模型原生预训练"
+note = "原生预训练 vs 通用视频生成器后训练改造的范式之争（Kairos）"
+level = "高阶"
+status = "planned"
+subdomains = ["世界基座模型"]
+
+[[skill]]
+id = "long-horizon-state"
+name = "长时程世界状态保持"
+note = "物体恒存性、延迟物理效应与因果后果建模"
+level = "高阶"
+status = "planned"
+subdomains = ["世界基座模型"]
+
+[[skill]]
+id = "wm-rollout-drift"
+name = "世界模型 rollout 漂移"
+note = "长时程 rollout 误差累积理论界与漂移控制"
+level = "高阶"
+status = "planned"
+subdomains = ["世界基座模型"]
+
+[[skill]]
+id = "interactive-sim"
+name = "交互式世界仿真"
+note = "闭环可用的生成式环境、实时 rollout 进入观测-动作-反馈回路（Cosmos 3 Sim 系）"
+level = "高阶"
+status = "planned"
+subdomains = ["世界基座模型", "数字孪生与仿真"]
+
+[[skill]]
+id = "wfm-posttrain"
+name = "WFM 下游定制"
+note = "世界基座模型→专用世界模型的微调范式（Post-trained WFM for Downstream）"
+level = "高阶"
+status = "planned"
+subdomains = ["世界基座模型"]
+
+[[skill]]
+id = "algo-arch"
+name = "算法选型与技术路线决策"
+note = "在成本、精度、时延间做工程取舍并说服团队"
+level = "资深"
+status = "planned"
+subdomains = ["工程优化"]
+
+[[skill]]
+id = "data-system"
+name = "数据体系建设"
+note = "从数据分布分析到数据闭环方法论"
+level = "资深"
+status = "planned"
+subdomains = ["机器学习"]
+
+[[skill]]
+id = "llm-system"
+name = "大模型系统架构"
+note = "训练-推理-数据全链路的成本与可靠性设计"
+level = "资深"
+status = "planned"
+subdomains = ["大模型应用与工程"]
+
+[[skill]]
+id = "domain-llm"
+name = "领域大模型落地方法论"
+note = "从通用底座到垂域可用的完整路径"
+level = "资深"
+status = "planned"
+subdomains = ["大模型应用与工程"]
+
+[[skill]]
+id = "agent-product"
+name = "Agent 产品架构"
+note = "从 demo 到生产：可靠性、成本、灰度"
+level = "资深"
+status = "planned"
+subdomains = ["工程与部署"]
+
+[[skill]]
+id = "skill-eco"
+name = "技能生态设计"
+note = "可复用技能的抽象、分发与版本治理"
+level = "资深"
+status = "planned"
+subdomains = ["工具与协议"]
+
+[[skill]]
+id = "data-loop"
+name = "数据闭环体系；部署回流→自进化飞轮"
+note = "挖掘-标注-训练-回归的自动化流水线、CVAT/Scale 标注平台"
+level = "资深"
+status = "planned"
+subdomains = ["数据与仿真", "AI 工程化", "物理AI 数据工厂"]
+
+[[skill]]
+id = "production"
+name = "量产落地能力"
+note = "算力预算、失效模式分析、安全冗余"
+level = "资深"
+status = "planned"
+subdomains = ["系统与工程"]
+
+[[skill]]
+id = "embodied-data"
+name = "具身数据体系"
+note = "仿真+真机+互联网视频的配比与规模化"
+level = "资深"
+status = "planned"
+subdomains = ["数据与训练基建", "物理AI 数据工厂"]
+
+[[skill]]
+id = "embodied-roadmap"
+name = "机器人技术路线规划"
+note = "从 demo 到产品：成功率、安全、成本"
+level = "资深"
+status = "planned"
+subdomains = ["评测与安全"]
+
+[[skill]]
+id = "agentops"
+name = "Agent 运维"
+note = "版本治理、线上回归与灰度发布"
+level = "资深"
+status = "planned"
+subdomains = ["工程与部署", "大模型应用与工程"]
+
+[[skill]]
+id = "deploy-codesign"
+name = "部署感知系统共设计"
+note = "实时性当建模约束的一等公民原则（Kairos）、实时性预算管理"
+level = "资深"
+status = "planned"
+subdomains = ["部署与共设计"]
+
+# ---------- 学习序列 ----------
+
+[[module]]
+name = "L0-编程基础"
+note = "工程工具（Linux/Git/Docker）→ Python 语法与工程化 → C++ 底层与性能 → PyTorch 训练四件套"
+skills = ["linux", "shell", "git", "docker", "python", "cpp", "cpp-perf", "pt-autograd", "pt-data", "pt-amp", "pt-ckpt"]
+
+[[module]]
+name = "L1-数据结构与算法"
+note = "复杂度分析 → 线性结构 → 树与图 → 排序搜索 → DP/贪心/分治/回溯 → 高级数据结构"
+skills = ["algo-complexity", "algo-array", "algo-string", "algo-list", "algo-stack", "algo-hash", "algo-tree", "algo-graph", "algo-sort", "algo-search", "algo-dp", "algo-greedy", "algo-divide", "algo-backtrack", "algo-adv"]
+
+[[module]]
+name = "L1-机器学习数学基础"
+note = "线性代数 → 概率统计 → 多元微积分 → 优化理论 → 信息论"
+skills = ["math-linear", "math-prob", "math-calc", "math-opt", "math-info"]
+
+[[module]]
+name = "L2-深度学习数学基础"
+note = "张量运算 → 矩阵微积分与自动微分 → 非凸优化 → 生成模型数学 → 数值方法"
+skills = ["dl-tensor", "dl-matrixcalc", "dl-opt", "dl-gen", "dl-num"]
+
+[[module]]
+name = "L3-自动驾驶数学基础"
+note = "状态估计（KF/EKF/UKF/ESKF）→ 三维几何与射影几何 → QP/MPC 轨迹规划 → LQR/纯追踪控制"
+skills = ["ad-proc", "ad-filter", "ad-geo", "ad-projgeo", "ad-trajopt", "ad-control"]
+
+[[module]]
+name = "机器人数学基础"
+note = "李群李代数与旋量 → 位形流形 → 拉格朗日动力学 → 控制论 → 概率与优化"
+skills = ["ro-lie", "ro-diffgeo", "ro-kin", "ro-dyn", "ro-control", "ro-probopt"]
+
+[[module]]
+name = "L1-机器人学入门核心"
+note = "概述 → 运动学 → 动力学 → 控制 → 规划 → 感知 → SLAM → 操作 → 移动机器人 → RL → ROS"
+skills = ["robot-overview", "kinematics", "ro-dyn", "ro-control", "path-planning", "sensors", "slam", "manipulation", "mobile-robots", "il", "rl-robot", "ros2"]
+
+[[module]]
+name = "L1-自动驾驶入门核心"
+note = "概述 → 传感器硬件 → 感知 → 定位地图 → 预测 → 规划决策 → 控制 → 数据集 → 端到端 → V2X → 功能安全"
+skills = ["ad-overview", "ad-hw", "sensors", "cv-det", "bev", "det-3d", "mot", "occupancy", "ad-localization", "hd-map", "traj-pred", "decision", "path-planning", "ad-control", "ad-datasets", "e2e-ad", "v2x", "ad-safety"]
+
+# ---------- 子领域 ----------
+
+[[subdomain]]
+name = "数学基础"
+areas = ["算法基础"]
+note = "线代/概率/微积分/优化/信息论 + 深度学习数学"
+
+[[subdomain]]
+name = "机器学习"
+areas = ["人工智能"]
+note = "经典方法与评估指标：回归/树模型/SVM/聚类降维"
+
+[[subdomain]]
+name = "深度学习"
+areas = ["人工智能"]
+note = "网络结构、训练范式与自监督表示"
+
+[[subdomain]]
+name = "多模态"
+areas = ["人工智能"]
+note = "VLM、视频理解与语音、生成式多模态"
+
+[[subdomain]]
+name = "强化学习"
+areas = ["人工智能", "具身智能"]
+note = "MDP 到策略优化，机器与具身共用"
+
+[[subdomain]]
+name = "计算机视觉"
+areas = ["人工智能"]
+note = "检测/分割/跟踪/特征与 3D 视觉"
+
+[[subdomain]]
+name = "自然语言处理"
+areas = ["人工智能"]
+note = "文本分类/NER/翻译/摘要/信息抽取与对话"
+
+[[subdomain]]
+name = "知识图谱"
+areas = ["人工智能"]
+note = "（待补充技能点）"
+
+[[subdomain]]
+name = "推荐系统"
+areas = ["人工智能"]
+note = "（待补充技能点）"
+
+[[subdomain]]
+name = "算法与数据结构"
+areas = ["算法基础"]
+note = "数据结构与算法体系（刷题与工程双用）"
+
+[[subdomain]]
+name = "编程语言"
+areas = ["工具平台"]
+note = "Python/C++ 等语言工程能力（必要技能点）"
+
+[[subdomain]]
+name = "工具使用"
+areas = ["工具平台"]
+note = "工程工具链与计算框架库（必要技能点）"
+
+[[subdomain]]
+name = "工程优化"
+areas = ["工具平台"]
+note = "性能调优、压缩量化与部署优化（必要技能点）"
+
+[[subdomain]]
+name = "AI 工程化"
+areas = ["人工智能"]
+note = "MLOps、监控评测与数据飞轮"
+
+[[subdomain]]
+name = "预训练"
+areas = ["大小模型"]
+note = "架构选型、数据工程、缩放定律与分布式训练"
+
+[[subdomain]]
+name = "后训练与对齐"
+areas = ["大小模型"]
+note = "SFT/RLHF/DPO/GRPO/RLVR 与安全对齐"
+
+[[subdomain]]
+name = "轻量化与压缩"
+areas = ["大小模型"]
+note = "蒸馏、量化、剪枝、低秩与小模型专训"
+
+[[subdomain]]
+name = "推理与部署"
+areas = ["大小模型"]
+note = "推理框架、KV 优化、端侧部署与调优"
+
+[[subdomain]]
+name = "大小模型协同"
+areas = ["大小模型"]
+note = "分级路由、级联推理、端云协同与语义缓存"
+
+[[subdomain]]
+name = "大模型应用与工程"
+areas = ["大小模型"]
+note = "RAG、提示与工具、评测、运维与成本治理"
+
+[[subdomain]]
+name = "概述与体系"
+areas = ["自动驾驶"]
+note = "SAE 分级与全栈框架"
+
+[[subdomain]]
+name = "感知"
+areas = ["自动驾驶"]
+note = "检测/跟踪/BEV/3D/占用与传感器标定"
+
+[[subdomain]]
+name = "预测与决策"
+areas = ["自动驾驶"]
+note = "轨迹/行为预测、占用流与风险决策"
+
+[[subdomain]]
+name = "规划与控制"
+areas = ["自动驾驶"]
+note = "轨迹规划优化、横纵向控制与联合规控"
+
+[[subdomain]]
+name = "定位"
+areas = ["自动驾驶"]
+note = "高精定位与高精地图"
+
+[[subdomain]]
+name = "数学与控制"
+areas = ["自动驾驶"]
+note = "状态估计、几何、优化与车辆控制"
+
+[[subdomain]]
+name = "端到端与学习范式"
+areas = ["自动驾驶"]
+note = "E2E AD、驾驶 VLA 与世界模型、驾驶基础模型"
+
+[[subdomain]]
+name = "数据与仿真"
+areas = ["自动驾驶"]
+note = "自动标注、数据闭环、场景生成与仿真重建"
+
+[[subdomain]]
+name = "系统与工程"
+areas = ["自动驾驶"]
+note = "车端部署、实时流水线、中间件与量产工程"
+
+[[subdomain]]
+name = "模型与学习范式"
+areas = ["具身智能"]
+note = "VLA/Diffusion Policy/世界模型/模仿与强化学习"
+
+[[subdomain]]
+name = "动作空间与控制"
+areas = ["具身智能"]
+note = "统一动作空间、动作分块、WBC 与底层控制"
+
+[[subdomain]]
+name = "感知与表征"
+areas = ["具身智能"]
+note = "3D 感知、位姿估计、SLAM 与场景表征"
+
+[[subdomain]]
+name = "数据与训练基建"
+areas = ["具身智能"]
+note = "遥操作采集、跨本体混训与 Sim2Real"
+
+[[subdomain]]
+name = "系统与部署"
+areas = ["具身智能"]
+note = "ROS2、实时控制回路、端侧部署与安全层"
+
+[[subdomain]]
+name = "评测与安全"
+areas = ["具身智能", "自动驾驶"]
+note = "评测基准与协议、闭环评估、安全护栏与人机共处安全"
+
+[[subdomain]]
+name = "仿真平台"
+areas = ["工具平台", "具身智能", "自动驾驶"]
+note = "Gazebo/MuJoCo/Isaac/CARLA/SAPIEN/Genesis"
+
+[[subdomain]]
+name = "大模型工具链"
+areas = ["工具平台"]
+note = "训练/推理/量化/评测工具：Megatron、HF、vLLM 系"
+
+[[subdomain]]
+name = "Agent 工具链"
+areas = ["工具平台"]
+note = "框架、协议 SDK、向量库与观测栈"
+
+[[subdomain]]
+name = "机器人工具链"
+areas = ["工具平台"]
+note = "遥操作硬件、数据格式、RL 库与本体 SDK"
+
+[[subdomain]]
+name = "智驾工具链"
+areas = ["工具平台"]
+note = "感知开源框架、车端 SDK、总线与安全工具"
+
+[[subdomain]]
+name = "机器人数学"
+areas = ["具身智能"]
+note = "李群、运动学/动力学与控制论"
+
+[[subdomain]]
+name = "模型与推理"
+areas = ["AI Agent"]
+note = "提示工程、推理范式与预算控制"
+
+[[subdomain]]
+name = "工具与协议"
+areas = ["AI Agent"]
+note = "工具调用、MCP/A2A 协议与沙箱执行"
+
+[[subdomain]]
+name = "记忆与知识"
+areas = ["AI Agent"]
+note = "RAG、分层记忆、上下文管理与知识图谱"
+
+[[subdomain]]
+name = "多智能体编排"
+areas = ["AI Agent"]
+note = "编排模式、状态机与一致性裁决"
+
+[[subdomain]]
+name = "质量与安全"
+areas = ["AI Agent"]
+note = "评估、追踪、护栏与注入防御"
+
+[[subdomain]]
+name = "工程与部署"
+areas = ["AI Agent"]
+note = "框架、推理服务与 Agent 运维"
+
+[[subdomain]]
+name = "世界基座模型"
+areas = ["物理 AI"]
+note = "WFM/视频世界模型/视频词元化与交互式世界仿真、物理理解评测"
+
+[[subdomain]]
+name = "数字孪生与仿真"
+areas = ["物理 AI", "工具平台"]
+note = "数字孪生、PBR/传感器仿真与生成式仿真（复用仿真平台与渲染族）"
+
+[[subdomain]]
+name = "物理AI 数据工厂"
+areas = ["物理 AI"]
+note = "视频策展、VLM 打标、跨本体混训与数据飞轮（复用具身数据基建）"
+
+[[subdomain]]
+name = "部署与共设计"
+areas = ["物理 AI"]
+note = "部署感知共设计、实时预算与推理加速（复用推理部署族）"
+
+# ---------- 领域 ----------
+
+[[domain]]
+name = "人工智能"
+prefix = "算法"
+note = "算法工程师的地基：经典机器学习方法与深度学习训练工程。"
+color = "#38bdf8"
+skills = ["ml-linear", "metrics", "norm", "activation", "pt-autograd", "pt-data", "ml-tree", "ml-svm", "ml-cluster", "knn", "naive-bayes", "hmm", "dl-cnn", "dl-rnn", "transformer", "dl-train", "cv-det", "cv-seg", "cv-track", "cv-feature", "tf-attention", "tf-pos", "vit", "nlp-cls", "sentiment", "loss-func", "residual", "init", "data-aug", "rl-mdp", "rl-pg", "rl-ppo", "embedding", "vlm", "nerf", "gs", "pointcloud", "video-underst", "dqn", "sac", "a2c", "dialog-mgmt", "pose-6d", "depth-est", "mm-fusion", "feat-eng", "imbalanced", "gan-vae", "diffusion", "gnn", "t2i", "asr", "tts", "ocr", "img-edit", "ner", "mt", "summ", "ie", "eval-ml", "rl-lib", "semi-sup", "sparse-reward", "3d-gen", "3d-llm", "contrastive", "mask-recon", "moe", "rl-robot", "model-rl", "offline-rl", "marl", "flow-match", "kg", "safety-align", "automl", "meta-learn", "fed-learn", "t2v", "audio-lm", "omni", "open-vocab", "mlops", "model-monitor", "mamba", "ff-3d", "data-system", "data-loop"]
+
+[[domain]]
+name = "大小模型"
+prefix = "大模型"
+note = "从 Transformer 到 LLM/VLM 全链路：微调对齐、推理服务化与落地。"
+color = "#a78bfa"
+skills = ["pt-amp", "tf-attention", "tf-pos", "tokenization", "lm-objective", "func-call", "sft", "lora", "rlhf", "dpo", "embedding", "vecdb", "rerank", "prompt-eng", "decode-strategy", "llm-eval", "llm", "vlm", "onnx-trt", "grpo", "rag", "data-pipeline", "scaling-law", "model-merge", "slm", "edge-infer", "semantic-cache", "forgetting", "sft-data", "dist-train", "quant", "prune", "distill", "vllm", "infer-kv", "moe", "long-ctx", "spec-decode", "model-routing", "train-framework", "train-stability", "cpt", "rlvr", "reasoning-train", "safety-align", "latency-tuning", "cascade", "cloud-edge", "cost-ctrl", "mu-param", "llm-system", "domain-llm", "agentops"]
+
+[[domain]]
+name = "自动驾驶"
+prefix = "智能驾驶"
+note = "感知-预测-决策-规控全栈，端到端时代的旧艺与新艺。"
+color = "#ff9f43"
+skills = ["coord", "cv-det", "cv-seg", "cv-track", "ad-proc", "ad-geo", "ad-control", "ad-overview", "ad-hw", "ad-localization", "ad-datasets", "sensors", "bev", "path-planning", "ros2", "gazebo", "mujoco", "ad-filter", "ad-projgeo", "hd-map", "v2x", "det-3d", "mot", "occupancy", "traj-pred", "vla", "il", "nerf", "gs", "pointcloud", "mpc", "domain-rand", "isaac", "carla", "sapien", "genesis", "depth-est", "mm-fusion", "synthetic-data", "bench-embodied", "anomaly-det", "radar", "lane-det", "traffic-elem", "ad-percep-lib", "can-tools", "ad-trajopt", "ad-safety", "e2e-ad", "world-model", "decision", "ilqr", "robust-ctrl", "sim2real", "safety-layer", "eval-protocol", "s2r-gap", "risk-pred", "hri-safety", "corner-case", "occ-flow", "behavior-pred", "pred-plan-joint", "closed-loop-eval", "driving-fm", "auto-labeling", "scenario-gen", "rt-pipeline", "ota-fleet", "ad-guardrail", "ad-interpret", "hmi", "data-loop", "production", "embodied-roadmap"]
+
+[[domain]]
+name = "具身智能"
+prefix = "机器人"
+note = "机器人大模型时代：大脑/小脑/VLA + 机器人栈，大量复用其他领域技能点。"
+color = "#00ff9d"
+skills = ["kinematics", "cv-feature", "ad-datasets", "path-planning", "ro-lie", "ro-kin", "robot-overview", "ros2", "ipc", "gazebo", "mujoco", "rl-mdp", "rl-pg", "rl-ppo", "llm", "vlm", "occupancy", "ro-diffgeo", "ro-dyn", "ro-control", "slam", "manipulation", "mobile-robots", "vla", "il", "teleop", "geo-compute", "contact-mech", "nerf", "gs", "pointcloud", "mpc", "visual-servo", "zmp", "dqn", "sac", "a2c", "dp", "act", "dagger", "grasp-6dof", "tactile", "dexterous", "domain-rand", "sysid", "digital-twin", "isaac", "carla", "sapien", "genesis", "moveit", "ethercat", "pose-6d", "depth-est", "proprio-fusion", "mm-fusion", "synthetic-data", "demo-aug", "fault-recovery", "bench-embodied", "anomaly-det", "rl-lib", "robot-sdk", "jetson", "sparse-reward", "fault-tolerance", "3d-llm", "vln", "wam", "ad-safety", "world-model", "ro-probopt", "rl-robot", "vla-efficient", "motion-control", "ilqr", "model-rl", "offline-rl", "marl", "gail", "flow-match", "artic-obj", "deformable", "retarget", "nav-manip", "humanoid", "sim2real", "rlhf-robot", "lam", "jepa", "embodied-scaling", "generalist-policy", "hier-policy", "ttc-action", "unified-action", "fast-token", "vis-token", "spatial-reason", "active-percep", "ego-data", "cross-embod", "data-quality", "human-video-pretrain", "rt-loop", "policy-iface", "safety-layer", "eval-protocol", "s2r-gap", "risk-pred", "hri-safety", "corner-case", "closed-loop-eval", "ad-guardrail", "ad-interpret", "hmi", "lerobot", "dyn-lib", "diffusion-rl", "vla-rl", "ff-3d", "embodied-data", "embodied-roadmap"]
+
+[[domain]]
+name = "物理 AI"
+prefix = "物理"
+note = "物理世界智能（NVIDIA Cosmos 界定）：世界基座模型 + 数字孪生仿真 + 数据工厂 + 部署共设计，与具身智能/智驾共用技能点。"
+color = "#c084fc"
+skills = ["nerf", "gs", "domain-rand", "digital-twin", "genesis", "synthetic-data", "video-tokenizer", "physics-eval", "pbr", "sensor-sim", "video-curation", "quant", "vllm", "infer-kv", "wam", "world-model", "triton", "sim2real", "spec-decode", "cross-embod", "human-video-pretrain", "rt-loop", "closed-loop-eval", "auto-labeling", "scenario-gen", "rt-pipeline", "cloud-edge", "mamba", "wfm", "cosmos", "unified-ugp", "wfm-native-pretrain", "long-horizon-state", "wm-rollout-drift", "interactive-sim", "wfm-posttrain", "data-loop", "embodied-data", "deploy-codesign"]
+
+[[domain]]
+name = "AI Agent"
+prefix = "Agent"
+note = "让模型长出手和脚：工具调用、编排与多智能体系统。"
+color = "#f472b6"
+skills = ["cot", "react", "struct-out", "func-call", "mcp", "openapi", "sft", "rlhf", "dpo", "vecdb", "prompt-eng", "decode-strategy", "agent-framework", "memory", "multi-agent", "reflection", "reflexion", "tot", "planning", "dialog-mgmt", "agent-skills", "tool-routing", "parallel-call", "idempotency", "rag", "ctx-window", "lt-memory", "tracing", "hitl", "perm-tiers", "fault-tolerance", "harness", "code-as-action", "quant", "vllm", "infer-kv", "agent-eval", "rl-agent", "agent-safety", "think-budget", "a2a", "sandbox", "ctx-compress", "kg", "orchestrator", "pipeline-orch", "blackboard", "subagent-dispatch", "agent-handoff", "state-machine", "consensus", "guardrails", "hallucination", "injection-defense", "spec-decode", "model-routing", "observability", "ai-coding", "agent-product", "skill-eco", "agentops"]
+
+[[domain]]
+name = "工具平台"
+prefix = "工具"
+note = "JD 技能要求栏的工具层：编程语言、通用框架与各领域工具链，跨领域复用。"
+color = "#facc15"
+skills = ["linux", "shell", "git", "docker", "python", "cpp", "numpy", "pandas", "pt-amp", "mcp", "ad-hw", "ad-datasets", "ros2", "ipc", "cuda", "tensorflow", "scipy", "gazebo", "mujoco", "openapi", "cpp-perf", "pt-ckpt", "tuning", "vecdb", "agent-framework", "teleop", "simd", "onnx-trt", "jax", "nerf", "gs", "domain-rand", "digital-twin", "isaac", "carla", "sapien", "genesis", "moveit", "tracing", "edge-infer", "go-lang", "java", "js-ts", "pytorch", "hf-stack", "ft-tools", "agent-lowcode", "rl-lib", "robot-sdk", "jetson", "ad-percep-lib", "can-tools", "pbr", "sensor-sim", "nodejs", "dist-train", "quant", "prune", "distill", "vllm", "triton", "sim2real", "a2a", "observability", "ai-coding", "closed-loop-eval", "scenario-gen", "train-framework", "mlops", "rust", "k8s", "lerobot", "dyn-lib", "interactive-sim", "algo-arch"]
+
+[[domain]]
+name = "算法基础"
+prefix = "基础"
+note = "算法工程师的数理地基：数学基础与数据结构与算法，一切领域的公共底座。"
+color = "#60a5fa"
+skills = ["algo-complexity", "algo-array", "algo-string", "algo-list", "algo-stack", "algo-hash", "algo-tree", "algo-graph", "algo-sort", "algo-search", "math-linear", "math-prob", "math-calc", "math-opt", "math-info", "algo-dp", "algo-greedy", "algo-divide", "algo-backtrack", "algo-adv", "dl-tensor", "dl-matrixcalc", "dl-opt", "dl-num", "dl-gen"]

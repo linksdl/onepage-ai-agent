@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+{{ partial "head.html" . }}
+<body{{ if eq .Kind "page" }} class="is-article"{{ end }}>
+  <a class="skip-link" href="#main">跳到正文</a>
+  {{ partial "header.html" . }}
+  <main id="main" class="container">
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{ partial "footer.html" . }}
+  <button id="backtop" class="backtop" type="button" title="回到顶部" aria-label="回到顶部">
+    <span aria-hidden="true">▲</span>
+  </button>
+  <script defer src="{{ "js/fx.js" | relURL }}"></script>
+  <script defer src="{{ "js/lang.js" | relURL }}"></script>
+  <script defer src="{{ "js/docstyle.js" | relURL }}"></script>
+  <script defer src="{{ "js/site.js" | relURL }}"></script>
+</body>
+</html>

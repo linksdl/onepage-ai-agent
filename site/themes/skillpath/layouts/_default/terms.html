@@ -1,0 +1,18 @@
+{{ define "main" }}
+{{- /* taxonomy 总览页（/levels/、/categories/、/tags/、/series/） */ -}}
+<div class="page-head">
+  <h1 class="page-title">{{ .LinkTitle }}</h1>
+</div>
+{{ $pages := .Data.Terms.ByCount }}
+{{ if $pages }}
+  <div class="terms-cloud">
+    {{ range $pages }}
+      <a class="term-chip" href="{{ .Page.RelPermalink }}">
+        {{ .Page.LinkTitle }}<span class="term-count">{{ .Count }}</span>
+      </a>
+    {{ end }}
+  </div>
+{{ else }}
+  <p class="empty-tip">暂无词条。</p>
+{{ end }}
+{{ end }}

@@ -1,0 +1,38 @@
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{ $title := .Site.Title }}
+  {{ if not .IsHome }}{{ $title = printf "%s · %s" .LinkTitle .Site.Title }}{{ end }}
+  <title>{{ $title }}</title>
+  {{ $desc := .Site.Params.subtitle }}
+  {{ if .Description }}{{ $desc = .Description }}{{ else if .IsPage }}{{ with .Summary }}{{ $desc = . }}{{ end }}{{ end }}
+  <meta name="description" content="{{ plainify $desc | truncate 160 }}">
+  <meta name="author" content="{{ .Site.Params.author }}">
+  {{ "<!-- 主题初始化：先于渲染设置 data-theme，避免闪烁（HUD 风默认暗色） -->" | safeHTML }}
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (!t) t = 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  {{ "<!-- 全站排版风格初始化：hud/paper/terminal，先于渲染设置避免闪烁 -->" | safeHTML }}
+  <script>
+    (function () {
+      var d = null;
+      try { d = localStorage.getItem('doc-style'); } catch (e) {}
+      if (d === 'paper' || d === 'terminal') document.documentElement.setAttribute('data-docstyle', d);
+    })();
+  </script>
+  <link rel="stylesheet" href="{{ "css/main.css" | relURL }}">
+  {{/* KaTeX：内容板块默认开（skills / paper-notes / posts / research 均公式高发），
+       front matter math = false 可逐篇关闭 */}}
+  {{ $mathSecs := slice "skills" "paper-notes" "posts" "research" }}
+  {{ $wantMath := in $mathSecs .Section }}
+  {{ if isset .Params "math" }}{{ $wantMath = .Params.math }}{{ end }}
+  {{ if $wantMath }}{{ partial "katex.html" . }}{{ end }}
+  <link rel="stylesheet" href="{{ "css/syntax-light.css" | relURL }}">
+  <link rel="stylesheet" href="{{ "css/syntax-dark.css" | relURL }}">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230d5c63'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle' fill='white' font-family='serif'%3E悟%3C/text%3E%3C/svg%3E">
+</head>

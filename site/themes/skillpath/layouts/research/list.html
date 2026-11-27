@@ -1,0 +1,93 @@
+{{ define "main" }}
+{{/* 研究板块：横向 tab 按研究方向切换（data/research.toml，Agent 直接维护）。
+     有解读文章的条目可点击进入（content/research/<slug>.md，title 与条目
+     精确匹配）；文章页 = 左侧同方向导航 + 右侧内容（single.html）。
+     无 JS 时全部方向平铺（渐进增强）；#rt-N 直达某方向。 */}}
+{{ $dirs := hugo.Data.research.direction | default slice }}
+{{ $artByTitle := dict }}
+{{ range where .Site.RegularPages "Section" "research" }}
+  {{ $artByTitle = merge $artByTitle (dict .Title .) }}
+{{ end }}
+{{ $totalCount := 0 }}{{ $totalMin := 0 }}
+{{ range $dirs }}
+  {{ $totalCount = add $totalCount (len (.item | default slice)) }}
+  {{ range .item }}{{ with .minutes }}{{ $totalMin = add $totalMin . }}{{ end }}{{ end }}
+{{ end }}
+{{ $totalHour := div $totalMin 60 }}
+
+<div class="page-head">
+  <h1 class="page-title">{{ .LinkTitle }}</h1>
+  {{ with .Description }}<p class="page-desc">{{ . }}</p>{{ end }}
+</div>
+
+{{ with .Content }}<div class="post-content research-intro">{{ . }}</div>{{ end }}
+
+<div class="rs-summary panel panel-corners">
+  <div class="rs-sum-item">
+    <span class="rs-sum-num">{{ len $dirs }}</span>
+    <span class="rs-sum-label" data-i18n>个研究方向</span>
+  </div>
+  <div class="rs-sum-item">
+    <span class="rs-sum-num">{{ $totalCount }}</span>
+    <span class="rs-sum-label" data-i18n>篇文献</span>
+  </div>
+  <div class="rs-sum-item">
+    <span class="rs-sum-num">{{ $totalMin }}</span>
+    <span class="rs-sum-label" data-i18n>累计分钟</span>
+  </div>
+  <div class="rs-sum-item">
+    <span class="rs-sum-num">≈{{ $totalHour }}<em>h</em></span>
+    <span class="rs-sum-label" data-i18n>折合小时</span>
+  </div>
+</div>
+
+<nav class="rs-tabs" role="tablist" aria-label="研究方向">
+  {{ range $di, $d := $dirs }}
+    <button class="rs-tab" role="tab" id="rtb-{{ $di }}" aria-controls="rt-{{ $di }}"
+            aria-selected="{{ if eq $di 0 }}true{{ else }}false{{ end }}">
+      {{ $d.name }}<em>{{ len ($d.item | default slice) }}</em>
+    </button>
+  {{ end }}
+</nav>
+
+<div class="rs-directions">
+  {{ range $di, $d := $dirs }}
+    {{ $min := 0 }}
+    {{ range $d.item }}{{ with .minutes }}{{ $min = add $min . }}{{ end }}{{ end }}
+    <section class="rs-direction rs-tab-panel panel panel-corners" id="rt-{{ $di }}"
+             role="tabpanel" aria-labelledby="rtb-{{ $di }}">
+      <div class="rs-head">
+        <span class="rs-name">{{ $d.name }}</span>
+        <span class="rs-meta">{{ len ($d.item | default slice) }} <span data-i18n>篇</span> · {{ $min }} <span data-i18n>分钟</span></span>
+      </div>
+      {{ with $d.note }}<p class="rs-note">{{ . }}</p>{{ end }}
+      {{ with $d.series }}
+        <div class="rs-series">
+          {{ range . }}{{ $s := . }}
+            {{ with $s.link }}
+              <a class="rs-ser" href="{{ . }}" target="_blank" rel="noopener">{{ $s.name }}<span class="res-ext">↗</span></a>
+            {{ else }}
+              <span class="rs-ser rs-ser-off">{{ $s.name }}</span>
+            {{ end }}
+          {{ end }}
+        </div>
+      {{ end }}
+      <div class="rs-items">
+        {{ range $d.item }}
+          {{ $type := "笔记" }}
+          {{ if in .title "综述" }}{{ $type = "综述" }}{{ else if in .title "精读" }}{{ $type = "精读" }}{{ else if in .title "指南" }}{{ $type = "指南" }}{{ end }}
+          {{ $typeMap := dict "综述" "survey" "精读" "paper" "指南" "guide" "笔记" "note" }}
+          {{ $art := index $artByTitle .title }}
+          <a class="rs-item{{ if $art }} rs-item-link{{ end }}"{{ with $art }} href="{{ .RelPermalink }}"{{ end }}>
+            <span class="rs-date">{{ .date }}</span>
+            <span class="rs-type rs-t-{{ index $typeMap $type }}" data-i18n>{{ $type }}</span>
+            <span class="rs-title">{{ .title }}{{ if $art }}<em class="rs-go" data-i18n>解读 ↗</em>{{ end }}</span>
+            <span class="rs-min">{{ with .minutes }}{{ . }} <span data-i18n>分钟</span>{{ else }}—{{ end }}</span>
+          </a>
+        {{ end }}
+      </div>
+    </section>
+  {{ end }}
+</div>
+<script defer src="{{ "js/research.js" | relURL }}"></script>
+{{ end }}

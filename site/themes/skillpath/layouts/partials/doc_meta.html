@@ -1,0 +1,19 @@
+{{/* 内容版本文档说明（内容库发布副本专属：sync 注入 .Params.source）：
+     内容源路径 + v{version} + updated + 修订规则；paper-notes 联动论文台账锚点。 */}}
+{{ with .Params.source }}
+  <aside class="doc-meta">
+    <span class="dm-label" data-i18n>内容源</span>
+    <code class="dm-src">{{ . }}</code>
+    {{ with $.Params.version }}<span class="dm-ver">v{{ . }}</span>{{ end }}
+    {{ with $.Params.updated }}<span class="dm-updated">{{ . }}</span>{{ end }}
+    {{ with $.Params.paper }}
+      {{ $p := index (where hugo.Data.papers.paper "abbr" .) 0 }}
+      {{ with $p }}
+        <a class="dm-chip" href="{{ "papers/#pp-" | relURL }}{{ $.Params.paper }}">📄 {{ $.Params.paper }}</a>
+      {{ else }}
+        <span class="dm-chip dm-chip-off">📄 {{ $.Params.paper }}</span>
+      {{ end }}
+    {{ end }}
+    <span class="dm-rule" data-i18n>改源头 → sync.py → 自动重新发布与快照</span>
+  </aside>
+{{ end }}

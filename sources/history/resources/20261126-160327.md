@@ -1,0 +1,102 @@
+# 外部资源导航（Resources）—— 唯一数据源，VSCode 直接编辑
+
+> **本表是资源导航页 `/resources` 的唯一数据源**：参考的博客 / 专栏 / 学术 /
+> 公号 / 视频 / 开源项目 / 文档 / 社区 / 课程 等外部资源统一在此登记，
+> **一律指向最原始的一手链接**（官方文档、项目主页、arXiv 原文、作者博客…），
+> **没有就填 —，不编造**。每条资源用「关联技能点」挂到技能库 id
+> （分号分隔，sync 校验存在性），页面渲染技能 chip 直达 `/skills` 技能墙锚点。
+> 改完运行 `python3 scripts/sync.py && hugo -s site` 自动刷新；
+> 改动版本自动快照到 `sources/history/`。
+>
+> **用户铁律（2026-11-25）：任何被引用的外部资源都要记录到本表**——
+> 新引用了什么（研究系列 / 博客文章 / 工具文档…）就补一行。
+> 论文类走 `sources/papers.md` 专属台账（资源页「论文」组聚合渲染，
+> 不在此表逐篇登记）；研究系列已在 `sources/research.md` 系列清单维护，
+> **同时作为「专栏」类登记本表**（sync 交叉校验两表链接一致，改链接两处同改）。
+
+## 字段说明（6 列）
+
+| 列 | 说明 |
+| --- | --- |
+| id | 小写英文连字符，唯一键 |
+| 名称 | 资源通行名称（英文资源保留原名） |
+| 类型 | 博客 / 专栏 / 学术 / 公号 / 视频 / 开源项目 / 文档 / 社区 / 课程 |
+| 链接 | 最原始的一手 URL，http(s) 开头；没有就填 —，不编造 |
+| 说明 | 一句话：这是什么 + 为什么值得长期跟踪 |
+| 关联技能点 | 技能点 id（分号分隔）；留 — = 暂无贴切技能（sync 提示补充） |
+
+当前共 **43** 条（15 条种子开源项目/文档/学术源 + 26 条研究系列专栏 +
+2 条课程平台；博客 / 公号 / 视频 / 社区 类**待用户投喂实际参考清单**后扩充）。
+
+## 资源清单
+
+| id | 名称 | 类型 | 链接 | 说明 | 关联技能点 |
+| --- | --- | --- | --- | --- | --- |
+| pytorch-docs | PyTorch 官方文档 | 文档 | https://pytorch.org/docs/stable/ | 深度学习框架一手文档：API、教程、性能调优 | pytorch |
+| hf-hub | Hugging Face | 文档 | https://huggingface.co/ | 模型 / 数据集 / Space 生态门户，多模态与具身模型集散地 | hf-stack |
+| transformers | Transformers 库 | 开源项目 | https://github.com/huggingface/transformers | HF 神经网络库官方仓：预训练模型事实标准 | hf-stack |
+| ros2-docs | ROS 2 文档 | 文档 | https://docs.ros.org/ | 机器人操作系统一手文档：节点 / 话题 / 导航栈 | ros2 |
+| mujoco | MuJoCo | 开源项目 | https://github.com/google-deepmind/mujoco | DeepMind 物理仿真引擎，具身智能标准训练环境 | mujoco |
+| isaac-lab | Isaac Lab | 开源项目 | https://github.com/isaac-sim/IsaacLab | NVIDIA 基于 Isaac Sim 的机器人学习框架（RL / IL / 多传感器） | isaac |
+| groot | NVIDIA Isaac GR00T | 开源项目 | https://github.com/NVIDIA/Isaac-GR00T | NVIDIA 人形机器人基础模型（GR00T N 系列）开源仓 | humanoid |
+| cosmos | NVIDIA Cosmos | 开源项目 | https://github.com/nvidia-cosmos | 物理 AI 世界基座模型官方组织仓（Tokenizer / Predict 等） | cosmos |
+| lerobot | LeRobot | 开源项目 | https://github.com/huggingface/lerobot | HF 具身智能库：VLA 训练 / 数据集 / 真机示例 | lerobot |
+| openx | Open X-Embodiment | 开源项目 | https://github.com/google-deepmind/open_x_embodiment | 21 机构 22 种本体的机器人数据集体开源项目 | cross-embod |
+| vllm | vLLM | 开源项目 | https://github.com/vllm-project/vllm | PagedAttention 高吞吐 LLM 推理引擎 | vllm |
+| mamba | Mamba (S6) | 开源项目 | https://github.com/state-spaces/mamba | 选择性状态空间模型官方实现（线性注意力家族） | mamba |
+| genesis | Genesis | 开源项目 | https://github.com/Genesis-Embodied-AI/Genesis | 生成式物理仿真平台：可微仿真 + 生成式场景 | genesis |
+| alphaxiv | alphaXiv | 学术 | https://www.alphaxiv.org/ | arXiv 论文聚合与讨论（本站论文采集信息源之一） | — |
+| jiqizhixin | 机器之心 | 社区 | https://www.jiqizhixin.com/ | AI 技术媒体：论文快讯与产业动态（中文） | — |
+| autodriving-heart | 自动驾驶之心 | 课程 | https://www.zdjszx.com/ | 自动驾驶 / 具身智能技术社区与课程平台（公众号生态），技能库部分技术点来源 | — |
+| shenlan-academy | 深蓝学院 | 课程 | https://www.shenlanxueyuan.com/ | 机器人 / 自动驾驶在线课程学院，技能库部分技术点来源 | — |
+| ml-survey | 机器学习综述 | 专栏 | https://tingdeliu.github.io/Machine-Learning-Survey/ | 研究系列 · 人工智能：机器学习基础体系综述 | knn;naive-bayes;hmm |
+| dl-survey | 深度学习综述 | 专栏 | https://tingdeliu.github.io/Deep-Learning-Survey/ | 研究系列 · 人工智能：深度学习体系综述 | activation;loss-func;dl-opt |
+| rl-survey | 强化学习综述 | 专栏 | https://tingdeliu.github.io/Reinforcement-Learning-Survey/ | 研究系列 · 人工智能：强化学习综述 | sparse-reward;diffusion-rl;vla-rl |
+| llm-survey | LLM综述 | 专栏 | https://tingdeliu.github.io/LLM-Training-Survey/ | 研究系列 · 大小模型：LLM 训练综述 | llm |
+| vlm-survey | VLM综述 | 专栏 | https://tingdeliu.github.io/VLM-Survey/ | 研究系列 · 大小模型：VLM 综述 | vlm |
+| vla-survey | VLA综述 | 专栏 | https://tingdeliu.github.io/VLA-Survey/ | 研究系列 · 具身大脑：VLA 综述 | vla |
+| vla-papers | VLA论文精读 | 专栏 | https://tingdeliu.github.io/VLA-Papers/ | 研究系列 · 具身大脑：VLA 论文精读 | vla |
+| vln-survey | VLN综述 | 专栏 | https://tingdeliu.github.io/VLN-Survey/ | 研究系列 · 具身导航：VLN 综述 | vln |
+| vln-papers | VLN论文精读：指令跟随篇 | 专栏 | https://tingdeliu.github.io/VLN-Papers/ | 研究系列 · 具身导航：指令跟随论文精读 | vln |
+| vln-papers-extended | VLN论文精读：目标导航 | 专栏 | https://tingdeliu.github.io/VLN-Papers-Extended/ | 研究系列 · 具身导航：目标导航论文精读 | vln |
+| vln-papers-outdoor | VLN论文精读：户外导航 | 专栏 | https://tingdeliu.github.io/VLN-Papers-Outdoor/ | 研究系列 · 具身导航：户外导航论文精读 | vln |
+| agentic-nav-papers | VLN论文精读：Agent导航 | 专栏 | https://tingdeliu.github.io/Agentic-Navigation-Papers/ | 研究系列 · 具身导航：Agentic 导航论文精读 | vln |
+| robot-nav-survey | 传统导航综述 | 专栏 | https://tingdeliu.github.io/Robot-Navigation-Survey/ | 研究系列 · 具身导航：经典机器人导航综述 | slam;path-planning |
+| embodied-agent-survey | Embodied Agent综述 | 专栏 | https://tingdeliu.github.io/Embodied-Agent-Harness-Survey/ | 研究系列 · 具身Agent：Embodied Agent 综述 | harness;ipc;fault-tolerance |
+| embodied-agent-papers | Embodied Agent论文精读 | 专栏 | https://tingdeliu.github.io/Embodied-Agent-Papers/ | 研究系列 · 具身Agent：论文精读 | harness |
+| spatial-survey | 空间智能综述 | 专栏 | https://tingdeliu.github.io/Spatial-Intelligence-Survey/ | 研究系列 · 物理AI：空间智能综述 | spatial-reason;ff-3d;3d-gen;3d-llm |
+| spatial-papers | 空间智能论文精读 | 专栏 | https://tingdeliu.github.io/Spatial-Intelligence-Papers/ | 研究系列 · 物理AI：空间智能论文精读 | ff-3d;3d-gen;3d-llm |
+| world-models-survey | 世界模型 | 专栏 | https://tingdeliu.github.io/World-Models-Survey/ | 研究系列 · 物理AI：世界模型综述 | world-model |
+| ai-agent-survey | AI Agent综述 | 专栏 | https://tingdeliu.github.io/AI-Agent-Survey/ | 研究系列 · AI Agent：AI Agent 综述 | react;code-as-action;agent-framework |
+| harness-engineering | Harness Engineering | 专栏 | https://tingdeliu.github.io/Harness-Engineering/ | 研究系列 · AI Agent：Harness 工程指南 | harness |
+| ad-datasets | 自动驾驶数据集 | 专栏 | — | 研究系列 · 数据基石：自动驾驶数据集（占位，待补一手链接） | — |
+| embodied-datasets | 具身智能数据集 | 专栏 | — | 研究系列 · 数据基石：具身智能数据集（占位，待补一手链接） | embodied-data |
+| embodied-benchmark | 具身Benchmark | 专栏 | — | 研究系列 · 工程实践：具身 Benchmark（占位，待补一手链接） | — |
+| ad-benchmark | 自动驾驶Benchmark | 专栏 | — | 研究系列 · 工程实践：自动驾驶 Benchmark（占位，待补一手链接） | — |
+| ros2-survey | ROS/ROS2核心架构指南 | 专栏 | https://tingdeliu.github.io/ROS2-Survey/ | 研究系列 · 工程实践：ROS2 架构指南 | ros2 |
+| python-eng-survey | Python工程实践指南 | 专栏 | https://tingdeliu.github.io/Python-Engineering-Survey/ | 研究系列 · 工程实践：Python 工程指南 | python |
+| d2l | 动手学深度学习 | 课程 | https://d2l.ai | 李沐等编著免费开源教材，Transformer 完整章节与 PyTorch 实现（中文版 zh.d2l.ai） | transformer;dl-cnn;dl-rnn;dl-train |
+| cs224n | Stanford CS224N | 课程 | https://web.stanford.edu/class/cs224n/ | NLP 深度学习课程，涵盖 Transformer 原理与应用 | transformer;tokenization |
+| cs25 | Stanford CS25 | 课程 | https://web.stanford.edu/class/cs25/ | Transformers United：Transformer 各领域应用专题课 | transformer |
+| karpathy-z2h | Neural Networks: Zero to Hero | 视频 | https://karpathy.ai/zero-to-hero.html | Karpathy YouTube 系列，从零实现 GPT/nanoGPT | transformer;pytorch |
+| b3-gpt | 3Blue1Brown | 视频 | https://www.3blue1brown.com | 神经网络 / GPT 可视化视频系列（But what is a GPT?） | transformer |
+| illustrated-transformer | The Illustrated Transformer | 博客 | https://jalammar.github.io/illustrated-transformer/ | Jay Alammar 图文可视化讲解，入门必读 | transformer |
+| illustrated-gpt2 | The Illustrated GPT-2 | 博客 | https://jalammar.github.io/illustrated-gpt2/ | 自回归 Transformer 可视化解读 | transformer;lm-objective |
+| lilian-attention | Attention? Attention! | 博客 | https://lilianweng.github.io/posts/2018-06-24-attention/ | Lilian Weng 系统梳理 Attention 机制发展历史 | tf-attention |
+| annotated-transformer | The Annotated Transformer | 博客 | http://nlp.seas.harvard.edu/annotated-transformer/ | Harvard NLP 逐行注释的 Transformer PyTorch 实现 | transformer;pytorch |
+| deeplearningbook | Deep Learning | 学术 | https://www.deeplearningbook.org | Goodfellow 深度学习经典教材官方页 | dl-cnn;dl-rnn |
+| arxiv | arXiv | 学术 | https://arxiv.org | 预印本库（cs.CL / cs.LG / cs.CV 论文一手来源） | — |
+| semanticscholar | Semantic Scholar | 学术 | https://www.semanticscholar.org | AI 驱动学术搜索与引用网络分析 | — |
+| pwc | Papers with Code | 社区 | https://paperswithcode.com | 论文 + 代码 + 基准排行榜 | — |
+| hf-daily-papers | HF Daily Papers | 社区 | https://huggingface.co/papers | 社区投票每日热门论文精选 | — |
+| nanogpt | nanoGPT | 开源项目 | https://github.com/karpathy/nanoGPT | ~300 行完整 GPT 训练与推理，最佳入门实现 | transformer;pytorch |
+| minbpe | minbpe | 开源项目 | https://github.com/karpathy/minbpe | BPE tokenizer 最小实现 | tokenization |
+| bertviz | BertViz | 开源项目 | https://github.com/jessevig/bertviz | Attention 交互可视化（Head / Model / Neuron View） | tf-attention |
+| transformerlens | TransformerLens | 开源项目 | https://github.com/TransformerLensOrg/TransformerLens | Transformer 机械化可解释性分析框架 | tf-attention |
+| xformers | xformers | 开源项目 | https://github.com/facebookresearch/xformers | Meta 高效注意力组件库（FlashAttention 集成） | tf-attention;triton |
+| llama-cpp | llama.cpp | 开源项目 | https://github.com/ggerganov/llama.cpp | CPU/边缘友好 LLM 推理，GGUF 多精度量化 | quant;edge-infer |
+| apollo | Apollo | 文档 | https://apollo.baidu.com | 百度全栈自动驾驶开源平台官方教程（安装到模块开发） | e2e-ad;path-planning;ad-control |
+| autoware | Autoware | 文档 | https://autoware.org | Tier IV 主导开源自动驾驶框架，ROS2 生态学术友好 | ad-overview;ros2 |
+| openpilot | openpilot | 开源项目 | https://github.com/commaai/openpilot | Comma.ai 开源 L2 驾驶辅助，端到端工程实现参考 | e2e-ad |
+| carla-res | CARLA | 开源项目 | https://carla.org | 开源自动驾驶仿真平台（Unreal Engine，CARLA Leaderboard 评估） | carla;e2e-ad |
+| mit-sdcs | MIT 6.S094 | 课程 | https://selfdrivingcars.mit.edu | Lex Fridman 深度学习与自动驾驶公开课 | ad-overview |

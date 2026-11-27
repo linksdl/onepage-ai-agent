@@ -1,0 +1,263 @@
+# 前沿论文台账 —— 本文件由 scripts/sync.py 从 sources/papers.md 生成
+# 【勿手改】增删论文请改 sources/papers.md，然后：python3 scripts/sync.py
+# 结构：[[paper]] abbr/title/title_zh/date/source/authors/org/
+#   link/github/project/summary/tags（date 与空链接可省 = 未知；tags = 技能点 id
+#   数组，命中 skilltree 才生成技能直达链接；行序 = md 表顺序，日期新→旧）
+# 渲染：/papers 前沿导航页（按领域标签分组，标签直达 /skills 技能墙锚点）
+
+
+[[paper]]
+abbr = "OmniBrain-0"
+title = "OmniBrain-0: A Unified Agentic Model for Embodied Intelligence"
+title_zh = "OmniBrain-0：统一具身智能体模型"
+date = "2026-10-26"
+source = "arXiv"
+authors = "Xiaomi Embodied Intelligence Team（Y. Luo, C. He, F. Li, S. Xu 等）"
+org = "小米 · 澳门大学 · 清华大学"
+link = "https://arxiv.org/abs/2610.36013"
+project = "https://public-bots.github.io/OmniBrain-0"
+summary = "紧凑统一具身 Agent（Qwen3.5-9B）：以工具调用为统一高层动作协调操作/导航，具身预训练→领域专家蒸馏→MOPD 多教师 on-policy 蒸馏三段式训练，RSI 数据飞轮持续自举；LIBERO-Pro 65.5%/R2R-CE SR 65.0%，任务耗时较闭源教师最高加速 8.6×"
+tags = ["harness", "vla", "vln", "distill"]
+
+[[paper]]
+abbr = "WAM-Brain"
+title = "From World Action Models to Embodied Brains: A Roadmap for Open-World Physical Intelligence"
+title_zh = "从世界动作模型到具身大脑：开放世界物理智能路线图"
+date = "2026-07-13"
+source = "alphaxiv"
+authors = "Y. Liang, X. Zhan, H. Huang, C. Zhang 等（X. Li 通讯）"
+org = "—"
+link = "https://arxiv.org/abs/2607.11689"
+summary = "立场/路线图综述：诊断 WAM 研究三耦合差距（模型与表征、目标与标准化、生态与系统），主张「具身大脑（意图层）+ 物理 harness（落地执行）」分层契约——WAM 预测契约声明后果/视界/坐标系/不确定性，Embodiment/Task/Trace 三卡让异构物理经验可回放可归因，形成可累积的物理智能栈"
+tags = ["wam", "harness", "wfm"]
+
+[[paper]]
+abbr = "VGGT"
+title = "Visual Geometry Grounded Transformer and Large-Scale Comparison of Long-Sequence 3D Models"
+title_zh = "视觉几何奠基 Transformer 与长序列三维模型大规模对比"
+date = "2025-03-13"
+source = "alphaxiv"
+authors = "J. Wang, M. Karaev 等"
+org = "Oxford VGG · Meta"
+link = "https://arxiv.org/abs/2503.11651"
+github = "https://github.com/facebookresearch/vggt"
+project = "https://vggt.github.io/"
+summary = "单个 Transformer 一次前馈同时输出相机参数/深度/点图/轨迹，无需 Bundle Adjustment，CVPR 2025 Best Paper；把几何重建从迭代优化推向前馈化"
+tags = ["ff-3d", "depth-est", "pointcloud"]
+
+[[paper]]
+abbr = "DUSt3R"
+title = "DUSt3R: Geometric 3D Vision Made Easy"
+title_zh = "DUSt3R：让几何三维视觉变简单"
+date = "2023-12-21"
+source = "arXiv"
+authors = "S. Wang, V. Leroy 等"
+org = "Naver"
+link = "https://arxiv.org/abs/2312.14132"
+github = "https://github.com/naver/dust3r"
+summary = "端到端回归图像对点图，摆脱传统 SfM 管线对高重叠与迭代优化的依赖，前馈几何基础模型路线的开端"
+tags = ["ff-3d"]
+
+[[paper]]
+abbr = "3DGS"
+title = "3D Gaussian Splatting for Real-Time Radiance Field Rendering"
+title_zh = "三维高斯泼溅：实时辐射场渲染"
+date = "2023-08-26"
+source = "arXiv"
+authors = "B. Kerbl, G. Kopanas 等"
+org = "INRIA · MPI"
+link = "https://arxiv.org/abs/2308.15240"
+github = "https://github.com/graphdeco-inria/gaussian-splatting"
+summary = "各向异性 3D 高斯 + 可微 splatting 光栅化实现实时新视角合成（训练分钟级/渲染 30FPS），取代 NeRF 成为三维表示主流"
+tags = ["gs"]
+
+[[paper]]
+abbr = "Voyager"
+title = "Voyager: An Open-Ended Embodied Agent with Large Language Models"
+title_zh = "Voyager：基于大语言模型的开放式具身 Agent"
+date = "2023-05-26"
+source = "arXiv"
+authors = "G. Wang, Y. Xie 等"
+org = "NVIDIA · Caltech 等"
+link = "https://arxiv.org/abs/2305.16291"
+github = "https://github.com/MineDojo/Voyager"
+project = "https://voyager.minedojo.org/"
+summary = "Minecraft 终身学习 Agent 三件套：自动课程 + 可执行技能库 + 迭代提示，无梯度积累程序性知识的代表工作"
+tags = ["code-as-action", "agent-skills"]
+
+[[paper]]
+abbr = "Diffusion Policy"
+title = "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion"
+title_zh = "扩散策略：基于动作扩散的视觉运动策略学习"
+date = "2023-03-07"
+source = "arXiv"
+authors = "C. Chi, S. Feng 等"
+org = "Columbia · Toyota Research"
+link = "https://arxiv.org/abs/2303.04137"
+github = "https://github.com/real-stanford/diffusion_policy"
+summary = "把机器人 visuomotor policy 建模为动作序列扩散去噪，多模态动作分布表达与平稳动作块输出，具身操作基线范式"
+tags = ["dp"]
+
+[[paper]]
+abbr = "ReAct"
+title = "ReAct: Synergizing Reasoning and Acting in Language Models"
+title_zh = "ReAct：语言模型中推理与行动的协同"
+date = "2022-10-06"
+source = "arXiv"
+authors = "S. Yao, J. Zhao 等"
+org = "Princeton · Google"
+link = "https://arxiv.org/abs/2210.03629"
+github = "https://github.com/ysymyth/ReAct"
+summary = "Thought-Action-Observation 交织的推理行动范式：推理给行动规划、行动给推理证据，Agent 推理循环的事实标准"
+tags = ["react"]
+
+[[paper]]
+abbr = "CLIP"
+title = "Learning Transferable Visual Models From Natural Language Supervision"
+title_zh = "从自然语言监督学习可迁移视觉模型"
+date = "2021-02-26"
+source = "arXiv"
+authors = "A. Radford 等"
+org = "OpenAI"
+link = "https://arxiv.org/abs/2103.00020"
+github = "https://github.com/openai/CLIP"
+summary = "4 亿图文对对比学习对齐视觉与语言表示，零样本图像分类能力，多模态与开放词汇检测/分割的地基"
+tags = ["vlm"]
+
+# ---- 标签分组（预计算）：id = 技能点 id 或自由标签；命中技能点时带
+#      skill=技能名/level=等级/domain=首领域/color=领域主题色（可省）；
+#      papers = 组内论文简写（=上方 [[paper]].abbr）；组序 = 篇数降序→id 字典序
+[[tag]]
+id = "ff-3d"
+skill = "前馈几何基础模型"
+level = "高阶"
+domain = "具身智能"
+color = "#00ff9d"
+count = 2
+papers = ["VGGT", "DUSt3R"]
+
+[[tag]]
+id = "harness"
+skill = "Agent Harness 工程"
+level = "进阶"
+domain = "AI Agent"
+color = "#f472b6"
+count = 2
+papers = ["OmniBrain-0", "WAM-Brain"]
+
+[[tag]]
+id = "agent-skills"
+skill = "Agent Skills"
+level = "进阶"
+domain = "AI Agent"
+color = "#f472b6"
+count = 1
+papers = ["Voyager"]
+
+[[tag]]
+id = "code-as-action"
+skill = "代码即行动"
+level = "进阶"
+domain = "AI Agent"
+color = "#f472b6"
+count = 1
+papers = ["Voyager"]
+
+[[tag]]
+id = "depth-est"
+skill = "深度估计"
+level = "进阶"
+domain = "具身智能"
+color = "#00ff9d"
+count = 1
+papers = ["VGGT"]
+
+[[tag]]
+id = "distill"
+skill = "知识蒸馏"
+level = "高阶"
+domain = "大小模型"
+color = "#a78bfa"
+count = 1
+papers = ["OmniBrain-0"]
+
+[[tag]]
+id = "dp"
+skill = "Diffusion Policy"
+level = "进阶"
+domain = "具身智能"
+color = "#00ff9d"
+count = 1
+papers = ["Diffusion Policy"]
+
+[[tag]]
+id = "gs"
+skill = "3D Gaussian Splatting"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+count = 1
+papers = ["3DGS"]
+
+[[tag]]
+id = "pointcloud"
+skill = "点云处理与学习"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+count = 1
+papers = ["VGGT"]
+
+[[tag]]
+id = "react"
+skill = "ReAct"
+level = "基础"
+domain = "AI Agent"
+color = "#f472b6"
+count = 1
+papers = ["ReAct"]
+
+[[tag]]
+id = "vla"
+skill = "VLA"
+level = "进阶"
+domain = "具身智能"
+color = "#00ff9d"
+count = 1
+papers = ["OmniBrain-0"]
+
+[[tag]]
+id = "vlm"
+skill = "VLM"
+level = "进阶"
+domain = "大小模型"
+color = "#a78bfa"
+count = 1
+papers = ["CLIP"]
+
+[[tag]]
+id = "vln"
+skill = "VLN"
+level = "高阶"
+domain = "具身智能"
+color = "#00ff9d"
+count = 1
+papers = ["OmniBrain-0"]
+
+[[tag]]
+id = "wam"
+skill = "WAM（Video DiT+Action DiT 联合）"
+level = "高阶"
+domain = "具身智能"
+color = "#00ff9d"
+count = 1
+papers = ["WAM-Brain"]
+
+[[tag]]
+id = "wfm"
+skill = "世界基座模型（WFM）"
+level = "高阶"
+domain = "物理 AI"
+color = "#c084fc"
+count = 1
+papers = ["WAM-Brain"]

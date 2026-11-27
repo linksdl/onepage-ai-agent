@@ -1,0 +1,158 @@
+{{/* 论文精读页（paper-notes 板块专属布局，2026-11-25 用户五点需求）：
+     ① 左侧「本文目录」+ 论文速览卡（docs.js 折叠/高亮/层级折叠全复用）
+     ② 视口顶部阅读进度条（read-bar，docs.js 驱动）
+     ③ 论文组织信息卡置顶（中英标题/作者/机构/日期/原文链接，papers.toml 数据驱动）
+     ④ 关联区：研究领域（标签→领域）/ 关联技能（标签直达技能墙）/ 技术概念
+        （技能→子领域）/ 相关论文（共享标签论文，papers.toml tag 块预计算）/
+        原文外链 —— 全部数据驱动零手填
+     正文插图走 _markup/render-image.html 渲染钩子（/ 开头 src 自动 relURL） */}}
+{{ define "main" }}
+{{ $p := index (where hugo.Data.papers.paper "abbr" .Params.paper) 0 }}
+{{ $tagMap := dict }}
+{{ range hugo.Data.papers.tag }}{{ $tagMap = merge $tagMap (dict .id .) }}{{ end }}
+{{ $skMap := dict }}
+{{ range hugo.Data.skilltree.skill }}{{ $skMap = merge $skMap (dict .id .) }}{{ end }}
+
+{{/* 阅读时间（hasCJKLanguage WordCount/400） */}}
+{{ $min := div .WordCount 400 }}{{ if lt $min 1 }}{{ $min = 1 }}{{ end }}
+
+{{/* 关联数据预计算：领域去重 / 相关论文并集 / 技术概念（子领域）去重 */}}
+{{ $doms := slice }}{{ $rel := slice }}{{ $concepts := slice }}
+{{ range $t := $p.tags }}
+  {{ $tb := index $tagMap $t }}
+  {{ with $tb }}
+    {{ if not (in $doms .domain) }}{{ $doms = $doms | append .domain }}{{ end }}
+    {{ range .papers }}{{ if and (ne . $.Params.paper) (not (in $rel .)) }}{{ $rel = $rel | append . }}{{ end }}{{ end }}
+  {{ end }}
+  {{ $sk := index $skMap $t }}
+  {{ with $sk }}{{ range .subdomains }}{{ if not (in $concepts .) }}{{ $concepts = $concepts | append . }}{{ end }}{{ end }}{{ end }}
+{{ end }}
+
+{{/* 阅读进度条 */}}
+<div class="read-progress" aria-hidden="true"><span id="read-bar"></span></div>
+
+<div class="docs-layout" id="docs-layout">
+  {{/* 左侧：论文速览 + 本文目录（复用 .sidebar/.sb-toc 样式与 docs.js 交互） */}}
+  <aside class="sidebar panel pn-side" id="sidebar">
+    <div class="sidebar-title">
+      <span class="sidebar-title-icon">▤</span> <span class="sidebar-title-text" data-i18n>论文速览</span>
+      <button class="sb-fold-btn" id="sb-fold" type="button" data-i18n title="收起左侧导航">« 收起</button>
+    </div>
+    <div class="pn-side-card">
+      {{ with $p }}
+      <div class="pn-side-abbr">{{ .abbr }}</div>
+      <div class="pn-side-tzh">{{ .title_zh }}</div>
+      <div class="pn-side-date">{{ .date }} · {{ .source }}</div>
+      {{ end }}
+    </div>
+    <div class="sidebar-sec" data-i18n>// 导航</div>
+    {{ with .TableOfContents }}
+    <details class="sb-toc" id="sb-toc" open>
+      <summary data-i18n>本文目录</summary>
+      {{ . }}
+    </details>
+    {{ end }}
+  </aside>
+
+  <article class="doc-content panel post">
+    <button class="sb-restore" id="sb-restore" type="button" data-i18n>» 展开导航</button>
+
+    {{/* ③④ 论文信息卡置顶：面包屑 + 文章题 + 论文组织信息 */}}
+    <header class="doc-head">
+      <nav class="doc-breadcrumb">
+        <a href="{{ "papers/" | relURL }}" data-i18n>论文</a> / <a href="{{ "papers/" | relURL }}#pp-{{ .Params.paper }}">{{ .Params.paper }}</a>
+      </nav>
+      <h1 class="doc-title">{{ .Title }}</h1>
+      {{ with .Description }}<p class="doc-desc">{{ . }}</p>{{ end }}
+      <div class="pn-paper-card">
+        {{ with $p }}
+        <div class="pn-grid">
+          <div class="pn-row"><span class="pn-k" data-i18n>简写</span><span class="pn-v pn-abbr">{{ .abbr }}</span></div>
+          <div class="pn-row"><span class="pn-k" data-i18n>标题（中）</span><span class="pn-v">{{ .title_zh }}</span></div>
+          <div class="pn-row"><span class="pn-k" data-i18n>标题（英）</span><span class="pn-v pn-en">{{ .title }}</span></div>
+          <div class="pn-row"><span class="pn-k" data-i18n>作者</span><span class="pn-v">{{ .authors }}</span></div>
+          <div class="pn-row"><span class="pn-k" data-i18n>机构</span><span class="pn-v">{{ .org }}</span></div>
+          <div class="pn-row"><span class="pn-k" data-i18n>日期 · 来源</span><span class="pn-v">{{ .date }} · {{ .source }}</span></div>
+        </div>
+        <div class="pn-links">
+          <a class="dr-chip" href="{{ .link }}" target="_blank" rel="noopener" data-i18n>论文原文 ↗</a>
+          {{ with .project }}<a class="dr-chip" href="{{ . }}" target="_blank" rel="noopener" data-i18n>项目主页 ↗</a>{{ end }}
+          {{ with .github }}<a class="dr-chip" href="{{ . }}" target="_blank" rel="noopener" data-i18n>代码 ↗</a>{{ end }}
+        </div>
+        {{ end }}
+        <div class="doc-tagbar">
+          <span class="dt-chip dt-time" title="预估阅读时间">⏱ <b>{{ $min }}</b> <span data-i18n>分钟</span></span>
+        </div>
+      </div>
+    </header>
+
+    {{ partial "doc_meta.html" . }}
+
+    {{/* ③ 关联区：领域 / 技能 / 技术概念 / 相关论文（全数据驱动） */}}
+    <aside class="pn-related">
+      <div class="pn-rel-row">
+        <span class="pn-rel-k" data-i18n>研究领域</span>
+        <div class="pn-rel-v">
+          {{ range $doms }}<a class="dt-chip dt-dom" href="{{ "skills/" | relURL }}#dom-{{ anchorize . }}">{{ . }}</a>{{ end }}
+        </div>
+      </div>
+      <div class="pn-rel-row">
+        <span class="pn-rel-k" data-i18n>关联技能</span>
+        <div class="pn-rel-v">
+          {{ range $t := $p.tags }}
+            {{ $tb := index $tagMap $t }}
+            {{ with $tb }}<a class="pn-skill-chip" href="{{ "skills/" | relURL }}#sk-{{ $t }}" title="{{ .skill }} · {{ .level }}"><i style="--dcb: {{ .color }}"></i>{{ .skill }}</a>{{ end }}
+          {{ end }}
+        </div>
+      </div>
+      <div class="pn-rel-row">
+        <span class="pn-rel-k" data-i18n>技术概念</span>
+        <div class="pn-rel-v">
+          {{ range $concepts }}<span class="dt-chip dt-sub">{{ . }}</span>{{ end }}
+        </div>
+      </div>
+      <div class="pn-rel-row">
+        <span class="pn-rel-k" data-i18n>相关论文</span>
+        <div class="pn-rel-v">
+          {{ with $rel }}
+            {{ range . }}
+              {{ $rp := index (where hugo.Data.papers.paper "abbr" .) 0 }}
+              {{ with $rp }}<a class="dr-chip dr-paper" href="{{ "papers/" | relURL }}#pp-{{ .abbr }}">📄 {{ .abbr }}<em>{{ .title_zh | default .title }}</em></a>{{ end }}
+            {{ end }}
+          {{ else }}<span class="pn-rel-none" data-i18n>暂无同标签论文</span>
+          {{ end }}
+        </div>
+      </div>
+    </aside>
+
+    {{/* 移动端内联目录（<1024px 侧栏隐藏时兜底） */}}
+    {{ with .TableOfContents }}
+    <details class="toc doc-toc-inline" open>
+      <summary data-i18n>本文目录</summary>
+      {{ . }}
+    </details>
+    {{ end }}
+
+    <div class="doc-body post-content">
+      {{ .Content }}
+    </div>
+
+    <nav class="post-nav" aria-label="上一篇下一篇">
+      {{ with .PrevInSection }}
+        <a class="post-nav-prev" href="{{ .RelPermalink }}">← {{ .LinkTitle }}</a>
+      {{ end }}
+      {{ with .NextInSection }}
+        <a class="post-nav-next" href="{{ .RelPermalink }}">{{ .LinkTitle }} →</a>
+      {{ end }}
+    </nav>
+    {{ partial "feedback.html" . }}
+  </article>
+</div>
+
+<script defer src="{{ "js/docs.js" | relURL }}"></script>
+{{/* 流程图：正文含 mermaid 块才加载本地 vendor（零外联） */}}
+{{ if findRE `language-mermaid` .Content 1 }}
+<script defer src="{{ "js/vendor/mermaid.min.js" | relURL }}"></script>
+<script defer src="{{ "js/diagram.js" | relURL }}"></script>
+{{ end }}
+{{ end }}

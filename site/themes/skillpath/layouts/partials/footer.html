@@ -1,0 +1,26 @@
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-col">
+      <div class="footer-site">一个<span class="fun-slot">具身智能</span>算法工程师的觉悟</div>
+      <div class="footer-note">{{ .Site.Params.subtitle }}</div>
+    </div>
+    <div class="footer-col footer-links">
+      <div>
+        <a href="{{ .Site.Params.github }}" target="_blank" rel="noopener" data-i18n>GitHub 仓库</a>
+        <a href="{{ .Site.Params.recruitApp.url }}" target="_blank" rel="noopener">{{ .Site.Params.recruitApp.name }}</a>
+      </div>
+      <div class="footer-meta">
+        Powered by <a href="https://gohugo.io/" target="_blank" rel="noopener">Hugo</a> · <span data-i18n>主题</span> <em>skillpath</em>（自研）
+        · <span data-i18n>本站 99% 内容由 AI Agent 维护</span>
+      </div>
+      <div class="footer-stats">
+        <span data-i18n>本地统计</span> · <span data-i18n>访客</span> <b id="stat-uv">–</b>
+        · <span data-i18n>浏览</span> <b id="stat-pv">–</b>
+        <span data-i18n>（本浏览器本地计数）</span>
+      </div>
+    </div>
+    <div class="footer-col footer-copy">
+      © 2026 {{ .Site.Params.author }}
+    </div>
+  </div>
+</footer>

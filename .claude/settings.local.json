@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(export GOROOT=\"$HOME/sdk/go\" GOPATH=\"$HOME/go\" GOPROXY=\"https://goproxy.cn,direct\" CGO_ENABLED=0)",
+      "Bash(\"$HOME/sdk/go/bin/go\" install:*)",
+      "Bash(\"$HOME/go/bin/hugo\" version:*)"
+    ]
+  }
+}
