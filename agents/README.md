@@ -1,6 +1,6 @@
 # agents —— Agent 技能库
 
-本站 99% 由 AI Agent 维护，Agent 用到的技能统一放在这个目录下，
+本站 99.99% 由 AI Agent 维护，Agent 用到的技能统一放在这个目录下，
 每个技能一个文件夹，入口为 `SKILL.md`（YAML front matter + 操作流程）。
 
 ## 本项目原生技能
