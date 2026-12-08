@@ -123,7 +123,7 @@ skills = []
 domain = "具身智能"
 name = "具身智能算法工程师"
 note = "Embodied VLM/VLA/VLN/世界模型 · 训练微调部署"
-skills = ["python", "cpp", "pytorch", "vla", "vlm", "vln", "world-model", "lora", "quant", "prune", "distill", "slam", "manipulation"]
+skills = ["python", "cpp", "pytorch", "vla", "vlm", "vln", "world-model", "lora", "quant", "prune", "distill", "slam", "manipulation", "ad-safety", "ad-trajopt", "agent-safety", "anomaly-det", "asr", "closed-loop-eval", "contrastive", "cpt", "cv-det", "cv-feature", "cv-seg", "decision", "digital-twin", "dist-train", "dqn", "edge-infer", "fault-recovery", "fault-tolerance", "grasp-6dof", "hier-policy", "hri-safety", "humanoid", "il", "kinematics", "latency-tuning", "lt-memory", "marl", "memory", "meta-learn", "mm-fusion", "mobile-robots", "model-rl", "motion-control", "mpc", "path-planning", "planning", "pointcloud", "proprio-fusion", "rl-ppo", "rl-robot", "ro-control", "ro-dyn", "ro-kin", "robust-ctrl", "rt-loop", "sac", "sensor-sim", "sensors", "sentiment", "sim2real", "synthetic-data", "tts", "vla-efficient", "vla-rl"]
 salary_min = 80
 salary_max = 128
 
@@ -139,7 +139,7 @@ salary_max = 120
 domain = "具身智能"
 name = "具身算法工程师（VLA）"
 note = "端到端 VLA 训练/推理框架 · 机械臂压缩部署"
-skills = ["python", "cpp", "pytorch", "vla", "vlm", "tf-attention", "dp", "flow-match", "il", "rl-robot", "manipulation", "vla-efficient", "quant", "prune", "distill", "onnx-trt", "dist-train"]
+skills = ["python", "cpp", "pytorch", "vla", "vlm", "tf-attention", "dp", "flow-match", "il", "rl-robot", "manipulation", "vla-efficient", "quant", "prune", "distill", "onnx-trt", "dist-train", "agent-safety", "anomaly-det", "asr", "closed-loop-eval", "cloud-edge", "contrastive", "cpt", "cv-feature", "decision", "dexterous", "dqn", "edge-infer", "fault-recovery", "fault-tolerance", "generalist-policy", "hier-policy", "humanoid", "latency-tuning", "memory", "meta-learn", "mm-fusion", "model-merge", "model-rl", "motion-control", "path-planning", "planning", "pointcloud", "rl-ppo", "ro-control", "robust-ctrl", "rt-loop", "sac", "sensors", "synthetic-data", "transformer", "vla-rl"]
 salary_min = 52
 salary_max = 91
 
@@ -147,7 +147,7 @@ salary_max = 91
 domain = "具身智能"
 name = "VLA 算法工程师"
 note = "视触觉融合 VLA 基座 · 柔性操作/长时序任务 · Sim2Real 真机落地（40-65K/月 ×15薪）"
-skills = ["vla", "vlm", "dp", "flow-match", "il", "sft", "offline-rl", "tactile", "mm-fusion", "manipulation", "dexterous", "contact-mech", "ro-control", "sim2real", "isaac", "teleop", "embodied-data", "data-aug", "vla-efficient"]
+skills = ["vla", "vlm", "dp", "flow-match", "il", "sft", "offline-rl", "tactile", "mm-fusion", "manipulation", "dexterous", "contact-mech", "ro-control", "sim2real", "isaac", "teleop", "embodied-data", "data-aug", "vla-efficient", "agent-safety", "anomaly-det", "asr", "closed-loop-eval", "cloud-edge", "contrastive", "cpt", "cv-feature", "decision", "dist-train", "distill", "dqn", "edge-infer", "fault-recovery", "fault-tolerance", "generalist-policy", "hier-policy", "humanoid", "latency-tuning", "memory", "meta-learn", "model-merge", "model-rl", "motion-control", "path-planning", "planning", "pointcloud", "prune", "quant", "rl-ppo", "robust-ctrl", "rt-loop", "sac", "sensors", "synthetic-data", "transformer", "vla-rl"]
 salary_min = 60
 salary_max = 97.5
 
