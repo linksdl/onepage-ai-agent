@@ -1,6 +1,6 @@
 +++
 # 发布副本：由 scripts/sync.py 从 sources/content/ 生成【勿手改】
-title = "LeRobot；观测-动作交错格式（Cosmos Framework 适配）"
+title = "LeRobot"
 skill_id = "lerobot"
 level = "高阶"
 status = "planned"

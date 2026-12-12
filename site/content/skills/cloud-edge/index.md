@@ -1,6 +1,6 @@
 +++
 # 发布副本：由 scripts/sync.py 从 sources/content/ 生成【勿手改】
-title = "端云协同（云端 rollout/端侧控制）"
+title = "端云协同"
 skill_id = "cloud-edge"
 level = "高阶"
 status = "planned"

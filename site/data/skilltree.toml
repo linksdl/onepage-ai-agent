@@ -503,7 +503,7 @@ subdomains = ["定位"]
 
 [[skill]]
 id = "ad-datasets"
-name = "数据集与开源框架"
+name = "智驾数据集与开源框架"
 note = "KITTI/nuScenes/Waymo/Argoverse2/nuPlan/ONCE、Apollo/Autoware、CARLA 闭环评估"
 level = "基础"
 status = "planned"
@@ -759,7 +759,7 @@ subdomains = ["数学基础"]
 
 [[skill]]
 id = "dl-num"
-name = "数值方法（混合精度/量化）"
+name = "数值方法"
 note = "FP16/BF16/FP32、Loss Scaling、LogSumExp、PTQ/QAT 量化数学"
 level = "进阶"
 status = "planned"
@@ -1247,8 +1247,8 @@ subdomains = ["数据与训练基建"]
 
 [[skill]]
 id = "digital-twin"
-name = "数字孪生；本体孪生+世界孪生双轨（Cosmos 官方框架）"
-note = "Real2Sim/Sim2Real 双向数字孪生、Omniverse 体系"
+name = "数字孪生"
+note = "Real2Sim/Sim2Real 双向数字孪生、本体孪生+世界孪生双轨（Cosmos 官方框架）、Omniverse 体系"
 level = "进阶"
 status = "planned"
 subdomains = ["数据与训练基建", "数字孪生与仿真"]
@@ -1279,8 +1279,8 @@ subdomains = ["仿真平台"]
 
 [[skill]]
 id = "genesis"
-name = "Genesis；世界模型替代显式物理引擎（Cosmos3-H-Dreams 类生成式仿真）"
-note = "生成式物理仿真、并行速度与可微性"
+name = "Genesis 生成式物理仿真"
+note = "世界模型替代显式物理引擎（Cosmos3-H-Dreams 类）；并行速度与可微性"
 level = "进阶"
 status = "planned"
 subdomains = ["仿真平台", "数字孪生与仿真"]
@@ -1905,7 +1905,7 @@ subdomains = ["编程语言"]
 
 [[skill]]
 id = "dl-gen"
-name = "生成模型数学（变分推断/VAE/GAN/扩散）"
+name = "生成模型数学"
 note = "ELBO 推导、重参数化、GAN 博弈、Flow Matching、扩散过程与 Score Matching、自回归 vs 扩散生成范式对比"
 level = "高阶"
 status = "planned"
@@ -1921,8 +1921,8 @@ subdomains = ["预训练", "工程优化"]
 
 [[skill]]
 id = "quant"
-name = "模型量化；BF16→FP8 显存梯度（Cosmos3-Nano 58→44GiB）"
-note = "PTQ/QAT、INT8/INT4、GPTQ/AWQ/SmoothQuant/bitsandbytes 工具链"
+name = "模型量化"
+note = "PTQ/QAT、INT8/INT4、GPTQ/AWQ/SmoothQuant/bitsandbytes；BF16→FP8 显存梯度（Cosmos3-Nano 58→44GiB）"
 level = "高阶"
 status = "planned"
 subdomains = ["轻量化与压缩", "工程优化", "工程与部署", "部署与共设计"]
@@ -1961,16 +1961,16 @@ subdomains = ["深度学习"]
 
 [[skill]]
 id = "vllm"
-name = "vLLM；vLLM-Omni 多模态生成推理"
-note = "vLLM/SGLang 推理服务：PagedAttention、连续批处理、吞吐调优"
+name = "vLLM 推理服务"
+note = "vLLM/SGLang 推理服务：PagedAttention、连续批处理、吞吐调优；vLLM-Omni 多模态生成推理"
 level = "高阶"
 status = "planned"
 subdomains = ["推理与部署", "工程与部署", "大模型工具链", "部署与共设计"]
 
 [[skill]]
 id = "infer-kv"
-name = "KV Cache；KV 缓存感知路由"
-note = "KV Cache 原理与优化：PagedAttention、KV 量化、前缀缓存、显存与首 token 时延权衡"
+name = "KV Cache 优化"
+note = "KV Cache 原理与优化：PagedAttention、KV 量化、前缀缓存、显存与首 token 时延权衡；KV 缓存感知路由"
 level = "高阶"
 status = "planned"
 subdomains = ["推理与部署", "记忆与知识", "部署与共设计"]
@@ -2001,8 +2001,8 @@ subdomains = ["模型与学习范式"]
 
 [[skill]]
 id = "wam"
-name = "WAM（Video DiT+Action DiT 联合）"
-note = "世界模型与动作生成的融合形态"
+name = "世界动作模型（WAM）"
+note = "统一环境动态建模与动作生成的具身基座模型；级联式/联合式（Video DiT + Action DiT 多流耦合）"
 level = "高阶"
 status = "planned"
 subdomains = ["模型与学习范式", "世界基座模型"]
@@ -2057,8 +2057,8 @@ subdomains = ["端到端与学习范式"]
 
 [[skill]]
 id = "world-model"
-name = "世界模型；视频世界模型扩散式/自回归两条路线"
-note = "视频生成式场景合成与隐式规划，自驾与具身通用"
+name = "世界模型"
+note = "视频生成式场景合成与隐式规划，自驾与具身通用；扩散式/自回归两条路线"
 level = "高阶"
 status = "planned"
 subdomains = ["端到端与学习范式", "模型与学习范式", "世界基座模型"]
@@ -2105,8 +2105,8 @@ subdomains = ["动作空间与控制"]
 
 [[skill]]
 id = "triton"
-name = "Triton；硬件感知算子"
-note = "GPU kernel 编写与调优、FlashAttention 类算子定制"
+name = "Triton"
+note = "GPU kernel 编写与调优、FlashAttention 类算子定制；硬件感知算子"
 level = "高阶"
 status = "planned"
 subdomains = ["工程优化", "部署与共设计"]
@@ -2201,8 +2201,8 @@ subdomains = ["动作空间与控制"]
 
 [[skill]]
 id = "humanoid"
-name = "人形机器人（GR00T 基座与数据管线）"
-note = "双足/全身控制/整机 RL 训练栈"
+name = "人形机器人"
+note = "双足/全身控制/整机 RL 训练栈（GR00T 基座与数据管线）"
 level = "高阶"
 status = "planned"
 subdomains = ["动作空间与控制"]
@@ -2337,8 +2337,8 @@ subdomains = ["质量与安全"]
 
 [[skill]]
 id = "spec-decode"
-name = "投机解码（生成式模型 NIM 2-3× 加速）"
-note = "draft-verify 加速、小模型草稿与验证"
+name = "投机解码"
+note = "draft-verify 加速、小模型草稿与验证（生成式模型 NIM 2-3× 加速）"
 level = "高阶"
 status = "planned"
 subdomains = ["推理与部署", "工程与部署", "部署与共设计"]
@@ -2473,8 +2473,8 @@ subdomains = ["数据与训练基建"]
 
 [[skill]]
 id = "cross-embod"
-name = "跨本体数据混训；开放视频→人类行为→机器人交互渐进课程"
-note = "多机器人本体数据配比与统一训练"
+name = "跨本体数据混训"
+note = "多机器人本体数据配比与统一训练；开放视频→人类行为→机器人交互渐进课程"
 level = "高阶"
 status = "planned"
 subdomains = ["数据与训练基建", "物理AI 数据工厂"]
@@ -2489,16 +2489,16 @@ subdomains = ["数据与训练基建"]
 
 [[skill]]
 id = "human-video-pretrain"
-name = "人类视频预训练（EGO 动捕/意图信号，HumanCOIN 类）"
-note = "借人类操作视频学表征与动作先验"
+name = "人类视频预训练"
+note = "借人类操作视频学表征与动作先验；EGO 动捕与意图信号（HumanCOIN 类）"
 level = "高阶"
 status = "planned"
 subdomains = ["数据与训练基建", "物理AI 数据工厂"]
 
 [[skill]]
 id = "rt-loop"
-name = "实时控制回路；观测-动作-反馈低延迟入环"
-note = "高频 controller + 低频 policy 分层架构、时间尺度分层（规划事件级/控制 20-100Hz/伺服 1000Hz+）、本地保护不等待上层、决策时延与保护时延分离"
+name = "实时控制回路"
+note = "高频 controller + 低频 policy 分层架构、时间尺度分层（规划事件级/控制 20-100Hz/伺服 1000Hz+）、本地保护不等待上层、决策时延与保护时延分离；观测-动作-反馈低延迟入环"
 level = "高阶"
 status = "planned"
 subdomains = ["系统与部署", "部署与共设计"]
@@ -2529,8 +2529,8 @@ subdomains = ["评测与安全"]
 
 [[skill]]
 id = "s2r-gap"
-name = "Sim2Real 差距量化"
-note = "仿真-真机指标差距度量与追踪"
+name = "仿真—现实差距度量"
+note = "仿真-真机指标差距度量与追踪（Reality Gap：SRCC、离线回放误差、轨迹 MAE/RMSE、视觉 FID/SSIM）"
 level = "高阶"
 status = "planned"
 subdomains = ["评测与安全"]
@@ -2585,8 +2585,8 @@ subdomains = ["预测与决策", "规划与控制"]
 
 [[skill]]
 id = "closed-loop-eval"
-name = "闭环评估；生成环境×策略在线交互"
-note = "CARLA/仿真闭环、反应式环境评测"
+name = "闭环评估"
+note = "CARLA/仿真闭环、反应式环境评测；生成环境×策略在线交互"
 level = "高阶"
 status = "planned"
 subdomains = ["端到端与学习范式", "评测与安全", "数字孪生与仿真"]
@@ -2601,16 +2601,16 @@ subdomains = ["端到端与学习范式"]
 
 [[skill]]
 id = "auto-labeling"
-name = "自动标注；VLM 自动打标字幕"
-note = "大模型蒸馏标注、4D 自动标注管线"
+name = "自动标注"
+note = "大模型蒸馏标注、4D 自动标注管线；VLM 自动打标字幕"
 level = "高阶"
 status = "planned"
 subdomains = ["数据与仿真", "物理AI 数据工厂"]
 
 [[skill]]
 id = "scenario-gen"
-name = "场景生成；WSM 世界场景图结构化条件、天气/光照/时辰条件化重生成"
-note = "驾驶场景合成、危险场景构造与回放"
+name = "场景生成"
+note = "驾驶场景合成、危险场景构造与回放；世界场景图结构化条件、天气/光照/时辰条件化重生成"
 level = "高阶"
 status = "planned"
 subdomains = ["数据与仿真", "数字孪生与仿真"]
@@ -2721,8 +2721,8 @@ subdomains = ["大小模型协同"]
 
 [[skill]]
 id = "cloud-edge"
-name = "端云协同（云端 rollout/端侧控制）"
-note = "云端大模型 + 端侧小模型分工"
+name = "端云协同"
+note = "云端大模型 + 端侧小模型分工（云端 rollout/端侧控制）"
 level = "高阶"
 status = "planned"
 subdomains = ["大小模型协同", "部署与共设计"]
@@ -2825,8 +2825,8 @@ subdomains = ["工具使用"]
 
 [[skill]]
 id = "lerobot"
-name = "LeRobot；观测-动作交错格式（Cosmos Framework 适配）"
-note = "HF 机器人开源库、数据格式事实标准、ACT/DP 训练管线"
+name = "LeRobot"
+note = "HF 机器人开源库、观测-动作交错数据格式事实标准、ACT/DP 训练管线（Cosmos Framework 适配）"
 level = "高阶"
 status = "planned"
 subdomains = ["机器人工具链", "数据与训练基建"]
@@ -2841,8 +2841,8 @@ subdomains = ["机器人工具链", "机器人数学"]
 
 [[skill]]
 id = "mamba"
-name = "Mamba 与 SSM；世界模型长序列 SWA+DSWA+GLA 分层时序记忆"
-note = "S4/选择性 SSM/SSD、RWKV/RetNet、线性注意力与混合架构"
+name = "Mamba 与状态空间模型（SSM）"
+note = "S4/选择性 SSM/SSD、RWKV/RetNet、线性注意力与混合架构；长序列分层时序记忆（SWA/DSWA/GLA）"
 level = "高阶"
 status = "planned"
 subdomains = ["深度学习", "世界基座模型"]
@@ -2881,8 +2881,8 @@ subdomains = ["感知与表征", "计算机视觉"]
 
 [[skill]]
 id = "wfm"
-name = "世界基座模型（WFM）"
-note = "WFM 范式：可后训练定制的通用世界模型、Cosmos-Predict 开源权重"
+name = "世界基础模型（WFM）"
+note = "面向物理 AI 的世界基础模型；NVIDIA Cosmos 3 全模态 WFM 与后训练、仿真、合成数据"
 level = "高阶"
 status = "planned"
 subdomains = ["世界基座模型"]
@@ -2953,8 +2953,8 @@ subdomains = ["工程优化"]
 
 [[skill]]
 id = "data-system"
-name = "数据体系建设"
-note = "从数据分布分析到数据闭环方法论"
+name = "数据方法论"
+note = "从数据分布分析到数据闭环方法论（工程落地见 data-loop）"
 level = "资深"
 status = "planned"
 subdomains = ["机器学习"]
@@ -2993,8 +2993,8 @@ subdomains = ["工具与协议"]
 
 [[skill]]
 id = "data-loop"
-name = "数据闭环体系；部署回流→自进化飞轮"
-note = "挖掘-标注-训练-回归的自动化流水线、CVAT/Scale 标注平台"
+name = "数据闭环体系"
+note = "挖掘-标注-训练-回归的自动化流水线、CVAT/Scale 标注平台；部署回流→自进化飞轮"
 level = "资深"
 status = "planned"
 subdomains = ["数据与仿真", "AI 工程化", "物理AI 数据工厂"]

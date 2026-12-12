@@ -1,6 +1,6 @@
 +++
 # 发布副本：由 scripts/sync.py 从 sources/content/ 生成【勿手改】
-title = "数字孪生；本体孪生+世界孪生双轨（Cosmos 官方框架）"
+title = "数字孪生"
 skill_id = "digital-twin"
 level = "进阶"
 status = "planned"

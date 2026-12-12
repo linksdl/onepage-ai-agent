@@ -1,6 +1,6 @@
 +++
 # 发布副本：由 scripts/sync.py 从 sources/content/ 生成【勿手改】
-title = "KV Cache；KV 缓存感知路由"
+title = "KV Cache 优化"
 skill_id = "infer-kv"
 level = "高阶"
 status = "planned"

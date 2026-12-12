@@ -1,6 +1,6 @@
 +++
 # 发布副本：由 scripts/sync.py 从 sources/content/ 生成【勿手改】
-title = "Triton；硬件感知算子"
+title = "Triton"
 skill_id = "triton"
 level = "高阶"
 status = "planned"

@@ -1,6 +1,6 @@
 +++
 # 发布副本：由 scripts/sync.py 从 sources/content/ 生成【勿手改】
-title = "自动标注；VLM 自动打标字幕"
+title = "自动标注"
 skill_id = "auto-labeling"
 level = "高阶"
 status = "planned"

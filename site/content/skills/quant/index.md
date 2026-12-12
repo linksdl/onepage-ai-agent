@@ -1,6 +1,6 @@
 +++
 # 发布副本：由 scripts/sync.py 从 sources/content/ 生成【勿手改】
-title = "模型量化；BF16→FP8 显存梯度（Cosmos3-Nano 58→44GiB）"
+title = "模型量化"
 skill_id = "quant"
 level = "高阶"
 status = "planned"

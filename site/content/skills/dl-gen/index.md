@@ -1,6 +1,6 @@
 +++
 # 发布副本：由 scripts/sync.py 从 sources/content/ 生成【勿手改】
-title = "生成模型数学（变分推断/VAE/GAN/扩散）"
+title = "生成模型数学"
 skill_id = "dl-gen"
 level = "高阶"
 status = "planned"

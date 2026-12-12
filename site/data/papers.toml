@@ -246,7 +246,7 @@ papers = ["OmniBrain-0"]
 
 [[tag]]
 id = "wam"
-skill = "WAM（Video DiT+Action DiT 联合）"
+skill = "世界动作模型（WAM）"
 level = "高阶"
 domain = "具身智能"
 color = "#00ff9d"
@@ -255,7 +255,7 @@ papers = ["WAM-Brain"]
 
 [[tag]]
 id = "wfm"
-skill = "世界基座模型（WFM）"
+skill = "世界基础模型（WFM）"
 level = "高阶"
 domain = "物理 AI"
 color = "#c084fc"

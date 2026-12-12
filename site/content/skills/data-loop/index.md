@@ -1,6 +1,6 @@
 +++
 # 发布副本：由 scripts/sync.py 从 sources/content/ 生成【勿手改】
-title = "数据闭环体系；部署回流→自进化飞轮"
+title = "数据闭环体系"
 skill_id = "data-loop"
 level = "资深"
 status = "planned"

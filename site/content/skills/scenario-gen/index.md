@@ -1,6 +1,6 @@
 +++
 # 发布副本：由 scripts/sync.py 从 sources/content/ 生成【勿手改】
-title = "场景生成；WSM 世界场景图结构化条件、天气/光照/时辰条件化重生成"
+title = "场景生成"
 skill_id = "scenario-gen"
 level = "高阶"
 status = "planned"

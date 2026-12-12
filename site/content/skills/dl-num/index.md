@@ -1,6 +1,6 @@
 +++
 # 发布副本：由 scripts/sync.py 从 sources/content/ 生成【勿手改】
-title = "数值方法（混合精度/量化）"
+title = "数值方法"
 skill_id = "dl-num"
 level = "进阶"
 status = "planned"

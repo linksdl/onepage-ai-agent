@@ -1,6 +1,6 @@
 +++
 # 发布副本：由 scripts/sync.py 从 sources/content/ 生成【勿手改】
-title = "世界模型；视频世界模型扩散式/自回归两条路线"
+title = "世界模型"
 skill_id = "world-model"
 level = "高阶"
 status = "planned"

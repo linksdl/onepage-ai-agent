@@ -1,6 +1,6 @@
 +++
 # 发布副本：由 scripts/sync.py 从 sources/content/ 生成【勿手改】
-title = "跨本体数据混训；开放视频→人类行为→机器人交互渐进课程"
+title = "跨本体数据混训"
 skill_id = "cross-embod"
 level = "高阶"
 status = "planned"

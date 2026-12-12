@@ -1,6 +1,6 @@
 +++
 # 发布副本：由 scripts/sync.py 从 sources/content/ 生成【勿手改】
-title = "实时控制回路；观测-动作-反馈低延迟入环"
+title = "实时控制回路"
 skill_id = "rt-loop"
 level = "高阶"
 status = "planned"

@@ -252,6 +252,15 @@ sources/skills.md（markdown 表格技能库文档：用户 VSCode 直接编辑 
   → python3 scripts/sync.py（校验 + 同步 + 快照归档）
   → site/data/skilltree.toml（渲染数据，勿手改）
   → hugo -s site 构建验证
+  **命名规范（2026-12-12 全表梳理 26 条）**：「技能」列只放概念名/标准术语，
+  勿塞案例、数字、项目名或解释（如旧 `quant` 名带 Cosmos3-Nano 显存数字、
+  `genesis` 名带 Cosmos3-H-Dreams）——细节一律写进「学习要点」列；英文名用
+  行业通用写法（WAM=世界动作模型/WFM=世界基础模型、Sim2Real 差距=Reality
+  Gap）；语义重叠项用要点互相指引消歧（`data-system` 方法论 ↔ `data-loop`
+  工程落地），**ID 一律不动**（题库 tags/岗位 skills 大量引用，改名只改
+  name/note 两列，改 ID 会断链）。改技能名时若 `sources/content/skills/<id>.md`
+  的 description 表述过时，一并同步（同步脚本标题自动跟随 skills.md，description
+  不会）
 sources/positions.md（岗位表）  → 同一脚本 → site/data/positions.toml
 sources/research.md（研究表）  → 同一脚本 → site/data/research.toml
 sources/papers.md（前沿论文台账，12 列）→ 同一脚本 → site/data/papers.toml

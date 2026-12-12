@@ -1,6 +1,6 @@
 +++
 # 发布副本：由 scripts/sync.py 从 sources/content/ 生成【勿手改】
-title = "人形机器人（GR00T 基座与数据管线）"
+title = "人形机器人"
 skill_id = "humanoid"
 level = "高阶"
 status = "planned"

@@ -1,6 +1,6 @@
 +++
 # 发布副本：由 scripts/sync.py 从 sources/content/ 生成【勿手改】
-title = "Mamba 与 SSM；世界模型长序列 SWA+DSWA+GLA 分层时序记忆"
+title = "Mamba 与状态空间模型（SSM）"
 skill_id = "mamba"
 level = "高阶"
 status = "planned"

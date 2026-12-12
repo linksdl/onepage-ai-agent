@@ -1,6 +1,6 @@
 +++
 # 发布副本：由 scripts/sync.py 从 sources/content/ 生成【勿手改】
-title = "vLLM；vLLM-Omni 多模态生成推理"
+title = "vLLM 推理服务"
 skill_id = "vllm"
 level = "高阶"
 status = "planned"

@@ -1,6 +1,6 @@
 +++
 # 发布副本：由 scripts/sync.py 从 sources/content/ 生成【勿手改】
-title = "数据集与开源框架"
+title = "智驾数据集与开源框架"
 skill_id = "ad-datasets"
 level = "基础"
 status = "planned"
