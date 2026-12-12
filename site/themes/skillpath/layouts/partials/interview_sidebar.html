@@ -1,0 +1,46 @@
+{{- /* 面试题库左侧导航：岗位 → 章节 → 题目。数据 hugo.Data.interview_nav
+       （sync.py 从 sources/content/interview 生成）。当前题按 slug 比对高亮，
+       仅展开当前岗位/章节，其余折叠，610 题也能快速定位。 */ -}}
+{{- $nav := hugo.Data.interview_nav.position | default slice -}}
+{{- $curSlug := .File.BaseFileName -}}
+<aside class="sidebar ib-sidebar" id="sidebar">
+  <div class="sidebar-title">
+    <span class="sidebar-title-icon">▤</span> <span class="sidebar-title-text" data-i18n>题库导航</span>
+    <button class="sb-fold-btn" id="sb-fold" type="button" data-i18n title="收起左侧导航">« 收起</button>
+  </div>
+
+  <div class="ib-quick">
+    <input class="ib-search" id="ib-search" type="search" placeholder="搜题号或关键词…" autocomplete="off" aria-label="搜索题目">
+    <div class="ib-job-tabs" role="tablist">
+      {{ range $pi, $pos := $nav }}
+        <button class="ib-job-tab{{ if eq $pi 0 }} on{{ end }}" type="button" data-pos="{{ $pi }}">{{ $pos.name }} <em>{{ $pos.count }}</em></button>
+      {{ end }}
+    </div>
+  </div>
+
+  {{ range $pi, $pos := $nav }}
+    <div class="ib-job-pane{{ if eq $pi 0 }} on{{ end }}" data-pos="{{ $pi }}">
+      {{ range $ci, $ch := $pos.chapter }}
+        {{/* 当前题是否在本章 */}}
+        {{ $curIn := false }}
+        {{ range $ch.question }}{{ if eq .slug $curSlug }}{{ $curIn = true }}{{ end }}{{ end }}
+        <details class="sb-group ib-chapter"{{ if $curIn }} open{{ end }}>
+          <summary>
+            <span class="sb-group-name">{{ $ch.name }}</span>
+            <span class="sb-count">{{ $ch.count }}</span>
+          </summary>
+          <div class="ib-q-list">
+            {{ range $ch.question }}
+              {{ $on := eq .slug $curSlug }}
+              <a class="ib-q{{ if $on }} active{{ end }}" href="{{ printf "interview/%s" .slug | relURL }}"
+                 title="{{ .title }}">
+                <span class="ib-q-num">{{ .num }}</span>
+                <span class="ib-q-title">{{ .title }}</span>
+              </a>
+            {{ end }}
+          </div>
+        </details>
+      {{ end }}
+    </div>
+  {{ end }}
+</aside>

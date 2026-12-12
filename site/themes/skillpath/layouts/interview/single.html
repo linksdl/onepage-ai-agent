@@ -1,0 +1,92 @@
+{{ define "main" }}
+{{/* 面试题库阅读页：左侧「岗位→章节→题目」导航 + 右侧题目正文。
+     沿用知识库 docs-layout 两栏，正文保留 岗位→技能 链路标注、tags、
+     系列导航与上一篇下一篇；窄屏侧栏折叠、内联目录兜底。 */}}
+<div class="read-progress" aria-hidden="true"><span id="read-bar"></span></div>
+
+<div class="docs-layout ib-layout" id="docs-layout">
+  {{ partial "interview_sidebar.html" . }}
+
+  <article class="doc-content panel post ib-doc">
+    <button class="sb-restore" id="sb-restore" type="button" data-i18n>» 展开导航</button>
+
+    <header class="doc-head">
+      <nav class="doc-breadcrumb">
+        <a href="{{ "interview" | relURL }}" data-i18n>面试</a> / {{ .Params.position | default "题库" }}
+        {{ with .Params.series }}{{ range . }} / {{ . }}{{ end }}{{ end }}
+      </nav>
+      {{ with .GetTerms "topics" }}{{ range . }}<span class="ib-topic">{{ .LinkTitle }}</span>{{ end }}{{ end }}
+      <h1 class="doc-title ib-title">{{ .LinkTitle }}</h1>
+      <div class="doc-tagbar">
+        <span class="dt-chip dt-time" title="预估阅读时间">⏱ <b>{{ .ReadingTime }}</b> <span data-i18n>分钟</span></span>
+        {{ with .GetTerms "levels" }}{{ range . }}<span class="dt-chip dt-lv">{{ .LinkTitle }}</span>{{ end }}{{ end }}
+        <time class="dt-chip" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+      </div>
+    </header>
+
+    {{/* 岗位 → 技能点 链路（front matter 与正文顶部双挂，沿用题库既定标注） */}}
+    <div class="ib-chain">
+      <span class="ib-chain-tag" data-i18n>岗位</span> <b>{{ .Params.position | default "—" }}</b>
+      <span class="ib-chain-sep">｜</span>
+      <span class="ib-chain-tag" data-i18n>关联技能点</span>
+      {{ with .GetTerms "tags" }}{{ range . }}<a class="ib-skill-chip" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}{{ end }}
+    </div>
+
+    {{/* 窄屏内联目录兜底 */}}
+    {{ with .TableOfContents }}
+    <details class="toc doc-toc-inline" open>
+      <summary data-i18n>本题目录</summary>
+      {{ . }}
+    </details>
+    {{ end }}
+
+    <div class="doc-body post-content ib-body">
+      {{ .Content }}
+    </div>
+
+    {{ with .GetTerms "tags" }}
+      <div class="post-tags ib-tags">
+        {{ range . }}<a class="tag-chip" href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}
+      </div>
+    {{ end }}
+
+    {{/* 系列导航（同题库上一篇下一篇，按题号顺序） */}}
+    {{ with .GetTerms "series" }}
+      {{ $series := index . 0 }}
+      {{ if gt (len $series.Pages) 1 }}
+        {{ $pages := $series.Pages.ByDate }}
+        {{ $prev := "" }}{{ $next := "" }}
+        {{ range $i, $p := $pages }}
+          {{ if eq $.File.Path $p.File.Path }}
+            {{ if gt $i 0 }}{{ $prev = index $pages (sub $i 1) }}{{ end }}
+            {{ if lt (add $i 1) (len $pages) }}{{ $next = index $pages (add $i 1) }}{{ end }}
+          {{ end }}
+        {{ end }}
+        <nav class="doc-nav ib-nav">
+          {{ with $prev }}
+            <a class="doc-nav-item doc-nav-prev" href="{{ .RelPermalink }}">
+              <span class="doc-nav-label">← <span data-i18n>上一题</span></span>
+              <span class="doc-nav-name">{{ .LinkTitle }}</span>
+            </a>
+          {{ else }}<span class="doc-nav-item doc-nav-empty"></span>{{ end }}
+          {{ with $next }}
+            <a class="doc-nav-item doc-nav-next" href="{{ .RelPermalink }}">
+              <span class="doc-nav-label"><span data-i18n>下一题</span> →</span>
+              <span class="doc-nav-name">{{ .LinkTitle }}</span>
+            </a>
+          {{ else }}<span class="doc-nav-item doc-nav-empty"></span>{{ end }}
+        </nav>
+      {{ end }}
+    {{ end }}
+
+    {{ partial "feedback.html" . }}
+  </article>
+</div>
+
+<script defer src="{{ "js/docs.js" | relURL }}?v=20261212"></script>
+<script defer src="{{ "js/interview_nav.js" | relURL }}?v=20261212"></script>
+{{ if findRE `language-mermaid` .Content 1 }}
+<script defer src="{{ "js/vendor/mermaid.min.js" | relURL }}"></script>
+<script defer src="{{ "js/diagram.js" | relURL }}"></script>
+{{ end }}
+{{ end }}

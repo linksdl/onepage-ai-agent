@@ -137,6 +137,11 @@
    直达技能墙；「论文」组聚合 papers.md（论文类不双份维护）
 7. **博客** `/posts` —— 行业内容（源头在内容库 posts/）
 8. **面试** `/interview` —— 面试题库/面经（源头在内容库 interview/）
+   - 题目阅读页 `layouts/interview/single.html`：左侧「岗位→章节→题目」
+     导航（`partials/interview_sidebar.html` + `data/interview_nav.toml` +
+     `js/interview_nav.js`），岗位切换/搜题/当前题高亮/窄屏内联目录兜底；
+     正文保留岗位→技能链路、tags、上下题；2026-12-12 用户要求「左侧导航
+     阅读方式」新增，勿回退单栏 `single.html`
 9. **关于** `/about` —— 个人介绍（具身智能算法工程师，378 点真实进度）
    + 站点定位 + 方法论 + Agent 维护模式（2026-11-26 重写：删 replace-me 占位）
 
@@ -206,10 +211,12 @@ site/                   ★ Hugo 站点层（只含站点，构建产物 public/
   hugo.toml               站点配置（baseURL 里 linksdl 是占位符；主菜单=八板块+图谱）
   content/                页面（_index/about/archives/graph + 各栏目 _index）
     skills/<id>/index.md  技能点文档（page bundle，每技能一个文件夹，按需创建）
-    interview/_index.md   面试导航页（暂空）
+    interview/_index.md   面试导航页
+    interview/single.html   题目阅读页（左侧题库导航，见板块 8）
   archetypes/             posts.md 文章模板 / skills.md 技能点文档模板
   data/skilltree.toml     技能图谱渲染数据（脚本生成，勿手改）
   data/positions.toml     岗位数据（脚本生成，勿手改）
+  data/interview_nav.toml  题库左侧导航数据（sync.py 从 content/interview 生成，勿手改）
   data/research.toml      研究数据（脚本生成，勿手改）
   data/papers.toml        前沿论文数据（脚本生成，勿手改）
   data/resources.toml     外部资源数据（脚本生成，勿手改）
@@ -288,6 +295,12 @@ sources/content/（内容库：技能讲解/论文精读/博客/研究/面试题
   年薪，**勿凭空编造**，未录填 —）
 - 维护方式：**改 sources/positions.md → 跑 sync.py**（校验领域名 / id 引用 /
   薪资格式，非法格式报错拦截）
+- JD 来源（2026-12-12 用户要求「连 Boss 拉 JD 同步」）：用浏览器登录 Boss
+  直聘抓真实岗位 JD（具身智能/智驾/AI Agent 三类，先从搜索结果页拿
+  job_detail 链接，再逐个打开截图读正文——浏览器控制器读不到异步正文、
+  直接 curl 会被安全验证拦截），归纳「说明/薪资/技能点 id」写回本表。
+  三类领域已全部投喂；框架类技能名（langchain/dify 等）映射台账已有 id
+  `agent-framework`/`agent-lowcode`，勿编造台账外 id
 - 生成物：site/data/positions.toml（`[[position]]`：domain/name/note/
   skills/salary_min/salary_max）
 - 渲染位置：① 首页「学习路线 · C 岗位需求路线」岗位技能包卡（tj-card：

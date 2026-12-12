@@ -70,26 +70,34 @@ skills = []
 [[position]]
 domain = "自动驾驶"
 name = "感知算法工程师"
-note = "检测/跟踪/占用网络"
-skills = []
+note = "多传感器融合感知 · 2D/3D检测+分割+跟踪 · Occupancy 占用网络 · BEV 真值生成与长尾障碍检出（Momenta/理想 50-90K·14薪）"
+skills = ["pytorch", "cpp", "python", "cv-det", "cv-seg", "cv-track", "det-3d", "bev", "occupancy", "pointcloud", "mm-fusion", "sensors", "vit", "tf-attention", "mot", "auto-labeling", "data-loop", "onnx-trt", "edge-infer", "open-vocab"]
+salary_min = 70
+salary_max = 126
 
 [[position]]
 domain = "自动驾驶"
 name = "预测决策算法工程师"
-note = "轨迹预测与行为决策"
-skills = []
+note = "轨迹/行为预测与决策规划 · 占用流预测 · 预测-规划联合建模 · 长尾场景与安全护栏（JD 60-90K·14薪档）"
+skills = ["traj-pred", "behavior-pred", "pred-plan-joint", "decision", "occupancy", "occ-flow", "corner-case", "ad-safety", "ad-trajopt", "rl-ppo", "dqn", "closed-loop-eval"]
+salary_min = 60
+salary_max = 105
 
 [[position]]
 domain = "自动驾驶"
 name = "规划控制算法工程师"
-note = "横纵向规划与控制"
-skills = []
+note = "横纵向规划与控制 · 凸优化轨迹规划 · MPC/控制理论 · 端到端规控与安全兜底（JD 50-80K·15薪档）"
+skills = ["path-planning", "ad-control", "ad-trajopt", "mpc", "decision", "pred-plan-joint", "ilqr", "ad-safety", "e2e-ad", "rt-pipeline", "ad-guardrail"]
+salary_min = 60
+salary_max = 100
 
 [[position]]
 domain = "自动驾驶"
 name = "端到端自动驾驶算法工程师"
-note = "世界模型与端到端范式"
-skills = []
+note = "One-Model 端到端 · 世界模型/驾驶基础模型 · 多模态感知-预测-规划一体化 · 车端准实时部署（理想/行业 JD 40-70K·14薪）"
+skills = ["e2e-ad", "world-model", "driving-fm", "unified-ugp", "vlm", "llm", "bev", "occupancy", "traj-pred", "decision", "data-loop", "closed-loop-eval", "scenario-gen", "rt-pipeline", "ad-guardrail", "edge-infer", "wfm"]
+salary_min = 56
+salary_max = 98
 
 [[position]]
 domain = "自动驾驶"
@@ -110,14 +118,18 @@ salary_max = 105
 [[position]]
 domain = "自动驾驶"
 name = "数据闭环工程师"
-note = "标注/场景生成/回灌"
-skills = []
+note = "数据采集/标注/场景生成/回灌闭环 · 影子数据归因 · 自动标注与数据质量评估（理想 JD 数据团队协同）"
+skills = ["data-loop", "auto-labeling", "scenario-gen", "data-pipeline", "data-quality", "ego-data", "demo-aug", "synthetic-data", "closed-loop-eval"]
+salary_min = 40
+salary_max = 70
 
 [[position]]
 domain = "自动驾驶"
 name = "仿真测试工程师"
-note = "闭环仿真与评测"
-skills = []
+note = "闭环仿真与评测 · 传感器仿真/场景生成 · 世界模型在环 · 实车-仿真差异定位（JD 40-70K·14薪档）"
+skills = ["closed-loop-eval", "scenario-gen", "sensor-sim", "carla", "sim2real", "corner-case", "ad-interpret", "rt-pipeline", "simd"]
+salary_min = 40
+salary_max = 70
 
 [[position]]
 domain = "具身智能"
@@ -154,8 +166,10 @@ salary_max = 97.5
 [[position]]
 domain = "具身智能"
 name = "机器人操作算法工程师"
-note = "抓取/长程操作/灵巧手"
-skills = []
+note = "机械臂+灵巧手灵巧操作 · 模仿/强化学习 skill 训练 · 仿真强化学习与蒸馏压缩 · sim2real 真机部署（具身操作 JD 50-80K·15薪）"
+skills = ["manipulation", "grasp-6dof", "dexterous", "il", "rl-robot", "dp", "diffusion-rl", "isaac", "mujoco", "sapien", "sim2real", "domain-rand", "tactile", "contact-mech", "sysid", "teleop", "distill", "artic-obj", "deformable"]
+salary_min = 75
+salary_max = 120
 
 [[position]]
 domain = "具身智能"
@@ -192,44 +206,58 @@ salary_max = 56
 [[position]]
 domain = "具身智能"
 name = "机器人感知算法工程师"
-note = "6D 位姿/场景理解"
-skills = []
+note = "6D 位姿估计与场景理解 · 点云处理 · 本体感知融合 · 深度估计与视觉伺服（具身感知 JD）"
+skills = ["pose-6d", "depth-est", "pointcloud", "proprio-fusion", "mm-fusion", "cv-seg", "cv-det", "visual-servo", "slam", "nerf", "gs", "3d-gen", "active-percep", "spatial-reason"]
+salary_min = 50
+salary_max = 85
 
 [[position]]
 domain = "具身智能"
 name = "机器人数据工程师"
-note = "遥操作采集/仿真合成数据"
-skills = []
+note = "遥操作采集与数据管线 · 演示数据增广 · 仿真合成数据 · 具身数据质量评估与跨本体混训（具身数据 JD）"
+skills = ["teleop", "embodied-data", "ego-data", "demo-aug", "synthetic-data", "data-quality", "cross-embod", "human-video-pretrain", "lerobot", "data-pipeline", "sim2real"]
+salary_min = 40
+salary_max = 70
 
 [[position]]
 domain = "具身智能"
 name = "机器人系统工程师"
-note = "ROS2/实时部署与集成"
-skills = []
+note = "ROS2 实时部署与系统集成 · 策略-控制接口 · 实时控制回路 ·  EtherCAT 总线与端侧推理（具身系统 JD）"
+skills = ["ros2", "ipc", "ethercat", "rt-loop", "policy-iface", "jetson", "edge-infer", "docker", "cpp", "python", "robot-sdk", "fault-tolerance", "observability", "safety-layer"]
+salary_min = 45
+salary_max = 80
 
 [[position]]
 domain = "AI Agent"
 name = "Agent 应用开发工程师"
-note = "Agent 框架与工作流编排"
-skills = []
+note = "基于大模型的 Agent/Skill 架构与开发 · 任务规划/Function Calling/记忆机制 · Prompt/Context 工程 · RAG 与向量库（奥乐齐/电商 JD 20-70K）"
+skills = ["python", "js-ts", "llm", "vlm", "agent-framework", "prompt-eng", "ctx-window", "func-call", "mcp", "agent-skills", "planning", "reflection", "memory", "rag", "embedding", "vecdb", "rerank", "multi-agent", "agent-lowcode", "ai-coding", "agent-eval"]
+salary_min = 30
+salary_max = 105
 
 [[position]]
 domain = "AI Agent"
 name = "Agent 平台工程师"
-note = "多智能体平台与基建"
-skills = []
+note = "多智能体平台与基建 · 主从编排/共享黑板/子Agent派发 · 工具路由与并行调用 · Agent Harness 与可观测（平台 JD）"
+skills = ["llm", "agent-framework", "multi-agent", "orchestrator", "blackboard", "subagent-dispatch", "agent-handoff", "state-machine", "consensus", "tool-routing", "parallel-call", "idempotency", "harness", "observability", "tracing", "k8s", "docker", "cost-ctrl"]
+salary_min = 50
+salary_max = 90
 
 [[position]]
 domain = "AI Agent"
 name = "工具协议工程师"
-note = "MCP/A2A/接口集成"
-skills = []
+note = "MCP/A2A/Function Calling 接口集成 · MCP Server 开发 · OpenAPI/JSON-RPC · 权限分级与沙箱执行（JD 重点技能）"
+skills = ["mcp", "a2a", "func-call", "openapi", "agent-skills", "tool-routing", "sandbox", "perm-tiers", "idempotency", "js-ts", "python", "openapi"]
+salary_min = 40
+salary_max = 75
 
 [[position]]
 domain = "AI Agent"
 name = "Agent 评测工程师"
-note = "评测集/可观测/安全护栏"
-skills = []
+note = "评测集/可观测/安全护栏 · Bad Case 分析与 Agent 效果评估 · LLM 全链路追踪 · 提示注入防御与幻觉抑制（JD 重点技能）"
+skills = ["agent-eval", "llm-eval", "observability", "tracing", "hallucination", "injection-defense", "guardrails", "agent-safety", "bench-embodied", "hitl", "metrics", "eval-ml"]
+salary_min = 40
+salary_max = 75
 
 [[position]]
 domain = "AI Agent"

@@ -1211,6 +1211,79 @@ def archive(only=False):
 
 # ---------------------------------------------------------------- main
 
+# ============================================================ 题库导航数据（interview_nav.toml）
+def emit_interview_nav():
+    """从 sources/content/interview/*.md 生成题库左侧导航数据：
+       岗位 → 章节（description 括号内章节名）→ 题目（题号/题干/slug/技能点）。
+       供 layouts/interview/single.html 左侧导航栏使用。生成物勿手改。"""
+    import re as _re
+    src = ROOT / "sources" / "content" / "interview"
+    out = SITE / "data" / "interview_nav.toml"
+    if not src.is_dir():
+        return
+    job_order = ["VLA 算法工程师", "具身智能算法工程师"]  # 题库既定顺序
+    groups = {}  # position -> chapter -> [question]
+    for f in sorted(src.glob("*.md")):
+        text = f.read_text(encoding="utf-8")
+        fm = _re.match(r"\+\+\+(.*?)\+\+\+", text, _re.S)
+        if not fm:
+            continue
+        head = fm.group(1)
+
+        def gv(key):
+            m = _re.search(r'^%s\s*=\s*"(.*?)"\s*$' % _re.escape(key), head, _re.M)
+            return m.group(1) if m else ""
+
+        title, desc = gv("title"), gv("description")
+        pos = gv("position") or "其他"
+        tm = _re.search(r"·\s*(\d+(?:\.\d+)*)\s", title)
+        num = tm.group(1) if tm else ""
+        cm = _re.search(r"（([^（）]+)）\s*$", desc)
+        chapter = cm.group(1) if cm else "其他"
+        qtext = _re.sub(r"^.*?·\s*\d+(?:\.\d+)*\s*", "", title).strip()[:34]
+        tags = []
+        mm = _re.search(r"^tags\s*=\s*\[(.*?)\]", head, _re.M)
+        if mm:
+            tags = [x.strip().strip('"') for x in mm.group(1).split(",") if x.strip()]
+        groups.setdefault(pos, {}).setdefault(chapter, []).append(
+            {"num": num, "title": qtext, "slug": f.stem, "tags": tags})
+
+    def nkey(q):
+        try:
+            return tuple(int(x) for x in q["num"].split("."))
+        except ValueError:
+            return (999,)
+
+    def esc(x):
+        return str(x).replace("\\", "\\\\").replace('"', '\\"')
+
+    L = [
+        "# 题库左侧导航数据 —— 本文件由 scripts/sync.py 从 sources/content/interview/ 生成",
+        "# 【勿手改】增删题目请改 sources/content/interview/*.md 后运行 python3 scripts/sync.py",
+        "# 结构：position(岗位) → chapter(章节) → question(num 题号/title 题干/slug URL/tags 技能点)",
+        "",
+    ]
+    positions = [p for p in job_order if p in groups] + [p for p in sorted(groups) if p not in job_order]
+    for pos in positions:
+        chapters = groups[pos]
+        total = sum(len(v) for v in chapters.values())
+        L += ["[[position]]", 'name = "%s"' % esc(pos), "count = %d" % total, ""]
+        for ch, qs in chapters.items():
+            qs.sort(key=nkey)
+            L += ["  [[position.chapter]]", '  name = "%s"' % esc(ch),
+                  "  count = %d" % len(qs), ""]
+            for q in qs:
+                L += ["    [[position.chapter.question]]",
+                      '    num = "%s"' % esc(q["num"]),
+                      '    title = "%s"' % esc(q["title"]),
+                      '    slug = "%s"' % esc(q["slug"]),
+                      "    tags = [%s]" % ", ".join('"%s"' % esc(t) for t in q["tags"]),
+                      ""]
+    out.write_text("\n".join(L), encoding="utf-8")
+    print("[ok] 题库导航：%d 岗位 / %d 章节 → %s" % (
+        len(positions), sum(len(v) for v in groups.values()), out.relative_to(ROOT)))
+
+
 def main():
     if "--init-md" in sys.argv:
         init_md()
@@ -1281,7 +1354,8 @@ def main():
     emit_papers(papers, skills, subdomains, domains)
     emit_resources(resources, skills, subdomains, domains, papers)
     emit_library(lib, skills)
-    print(f"[ok] 已生成 skilltree / positions / research / papers / resources 五个 toml"
+    emit_interview_nav()
+    print(f"[ok] 已生成 skilltree / positions / research / papers / resources / interview_nav 六个 toml"
           f"+ 内容库发布副本（site/content/），请构建验证：cd site && hugo")
     archive()
 

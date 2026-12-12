@@ -2453,3 +2453,88 @@ html[data-docstyle="terminal"] .md-fig img { background: var(--c-panel-solid); b
   color: var(--c-text-muted); letter-spacing: 0.04em;
 }
 .footer-stats b { color: var(--hud-cyan); font-weight: 700; }
+
+/* ============================================================
+   面试题库阅读页（interview/single.html）
+   左：岗位→章节→题目导航；右：题目正文。复用 .docs-layout/.sidebar。
+   ============================================================ */
+.ib-quick { padding: 6px 6px 10px; border-bottom: 1px solid var(--c-border-soft); }
+.ib-search {
+  width: 100%; box-sizing: border-box;
+  font-family: var(--font-mono); font-size: 0.76rem;
+  color: var(--c-text); background: var(--c-accent-soft);
+  border: 1px solid var(--c-border); border-radius: 3px;
+  padding: 6px 9px; outline: none;
+}
+.ib-search:focus { border-color: var(--hud-cyan); box-shadow: var(--glow-cyan); }
+.ib-search::placeholder { color: var(--c-text-muted); }
+.ib-job-tabs { display: flex; flex-direction: column; gap: 3px; margin-top: 8px; }
+.ib-job-tab {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  width: 100%; text-align: left; cursor: pointer;
+  font-family: var(--font-mono); font-size: 0.76rem;
+  color: var(--c-text-muted); background: transparent;
+  border: 1px solid transparent; border-radius: 3px; padding: 5px 8px;
+}
+.ib-job-tab em { font-style: normal; font-size: 0.68rem; opacity: 0.7; }
+.ib-job-tab:hover { color: var(--hud-cyan); background: var(--c-accent-soft); }
+.ib-job-tab.on {
+  color: var(--hud-cyan); border-color: var(--c-border);
+  background: var(--c-accent-soft); font-weight: 700;
+}
+.ib-job-pane { display: none; }
+.ib-job-pane.on { display: block; }
+.ib-nohit::after {
+  content: "无匹配题目"; display: block; padding: 14px 8px;
+  font-size: 0.78rem; color: var(--c-text-muted); text-align: center;
+}
+.ib-chapter > summary .sb-group-name { font-size: 0.76rem; }
+.ib-q-list { padding: 1px 0 3px 4px; }
+.ib-q {
+  display: flex; align-items: flex-start; gap: 7px;
+  padding: 4px 7px; margin-bottom: 1px; border-radius: 2px;
+  border-left: 2px solid transparent; text-decoration: none;
+  color: var(--c-text-muted); font-size: 0.75rem; line-height: 1.4;
+}
+.ib-q:hover { color: var(--hud-cyan); background: var(--c-accent-soft); text-decoration: none; }
+.ib-q-num {
+  flex: none; font-family: var(--font-mono); font-size: 0.7rem;
+  color: var(--hud-cyan); opacity: 0.85; min-width: 38px;
+}
+.ib-q-title {
+  min-width: 0; flex: 1;
+  overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2;
+}
+.ib-q.active {
+  color: var(--hud-cyan); font-weight: 700;
+  background: var(--c-accent-soft); border-left-color: var(--hud-cyan);
+}
+
+/* 题目正文头部 / 链路 */
+.ib-doc { padding: 26px 30px 30px; }
+.ib-topic {
+  font-family: var(--font-mono); font-size: 0.68rem; color: var(--hud-cyan);
+  border: 1px solid var(--c-border); border-radius: 3px;
+  padding: 2px 8px; margin-right: 6px;
+}
+.ib-title { font-size: 1.32rem; line-height: 1.5; }
+.ib-chain {
+  margin: 14px 0 18px; padding: 9px 13px;
+  background: var(--c-accent-soft); border: 1px solid var(--c-border-soft);
+  border-left: 3px solid var(--hud-cyan); border-radius: 3px;
+  font-size: 0.8rem; line-height: 1.9; color: var(--c-text);
+}
+.ib-chain b { color: var(--hud-cyan); }
+.ib-chain-tag { color: var(--c-text-muted); font-family: var(--font-mono); font-size: 0.72rem; }
+.ib-chain-sep { color: var(--c-text-muted); margin: 0 6px; }
+.ib-skill-chip {
+  display: inline-block; font-family: var(--font-mono); font-size: 0.7rem;
+  color: var(--c-text-muted); background: var(--c-panel-head);
+  border: 1px solid var(--c-border-soft); border-radius: 3px;
+  padding: 1px 7px; margin: 0 4px 2px 0; text-decoration: none;
+}
+.ib-skill-chip:hover { color: var(--hud-cyan); border-color: var(--hud-cyan); text-decoration: none; }
+.ib-body { margin-top: 4px; }
+.ib-tags { margin-top: 22px; }
+.ib-nav { margin-top: 26px; }
+.ib-nav .doc-nav-name { font-size: 0.82rem; }

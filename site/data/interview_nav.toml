@@ -1,0 +1,3779 @@
+# 题库左侧导航数据 —— 本文件由 scripts/sync.py 从 sources/content/interview/ 生成
+# 【勿手改】增删题目请改 sources/content/interview/*.md 后运行 python3 scripts/sync.py
+# 结构：position(岗位) → chapter(章节) → question(num 题号/title 题干/slug URL/tags 技能点)
+
+[[position]]
+name = "VLA 算法工程师"
+count = 160
+
+  [[position.chapter]]
+  name = "VLA 核心概念与基础原理"
+  count = 5
+
+    [[position.chapter.question]]
+    num = "1.1.1"
+    title = "请定义 VLA（Vision-Language-Action）模型，"
+    slug = "2026-12-08-vla-1-1-1"
+    tags = ["vla", "manipulation", "humanoid", "cpt"]
+
+    [[position.chapter.question]]
+    num = "1.1.2"
+    title = "请区分 VLA 模型与 VLM（视觉-语言模型）、VMA（视觉动作模"
+    slug = "2026-12-08-vla-1-1-2"
+    tags = ["vla", "mm-fusion", "manipulation", "humanoid", "contrastive"]
+
+    [[position.chapter.question]]
+    num = "1.1.3"
+    title = "请说明 VLA 模型中“跨模态对齐”的核心意义，列举 3 种主流的跨"
+    slug = "2026-12-08-vla-1-1-3"
+    tags = ["vla", "mm-fusion", "distill", "transformer", "contrastive", "generalist-policy"]
+
+    [[position.chapter.question]]
+    num = "1.1.4"
+    title = "请解释 VLA 模型中“动作表征”的定义和核心作用，说明构建动作表征"
+    slug = "2026-12-08-vla-1-1-4"
+    tags = ["vla", "vla-efficient", "edge-infer", "quant", "manipulation", "humanoid"]
+
+    [[position.chapter.question]]
+    num = "1.1.5"
+    title = "请说明 VLA 模型的训练流程，重点阐述预训练阶段与微调阶段的核心任"
+    slug = "2026-12-08-vla-1-1-5"
+    tags = ["vla", "mm-fusion", "cv-feature", "distill", "manipulation", "contrastive"]
+
+  [[position.chapter]]
+  name = "VLA 模型核心模块技术"
+  count = 10
+
+    [[position.chapter.question]]
+    num = "1.2.1"
+    title = "请详细说明 VLA 模型中视觉感知模块的核心功能，列举 2种常用的视"
+    slug = "2026-12-08-vla-1-2-1"
+    tags = ["vla", "vla-efficient", "cv-feature", "edge-infer", "quant", "humanoid"]
+
+    [[position.chapter.question]]
+    num = "1.2.2"
+    title = "GPT 两种模型，说明其在 VLA 语言模块中的应用差异？"
+    slug = "2026-12-08-vla-1-2-2"
+    tags = ["vla", "mm-fusion", "transformer", "contrastive"]
+
+    [[position.chapter.question]]
+    num = "1.2.3"
+    title = "请阐述 VLA 模型中跨模态融合模块的核心作用，列举 3 种主流的融"
+    slug = "2026-12-08-vla-1-2-3"
+    tags = ["vla", "vla-efficient", "cv-feature", "quant", "decision", "manipulation"]
+
+    [[position.chapter.question]]
+    num = "1.2.4"
+    title = "请说明 VLA 模型中动作生成模块的核心功能，列举 2 种主流的动作"
+    slug = "2026-12-08-vla-1-2-4"
+    tags = ["vla", "vla-rl", "rl-ppo", "dqn", "mm-fusion", "transformer"]
+
+    [[position.chapter.question]]
+    num = "1.2.5"
+    title = "的动作优化技术有哪些，各自的核心逻辑？"
+    slug = "2026-12-08-vla-1-2-5"
+    tags = ["vla", "vla-rl", "motion-control", "manipulation", "humanoid", "agent-safety"]
+
+    [[position.chapter.question]]
+    num = "1.2.6"
+    title = "请说明 VLA 模型中“端到端训练”的核心定义，对比端到端训练与分模"
+    slug = "2026-12-08-vla-1-2-6"
+    tags = ["vla"]
+
+    [[position.chapter.question]]
+    num = "1.2.7"
+    title = "请列举 VLA 模型中常用的损失函数，说明每种损失函数的核心作用，适"
+    slug = "2026-12-08-vla-1-2-7"
+    tags = ["vla", "distill", "transformer", "cpt"]
+
+    [[position.chapter.question]]
+    num = "1.2.8"
+    title = "请说明 VLA 模型中“注意力机制”的核心作用，结合自注意力和交叉注"
+    slug = "2026-12-08-vla-1-2-8"
+    tags = ["vla", "meta-learn", "manipulation", "transformer"]
+
+    [[position.chapter.question]]
+    num = "1.2.9"
+    title = "请解释 VLA模型中的“few-shot学习”和“zero-shot"
+    slug = "2026-12-08-vla-1-2-9"
+    tags = ["vla", "meta-learn", "manipulation", "humanoid", "generalist-policy", "cpt"]
+
+    [[position.chapter.question]]
+    num = "1.2.10"
+    title = "请说明 VLA 模型中“模态缺失”问题的定义，列举 2 种解决模态缺"
+    slug = "2026-12-08-vla-1-2-10"
+    tags = ["vla", "robust-ctrl", "sensors", "manipulation", "fault-recovery", "closed-loop-eval"]
+
+  [[position.chapter]]
+  name = "VLA 模型性能评估"
+  count = 10
+
+    [[position.chapter.question]]
+    num = "1.3.1"
+    title = "请列举 VLA 模型的核心性能评估指标，说明每种指标的定义和计算方式"
+    slug = "2026-12-08-vla-1-3-1"
+    tags = ["vla", "sensors", "manipulation", "humanoid", "rt-loop", "closed-loop-eval"]
+
+    [[position.chapter.question]]
+    num = "1.3.2"
+    title = "请说明 VLA 模型性能评估的核心流程，结合企业实际评估场景，说明评"
+    slug = "2026-12-08-vla-1-3-2"
+    tags = ["vla", "robust-ctrl", "sensors", "manipulation", "humanoid", "rt-loop"]
+
+    [[position.chapter.question]]
+    num = "1.3.3"
+    title = "请对比 VLA 模型在“静态场景”与“动态场景”下的性能评估差异，说"
+    slug = "2026-12-08-vla-1-3-3"
+    tags = ["vla", "ro-control", "robust-ctrl", "path-planning", "quant", "manipulation"]
+
+    [[position.chapter.question]]
+    num = "1.3.4"
+    title = "离线评估和在线评估的区别及适用场景"
+    slug = "2026-12-08-vla-1-3-4"
+    tags = ["vla", "ro-control", "robust-ctrl", "model-rl"]
+
+    [[position.chapter.question]]
+    num = "1.3.5"
+    title = "如何提升 VLA 模型评估的准确性"
+    slug = "2026-12-08-vla-1-3-5"
+    tags = ["vla", "model-rl", "latency-tuning", "closed-loop-eval"]
+
+    [[position.chapter.question]]
+    num = "1.3.6"
+    title = "VLA 模型评估中，如何处理评估指标冲突的问题"
+    slug = "2026-12-08-vla-1-3-6"
+    tags = ["vla", "vla-efficient", "vla-rl", "quant", "hier-policy", "rt-loop"]
+
+    [[position.chapter.question]]
+    num = "1.3.7"
+    title = "简述 VLA 模型评估中，异常样本的处理方法"
+    slug = "2026-12-08-vla-1-3-7"
+    tags = ["vla", "robust-ctrl", "hier-policy", "closed-loop-eval"]
+
+    [[position.chapter.question]]
+    num = "1.3.8"
+    title = "如何设计 VLA 模型的评估数据集"
+    slug = "2026-12-08-vla-1-3-8"
+    tags = ["vla", "robust-ctrl", "closed-loop-eval"]
+
+    [[position.chapter.question]]
+    num = "1.3.9"
+    title = "VLA 模型评估与传统算法模型评估的核心差异"
+    slug = "2026-12-08-vla-1-3-9"
+    tags = ["vla", "ro-control", "agent-safety", "rt-loop", "closed-loop-eval", "generalist-policy"]
+
+    [[position.chapter.question]]
+    num = "1.3.10"
+    title = "如何验证 VLA 模型评估结果的可靠性"
+    slug = "2026-12-08-vla-1-3-10"
+    tags = ["vla", "vla-rl", "ro-control", "robust-ctrl", "decision", "closed-loop-eval"]
+
+  [[position.chapter]]
+  name = "强化学习基础与 VLA 适配性"
+  count = 10
+
+    [[position.chapter.question]]
+    num = "2.1.1"
+    title = "强化学习的核心要素有哪些，如何适配 VLA 模型的需求"
+    slug = "2026-12-08-vla-2-1-1"
+    tags = ["vla", "vla-rl", "decision", "manipulation", "agent-safety", "generalist-policy"]
+
+    [[position.chapter.question]]
+    num = "2.1.2"
+    title = "VLA 模型中，强化学习的核心应用场景有哪些"
+    slug = "2026-12-08-vla-2-1-2"
+    tags = ["vla", "vla-rl", "rl-ppo", "robust-ctrl", "agent-safety", "rt-loop"]
+
+    [[position.chapter.question]]
+    num = "2.1.3"
+    title = "中的应用优势"
+    slug = "2026-12-08-vla-2-1-3"
+    tags = ["vla", "vla-efficient", "vla-rl", "rl-ppo", "ro-control", "quant"]
+
+    [[position.chapter.question]]
+    num = "2.1.4"
+    title = "VLA 模型中，强化学习的奖励函数如何设计"
+    slug = "2026-12-08-vla-2-1-4"
+    tags = ["vla", "vla-rl", "rl-ppo", "dqn", "quant", "agent-safety"]
+
+    [[position.chapter.question]]
+    num = "2.1.5"
+    title = "强化学习中 DQN 算法与 PPO 算法在 VLA 模型中的应用对比"
+    slug = "2026-12-08-vla-2-1-5"
+    tags = ["vla", "vla-efficient", "vla-rl", "rl-ppo", "dqn", "ro-control"]
+
+    [[position.chapter.question]]
+    num = "2.1.6"
+    title = "VLA 模型中，强化学习训练不稳定的原因及解决方法"
+    slug = "2026-12-08-vla-2-1-6"
+    tags = ["vla", "vla-rl", "rl-ppo", "ro-control", "memory", "cpt"]
+
+    [[position.chapter.question]]
+    num = "2.1.7"
+    title = "强化学习中的“探索与利用”权衡，在 VLA 模型中如何实现"
+    slug = "2026-12-08-vla-2-1-7"
+    tags = ["vla", "vla-rl", "memory", "hier-policy", "generalist-policy"]
+
+    [[position.chapter.question]]
+    num = "2.1.8"
+    title = "VLA 模型中，强化学习与监督学习的结合方式有哪些"
+    slug = "2026-12-08-vla-2-1-8"
+    tags = ["vla", "vla-rl", "robust-ctrl", "hier-policy", "generalist-policy", "cpt"]
+
+    [[position.chapter.question]]
+    num = "2.1.9"
+    title = "简述强化学习中迁移学习的核心逻辑，及其在 VLA 模型中的应用价值"
+    slug = "2026-12-08-vla-2-1-9"
+    tags = ["vla", "vla-rl", "generalist-policy", "cpt"]
+
+    [[position.chapter.question]]
+    num = "2.1.10"
+    title = "VLA 模型中，强化学习在动作优化中的具体实现步骤"
+    slug = "2026-12-08-vla-2-1-10"
+    tags = ["vla", "vla-rl", "memory", "agent-safety", "cpt"]
+
+  [[position.chapter]]
+  name = "强化学习进阶应用与优化"
+  count = 10
+
+    [[position.chapter.question]]
+    num = "2.2.1"
+    title = "Actor-Critic 算法在 VLA 模型中的核心应用及优化方法"
+    slug = "2026-12-08-vla-2-2-1"
+    tags = ["vla", "vla-rl", "dqn", "ro-control", "memory", "decision"]
+
+    [[position.chapter.question]]
+    num = "2.2.2"
+    title = "DDPG 算法在 VLA 连续动作生成中的应用要点"
+    slug = "2026-12-08-vla-2-2-2"
+    tags = ["vla", "vla-rl", "ro-control", "memory", "decision", "agent-safety"]
+
+    [[position.chapter.question]]
+    num = "2.2.3"
+    title = "VLA 模型中，强化学习的梯度消失/爆炸问题及解决策略"
+    slug = "2026-12-08-vla-2-2-3"
+    tags = ["vla", "vla-efficient", "vla-rl", "ro-control", "robust-ctrl", "mm-fusion"]
+
+    [[position.chapter.question]]
+    num = "2.2.4"
+    title = "如何利用强化学习优化 VLA 模型的动作鲁棒性"
+    slug = "2026-12-08-vla-2-2-4"
+    tags = ["vla", "vla-rl", "robust-ctrl", "fault-recovery", "fault-tolerance", "closed-loop-eval"]
+
+    [[position.chapter.question]]
+    num = "2.2.5"
+    title = "强化学习中多任务学习在 VLA 模型中的应用"
+    slug = "2026-12-08-vla-2-2-5"
+    tags = ["vla", "vla-rl", "sac", "cv-feature", "decision"]
+
+    [[position.chapter.question]]
+    num = "2.2.6"
+    title = "软 Actor-Critic（SAC）算法在 VLA 模型中的优势及"
+    slug = "2026-12-08-vla-2-2-6"
+    tags = ["vla", "vla-rl", "sac", "ro-control", "robust-ctrl", "generalist-policy"]
+
+    [[position.chapter.question]]
+    num = "2.2.7"
+    title = "VLA 模型中，强化学习训练数据的高效利用方法"
+    slug = "2026-12-08-vla-2-2-7"
+    tags = ["vla", "vla-rl", "memory", "hier-policy", "cpt"]
+
+    [[position.chapter.question]]
+    num = "2.2.8"
+    title = "如何解决 VLA 模型中强化学习的奖励稀疏问题"
+    slug = "2026-12-08-vla-2-2-8"
+    tags = ["vla", "vla-rl", "dqn", "il", "planning", "cpt"]
+
+    [[position.chapter.question]]
+    num = "2.2.9"
+    title = "强化学习在 VLA 模型多模态对齐中的进阶应用"
+    slug = "2026-12-08-vla-2-2-9"
+    tags = ["vla", "vla-rl", "robust-ctrl", "meta-learn"]
+
+    [[position.chapter.question]]
+    num = "2.2.10"
+    title = "强化学习与元学习结合在 VLA 新场景适配中的应用"
+    slug = "2026-12-08-vla-2-2-10"
+    tags = ["vla", "vla-rl", "edge-infer", "meta-learn", "cpt"]
+
+  [[position.chapter]]
+  name = "VLA 落地中的强化学习"
+  count = 10
+
+    [[position.chapter.question]]
+    num = "2.3.1"
+    title = "VLA 模型落地中，强化学习的部署优化策略"
+    slug = "2026-12-08-vla-2-3-1"
+    tags = ["vla", "vla-efficient", "vla-rl", "ro-control", "edge-infer", "quant"]
+
+    [[position.chapter.question]]
+    num = "2.3.2"
+    title = "边缘设备上 VLA 模型的强化学习优化要点"
+    slug = "2026-12-08-vla-2-3-2"
+    tags = ["vla", "vla-efficient", "vla-rl", "ro-control", "edge-infer", "quant"]
+
+    [[position.chapter.question]]
+    num = "2.3.3"
+    title = "VLA 模型落地中，强化学习与实时控制的协同方法"
+    slug = "2026-12-08-vla-2-3-3"
+    tags = ["vla", "vla-efficient", "vla-rl", "robust-ctrl", "edge-infer", "decision"]
+
+    [[position.chapter.question]]
+    num = "2.3.4"
+    title = "如何解决 VLA 模型落地中强化学习的实时性不足问题"
+    slug = "2026-12-08-vla-2-3-4"
+    tags = ["vla", "vla-efficient", "vla-rl", "sac", "cv-feature", "quant"]
+
+    [[position.chapter.question]]
+    num = "2.3.5"
+    title = "强化学习在 VLA 模型落地中的容错机制设计"
+    slug = "2026-12-08-vla-2-3-5"
+    tags = ["vla", "vla-rl", "ro-control", "sensors", "fault-recovery", "fault-tolerance"]
+
+    [[position.chapter.question]]
+    num = "2.3.6"
+    title = "强化学习在 VLA 模型多设备协同落地中的应用"
+    slug = "2026-12-08-vla-2-3-6"
+    tags = ["vla", "vla-rl", "decision", "fault-recovery", "fault-tolerance"]
+
+    [[position.chapter.question]]
+    num = "2.3.7"
+    title = "VLA 模型落地中，强化学习的性能监控与优化方法"
+    slug = "2026-12-08-vla-2-3-7"
+    tags = ["vla", "vla-efficient", "vla-rl", "motion-control", "ro-control", "quant"]
+
+    [[position.chapter.question]]
+    num = "2.3.8"
+    title = "强化学习与传统控制算法在 VLA 落地中的融合应用"
+    slug = "2026-12-08-vla-2-3-8"
+    tags = ["vla", "vla-rl", "motion-control", "ro-control", "robust-ctrl", "hier-policy"]
+
+    [[position.chapter.question]]
+    num = "2.3.9"
+    title = "VLA 模型落地中，强化学习的安全性优化策略"
+    slug = "2026-12-08-vla-2-3-9"
+    tags = ["vla", "vla-rl", "agent-safety", "cpt"]
+
+    [[position.chapter.question]]
+    num = "2.3.10"
+    title = "强化学习在 VLA 模型落地后的迭代优化策略"
+    slug = "2026-12-08-vla-2-3-10"
+    tags = ["vla", "vla-rl", "agent-safety", "rt-loop", "generalist-policy"]
+
+  [[position.chapter]]
+  name = "VLA 动作生成核心原理"
+  count = 10
+
+    [[position.chapter.question]]
+    num = "3.1.1"
+    title = "VLA 模型动作生成的核心逻辑及关键步骤"
+    slug = "2026-12-08-vla-3-1-1"
+    tags = ["vla", "vla-rl", "cv-feature", "decision", "transformer"]
+
+    [[position.chapter.question]]
+    num = "3.1.2"
+    title = "VLA 动作生成与传统动作生成的核心区别"
+    slug = "2026-12-08-vla-3-1-2"
+    tags = ["vla", "vla-rl", "mm-fusion", "edge-infer", "decision", "generalist-policy"]
+
+    [[position.chapter.question]]
+    num = "3.1.3"
+    title = "VLA 模型中，动作生成与三模态对齐的关联的关系"
+    slug = "2026-12-08-vla-3-1-3"
+    tags = ["vla", "mm-fusion"]
+
+    [[position.chapter.question]]
+    num = "3.1.4"
+    title = "VLA 动作生成中，动作表示方法及选型依据"
+    slug = "2026-12-08-vla-3-1-4"
+    tags = ["vla", "vla-rl", "manipulation", "dexterous", "transformer"]
+
+    [[position.chapter.question]]
+    num = "3.1.5"
+    title = "影响 VLA 动作生成精度的核心因素及应对方法"
+    slug = "2026-12-08-vla-3-1-5"
+    tags = ["vla", "vla-efficient", "vla-rl", "mm-fusion", "quant", "decision"]
+
+    [[position.chapter.question]]
+    num = "3.1.6"
+    title = "VLA 模型中，动作生成的时序建模方法及应用"
+    slug = "2026-12-08-vla-3-1-6"
+    tags = ["vla", "vla-efficient", "vla-rl", "edge-infer", "quant", "memory"]
+
+    [[position.chapter.question]]
+    num = "3.1.7"
+    title = "VLA 动作生成中，如何平衡动作精度与实时性"
+    slug = "2026-12-08-vla-3-1-7"
+    tags = ["vla", "vla-efficient", "edge-infer", "quant", "distill", "manipulation"]
+
+    [[position.chapter.question]]
+    num = "3.1.8"
+    title = "VLA 模型中，动作生成与环境交互的协同机制"
+    slug = "2026-12-08-vla-3-1-8"
+    tags = ["vla", "vla-rl"]
+
+    [[position.chapter.question]]
+    num = "3.1.9"
+    title = "离散动作与连续动作在 VLA 生成中的适配场景及转换方法"
+    slug = "2026-12-08-vla-3-1-9"
+    tags = ["vla", "vla-rl", "mm-fusion", "quant", "manipulation", "dexterous"]
+
+    [[position.chapter.question]]
+    num = "3.1.10"
+    title = "VLA 动作生成中，多模态特征融合对动作精度的影响"
+    slug = "2026-12-08-vla-3-1-10"
+    tags = ["vla", "ro-control", "robust-ctrl", "mm-fusion", "decision", "transformer"]
+
+  [[position.chapter]]
+  name = "VLA 动作生成优化"
+  count = 12
+
+    [[position.chapter.question]]
+    num = "3.2.1"
+    title = "VLA 模型动作生成的精细化优化方法"
+    slug = "2026-12-08-vla-3-2-1"
+    tags = ["vla", "vla-rl", "robust-ctrl", "mm-fusion", "cv-feature", "hier-policy"]
+
+    [[position.chapter.question]]
+    num = "3.2.2"
+    title = "VLA 模型动作生成的鲁棒性优化方法"
+    slug = "2026-12-08-vla-3-2-2"
+    tags = ["vla", "vla-rl", "ro-control", "robust-ctrl", "decision", "fault-recovery"]
+
+    [[position.chapter.question]]
+    num = "3.2.3"
+    title = "基于强化学习的 VLA 动作生成优化策略"
+    slug = "2026-12-08-vla-3-2-3"
+    tags = ["vla", "vla-rl", "sac", "ro-control", "robust-ctrl", "mm-fusion"]
+
+    [[position.chapter.question]]
+    num = "3.2.4"
+    title = "VLA 动作生成中，多模态特征融合的优化方法"
+    slug = "2026-12-08-vla-3-2-4"
+    tags = ["vla", "vla-efficient", "robust-ctrl", "mm-fusion", "quant", "hier-policy"]
+
+    [[position.chapter.question]]
+    num = "3.2.5"
+    title = "VLA 模型动作生成的时序优化策略"
+    slug = "2026-12-08-vla-3-2-5"
+    tags = ["vla", "vla-rl", "transformer"]
+
+    [[position.chapter.question]]
+    num = "3.2.6"
+    title = "VLA 动作生成中，场景约束的融入方法及优化"
+    slug = "2026-12-08-vla-3-2-6"
+    tags = ["vla", "vla-efficient", "vla-rl", "mm-fusion", "quant", "decision"]
+
+    [[position.chapter.question]]
+    num = "3.2.7"
+    title = "VLA 模型动作生成的轻量化优化策略"
+    slug = "2026-12-08-vla-3-2-7"
+    tags = ["vla", "vla-efficient", "cv-feature", "edge-infer", "quant", "prune"]
+
+    [[position.chapter.question]]
+    num = "3.2.8"
+    title = "如何解决 VLA 动作生成中的动作模糊问题"
+    slug = "2026-12-08-vla-3-2-8"
+    tags = ["vla", "vla-rl", "mm-fusion", "transformer", "contrastive", "cpt"]
+
+    [[position.chapter.question]]
+    num = "3.2.9"
+    title = "VLA 模型中，动作生成与多设备协同的优化策略"
+    slug = "2026-12-08-vla-3-2-9"
+    tags = ["vla", "vla-rl", "mm-fusion", "decision", "cpt"]
+
+    [[position.chapter.question]]
+    num = "3.2.10"
+    title = "VLA 动作生成中，指令歧义场景的优化方法"
+    slug = "2026-12-08-vla-3-2-10"
+    tags = ["vla", "vla-rl", "cv-feature", "decision", "generalist-policy", "cpt"]
+
+    [[position.chapter.question]]
+    num = "3.2.11"
+    title = "VLA 模型动作生成的泛化能力优化方法"
+    slug = "2026-12-08-vla-3-2-11"
+    tags = ["vla", "cv-feature", "meta-learn", "agent-safety", "closed-loop-eval", "generalist-policy"]
+
+    [[position.chapter.question]]
+    num = "3.2.12"
+    title = "VLA 动作生成中，安全性优化的核心方法"
+    slug = "2026-12-08-vla-3-2-12"
+    tags = ["vla", "vla-rl", "decision", "agent-safety", "cpt"]
+
+  [[position.chapter]]
+  name = "VLA 模型部署与工程化落地"
+  count = 18
+
+    [[position.chapter.question]]
+    num = "4.1.1"
+    title = "VLA 模型工程化部署的核心流程及关键步骤"
+    slug = "2026-12-08-vla-4-1-1"
+    tags = ["vla", "vla-efficient", "path-planning", "edge-infer", "quant", "prune"]
+
+    [[position.chapter.question]]
+    num = "4.1.2"
+    title = "VLA 模型在边缘设备上的部署优化方法"
+    slug = "2026-12-08-vla-4-1-2"
+    tags = ["vla", "vla-efficient", "cv-feature", "edge-infer", "quant", "prune"]
+
+    [[position.chapter.question]]
+    num = "4.1.3"
+    title = "VLA 模型部署中的兼容性问题及解决方案"
+    slug = "2026-12-08-vla-4-1-3"
+    tags = ["vla", "path-planning", "edge-infer", "manipulation", "latency-tuning"]
+
+    [[position.chapter.question]]
+    num = "4.1.8"
+    title = "嵌入式设备上 VLA 模型的部署难点及解决方案"
+    slug = "2026-12-08-vla-4-1-8"
+    tags = ["vla", "vla-efficient", "motion-control", "robust-ctrl", "edge-infer", "quant"]
+
+    [[position.chapter.question]]
+    num = "4.1.15"
+    title = "VLA 模型在车载场景部署的核心要点及优化"
+    slug = "2026-12-08-vla-4-1-15"
+    tags = ["vla", "vla-efficient", "robust-ctrl", "cv-feature", "edge-infer", "quant"]
+
+    [[position.chapter.question]]
+    num = "4.1.16"
+    title = "VLA 模型在工业场景部署的适配要点及优化策略"
+    slug = "2026-12-08-vla-4-1-16"
+    tags = ["vla", "vla-efficient", "ro-control", "robust-ctrl", "sensors", "cv-feature"]
+
+    [[position.chapter.question]]
+    num = "4.1.17"
+    title = "VLA 模型部署中，推理精度下降的排查与解决方法"
+    slug = "2026-12-08-vla-4-1-17"
+    tags = ["vla", "ro-control", "robust-ctrl", "cpt"]
+
+    [[position.chapter.question]]
+    num = "4.1.18"
+    title = "VLA 模型容器化部署的实现方法及优势"
+    slug = "2026-12-08-vla-4-1-18"
+    tags = ["vla", "ro-control", "manipulation", "fault-recovery", "agent-safety"]
+
+    [[position.chapter.question]]
+    num = "4.1.19"
+    title = "VLA 模型部署中，多模态数据的实时处理优化方法"
+    slug = "2026-12-08-vla-4-1-19"
+    tags = ["vla", "vla-efficient", "quant", "rt-loop", "latency-tuning"]
+
+    [[position.chapter.question]]
+    num = "4.1.20"
+    title = "VLA 模型部署中的高并发场景优化策略"
+    slug = "2026-12-08-vla-4-1-20"
+    tags = ["vla", "ro-control", "sensors", "latency-tuning"]
+
+    [[position.chapter.question]]
+    num = "4.1.21"
+    title = "VLA 模型部署中，与传感器数据的融合方法及优化"
+    slug = "2026-12-08-vla-4-1-21"
+    tags = ["vla", "vla-efficient", "pointcloud", "sensors", "cv-feature", "quant"]
+
+    [[position.chapter.question]]
+    num = "4.1.22"
+    title = "VLA 模型部署的自动化部署流程设计"
+    slug = "2026-12-08-vla-4-1-22"
+    tags = ["vla", "manipulation", "fault-recovery", "rt-loop"]
+
+    [[position.chapter.question]]
+    num = "4.1.23"
+    title = "VLA 模型在低功耗场景部署的优化方法"
+    slug = "2026-12-08-vla-4-1-23"
+    tags = ["vla", "vla-efficient", "edge-infer", "quant", "prune"]
+
+    [[position.chapter.question]]
+    num = "4.1.24"
+    title = "VLA 模型部署中，数据传输的优化策略"
+    slug = "2026-12-08-vla-4-1-24"
+    tags = ["vla", "anomaly-det", "agent-safety", "cloud-edge", "rt-loop", "latency-tuning"]
+
+    [[position.chapter.question]]
+    num = "4.1.25"
+    title = "VLA 模型部署中的权限管理与安全审计方案"
+    slug = "2026-12-08-vla-4-1-25"
+    tags = ["vla", "manipulation", "fault-recovery", "agent-safety"]
+
+    [[position.chapter.question]]
+    num = "4.1.26"
+    title = "VLA 模型部署中，模型推理结果的可靠性验证方法"
+    slug = "2026-12-08-vla-4-1-26"
+    tags = ["vla", "cpt"]
+
+    [[position.chapter.question]]
+    num = "4.1.27"
+    title = "VLA 模型部署与 AIo T 设备的联动优化策略"
+    slug = "2026-12-08-vla-4-1-27"
+    tags = ["vla", "vla-efficient", "sensors", "edge-infer", "quant", "decision"]
+
+    [[position.chapter.question]]
+    num = "4.1.28"
+    title = "VLA 模型部署的国产化适配方案"
+    slug = "2026-12-08-vla-4-1-28"
+    tags = ["vla", "vla-efficient", "ro-control", "edge-infer", "quant", "manipulation"]
+
+  [[position.chapter]]
+  name = "VLA 性能优化"
+  count = 25
+
+    [[position.chapter.question]]
+    num = "4.2.1"
+    title = "VLA 模型推理速度优化的核心方法（硬件+软件）"
+    slug = "2026-12-08-vla-4-2-1"
+    tags = ["vla", "vla-efficient", "path-planning", "edge-infer", "quant", "prune"]
+
+    [[position.chapter.question]]
+    num = "4.2.2"
+    title = "VLA 模型参数量优化的关键技术及实践"
+    slug = "2026-12-08-vla-4-2-2"
+    tags = ["vla", "vla-efficient", "cv-feature", "quant", "prune", "distill"]
+
+    [[position.chapter.question]]
+    num = "4.2.3"
+    title = "VLA 模型过拟合的成因及解决方案"
+    slug = "2026-12-08-vla-4-2-3"
+    tags = ["vla", "quant", "prune", "distill", "generalist-policy"]
+
+    [[position.chapter.question]]
+    num = "4.2.4"
+    title = "VLA 模型精度优化的核心思路及实操方法"
+    slug = "2026-12-08-vla-4-2-4"
+    tags = ["vla", "vla-efficient", "sensors", "cv-feature", "transformer", "cpt"]
+
+    [[position.chapter.question]]
+    num = "4.2.5"
+    title = "VLA 模型显存占用优化的实用方法"
+    slug = "2026-12-08-vla-4-2-5"
+    tags = ["vla", "vla-efficient", "edge-infer", "quant", "prune", "latency-tuning"]
+
+    [[position.chapter.question]]
+    num = "4.2.6"
+    title = "VLA 模型推理吞吐量优化的落地策略"
+    slug = "2026-12-08-vla-4-2-6"
+    tags = ["vla", "vla-efficient", "path-planning", "cv-feature", "dist-train", "latency-tuning"]
+
+    [[position.chapter.question]]
+    num = "4.2.7"
+    title = "VLA 模型训练效率优化的关键方法"
+    slug = "2026-12-08-vla-4-2-7"
+    tags = ["vla", "vla-efficient", "cv-feature", "dist-train", "manipulation", "cpt"]
+
+    [[position.chapter.question]]
+    num = "4.2.8"
+    title = "VLA 模型多任务场景下的性能优化策略"
+    slug = "2026-12-08-vla-4-2-8"
+    tags = ["vla", "vla-efficient", "ro-control", "cv-feature", "edge-infer", "quant"]
+
+    [[position.chapter.question]]
+    num = "4.2.9"
+    title = "VLA 模型在边缘设备上的性能适配优化"
+    slug = "2026-12-08-vla-4-2-9"
+    tags = ["vla", "vla-efficient", "ro-control", "robust-ctrl", "edge-infer", "quant"]
+
+    [[position.chapter.question]]
+    num = "4.2.10"
+    title = "VLA 模型量化过程中的精度保护方法"
+    slug = "2026-12-08-vla-4-2-10"
+    tags = ["vla", "vla-efficient", "path-planning", "cv-feature", "quant", "prune"]
+
+    [[position.chapter.question]]
+    num = "4.2.11"
+    title = "VLA 模型剪枝的关键难点及解决方案"
+    slug = "2026-12-08-vla-4-2-11"
+    tags = ["vla", "vla-efficient", "path-planning", "cv-feature", "quant", "prune"]
+
+    [[position.chapter.question]]
+    num = "4.2.12"
+    title = "VLA 模型知识蒸馏的优化策略（提升蒸馏效果）"
+    slug = "2026-12-08-vla-4-2-12"
+    tags = ["vla", "vla-efficient", "cv-feature", "quant", "distill", "cpt"]
+
+    [[position.chapter.question]]
+    num = "4.2.13"
+    title = "VLA 模型在高噪声场景下的性能优化方法"
+    slug = "2026-12-08-vla-4-2-13"
+    tags = ["vla", "ro-control", "robust-ctrl", "pointcloud", "sensors", "cv-feature"]
+
+    [[position.chapter.question]]
+    num = "4.2.14"
+    title = "VLA 模型推理延迟的瓶颈分析及优化方案"
+    slug = "2026-12-08-vla-4-2-14"
+    tags = ["vla", "vla-efficient", "path-planning", "quant", "rt-loop", "latency-tuning"]
+
+    [[position.chapter.question]]
+    num = "4.2.15"
+    title = "VLA 模型训练过程中的梯度消失/爆炸问题及解决方案"
+    slug = "2026-12-08-vla-4-2-15"
+    tags = ["vla", "cv-feature", "dist-train", "model-merge", "cpt"]
+
+    [[position.chapter.question]]
+    num = "4.2.16"
+    title = "VLA 模型多节点分布式训练的优化策略"
+    slug = "2026-12-08-vla-4-2-16"
+    tags = ["vla", "vla-efficient", "ro-control", "dist-train", "fault-recovery", "fault-tolerance"]
+
+    [[position.chapter.question]]
+    num = "4.2.17"
+    title = "VLA 模型在车载场景下的性能优化（适配车载环境）"
+    slug = "2026-12-08-vla-4-2-17"
+    tags = ["vla", "vla-efficient", "ro-control", "robust-ctrl", "sensors", "cv-feature"]
+
+    [[position.chapter.question]]
+    num = "4.2.18"
+    title = "VLA 模型参数更新策略的优化方法"
+    slug = "2026-12-08-vla-4-2-18"
+    tags = ["vla", "vla-efficient", "model-merge", "generalist-policy", "cpt"]
+
+    [[position.chapter.question]]
+    num = "4.2.19"
+    title = "VLA 模型输入数据不均衡的解决方案"
+    slug = "2026-12-08-vla-4-2-19"
+    tags = ["vla", "cv-feature", "quant", "synthetic-data", "generalist-policy", "cpt"]
+
+    [[position.chapter.question]]
+    num = "4.2.20"
+    title = "VLA 模型推理结果的实时修正方法"
+    slug = "2026-12-08-vla-4-2-20"
+    tags = ["vla", "ro-control", "mm-fusion", "decision", "agent-safety", "model-merge"]
+
+    [[position.chapter.question]]
+    num = "4.2.21"
+    title = "VLA 模型融合层性能优化的实操方法"
+    slug = "2026-12-08-vla-4-2-21"
+    tags = ["vla", "vla-efficient", "quant", "prune", "model-merge", "transformer"]
+
+    [[position.chapter.question]]
+    num = "4.2.22"
+    title = "VLA 模型在工业场景下的性能适配优化"
+    slug = "2026-12-08-vla-4-2-22"
+    tags = ["vla", "vla-efficient", "ro-control", "robust-ctrl", "sensors", "mm-fusion"]
+
+    [[position.chapter.question]]
+    num = "4.2.23"
+    title = "VLA 模型量化后推理效率的提升方法"
+    slug = "2026-12-08-vla-4-2-23"
+    tags = ["vla", "vla-efficient", "path-planning", "quant", "latency-tuning", "cpt"]
+
+    [[position.chapter.question]]
+    num = "4.2.24"
+    title = "VLA 模型训练数据预处理的性能优化方法"
+    slug = "2026-12-08-vla-4-2-24"
+    tags = ["vla", "vla-efficient", "pointcloud", "cv-feature", "quant"]
+
+    [[position.chapter.question]]
+    num = "4.2.25"
+    title = "VLA 模型多场景适配的性能优化策略"
+    slug = "2026-12-08-vla-4-2-25"
+    tags = ["vla", "vla-efficient", "ro-control", "robust-ctrl", "cv-feature", "edge-infer"]
+
+  [[position.chapter]]
+  name = "VLA 部署实战"
+  count = 30
+
+    [[position.chapter.question]]
+    num = "4.3.1"
+    title = "VLA 模型从训练完成到实际部署的完整流程"
+    slug = "2026-12-08-vla-4-3-1"
+    tags = ["vla", "vla-efficient", "path-planning", "edge-infer", "quant", "prune"]
+
+    [[position.chapter.question]]
+    num = "4.3.2"
+    title = "VLA 模型不同部署方式（单机/集群/边缘）的对比及选型建议"
+    slug = "2026-12-08-vla-4-3-2"
+    tags = ["vla", "vla-efficient", "ro-control", "edge-infer", "quant", "fault-recovery"]
+
+    [[position.chapter.question]]
+    num = "4.3.3"
+    title = "VLA 模型部署中，三模态数据的传输与同步优化方法"
+    slug = "2026-12-08-vla-4-3-3"
+    tags = ["vla", "vla-efficient", "ro-control", "quant", "fault-recovery", "fault-tolerance"]
+
+    [[position.chapter.question]]
+    num = "4.3.4"
+    title = "VLA 模型在 Docker 容器中的部署步骤及优化技巧"
+    slug = "2026-12-08-vla-4-3-4"
+    tags = ["vla", "vla-efficient", "ro-control", "quant", "hier-policy", "agent-safety"]
+
+    [[position.chapter.question]]
+    num = "4.3.5"
+    title = "VLA 模型部署中推理引擎的选型及适配方法"
+    slug = "2026-12-08-vla-4-3-5"
+    tags = ["vla", "vla-efficient", "path-planning", "edge-infer", "quant", "rt-loop"]
+
+    [[position.chapter.question]]
+    num = "4.3.6"
+    title = "VLA 模型在车载场景部署的核心难点及解决方案"
+    slug = "2026-12-08-vla-4-3-6"
+    tags = ["vla", "vla-efficient", "robust-ctrl", "path-planning", "sensors", "cv-feature"]
+
+    [[position.chapter.question]]
+    num = "4.3.7"
+    title = "VLA 模型在工业场景部署的适配优化方法"
+    slug = "2026-12-08-vla-4-3-7"
+    tags = ["vla", "vla-efficient", "ro-control", "robust-ctrl", "sensors", "mm-fusion"]
+
+    [[position.chapter.question]]
+    num = "4.3.8"
+    title = "VLA 模型部署后的性能监测与故障排查方法"
+    slug = "2026-12-08-vla-4-3-8"
+    tags = ["vla", "vla-efficient", "sensors", "mm-fusion", "quant", "prune"]
+
+    [[position.chapter.question]]
+    num = "4.3.9"
+    title = "VLA 模型边缘部署的轻量化适配策略"
+    slug = "2026-12-08-vla-4-3-9"
+    tags = ["vla", "vla-efficient", "ro-control", "cv-feature", "edge-infer", "quant"]
+
+    [[position.chapter.question]]
+    num = "4.3.10"
+    title = "VLA 模型集群部署的负载均衡策略"
+    slug = "2026-12-08-vla-4-3-10"
+    tags = ["vla", "vla-efficient", "ro-control", "decision", "fault-recovery", "fault-tolerance"]
+
+    [[position.chapter.question]]
+    num = "4.3.11"
+    title = "VLA 模型部署中，模型格式转换的核心问题及解决方案"
+    slug = "2026-12-08-vla-4-3-11"
+    tags = ["vla", "vla-efficient", "path-planning", "cv-feature", "edge-infer", "quant"]
+
+    [[position.chapter.question]]
+    num = "4.3.12"
+    title = "VLA 模型在嵌入式设备上的部署优化技巧"
+    slug = "2026-12-08-vla-4-3-12"
+    tags = ["vla", "vla-efficient", "cv-feature", "edge-infer", "quant", "prune"]
+
+    [[position.chapter.question]]
+    num = "4.3.13"
+    title = "VLA 模型部署中，数据预处理的优化方法"
+    slug = "2026-12-08-vla-4-3-13"
+    tags = ["vla", "vla-efficient", "pointcloud", "cv-feature", "edge-infer", "quant"]
+
+    [[position.chapter.question]]
+    num = "4.3.14"
+    title = "VLA 模型多场景部署的适配策略"
+    slug = "2026-12-08-vla-4-3-14"
+    tags = ["vla", "vla-efficient", "ro-control", "robust-ctrl", "edge-infer", "quant"]
+
+    [[position.chapter.question]]
+    num = "4.3.15"
+    title = "VLA 模型部署中，推理结果异常的排查与解决方法"
+    slug = "2026-12-08-vla-4-3-15"
+    tags = ["vla", "cv-feature", "fault-recovery", "cpt"]
+
+    [[position.chapter.question]]
+    num = "4.3.16"
+    title = "VLA 模型与工业机器人的部署联动方法"
+    slug = "2026-12-08-vla-4-3-16"
+    tags = ["vla", "sensors", "decision", "cloud-edge", "latency-tuning", "cpt"]
+
+    [[position.chapter.question]]
+    num = "4.3.17"
+    title = "VLA 模型云边端协同部署的实现方法"
+    slug = "2026-12-08-vla-4-3-17"
+    tags = ["vla", "vla-efficient", "quant", "distill", "decision", "fault-recovery"]
+
+    [[position.chapter.question]]
+    num = "4.3.18"
+    title = "VLA 模型部署中，硬件资源不足的解决方案"
+    slug = "2026-12-08-vla-4-3-18"
+    tags = ["vla", "vla-efficient", "quant", "prune", "distill", "agent-safety"]
+
+    [[position.chapter.question]]
+    num = "4.3.19"
+    title = "VLA 模型部署的安全性优化方法"
+    slug = "2026-12-08-vla-4-3-19"
+    tags = ["vla", "manipulation", "agent-safety"]
+
+    [[position.chapter.question]]
+    num = "4.3.20"
+    title = "VLA 模型部署中，对抗攻击的应对方法"
+    slug = "2026-12-08-vla-4-3-20"
+    tags = ["vla", "robust-ctrl", "anomaly-det", "agent-safety"]
+
+    [[position.chapter.question]]
+    num = "4.3.21"
+    title = "VLA 模型部署中，模型版本管理方法"
+    slug = "2026-12-08-vla-4-3-21"
+    tags = ["vla", "ro-control", "dist-train", "agent-safety"]
+
+    [[position.chapter.question]]
+    num = "4.3.22"
+    title = "VLA 模型部署中，跨平台适配的核心方法"
+    slug = "2026-12-08-vla-4-3-22"
+    tags = ["vla", "vla-efficient", "path-planning", "quant", "manipulation", "rt-loop"]
+
+    [[position.chapter.question]]
+    num = "4.3.23"
+    title = "VLA 模型部署中，低延迟优化的关键技术"
+    slug = "2026-12-08-vla-4-3-23"
+    tags = ["vla", "vla-efficient", "path-planning", "cv-feature", "quant", "prune"]
+
+    [[position.chapter.question]]
+    num = "4.3.24"
+    title = "VLA 模型部署中，高吞吐量优化方法"
+    slug = "2026-12-08-vla-4-3-24"
+    tags = ["vla", "vla-efficient", "latency-tuning"]
+
+    [[position.chapter.question]]
+    num = "4.3.25"
+    title = "VLA 模型部署中，模型参数动态调整的实现方法"
+    slug = "2026-12-08-vla-4-3-25"
+    tags = ["vla", "vla-efficient", "rt-loop", "latency-tuning", "model-merge"]
+
+    [[position.chapter.question]]
+    num = "4.3.26"
+    title = "VLA 模型部署与业务系统的联动方法"
+    slug = "2026-12-08-vla-4-3-26"
+    tags = ["vla", "decision", "manipulation", "latency-tuning"]
+
+    [[position.chapter.question]]
+    num = "4.3.27"
+    title = "VLA 模型部署中，日志管理与分析方法"
+    slug = "2026-12-08-vla-4-3-27"
+    tags = ["vla", "decision", "manipulation", "fault-recovery", "agent-safety", "latency-tuning"]
+
+    [[position.chapter.question]]
+    num = "4.3.28"
+    title = "VLA 模型部署的成本优化策略"
+    slug = "2026-12-08-vla-4-3-28"
+    tags = ["vla", "vla-efficient", "ro-control", "quant", "prune", "manipulation"]
+
+    [[position.chapter.question]]
+    num = "4.3.29"
+    title = "VLA 模型部署中，数据隐私保护的实现方法"
+    slug = "2026-12-08-vla-4-3-29"
+    tags = ["vla", "dist-train", "agent-safety"]
+
+    [[position.chapter.question]]
+    num = "4.3.30"
+    title = "VLA 模型部署的标准化流程制定方法"
+    slug = "2026-12-08-vla-4-3-30"
+    tags = ["vla", "vla-efficient", "quant", "manipulation", "latency-tuning"]
+
+  [[position.chapter]]
+  name = "VLA 综合"
+  count = 10
+
+    [[position.chapter.question]]
+    num = "5.1"
+    title = "5.1 结合具体场景，说明 VLA 算法的核心应用逻辑及落地难点解决"
+    slug = "2026-12-08-vla-5-1"
+    tags = ["vla", "vla-efficient", "sensors", "mm-fusion", "quant", "decision"]
+
+    [[position.chapter.question]]
+    num = "5.2"
+    title = "5.2 VLA 算法与传统单模态算法（视觉/语言/动作）的核心差异及"
+    slug = "2026-12-08-vla-5-2"
+    tags = ["vla", "robust-ctrl", "cv-feature", "decision"]
+
+    [[position.chapter.question]]
+    num = "5.3"
+    title = "5.3 VLA 算法在机器人交互场景中的落地实现方案"
+    slug = "2026-12-08-vla-5-3"
+    tags = ["vla", "vla-efficient", "robust-ctrl", "mm-fusion", "cv-feature", "edge-infer"]
+
+    [[position.chapter.question]]
+    num = "5.4"
+    title = "5.4 VLA 算法落地过程中，三模态特征融合的核心问题及解决方案"
+    slug = "2026-12-08-vla-5-4"
+    tags = ["vla", "vla-rl", "mm-fusion", "asr", "transformer", "contrastive"]
+
+    [[position.chapter.question]]
+    num = "5.5"
+    title = "5.5 VLA 算法在车载智能场景中的综合应用及优化策略"
+    slug = "2026-12-08-vla-5-5"
+    tags = ["vla", "vla-efficient", "path-planning", "sensors", "quant", "prune"]
+
+    [[position.chapter.question]]
+    num = "5.6"
+    title = "5.6 VLA 算法的性能评估体系搭建方法（贴合企业落地需求）"
+    slug = "2026-12-08-vla-5-6"
+    tags = ["vla", "vla-efficient", "robust-ctrl", "quant", "decision", "rt-loop"]
+
+    [[position.chapter.question]]
+    num = "5.7"
+    title = "5.7 VLA 算法与 AI 大模型的结合应用及落地难点"
+    slug = "2026-12-08-vla-5-7"
+    tags = ["vla", "vla-efficient", "mm-fusion", "quant", "prune", "distill"]
+
+    [[position.chapter.question]]
+    num = "5.8"
+    title = "5.8 企业级 VLA 算法落地的项目管理流程及关键节点"
+    slug = "2026-12-08-vla-5-8"
+    tags = ["vla", "vla-efficient", "ro-control", "quant", "rt-loop", "latency-tuning"]
+
+    [[position.chapter.question]]
+    num = "5.9"
+    title = "5.9 VLA 算法在工业质检场景中的落地应用及优化方案"
+    slug = "2026-12-08-vla-5-9"
+    tags = ["vla", "vla-efficient", "sensors", "cv-feature", "quant", "latency-tuning"]
+
+    [[position.chapter.question]]
+    num = "5.10"
+    title = "5.10 VLA 算法未来发展趋势及企业落地布局建议"
+    slug = "2026-12-08-vla-5-10"
+    tags = ["vla", "vla-efficient", "mm-fusion", "edge-infer", "quant", "decision"]
+
+[[position]]
+name = "具身智能算法工程师"
+count = 450
+
+  [[position.chapter]]
+  name = "基础机器人运动控制"
+  count = 30
+
+    [[position.chapter.question]]
+    num = "1.1.1"
+    title = "对于需要快速响应且对超调敏感的机器人运动控制场景，你会如何设计一个改"
+    slug = "2026-12-08-embodied-1-1-1"
+    tags = ["vla-rl", "rl-ppo", "motion-control", "ro-control", "robust-ctrl", "kinematics"]
+
+    [[position.chapter.question]]
+    num = "1.1.2"
+    title = "本题考察候选人对PID控制算法的深入理解和实际应用能力，特别是在快速"
+    slug = "2026-12-08-embodied-1-1-2"
+    tags = ["vla-rl", "motion-control", "ro-control", "robust-ctrl", "kinematics", "manipulation"]
+
+    [[position.chapter.question]]
+    num = "1.1.3"
+    title = "本题考察候选人对PID控制器实际应用问题的深入理解，特别是积分饱和现"
+    slug = "2026-12-08-embodied-1-1-3"
+    tags = ["motion-control", "robust-ctrl", "ro-dyn", "pointcloud", "cv-feature", "quant"]
+
+    [[position.chapter.question]]
+    num = "1.1.4"
+    title = "该题目考察候选人对PID控制器参数调整的实际应用能力，重点聚焦在系统"
+    slug = "2026-12-08-embodied-1-1-4"
+    tags = ["vla-rl", "rl-robot", "motion-control", "robust-ctrl", "sensors", "latency-tuning"]
+
+    [[position.chapter.question]]
+    num = "1.1.5"
+    title = "本题考察候选人对PID参数整定的实际工程能力，要求不仅理解PID控制"
+    slug = "2026-12-08-embodied-1-1-5"
+    tags = ["motion-control", "ro-control", "kinematics", "ro-kin", "mpc", "grasp-6dof"]
+
+    [[position.chapter.question]]
+    num = "1.2.1"
+    title = "本题旨在考察候选人对PID控制核心组成部分的理解程度，重点测试其对*"
+    slug = "2026-12-08-embodied-1-2-1"
+    tags = ["vla-rl", "motion-control", "robust-ctrl", "kinematics", "ro-kin", "path-planning"]
+
+    [[position.chapter.question]]
+    num = "1.2.2"
+    title = "该题目考察候选人对六自由度工业机器人逆运动学（IK）求解的优化能力，"
+    slug = "2026-12-08-embodied-1-2-2"
+    tags = ["vla-rl", "ro-control", "robust-ctrl", "kinematics", "ro-kin", "path-planning"]
+
+    [[position.chapter.question]]
+    num = "1.2.3"
+    title = "本题考察候选人对逆运动学求解方法的深入理解，要求从解析法和数值法两类"
+    slug = "2026-12-08-embodied-1-2-3"
+    tags = ["robust-ctrl", "kinematics", "ro-kin", "path-planning", "decision", "planning"]
+
+    [[position.chapter.question]]
+    num = "1.2.4"
+    title = "该题目考察候选人对逆运动学（IK）问题的深入理解，特别是对多解性和无"
+    slug = "2026-12-08-embodied-1-2-4"
+    tags = ["motion-control", "kinematics", "ad-trajopt", "manipulation", "rt-loop"]
+
+    [[position.chapter.question]]
+    num = "1.2.5"
+    title = "本题考察候选人对正运动学基础概念的理解和计算能力。题目设定了一个典型"
+    slug = "2026-12-08-embodied-1-2-5"
+    tags = ["motion-control", "kinematics", "ro-kin", "path-planning", "dist-train", "marl"]
+
+    [[position.chapter.question]]
+    num = "1.3.1"
+    title = "该题目旨在考察候选人对机器人运动学基础理论的掌握程度，尤其是正运动学"
+    slug = "2026-12-08-embodied-1-3-1"
+    tags = ["vla-rl", "robust-ctrl", "kinematics", "path-planning", "dist-train", "marl"]
+
+    [[position.chapter.question]]
+    num = "1.3.2"
+    title = "本题考察候选人在多机器人协同工作场景下对路径规划算法的综合应用能力。"
+    slug = "2026-12-08-embodied-1-3-2"
+    tags = ["path-planning", "ad-trajopt", "pointcloud", "sensors", "cv-feature", "prune"]
+
+    [[position.chapter.question]]
+    num = "1.3.3"
+    title = "本题考察候选人对RRT算法在动态环境中应用的掌握程度。动态环境意味着"
+    slug = "2026-12-08-embodied-1-3-3"
+    tags = ["kinematics", "path-planning", "ad-trajopt", "manipulation", "rt-loop"]
+
+    [[position.chapter.question]]
+    num = "1.3.4"
+    title = "本题旨在考察候选人对Dijkstra算法的核心原理及其在机器人路径规"
+    slug = "2026-12-08-embodied-1-3-4"
+    tags = ["vla-rl", "ro-dyn", "path-planning", "pointcloud", "cv-feature", "mpc"]
+
+    [[position.chapter.question]]
+    num = "1.3.5"
+    title = "本题考察候选人对传统路径规划算法在复杂场景下的局限性的理解，以及针对"
+    slug = "2026-12-08-embodied-1-3-5"
+    tags = ["motion-control", "ro-control", "ro-dyn", "path-planning", "edge-infer", "prune"]
+
+    [[position.chapter.question]]
+    num = "1.4.1"
+    title = "本题考察候选人对A*算法和Dijkstra算法的核心差异及其实际应用"
+    slug = "2026-12-08-embodied-1-4-1"
+    tags = ["vla-rl", "motion-control", "ro-control", "robust-ctrl", "ro-dyn", "path-planning"]
+
+    [[position.chapter.question]]
+    num = "1.4.2"
+    title = "该题目考察候选人在动力学建模与控制场景下应对未知外力干扰的能力。核心"
+    slug = "2026-12-08-embodied-1-4-2"
+    tags = ["vla-rl", "motion-control", "ro-control", "robust-ctrl", "ro-dyn", "sensors"]
+
+    [[position.chapter.question]]
+    num = "1.4.3"
+    title = "该题目考察候选人对机器人动力学建模核心要素的理解，要求从惯性、摩擦力"
+    slug = "2026-12-08-embodied-1-4-3"
+    tags = ["motion-control", "kinematics", "ro-dyn", "sim2real", "manipulation", "humanoid"]
+
+    [[position.chapter.question]]
+    num = "1.4.4"
+    title = "该题目旨在考察候选人对机器人动力学建模的基础概念及其在运动控制中实际"
+    slug = "2026-12-08-embodied-1-4-4"
+    tags = ["motion-control", "ro-dyn", "sensors", "edge-infer", "quant", "digital-twin"]
+
+    [[position.chapter.question]]
+    num = "1.4.5"
+    title = "该题目考察候选人对机器人动力学模型验证的实际操作能力和方法论理解。重"
+    slug = "2026-12-08-embodied-1-4-5"
+    tags = ["vla-rl", "rl-ppo", "sac", "motion-control", "ro-control", "robust-ctrl"]
+
+    [[position.chapter.question]]
+    num = "1.5.1"
+    title = "该题目旨在考察候选人对机器人动力学控制算法的掌握程度，要求候选人不仅"
+    slug = "2026-12-08-embodied-1-5-1"
+    tags = ["vla-rl", "rl-ppo", "sac", "rl-robot", "motion-control", "ro-control"]
+
+    [[position.chapter.question]]
+    num = "1.5.2"
+    title = "本题旨在评估候选人对强化学习算法（PPO和SAC）在机器人运动控制场"
+    slug = "2026-12-08-embodied-1-5-2"
+    tags = ["vla-rl", "rl-ppo", "sac", "rl-robot", "motion-control", "ro-control"]
+
+    [[position.chapter.question]]
+    num = "1.5.3"
+    title = "该题目考察候选人对强化学习在机器人运动控制中的实际应用能力，重点聚焦"
+    slug = "2026-12-08-embodied-1-5-3"
+    tags = ["vla-rl", "rl-ppo", "sac", "dqn", "rl-robot", "motion-control"]
+
+    [[position.chapter.question]]
+    num = "1.5.4"
+    title = "本题旨在考察候选人对强化学习在机器人运动控制中的核心应用逻辑的理解，"
+    slug = "2026-12-08-embodied-1-5-4"
+    tags = ["vla-rl", "sac", "rl-robot", "motion-control", "robust-ctrl", "ro-dyn"]
+
+    [[position.chapter.question]]
+    num = "1.5.5"
+    title = "该题目考察候选人对强化学习在机器人运动控制中的实际应用问题的解决能力"
+    slug = "2026-12-08-embodied-1-5-5"
+    tags = ["vla-rl", "sac", "dqn", "rl-robot", "motion-control", "ro-dyn"]
+
+    [[position.chapter.question]]
+    num = "1.6.1"
+    title = "本题考察候选人对高维连续动作空间的机器人运动控制问题的综合解决能力，"
+    slug = "2026-12-08-embodied-1-6-1"
+    tags = ["vla-rl", "sac", "rl-robot", "motion-control", "robust-ctrl", "path-planning"]
+
+    [[position.chapter.question]]
+    num = "1.6.2"
+    title = "该题候选人在多机器人协同控制场景下的系统设计能力，要求从任务分配、划"
+    slug = "2026-12-08-embodied-1-6-2"
+    tags = ["vla-rl", "robust-ctrl", "path-planning", "sensors", "dist-train", "mpc"]
+
+    [[position.chapter.question]]
+    num = "1.6.3"
+    title = "本题旨在考察候选人对多机器人协同控制领域的核心概念和实际工程挑战的理"
+    slug = "2026-12-08-embodied-1-6-3"
+    tags = ["vla-rl", "dqn", "rl-robot", "kinematics", "path-planning", "edge-infer"]
+
+    [[position.chapter.question]]
+    num = "1.6.4"
+    title = "该题目考察候选人对多机器人协同控制的核心挑战——路径协调和避碰的解决"
+    slug = "2026-12-08-embodied-1-6-4"
+    tags = ["vla-rl", "rl-robot", "robust-ctrl", "path-planning", "dist-train", "marl"]
+
+    [[position.chapter.question]]
+    num = "1.6.5"
+    title = "本题考察候选人对多机器人协同控制两大核心架构（分布式控制与集中式控制"
+    slug = "2026-12-08-embodied-1-6-5"
+    tags = ["vla-rl", "quant", "dist-train", "marl", "decision", "hier-policy"]
+
+  [[position.chapter]]
+  name = "自主决策系统开发"
+  count = 30
+
+    [[position.chapter.question]]
+    num = "10.1.1"
+    title = "本题旨在考察候选人如何将数字孪生技术与具身智能结合，解决工业4.0中"
+    slug = "2026-12-08-embodied-10-1-1"
+    tags = ["robust-ctrl", "path-planning", "slam", "pointcloud", "sensors", "cv-feature"]
+
+    [[position.chapter.question]]
+    num = "10.1.2"
+    title = "本题考察候选人对多模态信息融合在机器人自主探索任务中的实际应用能力。"
+    slug = "2026-12-08-embodied-10-1-2"
+    tags = ["vla-efficient", "robust-ctrl", "ro-dyn", "pointcloud", "sensors", "proprio-fusion"]
+
+    [[position.chapter.question]]
+    num = "10.1.3"
+    title = "该题目旨在考察候选人对多模态信息融合技术的现状和未来发展的理解。题目"
+    slug = "2026-12-08-embodied-10-1-3"
+    tags = ["pointcloud", "sensors", "mm-fusion", "cv-det", "cv-feature", "distill"]
+
+    [[position.chapter.question]]
+    num = "10.1.4"
+    title = "该题目考察候选人对多模态传感器融合技术的实际应用能力，重点关注深度学"
+    slug = "2026-12-08-embodied-10-1-4"
+    tags = ["robust-ctrl", "slam", "pointcloud", "sensors", "mm-fusion", "cv-det"]
+
+    [[position.chapter.question]]
+    num = "10.1.5"
+    title = "该题目旨在考察候选人对**机器人感知系统中两种核心传感器（视觉传感器"
+    slug = "2026-12-08-embodied-10-1-5"
+    tags = ["motion-control", "ro-dyn", "path-planning", "slam", "pointcloud", "sensors"]
+
+    [[position.chapter.question]]
+    num = "10.2.1"
+    title = "本题考察候选人对多模态信息融合两大核心算法（卡尔曼滤波和粒子滤波）的"
+    slug = "2026-12-08-embodied-10-2-1"
+    tags = ["vla-rl", "motion-control", "path-planning", "pointcloud", "mm-fusion", "cv-feature"]
+
+    [[position.chapter.question]]
+    num = "10.2.2"
+    title = "本题考察候选人在复杂地形场景下，如何将深度学习的语义理解能力与传统运"
+    slug = "2026-12-08-embodied-10-2-2"
+    tags = ["vla-rl", "rl-robot", "motion-control", "robust-ctrl", "kinematics", "path-planning"]
+
+    [[position.chapter.question]]
+    num = "10.2.3"
+    title = "本题旨在考察候选人对PID控制这一经典运动控制算法的理解深度及其在机"
+    slug = "2026-12-08-embodied-10-2-3"
+    tags = ["vla-rl", "motion-control", "path-planning", "edge-infer", "quant", "prune"]
+
+    [[position.chapter.question]]
+    num = "10.2.4"
+    title = "本题考察候选人在多目标优化场景下对模型预测控制(MPC)的灵活应用能"
+    slug = "2026-12-08-embodied-10-2-4"
+    tags = ["vla-rl", "motion-control", "robust-ctrl", "path-planning", "pointcloud", "sensors"]
+
+    [[position.chapter.question]]
+    num = "10.2.5"
+    title = "本题考察候选人对路径规划算法在动态环境中的适应性改进能力。核心在于分"
+    slug = "2026-12-08-embodied-10-2-5"
+    tags = ["vla-rl", "dqn", "robust-ctrl", "path-planning", "hier-policy", "rt-loop"]
+
+    [[position.chapter.question]]
+    num = "10.3.1"
+    title = "本题旨在考察候选人对随机采样路径规划算法的深入理解，特别是**RRT"
+    slug = "2026-12-08-embodied-10-3-1"
+    tags = ["vla-rl", "rl-ppo", "sac", "dqn", "rl-robot", "robust-ctrl"]
+
+    [[position.chapter.question]]
+    num = "10.3.2"
+    title = "本题旨在评估候选人对强化学习两大核心方法（策略梯度与值函数方法）的深"
+    slug = "2026-12-08-embodied-10-3-2"
+    tags = ["vla-rl", "dqn", "rl-robot", "sensors", "il", "decision"]
+
+    [[position.chapter.question]]
+    num = "10.3.3"
+    title = "本题考察候选人对强化学习在机器人自主探索任务中的实践能力，重点聚焦奖"
+    slug = "2026-12-08-embodied-10-3-3"
+    tags = ["vla-rl", "dqn", "rl-robot", "ro-dyn", "sensors", "quant"]
+
+    [[position.chapter.question]]
+    num = "10.3.4"
+    title = "该题目旨在考察候选人对强化学习理论基础的核心概念——**马尔可夫决策"
+    slug = "2026-12-08-embodied-10-3-4"
+    tags = ["vla-rl", "rl-ppo", "dqn", "rl-robot", "path-planning", "marl"]
+
+    [[position.chapter.question]]
+    num = "10.3.5"
+    title = "该题目旨在考察候选人对强化学习经典算法Q-learning的理论掌握"
+    slug = "2026-12-08-embodied-10-3-5"
+    tags = ["vla-rl", "rl-ppo", "dqn", "rl-robot", "motion-control", "ro-dyn"]
+
+    [[position.chapter.question]]
+    num = "10.4.1"
+    title = "该题目旨在考察候选人对深度强化学习（DRL）在具身智能领域落地时的核"
+    slug = "2026-12-08-embodied-10-4-1"
+    tags = ["vla-rl", "rl-ppo", "dqn", "rl-robot", "robust-ctrl", "path-planning"]
+
+    [[position.chapter.question]]
+    num = "10.4.2"
+    title = "本题旨在考察候选人对SLAM技术两大主流分支（视觉SLAM和激光SL"
+    slug = "2026-12-08-embodied-10-4-2"
+    tags = ["vla-efficient", "vla-rl", "sac", "robust-ctrl", "ro-dyn", "slam"]
+
+    [[position.chapter.question]]
+    num = "10.4.3"
+    title = "本题考察候选人对SLAM系统在动态环境中的鲁棒性优化能力的理解。动态"
+    slug = "2026-12-08-embodied-10-4-3"
+    tags = ["vla-efficient", "robust-ctrl", "ro-dyn", "path-planning", "slam", "pointcloud"]
+
+    [[position.chapter.question]]
+    num = "10.4.4"
+    title = "本题旨在考察候选人对多传感器融合SLAM技术的前沿动态和实际应用的理"
+    slug = "2026-12-08-embodied-10-4-4"
+    tags = ["vla-rl", "rl-ppo", "robust-ctrl", "ro-dyn", "path-planning", "slam"]
+
+    [[position.chapter.question]]
+    num = "10.4.5"
+    title = "该题目考察候选人在未知环境探索场景下，如何结合SLAM技术与路径规划"
+    slug = "2026-12-08-embodied-10-4-5"
+    tags = ["vla-rl", "robust-ctrl", "ro-dyn", "path-planning", "slam", "pointcloud"]
+
+    [[position.chapter.question]]
+    num = "10.5.1"
+    title = "本题旨在考察候选人对SLAM技术的核心原理及其在机器人自主探索中关键"
+    slug = "2026-12-08-embodied-10-5-1"
+    tags = ["robust-ctrl", "path-planning", "slam", "pointcloud", "sensors", "cv-feature"]
+
+    [[position.chapter.question]]
+    num = "10.5.2"
+    title = "该题目考察候选人在具身智能领域如何将多任务学习应用于机器人自主探索系"
+    slug = "2026-12-08-embodied-10-5-2"
+    tags = ["robust-ctrl", "path-planning", "meta-learn", "decision", "digital-twin", "sim2real"]
+
+    [[position.chapter.question]]
+    num = "10.5.3"
+    title = "本在考 （nsfer"
+    slug = "2026-12-08-embodied-10-5-3"
+    tags = ["ro-control", "robust-ctrl", "ro-dyn", "sensors", "quant", "hier-policy"]
+
+    [[position.chapter.question]]
+    num = "10.5.4"
+    title = "该题目考察候选人在仿真到真实（Sim2Real）迁移场景下的实际问题"
+    slug = "2026-12-08-embodied-10-5-4"
+    tags = ["vla-rl", "robust-ctrl", "ro-dyn", "path-planning", "pointcloud", "sensors"]
+
+    [[position.chapter.question]]
+    num = "10.5.5"
+    title = "本题考察候选人对迁移学习在机器人任务中实际应用的理解，重点关注负迁移"
+    slug = "2026-12-08-embodied-10-5-5"
+    tags = ["vla-efficient", "robust-ctrl", "path-planning", "sensors", "proprio-fusion", "quant"]
+
+    [[position.chapter.question]]
+    num = "10.6.1"
+    title = "本题考察候选人对多任务学习（MTL）在机器人决策系统中的实际应用能力"
+    slug = "2026-12-08-embodied-10-6-1"
+    tags = ["vla", "vla-rl", "robust-ctrl", "sensors", "quant", "meta-learn"]
+
+    [[position.chapter.question]]
+    num = "10.6.2"
+    title = "该题目考察候选人对具身智能系统泛化能力不足这一核心挑战的解决思路。泛"
+    slug = "2026-12-08-embodied-10-6-2"
+    tags = ["vla-rl", "rl-robot", "robust-ctrl", "kinematics", "path-planning", "sensors"]
+
+    [[position.chapter.question]]
+    num = "10.6.3"
+    title = "本题旨在考察候选人对具身智能本质特征的理解能力，以及将理论差异映射到"
+    slug = "2026-12-08-embodied-10-6-3"
+    tags = ["vla-rl", "rl-ppo", "dqn", "rl-robot", "motion-control", "kinematics"]
+
+    [[position.chapter.question]]
+    num = "10.6.4"
+    title = "本题考察候选人在具身智能领域中对强化学习样本效率问题的解决能力。题目"
+    slug = "2026-12-08-embodied-10-6-4"
+    tags = ["vla-rl", "rl-ppo", "dqn", "rl-robot", "path-planning", "sensors"]
+
+    [[position.chapter.question]]
+    num = "10.6.5"
+    title = "本题考察候选人对大语言模型（LLM）与具身智能系统融合的前沿技术理解"
+    slug = "2026-12-08-embodied-10-6-5"
+    tags = ["kinematics", "pointcloud", "sensors", "meta-learn", "memory", "decision"]
+
+  [[position.chapter]]
+  name = "记忆与学习机制"
+  count = 30
+
+    [[position.chapter.question]]
+    num = "11.1.1"
+    title = "该题目旨在考察候选人对神经符号系统在具身智能领域的核心价值和技术原理"
+    slug = "2026-12-08-embodied-11-1-1"
+    tags = ["vla-rl", "robust-ctrl", "ro-dyn", "meta-learn", "memory", "model-rl"]
+
+    [[position.chapter.question]]
+    num = "11.1.2"
+    title = "该题目考察候选人对元学习在机器人领域实际应用的综合能力。核心在于如何"
+    slug = "2026-12-08-embodied-11-1-2"
+    tags = ["vla-efficient", "path-planning", "quant", "meta-learn", "memory", "sim2real"]
+
+    [[position.chapter.question]]
+    num = "11.1.3"
+    title = "该题目旨在考察候选人对元学习（Meta-Learning）的核心概念"
+    slug = "2026-12-08-embodied-11-1-3"
+    tags = ["robust-ctrl", "ro-dyn", "meta-learn", "hier-policy", "digital-twin", "agent-safety"]
+
+    [[position.chapter.question]]
+    num = "11.1.4"
+    title = "该题目考察候选人对元学习在机器人快速适应新任务中的应用能力。题目要求"
+    slug = "2026-12-08-embodied-11-1-4"
+    tags = ["vla-efficient", "vla-rl", "rl-ppo", "robust-ctrl", "ro-dyn", "mm-fusion"]
+
+    [[position.chapter.question]]
+    num = "11.1.5"
+    title = "该题目旨在考察候选人对元学习在机器人领域实际应用的综合能力，要求候选"
+    slug = "2026-12-08-embodied-11-1-5"
+    tags = ["vla-efficient", "robust-ctrl", "ro-dyn", "edge-infer", "quant", "meta-learn"]
+
+    [[position.chapter.question]]
+    num = "11.2.1"
+    title = "本题旨在考察候选人对元学习核心方法的理解深度，特别是MAML和Rep"
+    slug = "2026-12-08-embodied-11-2-1"
+    tags = ["ro-control", "quant", "meta-learn", "manipulation", "agent-safety", "cpt"]
+
+    [[position.chapter.question]]
+    num = "11.2.2"
+    title = "该题目旨在考察候选人对增量学习的核心概念及其在具身智能领域应用价值的"
+    slug = "2026-12-08-embodied-11-2-2"
+    tags = ["ro-control", "edge-infer", "meta-learn", "memory", "decision", "synthetic-data"]
+
+    [[position.chapter.question]]
+    num = "11.2.3"
+    title = "本题考察候选人对回放缓冲区（Replay Buff er）在具身智能"
+    slug = "2026-12-08-embodied-11-2-3"
+    tags = ["edge-infer", "meta-learn", "agent-safety", "ad-safety", "rt-loop"]
+
+    [[position.chapter.question]]
+    num = "11.2.4"
+    title = "该题目考察候选人对增量学习在具身智能场景下的综合应用能力。核心是评估"
+    slug = "2026-12-08-embodied-11-2-4"
+    tags = ["motion-control", "path-planning", "memory", "manipulation", "agent-safety", "closed-loop-eval"]
+
+    [[position.chapter.question]]
+    num = "11.2.5"
+    title = "本题旨在考察候选人对增量学习中核心挑战灾难性遗忘的理解深度，以及将理"
+    slug = "2026-12-08-embodied-11-2-5"
+    tags = ["meta-learn", "memory", "rt-loop", "cpt"]
+
+    [[position.chapter.question]]
+    num = "11.3.1"
+    title = "本题旨在考察候选人对增量学习中灾难性遗忘问题的理解，以及弹性权重巩固"
+    slug = "2026-12-08-embodied-11-3-1"
+    tags = ["sensors", "edge-infer", "quant", "distill", "meta-learn", "memory"]
+
+    [[position.chapter.question]]
+    num = "11.3.2"
+    title = "该题目考察候选人在具身智能领域对多模态记忆和迁移学习的综合应用能力。"
+    slug = "2026-12-08-embodied-11-3-2"
+    tags = ["sensors", "distill", "memory", "lt-memory", "decision", "hier-policy"]
+
+    [[position.chapter.question]]
+    num = "11.3.3"
+    title = "本题旨在考察候选人对多模态记忆编码和Transformer架构在具身"
+    slug = "2026-12-08-embodied-11-3-3"
+    tags = ["robust-ctrl", "pointcloud", "sensors", "cv-feature", "edge-infer", "memory"]
+
+    [[position.chapter.question]]
+    num = "11.3.4"
+    title = "该题目考察候选人对多模态学习中时间同步问题的解决能力，这是具身智能系"
+    slug = "2026-12-08-embodied-11-3-4"
+    tags = ["robust-ctrl", "pointcloud", "sensors", "mm-fusion", "cv-feature", "edge-infer"]
+
+    [[position.chapter.question]]
+    num = "11.3.5"
+    title = "该题目考察候选人在多模态记忆与学习场景下，如何处理数据质量不一致的实"
+    slug = "2026-12-08-embodied-11-3-5"
+    tags = ["robust-ctrl", "sensors", "mm-fusion", "memory", "lt-memory", "model-rl"]
+
+    [[position.chapter.question]]
+    num = "11.4.1"
+    title = "本题考察候选人对多模态信息融合的理解，特别是视觉与触觉的互补性在机器"
+    slug = "2026-12-08-embodied-11-4-1"
+    tags = ["memory", "hier-policy", "manipulation", "mobile-robots", "agent-safety", "rt-loop"]
+
+    [[position.chapter.question]]
+    num = "11.4.2"
+    title = "本题旨在考察候选人对经验回放机制在工程实现层面的深入理解，重点关注实"
+    slug = "2026-12-08-embodied-11-4-2"
+    tags = ["vla-rl", "robust-ctrl", "mpc", "meta-learn", "memory", "marl"]
+
+    [[position.chapter.question]]
+    num = "11.4.3"
+    title = "本题考察候选人对经验回放（Experience Replay）机制在"
+    slug = "2026-12-08-embodied-11-4-3"
+    tags = ["vla-efficient", "vla-rl", "rl-robot", "motion-control", "ro-control", "edge-infer"]
+
+    [[position.chapter.question]]
+    num = "11.4.4"
+    title = "本题考察候选人对经验回放这一核心强化学习技术的深入理解，特别是两种典"
+    slug = "2026-12-08-embodied-11-4-4"
+    tags = ["vla", "vla-rl", "rl-robot", "sensors", "edge-infer", "memory"]
+
+    [[position.chapter.question]]
+    num = "11.4.5"
+    title = "本题考察候选人对经验回放缓冲区设计的综合理解，重点关注两个核心矛盾："
+    slug = "2026-12-08-embodied-11-4-5"
+    tags = ["vla-rl", "rl-robot", "ro-control", "sensors", "memory", "marl"]
+
+    [[position.chapter.question]]
+    num = "11.5.1"
+    title = "本题旨在考察候选人对**经验回放（Experience Replay"
+    slug = "2026-12-08-embodied-11-5-1"
+    tags = ["vla-rl", "rl-robot", "path-planning", "pointcloud", "sensors", "cv-feature"]
+
+    [[position.chapter.question]]
+    num = "11.5.2"
+    title = "本题考察候选人对迁移学习在机器人跨任务学习场景中两种典型方法（基于特"
+    slug = "2026-12-08-embodied-11-5-2"
+    tags = ["vla-rl", "motion-control", "mm-fusion", "proprio-fusion", "meta-learn", "memory"]
+
+    [[position.chapter.question]]
+    num = "11.5.3"
+    title = "本题考察候选人对迁移学习在具身智能领域的前沿认知和前瞻性思考能力。题"
+    slug = "2026-12-08-embodied-11-5-3"
+    tags = ["robust-ctrl", "ro-dyn", "mm-fusion", "quant", "meta-learn", "digital-twin"]
+
+    [[position.chapter.question]]
+    num = "11.5.4"
+    title = "该题目聚焦于迁移学习中的负迁移问题，旨在考察候选人是否具备以下能力："
+    slug = "2026-12-08-embodied-11-5-4"
+    tags = ["vla-efficient", "robust-ctrl", "sensors", "proprio-fusion", "cv-feature", "edge-infer"]
+
+    [[position.chapter.question]]
+    num = "11.5.5"
+    title = "该题目考察候选人对迁移学习在机器人任务适应中的实际应用能力。核心在于"
+    slug = "2026-12-08-embodied-11-5-5"
+    tags = ["motion-control", "ro-dyn", "cv-feature", "meta-learn", "memory", "lt-memory"]
+
+    [[position.chapter.question]]
+    num = "11.6.1"
+    title = "该题目旨在考察候选人对迁移学习的核心概念及其在机器人学习场景中实际价"
+    slug = "2026-12-08-embodied-11-6-1"
+    tags = ["vla-efficient", "ro-control", "robust-ctrl", "sensors", "edge-infer", "quant"]
+
+    [[position.chapter.question]]
+    num = "11.6.2"
+    title = "该题目考察候选人在具身智能领域对长期记忆机制的设计能力，聚焦于家庭服"
+    slug = "2026-12-08-embodied-11-6-2"
+    tags = ["ro-control", "edge-infer", "prune", "memory", "lt-memory", "decision"]
+
+    [[position.chapter.question]]
+    num = "11.6.3"
+    title = "该题目旨在考察候选人对长期记忆机制的核心概念及其在具身智能系统中的实"
+    slug = "2026-12-08-embodied-11-6-3"
+    tags = ["ro-control", "robust-ctrl", "proprio-fusion", "edge-infer", "quant", "memory"]
+
+    [[position.chapter.question]]
+    num = "11.6.4"
+    title = "该题目考察候选人对具身智能系统中长期记忆机制评估方法的掌握程度。需要"
+    slug = "2026-12-08-embodied-11-6-4"
+    tags = ["vla-efficient", "vla-rl", "rl-robot", "sensors", "quant", "meta-learn"]
+
+    [[position.chapter.question]]
+    num = "11.6.5"
+    title = "本题考察候选人对经验回放（Experience Replay）在机器"
+    slug = "2026-12-08-embodied-11-6-5"
+    tags = ["vla-rl", "rl-robot", "ro-control", "sensors", "mm-fusion", "edge-infer"]
+
+  [[position.chapter]]
+  name = "情感计算与人机交互"
+  count = 30
+
+    [[position.chapter.question]]
+    num = "12.1.1"
+    title = "本旨在考 块的深入 。注点包括：记忆容量动态扩展能力、计算效率、环境"
+    slug = "2026-12-08-embodied-12-1-1"
+    tags = ["vla-rl", "motion-control", "kinematics", "sensors", "mm-fusion", "memory"]
+
+    [[position.chapter.question]]
+    num = "12.1.2"
+    title = "该题目旨在评估候选人对情感生成算法的设计思路及其在人机交互场景中的落"
+    slug = "2026-12-08-embodied-12-1-2"
+    tags = ["vla-efficient", "sensors", "mm-fusion", "edge-infer", "quant", "distill"]
+
+    [[position.chapter.question]]
+    num = "12.1.3"
+    title = "本题考察候选人对情感计算中多模态数据融合的理解，重点关注情感识别任务"
+    slug = "2026-12-08-embodied-12-1-3"
+    tags = ["vla-efficient", "ro-control", "robust-ctrl", "sensors", "edge-infer", "quant"]
+
+    [[position.chapter.question]]
+    num = "12.1.4"
+    title = "该题目旨在考察候选人对情感计算领域的现状和未来发展的理解。题目分为两"
+    slug = "2026-12-08-embodied-12-1-4"
+    tags = ["motion-control", "sensors", "quant", "memory", "sentiment", "agent-safety"]
+
+    [[position.chapter.question]]
+    num = "12.1.5"
+    title = "该题目旨在考察候选人对情感计算技术在实际场景中落地的理解能力，尤其是"
+    slug = "2026-12-08-embodied-12-1-5"
+    tags = ["robust-ctrl", "sensors", "cv-feature", "quant", "decision", "tts"]
+
+    [[position.chapter.question]]
+    num = "12.2.1"
+    title = "本题旨在考察候选人对情感计算这一跨学科领域的核心定义及其在机器人领域"
+    slug = "2026-12-08-embodied-12-2-1"
+    tags = ["robust-ctrl", "mm-fusion", "cv-feature", "edge-infer", "distill", "meta-learn"]
+
+    [[position.chapter.question]]
+    num = "12.2.2"
+    title = "该题目考察候选人在情感计算领域对面部表情特征提取技术的掌握程度。需要"
+    slug = "2026-12-08-embodied-12-2-2"
+    tags = ["robust-ctrl", "pointcloud", "mm-fusion", "cv-feature", "sentiment", "agent-safety"]
+
+    [[position.chapter.question]]
+    num = "12.2.3"
+    title = "该题目考察候选人在语音情感数据处理中的实际问题解决能力，重点关注噪声"
+    slug = "2026-12-08-embodied-12-2-3"
+    tags = ["vla-efficient", "robust-ctrl", "path-planning", "sensors", "mm-fusion", "cv-feature"]
+
+    [[position.chapter.question]]
+    num = "12.2.4"
+    title = "本题聚焦实时人机交互场景下的情感特征工程流程优化，核心矛盾在于计算复"
+    slug = "2026-12-08-embodied-12-2-4"
+    tags = ["vla-efficient", "robust-ctrl", "mm-fusion", "cv-feature", "edge-infer", "quant"]
+
+    [[position.chapter.question]]
+    num = "12.2.5"
+    title = "本题考察候选人对多模态情感计算的系统性设计能力，重点评估以下维度： "
+    slug = "2026-12-08-embodied-12-2-5"
+    tags = ["sensors", "mm-fusion", "cv-feature", "sentiment", "hri-safety"]
+
+    [[position.chapter.question]]
+    num = "12.3.1"
+    title = "该题目旨在考察候选人对情感计算领域数据采集技术的掌握程度，重点评估其"
+    slug = "2026-12-08-embodied-12-3-1"
+    tags = ["vla-efficient", "robust-ctrl", "cv-feature", "edge-infer", "quant", "prune"]
+
+    [[position.chapter.question]]
+    num = "12.3.2"
+    title = "本题考察候选人对卷积神经网络（CNN）在情感识别任务中的应用理解。重"
+    slug = "2026-12-08-embodied-12-3-2"
+    tags = ["vla-efficient", "mm-fusion", "edge-infer", "quant", "memory", "sentiment"]
+
+    [[position.chapter.question]]
+    num = "12.3.3"
+    title = "本题旨在考察候选人对时序情感数据建模中两种主流模型（RNN和Tran"
+    slug = "2026-12-08-embodied-12-3-3"
+    tags = ["vla-efficient", "path-planning", "sensors", "mm-fusion", "cv-feature", "edge-infer"]
+
+    [[position.chapter.question]]
+    num = "12.3.4"
+    title = "本题考察候选人对边缘计算场景下情感识别模型部署的综合能力。需要从计算"
+    slug = "2026-12-08-embodied-12-3-4"
+    tags = ["vla-efficient", "robust-ctrl", "edge-infer", "quant", "meta-learn", "hier-policy"]
+
+    [[position.chapter.question]]
+    num = "12.3.5"
+    title = "该题目考察候选人在跨文化情感计算场景下的算法设计能力，核心在于理解情"
+    slug = "2026-12-08-embodied-12-3-5"
+    tags = ["vla-efficient", "robust-ctrl", "path-planning", "mm-fusion", "cv-feature", "edge-infer"]
+
+    [[position.chapter.question]]
+    num = "12.4.1"
+    title = "本题考察候选人对多模态情感识别系统的设计能力，重点聚焦于跨模态特征融"
+    slug = "2026-12-08-embodied-12-4-1"
+    tags = ["vla-rl", "sensors", "mm-fusion", "memory", "decision", "planning"]
+
+    [[position.chapter.question]]
+    num = "12.4.2"
+    title = "该题目考察候选人在多模态情感信号冲突场景下的算法设计能力。核心矛盾在"
+    slug = "2026-12-08-embodied-12-4-2"
+    tags = ["vla-efficient", "vla-rl", "motion-control", "mm-fusion", "quant", "meta-learn"]
+
+    [[position.chapter.question]]
+    num = "12.4.3"
+    title = "该题目考察候选人在多模态情感交互场景下的算法设计能力，重点关注情感表"
+    slug = "2026-12-08-embodied-12-4-3"
+    tags = ["mm-fusion", "edge-infer", "distill", "planning", "tts", "sentiment"]
+
+    [[position.chapter.question]]
+    num = "12.4.4"
+    title = "该题目旨在考察候选人在情感生成算法领域的实际项目经验和技术落地能力。"
+    slug = "2026-12-08-embodied-12-4-4"
+    tags = ["vla-efficient", "robust-ctrl", "sensors", "mm-fusion", "cv-feature", "quant"]
+
+    [[position.chapter.question]]
+    num = "12.4.5"
+    title = "该题目旨在考察候选人对情感生成与响应策略的系统性思考能力，重点关注如"
+    slug = "2026-12-08-embodied-12-4-5"
+    tags = ["vla-rl", "ro-dyn", "mm-fusion", "decision", "planning", "sentiment"]
+
+    [[position.chapter.question]]
+    num = "12.5.1"
+    title = "本题旨在考察候选人对情感生成算法两大主流技术路线的理解深度，重点对比"
+    slug = "2026-12-08-embodied-12-5-1"
+    tags = ["robust-ctrl", "mm-fusion", "decision", "sentiment", "fault-recovery", "fault-tolerance"]
+
+    [[position.chapter.question]]
+    num = "12.5.2"
+    title = "本题旨在考察候选人对多模态情感融合技术的实际应用能力和理论深度。候选"
+    slug = "2026-12-08-embodied-12-5-2"
+    tags = ["robust-ctrl", "ro-dyn", "mm-fusion", "decision", "sentiment", "agent-safety"]
+
+    [[position.chapter.question]]
+    num = "12.5.3"
+    title = "本题旨在考察候选人对多模态情感融合技术的核心理解及其在具身智能领域的"
+    slug = "2026-12-08-embodied-12-5-3"
+    tags = ["vla-efficient", "sensors", "mm-fusion", "cv-feature", "edge-infer", "quant"]
+
+    [[position.chapter.question]]
+    num = "12.5.4"
+    title = "本题考察候选人在多模态情感融合技术中的实际问题解决能力。不一致性问题"
+    slug = "2026-12-08-embodied-12-5-4"
+    tags = ["sensors", "mm-fusion", "hier-policy", "sentiment", "hri-safety", "rt-loop"]
+
+    [[position.chapter.question]]
+    num = "12.5.5"
+    title = "本题考察候选人对多模态情感融合模型性能评估的实践理解能力。题目要求从"
+    slug = "2026-12-08-embodied-12-5-5"
+    tags = ["vla-efficient", "mm-fusion", "cv-feature", "edge-infer", "quant", "distill"]
+
+    [[position.chapter.question]]
+    num = "12.6.1"
+    title = "该题目考察候选人在具身智能场景下对多模态情感融合技术的工程化能力，核"
+    slug = "2026-12-08-embodied-12-6-1"
+    tags = ["vla-rl", "quant", "meta-learn", "sentiment", "agent-safety", "rt-loop"]
+
+    [[position.chapter.question]]
+    num = "12.6.2"
+    title = "该题目旨在考察候选人情感计算在实际机器人系统中的落地能力，重点关注三"
+    slug = "2026-12-08-embodied-12-6-2"
+    tags = ["quant", "hier-policy", "sentiment", "agent-safety", "contrastive", "cpt"]
+
+    [[position.chapter.question]]
+    num = "12.6.3"
+    title = "该题目考察候选人对情感计算算法在跨文化场景下的实践理解，重点关注两方"
+    slug = "2026-12-08-embodied-12-6-3"
+    tags = ["vla-rl", "sensors", "hier-policy", "sentiment", "agent-safety", "hri-safety"]
+
+    [[position.chapter.question]]
+    num = "12.6.4"
+    title = "该题目考察候选人在情感计算系统落地过程中遇到群体差异性问题时的解决思"
+    slug = "2026-12-08-embodied-12-6-4"
+    tags = ["motion-control", "sensors", "cv-feature", "edge-infer", "quant", "decision"]
+
+    [[position.chapter.question]]
+    num = "12.6.5"
+    title = "该题目旨在考察候选人对情感计算核心概念的理解程度，以及能否清晰阐述其"
+    slug = "2026-12-08-embodied-12-6-5"
+    tags = ["sensors", "cv-feature", "edge-infer", "distill", "meta-learn", "marl"]
+
+  [[position.chapter]]
+  name = "群体协作与多智能体系统"
+  count = 30
+
+    [[position.chapter.question]]
+    num = "13.1.1"
+    title = "该题目旨在考察候选人对情感计算技术栈的实践掌握程度，重点关注多模态数"
+    slug = "2026-12-08-embodied-13-1-1"
+    tags = ["vla-rl", "robust-ctrl", "edge-infer", "quant", "marl", "decision"]
+
+    [[position.chapter.question]]
+    num = "13.1.2"
+    title = "本题旨在考察候选人对多智能体系统（MAS）领域的全局认知，包括对当前"
+    slug = "2026-12-08-embodied-13-1-2"
+    tags = ["ro-control", "robust-ctrl", "path-planning", "marl", "decision", "agent-safety"]
+
+    [[position.chapter.question]]
+    num = "13.1.3"
+    title = "本题旨在考察候选人对**多智能体系统（Multi-Agent Sys"
+    slug = "2026-12-08-embodied-13-1-3"
+    tags = ["vla-efficient", "robust-ctrl", "path-planning", "quant", "dist-train", "marl"]
+
+    [[position.chapter.question]]
+    num = "13.1.4"
+    title = "本题旨在考察候选人对多智能体系统（MAS）中群体协作本质的理解能力，"
+    slug = "2026-12-08-embodied-13-1-4"
+    tags = ["vla-rl", "dqn", "robust-ctrl", "path-planning", "dist-train", "marl"]
+
+    [[position.chapter.question]]
+    num = "13.1.5"
+    title = "本题考察候选人对多智能体系统中核心矛盾的理解与解决能力。个体自主性与"
+    slug = "2026-12-08-embodied-13-1-5"
+    tags = ["robust-ctrl", "path-planning", "dist-train", "marl", "decision", "hier-policy"]
+
+    [[position.chapter.question]]
+    num = "13.2.1"
+    title = "本题旨在考察候选人对多智能体系统中涌现行为这一核心概念的理解深度，以"
+    slug = "2026-12-08-embodied-13-2-1"
+    tags = ["vla-rl", "rl-robot", "edge-infer", "dist-train", "marl", "decision"]
+
+    [[position.chapter.question]]
+    num = "13.2.2"
+    title = "该题目考察候选人在大规模多机器人系统中设计分层通信架构的能力，核心要"
+    slug = "2026-12-08-embodied-13-2-2"
+    tags = ["path-planning", "quant", "dist-train", "marl", "decision", "hier-policy"]
+
+    [[position.chapter.question]]
+    num = "13.2.3"
+    title = "该题目考察候选人在多机器人协同探索场景下，对通信协议设计和信息共享策"
+    slug = "2026-12-08-embodied-13-2-3"
+    tags = ["vla-rl", "robust-ctrl", "dist-train", "marl", "decision", "hier-policy"]
+
+    [[position.chapter.question]]
+    num = "13.2.4"
+    title = "本题旨在考察候选人对多机器人系统中动态通信拓扑优化的理解和应用能力。"
+    slug = "2026-12-08-embodied-13-2-4"
+    tags = ["vla-rl", "dqn", "motion-control", "robust-ctrl", "edge-infer", "dist-train"]
+
+    [[position.chapter.question]]
+    num = "13.2.5"
+    title = "该题目考察候选人在多机器人协作任务中设计信息共享机制的能力，重点解决"
+    slug = "2026-12-08-embodied-13-2-5"
+    tags = ["slam", "pointcloud", "sensors", "edge-infer", "dist-train", "marl"]
+
+    [[position.chapter.question]]
+    num = "13.3.1"
+    title = "本题考察候选人对多机器人系统通信协议的深入理解，要求对比ROS（Ro"
+    slug = "2026-12-08-embodied-13-3-1"
+    tags = ["robust-ctrl", "dist-train", "marl", "decision", "hier-policy", "fault-recovery"]
+
+    [[position.chapter.question]]
+    num = "13.3.2"
+    title = "本题考察候选人对多智能体系统中任务分配方法的深入理解，聚焦市场机制与"
+    slug = "2026-12-08-embodied-13-3-2"
+    tags = ["vla-rl", "dqn", "robust-ctrl", "quant", "dist-train", "marl"]
+
+    [[position.chapter.question]]
+    num = "13.3.3"
+    title = "本题考察候选人在多机器人系统存在通信延迟的约束条件下，如何设计分布式"
+    slug = "2026-12-08-embodied-13-3-3"
+    tags = ["vla-rl", "robust-ctrl", "kinematics", "dist-train", "marl", "decision"]
+
+    [[position.chapter.question]]
+    num = "13.3.4"
+    title = "本题考察候选人对拍卖算法在多机器人协同任务分配中的实际应用能力。题目"
+    slug = "2026-12-08-embodied-13-3-4"
+    tags = ["ro-control", "robust-ctrl", "path-planning", "dist-train", "marl", "decision"]
+
+    [[position.chapter.question]]
+    num = "13.3.5"
+    title = "该题目考察候选人在多智能体系统中设计分布式任务调度框架的能力，核心矛"
+    slug = "2026-12-08-embodied-13-3-5"
+    tags = ["path-planning", "marl", "decision", "planning", "hier-policy", "mobile-robots"]
+
+    [[position.chapter.question]]
+    num = "13.4.1"
+    title = "该题目旨在考察候选人对分布式任务分配核心概念的理解，以及能否结合实际"
+    slug = "2026-12-08-embodied-13-4-1"
+    tags = ["vla-rl", "ro-dyn", "path-planning", "sensors", "dist-train", "il"]
+
+    [[position.chapter.question]]
+    num = "13.4.2"
+    title = "该题目考察候选人在多智能体系统和复杂动态环境下的算法设计能力，核心矛"
+    slug = "2026-12-08-embodied-13-4-2"
+    tags = ["vla-rl", "motion-control", "path-planning", "meta-learn", "marl", "decision"]
+
+    [[position.chapter.question]]
+    num = "13.4.3"
+    title = "本题考察候选人对群体路径规划核心算法之一势场法的掌握程度，重点评估其"
+    slug = "2026-12-08-embodied-13-4-3"
+    tags = ["vla-rl", "rl-ppo", "dqn", "kinematics", "ro-kin", "path-planning"]
+
+    [[position.chapter.question]]
+    num = "13.4.4"
+    title = "本题考察候选人在多机器人协同导航场景下的动态避障和死锁预防能力。核心"
+    slug = "2026-12-08-embodied-13-4-4"
+    tags = ["vla-rl", "path-planning", "sensors", "dist-train", "il", "marl"]
+
+    [[position.chapter.question]]
+    num = "13.4.5"
+    title = "该题目考察候选人在多智能体强化学习（MARL）框架下设计群体路径规划"
+    slug = "2026-12-08-embodied-13-4-5"
+    tags = ["vla-rl", "path-planning", "cv-seg", "dist-train", "marl", "decision"]
+
+    [[position.chapter.question]]
+    num = "13.5.1"
+    title = "该题目考察候选人对Voronoi图在多机器人路径规划中的应用能力，尤"
+    slug = "2026-12-08-embodied-13-5-1"
+    tags = ["vla-rl", "rl-robot", "ro-control", "ro-dyn", "path-planning", "edge-infer"]
+
+    [[position.chapter.question]]
+    num = "13.5.2"
+    title = "本题考察候选人对多智能体强化学习（MARL）实际落地挑战的深刻理解，"
+    slug = "2026-12-08-embodied-13-5-2"
+    tags = ["vla-rl", "rl-robot", "ro-control", "dist-train", "marl", "hier-policy"]
+
+    [[position.chapter.question]]
+    num = "13.5.3"
+    title = "本题考察候选人对多智能体强化学习（MARL）核心挑战的理解，尤其是非"
+    slug = "2026-12-08-embodied-13-5-3"
+    tags = ["vla-rl", "rl-ppo", "dqn", "rl-robot", "path-planning", "sensors"]
+
+    [[position.chapter.question]]
+    num = "13.5.4"
+    title = "本题考察候选人在多机器人协作搬运任务场景下，对多智能体强化学习（MA"
+    slug = "2026-12-08-embodied-13-5-4"
+    tags = ["vla-rl", "dqn", "rl-robot", "ro-control", "robust-ctrl", "sensors"]
+
+    [[position.chapter.question]]
+    num = "13.5.5"
+    title = "本题旨在考察候选人对**多智能体强化学习（MARL）核心特性的理解，"
+    slug = "2026-12-08-embodied-13-5-5"
+    tags = ["vla-rl", "dqn", "robust-ctrl", "sensors", "marl", "decision"]
+
+    [[position.chapter.question]]
+    num = "13.6.1"
+    title = "本题考察候选人对QMIX算法核心设计思想的理解深度，尤其是单调性约束"
+    slug = "2026-12-08-embodied-13-6-1"
+    tags = ["vla-rl", "dqn", "motion-control", "path-planning", "edge-infer", "quant"]
+
+    [[position.chapter.question]]
+    num = "13.6.2"
+    title = "该题目考察候选人在多智能体系统（MAS）中解决实时决策问题的能力，核"
+    slug = "2026-12-08-embodied-13-6-2"
+    tags = ["robust-ctrl", "path-planning", "sensors", "mm-fusion", "mpc", "memory"]
+
+    [[position.chapter.question]]
+    num = "13.6.3"
+    title = "该题目考察候选人在多智能体协同控制场景下应对动态环境突变的能力。核心"
+    slug = "2026-12-08-embodied-13-6-3"
+    tags = ["vla-rl", "robust-ctrl", "path-planning", "dist-train", "marl", "decision"]
+
+    [[position.chapter.question]]
+    num = "13.6.4"
+    title = "该题目考察候选人在多智能体协作场景下，针对动态环境的任务分解与执行优"
+    slug = "2026-12-08-embodied-13-6-4"
+    tags = ["vla-rl", "robust-ctrl", "proprio-fusion", "cv-seg", "dist-train", "marl"]
+
+    [[position.chapter.question]]
+    num = "13.6.5"
+    title = "该题目旨在考察候选人对实时决策算法的理解及其在多机器人协同任务中的应"
+    slug = "2026-12-08-embodied-13-6-5"
+    tags = ["vla-rl", "robust-ctrl", "kinematics", "slam", "pointcloud", "sensors"]
+
+  [[position.chapter]]
+  name = "伦理与安全算法"
+  count = 30
+
+    [[position.chapter.question]]
+    num = "14.1.1"
+    title = "本题考察候选人对多智能体系统在动态环境中协作的核心技术理解。重点评估"
+    slug = "2026-12-08-embodied-14-1-1"
+    tags = ["vla-rl", "sensors", "quant", "meta-learn", "marl", "decision"]
+
+    [[position.chapter.question]]
+    num = "14.1.2"
+    title = "该题目旨在考察候选人对具身智能系统伦理合规性评估框架的掌握程度。题目"
+    slug = "2026-12-08-embodied-14-1-2"
+    tags = ["vla-rl", "path-planning", "sensors", "quant", "decision", "manipulation"]
+
+    [[position.chapter.question]]
+    num = "14.1.3"
+    title = "本题旨在考察候选人对故障安全模式这一核心安全设计原则的理解程度及其在"
+    slug = "2026-12-08-embodied-14-1-3"
+    tags = ["vla-rl", "decision", "agent-safety", "ad-safety"]
+
+    [[position.chapter.question]]
+    num = "14.1.4"
+    title = "该题目旨在考察候选人对机器人伦理基础理论的掌握程度，以及将理论转化为"
+    slug = "2026-12-08-embodied-14-1-4"
+    tags = ["decision", "agent-safety"]
+
+    [[position.chapter.question]]
+    num = "14.1.5"
+    title = "该题目考察候选人对具身智能算法中伦理与安全矛盾的解决能力，核心在于理"
+    slug = "2026-12-08-embodied-14-1-5"
+    tags = ["quant", "decision", "manipulation", "fault-recovery", "fault-tolerance", "agent-safety"]
+
+    [[position.chapter.question]]
+    num = "14.2.1"
+    title = "该题目旨在考察候选人对具身智能伦理与安全算法本土化设计的理解能力。题"
+    slug = "2026-12-08-embodied-14-2-1"
+    tags = ["vla-efficient", "vla-rl", "ro-dyn", "sensors", "quant", "marl"]
+
+    [[position.chapter.question]]
+    num = "14.2.2"
+    title = "该题目考察候选人对具身智能系统安全验证体系的全局设计能力，要求从全生"
+    slug = "2026-12-08-embodied-14-2-2"
+    tags = ["vla-rl", "edge-infer", "meta-learn", "decision", "hier-policy", "manipulation"]
+
+    [[position.chapter.question]]
+    num = "14.2.3"
+    title = "该题目考察候选人在具身智能算法开发中处理安全性与执行效率这一核心矛盾"
+    slug = "2026-12-08-embodied-14-2-3"
+    tags = ["vla-rl", "ro-dyn", "path-planning", "sensors", "dist-train", "decision"]
+
+    [[position.chapter.question]]
+    num = "14.2.4"
+    title = "本题考察候选人对形式化验证在具身智能系统中保障行为安全的实际应用能力"
+    slug = "2026-12-08-embodied-14-2-4"
+    tags = ["motion-control", "path-planning", "sensors", "decision", "digital-twin", "manipulation"]
+
+    [[position.chapter.question]]
+    num = "14.2.5"
+    title = "本题旨在考察候选人对HAZOP风险评估框架的理解深度及其在机器人行为"
+    slug = "2026-12-08-embodied-14-2-5"
+    tags = ["vla-rl", "sensors", "quant", "decision", "manipulation", "anomaly-det"]
+
+    [[position.chapter.question]]
+    num = "14.3.1"
+    title = "该题目考察候选人动态风险评估模型的设计能力，需结合具身智能的特殊性（"
+    slug = "2026-12-08-embodied-14-3-1"
+    tags = ["robust-ctrl", "path-planning", "sensors", "quant", "mpc", "decision"]
+
+    [[position.chapter.question]]
+    num = "14.3.2"
+    title = "该题目旨在考察候选人对多目标优化算法与伦理权衡结合的实践能力。核心要"
+    slug = "2026-12-08-embodied-14-3-2"
+    tags = ["vla-rl", "robust-ctrl", "quant", "dist-train", "meta-learn", "marl"]
+
+    [[position.chapter.question]]
+    num = "14.3.3"
+    title = "本题考察候选人对具身智能伦理决策算法的设计能力，重点聚焦以下维度： "
+    slug = "2026-12-08-embodied-14-3-3"
+    tags = ["vla-rl", "motion-control", "robust-ctrl", "quant", "decision", "planning"]
+
+    [[position.chapter.question]]
+    num = "14.3.4"
+    title = "该题目考察候选人在具身智能场景下对伦理决策算法的设计能力。核心矛盾在"
+    slug = "2026-12-08-embodied-14-3-4"
+    tags = ["vla-rl", "dqn", "quant", "meta-learn", "marl", "decision"]
+
+    [[position.chapter.question]]
+    num = "14.3.5"
+    title = "该题目旨在评估候选人对伦理决策算法的核心概念及其在具身智能领域应用的"
+    slug = "2026-12-08-embodied-14-3-5"
+    tags = ["vla-rl", "motion-control", "path-planning", "sensors", "quant", "decision"]
+
+    [[position.chapter.question]]
+    num = "14.4.1"
+    title = "该考察 困（电车"
+    slug = "2026-12-08-embodied-14-4-1"
+    tags = ["vla-efficient", "sensors", "mm-fusion", "edge-infer", "quant", "manipulation"]
+
+    [[position.chapter.question]]
+    num = "14.4.2"
+    title = "该题目旨在考察候选人对异常行为检测算法的理解及其在机器人安全监控中的"
+    slug = "2026-12-08-embodied-14-4-2"
+    tags = ["vla-rl", "motion-control", "robust-ctrl", "ro-dyn", "sensors", "quant"]
+
+    [[position.chapter.question]]
+    num = "14.4.3"
+    title = "该题目旨在考察候选人对机器人安全控制算法的设计能力，特别是紧急制动机"
+    slug = "2026-12-08-embodied-14-4-3"
+    tags = ["vla-rl", "rl-ppo", "motion-control", "ro-control", "sensors", "dist-train"]
+
+    [[position.chapter.question]]
+    num = "14.4.4"
+    title = "本题旨在考察候选人对机器人安全控制算法中实时监控系统的核心功能及其在"
+    slug = "2026-12-08-embodied-14-4-4"
+    tags = ["vla-rl", "sac", "motion-control", "ro-control", "robust-ctrl", "path-planning"]
+
+    [[position.chapter.question]]
+    num = "14.4.5"
+    title = "该题目考察候选人对动态环境下的安全控制算法的实际应用能力，重点关注机"
+    slug = "2026-12-08-embodied-14-4-5"
+    tags = ["vla-rl", "motion-control", "robust-ctrl", "sensors", "mm-fusion", "quant"]
+
+    [[position.chapter.question]]
+    num = "14.5.1"
+    title = "该题目考察候选人在具身智能系统中如何权衡安全性与任务完成度的核心矛盾"
+    slug = "2026-12-08-embodied-14-5-1"
+    tags = ["vla-rl", "path-planning", "sensors", "mm-fusion", "quant", "marl"]
+
+    [[position.chapter.question]]
+    num = "14.5.2"
+    title = "该题目旨在考察候选人在人机交互安全与协作领域的实际经验和技术深度。重"
+    slug = "2026-12-08-embodied-14-5-2"
+    tags = ["robust-ctrl", "path-planning", "ad-trajopt", "pointcloud", "sensors", "mm-fusion"]
+
+    [[position.chapter.question]]
+    num = "14.5.3"
+    title = "该题目考察候选人对人机交互安全核心技术的理解，聚焦于意图识别这一关键"
+    slug = "2026-12-08-embodied-14-5-3"
+    tags = ["vla-rl", "rl-ppo", "kinematics", "path-planning", "sensors", "mm-fusion"]
+
+    [[position.chapter.question]]
+    num = "14.5.4"
+    title = "该题目考察候选人在动态环境下设计人机安全协作算法的能力，核心在于实时"
+    slug = "2026-12-08-embodied-14-5-4"
+    tags = ["robust-ctrl", "path-planning", "pointcloud", "sensors", "mm-fusion", "cv-feature"]
+
+    [[position.chapter.question]]
+    num = "14.5.5"
+    title = "该题目旨在考察候选人对人机交互安全的核心技术——碰撞避免算法的设计能"
+    slug = "2026-12-08-embodied-14-5-5"
+    tags = ["vla-efficient", "path-planning", "pointcloud", "sensors", "mm-fusion", "edge-infer"]
+
+    [[position.chapter.question]]
+    num = "14.6.1"
+    title = "该题目考察候选人在人机交互安全与协作场景下的实时决策能力和算法设计能"
+    slug = "2026-12-08-embodied-14-6-1"
+    tags = ["path-planning", "sensors", "cv-feature", "edge-infer", "decision", "hier-policy"]
+
+    [[position.chapter.question]]
+    num = "14.6.2"
+    title = "本题考察候选人在医疗机器人这一高敏感场景下，如何运用联邦学习技术解决"
+    slug = "2026-12-08-embodied-14-6-2"
+    tags = ["vla-efficient", "vla-rl", "sensors", "mm-fusion", "edge-infer", "quant"]
+
+    [[position.chapter.question]]
+    num = "14.6.3"
+    title = "该题目考察候选人在具身智能系统的实际应用场景中，如何平衡用户需求与伦"
+    slug = "2026-12-08-embodied-14-6-3"
+    tags = ["vla-rl", "quant", "marl", "decision", "hier-policy", "agent-safety"]
+
+    [[position.chapter.question]]
+    num = "14.6.4"
+    title = "本题考察候选人对具身智能伦理决策的实际应用能力，聚焦自动驾驶场景下的"
+    slug = "2026-12-08-embodied-14-6-4"
+    tags = ["path-planning", "quant", "decision", "digital-twin", "manipulation", "agent-safety"]
+
+    [[position.chapter.question]]
+    num = "14.6.5"
+    title = "该题目旨在考察候选人对可解释AI（XAI）在机器人伦理决策中的核心作"
+    slug = "2026-12-08-embodied-14-6-5"
+    tags = ["vla-efficient", "sensors", "mm-fusion", "edge-infer", "quant", "distill"]
+
+  [[position.chapter]]
+  name = "自我维护与修复"
+  count = 30
+
+    [[position.chapter.question]]
+    num = "15.1.1"
+    title = "该题目要求候选人设计一个多模态伦理评估系统架构，核心目标是实时监测工"
+    slug = "2026-12-08-embodied-15-1-1"
+    tags = ["robust-ctrl", "ro-dyn", "pointcloud", "sensors", "cv-feature", "edge-infer"]
+
+    [[position.chapter.question]]
+    num = "15.1.2"
+    title = "该题目旨在考察候选人对机器人自我诊断系统中传感器数据重要性的理解。题"
+    slug = "2026-12-08-embodied-15-1-2"
+    tags = ["robust-ctrl", "pointcloud", "sensors", "mm-fusion", "cv-feature", "edge-infer"]
+
+    [[position.chapter.question]]
+    num = "15.1.3"
+    title = "本题考察候选人对机器人自我诊断中传感器噪声和不确定性问题的处理能力。"
+    slug = "2026-12-08-embodied-15-1-3"
+    tags = ["vla-efficient", "vla-rl", "robust-ctrl", "pointcloud", "sensors", "mm-fusion"]
+
+    [[position.chapter.question]]
+    num = "15.1.4"
+    title = "该题目旨在考察候选人对机器人自我诊断算法框架的设计能力，重点关注其对"
+    slug = "2026-12-08-embodied-15-1-4"
+    tags = ["sensors", "cv-feature", "edge-infer", "quant", "meta-learn", "decision"]
+
+    [[position.chapter.question]]
+    num = "15.1.5"
+    title = "该题目旨在考察候选人对机器人自我诊断这一核心概念的底层逻辑理解，重点"
+    slug = "2026-12-08-embodied-15-1-5"
+    tags = ["robust-ctrl", "sensors", "mm-fusion", "edge-infer", "decision", "hier-policy"]
+
+    [[position.chapter.question]]
+    num = "15.2.1"
+    title = "该题目旨在考察候选人对机器人自我诊断技术的深入理解，尤其是与传统人工"
+    slug = "2026-12-08-embodied-15-2-1"
+    tags = ["robust-ctrl", "kinematics", "pointcloud", "sensors", "mm-fusion", "cv-feature"]
+
+    [[position.chapter.question]]
+    num = "15.2.2"
+    title = "该题目考察候选人在机器人自我维护与修复场景下，对传感器数据异常处理的"
+    slug = "2026-12-08-embodied-15-2-2"
+    tags = ["motion-control", "pointcloud", "sensors", "mm-fusion", "cv-feature", "edge-infer"]
+
+    [[position.chapter.question]]
+    num = "15.2.3"
+    title = "该题目旨在考察候选人对机器人自我维护系统中传感器技术的实际应用能力。"
+    slug = "2026-12-08-embodied-15-2-3"
+    tags = ["ro-control", "sensors", "cv-feature", "edge-infer", "quant", "hier-policy"]
+
+    [[position.chapter.question]]
+    num = "15.2.4"
+    title = "该题目考察候选人在资源受限的嵌入式设备环境下，如何平衡传感器数据完整"
+    slug = "2026-12-08-embodied-15-2-4"
+    tags = ["vla-efficient", "ro-control", "robust-ctrl", "pointcloud", "sensors", "mm-fusion"]
+
+    [[position.chapter.question]]
+    num = "15.2.5"
+    title = "该题目考察候选人在具身智能场景下，如何利用多传感器数据融合技术解决机"
+    slug = "2026-12-08-embodied-15-2-5"
+    tags = ["vla-efficient", "pointcloud", "sensors", "mm-fusion", "cv-feature", "edge-infer"]
+
+    [[position.chapter.question]]
+    num = "15.3.1"
+    title = "该题目考察候选人在具身智能场景下解决实际工程问题的能力，聚焦传感器数"
+    slug = "2026-12-08-embodied-15-3-1"
+    tags = ["robust-ctrl", "ro-dyn", "sensors", "mm-fusion", "cv-feature", "edge-infer"]
+
+    [[position.chapter.question]]
+    num = "15.3.2"
+    title = "本题考察候选人对孤立森林（Isolation Forest）算法的核"
+    slug = "2026-12-08-embodied-15-3-2"
+    tags = ["vla-efficient", "robust-ctrl", "sensors", "cv-feature", "quant", "distill"]
+
+    [[position.chapter.question]]
+    num = "15.3.3"
+    title = "本题考察候选人在多模态传感器数据异常检测场景下的系统设计能力和算法选"
+    slug = "2026-12-08-embodied-15-3-3"
+    tags = ["vla-efficient", "vla-rl", "robust-ctrl", "sensors", "mm-fusion", "edge-infer"]
+
+    [[position.chapter.question]]
+    num = "15.3.4"
+    title = "该题目考察候选人在具身智能场景下，如何将LSTM（长短期记忆网络）应"
+    slug = "2026-12-08-embodied-15-3-4"
+    tags = ["vla-efficient", "ro-dyn", "sensors", "edge-infer", "quant", "meta-learn"]
+
+    [[position.chapter.question]]
+    num = "15.3.5"
+    title = "该题目考察候选人对异常检测算法在机器人自我诊断场景中的应用能力，重点"
+    slug = "2026-12-08-embodied-15-3-5"
+    tags = ["vla-efficient", "robust-ctrl", "path-planning", "sensors", "mm-fusion", "cv-feature"]
+
+    [[position.chapter.question]]
+    num = "15.4.1"
+    title = "该题目考察候选人在资源受限的嵌入式平台上部署异常检测模型时的工程优化"
+    slug = "2026-12-08-embodied-15-4-1"
+    tags = ["vla-efficient", "sensors", "mm-fusion", "cv-feature", "edge-infer", "quant"]
+
+    [[position.chapter.question]]
+    num = "15.4.2"
+    title = "该题目旨在考察候选人对故障预测与健康管理（PHM）在机器人自主维护场"
+    slug = "2026-12-08-embodied-15-4-2"
+    tags = ["robust-ctrl", "pointcloud", "sensors", "cv-feature", "edge-infer", "digital-twin"]
+
+    [[position.chapter.question]]
+    num = "15.4.3"
+    title = "该题目考察候选人在故障预测与健康管理（PHM）场景下的实际问题解决能"
+    slug = "2026-12-08-embodied-15-4-3"
+    tags = ["vla-efficient", "path-planning", "pointcloud", "sensors", "cv-feature", "edge-infer"]
+
+    [[position.chapter.question]]
+    num = "15.4.4"
+    title = "该题目考察候选人在资源受限的嵌入式设备上部署深度学习模型的工程能力，"
+    slug = "2026-12-08-embodied-15-4-4"
+    tags = ["vla-efficient", "vla-rl", "ro-dyn", "sensors", "edge-infer", "quant"]
+
+    [[position.chapter.question]]
+    num = "15.4.5"
+    title = "本题考察候选人在极端环境下对故障预测与健康管理（PHM）系统的算法设"
+    slug = "2026-12-08-embodied-15-4-5"
+    tags = ["sensors", "mm-fusion", "cv-feature", "edge-infer", "quant", "fault-recovery"]
+
+    [[position.chapter.question]]
+    num = "15.5.1"
+    title = "本题考察候选人在故障预测与健康管理（PHM）场景下的特征工程能力，聚"
+    slug = "2026-12-08-embodied-15-5-1"
+    tags = ["vla-rl", "rl-ppo", "dqn", "rl-robot", "sensors", "mm-fusion"]
+
+    [[position.chapter.question]]
+    num = "15.5.2"
+    title = "该题目旨在考察候选人对机器人自我修复算法的基础概念理解以及方法论的掌"
+    slug = "2026-12-08-embodied-15-5-2"
+    tags = ["vla-rl", "ro-control", "robust-ctrl", "sensors", "meta-learn", "decision"]
+
+    [[position.chapter.question]]
+    num = "15.5.3"
+    title = "该题目考察候选人在具身智能系统的自我修复场景下，如何设计一个分层修复"
+    slug = "2026-12-08-embodied-15-5-3"
+    tags = ["vla-rl", "dqn", "rl-robot", "robust-ctrl", "quant", "decision"]
+
+    [[position.chapter.question]]
+    num = "15.5.4"
+    title = "该题目考察候选人在多模块协同的自我修复系统设计中的系统架构能力和冲突"
+    slug = "2026-12-08-embodied-15-5-4"
+    tags = ["vla-rl", "rl-ppo", "rl-robot", "ro-control", "sensors", "edge-infer"]
+
+    [[position.chapter.question]]
+    num = "15.5.5"
+    title = "该题目考察候选人如何将强化学习框架应用于机器人自我修复场景，重点关注"
+    slug = "2026-12-08-embodied-15-5-5"
+    tags = ["vla-rl", "rl-robot", "motion-control", "robust-ctrl", "pointcloud", "sensors"]
+
+    [[position.chapter.question]]
+    num = "15.6.1"
+    title = "该题目考察候选人在基于规则的自我修复算法设计中的逻辑严谨性和工程化思"
+    slug = "2026-12-08-embodied-15-6-1"
+    tags = ["vla-rl", "kinematics", "ro-dyn", "sensors", "cv-feature", "meta-learn"]
+
+    [[position.chapter.question]]
+    num = "15.6.2"
+    title = "本题考察候选人在具身智能场景下，如何利用迁移学习解决机器人自我维护与"
+    slug = "2026-12-08-embodied-15-6-2"
+    tags = ["vla-efficient", "vla-rl", "rl-robot", "ro-dyn", "sensors", "proprio-fusion"]
+
+    [[position.chapter.question]]
+    num = "15.6.3"
+    title = "本题旨在考察候选人对具身智能在机器人自我维护与修复领域的核心思想的理"
+    slug = "2026-12-08-embodied-15-6-3"
+    tags = ["vla-rl", "sensors", "proprio-fusion", "distill", "il", "meta-learn"]
+
+    [[position.chapter.question]]
+    num = "15.6.4"
+    title = "本题考察候选人在多智能体协作环境下，如何设计通信机制以实现维护经验共"
+    slug = "2026-12-08-embodied-15-6-4"
+    tags = ["vla-rl", "motion-control", "sensors", "mm-fusion", "cv-feature", "distill"]
+
+    [[position.chapter.question]]
+    num = "15.6.5"
+    title = "本题考察候选人对具身智能系统中传感器数据融合与故障诊断技术的掌握程度"
+    slug = "2026-12-08-embodied-15-6-5"
+    tags = ["vla-rl", "rl-robot", "sensors", "meta-learn", "memory", "marl"]
+
+  [[position.chapter]]
+  name = "基础环境感知"
+  count = 25
+
+    [[position.chapter.question]]
+    num = "2.1.1"
+    title = "本题旨在考察候选人对多机器人协同控制中任务分配算法的理解与应用能力。"
+    slug = "2026-12-08-embodied-2-1-1"
+    tags = ["vla-efficient", "motion-control", "robust-ctrl", "pointcloud", "sensors", "mm-fusion"]
+
+    [[position.chapter.question]]
+    num = "2.1.2"
+    title = "该题目考察候选人对传统视觉算法在具身智能场景下的适应性改进能力。核心"
+    slug = "2026-12-08-embodied-2-1-2"
+    tags = ["ro-control", "slam", "pointcloud", "sensors", "mm-fusion", "cv-feature"]
+
+    [[position.chapter.question]]
+    num = "2.1.3"
+    title = "该题目旨在考察候选人对图像处理基础操作的理解深度，尤其是滤波技术的分"
+    slug = "2026-12-08-embodied-2-1-3"
+    tags = ["robust-ctrl", "pointcloud", "sensors", "mm-fusion", "cv-feature", "edge-infer"]
+
+    [[position.chapter.question]]
+    num = "2.1.4"
+    title = "该题目考察候选人在动态光照环境下如何设计鲁棒的计算机视觉算法，核心挑"
+    slug = "2026-12-08-embodied-2-1-4"
+    tags = ["robust-ctrl", "sensors", "mm-fusion", "cv-det", "cv-feature", "quant"]
+
+    [[position.chapter.question]]
+    num = "2.1.5"
+    title = "本题考察候选人对传统计算机视觉算法在机器人环境感知中的实际应用能力。"
+    slug = "2026-12-08-embodied-2-1-5"
+    tags = ["vla-efficient", "robust-ctrl", "ro-dyn", "pointcloud", "sensors", "mm-fusion"]
+
+    [[position.chapter.question]]
+    num = "2.2.1"
+    title = "该题目旨在考察候选人对SIFT（Scale-Invariant Fe"
+    slug = "2026-12-08-embodied-2-2-1"
+    tags = ["vla-efficient", "path-planning", "cv-det", "cv-feature", "edge-infer", "quant"]
+
+    [[position.chapter.question]]
+    num = "2.2.2"
+    title = "本题考察候选人对深度学习模型部署优化的实战能力，尤其是针对嵌入式设备"
+    slug = "2026-12-08-embodied-2-2-2"
+    tags = ["vla-efficient", "cv-det", "edge-infer", "transformer"]
+
+    [[position.chapter.question]]
+    num = "2.2.3"
+    title = "本题旨在考察候选人对Faster R-CNN和SSD两种主流物体检测"
+    slug = "2026-12-08-embodied-2-2-3"
+    tags = ["vla-efficient", "path-planning", "sensors", "mm-fusion", "cv-det", "edge-infer"]
+
+    [[position.chapter.question]]
+    num = "2.2.4"
+    title = "该题目旨在考察候选人对YOLO算法的核心思想及其在物体检测中优势的理"
+    slug = "2026-12-08-embodied-2-2-4"
+    tags = ["vla-efficient", "vla-rl", "motion-control", "path-planning", "sensors", "mm-fusion"]
+
+    [[position.chapter.question]]
+    num = "2.2.5"
+    title = "本题旨在考察候选人对物体检测算法在具身智能场景下的实际应用能力。题目"
+    slug = "2026-12-08-embodied-2-2-5"
+    tags = ["sensors", "mm-fusion", "cv-det", "edge-infer", "quant", "rt-loop"]
+
+    [[position.chapter.question]]
+    num = "2.3.1"
+    title = "该题目考察候选人在小目标检测这一实际场景中的问题解决能力。小目标检测"
+    slug = "2026-12-08-embodied-2-3-1"
+    tags = ["robust-ctrl", "path-planning", "pointcloud", "sensors", "mm-fusion", "cv-det"]
+
+    [[position.chapter.question]]
+    num = "2.3.2"
+    title = "该题目旨在考察候选人对多传感器融合技术在实际工程应用中的综合能力。题"
+    slug = "2026-12-08-embodied-2-3-2"
+    tags = ["robust-ctrl", "pointcloud", "sensors", "mm-fusion", "cv-det", "cv-feature"]
+
+    [[position.chapter.question]]
+    num = "2.3.3"
+    title = "该题目考察候选人在多传感器融合场景下处理数据不一致或冲突的实战能力。"
+    slug = "2026-12-08-embodied-2-3-3"
+    tags = ["slam", "pointcloud", "sensors", "mm-fusion", "cv-det", "cv-feature"]
+
+    [[position.chapter.question]]
+    num = "2.3.4"
+    title = "本题考察候选人对多传感器融合技术中传感器标定核心概念的理解和实践经验"
+    slug = "2026-12-08-embodied-2-3-4"
+    tags = ["robust-ctrl", "slam", "pointcloud", "sensors", "mm-fusion", "cv-feature"]
+
+    [[position.chapter.question]]
+    num = "2.3.5"
+    title = "本题旨在评估候选人对多传感器融合技术中两类核心滤波算法（卡尔曼滤波和"
+    slug = "2026-12-08-embodied-2-3-5"
+    tags = ["vla-rl", "robust-ctrl", "ro-dyn", "slam", "pointcloud", "sensors"]
+
+    [[position.chapter.question]]
+    num = "2.4.1"
+    title = "本题聚焦于多传感器数据融合中的数据同步问题，旨在考察候选人对于传感器"
+    slug = "2026-12-08-embodied-2-4-1"
+    tags = ["vla-rl", "sac", "robust-ctrl", "ro-dyn", "slam", "sensors"]
+
+    [[position.chapter.question]]
+    num = "2.4.2"
+    title = "本题旨在考察候选人对ORB-SLAM这一主流SLAM算法的核心模块—"
+    slug = "2026-12-08-embodied-2-4-2"
+    tags = ["robust-ctrl", "ro-dyn", "slam", "pointcloud", "sensors", "mm-fusion"]
+
+    [[position.chapter.question]]
+    num = "2.4.3"
+    title = "本题考察候选人对多传感器融合SLAM技术的理解，特别是LIO-SAM"
+    slug = "2026-12-08-embodied-2-4-3"
+    tags = ["robust-ctrl", "ro-dyn", "path-planning", "slam", "pointcloud", "sensors"]
+
+    [[position.chapter.question]]
+    num = "2.4.4"
+    title = "该题目考察候选人对点云处理中滤波方法的掌握程度及其实际应用能力。点云"
+    slug = "2026-12-08-embodied-2-4-4"
+    tags = ["robust-ctrl", "path-planning", "slam", "pointcloud", "sensors", "mm-fusion"]
+
+    [[position.chapter.question]]
+    num = "2.4.5"
+    title = "该题候选人对大尺度场景SLAM系统设计的综合能力，要求从传感器选型、"
+    slug = "2026-12-08-embodied-2-4-5"
+    tags = ["vla", "vla-efficient", "robust-ctrl", "kinematics", "ro-dyn", "slam"]
+
+    [[position.chapter.question]]
+    num = "2.5.1"
+    title = "本题旨在考察候选人对SLAM技术的核心概念及其在机器人环境感知中实际"
+    slug = "2026-12-08-embodied-2-5-1"
+    tags = ["vla-efficient", "robust-ctrl", "path-planning", "slam", "sensors", "cv-det"]
+
+    [[position.chapter.question]]
+    num = "2.5.2"
+    title = "该题目旨在考察候选人在算法实时性优化方面的实际经验，重点关注模型压缩"
+    slug = "2026-12-08-embodied-2-5-2"
+    tags = ["vla-efficient", "path-planning", "sensors", "cv-det", "edge-infer", "quant"]
+
+    [[position.chapter.question]]
+    num = "2.5.3"
+    title = "该题目考察候选人在边缘计算场景下对算法性能权衡的实践能力。核心矛盾在"
+    slug = "2026-12-08-embodied-2-5-3"
+    tags = ["vla-efficient", "robust-ctrl", "path-planning", "sensors", "mm-fusion", "cv-det"]
+
+    [[position.chapter.question]]
+    num = "2.5.4"
+    title = "该题目考察候选人在资源受限环境下平衡算法精度与实时性的工程能力。核心"
+    slug = "2026-12-08-embodied-2-5-4"
+    tags = ["vla-efficient", "ro-control", "path-planning", "edge-infer", "quant", "prune"]
+
+    [[position.chapter.question]]
+    num = "2.5.5"
+    title = "该题目考察候选人在边缘计算场景下对硬件加速方案的综合评估能力。核心在"
+    slug = "2026-12-08-embodied-2-5-5"
+    tags = ["vla-efficient", "path-planning", "slam", "pointcloud", "sensors", "mm-fusion"]
+
+  [[position.chapter]]
+  name = "多模态传感器融合"
+  count = 30
+
+    [[position.chapter.question]]
+    num = "3.1.1"
+    title = "该题目旨在考察候选人对模型轻量化技术的核心理解，尤其是剪枝（Prun"
+    slug = "2026-12-08-embodied-3-1-1"
+    tags = ["vla-efficient", "robust-ctrl", "pointcloud", "sensors", "mm-fusion", "cv-feature"]
+
+    [[position.chapter.question]]
+    num = "3.1.2"
+    title = "本题旨在考察候选人对激光雷达点云数据和摄像头图像数据两类主流传感器数"
+    slug = "2026-12-08-embodied-3-1-2"
+    tags = ["robust-ctrl", "ro-dyn", "slam", "pointcloud", "sensors", "mm-fusion"]
+
+    [[position.chapter.question]]
+    num = "3.1.3"
+    title = "该题目考察候选人在动态环境下如何利用多模态传感器融合技术解决机器人定"
+    slug = "2026-12-08-embodied-3-1-3"
+    tags = ["robust-ctrl", "kinematics", "ro-dyn", "path-planning", "slam", "pointcloud"]
+
+    [[position.chapter.question]]
+    num = "3.1.4"
+    title = "本题旨在考察候选人对多模态传感器基础的理解程度，重点关注摄像头、激光"
+    slug = "2026-12-08-embodied-3-1-4"
+    tags = ["ro-dyn", "pointcloud", "sensors", "mm-fusion", "cv-feature", "edge-infer"]
+
+    [[position.chapter.question]]
+    num = "3.1.5"
+    title = "本题考察候选人对多模态传感器融合中时间同步问题的解决能力。时间同步是"
+    slug = "2026-12-08-embodied-3-1-5"
+    tags = ["robust-ctrl", "ro-dyn", "slam", "pointcloud", "sensors", "mm-fusion"]
+
+    [[position.chapter.question]]
+    num = "3.2.1"
+    title = "本题考察候选人在极端环境下的传感器融合设计能力，核心是动态权重分配和"
+    slug = "2026-12-08-embodied-3-2-1"
+    tags = ["robust-ctrl", "slam", "pointcloud", "sensors", "mm-fusion", "cv-feature"]
+
+    [[position.chapter.question]]
+    num = "3.2.2"
+    title = "该题目考察候选人对多模态传感器融合中时间同步问题的解决能力。时间戳不"
+    slug = "2026-12-08-embodied-3-2-2"
+    tags = ["vla-efficient", "vla-rl", "sac", "robust-ctrl", "pointcloud", "sensors"]
+
+    [[position.chapter.question]]
+    num = "3.2.3"
+    title = "该题目考察候选人在动态环境下解决多传感器标定和时间同步问题的能力。核"
+    slug = "2026-12-08-embodied-3-2-3"
+    tags = ["slam", "sensors", "mm-fusion"]
+
+    [[position.chapter.question]]
+    num = "3.2.4"
+    title = "本题考察候选人对相机内参标定这一基础但关键技术的理解程度。作为多模态"
+    slug = "2026-12-08-embodied-3-2-4"
+    tags = ["motion-control", "slam", "pointcloud", "sensors", "mm-fusion", "cv-feature"]
+
+    [[position.chapter.question]]
+    num = "3.2.5"
+    title = "该题目考察候选人对多模态传感器融合中外参标定这一核心技术的实践能力。"
+    slug = "2026-12-08-embodied-3-2-5"
+    tags = ["motion-control", "ro-control", "slam", "pointcloud", "sensors", "mm-fusion"]
+
+    [[position.chapter.question]]
+    num = "3.3.1"
+    title = "本题考察候选人对多传感器系统中时间同步核心技术的理解深度，要求能对比"
+    slug = "2026-12-08-embodied-3-3-1"
+    tags = ["motion-control", "robust-ctrl", "slam", "pointcloud", "sensors", "mm-fusion"]
+
+    [[position.chapter.question]]
+    num = "3.3.2"
+    title = "该题目旨在考察候选人对卡尔曼滤波这一经典传感器融合算法的核心原理及其"
+    slug = "2026-12-08-embodied-3-3-2"
+    tags = ["robust-ctrl", "kinematics", "ro-kin", "ro-dyn", "slam", "pointcloud"]
+
+    [[position.chapter.question]]
+    num = "3.3.3"
+    title = "本题旨在考察候选人对非线性系统状态估计中两种经典方法（EKF和UKF"
+    slug = "2026-12-08-embodied-3-3-3"
+    tags = ["kinematics", "ro-dyn", "pointcloud", "sensors", "mm-fusion", "cv-feature"]
+
+    [[position.chapter.question]]
+    num = "3.3.4"
+    title = "本题考察候选人对传感器时间同步问题的实际解决能力，以及在卡尔曼滤波框"
+    slug = "2026-12-08-embodied-3-3-4"
+    tags = ["vla-rl", "rl-robot", "robust-ctrl", "ro-dyn", "path-planning", "slam"]
+
+    [[position.chapter.question]]
+    num = "3.3.5"
+    title = "本题考察候选人在非线性强、噪声分布复杂的实际场景中，对传统传感器融合"
+    slug = "2026-12-08-embodied-3-3-5"
+    tags = ["robust-ctrl", "kinematics", "ro-kin", "pointcloud", "sensors", "mm-fusion"]
+
+    [[position.chapter.question]]
+    num = "3.4.1"
+    title = "本题考察候选人对粒子滤波和卡尔曼滤波在多模态传感器融合场景下的差异化"
+    slug = "2026-12-08-embodied-3-4-1"
+    tags = ["robust-ctrl", "slam", "pointcloud", "sensors", "mm-fusion", "cv-feature"]
+
+    [[position.chapter.question]]
+    num = "3.4.2"
+    title = "本题旨在考察候选人对多模态传感器融合中两种经典深度学习方法的理解，即"
+    slug = "2026-12-08-embodied-3-4-2"
+    tags = ["robust-ctrl", "sensors", "mm-fusion", "cv-det", "cv-feature", "edge-infer"]
+
+    [[position.chapter.question]]
+    num = "3.4.3"
+    title = "本题考察候选人在多模态传感器融合场景下，对时间同步问题的实际解决能力"
+    slug = "2026-12-08-embodied-3-4-3"
+    tags = ["robust-ctrl", "pointcloud", "sensors", "mm-fusion", "cv-feature", "quant"]
+
+    [[position.chapter.question]]
+    num = "3.4.4"
+    title = "该题目考察候选人在多模态传感器融合场景下应对数据缺失或质量差的实际问"
+    slug = "2026-12-08-embodied-3-4-4"
+    tags = ["vla-efficient", "robust-ctrl", "path-planning", "pointcloud", "sensors", "mm-fusion"]
+
+    [[position.chapter.question]]
+    num = "3.4.5"
+    title = "该题目考察候选人在动态环境下设计端到端深度学习框架的能力，核心在于多"
+    slug = "2026-12-08-embodied-3-4-5"
+    tags = ["robust-ctrl", "pointcloud", "sensors", "mm-fusion", "cv-det", "decision"]
+
+    [[position.chapter.question]]
+    num = "3.5.1"
+    title = "本题考察候选人对多模态传感器融合中注意力机制的应用能力。题目要求候选"
+    slug = "2026-12-08-embodied-3-5-1"
+    tags = ["vla-efficient", "robust-ctrl", "slam", "pointcloud", "sensors", "mm-fusion"]
+
+    [[position.chapter.question]]
+    num = "3.5.2"
+    title = "该题候选人在多模态传感器融合场景下应对传感器突发失效的工程实践能力。"
+    slug = "2026-12-08-embodied-3-5-2"
+    tags = ["robust-ctrl", "pointcloud", "sensors", "mm-fusion", "cv-feature", "rt-loop"]
+
+    [[position.chapter.question]]
+    num = "3.5.3"
+    title = "本题考察候选人对多模态传感器融合中时间同步问题的理解和解决能力。视觉"
+    slug = "2026-12-08-embodied-3-5-3"
+    tags = ["robust-ctrl", "slam", "pointcloud", "sensors", "mm-fusion", "cv-feature"]
+
+    [[position.chapter.question]]
+    num = "3.5.4"
+    title = "该题目考察候选人在动态环境下设计多模态传感器融合算法的能力，重点解决"
+    slug = "2026-12-08-embodied-3-5-4"
+    tags = ["vla-efficient", "pointcloud", "sensors", "mm-fusion", "cv-feature", "cv-seg"]
+
+    [[position.chapter.question]]
+    num = "3.5.5"
+    title = "该题目旨在考察候选人对多模态传感器融合算法在实际工程中的优化能力，重"
+    slug = "2026-12-08-embodied-3-5-5"
+    tags = ["vla-efficient", "robust-ctrl", "pointcloud", "sensors", "mm-fusion", "cv-feature"]
+
+    [[position.chapter.question]]
+    num = "3.6.1"
+    title = "该题目旨在考察候选人对多模态传感器数据异构性问题的实际处理经验。重点"
+    slug = "2026-12-08-embodied-3-6-1"
+    tags = ["vla-efficient", "vla-rl", "rl-robot", "pointcloud", "sensors", "mm-fusion"]
+
+    [[position.chapter.question]]
+    num = "3.6.2"
+    title = "该题目考察候选人对大语言模型（LLM）与多模态融合技术的综合应用能力"
+    slug = "2026-12-08-embodied-3-6-2"
+    tags = ["robust-ctrl", "pointcloud", "sensors", "mm-fusion", "edge-infer", "distill"]
+
+    [[position.chapter.question]]
+    num = "3.6.3"
+    title = "本题考察候选人对Transformer结构在多模态传感器融合任务中的"
+    slug = "2026-12-08-embodied-3-6-3"
+    tags = ["vla-efficient", "robust-ctrl", "path-planning", "sensors", "mm-fusion", "proprio-fusion"]
+
+    [[position.chapter.question]]
+    num = "3.6.4"
+    title = "本题考察候选人对具身智能与传统自动驾驶在多模态传感器融合领域的差异化"
+    slug = "2026-12-08-embodied-3-6-4"
+    tags = ["vla-efficient", "robust-ctrl", "slam", "pointcloud", "sensors", "mm-fusion"]
+
+    [[position.chapter.question]]
+    num = "3.6.5"
+    title = "本题旨在考察候选人对神经辐射场（Ne RF）这一前沿技术的理解深度，"
+    slug = "2026-12-08-embodied-3-6-5"
+    tags = ["vla-rl", "robust-ctrl", "pointcloud", "sensors", "mm-fusion", "cv-feature"]
+
+  [[position.chapter]]
+  name = "基础强化学习应用"
+  count = 30
+
+    [[position.chapter.question]]
+    num = "4.1.1"
+    title = "本题考察候选人对多模态传感器时间异步性问题的理解及解决能力。时间异步"
+    slug = "2026-12-08-embodied-4-1-1"
+    tags = ["vla-rl", "dqn", "rl-robot", "ro-control", "path-planning", "sensors"]
+
+    [[position.chapter.question]]
+    num = "4.1.2"
+    title = "本题考察候选人对强化学习核心机制的理解深度，重点评估两方面能力： 1"
+    slug = "2026-12-08-embodied-4-1-2"
+    tags = ["vla-rl", "dqn", "quant", "decision", "model-rl", "manipulation"]
+
+    [[position.chapter.question]]
+    num = "4.1.3"
+    title = "本题旨在考察候选人对强化学习核心概念的掌握程度，尤其是对价值函数和策"
+    slug = "2026-12-08-embodied-4-1-3"
+    tags = ["vla-rl", "dqn", "rl-robot", "path-planning", "meta-learn", "memory"]
+
+    [[position.chapter.question]]
+    num = "4.1.4"
+    title = "本题考察候选人对强化学习中**探索-利用困境（Exploration"
+    slug = "2026-12-08-embodied-4-1-4"
+    tags = ["vla-rl", "rl-robot", "motion-control", "ro-dyn", "sensors", "edge-infer"]
+
+    [[position.chapter.question]]
+    num = "4.1.5"
+    title = "该题目旨在考察候选人对强化学习在具身智能领域的前沿动态的掌握程度，以"
+    slug = "2026-12-08-embodied-4-1-5"
+    tags = ["vla-rl", "dqn", "rl-robot", "ro-dyn", "ad-trajopt", "sensors"]
+
+    [[position.chapter.question]]
+    num = "4.2.1"
+    title = "该题目旨在考察候选人对 强化学习理论框架核心——马尔可夫决策过程（M"
+    slug = "2026-12-08-embodied-4-2-1"
+    tags = ["vla-rl", "rl-robot", "path-planning", "meta-learn", "decision", "digital-twin"]
+
+    [[position.chapter.question]]
+    num = "4.2.2"
+    title = "该题目要求候选人通过代码实现和理论分析两个维度展示对SARSA算法的"
+    slug = "2026-12-08-embodied-4-2-2"
+    tags = ["vla-rl", "dqn", "rl-robot", "path-planning", "quant", "il"]
+
+    [[position.chapter.question]]
+    num = "4.2.3"
+    title = "该题目考察候选人对经典强化学习算法在实际场景中应用的能力，特别是奖励"
+    slug = "2026-12-08-embodied-4-2-3"
+    tags = ["vla-rl", "dqn", "rl-robot", "path-planning", "edge-infer", "quant"]
+
+    [[position.chapter.question]]
+    num = "4.2.4"
+    title = "该题目考察候选人对Q-Learning算法在实践中的问题分析与优化能"
+    slug = "2026-12-08-embodied-4-2-4"
+    tags = ["vla-rl", "dqn", "rl-robot", "sensors", "memory", "decision"]
+
+    [[position.chapter.question]]
+    num = "4.2.5"
+    title = "本题考察候选人对Q-Learning算法的核心设计能力，重点关注状态"
+    slug = "2026-12-08-embodied-4-2-5"
+    tags = ["vla-rl", "dqn", "rl-robot", "robust-ctrl", "sensors", "il"]
+
+    [[position.chapter.question]]
+    num = "4.3.1"
+    title = "本题旨在考察候选人对Q-Learning和SARSA这两种经典强化学"
+    slug = "2026-12-08-embodied-4-3-1"
+    tags = ["vla-rl", "rl-ppo", "sac", "dqn", "rl-robot", "ro-control"]
+
+    [[position.chapter.question]]
+    num = "4.3.2"
+    title = "该考察 Rercem"
+    slug = "2026-12-08-embodied-4-3-2"
+    tags = ["vla-rl", "rl-ppo", "sac", "dqn", "rl-robot", "robust-ctrl"]
+
+    [[position.chapter.question]]
+    num = "4.3.3"
+    title = "该题目考察候选人对稀疏奖励环境下深度强化学习算法优化的理解。稀疏奖励"
+    slug = "2026-12-08-embodied-4-3-3"
+    tags = ["vla-rl", "sac", "dqn", "rl-robot", "ro-control", "robust-ctrl"]
+
+    [[position.chapter.question]]
+    num = "4.3.4"
+    title = "本题旨在考察候选人对深度强化学习算法在连续动作空间控制任务中的深入理"
+    slug = "2026-12-08-embodied-4-3-4"
+    tags = ["vla-efficient", "vla-rl", "rl-ppo", "sac", "dqn", "path-planning"]
+
+    [[position.chapter.question]]
+    num = "4.3.5"
+    title = "该题目旨在考察候选人对DQN（Deep Q-Network）算法核心"
+    slug = "2026-12-08-embodied-4-3-5"
+    tags = ["vla-rl", "rl-ppo", "dqn", "rl-robot", "motion-control", "ro-control"]
+
+    [[position.chapter.question]]
+    num = "4.4.1"
+    title = "本题考察候选人对PPO（Proximal Policy Optimi"
+    slug = "2026-12-08-embodied-4-4-1"
+    tags = ["vla-rl", "rl-ppo", "rl-robot", "motion-control", "robust-ctrl", "sensors"]
+
+    [[position.chapter.question]]
+    num = "4.4.2"
+    title = "本题考察候选人对模仿学习（Imitation Learning）与强"
+    slug = "2026-12-08-embodied-4-4-2"
+    tags = ["vla-rl", "rl-ppo", "sac", "rl-robot", "motion-control", "ro-control"]
+
+    [[position.chapter.question]]
+    num = "4.4.3"
+    title = "该题目考察候选人在机器人运动控制场景下，如何利用强化学习解决状态空间"
+    slug = "2026-12-08-embodied-4-4-3"
+    tags = ["vla-rl", "rl-robot", "motion-control", "ro-control", "sensors", "proprio-fusion"]
+
+    [[position.chapter.question]]
+    num = "4.4.4"
+    title = "本题旨在考察候选人对强化学习在机器人运动控制中的核心要素的理解程度。"
+    slug = "2026-12-08-embodied-4-4-4"
+    tags = ["vla-rl", "rl-robot", "motion-control", "ro-control", "ro-dyn", "path-planning"]
+
+    [[position.chapter.question]]
+    num = "4.4.5"
+    title = "该题目考察候选人在机器人运动控制场景下，如何通过强化学习的奖励函数设"
+    slug = "2026-12-08-embodied-4-4-5"
+    tags = ["vla-rl", "rl-robot", "motion-control", "ro-control", "ro-dyn", "path-planning"]
+
+    [[position.chapter.question]]
+    num = "4.5.1"
+    title = "该题目考察候选人如何将分层强化学习框架应用于双足机器人上楼梯这一复杂"
+    slug = "2026-12-08-embodied-4-5-1"
+    tags = ["vla-rl", "rl-robot", "motion-control", "path-planning", "sensors", "edge-infer"]
+
+    [[position.chapter.question]]
+    num = "4.5.2"
+    title = "本题考察候选人对好奇心驱动探索这一强化学习探索策略的深入理解，包括其"
+    slug = "2026-12-08-embodied-4-5-2"
+    tags = ["vla-rl", "robust-ctrl", "kinematics", "ro-dyn", "sensors", "quant"]
+
+    [[position.chapter.question]]
+    num = "4.5.3"
+    title = "该题候选人对强化学习训练失败的根因分析能力和优化方案设计能力。场景聚"
+    slug = "2026-12-08-embodied-4-5-3"
+    tags = ["vla-rl", "memory", "manipulation", "mobile-robots"]
+
+    [[position.chapter.question]]
+    num = "4.5.4"
+    title = "本题旨在考察候选人对稀疏奖励问题的解决方案之一——HER（Hinds"
+    slug = "2026-12-08-embodied-4-5-4"
+    tags = ["vla-rl", "rl-robot", "path-planning", "mpc", "memory", "marl"]
+
+    [[position.chapter.question]]
+    num = "4.5.5"
+    title = "该题目旨在考察候选人对强化学习核心挑战之一——探索与利用平衡的理解深"
+    slug = "2026-12-08-embodied-4-5-5"
+    tags = ["vla-rl", "rl-robot", "ro-dyn", "sensors", "meta-learn", "hier-policy"]
+
+    [[position.chapter.question]]
+    num = "4.6.1"
+    title = "本题考察候选人对强化学习中稀疏奖励问题的核心理解及其对训练过程的影响"
+    slug = "2026-12-08-embodied-4-6-1"
+    tags = ["vla-efficient", "vla-rl", "dqn", "rl-robot", "robust-ctrl", "sensors"]
+
+    [[position.chapter.question]]
+    num = "4.6.2"
+    title = "该题目考察候选人在具身智能系统中设计多任务强化学习框架的能力，重点关"
+    slug = "2026-12-08-embodied-4-6-2"
+    tags = ["vla-rl", "dqn", "rl-robot", "memory", "hier-policy", "agent-safety"]
+
+    [[position.chapter.question]]
+    num = "4.6.3"
+    title = "该题目旨在考察候选人对**多任务强化学习（Multi-Task Re"
+    slug = "2026-12-08-embodied-4-6-3"
+    tags = ["vla-rl", "robust-ctrl", "quant", "meta-learn", "sim2real", "agent-safety"]
+
+    [[position.chapter.question]]
+    num = "4.6.4"
+    title = "该题目旨在考察候选人对多任务强化学习算法性能评估的系统性理解。题目要"
+    slug = "2026-12-08-embodied-4-6-4"
+    tags = ["vla-rl", "dqn", "cv-feature", "distill", "meta-learn", "hier-policy"]
+
+    [[position.chapter.question]]
+    num = "4.6.5"
+    title = "本题旨在考察候选人对多任务强化学习（Multi-Task Reinf"
+    slug = "2026-12-08-embodied-4-6-5"
+    tags = ["vla-rl", "dqn", "ro-dyn", "path-planning", "quant", "distill"]
+
+  [[position.chapter]]
+  name = "人机交互设计"
+  count = 30
+
+    [[position.chapter.question]]
+    num = "5.1.1"
+    title = "本题考察候选人对迁移学习在强化学习场景中的应用能力，特别是源任务选择"
+    slug = "2026-12-08-embodied-5-1-1"
+    tags = ["vla-rl", "pointcloud", "cv-feature", "edge-infer", "hier-policy", "asr"]
+
+    [[position.chapter.question]]
+    num = "5.1.2"
+    title = "本题考察候选人在具身智能体交互设计中的权衡能力和工程思维。核心在于理"
+    slug = "2026-12-08-embodied-5-1-2"
+    tags = ["vla-efficient", "ro-dyn", "path-planning", "sensors", "mm-fusion", "cv-det"]
+
+    [[position.chapter.question]]
+    num = "5.1.3"
+    title = "本题旨在考察候选人对手势识别技术在服务机器人场景下的实际应用能力，以"
+    slug = "2026-12-08-embodied-5-1-3"
+    tags = ["robust-ctrl", "pointcloud", "mm-fusion", "cv-feature", "asr", "agent-safety"]
+
+    [[position.chapter.question]]
+    num = "5.1.4"
+    title = "本题考察候选人在语音交互系统设计中解决方言识别和背景噪音干扰两大核心"
+    slug = "2026-12-08-embodied-5-1-4"
+    tags = ["robust-ctrl", "mm-fusion", "cv-feature", "edge-infer", "decision", "asr"]
+
+    [[position.chapter.question]]
+    num = "5.1.5"
+    title = "本题考察候选人对多模态信息融合的理解和实际应用能力。题目聚焦于语音、"
+    slug = "2026-12-08-embodied-5-1-5"
+    tags = ["kinematics", "sensors", "mm-fusion", "asr", "tts", "manipulation"]
+
+    [[position.chapter.question]]
+    num = "5.2.1"
+    title = "该题目旨在考察候选人对人机交互（HCI）核心概念的掌握程度，以及能否"
+    slug = "2026-12-08-embodied-5-2-1"
+    tags = ["vla-efficient", "robust-ctrl", "pointcloud", "mm-fusion", "cv-feature", "edge-infer"]
+
+    [[position.chapter.question]]
+    num = "5.2.2"
+    title = "本题考察候选人在复杂声学环境下对语音识别算法的优化能力。核心在于评估"
+    slug = "2026-12-08-embodied-5-2-2"
+    tags = ["vla-efficient", "robust-ctrl", "mm-fusion", "cv-feature", "edge-infer", "distill"]
+
+    [[position.chapter.question]]
+    num = "5.2.3"
+    title = "本题考察候选人在复杂语音场景下的算法设计能力和前沿技术应用能力。核心"
+    slug = "2026-12-08-embodied-5-2-3"
+    tags = ["robust-ctrl", "pointcloud", "mm-fusion", "cv-feature", "edge-infer", "asr"]
+
+    [[position.chapter.question]]
+    num = "5.2.4"
+    title = "本题考察候选人对MFCC（梅尔频率倒谱系数）特征提取流程的掌握程度，"
+    slug = "2026-12-08-embodied-5-2-4"
+    tags = ["robust-ctrl", "cv-feature", "edge-infer", "distill", "meta-learn", "asr"]
+
+    [[position.chapter.question]]
+    num = "5.2.5"
+    title = "本题旨在考察候选人对传统GMM-HMM模型和端到端语音识别模型的核心"
+    slug = "2026-12-08-embodied-5-2-5"
+    tags = ["robust-ctrl", "mm-fusion", "cv-feature", "asr", "rt-loop", "latency-tuning"]
+
+    [[position.chapter.question]]
+    num = "5.3.1"
+    title = "该题目旨在考察候选人对语音识别系统的基础架构和核心模块的理解程度。题"
+    slug = "2026-12-08-embodied-5-3-1"
+    tags = ["robust-ctrl", "sensors", "cv-seg", "edge-infer", "asr", "agent-safety"]
+
+    [[position.chapter.question]]
+    num = "5.3.2"
+    title = "本题考察候选人在手势识别深度学习模型开发中，对数据预处理流程的设计能"
+    slug = "2026-12-08-embodied-5-3-2"
+    tags = ["vla-efficient", "robust-ctrl", "path-planning", "pointcloud", "sensors", "mm-fusion"]
+
+    [[position.chapter.question]]
+    num = "5.3.3"
+    title = "该题目旨在考察候选人在手势识别算法领域的实际工程经验和问题解决能力。"
+    slug = "2026-12-08-embodied-5-3-3"
+    tags = ["vla-efficient", "ro-dyn", "sensors", "mm-fusion", "edge-infer", "quant"]
+
+    [[position.chapter.question]]
+    num = "5.3.4"
+    title = "该题目考察候选人在复杂多人交互场景下设计手势识别算法的能力，核心挑战"
+    slug = "2026-12-08-embodied-5-3-4"
+    tags = ["vla-efficient", "robust-ctrl", "kinematics", "ro-kin", "ro-dyn", "pointcloud"]
+
+    [[position.chapter.question]]
+    num = "5.3.5"
+    title = "本题旨在考察候选人对手势识别两大主流技术路线的理解深度，要求从技术实"
+    slug = "2026-12-08-embodied-5-3-5"
+    tags = ["vla-efficient", "robust-ctrl", "path-planning", "sensors", "mm-fusion", "cv-det"]
+
+    [[position.chapter.question]]
+    num = "5.4.1"
+    title = "本题候 与识度 并体对边缘计算、轻量化模型等前沿技术的理解"
+    slug = "2026-12-08-embodied-5-4-1"
+    tags = ["vla-efficient", "pointcloud", "sensors", "mm-fusion", "cv-feature", "edge-infer"]
+
+    [[position.chapter.question]]
+    num = "5.4.2"
+    title = "本题考察候选人在多模态交互融合技术场景下的问题解决能力和系统设计思维"
+    slug = "2026-12-08-embodied-5-4-2"
+    tags = ["robust-ctrl", "sensors", "proprio-fusion", "edge-infer", "distill", "decision"]
+
+    [[position.chapter.question]]
+    num = "5.4.3"
+    title = "本题旨在考察候选人对多模态交互融合技术的理解深度和实际工程经验。题目"
+    slug = "2026-12-08-embodied-5-4-3"
+    tags = ["robust-ctrl", "sensors", "decision", "manipulation", "agent-safety", "rt-loop"]
+
+    [[position.chapter.question]]
+    num = "5.4.4"
+    title = "本题旨在考察候选人对多模态交互融合技术的核心理解及其在具身智能领域的"
+    slug = "2026-12-08-embodied-5-4-4"
+    tags = ["vla-rl", "robust-ctrl", "sensors", "mm-fusion", "quant", "decision"]
+
+    [[position.chapter.question]]
+    num = "5.4.5"
+    title = "本题旨在考察候选人对多模态交互系统性能评估的实践经验和理论深度。需要"
+    slug = "2026-12-08-embodied-5-4-5"
+    tags = ["sensors", "mm-fusion", "edge-infer", "quant", "asr", "sentiment"]
+
+    [[position.chapter.question]]
+    num = "5.5.1"
+    title = "该题目考察候选人在多模态交互系统中解决时间同步问题的能力。时间同步是"
+    slug = "2026-12-08-embodied-5-5-1"
+    tags = ["vla-efficient", "ro-control", "robust-ctrl", "sensors", "mm-fusion", "edge-infer"]
+
+    [[position.chapter.question]]
+    num = "5.5.2"
+    title = "该题目考察候选人在情感计算系统实际部署中遇到性能下降时的问题排查能力"
+    slug = "2026-12-08-embodied-5-5-2"
+    tags = ["robust-ctrl", "sensors", "mm-fusion", "quant", "sentiment", "agent-safety"]
+
+    [[position.chapter.question]]
+    num = "5.5.3"
+    title = "本题旨在考察候选人对情感计算领域的核心技术——情感识别方法的理解程度"
+    slug = "2026-12-08-embodied-5-5-3"
+    tags = ["mm-fusion", "quant", "meta-learn", "hier-policy", "sentiment", "agent-safety"]
+
+    [[position.chapter.question]]
+    num = "5.5.4"
+    title = "该题目考察候选人对情感计算跨文化应用的实践能力。核心在于理解情感表达"
+    slug = "2026-12-08-embodied-5-5-4"
+    tags = ["vla-efficient", "vla-rl", "rl-robot", "mm-fusion", "cv-feature", "quant"]
+
+    [[position.chapter.question]]
+    num = "5.5.5"
+    title = "该题目旨在考察候选人情感计算技术的实际应用能力，以及如何将其与机器人"
+    slug = "2026-12-08-embodied-5-5-5"
+    tags = ["mm-fusion", "quant", "sentiment", "agent-safety", "hri-safety"]
+
+    [[position.chapter.question]]
+    num = "5.6.1"
+    title = "该题目旨在考察候选人对情感计算这一前沿领域的理解深度，以及能否将其与"
+    slug = "2026-12-08-embodied-5-6-1"
+    tags = ["robust-ctrl", "mm-fusion", "quant", "il", "asr", "sentiment"]
+
+    [[position.chapter.question]]
+    num = "5.6.2"
+    title = "具身智能题库题 5.6.2"
+    slug = "2026-12-08-embodied-5-6-2"
+    tags = ["vla-efficient", "slam", "pointcloud", "sensors", "edge-infer", "quant"]
+
+    [[position.chapter.question]]
+    num = "5.6.3"
+    title = "本题旨在考察候选人对增强现实（AR）技术在具身智能领域创新应用的实践"
+    slug = "2026-12-08-embodied-5-6-3"
+    tags = ["vla-efficient", "sensors", "mm-fusion", "edge-infer", "quant", "prune"]
+
+    [[position.chapter.question]]
+    num = "5.6.4"
+    title = "该题目考察候选人对多语种混合语音识别技术的理解及其在具身智能场景中的"
+    slug = "2026-12-08-embodied-5-6-4"
+    tags = ["vla", "vla-rl", "robust-ctrl", "slam", "sensors", "mm-fusion"]
+
+    [[position.chapter.question]]
+    num = "5.6.5"
+    title = "本题旨在考察候选人对具身智能人机交互领域的前沿认知和问题解决能力。题"
+    slug = "2026-12-08-embodied-5-6-5"
+    tags = ["motion-control", "ro-control", "kinematics", "ro-kin", "path-planning", "sensors"]
+
+  [[position.chapter]]
+  name = "高级运动控制"
+  count = 30
+
+    [[position.chapter.question]]
+    num = "6.1.1"
+    title = "本题旨在考察候选人对脑机接口（BCI）技术在具身智能领域的综合性理解"
+    slug = "2026-12-08-embodied-6-1-1"
+    tags = ["motion-control", "kinematics", "ro-kin", "ro-dyn", "il", "manipulation"]
+
+    [[position.chapter.question]]
+    num = "6.1.2"
+    title = "该题目旨在考察候选人对雅可比矩阵这一机器人运动学核心概念的掌握程度，"
+    slug = "2026-12-08-embodied-6-1-2"
+    tags = ["motion-control", "robust-ctrl", "kinematics", "ro-kin", "ro-dyn", "ad-trajopt"]
+
+    [[position.chapter.question]]
+    num = "6.1.3"
+    title = "该题目旨在考察候选人对机器人正运动学的基础概念及其在运动控制中实际应"
+    slug = "2026-12-08-embodied-6-1-3"
+    tags = ["motion-control", "ro-control", "robust-ctrl", "kinematics", "ro-kin", "ro-dyn"]
+
+    [[position.chapter.question]]
+    num = "6.1.4"
+    title = "该题目旨在考察候选人对逆运动学这一机器人运动学核心概念的掌握程度，以"
+    slug = "2026-12-08-embodied-6-1-4"
+    tags = ["vla-rl", "rl-ppo", "motion-control", "ro-control", "kinematics", "ro-kin"]
+
+    [[position.chapter.question]]
+    num = "6.1.5"
+    title = "该题目考察候选人在复杂地形运动控制场景下，如何将机器人运动学基础理论"
+    slug = "2026-12-08-embodied-6-1-5"
+    tags = ["vla-rl", "motion-control", "ro-control", "kinematics", "ro-kin", "ro-dyn"]
+
+    [[position.chapter.question]]
+    num = "6.2.1"
+    title = "本题考察候选人对机器人动态平衡控制的综合理解能力，要求结合运动学模型"
+    slug = "2026-12-08-embodied-6-2-1"
+    tags = ["vla-rl", "motion-control", "robust-ctrl", "kinematics", "ro-dyn", "slam"]
+
+    [[position.chapter.question]]
+    num = "6.2.2"
+    title = "该题目旨在评估候选人对经典控制算法的核心理解能力，特别是PID控制在"
+    slug = "2026-12-08-embodied-6-2-2"
+    tags = ["vla-rl", "rl-robot", "motion-control", "ro-control", "robust-ctrl", "sensors"]
+
+    [[position.chapter.question]]
+    num = "6.2.3"
+    title = "该题目考察候选人对PID控制器参数调整的实际应用能力，重点关注如何根"
+    slug = "2026-12-08-embodied-6-2-3"
+    tags = ["vla-rl", "motion-control", "ro-control", "robust-ctrl", "ro-dyn", "path-planning"]
+
+    [[position.chapter.question]]
+    num = "6.2.4"
+    title = "该题候选人设计一个机器人运动控制系统框架，核心目标是实现动态平衡和复"
+    slug = "2026-12-08-embodied-6-2-4"
+    tags = ["vla-rl", "rl-robot", "motion-control", "ro-control", "robust-ctrl", "ro-dyn"]
+
+    [[position.chapter.question]]
+    num = "6.2.5"
+    title = "本题旨在考察候选人对前馈控制和反馈控制两大经典控制方法的深入理解，以"
+    slug = "2026-12-08-embodied-6-2-5"
+    tags = ["vla-rl", "motion-control", "ro-control", "kinematics", "ro-dyn", "sensors"]
+
+    [[position.chapter.question]]
+    num = "6.3.1"
+    title = "该题目考察候选人对PID控制在动态平衡场景中的局限性的深度理解，以及"
+    slug = "2026-12-08-embodied-6-3-1"
+    tags = ["vla-rl", "motion-control", "ro-control", "slam", "pointcloud", "sensors"]
+
+    [[position.chapter.question]]
+    num = "6.3.2"
+    title = "本题考察候选人在动态平衡控制场景下的实际问题解决能力。核心是评估如何"
+    slug = "2026-12-08-embodied-6-3-2"
+    tags = ["vla-rl", "motion-control", "ro-control", "robust-ctrl", "ro-dyn", "sensors"]
+
+    [[position.chapter.question]]
+    num = "6.3.3"
+    title = "本题旨在考察候选人对动态平衡控制两大主流方法——零力矩点（ZMP）控"
+    slug = "2026-12-08-embodied-6-3-3"
+    tags = ["vla-rl", "motion-control", "ro-control", "robust-ctrl", "ro-dyn", "sensors"]
+
+    [[position.chapter.question]]
+    num = "6.3.4"
+    title = "该题目旨在考察候选人动态平衡控制算法的工程实现能力，尤其是复杂环境下"
+    slug = "2026-12-08-embodied-6-3-4"
+    tags = ["vla-rl", "motion-control", "ro-control", "robust-ctrl", "ro-dyn", "sensors"]
+
+    [[position.chapter.question]]
+    num = "6.3.5"
+    title = "本题旨在考察候选人对倒立摆模型这一经典控制理论模型的掌握程度，以及将"
+    slug = "2026-12-08-embodied-6-3-5"
+    tags = ["vla-rl", "motion-control", "ro-control", "robust-ctrl", "ro-dyn", "path-planning"]
+
+    [[position.chapter.question]]
+    num = "6.4.1"
+    title = "该题目旨在考察候选人对动态平衡控制的核心概念及其在双足机器人运动中的"
+    slug = "2026-12-08-embodied-6-4-1"
+    tags = ["vla-efficient", "vla-rl", "robust-ctrl", "ro-dyn", "path-planning", "slam"]
+
+    [[position.chapter.question]]
+    num = "6.4.2"
+    title = "该题目考察候选人对动态环境避障算法的综合应用能力，重点测试以下方面："
+    slug = "2026-12-08-embodied-6-4-2"
+    tags = ["vla-efficient", "motion-control", "robust-ctrl", "path-planning", "slam", "pointcloud"]
+
+    [[position.chapter.question]]
+    num = "6.4.3"
+    title = "该题目旨在考察候选人对SLAM（Simultaneous Local"
+    slug = "2026-12-08-embodied-6-4-3"
+    tags = ["vla-rl", "robust-ctrl", "ro-dyn", "path-planning", "slam", "sensors"]
+
+    [[position.chapter.question]]
+    num = "6.4.4"
+    title = "该题目旨在考察候选人对A*算法在复杂地形导航中的实际应用能力及其理论"
+    slug = "2026-12-08-embodied-6-4-4"
+    tags = ["ro-control", "robust-ctrl", "kinematics", "path-planning", "pointcloud", "sensors"]
+
+    [[position.chapter.question]]
+    num = "6.4.5"
+    title = "该题目考察候选人对RRT算法（快速扩展随机树算法）在非结构化环境中应"
+    slug = "2026-12-08-embodied-6-4-5"
+    tags = ["vla-rl", "rl-robot", "motion-control", "robust-ctrl", "ro-dyn", "path-planning"]
+
+    [[position.chapter.question]]
+    num = "6.5.1"
+    title = "该题候选人在复杂地形导航场景下，如何通过多传感器融合技术解决实际问题"
+    slug = "2026-12-08-embodied-6-5-1"
+    tags = ["vla-rl", "rl-robot", "motion-control", "ro-control", "robust-ctrl", "ro-dyn"]
+
+    [[position.chapter.question]]
+    num = "6.5.2"
+    title = "该题候选人对强化学习在真实机器人系统落地的核心痛点的理解，以及解决实"
+    slug = "2026-12-08-embodied-6-5-2"
+    tags = ["vla-rl", "rl-ppo", "dqn", "rl-robot", "motion-control", "ro-dyn"]
+
+    [[position.chapter.question]]
+    num = "6.5.3"
+    title = "本题考察候选人对强化学习在运动控制中的实际应用能力，特别是针对样本效"
+    slug = "2026-12-08-embodied-6-5-3"
+    tags = ["vla-rl", "rl-ppo", "rl-robot", "motion-control", "ro-dyn", "sensors"]
+
+    [[position.chapter.question]]
+    num = "6.5.4"
+    title = "该题目考察候选人对模仿学习（Imitation Learning）在"
+    slug = "2026-12-08-embodied-6-5-4"
+    tags = ["vla-rl", "rl-ppo", "sac", "rl-robot", "motion-control", "ro-control"]
+
+    [[position.chapter.question]]
+    num = "6.5.5"
+    title = "本题考察候选人对强化学习在运动控制中的实际应用能力，特别是奖励函数设"
+    slug = "2026-12-08-embodied-6-5-5"
+    tags = ["vla-rl", "rl-ppo", "sac", "dqn", "rl-robot", "motion-control"]
+
+    [[position.chapter.question]]
+    num = "6.6.1"
+    title = "本题旨在考察候选人对**强化学习（Reinforcement Lea"
+    slug = "2026-12-08-embodied-6-6-1"
+    tags = ["vla-rl", "rl-robot", "motion-control", "ro-control", "path-planning", "pointcloud"]
+
+    [[position.chapter.question]]
+    num = "6.6.2"
+    title = "该题目考察候选人在多模态感知冲突场景下的决策能力和算法设计思维。核心"
+    slug = "2026-12-08-embodied-6-6-2"
+    tags = ["vla-efficient", "vla-rl", "motion-control", "ro-control", "robust-ctrl", "kinematics"]
+
+    [[position.chapter.question]]
+    num = "6.6.3"
+    title = "该题目旨在考察候选人对多模态感知与运动控制融合的实际应用能力，特别是"
+    slug = "2026-12-08-embodied-6-6-3"
+    tags = ["vla-efficient", "vla-rl", "motion-control", "robust-ctrl", "ad-trajopt", "slam"]
+
+    [[position.chapter.question]]
+    num = "6.6.4"
+    title = "该题目考察候选人对多模态感知与运动控制融合的实际应用能力，聚焦于力觉"
+    slug = "2026-12-08-embodied-6-6-4"
+    tags = ["vla-rl", "motion-control", "robust-ctrl", "ro-dyn", "pointcloud", "sensors"]
+
+    [[position.chapter.question]]
+    num = "6.6.5"
+    title = "本题考察候选人对多模态感知与运动控制融合的实际应用能力，特别是视觉信"
+    slug = "2026-12-08-embodied-6-6-5"
+    tags = ["vla-efficient", "vla-rl", "motion-control", "robust-ctrl", "pointcloud", "sensors"]
+
+  [[position.chapter]]
+  name = "高级环境感知"
+  count = 30
+
+    [[position.chapter.question]]
+    num = "7.1.1"
+    title = "该题目考察候选人在动态非结构化环境下，如何利用端到端深度学习框架将多"
+    slug = "2026-12-08-embodied-7-1-1"
+    tags = ["motion-control", "ro-control", "robust-ctrl", "path-planning", "slam", "pointcloud"]
+
+    [[position.chapter.question]]
+    num = "7.1.2"
+    title = "本题旨在考察候选人对SIFT（Scale-Invariant Fea"
+    slug = "2026-12-08-embodied-7-1-2"
+    tags = ["slam", "pointcloud", "sensors", "mm-fusion", "cv-det", "cv-feature"]
+
+    [[position.chapter.question]]
+    num = "7.1.3"
+    title = "该题目旨在考察候选人对图像卷积操作这一计算机视觉核心概念的理解程度，"
+    slug = "2026-12-08-embodied-7-1-3"
+    tags = ["vla-efficient", "path-planning", "pointcloud", "sensors", "cv-det", "cv-seg"]
+
+    [[position.chapter.question]]
+    num = "7.1.4"
+    title = "本题旨在考察候选人对传统目标检测算法与基于Transformer的目"
+    slug = "2026-12-08-embodied-7-1-4"
+    tags = ["robust-ctrl", "path-planning", "slam", "pointcloud", "sensors", "mm-fusion"]
+
+    [[position.chapter.question]]
+    num = "7.1.5"
+    title = "本题考察候选人在机器人导航场景下，如何综合利用语义分割和3D重建技术"
+    slug = "2026-12-08-embodied-7-1-5"
+    tags = ["vla-rl", "robust-ctrl", "path-planning", "pointcloud", "sensors", "mm-fusion"]
+
+    [[position.chapter.question]]
+    num = "7.2.1"
+    title = "该题候选人在复杂光照条件下设计鲁棒视觉感知系统的能力，核心在于解决光"
+    slug = "2026-12-08-embodied-7-2-1"
+    tags = ["vla-rl", "rl-ppo", "dqn", "robust-ctrl", "proprio-fusion", "cv-seg"]
+
+    [[position.chapter.question]]
+    num = "7.2.2"
+    title = "本题考察候选人对具身智能中多模态算法融合的能力，核心是视觉感知与强化"
+    slug = "2026-12-08-embodied-7-2-2"
+    tags = ["vla-efficient", "vla-rl", "mm-fusion", "cv-feature", "cv-seg", "edge-infer"]
+
+    [[position.chapter.question]]
+    num = "7.2.3"
+    title = "该题目旨在考察候选人对卷积神经网络（CNN）在图像语义分割任务中的核"
+    slug = "2026-12-08-embodied-7-2-3"
+    tags = ["vla-efficient", "robust-ctrl", "path-planning", "sensors", "mm-fusion", "cv-feature"]
+
+    [[position.chapter.question]]
+    num = "7.2.4"
+    title = "该题察 决光化和 整的解决方案，体现对算法鲁棒性、实时性和自适应性的"
+    slug = "2026-12-08-embodied-7-2-4"
+    tags = ["robust-ctrl", "pointcloud", "sensors", "mm-fusion", "cv-feature", "cv-seg"]
+
+    [[position.chapter.question]]
+    num = "7.2.5"
+    title = "该题目考察候选人在3D环境重建任务中，如何将深度学习技术应用于从2D"
+    slug = "2026-12-08-embodied-7-2-5"
+    tags = ["vla-efficient", "robust-ctrl", "sensors", "cv-det", "cv-feature", "cv-seg"]
+
+    [[position.chapter.question]]
+    num = "7.3.1"
+    title = "本题旨在考察候选人对实例分割领域两种主流模型（U-Net和Mask "
+    slug = "2026-12-08-embodied-7-3-1"
+    tags = ["vla-efficient", "robust-ctrl", "ro-dyn", "path-planning", "slam", "pointcloud"]
+
+    [[position.chapter.question]]
+    num = "7.3.2"
+    title = "该题目考察候选人在大规模室内环境三维语义重建任务中的系统性设计能力。"
+    slug = "2026-12-08-embodied-7-3-2"
+    tags = ["robust-ctrl", "slam", "pointcloud", "sensors", "mm-fusion", "cv-det"]
+
+    [[position.chapter.question]]
+    num = "7.3.3"
+    title = "该题目考察候选人对立体视觉核心技术的理解，重点测试以下能力： 1. "
+    slug = "2026-12-08-embodied-7-3-3"
+    tags = ["vla-efficient", "vla-rl", "sac", "slam", "pointcloud", "sensors"]
+
+    [[position.chapter.question]]
+    num = "7.3.4"
+    title = "本题考察候选人对SLAM（Simultaneous Localiza"
+    slug = "2026-12-08-embodied-7-3-4"
+    tags = ["vla-efficient", "robust-ctrl", "slam", "pointcloud", "sensors", "mm-fusion"]
+
+    [[position.chapter.question]]
+    num = "7.3.5"
+    title = "本题旨在考察候选人对3D重建技术的深入理解，特别是对不同传感器方案的"
+    slug = "2026-12-08-embodied-7-3-5"
+    tags = ["vla-efficient", "vla-rl", "sac", "robust-ctrl", "path-planning", "slam"]
+
+    [[position.chapter.question]]
+    num = "7.4.1"
+    title = "本题旨在考察候选人对点云数据的核心特性及其在机器人环境感知中应用方法"
+    slug = "2026-12-08-embodied-7-4-1"
+    tags = ["vla-rl", "robust-ctrl", "pointcloud", "sensors", "mm-fusion", "cv-feature"]
+
+    [[position.chapter.question]]
+    num = "7.4.2"
+    title = "该题目旨在考察候选人在多传感器融合领域的实际工程能力，重点评估以下方"
+    slug = "2026-12-08-embodied-7-4-2"
+    tags = ["robust-ctrl", "kinematics", "pointcloud", "sensors", "mm-fusion", "cv-feature"]
+
+    [[position.chapter.question]]
+    num = "7.4.3"
+    title = "该题目旨在考察候选人对多传感器融合算法的实际应用能力，特别是在面对噪"
+    slug = "2026-12-08-embodied-7-4-3"
+    tags = ["robust-ctrl", "slam", "pointcloud", "sensors", "mm-fusion", "cv-feature"]
+
+    [[position.chapter.question]]
+    num = "7.4.4"
+    title = "该题目旨在考察候选人对卡尔曼滤波在多传感器融合中的核心作用的理解，尤"
+    slug = "2026-12-08-embodied-7-4-4"
+    tags = ["robust-ctrl", "pointcloud", "sensors", "mm-fusion", "cv-feature", "latency-tuning"]
+
+    [[position.chapter.question]]
+    num = "7.4.5"
+    title = "本题考察候选人对多传感器融合中时间同步问题的理解与实践能力。激光雷达"
+    slug = "2026-12-08-embodied-7-4-5"
+    tags = ["vla-efficient", "robust-ctrl", "pointcloud", "sensors", "mm-fusion", "edge-infer"]
+
+    [[position.chapter.question]]
+    num = "7.5.1"
+    title = "本题旨在考察候选人对多传感器融合技术的理解，特别是激光雷达和摄像头这"
+    slug = "2026-12-08-embodied-7-5-1"
+    tags = ["vla-efficient", "path-planning", "sensors", "mm-fusion", "edge-infer", "quant"]
+
+    [[position.chapter.question]]
+    num = "7.5.2"
+    title = "该题目考察候选人在边缘计算场景下对实时感知算法的工程优化能力。核心矛"
+    slug = "2026-12-08-embodied-7-5-2"
+    tags = ["vla-efficient", "ro-control", "path-planning", "slam", "cv-seg", "edge-infer"]
+
+    [[position.chapter.question]]
+    num = "7.5.3"
+    title = "该题目旨在考察候选人在实时感知算法优化领域的实际工程能力，尤其是如何"
+    slug = "2026-12-08-embodied-7-5-3"
+    tags = ["vla-efficient", "robust-ctrl", "path-planning", "mm-fusion", "cv-seg", "quant"]
+
+    [[position.chapter.question]]
+    num = "7.5.4"
+    title = "该题目考察候选人在实时语义分割和算法优化方面的综合能力，核心挑战在于"
+    slug = "2026-12-08-embodied-7-5-4"
+    tags = ["vla-efficient", "vla-rl", "cv-seg", "quant", "prune", "distill"]
+
+    [[position.chapter.question]]
+    num = "7.5.5"
+    title = "该题目旨在考察候选人在轻量化感知模型设计中的综合能力，重点关注如何通"
+    slug = "2026-12-08-embodied-7-5-5"
+    tags = ["vla-efficient", "motion-control", "ro-dyn", "path-planning", "slam", "pointcloud"]
+
+    [[position.chapter.question]]
+    num = "7.6.1"
+    title = "该题目旨在考察候选人对实时感知系统中算法加速技术的掌握程度，重点关注"
+    slug = "2026-12-08-embodied-7-6-1"
+    tags = ["vla-efficient", "ro-dyn", "slam", "pointcloud", "proprio-fusion", "cv-det"]
+
+    [[position.chapter.question]]
+    num = "7.6.2"
+    title = "该题目旨在考察候选人对自监督学习在机器人感知任务中应用的理解深度，要"
+    slug = "2026-12-08-embodied-7-6-2"
+    tags = ["vla-efficient", "vla-rl", "pointcloud", "sensors", "edge-infer", "quant"]
+
+    [[position.chapter.question]]
+    num = "7.6.3"
+    title = "本题旨在考察候选人对多模态感知融合的前沿技术理解，特别是视觉-触觉融"
+    slug = "2026-12-08-embodied-7-6-3"
+    tags = ["motion-control", "slam", "pointcloud", "sensors", "cv-seg", "edge-infer"]
+
+    [[position.chapter.question]]
+    num = "7.6.4"
+    title = "本题旨在考察候选人对Transformer架构在计算机视觉领域的创新"
+    slug = "2026-12-08-embodied-7-6-4"
+    tags = ["vla-efficient", "path-planning", "slam", "pointcloud", "mm-fusion", "cv-seg"]
+
+    [[position.chapter.question]]
+    num = "7.6.5"
+    title = "该题目旨在考察候选人对神经辐射场（Ne RF）这一前沿技术的理解深度"
+    slug = "2026-12-08-embodied-7-6-5"
+    tags = ["vla-efficient", "vla-rl", "dqn", "motion-control", "path-planning", "sensors"]
+
+  [[position.chapter]]
+  name = "高级强化学习应用"
+  count = 30
+
+    [[position.chapter.question]]
+    num = "8.1.1"
+    title = "该题目考察候选人在动态复杂环境下实现实时语义分割的综合能力，核心矛盾"
+    slug = "2026-12-08-embodied-8-1-1"
+    tags = ["vla-efficient", "vla-rl", "dqn", "rl-robot", "pointcloud", "cv-seg"]
+
+    [[position.chapter.question]]
+    num = "8.1.2"
+    title = "本题考察候选人将经典强化学习算法（Q-Learning）与模仿学习结"
+    slug = "2026-12-08-embodied-8-1-2"
+    tags = ["vla-rl", "dqn", "rl-robot", "ro-control", "ro-dyn", "sensors"]
+
+    [[position.chapter.question]]
+    num = "8.1.3"
+    title = "本题聚焦具身智能领域中的样本效率问题，要求候选人从经典强化学习算法的"
+    slug = "2026-12-08-embodied-8-1-3"
+    tags = ["vla-rl", "dqn", "ro-dyn", "memory", "marl", "hier-policy"]
+
+    [[position.chapter.question]]
+    num = "8.1.4"
+    title = "该题目旨在考察候选人对Q-Learning这一经典强化学习算法的核心"
+    slug = "2026-12-08-embodied-8-1-4"
+    tags = ["vla-rl", "dqn", "ro-control", "memory", "model-rl", "latency-tuning"]
+
+    [[position.chapter.question]]
+    num = "8.1.5"
+    title = "本题察候选人对DQN（Deep Q-Network）的核心改进技术的"
+    slug = "2026-12-08-embodied-8-1-5"
+    tags = ["vla-rl", "dqn", "path-planning", "memory", "agent-safety"]
+
+    [[position.chapter.question]]
+    num = "8.2.1"
+    title = "本题旨在考察候选人对SARSA算法和Q-Learning两类经典强化"
+    slug = "2026-12-08-embodied-8-2-1"
+    tags = ["vla-rl", "dqn", "sensors", "rt-loop", "latency-tuning"]
+
+    [[position.chapter.question]]
+    num = "8.2.2"
+    title = "本题旨在考察候选人对强化学习两大核心组件——值函数和策略函数的深入理"
+    slug = "2026-12-08-embodied-8-2-2"
+    tags = ["vla-rl", "dqn", "memory", "marl", "decision", "hier-policy"]
+
+    [[position.chapter.question]]
+    num = "8.2.3"
+    title = "该题目旨在考察候选人对贝尔曼方程这一强化学习核心理论的理解深度及其实"
+    slug = "2026-12-08-embodied-8-2-3"
+    tags = ["vla-rl", "rl-ppo", "dqn", "ro-dyn", "proprio-fusion", "marl"]
+
+    [[position.chapter.question]]
+    num = "8.2.4"
+    title = "该题目旨在考察候选人对马尔可夫决策过程（MDP）这一强化学习核心理论"
+    slug = "2026-12-08-embodied-8-2-4"
+    tags = ["vla-rl", "dqn", "path-planning", "proprio-fusion", "marl", "decision"]
+
+    [[position.chapter.question]]
+    num = "8.2.5"
+    title = "本题考察候选人对分层强化学习（HRL）在复杂环境中应用的理解。复杂环"
+    slug = "2026-12-08-embodied-8-2-5"
+    tags = ["vla-rl", "rl-ppo", "ro-control", "robust-ctrl", "marl", "decision"]
+
+    [[position.chapter.question]]
+    num = "8.3.1"
+    title = "该题目旨在考察候选人对多智能体强化学习（MARL）领域的深入理解，尤"
+    slug = "2026-12-08-embodied-8-3-1"
+    tags = ["vla-rl", "dqn", "meta-learn", "marl", "decision", "planning"]
+
+    [[position.chapter.question]]
+    num = "8.3.2"
+    title = "题目要求候选人清晰定义分层强化学习（HRL）的核心概念，并对比其与传"
+    slug = "2026-12-08-embodied-8-3-2"
+    tags = ["vla-rl", "rl-robot", "motion-control", "robust-ctrl", "ro-dyn", "distill"]
+
+    [[position.chapter.question]]
+    num = "8.3.3"
+    title = "本题考察候选人对分层强化学习（HRL）在实际应用中的难点及解决方案的"
+    slug = "2026-12-08-embodied-8-3-3"
+    tags = ["vla-rl", "rl-robot", "robust-ctrl", "path-planning", "sensors", "decision"]
+
+    [[position.chapter.question]]
+    num = "8.3.4"
+    title = "本题旨在考察候选人对分层强化学习（HRL）中核心概念选项（Optio"
+    slug = "2026-12-08-embodied-8-3-4"
+    tags = ["vla-rl", "rl-robot", "ro-control", "path-planning", "sensors", "il"]
+
+    [[position.chapter.question]]
+    num = "8.3.5"
+    title = "该题目考察候选人对分层强化学习（HRL）在复杂动态环境中解决多目标导"
+    slug = "2026-12-08-embodied-8-3-5"
+    tags = ["vla-rl", "rl-ppo", "dqn", "meta-learn", "marl", "decision"]
+
+    [[position.chapter.question]]
+    num = "8.4.1"
+    title = "具身智能题库题 8.4.1"
+    slug = "2026-12-08-embodied-8-4-1"
+    tags = ["vla-rl", "rl-ppo", "dqn", "ro-control", "robust-ctrl", "edge-infer"]
+
+    [[position.chapter.question]]
+    num = "8.4.2"
+    title = "本题考察候选人在多智能体强化学习（MARL）场景下解决实际工程挑战的"
+    slug = "2026-12-08-embodied-8-4-2"
+    tags = ["vla-rl", "dqn", "quant", "meta-learn", "memory", "marl"]
+
+    [[position.chapter.question]]
+    num = "8.4.3"
+    title = "本题考察候选人对多智能体强化学习（MARL）中信用分配问题的解决能力"
+    slug = "2026-12-08-embodied-8-4-3"
+    tags = ["vla-rl", "dqn", "dist-train", "meta-learn", "marl", "transformer"]
+
+    [[position.chapter.question]]
+    num = "8.4.4"
+    title = "本题考察候选人对多智能体强化学习（MARL）中合作场景下值函数分解方"
+    slug = "2026-12-08-embodied-8-4-4"
+    tags = ["vla-rl", "dqn", "meta-learn", "marl"]
+
+    [[position.chapter.question]]
+    num = "8.4.5"
+    title = "本题考察候选人对竞争性多智能体强化学习（MARL）中MADDPG算法"
+    slug = "2026-12-08-embodied-8-4-5"
+    tags = ["vla-rl", "rl-ppo", "dqn", "robust-ctrl", "sensors", "il"]
+
+    [[position.chapter.question]]
+    num = "8.5.1"
+    title = "本题旨在考察候选人对**多智能体强化学习（MARL）与单智能体强化学"
+    slug = "2026-12-08-embodied-8-5-1"
+    tags = ["vla-rl", "robust-ctrl", "ro-dyn", "sensors", "mm-fusion", "il"]
+
+    [[position.chapter.question]]
+    num = "8.5.2"
+    title = "该题目考察候选人在数据稀缺场景下，如何利用模仿学习技术解决机器人抓取"
+    slug = "2026-12-08-embodied-8-5-2"
+    tags = ["vla-rl", "robust-ctrl", "distill", "il", "meta-learn", "marl"]
+
+    [[position.chapter.question]]
+    num = "8.5.3"
+    title = "本题考察候选人在多智能体强化学习（MARL）场景下，对模仿学习（Im"
+    slug = "2026-12-08-embodied-8-5-3"
+    tags = ["vla-rl", "robust-ctrl", "il", "marl", "decision", "manipulation"]
+
+    [[position.chapter.question]]
+    num = "8.5.4"
+    title = "本题考察候选人对模仿学习中两种经典方法（行为克隆和DAgger）的核"
+    slug = "2026-12-08-embodied-8-5-4"
+    tags = ["vla-rl", "ro-dyn", "il", "meta-learn", "hier-policy", "agent-safety"]
+
+    [[position.chapter.question]]
+    num = "8.5.5"
+    title = "本题考察候选人对逆强化学习（Inverse RL）核心问题的理解，即"
+    slug = "2026-12-08-embodied-8-5-5"
+    tags = ["vla-rl", "rl-robot", "robust-ctrl", "kinematics", "path-planning", "sensors"]
+
+    [[position.chapter.question]]
+    num = "8.6.1"
+    title = "该题目旨在考察候选人对模仿学习（Imitation Learning"
+    slug = "2026-12-08-embodied-8-6-1"
+    tags = ["vla-rl", "rl-robot", "robust-ctrl", "sensors", "il", "decision"]
+
+    [[position.chapter.question]]
+    num = "8.6.2"
+    title = "该题目聚焦于安全探索这一强化学习在机器人控制中的核心挑战，要求候选人"
+    slug = "2026-12-08-embodied-8-6-2"
+    tags = ["vla-rl", "rl-ppo", "sac", "rl-robot", "ro-dyn", "path-planning"]
+
+    [[position.chapter.question]]
+    num = "8.6.3"
+    title = "该题目旨在考察候选人对分层强化学习（HRL）在多任务机器人控制场景中"
+    slug = "2026-12-08-embodied-8-6-3"
+    tags = ["vla-rl", "dqn", "rl-robot", "ro-control", "robust-ctrl", "kinematics"]
+
+    [[position.chapter.question]]
+    num = "8.6.4"
+    title = "该题目旨在考察候选人对强化学习样本效率优化技术的实践经验与深度理解，"
+    slug = "2026-12-08-embodied-8-6-4"
+    tags = ["vla-rl", "rl-robot", "motion-control", "ro-control", "robust-ctrl", "ro-dyn"]
+
+    [[position.chapter.question]]
+    num = "8.6.5"
+    title = "该题目旨在考察候选人对仿真到现实迁移（Sim2Real）问题的实际解"
+    slug = "2026-12-08-embodied-8-6-5"
+    tags = ["vla-efficient", "vla-rl", "rl-ppo", "sac", "rl-robot", "motion-control"]
+
+  [[position.chapter]]
+  name = "机器人仿真环境构建"
+  count = 35
+
+    [[position.chapter.question]]
+    num = "9.1.1"
+    title = "该题目旨在考察候选人对强化学习在机器人控制中的实际应用流程的理解，以"
+    slug = "2026-12-08-embodied-9-1-1"
+    tags = ["vla-rl", "rl-robot", "motion-control", "ro-dyn", "sensors", "il"]
+
+    [[position.chapter.question]]
+    num = "9.1.2"
+    title = "本题考察候选人对Sim-to-Real迁移学习这一具身智能核心技术的"
+    slug = "2026-12-08-embodied-9-1-2"
+    tags = ["robust-ctrl", "ro-dyn", "pointcloud", "sensors", "cv-feature", "quant"]
+
+    [[position.chapter.question]]
+    num = "9.1.3"
+    title = "该题目考察候选人对机器人仿真环境设计的实践能力，尤其是针对机械臂抓取"
+    slug = "2026-12-08-embodied-9-1-3"
+    tags = ["motion-control", "robust-ctrl", "ro-dyn", "path-planning", "slam", "sensors"]
+
+    [[position.chapter.question]]
+    num = "9.1.4"
+    title = "本题旨在考察候选人对机器人仿真环境在具身智能算法开发中的核心价值和实"
+    slug = "2026-12-08-embodied-9-1-4"
+    tags = ["vla-rl", "motion-control", "ro-dyn", "sensors", "dist-train", "marl"]
+
+    [[position.chapter.question]]
+    num = "9.1.5"
+    title = "本题旨在考察候选人对主流机器人仿真平台的技术特点和适用场景的深入理解"
+    slug = "2026-12-08-embodied-9-1-5"
+    tags = ["vla-rl", "sensors", "mm-fusion", "hier-policy", "digital-twin", "sim2real"]
+
+    [[position.chapter.question]]
+    num = "9.2.1"
+    title = "该题目考察候选人对具身智能算法验证场景下多模态感知仿真系统的设计能力"
+    slug = "2026-12-08-embodied-9-2-1"
+    tags = ["vla-rl", "ro-control", "kinematics", "ro-dyn", "sensors", "mm-fusion"]
+
+    [[position.chapter.question]]
+    num = "9.2.2"
+    title = "本题考察候选人对物理引擎性能优化的实践能力，聚焦大规模场景实时仿真的"
+    slug = "2026-12-08-embodied-9-2-2"
+    tags = ["ro-dyn", "sensors", "digital-twin", "sim2real", "manipulation", "rt-loop"]
+
+    [[position.chapter.question]]
+    num = "9.2.3"
+    title = "本题旨在考察候选人对物理引擎在机器人仿真中的核心作用的理解，以及对其"
+    slug = "2026-12-08-embodied-9-2-3"
+    tags = ["ro-control", "kinematics", "ro-kin", "ro-dyn", "sensors", "digital-twin"]
+
+    [[position.chapter.question]]
+    num = "9.2.4"
+    title = "本题考察候选人对物理引擎验证方法的实践能力，要求从仿真环境构建的实际"
+    slug = "2026-12-08-embodied-9-2-4"
+    tags = ["ro-dyn", "sensors", "digital-twin"]
+
+    [[position.chapter.question]]
+    num = "9.2.5"
+    title = "本题考察候选人对刚体动力学中碰撞检测核心问题的理解，重点关注多刚体系"
+    slug = "2026-12-08-embodied-9-2-5"
+    tags = ["motion-control", "ro-control", "ro-dyn", "pointcloud", "sensors", "sensor-sim"]
+
+    [[position.chapter.question]]
+    num = "9.3.1"
+    title = "该题目旨在考察候选人对物理引擎中摩擦模型的深入理解，尤其是其在机器人"
+    slug = "2026-12-08-embodied-9-3-1"
+    tags = ["motion-control", "pointcloud", "sensors", "cv-det", "digital-twin", "sensor-sim"]
+
+    [[position.chapter.question]]
+    num = "9.3.2"
+    title = "本题考察候选人对LiDAR传感器仿真中噪声建模的理解和实践能力。题目"
+    slug = "2026-12-08-embodied-9-3-2"
+    tags = ["kinematics", "path-planning", "pointcloud", "sensors", "digital-twin", "sensor-sim"]
+
+    [[position.chapter.question]]
+    num = "9.3.3"
+    title = "本题考察候选人在机器人仿真环境构建场景下，对多模态传感器仿真技术的综"
+    slug = "2026-12-08-embodied-9-3-3"
+    tags = ["pointcloud", "sensors", "cv-feature", "cv-seg", "quant", "digital-twin"]
+
+    [[position.chapter.question]]
+    num = "9.3.4"
+    title = "本题考察候选人对RGB-D相机仿真技术的核心理解，重点包括：1）仿真"
+    slug = "2026-12-08-embodied-9-3-4"
+    tags = ["ro-dyn", "pointcloud", "sensors", "hier-policy", "digital-twin", "sensor-sim"]
+
+    [[position.chapter.question]]
+    num = "9.3.5"
+    title = "本题考察候选人在机器人仿真环境构建中针对多模态传感器仿真技术的工程权"
+    slug = "2026-12-08-embodied-9-3-5"
+    tags = ["ro-dyn", "slam", "pointcloud", "sensors", "cv-feature", "digital-twin"]
+
+    [[position.chapter.question]]
+    num = "9.4.1"
+    title = "本题考察候选人在机器人仿真环境中对多模态传感器数据同步技术的实际应用"
+    slug = "2026-12-08-embodied-9-4-1"
+    tags = ["vla-rl", "robust-ctrl", "ro-dyn", "sensors", "il", "meta-learn"]
+
+    [[position.chapter.question]]
+    num = "9.4.2"
+    title = "本题考察候选人对仿真到真实（Sim2Real）迁移问题的深入理解，以"
+    slug = "2026-12-08-embodied-9-4-2"
+    tags = ["robust-ctrl", "ro-dyn", "path-planning", "meta-learn", "hier-policy", "digital-twin"]
+
+    [[position.chapter.question]]
+    num = "9.4.3"
+    title = "本题考察候选人对**域随机化（Domain Randomizatio"
+    slug = "2026-12-08-embodied-9-4-3"
+    tags = ["vla-rl", "ro-control", "robust-ctrl", "quant", "meta-learn", "digital-twin"]
+
+    [[position.chapter.question]]
+    num = "9.4.4"
+    title = "本题旨在考察候选人对课程学习（Curriculum Learning"
+    slug = "2026-12-08-embodied-9-4-4"
+    tags = ["vla-rl", "rl-robot", "motion-control", "robust-ctrl", "quant", "meta-learn"]
+
+    [[position.chapter.question]]
+    num = "9.4.5"
+    title = "该题目考察候选人在机器人仿真环境中设计奖励函数的能力，重点关注如何通"
+    slug = "2026-12-08-embodied-9-4-5"
+    tags = ["vla-rl", "rl-ppo", "sac", "rl-robot", "robust-ctrl", "meta-learn"]
+
+    [[position.chapter.question]]
+    num = "9.5.1"
+    title = "本题考察候选人对强化学习算法在机器人仿真环境中的具体实现流程的理解。"
+    slug = "2026-12-08-embodied-9-5-1"
+    tags = ["vla-rl", "rl-robot", "robust-ctrl", "ro-dyn", "sensors", "quant"]
+
+    [[position.chapter.question]]
+    num = "9.5.2"
+    title = "本题考察候选人对Sim2Real Gap（仿真与现实差异）问题的理解"
+    slug = "2026-12-08-embodied-9-5-2"
+    tags = ["motion-control", "ro-dyn", "sensors", "quant", "digital-twin", "sim2real"]
+
+    [[position.chapter.question]]
+    num = "9.5.3"
+    title = "本题考察候选人对Sim2Real迁移优化的实际问题解决能力。核心在于"
+    slug = "2026-12-08-embodied-9-5-3"
+    tags = ["robust-ctrl", "ro-dyn", "sensors", "digital-twin", "sim2real", "manipulation"]
+
+    [[position.chapter.question]]
+    num = "9.5.4"
+    title = "本题旨在考察候选人对Sim2Real问题的本质理解及其在机器人领域的"
+    slug = "2026-12-08-embodied-9-5-4"
+    tags = ["ro-control", "ro-dyn", "sensors", "quant", "digital-twin", "sim2real"]
+
+    [[position.chapter.question]]
+    num = "9.5.5"
+    title = "本题旨在考察候选人在Sim2Real迁移优化领域的实际项目经验和技术"
+    slug = "2026-12-08-embodied-9-5-5"
+    tags = ["vla-efficient", "robust-ctrl", "ro-dyn", "slam", "sensors", "quant"]
+
+    [[position.chapter.question]]
+    num = "9.6.1"
+    title = "本题考察候选人在机器人仿真环境构建场景下，对Sim2Real迁移优化"
+    slug = "2026-12-08-embodied-9-6-1"
+    tags = ["vla-efficient", "edge-infer", "quant", "hier-policy", "digital-twin", "sim2real"]
+
+    [[position.chapter.question]]
+    num = "9.6.2"
+    title = "该题目考察候选人在大规模机器人仿真系统设计中的分布式架构能力，核心聚"
+    slug = "2026-12-08-embodied-9-6-2"
+    tags = ["slam", "dist-train", "marl", "digital-twin", "manipulation", "fault-recovery"]
+
+    [[position.chapter.question]]
+    num = "9.6.3"
+    title = "本题旨在考察候选人对ROS 2和传统ROS在分布式仿真架构中的核心差"
+    slug = "2026-12-08-embodied-9-6-3"
+    tags = ["vla-efficient", "vla-rl", "pointcloud", "sensors", "hier-policy", "digital-twin"]
+
+    [[position.chapter.question]]
+    num = "9.6.4"
+    title = "本题考察候选人在大规模并行仿真系统中的分布式架构设计能力和性能优化思"
+    slug = "2026-12-08-embodied-9-6-4"
+    tags = ["vla-efficient", "ro-dyn", "sensors", "hier-policy", "digital-twin", "synthetic-data"]
+
+    [[position.chapter.question]]
+    num = "9.6.5"
+    title = "本题考察候选人在大规模机器人仿真环境中，如何利用ISAAC Sim的"
+    slug = "2026-12-08-embodied-9-6-5"
+    tags = ["vla-rl", "path-planning", "slam", "sensors", "marl", "digital-twin"]
+
+    [[position.chapter.question]]
+    num = "9.7.1"
+    title = "本题旨在考察候选人在机器人仿真环境构建场景下，如何利用云端协同计算解"
+    slug = "2026-12-08-embodied-9-7-1"
+    tags = ["ro-dyn", "sensors", "edge-infer", "il", "marl", "decision"]
+
+    [[position.chapter.question]]
+    num = "9.7.2"
+    title = "本题考察候选人对数字孪生技术在机器人仿真环境中的实际应用价值及其与具"
+    slug = "2026-12-08-embodied-9-7-2"
+    tags = ["vla-rl", "ro-control", "ro-dyn", "pointcloud", "sensors", "cv-feature"]
+
+    [[position.chapter.question]]
+    num = "9.7.3"
+    title = "该题目考察候选人在数字孪生与具身智能融合场景下的问题定位能力和系统工"
+    slug = "2026-12-08-embodied-9-7-3"
+    tags = ["robust-ctrl", "sensors", "quant", "digital-twin", "manipulation", "agent-safety"]
+
+    [[position.chapter.question]]
+    num = "9.7.4"
+    title = "本题聚焦数字孪生平台架构设计在异构机器人集群协同仿真场景下的工程实现"
+    slug = "2026-12-08-embodied-9-7-4"
+    tags = ["robust-ctrl", "path-planning", "pointcloud", "sensors", "cv-feature", "dist-train"]
+
+    [[position.chapter.question]]
+    num = "9.7.5"
+    title = "本题考察候选人对虚实闭环仿真系统的设计能力，聚焦实时数据驱动框架的关"
+    slug = "2026-12-08-embodied-9-7-5"
+    tags = ["vla-rl", "rl-robot", "kinematics", "ro-dyn", "path-planning", "pointcloud"]
