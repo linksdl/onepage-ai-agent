@@ -158,13 +158,13 @@
     </div>
     {{/* C 轨：岗位需求路线——已投喂 JD 的真实技能栈（jd-extractor 数据驱动）。
            技能 chips 悬停展开（卡内手风琴，面板 clip-path 不裁内容）；
-           领域色徽章 + 最多 15 卡，更多走 /positions 岗位导航页 */}}
+           领域色徽章 + 最多 8 卡，更多走 /positions 岗位导航页 */}}
     <div class="track track-c panel">
       <div class="track-head" data-i18n>C · 岗位需求路线</div>
       <p class="track-sub" data-i18n>// 已投喂 JD 的真实技能栈——按目标岗位直取技能包</p>
       {{ if $jobsStack }}
         <div class="tj-grid">
-          {{ range first 15 $jobsStack }}
+          {{ range first 8 $jobsStack }}
             {{ $n := len .skills }}
             {{ $m := 0 }}
             {{ range .skills }}{{ with index $skills . }}{{ if eq .status "mastered" }}{{ $m = add $m 1 }}{{ end }}{{ end }}{{ end }}
@@ -194,8 +194,8 @@
       {{ else }}
         <p class="matrix-hint" data-i18n>岗位 JD 投喂后（agents/jd-extractor），此处按岗位生成真实技能包卡：技能栈 chips + 点亮进度。</p>
       {{ end }}
-      {{ if gt (len $jobsStack) 15 }}
-        <p class="tj-more"><span data-i18n>已投喂</span> {{ len $jobsStack }} <span data-i18n>个岗位，本栏展示前 15</span></p>
+      {{ if gt (len $jobsStack) 8 }}
+        <p class="tj-more"><span data-i18n>已投喂</span> {{ len $jobsStack }} <span data-i18n>个岗位，本栏展示前 8</span></p>
       {{ end }}
       {{ with sub (len hugo.Data.positions.position) (len $jobsStack) }}
         <p class="tj-more"><span data-i18n>其余</span> {{ . }} <span data-i18n>个岗位未投喂 JD——粘贴 JD 即自动生成技能包卡</span></p>

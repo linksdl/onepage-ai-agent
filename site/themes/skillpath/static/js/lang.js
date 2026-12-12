@@ -60,7 +60,7 @@
     /* C 轨卡交互 + /positions 岗位导航页 */
     "悬停展开": "hover to expand",
     "已投喂": "fed",
-    "个岗位，本栏展示前 15": "positions fed — first 15 shown here",
+    "个岗位，本栏展示前 8": "positions fed — first 8 shown here",
     "岗位导航 · 全部": "Position Hub · All",
     "个岗位 →": "positions →",
     "个岗位": "positions",
