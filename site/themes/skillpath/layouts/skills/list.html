@@ -50,6 +50,8 @@
 {{ range $lv := $lvlOrder }}
   {{ $mine := where hugo.Data.skilltree.skill "level" $lv }}
   {{ with $mine }}
+  {{/* 去重：技能可能挂在跨领域的多个子领域上，只在其首次出现的领域渲染一次 */}}
+  {{ $seen := slice }}
   <section class="lv-band" id="lv-{{ index $lvlMap $lv }}">
     <h2 class="lv-band-title lv-{{ index $lvlMap $lv }}">
       <span class="lv-band-name">{{ $lv }}</span>
@@ -59,7 +61,7 @@
     {{ range $i, $d := hugo.Data.skilltree.domain }}
       {{ $domainName := $d.name }}
       {{ $inDomain := slice }}
-      {{ range $d.skills }}{{ with index $skills . }}{{ if eq .level $lv }}{{ $inDomain = $inDomain | append . }}{{ end }}{{ end }}{{ end }}
+      {{ range $d.skills }}{{ with index $skills . }}{{ if eq .level $lv }}{{ if not (in $seen .id) }}{{ $inDomain = $inDomain | append . }}{{ $seen = $seen | append .id }}{{ end }}{{ end }}{{ end }}{{ end }}
       {{ with $inDomain }}
         <div class="tag-domain-sec" style="--dcb: {{ $d.color | default (index $palette (mod $i (len $palette))) }}" id="lv-{{ index $lvlMap $lv }}-dom-{{ anchorize $domainName }}">
           <h3 class="tag-domain-title">{{ $domainName }}<span class="tag-sec-count">{{ len $inDomain }}</span></h3>
