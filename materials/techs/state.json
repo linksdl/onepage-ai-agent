@@ -1,0 +1,150 @@
+{
+ "docs": {
+  "AI Basics/Awesome-AI-algorithm/README.md": {
+   "last": "",
+   "sha": "e66b5a339157",
+   "status": "pending",
+   "targets": [],
+   "type": "skipped"
+  },
+  "AI Basics/Deep-Learning-Interview-Book/README.md": {
+   "last": "",
+   "sha": "2e30593e4240",
+   "status": "pending",
+   "targets": [],
+   "type": "skipped"
+  },
+  "AI Basics/DeepLearing-Interview-Awesome-2024/README.md": {
+   "last": "",
+   "sha": "ee6a616c9319",
+   "status": "pending",
+   "targets": [],
+   "type": "skipped"
+  },
+  "AI Basics/DeepLearning-500-questions/README.md": {
+   "last": "",
+   "sha": "982e97caf46f",
+   "status": "pending",
+   "targets": [],
+   "type": "skipped"
+  },
+  "AI Basics/DeepLearning-500-questions/_sidebar.md": {
+   "last": "",
+   "sha": "2da9a5617d30",
+   "status": "pending",
+   "targets": [],
+   "type": "interview"
+  },
+  "AI Basics/DeepLearning-500-questions/深度学习500问-Tan-00目录.docx": {
+   "last": "",
+   "sha": "74c553e829ec",
+   "status": "pending",
+   "targets": [],
+   "type": "interview"
+  },
+  "AI Basics/DeepLearning-500-questions/目录预览.md": {
+   "last": "",
+   "sha": "f1a42a32b864",
+   "status": "pending",
+   "targets": [],
+   "type": "interview"
+  },
+  "AI Basics/DeepLearning-master/11 实践方法论.pdf": {
+   "last": "2026-12-12",
+   "sha": "d8dca8167ee7",
+   "status": "done",
+   "targets": [
+    "sources/content/skills/git.md",
+    "sources/content/skills/loss-func.md",
+    "sources/content/skills/embedding.md"
+   ],
+   "type": "knowledge"
+  },
+  "AI Basics/DeepLearning-master/2 线性代数.pdf": {
+   "last": "",
+   "sha": "daa36bca51fa",
+   "status": "pending",
+   "targets": [],
+   "type": "knowledge"
+  },
+  "AI Basics/DeepLearning-master/3 概率与信息论.pdf": {
+   "last": "",
+   "sha": "714d02f784df",
+   "status": "pending",
+   "targets": [],
+   "type": "knowledge"
+  },
+  "AI Basics/DeepLearning-master/4 数值计算.pdf": {
+   "last": "",
+   "sha": "cb113fb558f9",
+   "status": "pending",
+   "targets": [],
+   "type": "knowledge"
+  },
+  "AI Basics/DeepLearning-master/5 机器学习基础.pdf": {
+   "last": "",
+   "sha": "092657597e32",
+   "status": "pending",
+   "targets": [],
+   "type": "knowledge"
+  },
+  "AI Basics/DeepLearning-master/6 深度前馈网络.pdf": {
+   "last": "",
+   "sha": "55a083fbe918",
+   "status": "pending",
+   "targets": [],
+   "type": "knowledge"
+  },
+  "AI Basics/DeepLearning-master/7 深度学习中的正则化.pdf": {
+   "last": "",
+   "sha": "bf99af3af433",
+   "status": "pending",
+   "targets": [],
+   "type": "knowledge"
+  },
+  "AI Basics/DeepLearning-master/8 深度模型中的优化.pdf": {
+   "last": "",
+   "sha": "c4d0e89c881d",
+   "status": "pending",
+   "targets": [],
+   "type": "knowledge"
+  },
+  "AI Basics/DeepLearning-master/9 卷积网络.pdf": {
+   "last": "",
+   "sha": "2fbf9a57caaf",
+   "status": "pending",
+   "targets": [],
+   "type": "knowledge"
+  },
+  "AI Basics/DeepLearning-master/DL中文.pdf": {
+   "last": "",
+   "sha": "66b0422bf08a",
+   "status": "pending",
+   "targets": [],
+   "type": "knowledge"
+  },
+  "AI Basics/DeepLearning-master/DL英文.pdf": {
+   "last": "",
+   "sha": "702975248b91",
+   "status": "pending",
+   "targets": [],
+   "type": "knowledge"
+  },
+  "AI Basics/DeepLearning-master/contents.txt": {
+   "last": "",
+   "sha": "2a9f8089c4a0",
+   "status": "pending",
+   "targets": [],
+   "type": "knowledge"
+  },
+  "AI Basics/DeepLearning-master/default.pdf": {
+   "last": "",
+   "sha": "8491525a7a84",
+   "status": "pending",
+   "targets": [],
+   "type": "knowledge"
+  }
+ },
+ "updated": "2026-12-12 23:23:39",
+ "version": 1
+}

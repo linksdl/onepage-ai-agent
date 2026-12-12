@@ -536,15 +536,23 @@ sources/content/（内容库：技能讲解/论文精读/博客/研究/面试题
 - **技能↔文档映射**：`materials/techs/skill_source_map.json`（378 技能 × 每技能
   最多 8 个高相关文档，score≥2/≥3 去噪；语义匹配技能 id/name/note 关键词）。
   296/378 技能能匹配到本地资料；其余按「找不到再联网补充」处理。
-- **内容搬运（用户 2026-12-12 明确，非仅映射）**：
-  - 本地资料是**面试题** → 抽题写入 `sources/content/interview/*.md`（题干+原文答案，
-    绑定岗位/技能 ID，去重），不是只登记来源。
-  - 本地资料是**知识点** → 把原文片段补进对应技能的 `sources/content/skills/<id>.md`
-    末尾「## 来自本地知识库（第一手资料）」章节（保留公式/代码/图片引用，标来源）。
-  - 唯一执行入口：`python3 scripts/sync_techs.py {interview|knowledge|inventory|query}`。
-    按 Techs 顶层目录**顺序逐个处理**；`skill_source_map.json` 只是语义辅助，
-    真正落地内容以 sync_techs.py 抽取结果为准。
+- **长期通用工具（用户 2026-12-12 最终定：慢慢来、一个文档一个文档）**：
+  - **唯一日常入口 = `scripts/techs.py`**（配置驱动、增量、可追溯）。旧
+    `scripts/sync_techs.py` 仅作为抽取函数库被其复用，**不要再直接批量跑它**。
+  - 配置 `materials/techs/config.json`：源根目录、文档类型识别规则、岗位映射、
+    输出位置、匹配阈值——以后加文件夹/改规则只动这里。
+  - 状态 `materials/techs/state.json`：每份文档的 sha / 类型 / 状态(pending|done|
+    changed|skipped|missing) / 落点。变更检测与增量重建全靠它。
+  - 标准流程（每次一份或小步）：
+    `python3 scripts/techs.py scan [--limit N]` 登记 →
+    `status` / `next` 看进度 → `process <路径或关键词> [--dry-run]` 处理一份 →
+    `trace <关键词>` 反查落点 → `changed` 看待重建 → `publish` 生成站点。
+  - 处理时按源精细替换该文档的片段/题目，**不误伤其他来源**；重复处理幂等。
+  - 面试题落 `sources/content/interview/*.md`（带 source_file/sha/loc），
+    知识点补进 `sources/content/skills/<id>.md` 的「来自本地知识库」章节。
   - 已有深度正文的技能（transformer/python/ad-overview）只在末尾追加，不覆盖原正文。
+  - **推送节奏**：用户明确不要一次性全推——每天/每次推一点，长期过程；commit/push
+    需人确认后再做，工具只生成内容不自动推送。
 - **溯源索引（可维护关键）**：`materials/techs/sync_index.json` 是「源文件 ↔ 站点落点」
   双向索引：
   - `interview` / `knowledge` 明细：每篇题目、每个技能片段都记 `source_file`（Techs 相对

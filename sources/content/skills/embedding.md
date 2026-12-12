@@ -55,208 +55,36 @@ math = false
 
 ## 来自本地知识库（第一手资料）
 
-> 以下内容按原文摘录自本地知识库 `/Users/shengdaolin/Techs/`，按目录顺序同步并去重；公式、代码与图片引用均保留。
+> 以下内容按原文摘录自本地知识库，按目录顺序同步并去重；公式、代码与图片引用均保留。
 
-### 来源：`AI Basics/动手学自然语言处理/Hands-on-NLP/第3章-文本表示.ipynb`（sha `9277917aa7f1`）· 第3章-文本表示
+### 来源：`AI Basics/DeepLearning-master/11 实践方法论.pdf`（sha `d8dca8167ee7`）
 
-```python
-# 需要提前安装PyTorch
-import torch
-from torch import nn
-import torch.nn.functional as F
-
-# 实现skipgram算法，使用对比学习计算损失
-class SkipGramNCE(nn.Module):
-    def __init__(self, vocab_size, embed_size, distribution,\
-                 neg_samples=20):
-        super(SkipGramNCE, self).__init__()
-        print(f'vocab_size = {vocab_size}, embed_size = {embed_size}, '+\
-              f'neg_samples = {neg_samples}')
-        self.input_embeddings = nn.Embedding(vocab_size, embed_size)
-        self.output_embeddings = nn.Embedding(vocab_size, embed_size)
-        distribution = np.power(distribution, 0.75)
-        distribution /= distribution.sum()
-        self.distribution = torch.tensor(distribution)
-        self.neg_samples = neg_samples
-
-    def forward(self, input_ids, labels):
-        i_embed = self.input_embeddings(input_ids)
-        o_embed = self.output_embeddings(labels)
-        batch_size = i_embed.size(0)
-        n_words = torch.multinomial(self.distribution, batch_size * \
-            self.neg_samples, replacement=True).view(batch_size, -1)
-        n_embed = self.output_embeddings(n_words)
-        pos_term = F.logsigmoid(torch.sum(i_embed * o_embed, dim=1))
-        # 负采样，用于对比学习
-        neg_term = F.logsigmoid(- torch.bmm(n_embed, \
-            i_embed.unsqueeze(2)).squeeze())
-        neg_term = torch.sum(neg_term, dim=1)
-        loss = - torch.mean(pos_term + neg_term)
-        return loss
-```
-
-### 来源：`AI Basics/动手学自然语言处理/Hands-on-NLP/第6章-语言模型.ipynb`（sha `b95796cddf7b`）· 第6章-语言模型
-
-```python
-"""
-部分代码参考了GitHub项目d2l-ai/d2l-zh的思路
-（Copyright (c) 2022 Aston Zhang, Zachary C. Lipton,
-Mu Li, and Alexander J. Smola, Apache-2.0 License（见附录））
-"""
-import torch
-from torch import nn
-import torch.nn.functional as F
-
-# 定义一个正态分布的函数用于初始化参数
-def normal(shape):
-    return torch.randn(size=shape) * 0.01
-
-class RNN(nn.Module):
-    def __init__(self, input_size, hidden_size):
-        super(RNN, self).__init__()
-        self.input_size = input_size
-        self.hidden_size = hidden_size
-        # 将输入与隐状态分别经过线性变化后相加
-        self.W_xh = nn.Parameter(normal((input_size, hidden_size)))
-        self.W_hh = nn.Parameter(normal((hidden_size, hidden_size)))
-        self.b_h = nn.Parameter(torch.zeros(hidden_size))
-
-    def init_rnn_state(self, batch_size, hidden_size):
-        return (torch.zeros((batch_size, hidden_size), dtype=torch.float),)
-
-    def forward(self, inputs, states):
-        seq_len, batch_size, _ = inputs.shape
-        hidden_state, = states
-        hiddens = []
-        for step in range(seq_len):
-            # 输入hidden_state与inputs经过线性变换后相加，
-            # 输出的hidden_state也是下一时刻输入的hidden_state
-            xh = torch.mm(inputs[step], self.W_xh)
-            hh = torch.mm(hidden_state, self.W_hh)
-            hidden_state = xh + hh + self.b_h
-            hidden_state = torch.tanh(hidden_state)
-            hiddens.append(hidden_state)
-        # 返回所有时刻的hidden_state: seq_len * batch_size * hidden_size
-        # 以及最后时刻的hidden_state（可能用于后续输入）:
-        # batch_size * hidden_size
-
-### 来源：`AI Basics/动手学自然语言处理/Hands-on-NLP/第7章-序列到序列模型.ipynb`（sha `2d2b173534d5`）· 第7章-序列到序列模型
-
-```python
-"""
-代码修改自GitHub项目pytorch/tutorials
-（Copyright (c) 2023, PyTorch, BSD-3-Clause License（见附录））
-"""
-import torch
-import torch.nn as nn
-
-class RNNEncoder(nn.Module):
-    def __init__(self, vocab_size, hidden_size):
-        super(RNNEncoder, self).__init__()
-        # 隐层大小
-        self.hidden_size = hidden_size
-        # 词表大小
-        self.vocab_size = vocab_size
-        # 词嵌入层
-        self.embedding = nn.Embedding(self.vocab_size,\
-            self.hidden_size)
-        self.gru = nn.GRU(self.hidden_size, self.hidden_size,\
-            batch_first=True)
-
-    def forward(self, inputs):
-        # inputs: batch * seq_len
-        # 注意门控循环单元使用batch_first=True，因此输入需要至少batch为1
-        features = self.embedding(inputs)
-        output, hidden = self.gru(features)
-        return output, hidden
-```
-
-### 来源：`AI Basics/动手学自然语言处理/Hands-on-NLP/第7章-序列到序列模型.ipynb`（sha `2d2b173534d5`）· 第7章-序列到序列模型
-
-```python
-class RNNDecoder(nn.Module):
-    def __init__(self, vocab_size, hidden_size):
-        super(RNNDecoder, self).__init__()
-        self.hidden_size = hidden_size
-        self.vocab_size = vocab_size
-        # 序列到序列任务并不限制编码器和解码器输入同一种语言，
-        # 因此解码器也需要定义一个嵌入层
-        self.embedding = nn.Embedding(self.vocab_size, self.hidden_size)
-        self.gru = nn.GRU(self.hidden_size, self.hidden_size,\
-            batch_first=True)
-        # 用于将输出的隐状态映射为词表上的分布
-        self.out = nn.Linear(self.hidden_size, self.vocab_size)
-
-    # 解码整个序列
-    def forward(self, encoder_outputs, encoder_hidden, target_tensor=None):
-        batch_size = encoder_outputs.size(0)
-        # 从<sos>开始解码
-        decoder_input = torch.empty(batch_size, 1,\
-            dtype=torch.long).fill_(SOS_token)
-        decoder_hidden = encoder_hidden
-        decoder_outputs = []
-
-        # 如果目标序列确定，最大解码步数确定；
-        # 如果目标序列不确定，解码到最大长度
-        if target_tensor is not None:
-            seq_length = target_tensor.size(1)
-        else:
-            seq_length = MAX_LENGTH
-
-        # 进行seq_length次解码
-        for i in range(seq_length):
-            # 每次输入一个词和一个隐状态
-            decoder_output, decoder_hidden = self.forward_step(\
-                decoder_input, decoder_hidden)
-            decoder_outputs.append(decoder_output)
-
-            if target_tensor is not None:
-                # teacher forcing: 使用真实目标序列作为下一步的输入
-                decoder_input = target_tensor[:, i].unsqueeze(1)
-            else:
-                # 从当前步
-
-### 来源：`AI Basics/动手学自然语言处理/Hands-on-NLP/第7章-序列到序列模型.ipynb`（sha `2d2b173534d5`）· 第7章-序列到序列模型
-
-```python
-"""
-代码修改自GitHub项目pytorch/tutorials
-（Copyright (c) 2023, PyTorch, BSD-3-Clause License（见附录））
-"""
-import torch.nn.functional as F
-
-class BahdanauAttention(nn.Module):
-    def __init__(self, hidden_size):
-        super(BahdanauAttention, self).__init__()
-        self.Wa = nn.Linear(hidden_size, hidden_size)
-        self.Ua = nn.Linear(hidden_size, hidden_size)
-        self.Va = nn.Linear(hidden_size, 1)
-
-    def forward(self, query, keys):
-        # query: batch * 1 * hidden_size
-        # keys: batch * seq_length * hidden_size
-        # 这一步用到了广播（broadcast）机制
-        scores = self.Va(torch.tanh(self.Wa(query) + self.Ua(keys)))
-        scores = scores.squeeze(2).unsqueeze(1)
-
-        weights = F.softmax(scores, dim=-1)
-        context = torch.bmm(weights, keys)
-        return context, weights
-
-class AttnRNNDecoder(nn.Module):
-    def __init__(self, vocab_size, hidden_size):
-        super(AttnRNNDecoder, self).__init__()
-        self.hidden_size = hidden_size
-        self.vocab_size = vocab_size
-        self.embedding = nn.Embedding(self.vocab_size, self.hidden_size)
-        self.attention = BahdanauAttention(hidden_size)
-        # 输入来自解码器输入和上下文向量，因此输入大小为2 * hidden_size
-        self.gru = nn.GRU(2 * self.hidden_size, self.hidden_size,\
-            batch_first=True)
-        # 用于将注意力的结果映射为词表上的分布
-        self.out = nn.Linear(self.hidden_size, self.vocab_size)
-
-    # 解码整个序列
-    def forward(self, encoder_outputs, encoder_hidden, target_tensor=None):
-        batch_size = encod
-
+深度学习：实践⽅法论 朱明超
+个单词表⽰为词嵌⼊ (向量)，并且存在诸如 word2vec 和 GLoVe 之类的⽆监督学习⽅法来学习这些词嵌⼊ (Word Embedding)。
+4 确定是否收集更多数据
+很多⼈容易犯的错误是，他们不断尝试使⽤不同的算法来提⾼其模型的性能，但简单地改善他们拥有的数据或收集更多数据则可能是最好的改进方
+法。由于数据是使 AI ⽅案正常⼯作的最重要部分，因此我们现在将对此进⾏更详细的探讨。
+通过增加层数或增加每层中隐藏单元的数量来增加模型的复杂性。同样，调整超参数是要执⾏的重要步骤。你可能会惊讶于选择正确的超参数对使
+模型正常⼯作会产⽣多么⼤的影响。例如，学习率是你最重要的也是最需要调整的超参数。为你的问题设置正确的学习率值可以节省⼤量时间。但
+是，如果你的模型相当复杂并且对优化进⾏了仔细的调整，但性能仍未达到所需的⽔平，则问题可能出在数据的质量上，你必须收集更⼲净的数据。
+为了强调数据在现代深度⽹络中的重要性，对于那些可能不知道的⼈来说，深度学习之所以开始受到关注的原因是 ImageNet 竞赛，其中在 2012
+年，深度学习模型以显着优势远远超过了以前的最佳模型。ImageNet 由数百万个带标签的图像组成，并且创建类似的⼤标签数据集是当今诸如对
+象检测之类的极为复杂的问题已成为解决问题的原因。
+训练误差通常会随着数据集⼤⼩的增加⽽增加。这是因为该模型会发现现在很难准确地适合所有数据点。⽽且，通过增加数据集的⼤⼩，由于模型
+现在将变得更加通⽤，因此你的验证误差 (dev) 或者测试误差将减少。另外⼀种情况，考虑模型，训练误差低但测试误差⾼的特定情况称为过拟合，
+是训练深度模型中最常见的问题之⼀，在这种情况下，正则化可能会有所帮助。
+5 选择超参数
+⼤多数深度学习算法具有许多需要正确选择的超参数。不同的超参数控制模型的不同⽅⾯。有些影响内存成本，例如要使⽤的层数，⽽另⼀些影响
+性能，如 Dropout 的保留概率，学习率，动量等。⼴泛地，有两种选择这些超参数的⽅法。第⼀个是⼿动选择它们，这需要了解超参数的作⽤以及
+它们如何影响训练和泛化。另⼀种⽅法是⾃动选择超参数，这⼤⼤降低了复杂性，但以计算能⼒为代价。现在，我们将更详细地讨论这两种⽅法：
+5.1 手动超参数调整
+⼿动超参数调整需要⼤量领域知识，并对训练误差，泛化误差，学习理论等有基本的了解。⼿动超参数调整的主要⽬的是通过平衡内存和运⾏时间，
+实现与任务复杂度匹配的有效容量。影响有效容量的因素是模型的表⽰能⼒，表⽰能⼒指最⼩化训练模型的代价函数以及正则化程度的学习算法的
+能⼒。
+许多超参数以不同的⽅式影响过拟合 (或⽋拟合)。例如，增加某些超参数 (如隐藏单元的数量) 会增加过拟合的可能，⽽增加其他超参数 (如权重衰
+减) 会减少过拟合的可能。它们中的⼀些是离散的，例如隐藏单元的数量，⽽另⼀些则可能是⼆进制的，例如是否使⽤批标准化。⼀些超参数具有
+隐式限制它们的界限，例如权重衰减只能减少容量。因此，如果模型⽋拟合，则⽆法通过改变权重衰减使其过拟合。
+如前所述，如果你只能调整⼀个超参数，请调整学习率。在正确的学习率下，模型的有效容量是最⾼的，这⾥学习率既不要不太⾼也不要太低。将
+学习率设置得太低会降低训练速度，甚⾄可能导致算法陷⼊局部极⼩值；设置得太⾼可能会由于剧烈振荡⽽导致训练不稳定。
+如果训练误差⾼，通常的⽅法是添加更多的层或更多的隐藏单元以增加容量。如果训练误差低但测试误差⾼，则需要减⼩训练误差和测试误差之间
+的差距，⽽又不要过多增加训练误差。通常，⼀个充分

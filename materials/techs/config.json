@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "techs_root": "/Users/shengdaolin/Techs",
+  "state_file": "materials/techs/state.json",
+  "index_file": "materials/techs/sync_index.json",
+  "doc_exts": [".md", ".pdf", ".ipynb", ".txt", ".docx"],
+  "skip_dir_parts": ["imgs", "img", "images", "assets", "figures", ".git", "__pycache__", ".ipynb_checkpoints"],
+  "min_doc_bytes": 500,
+  "classify": {
+    "interview_dir_keywords": ["interview", "面试", "面经", "题库", "question", "500问", "八股", "手撕"],
+    "skip_dir_keywords": ["readme", "reference", "学习资料", "推荐读物"],
+    "default_type": "knowledge"
+  },
+  "interview": {
+    "output_dir": "sources/content/interview",
+    "slug_length": 8,
+    "source_map": {
+      "LLMs-Interview": {"position": "大模型算法工程师", "series": "大模型面试题库", "domain": "人工智能", "level": "进阶", "slug": "llm"},
+      "Interview-for-Algorithm-Engineer": {"position": "算法工程师", "series": "算法工程师面试题库", "domain": "人工智能", "level": "基础", "slug": "alg"},
+      "DeepLearning-500-questions": {"position": "机器学习算法工程师", "series": "深度学习500问", "domain": "人工智能", "level": "基础", "slug": "dl500"},
+      "Deep-Learning-Interview-Book": {"position": "深度学习算法工程师", "series": "深度学习面试宝典", "domain": "人工智能", "level": "进阶", "slug": "dlbook"},
+      "DeepLearing-Interview-Awesome-2024": {"position": "深度学习算法工程师", "series": "深度学习面试宝典", "domain": "人工智能", "level": "进阶", "slug": "dlbook"},
+      "LLMs-Re": {"position": "大模型算法工程师", "series": "大模型面试题库", "domain": "人工智能", "level": "进阶", "slug": "llm"}
+    },
+    "default_tags": {
+      "llm": ["llm", "transformer", "sft"],
+      "alg": ["pytorch", "cpp", "onnx-trt"],
+      "dl500": ["pytorch", "dl-tensor", "math-opt"],
+      "dlbook": ["pytorch", "cv-feature", "slam"]
+    }
+  },
+  "knowledge": {
+    "output_root": "sources/content/skills",
+    "section_mark": "## 来自本地知识库（第一手资料）",
+    "max_blocks_per_skill": 5,
+    "min_match_score": 3.0,
+    "max_block_chars": 1500
+  },
+  "notes": "改源目录/规则只需编辑本文件；文档处理状态见 state.json；源↔落点反查见 sync_index.json。"
+}
