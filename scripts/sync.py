@@ -954,14 +954,20 @@ def emit_library(lib, skills):
                 sk = skmap.get(fname)
                 if not sk:
                     continue
+                # date 封顶到 UTC 今天：作者在 UTC+8 写的"今天"在 Actions 的
+                # UTC 环境里可能是"明天"，Hugo 默认跳过未来日期页面导致 404。
+                # 排序用 date、真实修订时间仍保留在 updated，故封顶无副作用。
+                upd_raw = rec.get("updated", "2026-11-25")
+                utc_today = datetime.utcnow().date().isoformat()
+                pub_date = upd_raw if upd_raw <= utc_today else utc_today
                 fm_out = [
                     PUBLISH_TAG,
                     f'title = "{esc(sk["name"])}"',
                     f'skill_id = "{fname}"',
                     f'level = "{sk["level"]}"',
                     f'status = "{STATUS_CN2EN.get(sk.get("status", ""), "planned")}"',
-                    f'date = "{rec.get("updated", "2026-11-25")}"',
-                    f'updated = "{rec.get("updated", "2026-11-25")}"',
+                    f'date = "{pub_date}"',
+                    f'updated = "{upd_raw}"',
                     f"version = {rec.get('version', 1)}",
                 ]
                 desc = str(rec["fm"].get("description", "") or "")
