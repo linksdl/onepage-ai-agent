@@ -536,16 +536,24 @@ sources/content/（内容库：技能讲解/论文精读/博客/研究/面试题
 - **技能↔文档映射**：`materials/techs/skill_source_map.json`（378 技能 × 每技能
   最多 8 个高相关文档，score≥2/≥3 去噪；语义匹配技能 id/name/note 关键词）。
   296/378 技能能匹配到本地资料；其余按「找不到再联网补充」处理。
-- **⚠️ 公开站禁止出现本地痕迹（用户 2026-12-12 最终裁定，最高优先级）**：
-  网站是**公开站**，除本人外所有人都能访问。绝对不得在 `sources/content/`、
-  `site/content/` 或任何发布内容中出现：本地绝对路径 `/Users/shengdaolin/Techs/`、
-  本地文件名/目录名表格、PDF 原文片段（含作者邮箱/Github）、`source_file`/
-  `source_sha`/`source_loc` 溯源字段、任何 `source =` 仓库内路径。
-  **Techs 只作离线知识参考，不把本地资料内容搬上公开站。**
-- **信息来源正确做法**：技能页的「## 推荐学习资源」章节只放**公开可搜**的资源链接
-  （arXiv 论文 / 官方课程 / 官方文档 / 知名开源项目）。能找到公开链接就写链接，
-  找不到就不写。由 `scripts/add_public_resources.py` 维护（资源包 `P` + 技能映射 `M`
-  在脚本内，权威域名白名单信任，非权威链接 HTTP 校验通过才写入）。
+- **⚠️ 本地知识库 → 技能文档的正确链路（用户 2026-12-12 反复明确，最高优先级）**：
+  `/Users/shengdaolin/Techs/` 是**信息源，绝不能忽略**。每个技能点必须：
+  1. **读本地资料**：按技能主题从 Techs 找到对应课程/讲义/PDF/题库，**阅读理解后
+     用自己的话整理、消化**，写进 `sources/content/skills/<id>.md` 正文（结构化讲解：
+     概念、示例、公式、代码、图、流程图），不是原文照搬。
+  2. **联网补充**：本地资料不全 / 讲得不到位 / 缺示例公式代码图时，联网查权威公开
+     资料（arXiv 论文 / 官方课程 / 官方文档 / 知名开源项目）补进同一篇 markdown。
+  3. **构建同步**：`python3 scripts/sync.py` → 构建 → 推送，落到公开网站。
+- **公开站禁止出现"本地痕迹"（与上面不矛盾，指搬运方式）**：网站公开可访问，
+  发布内容里不得出现：本地绝对路径 `/Users/shengdaolin/Techs/`、本地文件名/目录名
+  表格、PDF 原文照搬片段（含作者邮箱/Github/套话）、`source_file`/`source_sha`/
+  `source_loc` 溯源字段、任何 `source =` 仓库内路径。
+  **知识要"整理后落进 markdown"，不是"原文+路径贴上去"。**
+- **「## 推荐学习资源」章节**：只放**公开可搜**的资源链接，找不到就不写。由
+  `scripts/add_public_resources.py` 维护（资源包 `P` + 映射 `M` 在脚本内，权威域名
+  白名单 + 非权威链接 HTTP 校验）。资源链接是补充，不能替代正文里的知识整理。
+- **清洗/重建工具**：`scripts/clean_local_traces.py all` 清除误搬运的本地痕迹；
+  `scripts/add_public_resources.py` 补公开链接；两者都在正文整理之后按需跑。
 - **已废弃工具（不要再跑）**：`scripts/sync_techs.py`、`scripts/techs.py`、
   `materials/techs/config.json`/`state.json`/`sync_index.json` 曾把本地原文/溯源字段
   写入公开内容，**现已停用**。若误跑导致本地痕迹回流，用

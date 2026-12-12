@@ -1222,11 +1222,11 @@ html { scroll-behavior: smooth; }
 .katex-display { overflow-x: auto; overflow-y: hidden; padding: 6px 0; }
 
 /* ---------- 响应式（知识库） ---------- */
-/* 窄屏：侧栏目录改由正文内联目录兜底（doc-toc-inline） */
+/* 窄屏：完全隐藏侧栏（它占满首屏、把正文挤下去），改由正文内联目录兜底 */
 .doc-toc-inline { display: none; }
 @media (max-width: 1023px) {
   .docs-layout { grid-template-columns: 1fr; }
-  .sidebar { position: static; height: auto; max-height: 42vh; }
+  .docs-layout .sidebar { display: none; }
   .sb-toc { display: none; }
   .sb-fold-btn { display: none; }
   .doc-toc-inline { display: block; margin: 0 0 20px; }
@@ -2789,3 +2789,53 @@ html[data-docstyle="plain"] .ib-search:focus { border-color: var(--c-text-muted)
 html[data-docstyle="plain"] .ib-q-num { color: var(--c-text-muted); }
 html[data-docstyle="plain"] .ib-q.active { border-left-color: var(--c-text-muted); background: var(--c-accent-soft); }
 html[data-docstyle="plain"] .ib-doc { padding: 26px 30px 30px; }
+
+/* ==================== 知识图谱关联区块（技能页） ==================== */
+.kg-links {
+  margin: 30px 0 8px; padding: 20px 22px;
+  border: 1px solid var(--c-border);
+  background: var(--c-accent-soft);
+}
+.kg-title {
+  font-size: 1.05rem; margin: 0 0 16px; padding: 0;
+  border: none; color: var(--c-text);
+}
+.kg-title::before { content: none; }
+.kg-ico { color: var(--c-accent); margin-right: 4px; }
+.kg-group { margin: 0 0 16px; }
+.kg-group:last-child { margin-bottom: 0; }
+.kg-sub {
+  font-size: 0.82rem; font-weight: 600; margin: 0 0 9px;
+  color: var(--c-text); border: none; padding: 0;
+}
+.kg-sub::before { content: none; }
+.kg-sub em { font-style: normal; color: var(--c-text-muted); font-weight: 400; }
+.kg-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.kg-chip {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 0.8rem; text-decoration: none; color: var(--c-text);
+  border: 1px solid var(--c-border); border-radius: 6px;
+  padding: 5px 12px; background: var(--c-panel-solid, var(--c-panel));
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.kg-chip:hover { border-color: var(--c-accent); text-decoration: none; transform: translateY(-1px); }
+.kg-pos { border-left: 3px solid var(--hud-cyan); }
+.kg-salary { font-family: var(--font-mono); font-size: 0.7rem; color: var(--hud-green); }
+.kg-neighbor { border-radius: 999px; font-size: 0.78rem; }
+.kg-qlist { list-style: none; margin: 0; padding: 0; }
+.kg-qlist li {
+  display: flex; align-items: baseline; gap: 10px;
+  padding: 6px 0; border-bottom: 1px dashed var(--c-border-soft, var(--c-border));
+  font-size: 0.85rem;
+}
+.kg-qlist li:last-child { border-bottom: none; }
+.kg-qlist a { color: var(--c-text); text-decoration: none; }
+.kg-qlist a:hover { color: var(--c-accent); }
+.kg-qpos {
+  flex: none; font-size: 0.68rem; color: var(--c-text-muted);
+  font-family: var(--font-mono);
+}
+/* 素白主题：关联区块降噪 */
+html[data-docstyle="plain"] .kg-links { background: var(--c-bg-2); border-color: var(--c-border); }
+html[data-docstyle="plain"] .kg-pos { border-left-color: var(--c-text-muted); }
+html[data-docstyle="plain"] .kg-salary { color: var(--c-text-muted); }

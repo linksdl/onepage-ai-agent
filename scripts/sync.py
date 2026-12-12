@@ -1355,7 +1355,13 @@ def main():
     emit_resources(resources, skills, subdomains, domains, papers)
     emit_library(lib, skills)
     emit_interview_nav()
-    print(f"[ok] 已生成 skilltree / positions / research / papers / resources / interview_nav 六个 toml"
+    # 技能知识图谱关联数据（岗位/面试题/邻近技能），供技能页关联区块读取
+    try:
+        import subprocess
+        subprocess.run([sys.executable, str(ROOT / "scripts" / "emit_skill_links.py")], check=True)
+    except Exception as _e:
+        print(f"[warn] skill_links.toml 生成失败：{_e}")
+    print(f"[ok] 已生成 skilltree / positions / research / papers / resources / interview_nav / skill_links 七个 toml"
           f"+ 内容库发布副本（site/content/），请构建验证：cd site && hugo")
     archive()
 

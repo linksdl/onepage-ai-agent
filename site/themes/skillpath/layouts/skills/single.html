@@ -106,6 +106,52 @@
       {{ .Content }}
     </div>
 
+    {{/* ===== 知识图谱关联区块（数据驱动 skill_links.toml）=====
+         关联岗位 / 关联面试题 / 邻近技能，让每个知识点形成互链网络 */}}
+    {{ $link := index (where hugo.Data.skill_links.link "id" $id) 0 }}
+    {{ with $link }}
+    <section class="kg-links" aria-label="知识关联">
+      <h2 class="kg-title"><span class="kg-ico">◈</span> <span data-i18n>知识关联</span></h2>
+
+      {{ with .positions }}
+      <div class="kg-group">
+        <h3 class="kg-sub"><span data-i18n>对应岗位要求</span> <em>· {{ len . }}</em></h3>
+        <div class="kg-chips">
+          {{ range . }}
+            <a class="kg-chip kg-pos" href="{{ "positions" | relURL }}/" title="{{ .note }}">
+              <b>{{ .name }}</b>{{ with .salary }}<span class="kg-salary">{{ . }}</span>{{ end }}
+            </a>
+          {{ end }}
+        </div>
+      </div>
+      {{ end }}
+
+      {{ with .questions }}
+      <div class="kg-group">
+        <h3 class="kg-sub"><span data-i18n>关联面试题</span> <em>· {{ len . }}</em></h3>
+        <ul class="kg-qlist">
+          {{ range . }}
+            <li><a href="{{ "interview" | relURL }}/#{{ .slug }}">{{ .title }}</a>
+              {{ with .position }}<span class="kg-qpos">{{ . }}</span>{{ end }}</li>
+          {{ end }}
+        </ul>
+      </div>
+      {{ end }}
+
+      {{ with .neighbors }}
+      <div class="kg-group">
+        <h3 class="kg-sub"><span data-i18n>邻近技能</span> <em>· {{ len . }}</em></h3>
+        <div class="kg-chips">
+          {{ range . }}
+            {{ $ns := index $skills . }}
+            {{ with $ns }}<a class="kg-chip kg-neighbor" href="{{ printf "skills/%s" .id | relURL }}">{{ .name }}</a>{{ end }}
+          {{ end }}
+        </div>
+      </div>
+      {{ end }}
+    </section>
+    {{ end }}
+
     {{/* 相关笔记（skilltree 的 post 字段） */}}
     {{ with $sk.post }}
       <aside class="doc-related">
