@@ -13,21 +13,4 @@ math = false
 
 Dify/Coze/n8n 可视化编排
 
-## 本地知识库资料
-
-> 以下资料来自本地知识库 `/Users/shengdaolin/Techs/`（按语义关联，视频不计入）；文档为课程讲义/论文原文。
-
-| 来源课程/书籍/题库 | 关联文档 | 格式 |
-| --- | --- | --- |
-| Learning/AI-Agents-in-Depth-zh-CN.pdf | AI-Agents-in-Depth-zh-CN.pdf | PDF |
-| LLMs/llm-cookbook | 7. 代理 Agent.md | MD |
-| LLMs/llm-cookbook | 7.代理 Agent.ipynb | IPYNB |
-| LLMs/LLMs | 55-大模型（LLMs）agent 面.pdf | PDF |
-| LLMs/LLMs | 多态大模型平台的应用研发与思考.pdf | PDF |
-| AI Basics/动手学强化学习 | 机器人流水线自动装卸平台虚拟实验设计与强化学习初探_陈荣川.caj | CAJ |
-| AI Basics/动手学深度学习 | modify_log.txt | TXT |
-| AI Basics/动手学深度学习 | modify_log.txt | TXT |
-
 ## 学习路径
-
-结合上表本地课程与论文实战，按「进阶」难度循序渐进；相关技能见同子领域其它技能点。

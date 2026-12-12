@@ -13,15 +13,9 @@ math = false
 
 DQN/Double/RAINBOW、经验回放与目标网络
 
-## 本地知识库资料
-
-> 以下资料来自本地知识库 `/Users/shengdaolin/Techs/`（按语义关联，视频不计入）；文档为课程讲义/论文原文。
-
-| 来源课程/书籍/题库 | 关联文档 | 格式 |
-| --- | --- | --- |
-| AI Basics/动手学强化学习 | 第8章-DQN改进算法.ipynb | IPYNB |
-| AI Basics/动手学强化学习 | 第7章-DQN算法.ipynb | IPYNB |
-
 ## 学习路径
 
-结合上表本地课程与论文实战，按「进阶」难度循序渐进；相关技能见同子领域其它技能点。
+## 推荐学习资源
+
+- [DQN 论文 (arXiv:1312.5602)](https://arxiv.org/abs/1312.5602)
+- [Rainbow DQN (arXiv:1710.02298)](https://arxiv.org/abs/1710.02298)

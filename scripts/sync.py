@@ -969,7 +969,7 @@ def emit_library(lib, skills):
                     fm_out.append(f'description = "{esc(desc)}"')
                 if "math" in rec["fm"]:
                     fm_out.append(f"math = {'true' if rec['fm']['math'] else 'false'}")
-                fm_out.append(f'source = "sources/content/skills/{fname}.md"')
+                # 公开站点不暴露任何源文件路径（含仓库内相对路径）
                 text = "+++\n" + "\n".join(fm_out) + "\n+++\n\n" + body
                 dest = pub_root / "skills" / fname / "index.md"
             else:

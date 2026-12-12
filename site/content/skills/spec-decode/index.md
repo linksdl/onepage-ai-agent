@@ -9,7 +9,6 @@ updated = "2026-12-12"
 version = 1
 description = "draft-verify 加速、小模型草稿与验证"
 math = false
-source = "sources/content/skills/spec-decode.md"
 +++
 
 # 投机解码
@@ -20,21 +19,10 @@ source = "sources/content/skills/spec-decode.md"
 
 draft-verify 加速、小模型草稿与验证（生成式模型 NIM 2-3× 加速）
 
-## 本地知识库资料
-
-> 以下资料来自本地知识库 `/Users/shengdaolin/Techs/`（按语义关联，视频不计入）；文档为课程讲义/论文原文。
-
-| 来源课程/书籍/题库 | 关联文档 | 格式 |
-| --- | --- | --- |
-| LLMs/LLMs | PyTorch模型训练调优&GPU并行加速宝典.pdf | PDF |
-| LLMs/LLMs | 63-LLM（大语言模型）部署加速方法——PagedAttention篇.pdf | PDF |
-| AI Basics/动手学深度学习 | 第十七章_模型压缩、加速及移动端部署.md | MD |
-| AI Basics/动手学深度学习 | 17.8.1 NCNN部署.md | MD |
-| AI Basics/DeepLearning-500-questions | 第十七章_模型压缩、加速及移动端部署.md | MD |
-| AI Basics/DeepLearning-500-questions | 17.8.1 NCNN部署.md | MD |
-| Learning/LLMs | 63-LLM（大语言模型）部署加速方法——PagedAttention篇.pdf | PDF |
-| Learning/LLMs | 64-大模型推理加速工具 —— vLLM.pdf | PDF |
-
 ## 学习路径
 
-结合上表本地课程与论文实战，按「高阶」难度循序渐进；相关技能见同子领域其它技能点。
+## 推荐学习资源
+
+- [ONNX 官网](https://onnx.ai/)
+- [NVIDIA TensorRT](https://developer.nvidia.com/tensorrt)
+- [vLLM 官方文档](https://docs.vllm.ai/)

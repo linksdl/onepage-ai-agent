@@ -21,10 +21,14 @@ math = false
 
 ## 资料说明
 
-> 本地知识库 `/Users/shengdaolin/Techs/` 暂无与该技能直接对应的文档资料；本节内容基于技能定义整理，关键术语已联网核实。后续如本地补充相关资料，将自动关联到此页。
-
 ## 自测
 
 - 能否说清「事件循环与异步 I/O」的原理与适用场景？
 - 能否说清「npm 生态」的原理与适用场景？
 - 能否说清「Node 服务端工程」的原理与适用场景？
+
+## 推荐学习资源
+
+- [Python 官方文档](https://docs.python.org/3/)
+- [cppreference](https://en.cppreference.com/)
+- [Rust 官方教材](https://doc.rust-lang.org/book/)

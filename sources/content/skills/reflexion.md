@@ -13,21 +13,9 @@ math = false
 
 语言化经验、失败轨迹反馈与再尝试、Actor/Evaluator/Self-Reflection 三角分工、无梯度语言强化学习
 
-## 本地知识库资料
-
-> 以下资料来自本地知识库 `/Users/shengdaolin/Techs/`（按语义关联，视频不计入）；文档为课程讲义/论文原文。
-
-| 来源课程/书籍/题库 | 关联文档 | 格式 |
-| --- | --- | --- |
-| AI Basics/动手学强化学习 | 第10章-Actor-Critic算法.ipynb | IPYNB |
-| AI Basics/动手学强化学习 | 09.Actor-Critic 算法.ipynb | IPYNB |
-| LLMs/LLMs | 39-强化学习在自然语言处理下的应用篇.pdf | PDF |
-| LLMs/LLMs | 38-大模型（LLMs）强化学习—— PPO 面.pdf | PDF |
-| AutoDrive-VLA/04-端到端与VLA（端到端-多模态-大模型-VLA） | 2.4-强化学习.pdf | PDF |
-| AutoDrive-VLA/04-端到端与VLA（端到端-多模态-大模型-VLA） | 五、强化学习算法介绍.pdf | PDF |
-| AI Basics/Interview-for-Algorithm-Engineer | 强化学习高频知识点.md | MD |
-| AI Basics/Deep-Learning-Interview-Book | 强化学习.md | MD |
-
 ## 学习路径
 
-结合上表本地课程与论文实战，按「进阶」难度循序渐进；相关技能见同子领域其它技能点。
+## 推荐学习资源
+
+- [Reflexion 论文 (arXiv:2303.11366)](https://arxiv.org/abs/2303.11366)
+- [ReAct 论文 (arXiv:2210.03629)](https://arxiv.org/abs/2210.03629)

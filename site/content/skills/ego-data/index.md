@@ -9,7 +9,6 @@ updated = "2026-12-12"
 version = 1
 description = "EgoMimic 类 egocentric 视频数据工程"
 math = false
-source = "sources/content/skills/ego-data.md"
 +++
 
 # 第一人称数据管线
@@ -30,8 +29,11 @@ EgoMimic 类 egocentric 视频数据工程
 
 ## 资料说明
 
-> 本地知识库 `/Users/shengdaolin/Techs/` 暂无与该技能直接对应的文档资料；本节内容基于技能定义整理，关键术语已联网核实。后续如本地补充相关资料，将自动关联到此页。
-
 ## 自测
 
 - 能否说清「EgoMimic 类 egocentric 视频数据工程」的原理与适用场景？
+
+## 推荐学习资源
+
+- [Hugging Face Datasets 文档](https://huggingface.co/docs/datasets/)
+- [Data-Centric AI](https://www.datacentricai.org/)

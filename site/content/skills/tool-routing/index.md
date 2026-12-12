@@ -9,7 +9,6 @@ updated = "2026-12-12"
 version = 1
 description = "语义匹配选工具、路由策略与降级"
 math = false
-source = "sources/content/skills/tool-routing.md"
 +++
 
 # 工具选择与路由
@@ -27,9 +26,13 @@ source = "sources/content/skills/tool-routing.md"
 
 ## 资料说明
 
-> 本地知识库 `/Users/shengdaolin/Techs/` 暂无与该技能直接对应的文档资料；本节内容基于技能定义整理，关键术语已联网核实。后续如本地补充相关资料，将自动关联到此页。
-
 ## 自测
 
 - 能否说清「语义匹配选工具」的原理与适用场景？
 - 能否说清「路由策略与降级」的原理与适用场景？
+
+## 推荐学习资源
+
+- [ReAct 论文 (arXiv:2210.03629)](https://arxiv.org/abs/2210.03629)
+- [LangGraph 官方文档](https://langchain-ai.github.io/langgraph/)
+- [LlamaIndex Agents](https://docs.llamaindex.ai/en/stable/module_guides/delegating/)

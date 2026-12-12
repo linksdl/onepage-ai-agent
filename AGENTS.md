@@ -536,37 +536,30 @@ sources/content/（内容库：技能讲解/论文精读/博客/研究/面试题
 - **技能↔文档映射**：`materials/techs/skill_source_map.json`（378 技能 × 每技能
   最多 8 个高相关文档，score≥2/≥3 去噪；语义匹配技能 id/name/note 关键词）。
   296/378 技能能匹配到本地资料；其余按「找不到再联网补充」处理。
-- **长期通用工具（用户 2026-12-12 最终定：慢慢来、一个文档一个文档）**：
-  - **唯一日常入口 = `scripts/techs.py`**（配置驱动、增量、可追溯）。旧
-    `scripts/sync_techs.py` 仅作为抽取函数库被其复用，**不要再直接批量跑它**。
-  - 配置 `materials/techs/config.json`：源根目录、文档类型识别规则、岗位映射、
-    输出位置、匹配阈值——以后加文件夹/改规则只动这里。
-  - 状态 `materials/techs/state.json`：每份文档的 sha / 类型 / 状态(pending|done|
-    changed|skipped|missing) / 落点。变更检测与增量重建全靠它。
-  - 标准流程（每次一份或小步）：
-    `python3 scripts/techs.py scan [--limit N]` 登记 →
-    `status` / `next` 看进度 → `process <路径或关键词> [--dry-run]` 处理一份 →
-    `trace <关键词>` 反查落点 → `changed` 看待重建 → `publish` 生成站点。
-  - 处理时按源精细替换该文档的片段/题目，**不误伤其他来源**；重复处理幂等。
-  - 面试题落 `sources/content/interview/*.md`（带 source_file/sha/loc），
-    知识点补进 `sources/content/skills/<id>.md` 的「来自本地知识库」章节。
-  - 已有深度正文的技能（transformer/python/ad-overview）只在末尾追加，不覆盖原正文。
-  - **推送节奏**：用户明确不要一次性全推——每天/每次推一点，长期过程；commit/push
-    需人确认后再做，工具只生成内容不自动推送。
-- **溯源索引（可维护关键）**：`materials/techs/sync_index.json` 是「源文件 ↔ 站点落点」
-  双向索引：
-  - `interview` / `knowledge` 明细：每篇题目、每个技能片段都记 `source_file`（Techs 相对
-    路径）+ `source_sha`（sha256 前 12 位）+ 原文定位；题目 front matter 内也写入这三个字段。
-  - `by_source`：源文件 → 影响的题目文件名 + 技能 ID 列表。改任一本地资料后，
-    `python3 scripts/sync_techs.py query --source <关键词>` 可精确查出受影响页面。
-- **增量重建**：只重做某个源文件，不碰其他内容——
-  `python3 scripts/sync_techs.py interview --source <路径关键词>` 或
-  `python3 scripts/sync_techs.py knowledge --source <路径关键词>`；全量则不带 --source。
-  之后固定跑 `python3 scripts/sync.py` + 构建推送。
-- **清洗规则**：PDF 提取去页眉/广告/水印/URL/控制字符；题干归一（去编号、合并中文空格）；
-  技能匹配用强词（≥4 字）避免泛词误命中；无可靠技能时用资料源默认标签。
-- **重新扫描信息源台账**：Techs 目录结构变化后重跑扫描脚本更新 techs.md +
-  skill_source_map.json，再跑 sync_techs.py + sync.py。
+- **⚠️ 公开站禁止出现本地痕迹（用户 2026-12-12 最终裁定，最高优先级）**：
+  网站是**公开站**，除本人外所有人都能访问。绝对不得在 `sources/content/`、
+  `site/content/` 或任何发布内容中出现：本地绝对路径 `/Users/shengdaolin/Techs/`、
+  本地文件名/目录名表格、PDF 原文片段（含作者邮箱/Github）、`source_file`/
+  `source_sha`/`source_loc` 溯源字段、任何 `source =` 仓库内路径。
+  **Techs 只作离线知识参考，不把本地资料内容搬上公开站。**
+- **信息来源正确做法**：技能页的「## 推荐学习资源」章节只放**公开可搜**的资源链接
+  （arXiv 论文 / 官方课程 / 官方文档 / 知名开源项目）。能找到公开链接就写链接，
+  找不到就不写。由 `scripts/add_public_resources.py` 维护（资源包 `P` + 技能映射 `M`
+  在脚本内，权威域名白名单信任，非权威链接 HTTP 校验通过才写入）。
+- **已废弃工具（不要再跑）**：`scripts/sync_techs.py`、`scripts/techs.py`、
+  `materials/techs/config.json`/`state.json`/`sync_index.json` 曾把本地原文/溯源字段
+  写入公开内容，**现已停用**。若误跑导致本地痕迹回流，用
+  `python3 scripts/clean_local_traces.py all` 清理，再跑 `sync.py` 重新生成站点。
+- **校验发布前清洁度**（每次 sync 后必查）：
+  `grep -rl '/Users/shengdaolin' site/content/ | wc -l` 必须为 0；
+  `grep -rl 'source_file\|来自本地知识库' site/content/ | wc -l` 必须为 0。
+- **推送节奏**：用户明确不要一次性全推——每天/每次推一点，长期过程；commit/push
+  需人确认后再做。
+- **Techs 台账保留**：`sources/techs.md`（信息源清单）与
+  `materials/techs/skill_source_map.json`（技能↔文档语义映射）作为**离线参考数据**
+  保留，但不再用于向公开站注入内容。Techs 目录只读扫描、永不修改。
+- **Zone.Identifier**：Techs 里 Windows 下载标记文件（4158 个 0 字节垃圾）
+  已于 2026-12-12 清理，备份在 `Techs_zoneid_backup_20261212/`。
 - **Zone.Identifier**：Techs 里 Windows 下载标记文件（4158 个 0 字节垃圾）
   已于 2026-12-12 清理，备份在 `Techs_zoneid_backup_20261212/`。
 

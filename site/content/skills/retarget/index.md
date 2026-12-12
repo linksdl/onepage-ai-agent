@@ -9,7 +9,6 @@ updated = "2026-12-12"
 version = 1
 description = "人体动作→机器人本体映射（JD P1）"
 math = false
-source = "sources/content/skills/retarget.md"
 +++
 
 # 跨本体动作重定向
@@ -20,36 +19,10 @@ source = "sources/content/skills/retarget.md"
 
 人体动作→机器人本体映射（JD P1）
 
-## 本地知识库资料
-
-> 以下资料来自本地知识库 `/Users/shengdaolin/Techs/`（按语义关联，视频不计入）；文档为课程讲义/论文原文。
-
-| 来源课程/书籍/题库 | 关联文档 | 格式 |
-| --- | --- | --- |
-| PhyAI-shenlan/40-人形机器人运动控制 | 37-1实践7：使用 GMR 完成人体动作到 G1 的运动重定向.pdf | PDF |
-| PhyAI-shenlan/40-人形机器人运动控制 | 30深蓝学院-人形机器人运动控制-第5章-课件_学员版.pdf | PDF |
-
-## 核心知识点（本地资料摘录）
-
-> 由关联课程讲义/PDF 自动摘录整合，供复习参考；完整内容以原文档为准。
-
-- 实践7：使⽤GMR完成⼈体动作到G1的运动重
-- 深蓝学院《⼈形机器⼈运动控制》课程第5章
-- 💡实践7（GMR）与实践8（AMP）为前后衔接的关联作业：实践7⽤GMR⽣成的重定向运
-- 动数据，需要接⼊实践8AMP算法训练。
-- 实践7基于开源⼯具GMR（GeneralMotionRetargeting），完成⼈体动作数据到UnitreeG129DoF
-- ⼈形机器⼈的运动重定向，核⼼流程如下：
-- 你需要修改源码中的 smplx_to_robot_dataset.
-- 重定向结果可在GMR⾃带的MuJoCo窗⼝中可视化播放；
-- npz 格式数据，可被实践8的AMP数据加载器直接读取与训练。
-- 我们提供的参考样例 B12_-_walk_turn_right_(90)_stageii.
-- 你需要⾃⾏⽣成新的⾛路、跑步、⾛跑切换或转弯等全新动作数据。
-- 希望通过完成本次作业，你能具备以下能⼒：
-- 理解运动重定向 说明⼈体⻣架与机器⼈⻣架之间的结构差异
-- 使⽤AMASS数据 能读取SMPL-X格式的⼈体动作
-- 配置GMR 能选择unitree_g1并运⾏重定向
-- 理解关键⾝体映射 能解释⼈体关键点如何对应到G1连杆
-
 ## 学习路径
 
-结合上表本地课程与论文实战，按「高阶」难度循序渐进；相关技能见同子领域其它技能点。
+## 推荐学习资源
+
+- [Modern Robotics 教材](https://modernrobotics.northwestern.edu/)
+- [ROS2 官方文档](https://docs.ros.org/en/rolling/)
+- [Peter Corke Robotics Toolbox](https://petercorke.com/toolboxes/robotics-toolbox/)

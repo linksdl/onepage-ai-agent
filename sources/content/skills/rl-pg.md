@@ -13,42 +13,7 @@ math = false
 
 REINFORCE、基线与方差缩减、探索-利用（ε-greedy/熵正则/参数噪声）、GAE
 
-## 本地知识库资料
-
-> 以下资料来自本地知识库 `/Users/shengdaolin/Techs/`（按语义关联，视频不计入）；文档为课程讲义/论文原文。
-
-| 来源课程/书籍/题库 | 关联文档 | 格式 |
-| --- | --- | --- |
-| LLMs/LLMs | 11-Asynchronous Methods for Deep Reinforcement Learning.pdf | PDF |
-| LLMs/LLMs | 19-大模型外挂知识库优化——如何利用大模型辅助召回？.pdf | PDF |
-| AI Basics/动手学强化学习 | 第9章-策略梯度算法.ipynb | IPYNB |
-| AI Basics/动手学强化学习 | Mastering Chess and Shogi by Self-Play with a
-General Reinforcement Learning Algorithm.PDF | PDF |
-| AutoDrive/03-规划控制与预测 | Deep Reinforcement Learning for Autonomous Driving：A Survey 2020.pdf | PDF |
-| AutoDrive/01-感知与融合 | 36_第六章PPT-part2.pdf | PDF |
-| AutoDrive/01-感知与融合 | 35_第六章PPT-part1.pdf | PDF |
-| PhyAIs/20250915-具身大脑+小脑算法与实战全栈教程-ok | VLA-RL_Towards Masterful and General Robotic Manipulation with Scalable Reinforcement Learning.pdf | PDF |
-
 ## 学习路径
-
-结合上表本地课程与论文实战，按「进阶」难度循序渐进；相关技能见同子领域其它技能点。
-
-## 来自本地知识库（第一手资料）
-
-> 以下内容按原文摘录自本地知识库 `/Users/shengdaolin/Techs/`，按目录顺序同步并去重；公式、代码与图片引用均保留。
-
-### 来源：`PhyAIs/20260310-VLA+RL算法与实战课程-ok/课程PPT/1.3 强化学习算法基础 30min.pdf`（sha `440b8f3db9e6`）· 第13页
-
-具身智能之心
-策略梯度方法介绍
-REINFORCE
-优势函数
-REINFORCE 更新幅度太大 TRPO Trust Region Policy Optimization
-TRPO 计算开销大 PPO Proximal Policy Optimization
-约束
-Wang Shusen, deep reinforcement learning
-
-### 来源：`AI Basics/动手学强化学习/learn-lr-master/2.进阶篇/08.策略梯度算法.ipynb`（sha `ba2b93220ebb`）· 08.策略梯度算法
 
 ## 1. REINFORCE算法
 
@@ -147,3 +112,7 @@ t=0
 2.3 数据统计分析 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
 2.4 搜索排序问题形式化 . . . . . . . . . . . . . . . . . . . . . . . . . 24
 
+## 推荐学习资源
+
+- [PPO 论文 (arXiv:1707.06347)](https://arxiv.org/abs/1707.06347)
+- [Stable-Baselines3 文档](https://stable-baselines3.readthedocs.io/)

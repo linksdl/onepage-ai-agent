@@ -9,7 +9,6 @@ updated = "2026-12-12"
 version = 1
 description = "动态数组均摊扩容、前缀和/差分、双指针与滑动窗口"
 math = false
-source = "sources/content/skills/algo-array.md"
 +++
 
 # 数组与双指针
@@ -20,15 +19,10 @@ source = "sources/content/skills/algo-array.md"
 
 动态数组均摊扩容、前缀和/差分、双指针与滑动窗口
 
-## 本地知识库资料
-
-> 以下资料来自本地知识库 `/Users/shengdaolin/Techs/`（按语义关联，视频不计入）；文档为课程讲义/论文原文。
-
-| 来源课程/书籍/题库 | 关联文档 | 格式 |
-| --- | --- | --- |
-| AI Basics/动手学强化学习 | 第5章-时序差分算法.ipynb | IPYNB |
-| AI Basics/动手学强化学习 | 04.时序差分算法.ipynb | IPYNB |
-
 ## 学习路径
 
-结合上表本地课程与论文实战，按「入门」难度循序渐进；相关技能见同子领域其它技能点。
+## 推荐学习资源
+
+- [VisuAlgo 算法可视化](https://visualgo.net/en)
+- [《算法导论》CLRS 官网](https://www.clrs.cc/)
+- [LeetCode 题库](https://leetcode.com/)

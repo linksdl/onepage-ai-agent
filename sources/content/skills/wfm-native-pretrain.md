@@ -13,21 +13,10 @@ math = false
 
 原生预训练 vs 通用视频生成器后训练改造的范式之争（Kairos）
 
-## 本地知识库资料
-
-> 以下资料来自本地知识库 `/Users/shengdaolin/Techs/`（按语义关联，视频不计入）；文档为课程讲义/论文原文。
-
-| 来源课程/书籍/题库 | 关联文档 | 格式 |
-| --- | --- | --- |
-| LLMs/LLMs | 60-怎么让英文大语言模型支持中文？（三） —— 对预训练模型进行指令微调.pdf | PDF |
-| LLMs/LLMs | 34-基于lora的llama2二次预训练.pdf | PDF |
-| AI Basics/动手学自然语言处理 | 第8章-预训练语言模型.ipynb | IPYNB |
-| AI Basics/动手学机器学习 | ex5.pdf | PDF |
-| AI Basics/动手学机器学习 | ML-Exercise5.ipynb | IPYNB |
-| PhyAIs/20260310-VLA+RL算法与实战课程-ok | flow_sde_vs_flow_noise.md | MD |
-| PhyAIs/20250215-视觉语言导航！VLN算法与实战课程（视频+答疑） | 3.3_预训练模型.pdf | PDF |
-| Learning/LLMs | 60-怎么让英文大语言模型支持中文？（三） —— 对预训练模型进行指令微调.pdf | PDF |
-
 ## 学习路径
 
-结合上表本地课程与论文实战，按「高阶」难度循序渐进；相关技能见同子领域其它技能点。
+## 推荐学习资源
+
+- [World Models 论文 (arXiv:1803.10122)](https://arxiv.org/abs/1803.10122)
+- [NVIDIA Cosmos (arXiv:2402.17177)](https://arxiv.org/abs/2402.17177)
+- [Genie 论文 (arXiv:2402.15319)](https://arxiv.org/abs/2402.15319)

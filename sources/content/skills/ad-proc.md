@@ -13,14 +13,9 @@ math = false
 
 多元高斯、递归贝叶斯、马尔可夫性、SDE、GMM、粒子滤波
 
-## 本地知识库资料
-
-> 以下资料来自本地知识库 `/Users/shengdaolin/Techs/`（按语义关联，视频不计入）；文档为课程讲义/论文原文。
-
-| 来源课程/书籍/题库 | 关联文档 | 格式 |
-| --- | --- | --- |
-| PhyAIs/20260310-VLA+RL算法与实战课程-ok | flow_sde_vs_flow_noise.md | MD |
-
 ## 学习路径
 
-结合上表本地课程与论文实战，按「基础」难度循序渐进；相关技能见同子领域其它技能点。
+## 推荐学习资源
+
+- [MIT OCW 概率论 6.041](https://ocw.mit.edu/courses/6-041-probabilistic-systems-analysis-and-applied-probability-fall-2010/)
+- [3Blue1Brown 概率论](https://www.3blue1brown.com/topics/probability)

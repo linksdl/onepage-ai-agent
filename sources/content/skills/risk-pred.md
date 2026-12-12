@@ -19,8 +19,11 @@ RoboRisk 类轨迹风险评估
 
 ## 资料说明
 
-> 本地知识库 `/Users/shengdaolin/Techs/` 暂无与该技能直接对应的文档资料；本节内容基于技能定义整理，关键术语已联网核实。后续如本地补充相关资料，将自动关联到此页。
-
 ## 自测
 
 - 能否说清「RoboRisk 类轨迹风险评估」的原理与适用场景？
+
+## 推荐学习资源
+
+- [Hugging Face Safety](https://huggingface.co/docs/transformers/main/en/tasks/text_classification)
+- [OWASP LLM Top 10](https://owasp.org/www-project-top-10-for-large-language-model-applications/)

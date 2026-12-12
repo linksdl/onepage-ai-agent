@@ -9,7 +9,6 @@ updated = "2026-12-12"
 version = 1
 description = "从通用底座到垂域可用的完整路径"
 math = false
-source = "sources/content/skills/domain-llm.md"
 +++
 
 # 领域大模型落地方法论
@@ -25,8 +24,6 @@ source = "sources/content/skills/domain-llm.md"
 - **从通用底座到垂域可用的完整路径**
 
 ## 资料说明
-
-> 本地知识库 `/Users/shengdaolin/Techs/` 暂无与该技能直接对应的文档资料；本节内容基于技能定义整理，关键术语已联网核实。后续如本地补充相关资料，将自动关联到此页。
 
 ## 自测
 

@@ -9,7 +9,6 @@ updated = "2026-12-12"
 version = 1
 description = "思考 token 预算、成本-质量权衡、分级思考"
 math = false
-source = "sources/content/skills/think-budget.md"
 +++
 
 # 推理预算控制
@@ -20,21 +19,9 @@ source = "sources/content/skills/think-budget.md"
 
 思考 token 预算、成本-质量权衡、分级思考
 
-## 本地知识库资料
-
-> 以下资料来自本地知识库 `/Users/shengdaolin/Techs/`（按语义关联，视频不计入）；文档为课程讲义/论文原文。
-
-| 来源课程/书籍/题库 | 关联文档 | 格式 |
-| --- | --- | --- |
-| LLMs/llm-cookbook | 2. 语言模型，提问范式与 Token Language Models, the Chat Format and Tokens.md | MD |
-| LLMs/llm-cookbook | 2.语言模型，提问范式与 Token Language Models, the Chat Format and Tokens.ipynb | IPYNB |
-| LLMs/LLMs | 58-怎么让英文大语言模型支持中文？（一） —— 构建中文tokenization.pdf | PDF |
-| LLMs/LLMs | 多态大模型平台的应用研发与思考.pdf | PDF |
-| AutoDrive/01-感知与融合 | 6.2.3 Occupancy自动化标注思考.pdf | PDF |
-| AutoDrive/01-感知与融合 | 6.2.2 BEV车道线自动化标注思考.pdf | PDF |
-| Learning/LLMs | 2. 语言模型，提问范式与 Token Language Models, the Chat Format and Tokens.md | MD |
-| Learning/LLMs | 2.语言模型，提问范式与 Token Language Models, the Chat Format and Tokens.ipynb | IPYNB |
-
 ## 学习路径
 
-结合上表本地课程与论文实战，按「高阶」难度循序渐进；相关技能见同子领域其它技能点。
+## 推荐学习资源
+
+- [Chain-of-Thought 论文 (arXiv:2201.11903)](https://arxiv.org/abs/2201.11903)
+- [Tree of Thoughts 论文 (arXiv:2305.10601)](https://arxiv.org/abs/2305.10601)

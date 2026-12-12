@@ -494,3 +494,9 @@ V2X（Vehicle-to-Everything）是指车辆与一切事物的通信，包括：
 **下一步建议**：掌握本文核心概念后，可继续深入中级级别的专题文档——如 BEV 感知专题、端到端规划专题、VLA 驾驶模型专题等。每个专题将在入门基础上进行更深度的技术剖析和前沿追踪。
 
 > 本文中引用的外部课程 / 开源项目 / 文档等一手资源，已收录进站内「资源导航」页（`/resources`），技能文档页的「参考资源」区会自动展示与本文关联的条目。
+
+## 推荐学习资源
+
+- [CARLA 仿真器文档](https://carla.readthedocs.io/)
+- [Baidu Apollo 开源平台](https://apollo.auto/)
+- [nuScenes 数据集](https://www.nuscenes.org/)

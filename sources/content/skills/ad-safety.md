@@ -13,15 +13,9 @@ math = false
 
 ISO 26262/ASIL 分级、SOTIF、冗余设计、L3+ 责任划分与各国法规
 
-## 本地知识库资料
-
-> 以下资料来自本地知识库 `/Users/shengdaolin/Techs/`（按语义关联，视频不计入）；文档为课程讲义/论文原文。
-
-| 来源课程/书籍/题库 | 关联文档 | 格式 |
-| --- | --- | --- |
-| AI Basics/动手学深度学习 | Chapter 2_TheBasisOfMachineLearning.md | MD |
-| AI Basics/DeepLearning-500-questions | Chapter 2_TheBasisOfMachineLearning.md | MD |
-
 ## 学习路径
 
-结合上表本地课程与论文实战，按「高阶」难度循序渐进；相关技能见同子领域其它技能点。
+## 推荐学习资源
+
+- [Hugging Face Safety](https://huggingface.co/docs/transformers/main/en/tasks/text_classification)
+- [OWASP LLM Top 10](https://owasp.org/www-project-top-10-for-large-language-model-applications/)

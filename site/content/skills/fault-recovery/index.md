@@ -9,7 +9,6 @@ updated = "2026-12-12"
 version = 1
 description = "异常检测-降级-恢复策略链"
 math = false
-source = "sources/content/skills/fault-recovery.md"
 +++
 
 # 故障恢复与重试
@@ -26,8 +25,12 @@ source = "sources/content/skills/fault-recovery.md"
 
 ## 资料说明
 
-> 本地知识库 `/Users/shengdaolin/Techs/` 暂无与该技能直接对应的文档资料；本节内容基于技能定义整理，关键术语已联网核实。后续如本地补充相关资料，将自动关联到此页。
-
 ## 自测
 
 - 能否说清「异常检测-降级-恢复策略链」的原理与适用场景？
+
+## 推荐学习资源
+
+- [Linux 内核文档](https://www.kernel.org/doc/)
+- [Docker 官方文档](https://docs.docker.com/)
+- [Git 官方文档](https://git-scm.com/doc)

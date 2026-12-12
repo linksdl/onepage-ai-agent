@@ -13,18 +13,9 @@ math = false
 
 Test-Time Compute、best-of-n 动作采样
 
-## 本地知识库资料
-
-> 以下资料来自本地知识库 `/Users/shengdaolin/Techs/`（按语义关联，视频不计入）；文档为课程讲义/论文原文。
-
-| 来源课程/书籍/题库 | 关联文档 | 格式 |
-| --- | --- | --- |
-| LLMs/LLMs | 18-Training Compute-Optimal Large Language Models.pdf | PDF |
-| AI Basics/动手学深度学习 | neural-style_origin.md | MD |
-| AI Basics/动手学深度学习 | index_origin.md | MD |
-| Learning/LLMs | 18-Training Compute-Optimal Large Language Models.pdf | PDF |
-| Learning/LLMs-Interview | 18-Training Compute-Optimal Large Language Models.pdf | PDF |
-
 ## 学习路径
 
-结合上表本地课程与论文实战，按「高阶」难度循序渐进；相关技能见同子领域其它技能点。
+## 推荐学习资源
+
+- [Chain-of-Thought 论文 (arXiv:2201.11903)](https://arxiv.org/abs/2201.11903)
+- [Tree of Thoughts 论文 (arXiv:2305.10601)](https://arxiv.org/abs/2305.10601)

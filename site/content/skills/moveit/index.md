@@ -9,7 +9,6 @@ updated = "2026-12-12"
 version = 1
 description = "运动规划栈（OMPL/CHOMP/STOMP、cuRobo）、碰撞检测与轨迹执行"
 math = false
-source = "sources/content/skills/moveit.md"
 +++
 
 # MoveIt2
@@ -20,14 +19,9 @@ source = "sources/content/skills/moveit.md"
 
 运动规划栈（OMPL/CHOMP/STOMP、cuRobo）、碰撞检测与轨迹执行
 
-## 本地知识库资料
-
-> 以下资料来自本地知识库 `/Users/shengdaolin/Techs/`（按语义关联，视频不计入）；文档为课程讲义/论文原文。
-
-| 来源课程/书籍/题库 | 关联文档 | 格式 |
-| --- | --- | --- |
-| AI Basics/动手学强化学习 | GraspIt_RA04-complete-system.pdf | PDF |
-
 ## 学习路径
 
-结合上表本地课程与论文实战，按「进阶」难度循序渐进；相关技能见同子领域其它技能点。
+## 推荐学习资源
+
+- [ROS2 官方文档](https://docs.ros.org/en/rolling/)
+- [MoveIt2 官方文档](https://moveit.picknik.ai/)
