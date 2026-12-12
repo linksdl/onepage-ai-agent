@@ -1033,6 +1033,11 @@ a.sb-skill:hover {
 
 /* ---------- 文档页 ---------- */
 .doc-content { padding: 28px 32px 32px; max-width: 980px; }
+/* 技能页正文宽度在所有阅读主题下保持一致：
+   .doc-content 与 .post 同挂一个 article，max-width 必须唯一，
+   否则不同 docstyle 主题（plain 等）覆盖规则不同会导致宽度忽宽忽窄。 */
+.docs-layout .doc-content.post { max-width: 980px; width: 100%; }
+html[data-docstyle] .docs-layout .doc-content.post { max-width: 980px; width: 100%; }
 
 /* 阅读进度条（docs.js 按滚动驱动，固定视口顶部） */
 .read-progress {
