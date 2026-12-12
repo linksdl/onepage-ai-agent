@@ -9,6 +9,9 @@
    ⑤ nav-edge：主导航溢出态（2026-11-26 菜单 10 项 + 等宽格子后，EN 或
      窄窗口下 nav 内容超宽）——右缘渐隐 mask 提示可滑（滑到底自动摘除），
      悬停导航时滚轮纵向转横向滚动
+   ⑥ github-star：页头 Star 数字（2026-12-12 新增，GitHub REST API 拉
+     stargazers_count，30 分钟 localStorage 缓存抗限流，失败则隐藏数字仅留
+     "Star" 文字，不影响按钮跳转；仓库地址取 hd-star-count 的 data-repo）
    各模块对缺失元素自带空值守卫；storage 键英文原生命名。
    ============================================================ */
 (function () {
@@ -75,7 +78,46 @@
       document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !spPop.hidden) spToggle(false); });
     }
 
-    /* ---------- ④ visitor-stats：交给不蒜子（footer 脚本），此处不再本地计数 ---------- */
+    /* ---------- ④ visitor-stats：交给 Vercount / 不蒜子（footer 脚本），此处不本地计数 ---------- */
+
+    /* ---------- ⑥ github-star：页头 Star 数字（GitHub REST API + 缓存） ---------- */
+    var starEl = document.getElementById("hd-star-count");
+    if (starEl) {
+      var repoUrl = starEl.getAttribute("data-repo") || "";
+      var m = repoUrl.match(/github\.com\/([^\/]+)\/([^\/]+?)(?:\.git)?\/?$/);
+      if (m) {
+        var api = "https://api.github.com/repos/" + m[1] + "/" + m[2];
+        var cacheKey = "gh-stars-" + m[1] + "-" + m[2];
+        var cache = readJSON(cacheKey, null);
+        var fresh = cache && (Date.now() - (cache.t || 0) < 30 * 60 * 1000);
+        function showStars(n) {
+          starEl.textContent = n;
+          starEl.classList.add("show");
+        }
+        if (fresh && typeof cache.n === "number") {
+          showStars(cache.n);
+        } else {
+          /* fetch 失败/限流/离线：静默降级，只保留 "Star" 链接文字 */
+          var xhr = new XMLHttpRequest();
+          xhr.open("GET", api, true);
+          xhr.setRequestHeader("Accept", "application/vnd.github+json");
+          xhr.onreadystatechange = function () {
+            if (xhr.readyState !== 4) return;
+            if (xhr.status === 200) {
+              try {
+                var data = JSON.parse(xhr.responseText);
+                if (typeof data.stargazers_count === "number") {
+                  showStars(data.stargazers_count);
+                  writeJSON(cacheKey, { n: data.stargazers_count, t: Date.now() });
+                }
+              } catch (e) {}
+            }
+            /* 任何失败都不显示数字，starEl 保持空 + 无 .show */
+          };
+          xhr.send();
+        }
+      }
+    }
 
     /* ---------- ⑤ nav-edge：主导航溢出渐隐提示 + 滚轮横向转发 ---------- */
     var nav = document.querySelector(".site-nav");

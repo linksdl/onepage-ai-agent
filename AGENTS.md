@@ -627,9 +627,15 @@ KaTeX 等静态资源按子路径服务。**不要给 server 传 --baseURL 覆�
   - `static/js/site.js` 模块：①悬浮回顶 backtop（滚出 600px 显现，
     smooth 回顶）②文末红心点赞（localStorage 键 like-counts/liked-pages，
     data-like-key=RelPermalink）③赞助双收款码弹层开关 ④页脚**全站**
-    访客/浏览（2026-11-27 改：不蒜子 busuanzi，footer.html 引入
-    busuanzi.pure.mini.js，元素 id `busuanzi_value_site_uv` / `site_pv`；
-    旧 localStorage 本地计数已移除，页脚文案改「站点统计 / 全站访客累计」）
+    访客/浏览（2026-11-27 改不蒜子 → **2026-12-12 改 Vercount**：
+    footer.html 引入 `https://events.vercount.one/js`，因不蒜子官方
+    `busuanzi.ibruce.info/busuanzi` 接口长期 502 取不到数；Vercount 完全
+    兼容原元素 id `busuanzi_value_site_uv` / `site_pv`，首次访问自动迁移
+    旧数据，勿回退 busuanzi 脚本。旧 localStorage 本地计数已移除，页脚
+    文案「站点统计 / 全站访客累计」）⑤页头 GitHub Star 数字（site.js
+    模块⑥：GitHub REST API `/repos/{owner}/{repo}` 取 stargazers_count，
+    header.html 的 `#hd-star-count` data-repo 传仓库地址，30 分钟缓存键
+    `gh-stars-*`，失败静默降级只留 "Star" 文字，CSS `.show` 控制显隐）
   - 文末反馈模块 partials/feedback.html：四入口 = GitHub Issues（报告
     错误/修改建议/推荐论文 三模板 + query 预填【标题】与本页回链及分节
     骨架；[params.feedback] 配模板文件名，仓库上线后建
