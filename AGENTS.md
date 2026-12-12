@@ -187,6 +187,8 @@ sources/                ★ 唯一数据源层（markdown 纯文本，VSCode 直
   research.md             文献学习记录表（21 条；→ site/data/research.toml）
   papers.md               前沿论文台账（7 篇；→ site/data/papers.toml → /papers）
   resources.md            外部资源导航表（68 条；→ site/data/resources.toml → /resources）
+  techs.md                本地知识库信息源台账（64 源/3515 文档；由 materials/techs 扫描生成，
+                          见下「Techs 本地知识库」节）——技能内容的本地源头
   content/                ★ 内容库（唯一原始内容源头，五板块，见「内容库」节）
     skills/               每技能一篇讲解（<id>.md → site/content/skills/<id>/index.md）
     paper-notes/          论文精读（yyyy-mm-dd-<slug>.md → site/content/paper-notes/，
@@ -196,6 +198,8 @@ sources/                ★ 唯一数据源层（markdown 纯文本，VSCode 直
     interview/            面试题/面经（同命名 → site/content/interview/）
   history/                快照归档（版本追溯，见下节；含 .ledger.json 哈希账本）
 materials/              ★ 原始素材层（用户投喂原文 + 提取决策记录，不进站点）
+  techs/                  Techs 本地知识库扫描产物（skill_source_map.json：378 技能 ×
+                          关联文档的语义映射；由 /tmp 脚本扫描 Techs 生成，见下节）
   papers/                 解读论文原文 PDF 固定归档（用户 2026-11-26 定规约：
                           <abbr>_arxiv_<id>_<yyyy-mm-dd>.pdf，如
                           wam-brain_arxiv_2607.11689_2026-11-26.pdf；每次解读
@@ -516,6 +520,34 @@ sources/content/（内容库：技能讲解/论文精读/博客/研究/面试题
    （version+1，须满足撰写触发条件，禁止编造骨架）
 4. **关系网络自动织成**：源↔技能 chip（论文页/资源页/技能页参考资源）+ 
    技能父子体系 + 跨域双挂 + module 序列 → /graph 图谱连线渲染
+
+### Techs 本地知识库（2026-12-12 用户定：技能信息源的根）
+
+**`/Users/shengdaolin/Techs/` 是技能内容的本地知识库源头**（用户明确：
+「技能的信息源都可以从这里找到，找不到再联网补充」）。它不在仓库内，
+是 33GB / 1.5 万文件的个人资料库（课程视频 / 课程讲义 PDF / 电子书 /
+面试题库 / 论文合集 / 代码库），**只读扫描，永不修改其中文件**。
+
+- **信息源台账**：`sources/techs.md`（脚本扫描生成）登记全部 64 个信息源
+  （按顶层/二级目录聚合：AI Basics / PhyAIs / PhyAI-shenlan / AutoDrive /
+  LLMs / Learning / Interview / PnC_Codes / RL Books），含类型、文档数、
+  格式分布、关联技能数、相对路径。只统计文档类（PDF/MD/ipynb/PPT/Doc/txt/CAJ），
+  **视频不计入内容源**（只登记课程信息）。
+- **技能↔文档映射**：`materials/techs/skill_source_map.json`（378 技能 × 每技能
+  最多 8 个高相关文档，score≥2/≥3 去噪；语义匹配技能 id/name/note 关键词）。
+  296/378 技能能匹配到本地资料；其余按「找不到再联网补充」处理。
+- **内容落地**：匹配到资料且能提取到有效要点的技能，把「技能概述 + 本地知识库
+  资料表（来源课程/文档/格式）+ 核心知识点（PDF 讲义摘录，标注以原文为准）+
+  学习路径」补进 `sources/content/skills/<id>.md` 正文；已有深度正文的技能
+  （transformer/python/ad-overview）**禁止覆盖**。
+- **分批策略**：用户要求「不必着急一次性全部同步」，按质量分批（第一批 29 个
+  核心技能 2026-12-12 上线），每批跑 `python3 scripts/sync.py` 校验后推送。
+- **清洗规则**：PDF 提取去页眉/广告/水印/URL 碎片/requirements 版本号/乱码公式，
+  只留技术信息密度高的句子；低质量技能只出资料索引、不硬凑摘录。
+- **重新扫描**：Techs 变动后重跑扫描脚本（当前在 /tmp，后续固化到 scripts/）
+  生成 skill_source_map.json + techs.md，再 sync + 构建。
+- **Zone.Identifier**：Techs 里 Windows 下载标记文件（4158 个 0 字节垃圾）
+  已于 2026-12-12 清理，备份在 `Techs_zoneid_backup_20261212/`。
 
 ## 现阶段定位：纯技能标签库
 
