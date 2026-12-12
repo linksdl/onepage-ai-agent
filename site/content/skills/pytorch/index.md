@@ -59,3 +59,183 @@ source = "sources/content/skills/pytorch.md"
 ## 学习路径
 
 结合上表本地课程与论文实战，按「进阶」难度循序渐进；相关技能见同子领域其它技能点。
+
+## 来自本地知识库（第一手资料）
+
+> 以下内容按原文摘录自本地知识库 `/Users/shengdaolin/Techs/`，按目录顺序同步并去重；公式、代码与图片引用均保留。
+
+### 来源：`AI Basics/动手学强化学习/DeepLearning-master/DeepLearning-master/Books/Deep-Learning-with-PyTorch.pdf`（sha `923eba59ed66`）· 第5页
+
+iv  CONTENTS
+4The mechanics of learning 67
+4.1 Learning is parameter estimation 70
+4.2 PyTorch’s autograd: Backpropagate all things 83
+5Using a neural network to fit your data 101
+5.1 Artificial neurons 102
+5.2 The PyTorch nn module 110
+5.3 Subclassing nn.Module 120
+ index 127
+
+### 来源：`AI Basics/动手学自然语言处理/Hands-on-NLP/第7章-序列到序列模型.ipynb`（sha `2d2b173534d5`）· 第7章-序列到序列模型
+
+```python
+"""
+代码修改自GitHub项目pytorch/tutorials
+（Copyright (c) 2023, PyTorch, BSD-3-Clause License（见附录））
+"""
+import torch
+import torch.nn as nn
+
+class RNNEncoder(nn.Module):
+    def __init__(self, vocab_size, hidden_size):
+        super(RNNEncoder, self).__init__()
+        # 隐层大小
+        self.hidden_size = hidden_size
+        # 词表大小
+        self.vocab_size = vocab_size
+        # 词嵌入层
+        self.embedding = nn.Embedding(self.vocab_size,\
+            self.hidden_size)
+        self.gru = nn.GRU(self.hidden_size, self.hidden_size,\
+            batch_first=True)
+
+    def forward(self, inputs):
+        # inputs: batch * seq_len
+        # 注意门控循环单元使用batch_first=True，因此输入需要至少batch为1
+        features = self.embedding(inputs)
+        output, hidden = self.gru(features)
+        return output, hidden
+```
+
+### 来源：`AI Basics/动手学自然语言处理/Hands-on-NLP/第7章-序列到序列模型.ipynb`（sha `2d2b173534d5`）· 第7章-序列到序列模型
+
+```python
+"""
+代码修改自GitHub项目pytorch/tutorials
+（Copyright (c) 2023, PyTorch, BSD-3-Clause License（见附录））
+"""
+import torch.nn.functional as F
+
+class BahdanauAttention(nn.Module):
+    def __init__(self, hidden_size):
+        super(BahdanauAttention, self).__init__()
+        self.Wa = nn.Linear(hidden_size, hidden_size)
+        self.Ua = nn.Linear(hidden_size, hidden_size)
+        self.Va = nn.Linear(hidden_size, 1)
+
+    def forward(self, query, keys):
+        # query: batch * 1 * hidden_size
+        # keys: batch * seq_length * hidden_size
+        # 这一步用到了广播（broadcast）机制
+        scores = self.Va(torch.tanh(self.Wa(query) + self.Ua(keys)))
+        scores = scores.squeeze(2).unsqueeze(1)
+
+        weights = F.softmax(scores, dim=-1)
+        context = torch.bmm(weights, keys)
+        return context, weights
+
+class AttnRNNDecoder(nn.Module):
+    def __init__(self, vocab_size, hidden_size):
+        super(AttnRNNDecoder, self).__init__()
+        self.hidden_size = hidden_size
+        self.vocab_size = vocab_size
+        self.embedding = nn.Embedding(self.vocab_size, self.hidden_size)
+        self.attention = BahdanauAttention(hidden_size)
+        # 输入来自解码器输入和上下文向量，因此输入大小为2 * hidden_size
+        self.gru = nn.GRU(2 * self.hidden_size, self.hidden_size,\
+            batch_first=True)
+        # 用于将注意力的结果映射为词表上的分布
+        self.out = nn.Linear(self.hidden_size, self.vocab_size)
+
+    # 解码整个序列
+    def forward(self, encoder_outputs, encoder_hidden, target_tensor=None):
+        batch_size = encod
+
+### 来源：`AI Basics/动手学自然语言处理/Hands-on-NLP/第7章-序列到序列模型.ipynb`（sha `2d2b173534d5`）· 第7章-序列到序列模型
+
+```python
+"""
+代码修改自GitHub项目pytorch/tutorials
+（Copyright (c) 2023, PyTorch, BSD-3-Clause License（见附录））
+"""
+SOS_token = 0
+EOS_token = 1
+
+class Lang:
+    def __init__(self, name):
+        self.name = name
+        self.word2index = {}
+        self.word2count = {}
+        self.index2word = {0: "<sos>", 1: "<eos>"}
+        self.n_words = 2  # Count SOS and EOS
+
+    def addSentence(self, sentence):
+        for word in sentence.split(' '):
+            self.addWord(word)
+
+    def addWord(self, word):
+        if word not in self.word2index:
+            self.word2index[word] = self.n_words
+            self.word2count[word] = 1
+            self.index2word[self.n_words] = word
+            self.n_words += 1
+        else:
+            self.word2count[word] += 1
+
+    def sent2ids(self, sent):
+        return [self.word2index[word] for word in sent.split(' ')]
+
+    def ids2sent(self, ids):
+        return ' '.join([self.index2word[idx] for idx in ids])
+
+import unicodedata
+import string
+import re
+import random
+
+# 文件使用unicode编码，我们将unicode转为ASCII，转为小写，并修改标点
+def unicodeToAscii(s):
+    return ''.join(
+        c for c in unicodedata.normalize('NFD', s)
+        if unicodedata.category(c) != 'Mn'
+    )
+
+def normalizeString(s):
+    s = unicodeToAscii(s.lower().strip())
+    # 在标点前插入空格
+    s = re.sub(r"([,.!?])", r" \1", s)
+    return s.strip()
+```
+
+### 来源：`PhyAI-shenlan/38-人形机器人系统：理论与实践第五期/第2章 基于强化学习的人形机器人行走控制/18. 实践：训练 G1 人形机器人行走控制强化学习模型 (1).pdf`（sha `1dc7997e5fe5`）· 第3页
+
+bash ~/miniconda3/miniconda.sh -b -u -p ~/miniconda3
+rm ~/miniconda3/miniconda.sh
+安装完成后，初始化Conda：
+代码块
+~/miniconda3/bin/conda init --all
+source ~/.bashrc
+1.2创建新环境
+使⽤以下命令创建虚拟环境：
+代码块
+conda create -n unitree-rl python=3.8
+1.3激活虚拟环境
+代码块
+conda activate unitree-rl
+2安装依赖
+2.1安装PyTorch
+PyTorch是⼀个神经⽹络计算框架，⽤于模型训练和推理。使⽤以下命令安装：
+代码块
+conda install pytorch==2.3.1 torchvision==0.18.1 torchaudio==2.3.1 pytorch-
+cuda=12.1 -c pytorch -c nvidia
+2.2安装IsaacGym
+IsaacGym是Nvidia提供的刚体仿真和训练框架。
+2.2.1下载
+3
+4
+1
+2
+1
+1
+1
+

@@ -52,3 +52,71 @@ GPU 并行线程模型、显存优化、Nsight 调优（JD P0）
 ## 学习路径
 
 结合上表本地课程与论文实战，按「基础」难度循序渐进；相关技能见同子领域其它技能点。
+
+## 来自本地知识库（第一手资料）
+
+> 以下内容按原文摘录自本地知识库 `/Users/shengdaolin/Techs/`，按目录顺序同步并去重；公式、代码与图片引用均保留。
+
+### 来源：`AutoDrive/01-感知与融合/20230715-CUDA与TensorRT部署实战课程/CUDA与TensorRT部署实战课程.pdf`（sha `ac2ee4141f04`）· 第6页
+
+课程特⾊
+CV⽅向全覆盖
+直击图像分类、Transformer、⽬标检测、BEV感知等模型部署问题，兼顾计算机视觉领域和⾃动驾驶领域！
+理论结合实战
+项⽬实战和理论结合，实战课程的课后配套实战代码，随学随练、快速掌握。
+共5⼤实战项⽬
+课程包括完善的【⽼师教学】+【助教答疑】服务，确保每⼀位⼩伙伴都能愉快的学习知识。
+实战⼀：CUDA编程、矩阵计算的优化、前处理后处理的优化、踩坑分享；
+实战⼆：TensorRT C++ API使⽤⽅法介绍与Nsight模型性能分析；
+实战三：分类器的部署与优化：CNN部署、Transformer的部署及优化；
+实战四：YOLO v8的部署与优化：检测/分割的部署、前/后处理优化、模型瓶颈分析与优化策略；
+实战五：开源项⽬BEVFusion的部署与优化：BEVFusion框架详解、NVIDIA-AI-IOT部署BEVFusion及分析!
+课件代码⼀应俱全
+
+### 来源：`AutoDrive/01-感知与融合/20230715-CUDA与TensorRT部署实战课程/CUDA与TensorRT部署实战课程V1.1.pdf`（sha `2265ae654b8c`）· 第6页
+
+课程特⾊
+CV⽅向全覆盖
+直击图像分类、Transformer、⽬标检测、BEV感知等模型部署问题，兼顾计算机视觉领域和⾃动驾驶领域！
+理论结合实战
+项⽬实战和理论结合，实战课程的课后配套实战代码，随学随练、快速掌握。
+共5⼤实战项⽬
+课程包括完善的【⽼师教学】+【助教答疑】服务，确保每⼀位⼩伙伴都能愉快的学习知识。
+实战⼀：CUDA编程、矩阵计算的优化、前处理后处理的优化、踩坑分享；
+实战⼆：TensorRT C++ API使⽤⽅法介绍与Nsight模型性能分析；
+实战三：分类器的部署与优化：CNN部署、Transformer的部署及优化；
+实战四：YOLO v8的部署与优化：检测/分割的部署、前/后处理优化、模型瓶颈分析与优化策略；
+实战五：开源项⽬BEVFusion的部署与优化：BEVFusion框架详解、NVIDIA-AI-IOT部署BEVFusion及分析!
+课件代码⼀应俱全
+细致的讲解，不光要有理论，代码及实践也⼀定要讲透彻！通过全套的视频讲解，帮你在脑海中搭建模型的
+基本框架，彻底搞懂每⼀个知识点，从⽽提⾼写代码的效率和速度。
+
+### 来源：`AutoDrive/01-感知与融合/20230715-CUDA与TensorRT部署实战课程/9.CUDA与TensorRT部署实战课程（视频 答疑）/第2章、CUDA编程入门/10_第二章课件 CUDA编程入门.pdf`（sha `76f7e4e91df6`）· 第4页
+
+执行一下我们的第一个CUDA程序
+2.1-dim_and_index
+(先不要管compile_commands.json，这
+个是neovim下进行c++函数定义声明调
+用跳转的东西。类似与.vscode)
+先不要用make，直接手敲一下nvcc指令。
+(nvcc是cuda的编译器，定位和gcc, g++是一样的)
+执行结果的一部分
+(这个是显示一个核函数的grid和block信息的一个程序)
+
+### 来源：`AutoDrive/01-感知与融合/20230715-CUDA与TensorRT部署实战课程/9.CUDA与TensorRT部署实战课程（视频 答疑）/第2章、CUDA编程入门/10_第二章课件 CUDA编程入门.pdf`（sha `76f7e4e91df6`）· 第15页
+
+执行一下我们的第二个CUDA程序
+2.2-cpp_cuda_interactive
+(先不要管compile_commands.json，这
+个是neovim下进行c++函数定义声明调
+用跳转的东西。类似与.vscode)
+执行trt-cuda的一部分结果
+(这个是显示一个核函数的grid和block信息的一个程序)
+
+### 来源：`AutoDrive/01-感知与融合/20230715-CUDA与TensorRT部署实战课程/9.CUDA与TensorRT部署实战课程（视频 答疑）/第2章、CUDA编程入门/10_第二章课件 CUDA编程入门.pdf`（sha `76f7e4e91df6`）· 第17页
+
+执行一下我们的第二个CUDA程序
+main.cpp print_index.cu
+(具体的核函数的实现部分)
+我们不能够从main.cpp中直接调用cuda语法<<<>>>，<<<>>>是nvcc(cuda编译器)才可以识别的语法，g++不可以
+

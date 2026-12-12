@@ -37,3 +37,21 @@ FP16/BF16/FP32、Loss Scaling、LogSumExp、PTQ/QAT 量化数学
 ## 学习路径
 
 结合上表本地课程与论文实战，按「进阶」难度循序渐进；相关技能见同子领域其它技能点。
+
+## 来自本地知识库（第一手资料）
+
+> 以下内容按原文摘录自本地知识库 `/Users/shengdaolin/Techs/`，按目录顺序同步并去重；公式、代码与图片引用均保留。
+
+### 来源：`PhyAI-shenlan/34-深蓝-机器人抓取与操作/ppt汇总/机器人抓取与操作介绍.pdf`（sha `c8b92e6c7f3c`）· 第19页
+
+p 雅可比矩阵和IK位置求解方法
+p 伪代码：
+p 注意Jacobian求逆的数值方法
+• LM，SVD，QP等
+p 注意local minimum的处理方法
+• Line search等
+IK LM方法求Jacobian逆
+19
+????? = ????? + ?−1????
+经典方法-逆运动学
+

@@ -57,3 +57,109 @@ source = "sources/content/skills/carla.md"
 ## 学习路径
 
 结合上表本地课程与论文实战，按「进阶」难度循序渐进；相关技能见同子领域其它技能点。
+
+## 来自本地知识库（第一手资料）
+
+> 以下内容按原文摘录自本地知识库 `/Users/shengdaolin/Techs/`，按目录顺序同步并去重；公式、代码与图片引用均保留。
+
+### 来源：`AutoDrive/03-规划控制与预测/深蓝学院-规划控制实战-ok/第二章：车辆纵向控制/Project1 PID ROS2/carla-ros-bridge/src/ros-bridge/CHANGELOG.md`（sha `47c0c8ad2108`）· CARLA-ROS-Bridge 0.9.10.1
+
+*   Support noetic and python 3
+*   Have all sensor types in sensors.json
+*   Update ad-demo rviz config to visualize more sensor types
+*   Remove CarlaRadarMeasurement message publishing (radar data is published as PointCloud2 only)
+*   Remove sensors.json from carla_ad_demo. Use example from carla_ego_vehicle instead
+*   Add radar PointCloud2 publisher
+*   Add DVS camera sensor
+*   Fix rgb camera attributes
+*   Add intensity value to point cloud message
+*   Fixed wrong TF for ego_vehicle
+*   Improve version check
+*   Fix cleanup
+*   Rework tf frame names
+*   ObjectSensor: Fix object twist
+*   Support loading OpenDRIVE map
+*   Traffic Lights: Only publish to /carla/traffic_lights on change
+*   Traffic Lights: Publish /carla/traffic_lights_info, containing the location and the trigger volume
+*   Added ROS Parameter to set the CARLA client timeout value for all nodes consistently
+
+### 来源：`AutoDrive/03-规划控制与预测/深蓝学院-规划控制实战-ok/第二章：车辆纵向控制/Project1 PID ROS2/carla-ros-bridge/src/ros-bridge/CHANGELOG.md`（sha `47c0c8ad2108`）· CARLA-ROS-Bridge 0.9.6
+
+*   remove launchfile check from rqt_carla_control
+*   Add roslaunch check to all nodes
+*   support kinetic and melodic
+*   added possibility to connect to an existing ego vehicle
+*   support different ego vehicle rolenames in pclrecorder
+*   publish odometry for all traffic participants
+*   support drawing markers in CARLA
+*   replace /carla/map (msg: CarlaMapInfo) by /carla/world_info (msg: CarlaWorldInfo)
+*   added option to reload the CARLA world
+*   added node to spawn infrastructure sensors
+*   rename /carla/vehicle_marker to /carla/marker (and include walkers)
+*   support walkers
+*   create rqt plugin to control synchronous mode
+*   support synchronous mode
+*   publish CarlaStatus
+*   remove global_id mapping
+*   publish /carla/actor_list
+*   carla_ego_vehicle: support sensor_tick within camera/lidar definition
+*   support twist_cmd to set velocity of ego vehicle (without respecting the vehicle constraints)
+
+### 来源：`AutoDrive/03-规划控制与预测/深蓝学院-规划控制实战-ok/第二章：车辆纵向控制/Project1 PID ROS2/carla-ros-bridge/src/ros-bridge/docs/carla_ad_agent.md`（sha `79fc4f977139`）· Subscriptions
+
+| Topic | Type | Description |
+|-------|------|-------------|
+| `/carla/<ROLE NAME>/vehicle_info` | [carla_msgs/CarlaEgoVehicleInfo](ros_msgs.md#carlaegovehicleinfomsg) | Identify the CARLA actor id of the ego vehicle |
+| `/carla/traffic_lights/status` | [carla_msgs/CarlaTrafficLightStatusList](ros_msgs.md#carlatrafficlightstatuslistmsg) | Get the current state of the traffic lights |
+| `/carla/traffic_lights/info` | [carla_msgs/CarlaTrafficLightInfoList](ros_msgs.md#carlatrafficlightinfolistmsg) | Get info about traffic lights |
+
+<br>
+
+### 来源：`AutoDrive/03-规划控制与预测/深蓝学院-规划控制实战-ok/第二章：车辆纵向控制/Project1 PID ROS2/carla-ros-bridge/src/ros-bridge/docs/carla_ad_demo.md`（sha `c582c8d72803`）· Random route
+
+To start a demo where the ego vehicle follows a randomly generated route, run the following command after you have started a CARLA server:
+
+```sh
+# ROS 1
+roslaunch carla_ad_demo carla_ad_demo.launch
+
+# ROS 2
+ros2 launch carla_ad_demo carla_ad_demo.launch.py
+```
+
+You can also spawn additional vehicles or pedestrians by executing the following command in another terminal:
+
+```sh
+cd <CARLA_PATH>/PythonAPI/examples/
+
+python3 spawn_npc.py
+```
+
+### 来源：`AutoDrive/03-规划控制与预测/深蓝学院-规划控制实战-ok/第二章：车辆纵向控制/Project1 PID ROS2/carla-ros-bridge/src/ros-bridge/docs/carla_ad_demo.md`（sha `c582c8d72803`）· Scenario execution
+
+To execute the demo with a predefined scenario, run the following command after you have started a CARLA server:
+
+```sh
+# ROS1
+roslaunch carla_ad_demo carla_ad_demo_with_scenario.launch
+
+# ROS2
+ros2 launch carla_ad_demo carla_ad_demo_with_scenario.launch.py
+```
+
+Select the example scenario "FollowLeadingVehicle" within the RVIZ Carla Plugin and press "Execute". The ego vehicle gets repositioned and the scenario is processed.
+
+```launch
+  <node pkg="rostopic" type="rostopic" name="publish_scenarios"
+    args="pub /carla/available_scenarios carla_ros_scenario_runner_types/CarlaScenarioList '{ 'scenarios':
+      [
+        {
+          'name': 'FollowLeadingVehicle',
+          'scenario_file': '$(find carla_ad_demo)/config/FollowLeadingVehicle.xosc'
+        }
+      ]
+    }' -l"/>
+```
+
+---
+

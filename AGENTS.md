@@ -536,16 +536,29 @@ sources/content/（内容库：技能讲解/论文精读/博客/研究/面试题
 - **技能↔文档映射**：`materials/techs/skill_source_map.json`（378 技能 × 每技能
   最多 8 个高相关文档，score≥2/≥3 去噪；语义匹配技能 id/name/note 关键词）。
   296/378 技能能匹配到本地资料；其余按「找不到再联网补充」处理。
-- **内容落地**：匹配到资料且能提取到有效要点的技能，把「技能概述 + 本地知识库
-  资料表（来源课程/文档/格式）+ 核心知识点（PDF 讲义摘录，标注以原文为准）+
-  学习路径」补进 `sources/content/skills/<id>.md` 正文；已有深度正文的技能
-  （transformer/python/ad-overview）**禁止覆盖**。
-- **分批策略**：用户要求「不必着急一次性全部同步」，按质量分批（第一批 29 个
-  核心技能 2026-12-12 上线），每批跑 `python3 scripts/sync.py` 校验后推送。
-- **清洗规则**：PDF 提取去页眉/广告/水印/URL 碎片/requirements 版本号/乱码公式，
-  只留技术信息密度高的句子；低质量技能只出资料索引、不硬凑摘录。
-- **重新扫描**：Techs 变动后重跑扫描脚本（当前在 /tmp，后续固化到 scripts/）
-  生成 skill_source_map.json + techs.md，再 sync + 构建。
+- **内容搬运（用户 2026-12-12 明确，非仅映射）**：
+  - 本地资料是**面试题** → 抽题写入 `sources/content/interview/*.md`（题干+原文答案，
+    绑定岗位/技能 ID，去重），不是只登记来源。
+  - 本地资料是**知识点** → 把原文片段补进对应技能的 `sources/content/skills/<id>.md`
+    末尾「## 来自本地知识库（第一手资料）」章节（保留公式/代码/图片引用，标来源）。
+  - 唯一执行入口：`python3 scripts/sync_techs.py {interview|knowledge|inventory|query}`。
+    按 Techs 顶层目录**顺序逐个处理**；`skill_source_map.json` 只是语义辅助，
+    真正落地内容以 sync_techs.py 抽取结果为准。
+  - 已有深度正文的技能（transformer/python/ad-overview）只在末尾追加，不覆盖原正文。
+- **溯源索引（可维护关键）**：`materials/techs/sync_index.json` 是「源文件 ↔ 站点落点」
+  双向索引：
+  - `interview` / `knowledge` 明细：每篇题目、每个技能片段都记 `source_file`（Techs 相对
+    路径）+ `source_sha`（sha256 前 12 位）+ 原文定位；题目 front matter 内也写入这三个字段。
+  - `by_source`：源文件 → 影响的题目文件名 + 技能 ID 列表。改任一本地资料后，
+    `python3 scripts/sync_techs.py query --source <关键词>` 可精确查出受影响页面。
+- **增量重建**：只重做某个源文件，不碰其他内容——
+  `python3 scripts/sync_techs.py interview --source <路径关键词>` 或
+  `python3 scripts/sync_techs.py knowledge --source <路径关键词>`；全量则不带 --source。
+  之后固定跑 `python3 scripts/sync.py` + 构建推送。
+- **清洗规则**：PDF 提取去页眉/广告/水印/URL/控制字符；题干归一（去编号、合并中文空格）；
+  技能匹配用强词（≥4 字）避免泛词误命中；无可靠技能时用资料源默认标签。
+- **重新扫描信息源台账**：Techs 目录结构变化后重跑扫描脚本更新 techs.md +
+  skill_source_map.json，再跑 sync_techs.py + sync.py。
 - **Zone.Identifier**：Techs 里 Windows 下载标记文件（4158 个 0 字节垃圾）
   已于 2026-12-12 清理，备份在 `Techs_zoneid_backup_20261212/`。
 

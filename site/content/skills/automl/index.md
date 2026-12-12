@@ -33,3 +33,36 @@ HPO 贝叶斯优化、NAS 神经架构搜索
 
 - 能否说清「HPO 贝叶斯优化」的原理与适用场景？
 - 能否说清「NAS 神经架构搜索」的原理与适用场景？
+
+## 来自本地知识库（第一手资料）
+
+> 以下内容按原文摘录自本地知识库 `/Users/shengdaolin/Techs/`，按目录顺序同步并去重；公式、代码与图片引用均保留。
+
+### 来源：`AI Basics/动手学强化学习/DeepLearning-master/DeepLearning-master/Books/Imitation Learning/1810.06339.pdf`（sha `e0a07e4b12db`）· 第3页
+
+7 Exploration vs. Exploitation 42
+8 Representation 46
+8.1 Classics . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 46
+8.2 Neural Networks . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 48
+8.3 Knowledge and Reasoning . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 49
+Part II: Important Mechanisms 53
+9 Attention and Memory 54
+10 Unsupervised Learning 56
+11 Hierarchical RL 59
+12 Multi-Agent RL 62
+13 Relational RL 66
+14 Learning to Learn 68
+14.1 Few/One/Zero-Shot Learning . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 69
+14.2 Transfer/Multi-task Learning . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 70
+14.3 Learning to Optimize . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 71
+14.4 Learning Reinforcement Learn . . . . . . . . . . . . . . . . . . . . . . . . . . . . 71
+14.5 Learning Combinatorial Optimization . . . . . . . . . . . . . . . . . . . . . . . . 72
+14.6 AutoML . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 73
+Part III: Applications 75
+15 Games 76
+15.1 Board Games . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 76
+15.2 Card Games . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 80
+15.3 Video Games . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 81
+16 Robotics 82
+16.1 Sim-to-Real . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 
+

@@ -38,3 +38,24 @@ source = "sources/content/skills/jepa.md"
 ## 学习路径
 
 结合上表本地课程与论文实战，按「高阶」难度循序渐进；相关技能见同子领域其它技能点。
+
+## 来自本地知识库（第一手资料）
+
+> 以下内容按原文摘录自本地知识库 `/Users/shengdaolin/Techs/`，按目录顺序同步并去重；公式、代码与图片引用均保留。
+
+### 来源：`PhyAIs/20260320-具身世界模型算法与实战教程/五、具身世界模型的前沿和挑战/第五章_笔记.pdf`（sha `ba4242263705`）· 第20页
+
+自监督学习与世界模型
+V-JEPA2
+具身智能之心
+www.zdjszx.com
+Ref: V-JEPA2: Self-Supervised Video Models Enable Understanding, Prediction and Planning
+
+### 来源：`PhyAIs/20260320-具身世界模型算法与实战教程/五、具身世界模型的前沿和挑战/第五章_笔记.pdf`（sha `ba4242263705`）· 第21页
+
+自监督学习与世界模型
+V-JEPA
+具身智能之心
+www.zdjszx.com
+Ref: Revisiting Feature Prediction for Learning Visual Representations from Video
+
