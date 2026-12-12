@@ -98,8 +98,8 @@
     "个技能标签": "Skill Tags",
     "论文解读（研究）与行业博文（博客）将陆续由 Agent 维护上线——当前阶段专注构建":
       "Paper notes (Research) and industry posts (Blog) will be maintained by the Agent soon — current focus: building the ",
-    "—— 按领域 → 子领域分组平铺，标签尾字「门/基/进/高/资」= 等级；点击标签进入技能点，弱化标签文档待建。":
-      "—— Grouped by domain → subdomain; the tag suffix char marks the level. Click a tag to open its skill doc.",
+    "—— 从入门到资深自底向上排列，层内按领域 → 子领域分组；标签尾字「门/基/进/高/资」= 等级；点击标签进入技能点。":
+      "—— Bottom-up from Entry to Master; within each level, grouped by domain → subdomain. Tag suffix marks the level; click a tag to open its skill doc.",
     "技能间的组合与跨领域关系见": "Cross-domain and composite relations in the ",
     /* 技能页 */
     "// 相关笔记": "// Related Notes",

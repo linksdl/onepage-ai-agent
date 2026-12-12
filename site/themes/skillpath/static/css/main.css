@@ -1247,7 +1247,27 @@ html { scroll-behavior: smooth; }
 }
 .empty-note a { color: var(--hud-cyan); }
 
-/* ---------- 技能标签墙（/skills 全部技能标签：领域→子领域分组） ---------- */
+/* ---------- 技能标签墙（/skills 全部技能标签：按等级自底向上分层） ---------- */
+/* 2026-12-12：新增等级快捷跳转 + 等级分区标题；等级色复用既有 .lv-entry/basic/adv/high/senior */
+.lv-jump { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 6px; }
+.lv-jump-item {
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 7px 15px; border-width: 1px; border-style: solid; border-radius: 999px;
+  font-family: var(--font-mono); font-size: 0.85rem; letter-spacing: 0.06em;
+  text-decoration: none; transition: transform .15s, border-color .15s;
+}
+.lv-jump-item:hover { transform: translateY(-2px); }
+.lv-jump-n { font-size: 0.76rem; opacity: 0.68; }
+.lv-band { margin-top: 44px; scroll-margin-top: 88px; }
+.lv-band-title {
+  display: flex; align-items: center; gap: 14px; margin: 0 0 4px;
+  padding: 11px 16px; border-width: 1px; border-style: solid; border-left-width: 3px;
+  border-radius: 6px; font-family: var(--font-mono); letter-spacing: 0.08em;
+}
+.lv-band-name { font-size: 1.12rem; font-weight: 600; }
+.lv-band-desc { color: var(--c-text-muted); font-size: 0.85rem; letter-spacing: 0.02em; }
+.lv-band-count { margin-left: auto; font-size: 0.8rem; opacity: 0.7; }
+.lv-band .tag-domain-sec { margin: 26px 0 6px; }
 .tag-domain-sec { margin: 36px 0 6px; }
 .tag-domain-title {
   font-size: 1.3rem; margin: 0 0 6px; letter-spacing: 0.1em;

@@ -1,18 +1,22 @@
 {{ define "main" }}
 {{/* 技能关系图谱：数据由 skilltree 同步生成，SVG 分区连线图渲染（js/graph.js） */}}
+{{/* 2026-12-12：按等级自底向上（入门→资深）构造数据，图谱节点在同子领域内
+     也按基础→高阶排列，与技能库的分层顺序保持一致。 */}}
 {{ $skillList := slice }}
-{{ range hugo.Data.skilltree.skill }}
-  {{ $href := "" }}
-  {{ with $.Site.GetPage (printf "/skills/%s" .id) }}{{ $href = .RelPermalink }}{{ end }}
-  {{ $skillList = $skillList | append (dict
-      "id" .id
-      "name" .name
-      "note" (.note | default "")
-      "level" (.level | default "入门")
-      "status" (.status | default "planned")
-      "subdomains" (.subdomains | default slice)
-      "subskills" (.subskills | default slice)
-      "href" $href) }}
+{{ range $lv := slice "入门" "基础" "进阶" "高阶" "资深" }}
+  {{ range where hugo.Data.skilltree.skill "level" $lv }}
+    {{ $href := "" }}
+    {{ with $.Site.GetPage (printf "/skills/%s" .id) }}{{ $href = .RelPermalink }}{{ end }}
+    {{ $skillList = $skillList | append (dict
+        "id" .id
+        "name" .name
+        "note" (.note | default "")
+        "level" (.level | default "入门")
+        "status" (.status | default "planned")
+        "subdomains" (.subdomains | default slice)
+        "subskills" (.subskills | default slice)
+        "href" $href) }}
+  {{ end }}
 {{ end }}
 {{ $domainList := slice }}{{ range hugo.Data.skilltree.domain }}{{ $domainList = $domainList | append (dict "name" .name "color" (.color | default "")) }}{{ end }}
 {{ $subList := slice }}{{ range hugo.Data.skilltree.subdomain }}{{ $subList = $subList | append (dict "name" .name "areas" (.areas | default slice)) }}{{ end }}
