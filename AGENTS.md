@@ -311,6 +311,14 @@ sources/content/（内容库：技能讲解/论文精读/博客/研究/面试题
   直接 curl 会被安全验证拦截），归纳「说明/薪资/技能点 id」写回本表。
   三类领域已全部投喂；框架类技能名（langchain/dify 等）映射台账已有 id
   `agent-framework`/`agent-lowcode`，勿编造台账外 id
+- JD 全覆盖（2026-12-12 用户要求「所有岗位找 JD，无对应找相似，再无删除」）：
+  原 14 个泛化岗位（人工智能/大小模型/工具平台，技能点与薪资均为 `—`）
+  全部用猎聘同名或高相似 JD 补齐——其中「多模态/推理优化/边缘模型部署/
+  工具链/仿真平台/平台基建」为高相似岗位 JD；薪资按 JD 明示薪数换算，
+  职责/要求逐条映射到 `sources/skills.md` 已存在 id，JD 摘录归档
+  `materials/jobs/jd_人工智能_大小模型_工具平台_2026-12-12.md`。
+  **39 岗位现已 100% 有 JD 支撑，本轮无需删除岗位**；后续新增岗位仍按
+  「同名 → 相似 → 删除」顺序处理，勿留 `—` 泛化行
 - 生成物：site/data/positions.toml（`[[position]]`：domain/name/note/
   skills/salary_min/salary_max）
 - 渲染位置：① 首页「学习路线 · C 岗位需求路线」岗位技能包卡（tj-card：

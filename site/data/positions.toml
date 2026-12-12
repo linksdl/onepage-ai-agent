@@ -10,62 +10,82 @@
 [[position]]
 domain = "人工智能"
 name = "机器学习算法工程师"
-note = "经典 ML 建模与特征工程"
-skills = []
+note = "经典 ML 建模与特征工程 · NLP/扩散/GNN 与系统化实验复现（猎聘 JD 30-50K·14薪）"
+skills = ["python", "pytorch", "tensorflow", "transformer", "tf-attention", "gnn", "diffusion", "ml-linear", "ml-tree", "ml-svm", "ml-cluster", "automl", "eval-ml", "data-pipeline"]
+salary_min = 42
+salary_max = 70
 
 [[position]]
 domain = "人工智能"
 name = "计算机视觉算法工程师"
-note = "检测/分割/3D 视觉"
-skills = []
+note = "图像增强/分类/检测/OCR · 训练调优与压缩量化（猎聘 JD 20-40K·14薪）"
+skills = ["python", "pytorch", "tensorflow", "cv-det", "cv-seg", "cv-feature", "data-aug", "quant", "prune", "distill", "onnx-trt", "edge-infer", "eval-ml"]
+salary_min = 28
+salary_max = 56
 
 [[position]]
 domain = "人工智能"
 name = "多模态算法工程师"
-note = "视觉-语言模型与融合"
-skills = []
+note = "CV+LLM 融合 · 多模态大模型/Agent · 数据闭环与场景泛化（猎聘 JD 35-65K·15薪）"
+skills = ["python", "cpp", "pytorch", "llm", "vlm", "mm-fusion", "tf-attention", "diffusion", "gan-vae", "world-model", "data-loop", "eval-protocol", "onnx-trt"]
+salary_min = 52.5
+salary_max = 97.5
 
 [[position]]
 domain = "人工智能"
 name = "NLP 算法工程师"
-note = "文本理解、检索与对话"
-skills = []
+note = "自然语言理解/语义检索 · 大模型微调与 Function Calling · 端侧部署（猎聘 JD 25-40K·14薪）"
+skills = ["python", "cpp", "pytorch", "tensorflow", "llm", "nlp-cls", "sentiment", "sft", "dpo", "rlhf", "prompt-eng", "rag", "embedding", "vecdb", "rerank", "func-call", "quant", "vllm", "edge-infer", "eval-ml"]
+salary_min = 35
+salary_max = 56
 
 [[position]]
 domain = "人工智能"
 name = "AI 工程化工程师"
-note = "训练/部署流水线与 MLOps"
-skills = []
+note = "推理框架选型与调优 · MCP 网关/沙箱 · CI/CD 与可观测（猎聘 JD 10-25K·14薪）"
+skills = ["python", "cpp", "docker", "k8s", "mlops", "vllm", "infer-kv", "quant", "onnx-trt", "observability", "model-monitor", "pipeline-orch", "mcp", "cost-ctrl", "dist-train"]
+salary_min = 14
+salary_max = 35
 
 [[position]]
 domain = "大小模型"
 name = "大模型预训练工程师"
-note = "数据管线、分布式训练与 Scaling"
-skills = []
+note = "数据/训练/post-training 工程链路 · 多机多卡稳定训练与训推一致性（猎聘 JD 50-70K·15薪）"
+skills = ["python", "pytorch", "transformer", "tf-attention", "dist-train", "data-pipeline", "train-stability", "model-monitor", "observability", "cost-ctrl", "vllm", "infer-kv", "eval-ml"]
+salary_min = 75
+salary_max = 105
 
 [[position]]
 domain = "大小模型"
 name = "大模型后训练工程师"
-note = "SFT/RLHF/DPO/推理模型训练"
-skills = []
+note = "SFT/RLHF/DPO/GRPO · 推理与偏好迁移到中小模型（猎聘 JD 35-55K·16薪）"
+skills = ["python", "pytorch", "sft", "rlhf", "dpo", "rlvr", "reasoning-train", "dist-train", "ft-tools", "eval-ml", "distill", "func-call", "memory", "llm-eval", "rl-ppo"]
+salary_min = 56
+salary_max = 88
 
 [[position]]
 domain = "大小模型"
 name = "推理优化工程师"
-note = "KV Cache/量化/服务框架"
-skills = []
+note = "KV Cache/量化/稀疏化 · 算子与分布式推理 · 软硬协同调优（猎聘 JD 50-70K·16薪）"
+skills = ["python", "cpp", "cuda", "triton", "vllm", "infer-kv", "quant", "onnx-trt", "model-routing", "cost-ctrl", "observability", "dist-train", "llm", "vlm"]
+salary_min = 80
+salary_max = 112
 
 [[position]]
 domain = "大小模型"
 name = "大模型应用工程师"
-note = "RAG/Agent 应用与工程落地"
-skills = []
+note = "RAG/Agent 应用与工具调用 · Prompt/记忆/评测 · Token 成本治理（猎聘 JD 20-30K·15薪）"
+skills = ["python", "llm", "agent-framework", "prompt-eng", "rag", "embedding", "vecdb", "rerank", "multi-agent", "func-call", "mcp", "agent-eval", "llm-eval", "hallucination", "cost-ctrl", "sft", "model-routing"]
+salary_min = 30
+salary_max = 45
 
 [[position]]
 domain = "大小模型"
 name = "边缘模型部署工程师"
-note = "压缩、端侧推理与云边协同"
-skills = []
+note = "端侧 LLM/VLM 部署 · 转换/量化/裁剪/推理加速 · 云边协同（猎聘 JD 30-50K·14薪）"
+skills = ["python", "cpp", "llm", "vlm", "infer-kv", "quant", "prune", "distill", "onnx-trt", "edge-infer", "cloud-edge", "rag", "asr", "tts", "cuda"]
+salary_min = 42
+salary_max = 70
 
 [[position]]
 domain = "自动驾驶"
@@ -270,23 +290,31 @@ salary_max = 96
 [[position]]
 domain = "工具平台"
 name = "工具链开发工程师"
-note = "训练/推理工具链与框架库"
-skills = []
+note = "大模型工具链设计/调试/监控 · 分布式训练与显存优化（猎聘 JD 25-35K·15薪）"
+skills = ["cpp", "python", "pytorch", "dist-train", "vllm", "infer-kv", "quant", "triton", "observability", "pipeline-orch", "train-framework"]
+salary_min = 37.5
+salary_max = 52.5
 
 [[position]]
 domain = "工具平台"
 name = "仿真平台开发工程师"
-note = "物理仿真器与数字孪生"
-skills = []
+note = "多物理引擎仿真内核 · 传感器仿真/GPU 并行训练 · USD 资产（猎聘 JD 35-65K·15薪）"
+skills = ["cpp", "python", "isaac", "mujoco", "gazebo", "ros2", "sensor-sim", "synthetic-data", "scenario-gen", "kinematics", "ro-dyn", "digital-twin", "rl-lib"]
+salary_min = 52.5
+salary_max = 97.5
 
 [[position]]
 domain = "工具平台"
 name = "高性能计算工程师"
-note = "CUDA/Triton/编译优化"
-skills = []
+note = "LLM 推理引擎优化 · CUDA/Triton 算子 · 分布式与量化加速（猎聘 JD 35-65K·15薪）"
+skills = ["cpp", "python", "pytorch", "cuda", "triton", "vllm", "infer-kv", "quant", "dist-train", "onnx-trt", "cost-ctrl", "transformer", "tf-attention"]
+salary_min = 52.5
+salary_max = 97.5
 
 [[position]]
 domain = "工具平台"
 name = "平台基建工程师"
-note = "K8s/存储/CI 与研发效能"
-skills = []
+note = "CI/CD 与 PaaS · K8s 集群 · Metrics/Trace/Log/Profile 可观测（猎聘 JD 35-55K·16薪）"
+skills = ["k8s", "docker", "pipeline-orch", "observability", "cost-ctrl", "data-system", "agentops"]
+salary_min = 56
+salary_max = 88

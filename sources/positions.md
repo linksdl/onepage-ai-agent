@@ -16,16 +16,16 @@
 
 | 领域 | 岗位 | 说明 | 技能点 | 参考年薪（万） |
 | --- | --- | --- | --- | --- |
-| 人工智能 | 机器学习算法工程师 | 经典 ML 建模与特征工程 | — | — |
-| 人工智能 | 计算机视觉算法工程师 | 检测/分割/3D 视觉 | — | — |
-| 人工智能 | 多模态算法工程师 | 视觉-语言模型与融合 | — | — |
-| 人工智能 | NLP 算法工程师 | 文本理解、检索与对话 | — | — |
-| 人工智能 | AI 工程化工程师 | 训练/部署流水线与 MLOps | — | — |
-| 大小模型 | 大模型预训练工程师 | 数据管线、分布式训练与 Scaling | — | — |
-| 大小模型 | 大模型后训练工程师 | SFT/RLHF/DPO/推理模型训练 | — | — |
-| 大小模型 | 推理优化工程师 | KV Cache/量化/服务框架 | — | — |
-| 大小模型 | 大模型应用工程师 | RAG/Agent 应用与工程落地 | — | — |
-| 大小模型 | 边缘模型部署工程师 | 压缩、端侧推理与云边协同 | — | — |
+| 人工智能 | 机器学习算法工程师 | 经典 ML 建模与特征工程 · NLP/扩散/GNN 与系统化实验复现（猎聘 JD 30-50K·14薪） | python;pytorch;tensorflow;transformer;tf-attention;gnn;diffusion;ml-linear;ml-tree;ml-svm;ml-cluster;automl;eval-ml;data-pipeline | 42-70 |
+| 人工智能 | 计算机视觉算法工程师 | 图像增强/分类/检测/OCR · 训练调优与压缩量化（猎聘 JD 20-40K·14薪） | python;pytorch;tensorflow;cv-det;cv-seg;cv-feature;data-aug;quant;prune;distill;onnx-trt;edge-infer;eval-ml | 28-56 |
+| 人工智能 | 多模态算法工程师 | CV+LLM 融合 · 多模态大模型/Agent · 数据闭环与场景泛化（猎聘 JD 35-65K·15薪） | python;cpp;pytorch;llm;vlm;mm-fusion;tf-attention;diffusion;gan-vae;world-model;data-loop;eval-protocol;onnx-trt | 52.5-97.5 |
+| 人工智能 | NLP 算法工程师 | 自然语言理解/语义检索 · 大模型微调与 Function Calling · 端侧部署（猎聘 JD 25-40K·14薪） | python;cpp;pytorch;tensorflow;llm;nlp-cls;sentiment;sft;dpo;rlhf;prompt-eng;rag;embedding;vecdb;rerank;func-call;quant;vllm;edge-infer;eval-ml | 35-56 |
+| 人工智能 | AI 工程化工程师 | 推理框架选型与调优 · MCP 网关/沙箱 · CI/CD 与可观测（猎聘 JD 10-25K·14薪） | python;cpp;docker;k8s;mlops;vllm;infer-kv;quant;onnx-trt;observability;model-monitor;pipeline-orch;mcp;cost-ctrl;dist-train | 14-35 |
+| 大小模型 | 大模型预训练工程师 | 数据/训练/post-training 工程链路 · 多机多卡稳定训练与训推一致性（猎聘 JD 50-70K·15薪） | python;pytorch;transformer;tf-attention;dist-train;data-pipeline;train-stability;model-monitor;observability;cost-ctrl;vllm;infer-kv;eval-ml | 75-105 |
+| 大小模型 | 大模型后训练工程师 | SFT/RLHF/DPO/GRPO · 推理与偏好迁移到中小模型（猎聘 JD 35-55K·16薪） | python;pytorch;sft;rlhf;dpo;rlvr;reasoning-train;dist-train;ft-tools;eval-ml;distill;func-call;memory;llm-eval;rl-ppo | 56-88 |
+| 大小模型 | 推理优化工程师 | KV Cache/量化/稀疏化 · 算子与分布式推理 · 软硬协同调优（猎聘 JD 50-70K·16薪） | python;cpp;cuda;triton;vllm;infer-kv;quant;onnx-trt;model-routing;cost-ctrl;observability;dist-train;llm;vlm | 80-112 |
+| 大小模型 | 大模型应用工程师 | RAG/Agent 应用与工具调用 · Prompt/记忆/评测 · Token 成本治理（猎聘 JD 20-30K·15薪） | python;llm;agent-framework;prompt-eng;rag;embedding;vecdb;rerank;multi-agent;func-call;mcp;agent-eval;llm-eval;hallucination;cost-ctrl;sft;model-routing | 30-45 |
+| 大小模型 | 边缘模型部署工程师 | 端侧 LLM/VLM 部署 · 转换/量化/裁剪/推理加速 · 云边协同（猎聘 JD 30-50K·14薪） | python;cpp;llm;vlm;infer-kv;quant;prune;distill;onnx-trt;edge-infer;cloud-edge;rag;asr;tts;cuda | 42-70 |
 | 自动驾驶 | 感知算法工程师 | 多传感器融合感知 · 2D/3D检测+分割+跟踪 · Occupancy 占用网络 · BEV 真值生成与长尾障碍检出（Momenta/理想 50-90K·14薪） | pytorch;cpp;python;cv-det;cv-seg;cv-track;det-3d;bev;occupancy;pointcloud;mm-fusion;sensors;vit;tf-attention;mot;auto-labeling;data-loop;onnx-trt;edge-infer;open-vocab | 70-126 |
 | 自动驾驶 | 预测决策算法工程师 | 轨迹/行为预测与决策规划 · 占用流预测 · 预测-规划联合建模 · 长尾场景与安全护栏（JD 60-90K·14薪档） | traj-pred;behavior-pred;pred-plan-joint;decision;occupancy;occ-flow;corner-case;ad-safety;ad-trajopt;rl-ppo;dqn;closed-loop-eval | 60-105 |
 | 自动驾驶 | 规划控制算法工程师 | 横纵向规划与控制 · 凸优化轨迹规划 · MPC/控制理论 · 端到端规控与安全兜底（JD 50-80K·15薪档） | path-planning;ad-control;ad-trajopt;mpc;decision;pred-plan-joint;ilqr;ad-safety;e2e-ad;rt-pipeline;ad-guardrail | 60-100 |
@@ -51,7 +51,7 @@
 | AI Agent | 工具协议工程师 | MCP/A2A/Function Calling 接口集成 · MCP Server 开发 · OpenAPI/JSON-RPC · 权限分级与沙箱执行（JD 重点技能） | mcp;a2a;func-call;openapi;agent-skills;tool-routing;sandbox;perm-tiers;idempotency;js-ts;python;openapi | 40-75 |
 | AI Agent | Agent 评测工程师 | 评测集/可观测/安全护栏 · Bad Case 分析与 Agent 效果评估 · LLM 全链路追踪 · 提示注入防御与幻觉抑制（JD 重点技能） | agent-eval;llm-eval;observability;tracing;hallucination;injection-defense;guardrails;agent-safety;bench-embodied;hitl;metrics;eval-ml | 40-75 |
 | AI Agent | AI Agent 研发工程师 | 业务问题定义与归因 · Agent 架构设计与核心闭环工程 · 评测与观测体系 · 性能成本与稳定性治理（45-60K/月 ×16薪） | python;prompt-eng;ctx-window;func-call;react;planning;reflection;memory;rag;embedding;vecdb;rerank;agent-framework;multi-agent;mcp;agent-skills;hallucination;agent-safety;observability;agent-eval;llm-eval;agentops;cost-ctrl;vllm;infer-kv;ai-coding;sft;dpo;rlhf;distill | 72-96 |
-| 工具平台 | 工具链开发工程师 | 训练/推理工具链与框架库 | — | — |
-| 工具平台 | 仿真平台开发工程师 | 物理仿真器与数字孪生 | — | — |
-| 工具平台 | 高性能计算工程师 | CUDA/Triton/编译优化 | — | — |
-| 工具平台 | 平台基建工程师 | K8s/存储/CI 与研发效能 | — | — |
+| 工具平台 | 工具链开发工程师 | 大模型工具链设计/调试/监控 · 分布式训练与显存优化（猎聘 JD 25-35K·15薪） | cpp;python;pytorch;dist-train;vllm;infer-kv;quant;triton;observability;pipeline-orch;train-framework | 37.5-52.5 |
+| 工具平台 | 仿真平台开发工程师 | 多物理引擎仿真内核 · 传感器仿真/GPU 并行训练 · USD 资产（猎聘 JD 35-65K·15薪） | cpp;python;isaac;mujoco;gazebo;ros2;sensor-sim;synthetic-data;scenario-gen;kinematics;ro-dyn;digital-twin;rl-lib | 52.5-97.5 |
+| 工具平台 | 高性能计算工程师 | LLM 推理引擎优化 · CUDA/Triton 算子 · 分布式与量化加速（猎聘 JD 35-65K·15薪） | cpp;python;pytorch;cuda;triton;vllm;infer-kv;quant;dist-train;onnx-trt;cost-ctrl;transformer;tf-attention | 52.5-97.5 |
+| 工具平台 | 平台基建工程师 | CI/CD 与 PaaS · K8s 集群 · Metrics/Trace/Log/Profile 可观测（猎聘 JD 35-55K·16薪） | k8s;docker;pipeline-orch;observability;cost-ctrl;data-system;agentops | 56-88 |
