@@ -231,6 +231,7 @@ hr { border: 0; border-top: 1px solid var(--c-border-soft); margin: 2rem 0; }
 .header-style-switch .ds-btn.ds-dot[data-ds="hud"] { --dotc: #38bdf8; }
 .header-style-switch .ds-btn.ds-dot[data-ds="paper"] { --dotc: #c4a064; }
 .header-style-switch .ds-btn.ds-dot[data-ds="terminal"] { --dotc: #00ff66; }
+.header-style-switch .ds-btn.ds-dot[data-ds="plain"] { --dotc: #9aa1aa; }
 .header-style-switch .ds-btn.ds-dot:hover { transform: scale(1.25); box-shadow: 0 0 7px var(--dotc); }
 .header-style-switch .ds-btn.ds-dot.on {
   box-shadow: 0 0 0 2px var(--c-bg), 0 0 0 3.5px var(--dotc), 0 0 9px color-mix(in srgb, var(--dotc) 70%, transparent);
@@ -2538,3 +2539,225 @@ html[data-docstyle="terminal"] .md-fig img { background: var(--c-panel-solid); b
 .ib-tags { margin-top: 22px; }
 .ib-nav { margin-top: 26px; }
 .ib-nav .doc-nav-name { font-size: 0.82rem; }
+
+/* ============================================================
+   素白 plain —— 平白平缓的阅读风（2026-12-12 用户令：颜色过重）
+   低饱和中性色 + 常规字体 + 无切角/光晕/扫描线/极光/闪烁；
+   与 data-theme 正交：亮 = 纸白，暗 = 柔灰。放在文件末尾以覆盖
+   历次 HUD/v3 装饰层；此处统一收口，前面三种风格零改动。
+   ============================================================ */
+html[data-docstyle="plain"] {
+  --hud-cyan: #3f5b73;
+  --hud-cyan-bright: #2f475c;
+  --hud-green: #5a6b5a;
+  --hud-orange: #7d6a55;
+  --hud-purple: #6a6075;
+  --hud-red: #9a6262;
+  --lv-entry: #8a9098;
+  --lv-basic: #67717b;
+  --lv-adv: #556675;
+  --lv-high: #4c5865;
+  --lv-senior: #414c56;
+  --c-bg: #fbfbfb;
+  --c-bg-2: #f2f3f4;
+  --c-panel: rgba(255, 255, 255, 0.96);
+  --c-panel-solid: #ffffff;
+  --c-panel-head: #f4f5f6;
+  --c-text: #252a30;
+  --c-text-muted: #68717a;
+  --c-border: #d7dce0;
+  --c-border-soft: #e6e9eb;
+  --c-code-bg: #f6f7f8;
+  --c-accent: #5c6975;
+  --c-accent-soft: #f0f2f3;
+  --glow-cyan: none;
+  --glow-green: none;
+  --cut: 0px;
+  --radius: 2px;
+}
+html[data-docstyle="plain"][data-theme="dark"] {
+  --hud-cyan: #a8b8c5;
+  --hud-cyan-bright: #c5d2dc;
+  --hud-green: #a7b6a7;
+  --hud-orange: #c1aa8e;
+  --hud-purple: #b1a8bc;
+  --hud-red: #c48e8e;
+  --lv-entry: #767e86;
+  --lv-basic: #98a39c;
+  --lv-adv: #9aabb8;
+  --lv-high: #aaa2b5;
+  --lv-senior: #bcae98;
+  --c-bg: #1a1c1e;
+  --c-bg-2: #202326;
+  --c-panel: rgba(32, 35, 38, 0.96);
+  --c-panel-solid: #222528;
+  --c-panel-head: #262a2d;
+  --c-text: #dfe2e5;
+  --c-text-muted: #a2abb3;
+  --c-border: #41474c;
+  --c-border-soft: #32373b;
+  --c-code-bg: #1f2225;
+  --c-accent-soft: #282d31;
+}
+/* 纯色底：撤掉 HUD 网格、极光、光晕、切角、扫描线、呼吸动画 */
+html[data-docstyle="plain"],
+html[data-docstyle="plain"] body {
+  background: var(--c-bg) !important;
+  background-image: none !important;
+  background-size: auto !important;
+}
+html[data-docstyle="plain"] body::before,
+html[data-docstyle="plain"] body::after { display: none !important; }
+html[data-docstyle="plain"] *,
+html[data-docstyle="plain"] *::before,
+html[data-docstyle="plain"] *::after {
+  clip-path: none !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+  animation: none !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+/* 色点切换器的选中环要保留（上面全局规则的单点例外） */
+html[data-docstyle="plain"] .header-style-switch .ds-btn.ds-dot.on {
+  box-shadow: 0 0 0 1px var(--c-bg), 0 0 0 2px var(--hud-cyan) !important;
+}
+html[data-docstyle="plain"] .header-style-switch .ds-btn.ds-dot:hover { transform: none; }
+/* 页头 / 导航 */
+html[data-docstyle="plain"] .site-header {
+  background: var(--c-panel-solid) !important;
+  border-bottom: 1px solid var(--c-border);
+}
+html[data-docstyle="plain"] .site-header::after { display: none; }
+html[data-docstyle="plain"] .site-logo { filter: none !important; }
+html[data-docstyle="plain"] .site-title a:hover .site-logo { transform: none; }
+html[data-docstyle="plain"] .site-nav a.active {
+  color: var(--c-text) !important; background: var(--c-accent-soft) !important;
+  border-bottom: 2px solid var(--c-text-muted);
+}
+html[data-docstyle="plain"] .btn,
+html[data-docstyle="plain"] .btn-primary,
+html[data-docstyle="plain"][data-theme="light"] .btn-primary {
+  color: var(--c-text) !important;
+  background: var(--c-panel-solid) !important;
+  border-color: var(--c-border) !important;
+}
+html[data-docstyle="plain"] .btn:hover,
+html[data-docstyle="plain"] .btn-primary:hover { color: var(--c-text) !important; border-color: var(--c-text-muted) !important; }
+html[data-docstyle="plain"] .btn::after { display: none; }
+html[data-docstyle="plain"] ::-webkit-scrollbar-thumb { background: var(--c-border); border: none; }
+html[data-docstyle="plain"] ::selection { background: #d8dde2; color: var(--c-text); }
+html[data-docstyle="plain"][data-theme="dark"] ::selection { background: #3c4349; color: var(--c-text); }
+/* 面板 / 卡片：白底细边，撤掉渐变与星座画布 */
+html[data-docstyle="plain"] :is(.panel, .hero, .stat, .stat-card, .matrix-card, .domain-card,
+  .post-card, .track, .track-domain, .track-step, .graph-teaser, .graph-stage,
+  .sponsor-card, .backtop, .doc-nav-item, .tag-chip, .term-chip, .page-btn,
+  .post-content .diagram) {
+  background: var(--c-panel-solid) !important;
+  background-image: none !important;
+  border: 1px solid var(--c-border) !important;
+  border-radius: 2px;
+}
+html[data-docstyle="plain"] :is(.stat, .domain-card, .post-card, .track-domain, .track-step, .doc-nav-item):hover {
+  transform: none;
+  border-color: var(--c-text-muted) !important;
+}
+html[data-docstyle="plain"] #hero-net { display: none; }
+html[data-docstyle="plain"] .hero-title {
+  background: none !important;
+  color: var(--c-text) !important;
+  -webkit-text-fill-color: var(--c-text);
+  font-weight: 700;
+  filter: none !important;
+}
+html[data-docstyle="plain"] .hero-sub::after { display: none; }
+html[data-docstyle="plain"] .section-title,
+html[data-docstyle="plain"] .sponsor-title { background: none; border-left-color: var(--c-text-muted); }
+html[data-docstyle="plain"] .section-title::before,
+html[data-docstyle="plain"] .section-title::after,
+html[data-docstyle="plain"] .tag-sec-title::before,
+html[data-docstyle="plain"] .post-content h3::before,
+html[data-docstyle="plain"] .post-content pre::before,
+html[data-docstyle="plain"] .toc summary::before { content: none; }
+html[data-docstyle="plain"] .domain-progress-bar span,
+html[data-docstyle="plain"] .hs-lv-bar i,
+html[data-docstyle="plain"] .hs-lv-bar b,
+html[data-docstyle="plain"] .sys-bar span,
+html[data-docstyle="plain"] .tj-bar i,
+html[data-docstyle="plain"] .hs-dot,
+html[data-docstyle="plain"] .matrix-cell,
+html[data-docstyle="plain"] .m-mastered,
+html[data-docstyle="plain"] .m-learning,
+html[data-docstyle="plain"] .skill-learning::before,
+html[data-docstyle="plain"] .skill-mastered::before,
+html[data-docstyle="plain"] .legend-dot,
+html[data-docstyle="plain"] .read-progress span {
+  background: var(--c-text-muted) !important;
+  filter: none !important;
+}
+html[data-docstyle="plain"] .read-progress span { background: var(--hud-cyan) !important; }
+/* 正文：常规无衬线、宽松行高、细线分隔、弱链接色 */
+html[data-docstyle="plain"] body,
+html[data-docstyle="plain"] .post-content,
+html[data-docstyle="plain"] .ib-body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.85;
+  color: var(--c-text);
+}
+html[data-docstyle="plain"] a { color: var(--hud-cyan); text-decoration: none; }
+html[data-docstyle="plain"] a:hover { color: var(--hud-cyan-bright); text-decoration: underline; text-underline-offset: 3px; }
+/* 正文链接保留下划线提示；导航/侧栏/标签不划，避免满屏横线 */
+html[data-docstyle="plain"] :is(.post-content, .ib-body) a {
+  text-decoration: underline; text-underline-offset: 3px;
+}
+html[data-docstyle="plain"] :is(.post, .doc-content, .ib-doc) { max-width: 980px; }
+html[data-docstyle="plain"] .post-content :is(h2, h3, h4) {
+  color: var(--c-text); border: 0; padding-left: 0;
+  font-weight: 600; line-height: 1.45;
+}
+html[data-docstyle="plain"] .post-content h2 {
+  font-size: 1.28rem; margin: 2em 0 0.6em;
+  border-bottom: 1px solid var(--c-border); padding-bottom: 0.3em;
+}
+html[data-docstyle="plain"] .post-content h3 { font-size: 1.1rem; margin: 1.6em 0 0.5em; }
+html[data-docstyle="plain"] .post-content h4 { font-size: 1rem; margin: 1.4em 0 0.4em; }
+html[data-docstyle="plain"] .post-content li::marker { color: var(--c-text-muted); }
+html[data-docstyle="plain"] .post-content blockquote {
+  margin: 1.2em 0; padding: 4px 16px;
+  border: 0; border-left: 2px solid var(--c-border);
+  background: var(--c-bg-2); color: var(--c-text);
+}
+html[data-docstyle="plain"] .post-content :is(th, td) {
+  border: 1px solid var(--c-border); padding: 7px 12px; text-align: left;
+}
+html[data-docstyle="plain"] .post-content th { background: var(--c-bg-2); color: var(--c-text); font-weight: 600; }
+html[data-docstyle="plain"] .post-content :is(pre, code) {
+  background: var(--c-code-bg); color: var(--c-text);
+  border: 1px solid var(--c-border-soft); border-radius: 2px;
+}
+html[data-docstyle="plain"] .post-content pre { padding: 14px 18px; }
+html[data-docstyle="plain"] .post-content pre code { background: none; border: 0; padding: 0; }
+html[data-docstyle="plain"] .post-content .chroma { filter: saturate(0.35) !important; }
+html[data-docstyle="plain"] .post-content img { border: 0; background: none; }
+html[data-docstyle="plain"] .md-fig img { background: var(--c-panel-solid); border-color: var(--c-border); }
+html[data-docstyle="plain"] .post-content .katex { color: var(--c-text); font-size: 1.02em; }
+/* 文档侧栏 / 面试题库阅读页：灰底轻边框，无霓虹高亮 */
+html[data-docstyle="plain"] .sidebar-title,
+html[data-docstyle="plain"] .sb-toc summary,
+html[data-docstyle="plain"] .ib-quick .ib-job-tab.on,
+html[data-docstyle="plain"] .ib-q.active,
+html[data-docstyle="plain"] .ib-topic { color: var(--c-text); }
+html[data-docstyle="plain"] .ib-topic,
+html[data-docstyle="plain"] .ib-chain,
+html[data-docstyle="plain"] .ib-skill-chip {
+  background: var(--c-bg-2);
+  border-color: var(--c-border);
+}
+html[data-docstyle="plain"] .ib-chain { border-left: 2px solid var(--c-border); }
+html[data-docstyle="plain"] .ib-chain b { color: var(--c-text); }
+html[data-docstyle="plain"] .ib-search:focus { border-color: var(--c-text-muted); }
+html[data-docstyle="plain"] .ib-q-num { color: var(--c-text-muted); }
+html[data-docstyle="plain"] .ib-q.active { border-left-color: var(--c-text-muted); background: var(--c-accent-soft); }
+html[data-docstyle="plain"] .ib-doc { padding: 26px 30px 30px; }

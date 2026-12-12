@@ -17,15 +17,15 @@
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
-  {{ "<!-- 全站排版风格初始化：hud/paper/terminal，先于渲染设置避免闪烁 -->" | safeHTML }}
+  {{ "<!-- 全站排版风格初始化：hud/paper/terminal/plain，先于渲染设置避免闪烁 -->" | safeHTML }}
   <script>
     (function () {
       var d = null;
       try { d = localStorage.getItem('doc-style'); } catch (e) {}
-      if (d === 'paper' || d === 'terminal') document.documentElement.setAttribute('data-docstyle', d);
+      if (d === 'paper' || d === 'terminal' || d === 'plain') document.documentElement.setAttribute('data-docstyle', d);
     })();
   </script>
-  <link rel="stylesheet" href="{{ "css/main.css" | relURL }}?v=20261212">
+  <link rel="stylesheet" href="{{ "css/main.css" | relURL }}?v=20261212b">
   {{/* KaTeX：内容板块默认开（skills / paper-notes / posts / research 均公式高发），
        front matter math = false 可逐篇关闭 */}}
   {{ $mathSecs := slice "skills" "paper-notes" "posts" "research" }}

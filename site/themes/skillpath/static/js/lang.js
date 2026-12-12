@@ -114,8 +114,8 @@
     "研究领域": "Research Areas", "关联技能": "Related Skills",
     "技术概念": "Tech Concepts", "相关论文": "Related Papers",
     "暂无同标签论文": "No papers share a tag yet",
-    /* 全站排版风格切换（hud/纸墨/终端）+ 页头胶囊 */
-    "排版风格": "Layout", "纸墨": "Paper", "终端": "Terminal",
+    /* 全站排版风格切换（hud/纸墨/终端/素白）+ 页头胶囊 */
+    "排版风格": "Layout", "纸墨": "Paper", "终端": "Terminal", "素白": "Plain",
     "赞助": "Sponsor",
     /* 赞赏二维码弹层 */
     "赞赏支持": "Support This Site",

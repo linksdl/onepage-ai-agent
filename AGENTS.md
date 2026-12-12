@@ -68,10 +68,11 @@
    doc-toc-inline）、内容标签栏（⏱ 预估阅读时间 WordCount/400 + 领域/子领域
    chips）、视口顶部阅读进度条（read-progress scaleX）；内容栏 820→980px、
    ≥1280/≥1600 宽屏破格至 1200/1440px；
-   **全站排版风格体系（2026-11-26 改版：正交模型，聚焦风已删）**：
-   太阳/月亮 = 全站亮暗（html[data-theme]）；页头风格切换 = **三色点图标**
-   （partials/style_switch.html：HUD 青 #38bdf8 / 纸墨金棕 #c4a064 / 终端
-   荧光绿 #00ff66；ds-dot 13px 圆点，当前风格亮环——2026-11-26 文字钮改
+   **全站排版风格体系（2026-11-26 改版：正交模型，聚焦风已删；
+   2026-12-12 加第四风格 plain 素白）**：
+   太阳/月亮 = 全站亮暗（html[data-theme]）；页头风格切换 = 四色点
+   （partials/style_switch.html：HUD 青 #38bdf8 / 纸墨金棕 #c4a064 /
+   终端荧光绿 #00ff66 / 素白素灰 #9aa1aa；ds-dot 13px 圆点，当前风格亮环——2026-11-26 文字钮改
    色点省页头空间，按钮文字 CSS 隐藏仅留无障碍名；交互仍走
    docstyle.js [data-docstyle-switch] 委托）= 全站排版风格（html[data-docstyle]
    + localStorage('doc-style')，**全站生效，不再每篇文章单独切换**；
@@ -87,11 +88,14 @@
    ×[data-theme="light"]（纸墨亮 = 米纸学术）→
    html[data-docstyle="terminal"]（终端暗 = 黑底荧光绿 + body::after CRT
    扫描线 + "$ "/"## " 标题前缀）/×[data-theme="light"]（终端亮 = 浅底
-   深绿）；**风格只管排版气质（字体/装饰），颜色走变量跟随亮暗**；纸墨 =
+   深绿）→ html[data-docstyle="plain"]（main.css 末尾统一收口；亮=纸白 /
+   [data-theme="dark"]=柔灰；中性低饱和、无切角/光晕/极光/扫描线/闪烁，
+   正文常规无衬线 + 细线表格，面试侧栏与题库链路同步弱化；Chroma 降饱和）；
+   **风格只管排版气质（字体/装饰），颜色走变量跟随亮暗**；纸墨 =
    衬线正文 + 学术三线表 + 书卷引用/插图（Chroma 暖纸段限定 light 组合，
    暗版落回 syntax-dark；终端零新写 Chroma）。**流程图**：正文含
    \`\`\`mermaid 块时模板条件加载本地 vendor（`js/vendor/mermaid.min.js` 9.4.3
-   UMD，npmmirror 下载，零外联）+ `js/diagram.js` 渲染（主题：paper →
+   UMD，npmmirror 下载，零外联）+ `js/diagram.js` 渲染（主题：paper/plain →
    neutral，其余跟随 data-theme，切风格/亮暗重渲染；失败/未就绪保持源码
    兜底）
 4. **研究** `/research` —— **文献学习清单**：九大研究方向横向 tab 切换（无 JS

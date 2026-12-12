@@ -1,7 +1,7 @@
 /* ============================================================
    skillpath v3 —— 流程图渲染（mermaid 9 UMD，本地 vendor 零外联）
    模板检测正文含 ```mermaid 块才加载本脚本 + vendor/mermaid.min.js。
-   主题随风格+亮暗正交联动：paper → neutral；hud/terminal 跟随
+   主题随风格+亮暗正交联动：paper/plain → neutral；hud/terminal 跟随
    data-theme（暗 → dark、亮 → neutral）；docstylechange /
    themechange 时重渲染。渲染失败/未就绪则保持源码展示（渐进增强）。
    ============================================================ */
@@ -10,7 +10,7 @@
 
   function pickTheme() {
     var ds = document.documentElement.getAttribute("data-docstyle");
-    if (ds === "paper") return "neutral";
+    if (ds === "paper" || ds === "plain") return "neutral";
     return document.documentElement.getAttribute("data-theme") === "light" ? "neutral" : "dark";
   }
 
