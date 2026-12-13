@@ -2,7 +2,7 @@
 description = "VLA 高效训练与推理：动作分块、流式推理、量化裁剪与机上部署。"
 version = 5
 updated = "2026-12-13"
-math = false
+math = true
 +++
 
 # VLA 高效训练与推理

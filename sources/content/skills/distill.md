@@ -2,7 +2,7 @@
 description = "知识蒸馏：软标签、特征蒸馏、大模型蒸馏、推理轨迹蒸馏（R1）、在线策略蒸馏（GKD），含对比表与面试追问链。"
 version = 2
 updated = "2026-12-13"
-math = false
+math = true
 +++
 
 # 知识蒸馏

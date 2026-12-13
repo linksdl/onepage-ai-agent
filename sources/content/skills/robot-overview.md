@@ -2,7 +2,7 @@
 description = "感知-决策-执行闭环、机器人分类、五大子系统与四大坐标系。"
 version = 5
 updated = "2026-12-13"
-math = false
+math = true
 +++
 
 # 机器人学概述

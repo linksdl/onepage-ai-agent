@@ -6,10 +6,10 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 17:48"
 version = 2
 description = "生成模型数学：ELBO 推导、重参数化、GAN 博弈、Flow Matching、扩散过程与 Score Matching、自回归 vs 扩散范式对比，含面试追问链。"
-math = false
+math = true
 +++
 
 # 生成模型数学

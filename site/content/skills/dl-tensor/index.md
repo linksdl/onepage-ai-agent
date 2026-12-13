@@ -6,10 +6,10 @@ level = "进阶"
 status = "learning"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 17:36"
+updated_at = "2026-12-13 17:48"
 version = 5
 description = "张量运算与矩阵分解：einsum、条件数与数值稳定性、正交初始化、低秩近似与 LoRA，含对比表与面试追问链。"
-math = false
+math = true
 +++
 
 # 张量运算与矩阵分解

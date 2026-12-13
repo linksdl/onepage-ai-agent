@@ -6,10 +6,10 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 17:36"
+updated_at = "2026-12-13 17:48"
 version = 5
 description = "Flow Matching：流匹配生成式策略（π0/GR00T 路线）、连续归一化流与向量场回归、相比扩散的优势，含完整数学推导链、π0.5 实现细节、RL 残差速度微调、对比表与面试追问链。"
-math = false
+math = true
 +++
 
 # Flow Matching

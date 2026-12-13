@@ -6,10 +6,10 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 17:36"
+updated_at = "2026-12-13 17:48"
 version = 5
 description = "VLA 高效训练与推理：动作分块、流式推理、量化裁剪与机上部署。"
-math = false
+math = true
 +++
 
 # VLA 高效训练与推理

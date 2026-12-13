@@ -2,7 +2,7 @@
 description = "分治：归并排序、快速选择（第 k 大，平均 O(n)）、最近点对，含递推分析、代码要点与面试追问链。"
 version = 2
 updated = "2026-12-13"
-math = false
+math = true
 +++
 
 # 分治

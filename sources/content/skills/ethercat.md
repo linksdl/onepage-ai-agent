@@ -2,7 +2,7 @@
 description = "实时总线：EtherCAT/CANopen 实时通信原理、伺服驱动集成与运动控制，含对比表与面试追问链。"
 version = 5
 updated = "2026-12-13"
-math = false
+math = true
 +++
 
 # 实时总线

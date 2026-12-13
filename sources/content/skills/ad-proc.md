@@ -2,7 +2,7 @@
 description = "概率与随机过程：多元高斯、递归贝叶斯、马尔可夫性、SDE、GMM、粒子滤波，状态估计的数学基础，含对比表与面试追问链。"
 version = 2
 updated = "2026-12-13"
-math = false
+math = true
 +++
 
 # 概率与随机过程

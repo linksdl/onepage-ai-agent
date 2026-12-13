@@ -2,7 +2,7 @@
 description = "Sim2Real：域随机化、系统辨识、不变表征、师生蒸馏与真机闭环校准。"
 version = 2
 updated = "2026-12-13"
-math = false
+math = true
 +++
 
 # Sim2Real

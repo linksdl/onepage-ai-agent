@@ -2,7 +2,7 @@
 description = "视觉 token 化：patch/特征压缩、离散 token 与连续特征的表征选择。"
 version = 2
 updated = "2026-12-13"
-math = false
+math = true
 +++
 
 # 视觉 Token 化

@@ -2,7 +2,7 @@
 description = "思维树：分支搜索、价值评估与回溯，IO/CoT/ToT 对比及 RAP 式 MCTS 推理。"
 version = 2
 updated = "2026-12-13"
-math = false
+math = true
 +++
 
 # Tree-of-Thought

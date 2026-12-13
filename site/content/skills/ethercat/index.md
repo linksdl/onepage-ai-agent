@@ -6,10 +6,10 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 17:36"
+updated_at = "2026-12-13 17:48"
 version = 5
 description = "实时总线：EtherCAT/CANopen 实时通信原理、伺服驱动集成与运动控制，含对比表与面试追问链。"
-math = false
+math = true
 +++
 
 # 实时总线

@@ -6,10 +6,10 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 17:48"
 version = 2
 description = "语言化经验、失败轨迹反馈与再尝试、Actor/Evaluator/Self-Reflection 三角分工、无梯度语言强化学习。"
-math = false
+math = true
 +++
 
 # Reflexion

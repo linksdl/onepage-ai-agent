@@ -2,7 +2,7 @@
 description = "基于 embedding 相似度的语义缓存：命中判定、失效、隐私隔离与推理降本。"
 version = 2
 updated = "2026-12-13"
-math = false
+math = true
 +++
 
 # 语义缓存

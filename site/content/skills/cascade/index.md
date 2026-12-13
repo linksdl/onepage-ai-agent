@@ -6,10 +6,10 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 17:48"
 version = 2
 description = "级联推理：小模型初筛、大模型兜底、置信度路由与成本-精度权衡，含对比表与面试追问链。"
-math = false
+math = true
 +++
 
 # 级联推理

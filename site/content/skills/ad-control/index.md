@@ -6,10 +6,10 @@ level = "基础"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 17:48"
 version = 2
 description = "车辆控制：PID 与抗饱和、LQR/Riccati、纯追踪/Stanley 横向控制、ACC 与串稳定性，含对比表与面试追问链。"
-math = false
+math = true
 +++
 
 # 控制理论（车辆）

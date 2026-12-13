@@ -6,10 +6,10 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 17:48"
 version = 2
 description = "机器人安全护栏：动作钳位、速度/力矩限制、急停状态机与最后一道防线。"
-math = false
+math = true
 +++
 
 # 安全层与动作护栏

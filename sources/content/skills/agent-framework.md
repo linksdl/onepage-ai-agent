@@ -2,7 +2,7 @@
 description = "Agent 框架工程：状态机式编排（LangGraph）、断点恢复、人机协同、显式状态图、行为树、重试预算与无进展检测，含对比表与面试追问链。"
 version = 5
 updated = "2026-12-13"
-math = false
+math = true
 +++
 
 # Agent 框架工程

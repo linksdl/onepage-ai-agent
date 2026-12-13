@@ -6,10 +6,10 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 17:48"
 version = 2
 description = "Sim2Real：域随机化、系统辨识、不变表征、师生蒸馏与真机闭环校准。"
-math = false
+math = true
 +++
 
 # Sim2Real

@@ -2,7 +2,7 @@
 description = "Isaac Sim/Gym：NVIDIA GPU 并行物理仿真、Isaac Lab RL 训练环境、域随机化与 Sim2Real，含代码与面试追问链。"
 version = 5
 updated = "2026-12-13"
-math = false
+math = true
 +++
 
 # Isaac Sim / Gym

@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 17:36"
+updated_at = "2026-12-13 17:37"
 version = 5
 description = "手眼标定：eye-in-hand/eye-to-hand 两种构型、AX=XB 方程、Tsai/Rodriguez 等解法、标定精度评估，以及与 6D 抓取定位的衔接，含推导、对比表、代码与面试追问链。"
 math = true

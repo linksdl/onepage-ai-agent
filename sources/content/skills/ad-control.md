@@ -2,7 +2,7 @@
 description = "车辆控制：PID 与抗饱和、LQR/Riccati、纯追踪/Stanley 横向控制、ACC 与串稳定性，含对比表与面试追问链。"
 version = 2
 updated = "2026-12-13"
-math = false
+math = true
 +++
 
 # 控制理论（车辆）

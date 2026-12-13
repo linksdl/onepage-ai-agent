@@ -2,7 +2,7 @@
 description = "级联推理：小模型初筛、大模型兜底、置信度路由与成本-精度权衡，含对比表与面试追问链。"
 version = 2
 updated = "2026-12-13"
-math = false
+math = true
 +++
 
 # 级联推理

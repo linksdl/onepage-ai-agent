@@ -2,7 +2,7 @@
 description = "射影几何：针孔模型/畸变、对极几何、单应、PnP/三角化、Bundle Adjustment、BEV 变换、Zhang 标定、SGM 与 Census 代价，含对比表与面试追问链。"
 version = 2
 updated = "2026-12-13"
-math = false
+math = true
 +++
 
 # 射影几何

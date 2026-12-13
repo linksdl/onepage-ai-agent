@@ -6,10 +6,10 @@ level = "基础"
 status = "learning"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 17:36"
+updated_at = "2026-12-13 17:48"
 version = 5
 description = "感知-决策-执行闭环、机器人分类、五大子系统与四大坐标系。"
-math = false
+math = true
 +++
 
 # 机器人学概述

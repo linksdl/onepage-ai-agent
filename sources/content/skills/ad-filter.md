@@ -2,7 +2,7 @@
 description = "贝叶斯滤波与状态估计：KF/EKF/UKF/ESKF、因子图优化、IMU 预积分、多传感器融合，含对比表与面试追问链。"
 version = 2
 updated = "2026-12-13"
-math = false
+math = true
 +++
 
 # 贝叶斯滤波与状态估计

@@ -2,7 +2,7 @@
 description = "DPO：直接偏好优化、无奖励模型的推导与应用、IPO/KTO/ORPO/SimPO 变体，含对比表与面试追问链。"
 version = 2
 updated = "2026-12-13"
-math = false
+math = true
 +++
 
 # DPO
