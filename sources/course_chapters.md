@@ -1,12 +1,14 @@
 # 课程章节 ↔ 技能点映射（唯一数据源）
 
-> 把本地课程知识库（动手学系列 6 门）的**真实章节顺序**与本站原子技能点建立映射，
-> 让"按教材"视图忠实呈现课程系统化的学习顺序（章号 + 章名 + 对应技能点）。
+> 把课程知识库（动手学系列 6 门 + 具身智能基础 1 门，共 7 门）的**真实章节顺序**
+> 与本站原子技能点建立映射，让"按教材"视图忠实呈现课程系统化的学习顺序
+> （章号 + 章名 + 对应技能点）。
 > 由 `scripts/gen_course_chapters.py` 解析本表 → 生成 `site/data/course_chapters.toml`。
 >
-> **数据来源**：`/Users/shengdaolin/Techs/AI Basics/` 下各课程目录的真实章节结构
-> （只读扫描，章节号/章名来自目录名与 d2l index.md）。本表只登记映射关系，
-> 不含任何本地路径、文件名或原文——公开站不会出现本地痕迹。
+> **数据来源**：动手学系列的章节号/章名来自课程目录名与 d2l index.md（只读扫描）；
+> 「具身智能基础」的 17 主题顺序来自其 README 课程表（原始仓库
+> zengxiong111/Foundation_of_Embodied_AI，离线 md 素材归档于 materials/techs/）。
+> 本表只登记映射关系，不含任何本地路径、文件名或原文——公开站不会出现本地痕迹。
 > **章名**用规范中文标题；**技能点**填已存在的技能 id（分号分隔，须在 skills.md 中存在）。
 > 一章可对应多个技能，一个技能可被多章复用（如 `pgm-em` ← 概率图 + EM 两章）。
 
@@ -104,3 +106,20 @@
 | 动手学数据结构与算法 | 9 | 图 | `algo-graph` |
 | 动手学数据结构与算法 | 10 | 图算法 | `algo-graph`; `algo-dp` |
 | 动手学数据结构与算法 | 11 | 递归与回溯 | `algo-backtrack`; `algo-dp` |
+| 具身智能基础（Foundation of Embodied AI） | 1 | Git 基础 | `git` |
+| 具身智能基础（Foundation of Embodied AI） | 2 | ROS 2 基础 | `ros2`; `ipc` |
+| 具身智能基础（Foundation of Embodied AI） | 3 | 相机标定 | `hand-eye-calib`; `multisensor-calib` |
+| 具身智能基础（Foundation of Embodied AI） | 4 | 深度学习基础 | `dl-tensor`; `dl-train` |
+| 具身智能基础（Foundation of Embodied AI） | 5 | 视觉基础模型 | `vit`; `cv-feature` |
+| 具身智能基础（Foundation of Embodied AI） | 6 | 机器人动力学 | `ro-dyn`; `kinematics` |
+| 具身智能基础（Foundation of Embodied AI） | 7 | Isaac / MuJoCo 仿真 | `isaac`; `mujoco` |
+| 具身智能基础（Foundation of Embodied AI） | 8 | 运动控制强化学习 | `quadruped-rl`; `rl-robot` |
+| 具身智能基础（Foundation of Embodied AI） | 9 | PPO / Actor-Critic | `rl-ppo`; `a2c` |
+| 具身智能基础（Foundation of Embodied AI） | 10 | Q 学习 / SAC | `dqn`; `sac` |
+| 具身智能基础（Foundation of Embodied AI） | 11 | 模仿学习 | `il`; `teleop` |
+| 具身智能基础（Foundation of Embodied AI） | 12 | Flow Matching | `flow-match` |
+| 具身智能基础（Foundation of Embodied AI） | 13 | GR00T 与 SONIC | `vla`; `vla-frontier` |
+| 具身智能基础（Foundation of Embodied AI） | 14 | 世界动作模型 | `world-model`; `embodied-world-model` |
+| 具身智能基础（Foundation of Embodied AI） | 15 | 高效训练与实时推理 | `vla-efficient`; `edge-infer` |
+| 具身智能基础（Foundation of Embodied AI） | 16 | 后训练 | `rlhf-robot`; `sft` |
+| 具身智能基础（Foundation of Embodied AI） | 17 | 机器人智能体 | `agent-framework`; `rt-loop` |

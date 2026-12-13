@@ -475,3 +475,92 @@ skills = ["algo-graph", "algo-dp"]
 no = 11
 title = "递归与回溯"
 skills = ["algo-backtrack", "algo-dp"]
+
+[[course]]
+name = "具身智能基础（Foundation of Embodied AI）"
+chapter_count = 17
+
+[[course.chapters]]
+no = 1
+title = "Git 基础"
+skills = ["git"]
+
+[[course.chapters]]
+no = 2
+title = "ROS 2 基础"
+skills = ["ros2", "ipc"]
+
+[[course.chapters]]
+no = 3
+title = "相机标定"
+skills = ["hand-eye-calib", "multisensor-calib"]
+
+[[course.chapters]]
+no = 4
+title = "深度学习基础"
+skills = ["dl-tensor", "dl-train"]
+
+[[course.chapters]]
+no = 5
+title = "视觉基础模型"
+skills = ["vit", "cv-feature"]
+
+[[course.chapters]]
+no = 6
+title = "机器人动力学"
+skills = ["ro-dyn", "kinematics"]
+
+[[course.chapters]]
+no = 7
+title = "Isaac / MuJoCo 仿真"
+skills = ["isaac", "mujoco"]
+
+[[course.chapters]]
+no = 8
+title = "运动控制强化学习"
+skills = ["quadruped-rl", "rl-robot"]
+
+[[course.chapters]]
+no = 9
+title = "PPO / Actor-Critic"
+skills = ["rl-ppo", "a2c"]
+
+[[course.chapters]]
+no = 10
+title = "Q 学习 / SAC"
+skills = ["dqn", "sac"]
+
+[[course.chapters]]
+no = 11
+title = "模仿学习"
+skills = ["il", "teleop"]
+
+[[course.chapters]]
+no = 12
+title = "Flow Matching"
+skills = ["flow-match"]
+
+[[course.chapters]]
+no = 13
+title = "GR00T 与 SONIC"
+skills = ["vla", "vla-frontier"]
+
+[[course.chapters]]
+no = 14
+title = "世界动作模型"
+skills = ["world-model", "embodied-world-model"]
+
+[[course.chapters]]
+no = 15
+title = "高效训练与实时推理"
+skills = ["vla-efficient", "edge-infer"]
+
+[[course.chapters]]
+no = 16
+title = "后训练"
+skills = ["rlhf-robot", "sft"]
+
+[[course.chapters]]
+no = 17
+title = "机器人智能体"
+skills = ["agent-framework", "rt-loop"]
