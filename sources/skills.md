@@ -447,6 +447,15 @@
 | 机器人数学基础 | 李群李代数与旋量 → 位形流形 → 拉格朗日动力学 → 控制论 → 概率与优化 | ro-lie → ro-diffgeo → ro-kin → ro-dyn → ro-control → ro-probopt |
 | L1-机器人学入门核心 | 概述 → 运动学 → 动力学 → 控制 → 规划 → 感知 → SLAM → 操作 → 移动机器人 → RL → ROS | robot-overview → kinematics → ro-dyn → ro-control → path-planning → sensors → slam → manipulation → mobile-robots → il → rl-robot → ros2 |
 | L1-自动驾驶入门核心 | 概述 → 传感器硬件 → 感知 → 定位地图 → 预测 → 规划决策 → 控制 → 数据集 → 端到端 → V2X → 功能安全 | ad-overview → ad-hw → sensors → cv-det → bev → det-3d → mot → occupancy → ad-localization → hd-map → traj-pred → decision → path-planning → ad-control → ad-datasets → e2e-ad → v2x → ad-safety |
+| 学习路线·AI①数学与工具地基 | 线性代数 → 概率统计 → 微积分 → 信息论 → 优化理论；配套 Python/NumPy/Pandas/PyTorch | math-linear → math-prob → math-calc → math-info → math-opt → python → numpy → pandas → pytorch |
+| 学习路线·AI②机器学习基础 | 线性回归(损失/评估) → 特征工程 → KNN/朴素贝叶斯/HMM → 树模型/SVM/聚类 → 数据增强 → 不平衡 → 分布偏移 → 半监督 | ml-linear → loss-func → metrics → feat-eng → knn → naive-bayes → hmm → ml-tree → ml-svm → ml-cluster → data-aug → imbalanced → distribution-shift → semi-sup |
+| 学习路线·AI③神经网络核心 | 张量/矩阵微分 → 激活函数 → 归一化 → 初始化 → 训练范式 → 优化器 → 残差连接 → CNN → RNN | dl-tensor → dl-matrixcalc → activation → norm → init → dl-train → dl-opt → residual → dl-cnn → dl-rnn |
+| 学习路线·AI④注意力与 Transformer | 注意力机制 → 位置编码 → Transformer → 词嵌入/对比学习 → 掩码重建 | tf-attention → tf-pos → transformer → embedding → contrastive → mask-recon |
+| 学习路线·AI⑤自然语言处理 | 文本分类 → 情感分析 → 命名实体识别 → 信息抽取 → 机器翻译 → 文本摘要 | nlp-cls → sentiment → ner → ie → mt → summ |
+| 学习路线·AI⑥计算机视觉 | 视觉 Transformer → OCR → 图像编辑 → 开放词汇 → 目标检测 → 图像分割 | vit → ocr → img-edit → open-vocab → cv-det → cv-seg |
+| 学习路线·AI⑦生成模型与多模态 | GAN/VAE → 扩散模型 → 文生图 → 语音识别/合成 → 视频理解/生成 → 音频语言模型 → 全模态 | gan-vae → diffusion → t2i → asr → tts → video-underst → t2v → audio-lm → omni |
+| 学习路线·AI⑧强化学习 | MDP → 策略梯度 → PPO/A2C → DQN → SAC → 稀疏奖励 → 模型型 → 离线 → 多智能体 | rl-mdp → rl-pg → rl-ppo → a2c → dqn → sac → sparse-reward → model-rl → offline-rl → marl |
+| 学习路线·AI⑨深度学习数学进阶 | 数值方法 → 生成模型数学 → 图神经网络 | dl-num → dl-gen → gnn |
 
 ## 子领域（subdomain，技能归属在技能点表「所属子领域」列维护）
 

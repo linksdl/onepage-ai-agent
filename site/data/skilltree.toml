@@ -3089,6 +3089,51 @@ name = "L1-自动驾驶入门核心"
 note = "概述 → 传感器硬件 → 感知 → 定位地图 → 预测 → 规划决策 → 控制 → 数据集 → 端到端 → V2X → 功能安全"
 skills = ["ad-overview", "ad-hw", "sensors", "cv-det", "bev", "det-3d", "mot", "occupancy", "ad-localization", "hd-map", "traj-pred", "decision", "path-planning", "ad-control", "ad-datasets", "e2e-ad", "v2x", "ad-safety"]
 
+[[module]]
+name = "学习路线·AI①数学与工具地基"
+note = "线性代数 → 概率统计 → 微积分 → 信息论 → 优化理论；配套 Python/NumPy/Pandas/PyTorch"
+skills = ["math-linear", "math-prob", "math-calc", "math-info", "math-opt", "python", "numpy", "pandas", "pytorch"]
+
+[[module]]
+name = "学习路线·AI②机器学习基础"
+note = "线性回归(损失/评估) → 特征工程 → KNN/朴素贝叶斯/HMM → 树模型/SVM/聚类 → 数据增强 → 不平衡 → 分布偏移 → 半监督"
+skills = ["ml-linear", "loss-func", "metrics", "feat-eng", "knn", "naive-bayes", "hmm", "ml-tree", "ml-svm", "ml-cluster", "data-aug", "imbalanced", "distribution-shift", "semi-sup"]
+
+[[module]]
+name = "学习路线·AI③神经网络核心"
+note = "张量/矩阵微分 → 激活函数 → 归一化 → 初始化 → 训练范式 → 优化器 → 残差连接 → CNN → RNN"
+skills = ["dl-tensor", "dl-matrixcalc", "activation", "norm", "init", "dl-train", "dl-opt", "residual", "dl-cnn", "dl-rnn"]
+
+[[module]]
+name = "学习路线·AI④注意力与 Transformer"
+note = "注意力机制 → 位置编码 → Transformer → 词嵌入/对比学习 → 掩码重建"
+skills = ["tf-attention", "tf-pos", "transformer", "embedding", "contrastive", "mask-recon"]
+
+[[module]]
+name = "学习路线·AI⑤自然语言处理"
+note = "文本分类 → 情感分析 → 命名实体识别 → 信息抽取 → 机器翻译 → 文本摘要"
+skills = ["nlp-cls", "sentiment", "ner", "ie", "mt", "summ"]
+
+[[module]]
+name = "学习路线·AI⑥计算机视觉"
+note = "视觉 Transformer → OCR → 图像编辑 → 开放词汇 → 目标检测 → 图像分割"
+skills = ["vit", "ocr", "img-edit", "open-vocab", "cv-det", "cv-seg"]
+
+[[module]]
+name = "学习路线·AI⑦生成模型与多模态"
+note = "GAN/VAE → 扩散模型 → 文生图 → 语音识别/合成 → 视频理解/生成 → 音频语言模型 → 全模态"
+skills = ["gan-vae", "diffusion", "t2i", "asr", "tts", "video-underst", "t2v", "audio-lm", "omni"]
+
+[[module]]
+name = "学习路线·AI⑧强化学习"
+note = "MDP → 策略梯度 → PPO/A2C → DQN → SAC → 稀疏奖励 → 模型型 → 离线 → 多智能体"
+skills = ["rl-mdp", "rl-pg", "rl-ppo", "a2c", "dqn", "sac", "sparse-reward", "model-rl", "offline-rl", "marl"]
+
+[[module]]
+name = "学习路线·AI⑨深度学习数学进阶"
+note = "数值方法 → 生成模型数学 → 图神经网络"
+skills = ["dl-num", "dl-gen", "gnn"]
+
 # ---------- 子领域 ----------
 
 [[subdomain]]
