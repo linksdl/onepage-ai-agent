@@ -1,6 +1,6 @@
 +++
 description = "注意力机制：自主/非自主提示、Query-Key-Value 统一汇聚框架、评分函数家族（加性注意力 vs 缩放点积注意力）及其选择法则、掩蔽 softmax 与有效长度、多头注意力、Bahdanau 注意力；并延伸到现代高效变体 MQA/GQA/FlashAttention/MLA、稀疏与线性注意力。以动手学深度学习注意力章节为主体，含公式、图、代码与面试追问链。"
-version = 2
+version = 6
 updated = "2026-12-13"
 math = true
 +++
@@ -390,6 +390,1924 @@ q_proj = nn.Linear(512, 512)   # 再 reshape 成 [B, H, N, d_k]
 最后，我想告诉你的最后一件事，就是恭喜你完成了这门课程的学习，为自己所取得的成就欢呼吧！同时也非常感谢你们，因为我知道大家都很忙，即便如此你们还是花了很多时间来学习这些视频，可能还花了很多时间来做课堂测验还有编程练习，希望你们能够乐在其中，并学到很多算法流程。我很荣幸你们能够花费时间，付诸精力，来学习这些东西，非常感谢大家！
 
 <!-- course-full-migration:wu-dl:lesson16:end -->
+
+<!-- course-full-migration:d2l:attention-cues -->
+## 注意力提示
+
+感谢读者对本书的关注，因为读者的注意力是一种稀缺的资源：
+此刻读者正在阅读本书（而忽略了其他的书），
+因此读者的注意力是用机会成本（与金钱类似）来支付的。
+为了确保读者现在投入的注意力是值得的，
+作者们尽全力（全部的注意力）创作一本好书。
+
+自经济学研究稀缺资源分配以来，人们正处在“注意力经济”时代，
+即人类的注意力被视为可以交换的、有限的、有价值的且稀缺的商品。
+许多商业模式也被开发出来去利用这一点：
+在音乐或视频流媒体服务上，人们要么消耗注意力在广告上，要么付钱来隐藏广告；
+为了在网络游戏世界的成长，人们要么消耗注意力在游戏战斗中，
+从而帮助吸引新的玩家，要么付钱立即变得强大。
+总之，注意力不是免费的。
+
+注意力是稀缺的，而环境中的干扰注意力的信息却并不少。
+比如人类的视觉神经系统大约每秒收到$10^8$位的信息，
+这远远超过了大脑能够完全处理的水平。
+幸运的是，人类的祖先已经从经验（也称为数据）中认识到
+“并非感官的所有输入都是一样的”。
+在整个人类历史中，这种只将注意力引向感兴趣的一小部分信息的能力，
+使人类的大脑能够更明智地分配资源来生存、成长和社交，
+例如发现天敌、找寻食物和伴侣。
+
+### 生物学中的注意力提示
+
+注意力是如何应用于视觉世界中的呢？
+这要从当今十分普及的*双组件*（two-component）的框架开始讲起：
+这个框架的出现可以追溯到19世纪90年代的威廉·詹姆斯，
+他被认为是“美国心理学之父” James（2007）。
+在这个框架中，受试者基于*非自主性提示*和*自主性提示*
+有选择地引导注意力的焦点。
+
+非自主性提示是基于环境中物体的突出性和易见性。
+想象一下，假如我们面前有五个物品：
+一份报纸、一篇研究论文、一杯咖啡、一本笔记本和一本书，
+就像 下图。
+所有纸制品都是黑白印刷的，但咖啡杯是红色的。
+换句话说，这个咖啡杯在这种视觉环境中是突出和显眼的，
+不由自主地引起人们的注意。
+所以我们会把视力最敏锐的地方放到咖啡上，
+如 下图所示。
+
+![由于突出性的非自主性提示（红杯子），注意力不自主地指向了咖啡杯](/img/d2l/eye-coffee.svg)
+:width:`400px`
+
+喝咖啡后，我们会变得兴奋并想读书，
+所以转过头，重新聚焦眼睛，然后看看书，
+就像 下图中描述那样。
+与 下图中由于突出性导致的选择不同，
+此时选择书是受到了认知和意识的控制，
+因此注意力在基于自主性提示去辅助选择时将更为谨慎。
+受试者的主观意愿推动，选择的力量也就更强大。
+
+![依赖于任务的意志提示（想读一本书），注意力被自主引导到书上](/img/d2l/eye-book.svg)
+:width:`400px`
+
+### 查询、键和值
+
+自主性的与非自主性的注意力提示解释了人类的注意力的方式，
+下面来看看如何通过这两种注意力提示，
+用神经网络来设计注意力机制的框架，
+
+首先，考虑一个相对简单的状况，
+即只使用非自主性提示。
+要想将选择偏向于感官输入，
+则可以简单地使用参数化的全连接层，
+甚至是非参数化的最大汇聚层或平均汇聚层。
+
+因此，“是否包含自主性提示”将注意力机制与全连接层或汇聚层区别开来。
+在注意力机制的背景下，自主性提示被称为*查询*（query）。
+给定任何查询，注意力机制通过*注意力汇聚*（attention pooling）
+将选择引导至*感官输入*（sensory inputs，例如中间特征表示）。
+在注意力机制中，这些感官输入被称为*值*（value）。
+更通俗的解释，每个值都与一个*键*（key）配对，
+这可以想象为感官输入的非自主提示。
+如 下图所示，可以通过设计注意力汇聚的方式，
+便于给定的查询（自主性提示）与键（非自主性提示）进行匹配，
+这将引导得出最匹配的值（感官输入）。
+
+![注意力机制通过注意力汇聚将*查询*（自主性提示）和*键*（非自主性提示）结合在一起，实现对*值*（感官输入）的选择倾向](/img/d2l/qkv.svg)
+
+鉴于上面所提框架在 下图中的主导地位，
+因此这个框架下的模型将成为本章的中心。
+然而，注意力机制的设计有许多替代方案。
+例如可以设计一个不可微的注意力模型，
+该模型可以使用强化学习方法 Mnih 等（2014）进行训练。
+
+### 注意力的可视化
+
+平均汇聚层可以被视为输入的加权平均值，
+其中各输入的权重是一样的。
+实际上，注意力汇聚得到的是加权平均的总和值，
+其中权重是在给定的查询和不同的键之间计算得出的。
+
+```python
+from d2l import mxnet as d2l
+from mxnet import np, npx
+npx.set_np()
+```
+
+```python
+#@tab pytorch
+from d2l import torch as d2l
+import torch
+```
+
+```python
+#@tab tensorflow
+from d2l import tensorflow as d2l
+import tensorflow as tf
+```
+
+```python
+#@tab paddle
+from d2l import paddle as d2l
+import warnings
+warnings.filterwarnings("ignore")
+import paddle
+```
+
+为了可视化注意力权重，需要定义一个`show_heatmaps`函数。
+其输入`matrices`的形状是
+（要显示的行数，要显示的列数，查询的数目，键的数目）。
+
+```python
+#@tab all
+#@save
+def show_heatmaps(matrices, xlabel, ylabel, titles=None, figsize=(2.5, 2.5),
+                  cmap='Reds'):
+    """显示矩阵热图"""
+    d2l.use_svg_display()
+    num_rows, num_cols = matrices.shape[0], matrices.shape[1]
+    fig, axes = d2l.plt.subplots(num_rows, num_cols, figsize=figsize,
+                                 sharex=True, sharey=True, squeeze=False)
+    for i, (row_axes, row_matrices) in enumerate(zip(axes, matrices)):
+        for j, (ax, matrix) in enumerate(zip(row_axes, row_matrices)):
+            pcm = ax.imshow(d2l.numpy(matrix), cmap=cmap)
+            if i == num_rows - 1:
+                ax.set_xlabel(xlabel)
+            if j == 0:
+                ax.set_ylabel(ylabel)
+            if titles:
+                ax.set_title(titles[j])
+    fig.colorbar(pcm, ax=axes, shrink=0.6);
+```
+
+下面使用一个简单的例子进行演示。
+在本例子中，仅当查询和键相同时，注意力权重为1，否则为0。
+
+```python
+#@tab all
+attention_weights = d2l.reshape(d2l.eye(10), (1, 1, 10, 10))
+show_heatmaps(attention_weights, xlabel='Keys', ylabel='Queries')
+```
+
+后面的章节内容将经常调用`show_heatmaps`函数来显示注意力权重。
+
+### 小结
+
+* 人类的注意力是有限的、有价值和稀缺的资源。
+* 受试者使用非自主性和自主性提示有选择性地引导注意力。前者基于突出性，后者则依赖于意识。
+* 注意力机制与全连接层或者汇聚层的区别源于增加的自主提示。
+* 由于包含了自主性提示，注意力机制与全连接的层或汇聚层不同。
+* 注意力机制通过注意力汇聚使选择偏向于值（感官输入），其中包含查询（自主性提示）和键（非自主性提示）。键和值是成对的。
+* 可视化查询和键之间的注意力权重是可行的。
+
+### 练习
+
+1. 在机器翻译中通过解码序列词元时，其自主性提示可能是什么？非自主性提示和感官输入又是什么？
+1. 随机生成一个$10 \times 10$矩阵并使用`softmax`运算来确保每行都是有效的概率分布，然后可视化输出注意力权重。
+
+**〔mxnet〕**
+[Discussions](https://discuss.d2l.ai/t/5763)
+
+**〔pytorch〕**
+[Discussions](https://discuss.d2l.ai/t/5764)
+
+**〔tensorflow〕**
+[Discussions](https://discuss.d2l.ai/t/5765)
+
+**〔paddle〕**
+[Discussions](https://discuss.d2l.ai/t/11839)
+
+<!-- course-full-migration:d2l:nadaraya-waston -->
+## 注意力汇聚：Nadaraya-Watson 核回归
+
+上节介绍了框架下的注意力机制的主要成分 下图：
+查询（自主提示）和键（非自主提示）之间的交互形成了注意力汇聚；
+注意力汇聚有选择地聚合了值（感官输入）以生成最终的输出。
+本节将介绍注意力汇聚的更多细节，
+以便从宏观上了解注意力机制在实践中的运作方式。
+具体来说，1964年提出的Nadaraya-Watson核回归模型
+是一个简单但完整的例子，可以用于演示具有注意力机制的机器学习。
+
+```python
+from d2l import mxnet as d2l
+from mxnet import autograd, gluon, np, npx
+from mxnet.gluon import nn
+
+npx.set_np()
+```
+
+```python
+#@tab pytorch
+from d2l import torch as d2l
+import torch
+from torch import nn
+```
+
+```python
+#@tab tensorflow
+from d2l import tensorflow as d2l
+import tensorflow as tf
+tf.random.set_seed(seed=1322)
+```
+
+```python
+#@tab paddle
+from d2l import paddle as d2l
+import warnings
+warnings.filterwarnings("ignore")
+import paddle
+from paddle import nn
+```
+
+### [**生成数据集**]
+
+简单起见，考虑下面这个回归问题：
+给定的成对的“输入－输出”数据集
+$\{(x_1, y_1), \ldots, (x_n, y_n)\}$，
+如何学习$f$来预测任意新输入$x$的输出$\hat{y} = f(x)$？
+
+根据下面的非线性函数生成一个人工数据集，
+其中加入的噪声项为$\epsilon$：
+
+$$y_i = 2\sin(x_i) + x_i^{0.8} + \epsilon,$$
+
+其中$\epsilon$服从均值为$0$和标准差为$0.5$的正态分布。
+在这里生成了$50$个训练样本和$50$个测试样本。
+为了更好地可视化之后的注意力模式，需要将训练样本进行排序。
+
+```python
+n_train = 50  # 训练样本数
+x_train = np.sort(d2l.rand(n_train) * 5)   # 排序后的训练样本
+```
+
+```python
+#@tab pytorch
+n_train = 50  # 训练样本数
+x_train, _ = torch.sort(d2l.rand(n_train) * 5)   # 排序后的训练样本
+```
+
+```python
+#@tab tensorflow
+n_train = 50
+x_train = tf.sort(tf.random.uniform(shape=(n_train,), maxval=5))
+```
+
+```python
+#@tab paddle
+n_train = 50  # 训练样本数
+x_train = paddle.sort(paddle.rand([n_train]) * 5)   # 排序后的训练样本
+```
+
+```python
+def f(x):
+    return 2 * d2l.sin(x) + x**0.8
+
+y_train = f(x_train) + d2l.normal(0.0, 0.5, (n_train,))  # 训练样本的输出
+x_test = d2l.arange(0, 5, 0.1)  # 测试样本
+y_truth = f(x_test)  # 测试样本的真实输出
+n_test = len(x_test)  # 测试样本数
+n_test
+```
+
+```python
+#@tab pytorch
+def f(x):
+    return 2 * d2l.sin(x) + x**0.8
+
+y_train = f(x_train) + d2l.normal(0.0, 0.5, (n_train,))  # 训练样本的输出
+x_test = d2l.arange(0, 5, 0.1)  # 测试样本
+y_truth = f(x_test)  # 测试样本的真实输出
+n_test = len(x_test)  # 测试样本数
+n_test
+```
+
+```python
+#@tab tensorflow
+def f(x):
+    return 2 * d2l.sin(x) + x**0.8
+
+y_train = f(x_train) + d2l.normal((n_train,), 0.0, 0.5)  # 训练样本的输出
+x_test = d2l.arange(0, 5, 0.1)  # 测试样本
+y_truth = f(x_test)  # 测试样本的真实输出
+n_test = len(x_test)  # 测试样本数
+n_test
+```
+
+```python
+#@tab paddle
+def f(x):
+    return 2 * paddle.sin(x) + x**0.8
+
+y_train = f(x_train) + paddle.normal(0.0, 0.5, (n_train,))  # 训练样本的输出
+x_test = d2l.arange(0, 5, 0.1, dtype='float32')   # 测试样本
+y_truth = f(x_test)  # 测试样本的真实输出
+n_test = len(x_test)  # 测试样本数
+n_test
+```
+
+下面的函数将绘制所有的训练样本（样本由圆圈表示），
+不带噪声项的真实数据生成函数$f$（标记为“Truth”），
+以及学习得到的预测函数（标记为“Pred”）。
+
+```python
+#@tab all
+def plot_kernel_reg(y_hat):
+    d2l.plot(x_test, [y_truth, y_hat], 'x', 'y', legend=['Truth', 'Pred'],
+             xlim=[0, 5], ylim=[-1, 5])
+    d2l.plt.plot(x_train, y_train, 'o', alpha=0.5);
+```
+
+### 平均汇聚
+
+先使用最简单的估计器来解决回归问题。
+基于平均汇聚来计算所有训练样本输出值的平均值：
+
+$$f(x) = \frac{1}{n}\sum_{i=1}^n y_i,$$
+
+如下图所示，这个估计器确实不够聪明。
+真实函数$f$（“Truth”）和预测函数（“Pred”）相差很大。
+
+```python
+y_hat = y_train.mean().repeat(n_test)
+plot_kernel_reg(y_hat)
+```
+
+```python
+#@tab pytorch
+y_hat = torch.repeat_interleave(y_train.mean(), n_test)
+plot_kernel_reg(y_hat)
+```
+
+```python
+#@tab tensorflow
+y_hat = tf.repeat(tf.reduce_mean(y_train), repeats=n_test)
+plot_kernel_reg(y_hat)
+```
+
+```python
+#@tab paddle
+y_hat = paddle.repeat_interleave(y_train.mean(), n_test)
+plot_kernel_reg(y_hat)
+```
+
+### [**非参数注意力汇聚**]
+
+显然，平均汇聚忽略了输入$x_i$。
+于是Nadaraya Nadaraya（1964）和
+Watson Watson（1964）提出了一个更好的想法，
+根据输入的位置对输出$y_i$进行加权：
+
+$$f(x) = \sum_{i=1}^n \frac{K(x - x_i)}{\sum_{j=1}^n K(x - x_j)} y_i,$$
+
+其中$K$是*核*（kernel）。
+公式 上式所描述的估计器被称为
+*Nadaraya-Watson核回归*（Nadaraya-Watson kernel regression）。
+这里不会深入讨论核函数的细节，
+但受此启发，
+我们可以从 下图中的注意力机制框架的角度
+重写 上式，
+成为一个更加通用的*注意力汇聚*（attention pooling）公式：
+
+$$f(x) = \sum_{i=1}^n \alpha(x, x_i) y_i,$$
+
+其中$x$是查询，$(x_i, y_i)$是键值对。
+比较 上式和 上式，
+注意力汇聚是$y_i$的加权平均。
+将查询$x$和键$x_i$之间的关系建模为
+*注意力权重*（attention weight）$\alpha(x, x_i)$，
+如 上式所示，
+这个权重将被分配给每一个对应值$y_i$。
+对于任何查询，模型在所有键值对注意力权重都是一个有效的概率分布：
+它们是非负的，并且总和为1。
+
+为了更好地理解注意力汇聚，
+下面考虑一个*高斯核*（Gaussian kernel），其定义为：
+
+$$K(u) = \frac{1}{\sqrt{2\pi}} \exp(-\frac{u^2}{2}).$$
+
+将高斯核代入 上式和
+ 上式可以得到：
+
+$$\begin{aligned} f(x) &=\sum_{i=1}^n \alpha(x, x_i) y_i\\ &= \sum_{i=1}^n \frac{\exp\left(-\frac{1}{2}(x - x_i)^2\right)}{\sum_{j=1}^n \exp\left(-\frac{1}{2}(x - x_j)^2\right)} y_i \\&= \sum_{i=1}^n \mathrm{softmax}\left(-\frac{1}{2}(x - x_i)^2\right) y_i. \end{aligned}$$
+
+在 上式中，
+如果一个键$x_i$越是接近给定的查询$x$，
+那么分配给这个键对应值$y_i$的注意力权重就会越大，
+也就“获得了更多的注意力”。
+
+值得注意的是，Nadaraya-Watson核回归是一个非参数模型。
+因此， 上式是
+*非参数的注意力汇聚*（nonparametric attention pooling）模型。
+接下来，我们将基于这个非参数的注意力汇聚模型来绘制预测结果。
+从绘制的结果会发现新的模型预测线是平滑的，并且比平均汇聚的预测更接近真实。
+
+```python
+# X_repeat的形状:(n_test,n_train),
+# 每一行都包含着相同的测试输入（例如：同样的查询）
+X_repeat = d2l.reshape(x_test.repeat(n_train), (-1, n_train))
+# x_train包含着键。attention_weights的形状：(n_test,n_train),
+# 每一行都包含着要在给定的每个查询的值（y_train）之间分配的注意力权重
+attention_weights = npx.softmax(-(X_repeat - x_train)**2 / 2)
+# y_hat的每个元素都是值的加权平均值，其中的权重是注意力权重
+y_hat = d2l.matmul(attention_weights, y_train)
+plot_kernel_reg(y_hat)
+```
+
+```python
+#@tab pytorch
+# X_repeat的形状:(n_test,n_train),
+# 每一行都包含着相同的测试输入（例如：同样的查询）
+X_repeat = d2l.reshape(x_test.repeat_interleave(n_train), (-1, n_train))
+# x_train包含着键。attention_weights的形状：(n_test,n_train),
+# 每一行都包含着要在给定的每个查询的值（y_train）之间分配的注意力权重
+attention_weights = nn.functional.softmax(-(X_repeat - x_train)**2 / 2, dim=1)
+# y_hat的每个元素都是值的加权平均值，其中的权重是注意力权重
+y_hat = d2l.matmul(attention_weights, y_train)
+plot_kernel_reg(y_hat)
+```
+
+```python
+#@tab tensorflow
+# X_repeat的形状:(n_test,n_train),
+# 每一行都包含着相同的测试输入（例如：同样的查询）
+X_repeat = tf.repeat(tf.expand_dims(x_train, axis=0), repeats=n_train, axis=0)
+# x_train包含着键。attention_weights的形状：(n_test,n_train),
+# 每一行都包含着要在给定的每个查询的值（y_train）之间分配的注意力权重
+attention_weights = tf.nn.softmax(-(X_repeat - tf.expand_dims(x_train, axis=1))**2/2, axis=1)
+# y_hat的每个元素都是值的加权平均值，其中的权重是注意力权重
+y_hat = tf.matmul(attention_weights, tf.expand_dims(y_train, axis=1))
+plot_kernel_reg(y_hat)
+```
+
+```python
+#@tab paddle
+# X_repeat的形状:(n_test,n_train),
+# 每一行都包含着相同的测试输入（例如：同样的查询）
+X_repeat = d2l.reshape(x_test.repeat_interleave(n_train), (-1, n_train))
+# x_train包含着键。attention_weights的形状：(n_test,n_train),
+# 每一行都包含着要在给定的每个查询的值（y_train）之间分配的注意力权重
+attention_weights = nn.functional.softmax(-(X_repeat - x_train)**2 / 2, axis=1)
+# y_hat的每个元素都是值的加权平均值，其中的权重是注意力权重
+y_hat = d2l.matmul(attention_weights, y_train)
+plot_kernel_reg(y_hat)
+```
+
+现在来观察注意力的权重。
+这里测试数据的输入相当于查询，而训练数据的输入相当于键。
+因为两个输入都是经过排序的，因此由观察可知“查询-键”对越接近，
+注意力汇聚的[**注意力权重**]就越高。
+
+```python
+d2l.show_heatmaps(np.expand_dims(np.expand_dims(attention_weights, 0), 0),
+                  xlabel='Sorted training inputs',
+                  ylabel='Sorted testing inputs')
+```
+
+```python
+#@tab pytorch
+d2l.show_heatmaps(attention_weights.unsqueeze(0).unsqueeze(0),
+                  xlabel='Sorted training inputs',
+                  ylabel='Sorted testing inputs')
+```
+
+```python
+#@tab tensorflow
+d2l.show_heatmaps(tf.expand_dims(
+                      tf.expand_dims(attention_weights, axis=0), axis=0),
+                  xlabel='Sorted training inputs',
+                  ylabel='Sorted testing inputs')
+```
+
+```python
+#@tab paddle
+d2l.show_heatmaps(attention_weights.unsqueeze(0).unsqueeze(0),
+                  xlabel='Sorted training inputs',
+                  ylabel='Sorted testing inputs')
+```
+
+### [**带参数注意力汇聚**]
+
+非参数的Nadaraya-Watson核回归具有*一致性*（consistency）的优点：
+如果有足够的数据，此模型会收敛到最优结果。
+尽管如此，我们还是可以轻松地将可学习的参数集成到注意力汇聚中。
+
+例如，与 上式略有不同，
+在下面的查询$x$和键$x_i$之间的距离乘以可学习参数$w$：
+
+$$\begin{aligned}f(x) &= \sum_{i=1}^n \alpha(x, x_i) y_i \\&= \sum_{i=1}^n \frac{\exp\left(-\frac{1}{2}((x - x_i)w)^2\right)}{\sum_{j=1}^n \exp\left(-\frac{1}{2}((x - x_j)w)^2\right)} y_i \\&= \sum_{i=1}^n \mathrm{softmax}\left(-\frac{1}{2}((x - x_i)w)^2\right) y_i.\end{aligned}$$
+
+本节的余下部分将通过训练这个模型
+ 上式来学习注意力汇聚的参数。
+
+#### 批量矩阵乘法
+
+为了更有效地计算小批量数据的注意力，
+我们可以利用深度学习开发框架中提供的批量矩阵乘法。
+
+假设第一个小批量数据包含$n$个矩阵$\mathbf{X}_1,\ldots, \mathbf{X}_n$，
+形状为$a\times b$，
+第二个小批量包含$n$个矩阵$\mathbf{Y}_1, \ldots, \mathbf{Y}_n$，
+形状为$b\times c$。
+它们的批量矩阵乘法得到$n$个矩阵
+$\mathbf{X}_1\mathbf{Y}_1, \ldots, \mathbf{X}_n\mathbf{Y}_n$，
+形状为$a\times c$。
+因此，[**假定两个张量的形状分别是$(n,a,b)$和$(n,b,c)$，
+它们的批量矩阵乘法输出的形状为$(n,a,c)$**]。
+
+```python
+X = d2l.ones((2, 1, 4))
+Y = d2l.ones((2, 4, 6))
+npx.batch_dot(X, Y).shape
+```
+
+```python
+#@tab pytorch
+X = d2l.ones((2, 1, 4))
+Y = d2l.ones((2, 4, 6))
+torch.bmm(X, Y).shape
+```
+
+```python
+#@tab tensorflow
+X = tf.ones((2, 1, 4))
+Y = tf.ones((2, 4, 6))
+tf.matmul(X, Y).shape
+```
+
+```python
+#@tab paddle
+X = paddle.ones((2, 1, 4))
+Y = paddle.ones((2, 4, 6))
+paddle.bmm(X, Y).shape
+```
+
+在注意力机制的背景中，我们可以[**使用小批量矩阵乘法来计算小批量数据中的加权平均值**]。
+
+```python
+weights = d2l.ones((2, 10)) * 0.1
+values = d2l.reshape(d2l.arange(20), (2, 10))
+npx.batch_dot(np.expand_dims(weights, 1), np.expand_dims(values, -1))
+```
+
+```python
+#@tab pytorch
+weights = d2l.ones((2, 10)) * 0.1
+values = d2l.reshape(d2l.arange(20.0), (2, 10))
+torch.bmm(weights.unsqueeze(1), values.unsqueeze(-1))
+```
+
+```python
+#@tab tensorflow
+weights = tf.ones((2, 10)) * 0.1
+values = tf.reshape(tf.range(20.0), shape = (2, 10))
+tf.matmul(tf.expand_dims(weights, axis=1), tf.expand_dims(values, axis=-1)).numpy()
+```
+
+```python
+#@tab paddle
+weights = paddle.ones((2, 10)) * 0.1
+values = paddle.arange(20, dtype='float32').reshape((2, 10))
+paddle.bmm(weights.unsqueeze(1), values.unsqueeze(-1))
+```
+
+#### 定义模型
+
+基于 上式中的
+[**带参数的注意力汇聚**]，使用小批量矩阵乘法，
+定义Nadaraya-Watson核回归的带参数版本为：
+
+```python
+class NWKernelRegression(nn.Block):
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self.w = self.params.get('w', shape=(1,))
+
+    def forward(self, queries, keys, values):
+        # queries和attention_weights的形状为(查询数，“键－值”对数)
+        queries = d2l.reshape(
+            queries.repeat(keys.shape[1]), (-1, keys.shape[1]))
+        self.attention_weights = npx.softmax(
+            -((queries - keys) * self.w.data())**2 / 2)
+        # values的形状为(查询数，“键－值”对数)
+        return npx.batch_dot(np.expand_dims(self.attention_weights, 1),
+                             np.expand_dims(values, -1)).reshape(-1)
+```
+
+```python
+#@tab pytorch
+class NWKernelRegression(nn.Module):
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self.w = nn.Parameter(torch.rand((1,), requires_grad=True))
+
+    def forward(self, queries, keys, values):
+        # queries和attention_weights的形状为(查询个数，“键－值”对个数)
+        queries = d2l.reshape(
+            queries.repeat_interleave(keys.shape[1]), (-1, keys.shape[1]))
+        self.attention_weights = nn.functional.softmax(
+            -((queries - keys) * self.w)**2 / 2, dim=1)
+        # values的形状为(查询个数，“键－值”对个数)
+        return torch.bmm(self.attention_weights.unsqueeze(1),
+                         values.unsqueeze(-1)).reshape(-1)
+```
+
+```python
+#@tab tensorflow
+class NWKernelRegression(tf.keras.layers.Layer):
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self.w = tf.Variable(initial_value=tf.random.uniform(shape=(1,)))
+        
+    def call(self, queries, keys, values, **kwargs):
+        # 对于训练，“查询”是x_train。“键”是每个点的训练数据的距离。“值”为'y_train'。
+        # queries和attention_weights的形状为(查询个数，“键－值”对个数)
+        queries = tf.repeat(tf.expand_dims(queries, axis=1), repeats=keys.shape[1], axis=1)
+        self.attention_weights = tf.nn.softmax(-((queries - keys) * self.w)**2 /2, axis =1)
+        # values的形状为(查询个数，“键－值”对个数)
+        return tf.squeeze(tf.matmul(tf.expand_dims(self.attention_weights, axis=1), tf.expand_dims(values, axis=-1)))
+```
+
+```python
+#@tab paddle
+class NWKernelRegression(nn.Layer):
+    def __init__(self, **kwargs):
+        super().__init__(**kwargs)
+        self.w = paddle.create_parameter((1,), dtype='float32')
+
+    def forward(self, queries, keys, values):
+        # queries和attention_weights的形状为(查询个数，“键－值”对个数)
+        queries = queries.reshape((queries.shape[0], 1)) \
+        .tile([keys.shape[1]]) \
+        .reshape((-1, keys.shape[1]))
+        self.attention_weight = nn.functional.softmax(
+            -((queries - keys) * self.w)**2 / 2, axis=1)
+        # values的形状为(查询个数，“键－值”对个数)
+        return paddle.bmm(self.attention_weight.unsqueeze(1),
+                          values.unsqueeze(-1)).reshape((-1, ))
+```
+
+#### 训练
+
+接下来，[**将训练数据集变换为键和值**]用于训练注意力模型。
+在带参数的注意力汇聚模型中，
+任何一个训练样本的输入都会和除自己以外的所有训练样本的“键－值”对进行计算，
+从而得到其对应的预测输出。
+
+```python
+# X_tile的形状:(n_train，n_train)，每一行都包含着相同的训练输入
+X_tile = np.tile(x_train, (n_train, 1))
+# Y_tile的形状:(n_train，n_train)，每一行都包含着相同的训练输出
+Y_tile = np.tile(y_train, (n_train, 1))
+# keys的形状:('n_train'，'n_train'-1)
+keys = d2l.reshape(X_tile[(1 - d2l.eye(n_train)).astype('bool')],
+                   (n_train, -1))
+# values的形状:('n_train'，'n_train'-1)
+values = d2l.reshape(Y_tile[(1 - d2l.eye(n_train)).astype('bool')],
+                     (n_train, -1))
+```
+
+```python
+#@tab pytorch
+# X_tile的形状:(n_train，n_train)，每一行都包含着相同的训练输入
+X_tile = x_train.repeat((n_train, 1))
+# Y_tile的形状:(n_train，n_train)，每一行都包含着相同的训练输出
+Y_tile = y_train.repeat((n_train, 1))
+# keys的形状:('n_train'，'n_train'-1)
+keys = d2l.reshape(X_tile[(1 - d2l.eye(n_train)).type(torch.bool)],
+                   (n_train, -1))
+# values的形状:('n_train'，'n_train'-1)
+values = d2l.reshape(Y_tile[(1 - d2l.eye(n_train)).type(torch.bool)],
+                     (n_train, -1))
+```
+
+```python
+#@tab tensorflow
+# X_tile的形状:(n_train，n_train)，每一行都包含着相同的训练输入
+X_tile = tf.repeat(tf.expand_dims(x_train, axis=0), repeats=n_train, axis=0)
+# Y_tile的形状:(n_train，n_train)，每一行都包含着相同的训练输出
+Y_tile = tf.repeat(tf.expand_dims(y_train, axis=0), repeats=n_train, axis=0)
+# keys的形状:('n_train'，'n_train'-1)
+keys = tf.reshape(X_tile[tf.cast(1 - tf.eye(n_train), dtype=tf.bool)], shape=(n_train, -1))
+# values的形状:('n_train'，'n_train'-1)
+values = tf.reshape(Y_tile[tf.cast(1 - tf.eye(n_train), dtype=tf.bool)], shape=(n_train, -1))
+```
+
+```python
+#@tab paddle
+# X_tile的形状:(n_train，n_train)，每一行都包含着相同的训练输入
+X_tile = x_train.tile([n_train, 1])
+# Y_tile的形状:(n_train，n_train)，每一行都包含着相同的训练输出
+Y_tile = y_train.tile([n_train, 1])
+# keys的形状:('n_train'，'n_train'-1)
+keys = X_tile[(1 - paddle.eye(n_train)).astype(paddle.bool)].reshape((n_train, -1))
+# values的形状:('n_train'，'n_train'-1)
+values = Y_tile[(1 - paddle.eye(n_train)).astype(paddle.bool)].reshape((n_train, -1))
+```
+
+[**训练带参数的注意力汇聚模型**]时，使用平方损失函数和随机梯度下降。
+
+```python
+net = NWKernelRegression()
+net.initialize()
+loss = gluon.loss.L2Loss()
+trainer = gluon.Trainer(net.collect_params(), 'sgd', {'learning_rate': 0.5})
+animator = d2l.Animator(xlabel='epoch', ylabel='loss', xlim=[1, 5])
+
+for epoch in range(5):
+    with autograd.record():
+        l = loss(net(x_train, keys, values), y_train)
+    l.backward()
+    trainer.step(1)
+    print(f'epoch {epoch + 1}, loss {float(l.sum()):.6f}')
+    animator.add(epoch + 1, float(l.sum()))
+```
+
+```python
+#@tab pytorch
+net = NWKernelRegression()
+loss = nn.MSELoss(reduction='none')
+trainer = torch.optim.SGD(net.parameters(), lr=0.5)
+animator = d2l.Animator(xlabel='epoch', ylabel='loss', xlim=[1, 5])
+
+for epoch in range(5):
+    trainer.zero_grad()
+    l = loss(net(x_train, keys, values), y_train)
+    l.sum().backward()
+    trainer.step()
+    print(f'epoch {epoch + 1}, loss {float(l.sum()):.6f}')
+    animator.add(epoch + 1, float(l.sum()))
+```
+
+```python
+#@tab tensorflow
+net = NWKernelRegression()
+loss_object = tf.keras.losses.MeanSquaredError()
+optimizer = tf.keras.optimizers.SGD(learning_rate=0.5)
+animator = d2l.Animator(xlabel='epoch', ylabel='loss', xlim=[1, 5])
+
+for epoch in range(5):
+    with tf.GradientTape() as t:
+        loss = loss_object(y_train, net(x_train, keys, values)) * len(y_train)
+    grads = t.gradient(loss, net.trainable_variables)
+    optimizer.apply_gradients(zip(grads, net.trainable_variables))
+    print(f'epoch {epoch + 1}, loss {float(loss):.6f}')
+    animator.add(epoch + 1, float(loss))
+```
+
+```python
+#@tab paddle
+net = NWKernelRegression()
+loss = nn.MSELoss(reduction='none')
+trainer = paddle.optimizer.SGD(learning_rate=0.5, parameters=net.parameters())
+animator = d2l.Animator(xlabel='epoch', ylabel='loss', xlim=[1, 5])
+
+for epoch in range(5):
+    trainer.clear_grad()
+    l = loss(net(x_train, keys, values), y_train)
+    l.sum().backward()
+    trainer.step()
+    print(f'epoch {epoch + 1}, loss {float(l.sum()):.6f}')
+    animator.add(epoch + 1, float(l.sum()))
+```
+
+如下所示，训练完带参数的注意力汇聚模型后可以发现：
+在尝试拟合带噪声的训练数据时，
+[**预测结果绘制**]的线不如之前非参数模型的平滑。
+
+```python
+# keys的形状:(n_test，n_train)，每一行包含着相同的训练输入（例如，相同的键）
+keys = np.tile(x_train, (n_test, 1))
+# value的形状:(n_test，n_train)
+values = np.tile(y_train, (n_test, 1))
+y_hat = net(x_test, keys, values)
+plot_kernel_reg(y_hat)
+```
+
+```python
+#@tab pytorch
+# keys的形状:(n_test，n_train)，每一行包含着相同的训练输入（例如，相同的键）
+keys = x_train.repeat((n_test, 1))
+# value的形状:(n_test，n_train)
+values = y_train.repeat((n_test, 1))
+y_hat = net(x_test, keys, values).unsqueeze(1).detach()
+plot_kernel_reg(y_hat)
+```
+
+```python
+#@tab tensorflow
+# keys的形状:(n_test，n_train)，每一行包含着相同的训练输入（例如，相同的键）
+keys = tf.repeat(tf.expand_dims(x_train, axis=0), repeats=n_test, axis=0)
+# value的形状:(n_test，n_train)
+values = tf.repeat(tf.expand_dims(y_train, axis=0), repeats=n_test, axis=0)
+y_hat = net(x_test, keys, values)
+plot_kernel_reg(y_hat)
+```
+
+```python
+#@tab paddle
+# keys的形状:(n_test，n_train)，每一行包含着相同的训练输入（例如，相同的键）
+keys = x_train.tile([n_test, 1])
+# value的形状:(n_test，n_train)
+values = y_train.tile([n_test, 1])
+y_hat = net(x_test, keys, values).unsqueeze(1).detach()
+plot_kernel_reg(y_hat)
+```
+
+为什么新的模型更不平滑了呢？
+下面看一下输出结果的绘制图：
+与非参数的注意力汇聚模型相比，
+带参数的模型加入可学习的参数后，
+[**曲线在注意力权重较大的区域变得更不平滑**]。
+
+```python
+d2l.show_heatmaps(np.expand_dims(
+                      np.expand_dims(net.attention_weights, 0), 0),
+                  xlabel='Sorted training inputs',
+                  ylabel='Sorted testing inputs')
+```
+
+```python
+#@tab pytorch
+d2l.show_heatmaps(net.attention_weights.unsqueeze(0).unsqueeze(0),
+                  xlabel='Sorted training inputs',
+                  ylabel='Sorted testing inputs')
+```
+
+```python
+#@tab tensorflow
+d2l.show_heatmaps(tf.expand_dims(
+                      tf.expand_dims(net.attention_weights, axis=0), axis=0),
+                  xlabel='Sorted training inputs',
+                  ylabel='Sorted testing inputs')
+```
+
+```python
+#@tab paddle
+d2l.show_heatmaps(net.attention_weight.unsqueeze(0).unsqueeze(0),
+                  xlabel='Sorted training inputs',
+                  ylabel='Sorter testing, inputs')
+```
+
+### 小结
+
+* Nadaraya-Watson核回归是具有注意力机制的机器学习范例。
+* Nadaraya-Watson核回归的注意力汇聚是对训练数据中输出的加权平均。从注意力的角度来看，分配给每个值的注意力权重取决于将值所对应的键和查询作为输入的函数。
+* 注意力汇聚可以分为非参数型和带参数型。
+
+### 练习
+
+1. 增加训练数据的样本数量，能否得到更好的非参数的Nadaraya-Watson核回归模型？
+1. 在带参数的注意力汇聚的实验中学习得到的参数$w$的价值是什么？为什么在可视化注意力权重时，它会使加权区域更加尖锐？
+1. 如何将超参数添加到非参数的Nadaraya-Watson核回归中以实现更好地预测结果？
+1. 为本节的核回归设计一个新的带参数的注意力汇聚模型。训练这个新模型并可视化其注意力权重。
+
+**〔mxnet〕**
+[Discussions](https://discuss.d2l.ai/t/5759)
+
+**〔pytorch〕**
+[Discussions](https://discuss.d2l.ai/t/5760)
+
+**〔paddle〕**
+[Discussions](https://discuss.d2l.ai/t/11840)
+
+<!-- course-full-migration:d2l:attention-scoring-functions -->
+## 注意力评分函数
+
+相关章节使用了高斯核来对查询和键之间的关系建模。
+ 上式中的
+高斯核指数部分可以视为*注意力评分函数*（attention scoring function），
+简称*评分函数*（scoring function），
+然后把这个函数的输出结果输入到softmax函数中进行运算。
+通过上述步骤，将得到与键对应的值的概率分布（即注意力权重）。
+最后，注意力汇聚的输出就是基于这些注意力权重的值的加权和。
+
+从宏观来看，上述算法可以用来实现
+ 下图中的注意力机制框架。
+ 下图说明了
+如何将注意力汇聚的输出计算成为值的加权和，
+其中$a$表示注意力评分函数。
+由于注意力权重是概率分布，
+因此加权和其本质上是加权平均值。
+
+![计算注意力汇聚的输出为值的加权和](/img/d2l/attention-output.svg)
+
+用数学语言描述，假设有一个查询
+$\mathbf{q} \in \mathbb{R}^q$和
+$m$个“键－值”对
+$(\mathbf{k}_1, \mathbf{v}_1), \ldots, (\mathbf{k}_m, \mathbf{v}_m)$，
+其中$\mathbf{k}_i \in \mathbb{R}^k$，$\mathbf{v}_i \in \mathbb{R}^v$。
+注意力汇聚函数$f$就被表示成值的加权和：
+
+$$f(\mathbf{q}, (\mathbf{k}_1, \mathbf{v}_1), \ldots, (\mathbf{k}_m, \mathbf{v}_m)) = \sum_{i=1}^m \alpha(\mathbf{q}, \mathbf{k}_i) \mathbf{v}_i \in \mathbb{R}^v,$$
+
+其中查询$\mathbf{q}$和键$\mathbf{k}_i$的注意力权重（标量）
+是通过注意力评分函数$a$将两个向量映射成标量，
+再经过softmax运算得到的：
+
+$$\alpha(\mathbf{q}, \mathbf{k}_i) = \mathrm{softmax}(a(\mathbf{q}, \mathbf{k}_i)) = \frac{\exp(a(\mathbf{q}, \mathbf{k}_i))}{\sum_{j=1}^m \exp(a(\mathbf{q}, \mathbf{k}_j))} \in \mathbb{R}.$$
+
+正如上图所示，选择不同的注意力评分函数$a$会导致不同的注意力汇聚操作。
+本节将介绍两个流行的评分函数，稍后将用他们来实现更复杂的注意力机制。
+
+```python
+import math
+from d2l import mxnet as d2l
+from mxnet import np, npx
+from mxnet.gluon import nn
+npx.set_np()
+```
+
+```python
+#@tab pytorch
+from d2l import torch as d2l
+import math
+import torch
+from torch import nn
+```
+
+```python
+#@tab tensorflow
+from d2l import tensorflow as d2l
+import tensorflow as tf
+```
+
+```python
+#@tab paddle
+from d2l import paddle as d2l
+import math
+import warnings
+warnings.filterwarnings("ignore")
+import paddle
+from paddle import nn
+```
+
+### [**掩蔽softmax操作**]
+
+正如上面提到的，softmax操作用于输出一个概率分布作为注意力权重。
+在某些情况下，并非所有的值都应该被纳入到注意力汇聚中。
+例如，为了在 相关章节中高效处理小批量数据集，
+某些文本序列被填充了没有意义的特殊词元。
+为了仅将有意义的词元作为值来获取注意力汇聚，
+可以指定一个有效序列长度（即词元的个数），
+以便在计算softmax时过滤掉超出指定范围的位置。
+下面的`masked_softmax`函数
+实现了这样的*掩蔽softmax操作*（masked softmax operation），
+其中任何超出有效长度的位置都被掩蔽并置为0。
+
+```python
+#@save
+def masked_softmax(X, valid_lens):
+    """通过在最后一个轴上掩蔽元素来执行softmax操作"""
+    # X:3D张量，valid_lens:1D或2D张量
+    if valid_lens is None:
+        return npx.softmax(X)
+    else:
+        shape = X.shape
+        if valid_lens.ndim == 1:
+            valid_lens = valid_lens.repeat(shape[1])
+        else:
+            valid_lens = valid_lens.reshape(-1)
+        # 最后一轴上被掩蔽的元素使用一个非常大的负值替换，从而其softmax输出为0
+        X = npx.sequence_mask(X.reshape(-1, shape[-1]), valid_lens, True,
+                              value=-1e6, axis=1)
+        return npx.softmax(X).reshape(shape)
+```
+
+```python
+#@tab pytorch
+#@save
+def masked_softmax(X, valid_lens):
+    """通过在最后一个轴上掩蔽元素来执行softmax操作"""
+    # X:3D张量，valid_lens:1D或2D张量
+    if valid_lens is None:
+        return nn.functional.softmax(X, dim=-1)
+    else:
+        shape = X.shape
+        if valid_lens.dim() == 1:
+            valid_lens = torch.repeat_interleave(valid_lens, shape[1])
+        else:
+            valid_lens = valid_lens.reshape(-1)
+        # 最后一轴上被掩蔽的元素使用一个非常大的负值替换，从而其softmax输出为0
+        X = d2l.sequence_mask(X.reshape(-1, shape[-1]), valid_lens,
+                              value=-1e6)
+        return nn.functional.softmax(X.reshape(shape), dim=-1)
+```
+
+```python
+#@tab tensorflow
+#@save
+def masked_softmax(X, valid_lens):
+    """通过在最后一个轴上掩蔽元素来执行softmax操作"""
+    # X:3D张量，valid_lens:1D或2D张量
+    if valid_lens is None:
+        return tf.nn.softmax(X, axis=-1)
+    else:
+        shape = X.shape
+        if len(valid_lens.shape) == 1:
+            valid_lens = tf.repeat(valid_lens, repeats=shape[1])
+            
+        else:
+            valid_lens = tf.reshape(valid_lens, shape=-1)
+        # 最后一轴上被掩蔽的元素使用一个非常大的负值替换，从而其softmax输出为0
+        X = d2l.sequence_mask(tf.reshape(X, shape=(-1, shape[-1])), 
+                              valid_lens, value=-1e6)    
+        return tf.nn.softmax(tf.reshape(X, shape=shape), axis=-1)
+```
+
+```python
+#@tab paddle
+#@save
+def masked_softmax(X, valid_lens):
+    """通过在最后一个轴上掩蔽元素来执行softmax操作"""
+    # X:3D张量，valid_lens:1D或2D张量
+    if valid_lens is None:
+        return nn.functional.softmax(X, axis=-1)
+    else:
+        shape = X.shape
+        if valid_lens.dim() == 1:
+            valid_lens = paddle.repeat_interleave(valid_lens, shape[1])
+        else:
+            valid_lens = valid_lens.reshape((-1,))
+        # 最后一轴上被掩蔽的元素使用一个非常大的负值替换，从而其softmax输出为0
+        X = d2l.sequence_mask(X.reshape((-1, shape[-1])), valid_lens,
+                              value=-1e6)
+        return nn.functional.softmax(X.reshape(shape), axis=-1)
+```
+
+为了[**演示此函数是如何工作**]的，
+考虑由两个$2 \times 4$矩阵表示的样本，
+这两个样本的有效长度分别为$2$和$3$。
+经过掩蔽softmax操作，超出有效长度的值都被掩蔽为0。
+
+```python
+masked_softmax(np.random.uniform(size=(2, 2, 4)), d2l.tensor([2, 3]))
+```
+
+```python
+#@tab pytorch
+masked_softmax(torch.rand(2, 2, 4), torch.tensor([2, 3]))
+```
+
+```python
+#@tab tensorflow
+masked_softmax(tf.random.uniform(shape=(2, 2, 4)), tf.constant([2, 3]))
+```
+
+```python
+#@tab paddle
+masked_softmax(paddle.rand((2, 2, 4)), paddle.to_tensor([2, 3]))
+```
+
+同样，也可以使用二维张量，为矩阵样本中的每一行指定有效长度。
+
+```python
+masked_softmax(np.random.uniform(size=(2, 2, 4)),
+               d2l.tensor([[1, 3], [2, 4]]))
+```
+
+```python
+#@tab pytorch
+masked_softmax(torch.rand(2, 2, 4), d2l.tensor([[1, 3], [2, 4]]))
+```
+
+```python
+#@tab tensorflow
+masked_softmax(tf.random.uniform(shape=(2, 2, 4)), tf.constant([[1, 3], [2, 4]]))
+```
+
+```python
+#@tab paddle
+masked_softmax(paddle.rand((2, 2, 4)), paddle.to_tensor([[1, 3], [2, 4]]))
+```
+
+### [**加性注意力**]
+
+一般来说，当查询和键是不同长度的矢量时，可以使用加性注意力作为评分函数。
+给定查询$\mathbf{q} \in \mathbb{R}^q$和
+键$\mathbf{k} \in \mathbb{R}^k$，
+*加性注意力*（additive attention）的评分函数为
+
+$$a(\mathbf q, \mathbf k) = \mathbf w_v^\top \text{tanh}(\mathbf W_q\mathbf q + \mathbf W_k \mathbf k) \in \mathbb{R},$$
+
+其中可学习的参数是$\mathbf W_q\in\mathbb R^{h\times q}$、
+$\mathbf W_k\in\mathbb R^{h\times k}$和
+$\mathbf w_v\in\mathbb R^{h}$。
+如 上式所示，
+将查询和键连结起来后输入到一个多层感知机（MLP）中，
+感知机包含一个隐藏层，其隐藏单元数是一个超参数$h$。
+通过使用$\tanh$作为激活函数，并且禁用偏置项。
+
+下面来实现加性注意力。
+
+```python
+#@save
+class AdditiveAttention(nn.Block):
+    """加性注意力"""
+    def __init__(self, num_hiddens, dropout, **kwargs):
+        super(AdditiveAttention, self).__init__(**kwargs)
+        # 使用'flatten=False'只转换最后一个轴，以便其他轴的形状保持不变
+        self.W_k = nn.Dense(num_hiddens, use_bias=False, flatten=False)
+        self.W_q = nn.Dense(num_hiddens, use_bias=False, flatten=False)
+        self.w_v = nn.Dense(1, use_bias=False, flatten=False)
+        self.dropout = nn.Dropout(dropout)
+
+    def forward(self, queries, keys, values, valid_lens):
+        queries, keys = self.W_q(queries), self.W_k(keys)
+        # 在维度扩展后，
+        # queries的形状：(batch_size，查询的个数，1，num_hidden)
+        # key的形状：(batch_size，1，“键－值”对的个数，num_hiddens)
+        # 使用广播的方式进行求和
+        features = np.expand_dims(queries, axis=2) + np.expand_dims(
+            keys, axis=1)
+        features = np.tanh(features)
+        # self.w_v仅有一个输出，因此从形状中移除最后那个维度。
+        # scores的形状：(batch_size，查询的个数，“键-值”对的个数)
+        scores = np.squeeze(self.w_v(features), axis=-1)
+        self.attention_weights = masked_softmax(scores, valid_lens)
+        # values的形状：(batch_size，“键－值”对的个数，值的维度)
+        return npx.batch_dot(self.dropout(self.attention_weights), values)
+```
+
+```python
+#@tab pytorch
+#@save
+class AdditiveAttention(nn.Module):
+    """加性注意力"""
+    def __init__(self, key_size, query_size, num_hiddens, dropout, **kwargs):
+        super(AdditiveAttention, self).__init__(**kwargs)
+        self.W_k = nn.Linear(key_size, num_hiddens, bias=False)
+        self.W_q = nn.Linear(query_size, num_hiddens, bias=False)
+        self.w_v = nn.Linear(num_hiddens, 1, bias=False)
+        self.dropout = nn.Dropout(dropout)
+
+    def forward(self, queries, keys, values, valid_lens):
+        queries, keys = self.W_q(queries), self.W_k(keys)
+        # 在维度扩展后，
+        # queries的形状：(batch_size，查询的个数，1，num_hidden)
+        # key的形状：(batch_size，1，“键－值”对的个数，num_hiddens)
+        # 使用广播方式进行求和
+        features = queries.unsqueeze(2) + keys.unsqueeze(1)
+        features = torch.tanh(features)
+        # self.w_v仅有一个输出，因此从形状中移除最后那个维度。
+        # scores的形状：(batch_size，查询的个数，“键-值”对的个数)
+        scores = self.w_v(features).squeeze(-1)
+        self.attention_weights = masked_softmax(scores, valid_lens)
+        # values的形状：(batch_size，“键－值”对的个数，值的维度)
+        return torch.bmm(self.dropout(self.attention_weights), values)
+```
+
+```python
+#@tab tensorflow
+#@save
+class AdditiveAttention(tf.keras.layers.Layer):
+    """Additiveattention."""
+    def __init__(self, key_size, query_size, num_hiddens, dropout, **kwargs):
+        super().__init__(**kwargs)
+        self.W_k = tf.keras.layers.Dense(num_hiddens, use_bias=False)
+        self.W_q = tf.keras.layers.Dense(num_hiddens, use_bias=False)
+        self.w_v = tf.keras.layers.Dense(1, use_bias=False)
+        self.dropout = tf.keras.layers.Dropout(dropout)
+        
+    def call(self, queries, keys, values, valid_lens, **kwargs):
+        queries, keys = self.W_q(queries), self.W_k(keys)
+        # 在维度扩展后，
+        # queries的形状：(batch_size，查询的个数，1，num_hidden)
+        # key的形状：(batch_size，1，“键－值”对的个数，num_hiddens)
+        # 使用广播方式进行求和
+        features = tf.expand_dims(queries, axis=2) + tf.expand_dims(
+            keys, axis=1)
+        features = tf.nn.tanh(features)
+        # self.w_v仅有一个输出，因此从形状中移除最后那个维度。
+        # scores的形状：(batch_size，查询的个数，“键-值”对的个数)
+        scores = tf.squeeze(self.w_v(features), axis=-1)
+        self.attention_weights = masked_softmax(scores, valid_lens)
+        # values的形状：(batch_size，“键－值”对的个数，值的维度)
+        return tf.matmul(self.dropout(
+            self.attention_weights, **kwargs), values)
+```
+
+```python
+#@tab paddle
+#@save
+class AdditiveAttention(nn.Layer):
+    """加性注意力"""
+    def __init__(self, key_size, query_size, num_hiddens, dropout, **kwargs):
+        super(AdditiveAttention, self).__init__(**kwargs)
+        self.W_k = nn.Linear(key_size, num_hiddens, bias_attr=False)
+        self.W_q = nn.Linear(query_size, num_hiddens, bias_attr=False)
+        self.w_v = nn.Linear(num_hiddens, 1, bias_attr=False)
+        self.dropout = nn.Dropout(dropout)
+
+    def forward(self, queries, keys, values, valid_lens):
+        queries, keys = self.W_q(queries), self.W_k(keys)
+        # 在维度扩展后，
+        # queries的形状：(batch_size，查询的个数，1，num_hidden)
+        # key的形状：(batch_size，1，“键－值”对的个数，num_hiddens)
+        # 使用广播方式进行求和
+        features = queries.unsqueeze(2) + keys.unsqueeze(1)
+        features = paddle.tanh(features)
+        # self.w_v仅有一个输出，因此从形状中移除最后那个维度。
+        # scores的形状：(batch_size，查询的个数，“键-值”对的个数)
+        scores = self.w_v(features).squeeze(-1)
+        self.attention_weights = masked_softmax(scores, valid_lens)
+        # values的形状：(batch_size，“键－值”对的个数，值的维度)
+        return paddle.bmm(self.dropout(self.attention_weights), values)
+```
+
+用一个小例子来[**演示上面的`AdditiveAttention`类**]，
+其中查询、键和值的形状为（批量大小，步数或词元序列长度，特征大小），
+实际输出为$(2,1,20)$、$(2,10,2)$和$(2,10,4)$。
+注意力汇聚输出的形状为（批量大小，查询的步数，值的维度）。
+
+```python
+queries, keys = d2l.normal(0, 1, (2, 1, 20)), d2l.ones((2, 10, 2))
+# values的小批量数据集中，两个值矩阵是相同的
+values = np.arange(40).reshape(1, 10, 4).repeat(2, axis=0)
+valid_lens = d2l.tensor([2, 6])
+
+attention = AdditiveAttention(num_hiddens=8, dropout=0.1)
+attention.initialize()
+attention(queries, keys, values, valid_lens)
+```
+
+```python
+#@tab pytorch
+queries, keys = d2l.normal(0, 1, (2, 1, 20)), d2l.ones((2, 10, 2))
+# values的小批量，两个值矩阵是相同的
+values = torch.arange(40, dtype=torch.float32).reshape(1, 10, 4).repeat(
+    2, 1, 1)
+valid_lens = d2l.tensor([2, 6])
+
+attention = AdditiveAttention(key_size=2, query_size=20, num_hiddens=8,
+                              dropout=0.1)
+attention.eval()
+attention(queries, keys, values, valid_lens)
+```
+
+```python
+#@tab tensorflow
+queries, keys = tf.random.normal(shape=(2, 1, 20)), tf.ones((2, 10, 2))
+# values的小批量，两个值矩阵是相同的
+values = tf.repeat(tf.reshape(
+    tf.range(40, dtype=tf.float32), shape=(1, 10, 4)), repeats=2, axis=0)
+valid_lens = tf.constant([2, 6])
+
+attention = AdditiveAttention(key_size=2, query_size=20, num_hiddens=8,
+                              dropout=0.1)
+attention(queries, keys, values, valid_lens, training=False)
+```
+
+```python
+#@tab paddle
+queries, keys = paddle.normal(0, 1, (2, 1, 20)), paddle.ones((2, 10, 2))
+# values的小批量，两个值矩阵是相同的
+values = paddle.arange(40, dtype=paddle.float32).reshape((1, 10, 4)).tile(
+    [2, 1, 1])
+valid_lens = paddle.to_tensor([2, 6])
+
+attention = AdditiveAttention(key_size=2, query_size=20, num_hiddens=8,
+                              dropout=0.1)
+attention.eval()
+attention(queries, keys, values, valid_lens)
+```
+
+尽管加性注意力包含了可学习的参数，但由于本例子中每个键都是相同的，
+所以[**注意力权重**]是均匀的，由指定的有效长度决定。
+
+```python
+#@tab all
+d2l.show_heatmaps(d2l.reshape(attention.attention_weights, (1, 1, 2, 10)),
+                  xlabel='Keys', ylabel='Queries')
+```
+
+### [**缩放点积注意力**]
+
+使用点积可以得到计算效率更高的评分函数，
+但是点积操作要求查询和键具有相同的长度$d$。
+假设查询和键的所有元素都是独立的随机变量，
+并且都满足零均值和单位方差，
+那么两个向量的点积的均值为$0$，方差为$d$。
+为确保无论向量长度如何，
+点积的方差在不考虑向量长度的情况下仍然是$1$，
+我们再将点积除以$\sqrt{d}$，
+则*缩放点积注意力*（scaled dot-product attention）评分函数为：
+
+$$a(\mathbf q, \mathbf k) = \mathbf{q}^\top \mathbf{k}  /\sqrt{d}.$$
+
+在实践中，我们通常从小批量的角度来考虑提高效率，
+例如基于$n$个查询和$m$个键－值对计算注意力，
+其中查询和键的长度为$d$，值的长度为$v$。
+查询$\mathbf Q\in\mathbb R^{n\times d}$、
+键$\mathbf K\in\mathbb R^{m\times d}$和
+值$\mathbf V\in\mathbb R^{m\times v}$的缩放点积注意力是：
+
+$$ \mathrm{softmax}\left(\frac{\mathbf Q \mathbf K^\top }{\sqrt{d}}\right) \mathbf V \in \mathbb{R}^{n\times v}.$$
+
+下面的缩放点积注意力的实现使用了暂退法进行模型正则化。
+
+```python
+#@save
+class DotProductAttention(nn.Block):
+    """缩放点积注意力"""
+    def __init__(self, dropout, **kwargs):
+        super(DotProductAttention, self).__init__(**kwargs)
+        self.dropout = nn.Dropout(dropout)
+
+    # queries的形状：(batch_size，查询的个数，d)
+    # keys的形状：(batch_size，“键－值”对的个数，d)
+    # values的形状：(batch_size，“键－值”对的个数，值的维度)
+    # valid_lens的形状:(batch_size，)或者(batch_size，查询的个数)
+    def forward(self, queries, keys, values, valid_lens=None):
+        d = queries.shape[-1]
+        # 设置transpose_b=True为了交换keys的最后两个维度
+        scores = npx.batch_dot(queries, keys, transpose_b=True) / math.sqrt(d)
+        self.attention_weights = masked_softmax(scores, valid_lens)
+        return npx.batch_dot(self.dropout(self.attention_weights), values)
+```
+
+```python
+#@tab pytorch
+#@save
+class DotProductAttention(nn.Module):
+    """缩放点积注意力"""
+    def __init__(self, dropout, **kwargs):
+        super(DotProductAttention, self).__init__(**kwargs)
+        self.dropout = nn.Dropout(dropout)
+
+    # queries的形状：(batch_size，查询的个数，d)
+    # keys的形状：(batch_size，“键－值”对的个数，d)
+    # values的形状：(batch_size，“键－值”对的个数，值的维度)
+    # valid_lens的形状:(batch_size，)或者(batch_size，查询的个数)
+    def forward(self, queries, keys, values, valid_lens=None):
+        d = queries.shape[-1]
+        # 设置transpose_b=True为了交换keys的最后两个维度
+        scores = torch.bmm(queries, keys.transpose(1,2)) / math.sqrt(d)
+        self.attention_weights = masked_softmax(scores, valid_lens)
+        return torch.bmm(self.dropout(self.attention_weights), values)
+```
+
+```python
+#@tab tensorflow
+#@save
+class DotProductAttention(tf.keras.layers.Layer):
+    """Scaleddotproductattention."""
+    def __init__(self, dropout, **kwargs):
+        super().__init__(**kwargs)
+        self.dropout = tf.keras.layers.Dropout(dropout)
+        
+    # queries的形状：(batch_size，查询的个数，d)
+    # keys的形状：(batch_size，“键－值”对的个数，d)
+    # values的形状：(batch_size，“键－值”对的个数，值的维度)
+    # valid_lens的形状:(batch_size，)或者(batch_size，查询的个数)
+    def call(self, queries, keys, values, valid_lens, **kwargs):
+        d = queries.shape[-1]
+        scores = tf.matmul(queries, keys, transpose_b=True)/tf.math.sqrt(
+            tf.cast(d, dtype=tf.float32))
+        self.attention_weights = masked_softmax(scores, valid_lens)
+        return tf.matmul(self.dropout(self.attention_weights, **kwargs), values)
+```
+
+```python
+#@tab paddle
+#@save
+class DotProductAttention(nn.Layer):
+    """缩放点积注意力"""
+    def __init__(self, dropout, **kwargs):
+        super(DotProductAttention, self).__init__(**kwargs)
+        self.dropout = nn.Dropout(dropout)
+
+    # queries的形状：(batch_size，查询的个数，d)
+    # keys的形状：(batch_size，“键－值”对的个数，d)
+    # values的形状：(batch_size，“键－值”对的个数，值的维度)
+    # valid_lens的形状:(batch_size，)或者(batch_size，查询的个数)
+    def forward(self, queries, keys, values, valid_lens=None):
+        d = queries.shape[-1]
+        # 设置transpose_b=True为了交换keys的最后两个维度
+        scores = paddle.bmm(queries, keys.transpose((0,2,1))) / math.sqrt(d)
+        self.attention_weights = masked_softmax(scores, valid_lens)
+        return paddle.bmm(self.dropout(self.attention_weights), values)
+```
+
+为了[**演示上述的`DotProductAttention`类**]，
+我们使用与先前加性注意力例子中相同的键、值和有效长度。
+对于点积操作，我们令查询的特征维度与键的特征维度大小相同。
+
+```python
+queries = d2l.normal(0, 1, (2, 1, 2))
+attention = DotProductAttention(dropout=0.5)
+attention.initialize()
+attention(queries, keys, values, valid_lens)
+```
+
+```python
+#@tab pytorch
+queries = d2l.normal(0, 1, (2, 1, 2))
+attention = DotProductAttention(dropout=0.5)
+attention.eval()
+attention(queries, keys, values, valid_lens)
+```
+
+```python
+#@tab tensorflow
+queries = tf.random.normal(shape=(2, 1, 2))
+attention = DotProductAttention(dropout=0.5)
+attention(queries, keys, values, valid_lens, training=False)
+```
+
+```python
+#@tab paddle
+queries = paddle.normal(0, 1, (2, 1, 2))
+attention = DotProductAttention(dropout=0.5)
+attention.eval()
+attention(queries, keys, values, valid_lens)
+```
+
+与加性注意力演示相同，由于键包含的是相同的元素，
+而这些元素无法通过任何查询进行区分，因此获得了[**均匀的注意力权重**]。
+
+```python
+#@tab all
+d2l.show_heatmaps(d2l.reshape(attention.attention_weights, (1, 1, 2, 10)),
+                  xlabel='Keys', ylabel='Queries')
+```
+
+### 小结
+
+* 将注意力汇聚的输出计算可以作为值的加权平均，选择不同的注意力评分函数会带来不同的注意力汇聚操作。
+* 当查询和键是不同长度的矢量时，可以使用可加性注意力评分函数。当它们的长度相同时，使用缩放的“点－积”注意力评分函数的计算效率更高。
+
+### 练习
+
+1. 修改小例子中的键，并且可视化注意力权重。可加性注意力和缩放的“点－积”注意力是否仍然产生相同的结果？为什么？
+1. 只使用矩阵乘法，能否为具有不同矢量长度的查询和键设计新的评分函数？
+1. 当查询和键具有相同的矢量长度时，矢量求和作为评分函数是否比“点－积”更好？为什么？
+
+**〔mxnet〕**
+[Discussions](https://discuss.d2l.ai/t/5751)
+
+**〔pytorch〕**
+[Discussions](https://discuss.d2l.ai/t/5752)
+
+**〔paddle〕**
+[Discussions](https://discuss.d2l.ai/t/11841)
+
+<!-- course-full-migration:d2l:bahdanau-attention -->
+## Bahdanau 注意力
+
+相关章节中探讨了机器翻译问题：
+通过设计一个基于两个循环神经网络的编码器-解码器架构，
+用于序列到序列学习。
+具体来说，循环神经网络编码器将长度可变的序列转换为固定形状的上下文变量，
+然后循环神经网络解码器根据生成的词元和上下文变量
+按词元生成输出（目标）序列词元。
+然而，即使并非所有输入（源）词元都对解码某个词元都有用，
+在每个解码步骤中仍使用编码*相同*的上下文变量。
+有什么方法能改变上下文变量呢？
+
+我们试着从 Graves（2013）中找到灵感：
+在为给定文本序列生成手写的挑战中，
+Graves设计了一种可微注意力模型，
+将文本字符与更长的笔迹对齐，
+其中对齐方式仅向一个方向移动。
+受学习对齐想法的启发，Bahdanau等人提出了一个没有严格单向对齐限制的
+可微注意力模型 Bahdanau 等（2014）。
+在预测词元时，如果不是所有输入词元都相关，模型将仅对齐（或参与）输入序列中与当前预测相关的部分。这是通过将上下文变量视为注意力集中的输出来实现的。
+
+### 模型
+
+下面描述的Bahdanau注意力模型
+将遵循 相关章节中的相同符号表达。
+这个新的基于注意力的模型与 相关章节中的模型相同，
+只不过 上式中的上下文变量$\mathbf{c}$
+在任何解码时间步$t'$都会被$\mathbf{c}_{t'}$替换。
+假设输入序列中有$T$个词元，
+解码时间步$t'$的上下文变量是注意力集中的输出：
+
+$$\mathbf{c}_{t'} = \sum_{t=1}^T \alpha(\mathbf{s}_{t' - 1}, \mathbf{h}_t) \mathbf{h}_t,$$
+
+其中，时间步$t' - 1$时的解码器隐状态$\mathbf{s}_{t' - 1}$是查询，
+编码器隐状态$\mathbf{h}_t$既是键，也是值，
+注意力权重$\alpha$是使用 上式
+所定义的加性注意力打分函数计算的。
+
+与 下图中的循环神经网络编码器-解码器架构略有不同，
+ 下图描述了Bahdanau注意力的架构。
+
+![一个带有Bahdanau注意力的循环神经网络编码器-解码器模型](/img/d2l/seq2seq-attention-details.svg)
+
+```python
+from d2l import mxnet as d2l
+from mxnet import np, npx
+from mxnet.gluon import rnn, nn
+npx.set_np()
+```
+
+```python
+#@tab pytorch
+from d2l import torch as d2l
+import torch
+from torch import nn
+```
+
+```python
+#@tab tensorflow
+from d2l import tensorflow as d2l
+import tensorflow as tf
+```
+
+```python
+#@tab paddle
+from d2l import paddle as d2l
+import warnings
+warnings.filterwarnings("ignore")
+import paddle
+from paddle import nn
+```
+
+### 定义注意力解码器
+
+下面看看如何定义Bahdanau注意力，实现循环神经网络编码器-解码器。
+其实，我们只需重新定义解码器即可。
+为了更方便地显示学习的注意力权重，
+以下`AttentionDecoder`类定义了[**带有注意力机制解码器的基本接口**]。
+
+```python
+#@tab all
+#@save
+class AttentionDecoder(d2l.Decoder):
+    """带有注意力机制解码器的基本接口"""
+    def __init__(self, **kwargs):
+        super(AttentionDecoder, self).__init__(**kwargs)
+
+    @property
+    def attention_weights(self):
+        raise NotImplementedError
+```
+
+接下来，让我们在接下来的`Seq2SeqAttentionDecoder`类中
+[**实现带有Bahdanau注意力的循环神经网络解码器**]。
+首先，初始化解码器的状态，需要下面的输入：
+
+1. 编码器在所有时间步的最终层隐状态，将作为注意力的键和值；
+1. 上一时间步的编码器全层隐状态，将作为初始化解码器的隐状态；
+1. 编码器有效长度（排除在注意力池中填充词元）。
+
+在每个解码时间步骤中，解码器上一个时间步的最终层隐状态将用作查询。
+因此，注意力输出和输入嵌入都连结为循环神经网络解码器的输入。
+
+```python
+class Seq2SeqAttentionDecoder(AttentionDecoder):
+    def __init__(self, vocab_size, embed_size, num_hiddens, num_layers,
+                 dropout=0, **kwargs):
+        super(Seq2SeqAttentionDecoder, self).__init__(**kwargs)
+        self.attention = d2l.AdditiveAttention(num_hiddens, dropout)
+        self.embedding = nn.Embedding(vocab_size, embed_size)
+        self.rnn = rnn.GRU(num_hiddens, num_layers, dropout=dropout)
+        self.dense = nn.Dense(vocab_size, flatten=False)
+
+    def init_state(self, enc_outputs, enc_valid_lens, *args):
+        # outputs的形状为(num_steps，batch_size，num_hiddens)
+        # hidden_state[0]的形状为(num_layers，batch_size，num_hiddens)
+        outputs, hidden_state = enc_outputs
+        return (outputs.swapaxes(0, 1), hidden_state, enc_valid_lens)
+
+    def forward(self, X, state):
+        # enc_outputs的形状为(batch_size,num_steps,num_hiddens).
+        # hidden_state[0]的形状为(num_layers,batch_size,
+        # num_hiddens)
+        enc_outputs, hidden_state, enc_valid_lens = state
+        # 输出X的形状为(num_steps,batch_size,embed_size)
+        X = self.embedding(X).swapaxes(0, 1)
+        outputs, self._attention_weights = [], []
+        for x in X:
+            # query的形状为(batch_size,1,num_hiddens)
+            query = np.expand_dims(hidden_state[0][-1], axis=1)
+            # context的形状为(batch_size,1,num_hiddens)
+            context = self.attention(
+                query, enc_outputs, enc_outputs, enc_valid_lens)
+            # 在特征维度上连结
+            x = np.concatenate((context, np.expand_dims(x, axis=1)), axis=-1)
+            # 将x变形为(1,batch_size,embed_size+num_hiddens)
+            out, hidden_state = self.rnn(x.swapaxes(0, 1), hidden_state)
+            outputs.append(out)
+            self._attention_weights.append(self.attention.attention_weights)
+        # 全连接层变换后，outputs的形状为
+        # (num_steps,batch_size,vocab_size)
+        outputs = self.dense(np.concatenate(outputs, axis=0))
+        return outputs.swapaxes(0, 1), [enc_outputs, hidden_state,
+                                        enc_valid_lens]
+
+    @property
+    def attention_weights(self):
+        return self._attention_weights
+```
+
+```python
+#@tab pytorch
+class Seq2SeqAttentionDecoder(AttentionDecoder):
+    def __init__(self, vocab_size, embed_size, num_hiddens, num_layers,
+                 dropout=0, **kwargs):
+        super(Seq2SeqAttentionDecoder, self).__init__(**kwargs)
+        self.attention = d2l.AdditiveAttention(
+            num_hiddens, num_hiddens, num_hiddens, dropout)
+        self.embedding = nn.Embedding(vocab_size, embed_size)
+        self.rnn = nn.GRU(
+            embed_size + num_hiddens, num_hiddens, num_layers,
+            dropout=dropout)
+        self.dense = nn.Linear(num_hiddens, vocab_size)
+
+    def init_state(self, enc_outputs, enc_valid_lens, *args):
+        # outputs的形状为(batch_size，num_steps，num_hiddens).
+        # hidden_state的形状为(num_layers，batch_size，num_hiddens)
+        outputs, hidden_state = enc_outputs
+        return (outputs.permute(1, 0, 2), hidden_state, enc_valid_lens)
+
+    def forward(self, X, state):
+        # enc_outputs的形状为(batch_size,num_steps,num_hiddens).
+        # hidden_state的形状为(num_layers,batch_size,
+        # num_hiddens)
+        enc_outputs, hidden_state, enc_valid_lens = state
+        # 输出X的形状为(num_steps,batch_size,embed_size)
+        X = self.embedding(X).permute(1, 0, 2)
+        outputs, self._attention_weights = [], []
+        for x in X:
+            # query的形状为(batch_size,1,num_hiddens)
+            query = torch.unsqueeze(hidden_state[-1], dim=1)
+            # context的形状为(batch_size,1,num_hiddens)
+            context = self.attention(
+                query, enc_outputs, enc_outputs, enc_valid_lens)
+            # 在特征维度上连结
+            x = torch.cat((context, torch.unsqueeze(x, dim=1)), dim=-1)
+            # 将x变形为(1,batch_size,embed_size+num_hiddens)
+            out, hidden_state = self.rnn(x.permute(1, 0, 2), hidden_state)
+            outputs.append(out)
+            self._attention_weights.append(self.attention.attention_weights)
+        # 全连接层变换后，outputs的形状为
+        # (num_steps,batch_size,vocab_size)
+        outputs = self.dense(torch.cat(outputs, dim=0))
+        return outputs.permute(1, 0, 2), [enc_outputs, hidden_state,
+                                          enc_valid_lens]
+    
+    @property
+    def attention_weights(self):
+        return self._attention_weights
+```
+
+```python
+#@tab tensorflow
+class Seq2SeqAttentionDecoder(AttentionDecoder):
+    def __init__(self, vocab_size, embed_size, num_hiddens, num_layers,
+                 dropout=0, **kwargs):
+        super().__init__(**kwargs)
+        self.attention = d2l.AdditiveAttention(num_hiddens, num_hiddens,
+                                               num_hiddens, dropout)
+        self.embedding = tf.keras.layers.Embedding(vocab_size, embed_size)
+        self.rnn = tf.keras.layers.RNN(tf.keras.layers.StackedRNNCells(
+            [tf.keras.layers.GRUCell(num_hiddens, dropout=dropout)
+             for _ in range(num_layers)]),
+                                      return_sequences=True, 
+                                      return_state=True)
+        self.dense = tf.keras.layers.Dense(vocab_size)
+
+    def init_state(self, enc_outputs, enc_valid_lens, *args):
+       # outputs的形状为(num_steps，batch_size，num_hiddens)
+        # hidden_state[0]的形状为(num_layers，batch_size，num_hiddens)
+
+        outputs, hidden_state = enc_outputs
+        return (outputs, hidden_state, enc_valid_lens)
+
+    def call(self, X, state, **kwargs):
+        # enc_outputs的形状为(batch_size,num_steps,num_hiddens)
+        # hidden_state[0]的形状为(num_layers,batch_size, num_hiddens)
+        enc_outputs, hidden_state, enc_valid_lens = state
+        # 输出X的形状为(num_steps,batch_size,embed_size)
+        X = self.embedding(X) # 输入X的形状为(batch_size,num_steps)
+        X = tf.transpose(X, perm=(1, 0, 2))
+        outputs, self._attention_weights = [], []
+        for x in X:
+            # query的形状为(batch_size,1,num_hiddens)
+            query = tf.expand_dims(hidden_state[-1], axis=1)
+            # context的形状为(batch_size,1,num_hiddens)
+            context = self.attention(query, enc_outputs, enc_outputs,
+                                     enc_valid_lens, **kwargs)
+            # 在特征维度上连结
+            x = tf.concat((context, tf.expand_dims(x, axis=1)), axis=-1)
+            out = self.rnn(x, hidden_state, **kwargs)
+            hidden_state = out[1:]
+            outputs.append(out[0])
+            self._attention_weights.append(self.attention.attention_weights)
+        # 全连接层变换后，outputs的形状为(num_steps,batch_size,vocab_size)
+        outputs = self.dense(tf.concat(outputs, axis=1))
+        return outputs, [enc_outputs, hidden_state, enc_valid_lens]
+
+    @property
+    def attention_weights(self):
+        return self._attention_weights
+```
+
+```python
+#@tab paddle
+class Seq2SeqAttentionDecoder(AttentionDecoder):
+    def __init__(self, vocab_size, embed_size, num_hiddens, num_layers,
+                 dropout=0, **kwargs):
+        super(Seq2SeqAttentionDecoder, self).__init__(**kwargs)
+        self.attention = d2l.AdditiveAttention(
+            num_hiddens, num_hiddens, num_hiddens, dropout)
+        self.embedding = nn.Embedding(vocab_size, embed_size)
+        self.rnn = nn.GRU(embed_size + num_hiddens, num_hiddens, 
+                          num_layers, bias_ih_attr=True,
+                          time_major=True, dropout=dropout)
+        self.dense = nn.Linear(num_hiddens, vocab_size)
+
+    def init_state(self, enc_outputs, enc_valid_lens, *args):
+        # outputs的形状为(batch_size，num_steps，num_hiddens).
+        # hidden_state的形状为(num_layers，batch_size，num_hiddens)
+        outputs, hidden_state = enc_outputs
+        return (outputs.transpose((1, 0, 2)), hidden_state, enc_valid_lens)
+
+    def forward(self, X, state):
+        # enc_outputs的形状为(batch_size,num_steps,num_hiddens).
+        # hidden_state的形状为(num_layers,batch_size,num_hiddens)
+        enc_outputs, hidden_state, enc_valid_lens = state
+        # 输出X的形状为(num_steps,batch_size,embed_size)
+        X = self.embedding(X).transpose((1, 0, 2))
+        outputs, self._attention_weights = [], []
+        for x in X:
+            # query的形状为(batch_size,1,num_hiddens)
+            query = paddle.unsqueeze(hidden_state[-1], axis=1)
+            # context的形状为(batch_size,1,num_hiddens)
+            context = self.attention(
+                query, enc_outputs, enc_outputs, enc_valid_lens)
+            # 在特征维度上连结
+            x = paddle.concat((context, paddle.unsqueeze(x, axis=1)), axis=-1)
+            # 将x变形为(1,batch_size,embed_size+num_hiddens)
+            out, hidden_state = self.rnn(x.transpose((1, 0, 2)), hidden_state)
+            outputs.append(out)
+            self._attention_weights.append(self.attention.attention_weights)
+        # 全连接层变换后，outputs的形状为
+        # (num_steps,batch_size,vocab_size)
+        outputs = self.dense(paddle.concat(outputs, axis=0))
+        return outputs.transpose((1, 0, 2)), [enc_outputs, hidden_state, 
+                                              enc_valid_lens]
+
+    @property
+    def attention_weights(self):
+        return self._attention_weights
+```
+
+接下来，使用包含7个时间步的4个序列输入的小批量[**测试Bahdanau注意力解码器**]。
+
+```python
+encoder = d2l.Seq2SeqEncoder(vocab_size=10, embed_size=8, num_hiddens=16,
+                             num_layers=2)
+encoder.initialize()
+decoder = Seq2SeqAttentionDecoder(vocab_size=10, embed_size=8, num_hiddens=16,
+                                  num_layers=2)
+decoder.initialize()
+X = d2l.zeros((4, 7))  # (batch_size,num_steps)
+state = decoder.init_state(encoder(X), None)
+output, state = decoder(X, state)
+output.shape, len(state), state[0].shape, len(state[1]), state[1][0].shape
+```
+
+```python
+#@tab pytorch
+encoder = d2l.Seq2SeqEncoder(vocab_size=10, embed_size=8, num_hiddens=16,
+                             num_layers=2)
+encoder.eval()
+decoder = Seq2SeqAttentionDecoder(vocab_size=10, embed_size=8, num_hiddens=16,
+                                  num_layers=2)
+decoder.eval()
+X = d2l.zeros((4, 7), dtype=torch.long)  # (batch_size,num_steps)
+state = decoder.init_state(encoder(X), None)
+output, state = decoder(X, state)
+output.shape, len(state), state[0].shape, len(state[1]), state[1][0].shape
+```
+
+```python
+#@tab tensorflow
+encoder = d2l.Seq2SeqEncoder(vocab_size=10, embed_size=8, num_hiddens=16,
+                             num_layers=2)
+decoder = Seq2SeqAttentionDecoder(vocab_size=10, embed_size=8, num_hiddens=16,
+                                  num_layers=2)
+X = tf.zeros((4, 7))
+state = decoder.init_state(encoder(X, training=False), None)
+output, state = decoder(X, state, training=False)
+output.shape, len(state), state[0].shape, len(state[1]), state[1][0].shape
+```
+
+```python
+#@tab paddle
+encoder = d2l.Seq2SeqEncoder(vocab_size=10, embed_size=8, num_hiddens=16,
+                             num_layers=2)
+encoder.eval()
+decoder = Seq2SeqAttentionDecoder(vocab_size=10, embed_size=8, num_hiddens=16,
+                                  num_layers=2)
+decoder.eval()
+X = paddle.zeros((4, 7), dtype='int64')  # (batch_size,num_steps)
+state = decoder.init_state(encoder(X), None)
+output, state = decoder(X, state)
+output.shape, len(state), state[0].shape, len(state[1]), state[1][0].shape
+```
+
+### [**训练**]
+
+与 相关章节类似，
+我们在这里指定超参数，实例化一个带有Bahdanau注意力的编码器和解码器，
+并对这个模型进行机器翻译训练。
+由于新增的注意力机制，训练要比没有注意力机制的
+ 相关章节慢得多。
+
+```python
+#@tab all
+embed_size, num_hiddens, num_layers, dropout = 32, 32, 2, 0.1
+batch_size, num_steps = 64, 10
+lr, num_epochs, device = 0.005, 250, d2l.try_gpu()
+
+train_iter, src_vocab, tgt_vocab = d2l.load_data_nmt(batch_size, num_steps)
+encoder = d2l.Seq2SeqEncoder(
+    len(src_vocab), embed_size, num_hiddens, num_layers, dropout)
+decoder = Seq2SeqAttentionDecoder(
+    len(tgt_vocab), embed_size, num_hiddens, num_layers, dropout)
+net = d2l.EncoderDecoder(encoder, decoder)
+d2l.train_seq2seq(net, train_iter, lr, num_epochs, tgt_vocab, device)
+```
+
+模型训练后，我们用它[**将几个英语句子翻译成法语**]并计算它们的BLEU分数。
+
+```python
+#@tab mxnet, pytorch, paddle
+engs = ['go .', "i lost .", 'he\'s calm .', 'i\'m home .']
+fras = ['va !', 'j\'ai perdu .', 'il est calme .', 'je suis chez moi .']
+for eng, fra in zip(engs, fras):
+    translation, dec_attention_weight_seq = d2l.predict_seq2seq(
+        net, eng, src_vocab, tgt_vocab, num_steps, device, True)
+    print(f'{eng} => {translation}, ',
+          f'bleu {d2l.bleu(translation, fra, k=2):.3f}')
+```
+
+```python
+#@tab tensorflow
+engs = ['go .', "i lost .", 'he\'s calm .', 'i\'m home .']
+fras = ['va !', 'j\'ai perdu .', 'il est calme .', 'je suis chez moi .']
+for eng, fra in zip(engs, fras):
+    translation, dec_attention_weight_seq = d2l.predict_seq2seq(
+        net, eng, src_vocab, tgt_vocab, num_steps, True)
+    print(f'{eng} => {translation}, ',
+          f'bleu {d2l.bleu(translation, fra, k=2):.3f}')
+```
+
+```python
+#@tab all
+attention_weights = d2l.reshape(
+    d2l.concat([step[0][0][0] for step in dec_attention_weight_seq], 0),
+    (1, 1, -1, num_steps))
+```
+
+训练结束后，下面通过[**可视化注意力权重**]
+会发现，每个查询都会在键值对上分配不同的权重，这说明
+在每个解码步中，输入序列的不同部分被选择性地聚集在注意力池中。
+
+```python
+# 加上一个包含序列结束词元
+d2l.show_heatmaps(
+    attention_weights[:, :, :, :len(engs[-1].split()) + 1],
+    xlabel='Key positions', ylabel='Query positions')
+```
+
+```python
+#@tab pytorch, paddle
+# 加上一个包含序列结束词元
+d2l.show_heatmaps(
+    attention_weights[:, :, :, :len(engs[-1].split()) + 1].cpu(),
+    xlabel='Key positions', ylabel='Query positions')
+```
+
+```python
+#@tab tensorflow
+# 加上一个包含序列结束词元
+d2l.show_heatmaps(attention_weights[:, :, :, :len(engs[-1].split()) + 1],
+                  xlabel='Key posistions', ylabel='Query posistions')
+```
+
+### 小结
+
+* 在预测词元时，如果不是所有输入词元都是相关的，那么具有Bahdanau注意力的循环神经网络编码器-解码器会有选择地统计输入序列的不同部分。这是通过将上下文变量视为加性注意力池化的输出来实现的。
+* 在循环神经网络编码器-解码器中，Bahdanau注意力将上一时间步的解码器隐状态视为查询，在所有时间步的编码器隐状态同时视为键和值。
+
+### 练习
+
+1. 在实验中用LSTM替换GRU。
+1. 修改实验以将加性注意力打分函数替换为缩放点积注意力，它如何影响训练效率？
+
+**〔mxnet〕**
+[Discussions](https://discuss.d2l.ai/t/5753)
+
+**〔pytorch〕**
+[Discussions](https://discuss.d2l.ai/t/5754)
+
+**〔paddle〕**
+[Discussions](https://discuss.d2l.ai/t/11842)
 
 ## 推荐学习资源
 

@@ -6,8 +6,8 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 20:30"
-version = 2
+updated_at = "2026-12-13 23:49"
+version = 9
 description = "深度学习优化器：从 SGD 到 Momentum、AdaGrad、RMSProp、Adam/AdamW 的演进与公式，学习率调度（warmup/cosine/阶梯）、梯度裁剪与训练稳定性，并延伸到 Muon/SOAP 等现代矩阵优化器。以动手学深度学习优化章节为主体，含公式、图、代码与面试追问链。"
 math = true
 +++
@@ -443,6 +443,2559 @@ $S$也使用偏差修正，也就是$S_{dW}^{\text{corrected}} =\frac{S_{dW}}{1 
 因为你的网络要解决优化问题，说实话，要面临如此之高的维度空间，我觉得没有人有那么好的直觉，知道这些空间长什么样，而且我们对它们的理解还在不断发展，不过我希望这一点能够让你更好地理解优化算法所面临的问题。
 
 <!-- course-full-migration:wu-dl:lesson6:end -->
+
+<!-- course-full-migration:d2l:sgd -->
+## 随机梯度下降
+
+在前面的章节中，我们一直在训练过程中使用随机梯度下降，但没有解释它为什么起作用。为了澄清这一点，我们刚在 相关章节中描述了梯度下降的基本原则。本节继续更详细地说明*随机梯度下降*（stochastic gradient descent）。
+
+```python
+%matplotlib inline
+from d2l import mxnet as d2l
+import math
+from mxnet import np, npx
+npx.set_np()
+```
+
+```python
+#@tab pytorch
+%matplotlib inline
+from d2l import torch as d2l
+import math
+import torch
+```
+
+```python
+#@tab tensorflow
+%matplotlib inline
+from d2l import tensorflow as d2l
+import math
+import tensorflow as tf
+```
+
+```python
+#@tab paddle
+%matplotlib inline
+from d2l import paddle as d2l
+import warnings
+warnings.filterwarnings("ignore")
+import math
+import paddle
+```
+
+### 随机梯度更新
+
+在深度学习中，目标函数通常是训练数据集中每个样本的损失函数的平均值。给定$n$个样本的训练数据集，我们假设$f_i(\mathbf{x})$是关于索引$i$的训练样本的损失函数，其中$\mathbf{x}$是参数向量。然后我们得到目标函数
+
+$$f(\mathbf{x}) = \frac{1}{n} \sum_{i = 1}^n f_i(\mathbf{x}).$$
+
+$\mathbf{x}$的目标函数的梯度计算为
+
+$$\nabla f(\mathbf{x}) = \frac{1}{n} \sum_{i = 1}^n \nabla f_i(\mathbf{x}).$$
+
+如果使用梯度下降法，则每个自变量迭代的计算代价为$\mathcal{O}(n)$，它随$n$线性增长。因此，当训练数据集较大时，每次迭代的梯度下降计算代价将较高。
+
+随机梯度下降（SGD）可降低每次迭代时的计算代价。在随机梯度下降的每次迭代中，我们对数据样本随机均匀采样一个索引$i$，其中$i\in\{1,\ldots, n\}$，并计算梯度$\nabla f_i(\mathbf{x})$以更新$\mathbf{x}$：
+
+$$\mathbf{x} \leftarrow \mathbf{x} - \eta \nabla f_i(\mathbf{x}),$$
+
+其中$\eta$是学习率。我们可以看到，每次迭代的计算代价从梯度下降的$\mathcal{O}(n)$降至常数$\mathcal{O}(1)$。此外，我们要强调，随机梯度$\nabla f_i(\mathbf{x})$是对完整梯度$\nabla f(\mathbf{x})$的无偏估计，因为
+
+$$\mathbb{E}_i \nabla f_i(\mathbf{x}) = \frac{1}{n} \sum_{i = 1}^n \nabla f_i(\mathbf{x}) = \nabla f(\mathbf{x}).$$
+
+这意味着，平均而言，随机梯度是对梯度的良好估计。
+
+现在，我们将把它与梯度下降进行比较，方法是向梯度添加均值为0、方差为1的随机噪声，以模拟随机梯度下降。
+
+```python
+#@tab all
+def f(x1, x2):  # 目标函数
+    return x1 ** 2 + 2 * x2 ** 2
+
+def f_grad(x1, x2):  # 目标函数的梯度
+    return 2 * x1, 4 * x2
+```
+
+```python
+#@tab mxnet, pytorch, paddle
+def sgd(x1, x2, s1, s2, f_grad):
+    g1, g2 = f_grad(x1, x2)
+    # 模拟有噪声的梯度
+    g1 += d2l.normal(0.0, 1, (1,)).item()
+    g2 += d2l.normal(0.0, 1, (1,)).item()
+    eta_t = eta * lr()
+    return (x1 - eta_t * g1, x2 - eta_t * g2, 0, 0)
+```
+
+```python
+#@tab tensorflow
+def sgd(x1, x2, s1, s2, f_grad):
+    g1, g2 = f_grad(x1, x2)
+    # 模拟有噪声的梯度
+    g1 += d2l.normal([1], 0.0, 1)
+    g2 += d2l.normal([1], 0.0, 1)
+    eta_t = eta * lr()
+    return (x1 - eta_t * g1, x2 - eta_t * g2, 0, 0)
+```
+
+```python
+#@tab all
+def constant_lr():
+    return 1
+
+eta = 0.1
+lr = constant_lr  # 常数学习速度
+d2l.show_trace_2d(f, d2l.train_2d(sgd, steps=50, f_grad=f_grad))
+```
+
+正如我们所看到的，随机梯度下降中变量的轨迹比我们在 相关章节中观察到的梯度下降中观察到的轨迹嘈杂得多。这是由于梯度的随机性质。也就是说，即使我们接近最小值，我们仍然受到通过$\eta \nabla f_i(\mathbf{x})$的瞬间梯度所注入的不确定性的影响。即使经过50次迭代，质量仍然不那么好。更糟糕的是，经过额外的步骤，它不会得到改善。这给我们留下了唯一的选择：改变学习率$\eta$。但是，如果我们选择的学习率太小，我们一开始就不会取得任何有意义的进展。另一方面，如果我们选择的学习率太大，我们将无法获得一个好的解决方案，如上所示。解决这些相互冲突的目标的唯一方法是在优化过程中*动态*降低学习率。
+
+这也是在`sgd`步长函数中添加学习率函数`lr`的原因。在上面的示例中，学习率调度的任何功能都处于休眠状态，因为我们将相关的`lr`函数设置为常量。
+
+### 动态学习率
+
+用与时间相关的学习率$\eta(t)$取代$\eta$增加了控制优化算法收敛的复杂性。特别是，我们需要弄清$\eta$的衰减速度。如果太快，我们将过早停止优化。如果减少的太慢，我们会在优化上浪费太多时间。以下是随着时间推移调整$\eta$时使用的一些基本策略（稍后我们将讨论更高级的策略）：
+
+$$
+\begin{aligned}
+    \eta(t) & = \eta_i \text{ if } t_i \leq t \leq t_{i+1}  && \text{分段常数} \\
+    \eta(t) & = \eta_0 \cdot e^{-\lambda t} && \text{指数衰减} \\
+    \eta(t) & = \eta_0 \cdot (\beta t + 1)^{-\alpha} && \text{多项式衰减}
+\end{aligned}
+$$
+
+在第一个*分段常数*（piecewise constant）场景中，我们会降低学习率，例如，每当优化进度停顿时。这是训练深度网络的常见策略。或者，我们可以通过*指数衰减*（exponential decay）来更积极地减低它。不幸的是，这往往会导致算法收敛之前过早停止。一个受欢迎的选择是$\alpha = 0.5$的*多项式衰减*（polynomial decay）。在凸优化的情况下，有许多证据表明这种速率表现良好。
+
+让我们看看指数衰减在实践中是什么样子。
+
+```python
+#@tab all
+def exponential_lr():
+    # 在函数外部定义，而在内部更新的全局变量
+    global t
+    t += 1
+    return math.exp(-0.1 * t)
+
+t = 1
+lr = exponential_lr
+d2l.show_trace_2d(f, d2l.train_2d(sgd, steps=1000, f_grad=f_grad))
+```
+
+正如预期的那样，参数的方差大大减少。但是，这是以未能收敛到最优解$\mathbf{x} = (0, 0)$为代价的。即使经过1000个迭代步骤，我们仍然离最优解很远。事实上，该算法根本无法收敛。另一方面，如果我们使用多项式衰减，其中学习率随迭代次数的平方根倒数衰减，那么仅在50次迭代之后，收敛就会更好。
+
+```python
+#@tab all
+def polynomial_lr():
+    # 在函数外部定义，而在内部更新的全局变量
+    global t
+    t += 1
+    return (1 + 0.1 * t) ** (-0.5)
+
+t = 1
+lr = polynomial_lr
+d2l.show_trace_2d(f, d2l.train_2d(sgd, steps=50, f_grad=f_grad))
+```
+
+关于如何设置学习率，还有更多的选择。例如，我们可以从较小的学习率开始，然后使其迅速上涨，再让它降低，尽管这会更慢。我们甚至可以在较小和较大的学习率之间切换。现在，让我们专注于可以进行全面理论分析的学习率计划，即凸环境下的学习率。对一般的非凸问题，很难获得有意义的收敛保证，因为总的来说，最大限度地减少非线性非凸问题是NP困难的。有关的研究调查，请参阅例如2015年Tibshirani的优秀[讲义笔记](https://www.stat.cmu.edu/~ryantibs/convexopt-F15/lectures/26-nonconvex.pdf)。
+
+### 凸目标的收敛性分析
+
+以下对凸目标函数的随机梯度下降的收敛性分析是可选读的，主要用于传达对问题的更多直觉。我们只限于最简单的证明之一 Nesterov 等（2000）。存在着明显更先进的证明技术，例如，当目标函数表现特别好时。
+
+假设所有$\boldsymbol{\xi}$的目标函数$f(\boldsymbol{\xi}, \mathbf{x})$在$\mathbf{x}$中都是凸的。更具体地说，我们考虑随机梯度下降更新：
+
+$$\mathbf{x}_{t+1} = \mathbf{x}_{t} - \eta_t \partial_\mathbf{x} f(\boldsymbol{\xi}_t, \mathbf{x}),$$
+
+其中$f(\boldsymbol{\xi}_t, \mathbf{x})$是训练样本$f(\boldsymbol{\xi}_t, \mathbf{x})$的目标函数：$\boldsymbol{\xi}_t$从第$t$步的某个分布中提取，$\mathbf{x}$是模型参数。用
+
+$$R(\mathbf{x}) = E_{\boldsymbol{\xi}}[f(\boldsymbol{\xi}, \mathbf{x})]$$
+
+表示期望风险，$R^*$表示对于$\mathbf{x}$的最低风险。最后让$\mathbf{x}^*$表示最小值（我们假设它存在于定义$\mathbf{x}$的域中）。在这种情况下，我们可以跟踪时间$t$处的当前参数$\mathbf{x}_t$和风险最小化器$\mathbf{x}^*$之间的距离，看看它是否随着时间的推移而改善：
+
+$$\begin{aligned}    &\|\mathbf{x}_{t+1} - \mathbf{x}^*\|^2 \\ =& \|\mathbf{x}_{t} - \eta_t \partial_\mathbf{x} f(\boldsymbol{\xi}_t, \mathbf{x}) - \mathbf{x}^*\|^2 \\    =& \|\mathbf{x}_{t} - \mathbf{x}^*\|^2 + \eta_t^2 \|\partial_\mathbf{x} f(\boldsymbol{\xi}_t, \mathbf{x})\|^2 - 2 \eta_t    \left\langle \mathbf{x}_t - \mathbf{x}^*, \partial_\mathbf{x} f(\boldsymbol{\xi}_t, \mathbf{x})\right\rangle.   \end{aligned}$$
+
+我们假设随机梯度$\partial_\mathbf{x} f(\boldsymbol{\xi}_t, \mathbf{x})$的$L_2$范数受到某个常数$L$的限制，因此我们有
+
+$$\eta_t^2 \|\partial_\mathbf{x} f(\boldsymbol{\xi}_t, \mathbf{x})\|^2 \leq \eta_t^2 L^2.$$
+
+我们最感兴趣的是$\mathbf{x}_t$和$\mathbf{x}^*$之间的距离如何变化的*期望*。事实上，对于任何具体的步骤序列，距离可能会增加，这取决于我们遇到的$\boldsymbol{\xi}_t$。因此我们需要点积的边界。因为对于任何凸函数$f$，所有$\mathbf{x}$和$\mathbf{y}$都满足$f(\mathbf{y}) \geq f(\mathbf{x}) + \langle f'(\mathbf{x}), \mathbf{y} - \mathbf{x} \rangle$，按凸性我们有
+
+$$f(\boldsymbol{\xi}_t, \mathbf{x}^*) \geq f(\boldsymbol{\xi}_t, \mathbf{x}_t) + \left\langle \mathbf{x}^* - \mathbf{x}_t, \partial_{\mathbf{x}} f(\boldsymbol{\xi}_t, \mathbf{x}_t) \right\rangle.$$
+
+将不等式 上式和 上式代入 上式我们在时间$t+1$时获得参数之间距离的边界，如下所示：
+
+$$\|\mathbf{x}_{t} - \mathbf{x}^*\|^2 - \|\mathbf{x}_{t+1} - \mathbf{x}^*\|^2 \geq 2 \eta_t (f(\boldsymbol{\xi}_t, \mathbf{x}_t) - f(\boldsymbol{\xi}_t, \mathbf{x}^*)) - \eta_t^2 L^2.$$
+
+这意味着，只要当前损失和最优损失之间的差异超过$\eta_t L^2/2$，我们就会取得进展。由于这种差异必然会收敛到零，因此学习率$\eta_t$也需要*消失*。
+
+接下来，我们根据 上式取期望。得到
+
+$$E\left[\|\mathbf{x}_{t} - \mathbf{x}^*\|^2\right] - E\left[\|\mathbf{x}_{t+1} - \mathbf{x}^*\|^2\right] \geq 2 \eta_t [E[R(\mathbf{x}_t)] - R^*] -  \eta_t^2 L^2.$$
+
+最后一步是对$t \in \{1, \ldots, T\}$的不等式求和。在求和过程中抵消中间项，然后舍去低阶项，可以得到
+
+$$\|\mathbf{x}_1 - \mathbf{x}^*\|^2 \geq 2 \left (\sum_{t=1}^T   \eta_t \right) [E[R(\mathbf{x}_t)] - R^*] - L^2 \sum_{t=1}^T \eta_t^2.$$
+
+请注意，我们利用了给定的$\mathbf{x}_1$，因而可以去掉期望。最后定义
+
+$$\bar{\mathbf{x}} \stackrel{\mathrm{def}}{=} \frac{\sum_{t=1}^T \eta_t \mathbf{x}_t}{\sum_{t=1}^T \eta_t}.$$
+
+因为有
+
+$$E\left(\frac{\sum_{t=1}^T \eta_t R(\mathbf{x}_t)}{\sum_{t=1}^T \eta_t}\right) = \frac{\sum_{t=1}^T \eta_t E[R(\mathbf{x}_t)]}{\sum_{t=1}^T \eta_t} = E[R(\mathbf{x}_t)],$$
+
+根据詹森不等式（令 上式中$i=t$，$\alpha_i = \eta_t/\sum_{t=1}^T \eta_t$）和$R$的凸性使其满足的$E[R(\mathbf{x}_t)] \geq E[R(\bar{\mathbf{x}})]$，因此，
+
+$$\sum_{t=1}^T \eta_t E[R(\mathbf{x}_t)] \geq \sum_{t=1}^T \eta_t  E\left[R(\bar{\mathbf{x}})\right].$$
+
+将其代入不等式 上式得到边界
+
+$$
+\left[E[\bar{\mathbf{x}}]\right] - R^* \leq \frac{r^2 + L^2 \sum_{t=1}^T \eta_t^2}{2 \sum_{t=1}^T \eta_t},
+$$
+
+其中$r^2 \stackrel{\mathrm{def}}{=} \|\mathbf{x}_1 - \mathbf{x}^*\|^2$是初始选择参数与最终结果之间距离的边界。简而言之，收敛速度取决于随机梯度标准的限制方式（$L$）以及初始参数值与最优结果的距离（$r$）。请注意，边界由$\bar{\mathbf{x}}$而不是$\mathbf{x}_T$表示。因为$\bar{\mathbf{x}}$是优化路径的平滑版本。只要知道$r, L$和$T$，我们就可以选择学习率$\eta = r/(L \sqrt{T})$。这个就是上界$rL/\sqrt{T}$。也就是说，我们将按照速度$\mathcal{O}(1/\sqrt{T})$收敛到最优解。
+
+### 随机梯度和有限样本
+
+到目前为止，在谈论随机梯度下降时，我们进行得有点快而松散。我们假设从分布$p(x, y)$中采样得到样本$x_i$（通常带有标签$y_i$），并且用它来以某种方式更新模型参数。特别是，对于有限的样本数量，我们仅仅讨论了由某些允许我们在其上执行随机梯度下降的函数$\delta_{x_i}$和$\delta_{y_i}$组成的离散分布$p(x, y) = \frac{1}{n} \sum_{i=1}^n \delta_{x_i}(x) \delta_{y_i}(y)$。
+
+但是，这不是我们真正做的。在本节的简单示例中，我们只是将噪声添加到其他非随机梯度上，也就是说，我们假装有成对的$(x_i, y_i)$。事实证明，这种做法在这里是合理的（有关详细讨论，请参阅练习）。更麻烦的是，在以前的所有讨论中，我们显然没有这样做。相反，我们遍历了所有实例*恰好一次*。要了解为什么这更可取，可以反向考虑一下，即我们*有替换地*从离散分布中采样$n$个观测值。随机选择一个元素$i$的概率是$1/n$。因此选择它*至少*一次就是
+
+$$P(\mathrm{choose~} i) = 1 - P(\mathrm{omit~} i) = 1 - (1-1/n)^n \approx 1-e^{-1} \approx 0.63.$$
+
+类似的推理表明，挑选一些样本（即训练示例）*恰好一次*的概率是
+
+$${n \choose 1} \frac{1}{n} \left(1-\frac{1}{n}\right)^{n-1} = \frac{n}{n-1} \left(1-\frac{1}{n}\right)^{n} \approx e^{-1} \approx 0.37.$$
+
+这导致与*无替换*采样相比，方差增加并且数据效率降低。因此，在实践中我们执行后者（这是本书中的默认选择）。最后一点注意，重复采用训练数据集的时候，会以*不同的*随机顺序遍历它。
+
+### 小结
+
+* 对于凸问题，我们可以证明，对于广泛的学习率选择，随机梯度下降将收敛到最优解。
+* 对于深度学习而言，情况通常并非如此。但是，对凸问题的分析使我们能够深入了解如何进行优化，即逐步降低学习率，尽管不是太快。
+* 如果学习率太小或太大，就会出现问题。实际上，通常只有经过多次实验后才能找到合适的学习率。
+* 当训练数据集中有更多样本时，计算梯度下降的每次迭代的代价更高，因此在这些情况下，首选随机梯度下降。
+* 随机梯度下降的最优性保证在非凸情况下一般不可用，因为需要检查的局部最小值的数量可能是指数级的。
+
+### 练习
+
+1. 尝试不同的随机梯度下降学习率计划和不同的迭代次数进行实验。特别是，根据迭代次数的函数来绘制与最优解$(0, 0)$的距离。
+1. 证明对于函数$f(x_1, x_2) = x_1^2 + 2 x_2^2$而言，向梯度添加正态噪声等同于最小化损失函数$f(\mathbf{x}, \mathbf{w}) = (x_1 - w_1)^2 + 2 (x_2 - w_2)^2$，其中$\mathbf{x}$是从正态分布中提取的。
+1. 从$\{(x_1, y_1), \ldots, (x_n, y_n)\}$分别使用替换方法以及不替换方法进行采样时，比较随机梯度下降的收敛性。
+1. 如果某些梯度（或者更确切地说与之相关的某些坐标）始终比所有其他梯度都大，将如何更改随机梯度下降求解器？
+1. 假设$f(x) = x^2 (1 + \sin x)$。$f$有多少局部最小值？请试着改变$f$以尽量减少它需要评估所有局部最小值的方式。
+
+**〔mxnet〕**
+[Discussions](https://discuss.d2l.ai/t/3837)
+
+**〔pytorch〕**
+[Discussions](https://discuss.d2l.ai/t/3838)
+
+**〔tensorflow〕**
+[Discussions](https://discuss.d2l.ai/t/3839)
+
+**〔paddle〕**
+[Discussions](https://discuss.d2l.ai/t/11849)
+
+<!-- course-full-migration:d2l:minibatch-sgd -->
+## 小批量随机梯度下降
+
+到目前为止，我们在基于梯度的学习方法中遇到了两个极端情况：
+ 相关章节中使用完整数据集来计算梯度并更新参数，
+ 相关章节中一次处理一个训练样本来取得进展。
+二者各有利弊：每当数据非常相似时，梯度下降并不是非常“数据高效”。
+而由于CPU和GPU无法充分利用向量化，随机梯度下降并不特别“计算高效”。
+这暗示了两者之间可能有折中方案，这便涉及到*小批量随机梯度下降*（minibatch gradient descent）。
+
+### 向量化和缓存
+
+使用小批量的决策的核心是计算效率。
+当考虑与多个GPU和多台服务器并行处理时，这一点最容易被理解。在这种情况下，我们需要向每个GPU发送至少一张图像。
+有了每台服务器8个GPU和16台服务器，我们就能得到大小为128的小批量。
+
+当涉及到单个GPU甚至CPU时，事情会更微妙一些：
+这些设备有多种类型的内存、通常情况下多种类型的计算单元以及在它们之间不同的带宽限制。
+例如，一个CPU有少量寄存器（register），L1和L2缓存，以及L3缓存（在不同的处理器内核之间共享）。
+随着缓存的大小的增加，它们的延迟也在增加，同时带宽在减少。
+可以说，处理器能够执行的操作远比主内存接口所能提供的多得多。
+
+首先，具有16个内核和AVX-512向量化的2GHz CPU每秒可处理高达$2 \cdot 10^9 \cdot 16 \cdot 32 = 10^{12}$个字节。
+同时，GPU的性能很容易超过该数字100倍。
+而另一方面，中端服务器处理器的带宽可能不超过100Gb/s，即不到处理器满负荷所需的十分之一。
+更糟糕的是，并非所有的内存入口都是相等的：内存接口通常为64位或更宽（例如，在最多384位的GPU上）。
+因此读取单个字节会导致由于更宽的存取而产生的代价。
+
+其次，第一次存取的额外开销很大，而按序存取（sequential access）或突发读取（burst read）相对开销较小。
+有关更深入的讨论，请参阅此[维基百科文章](https://en.wikipedia.org/wiki/Cache_hierarchy)。
+
+减轻这些限制的方法是使用足够快的CPU缓存层次结构来为处理器提供数据。
+这是深度学习中批量处理背后的推动力。
+举一个简单的例子：矩阵-矩阵乘法。
+比如$\mathbf{A} = \mathbf{B}\mathbf{C}$，我们有很多方法来计算$\mathbf{A}$。例如，我们可以尝试以下方法：
+
+1. 我们可以计算$\mathbf{A}_{ij} = \mathbf{B}_{i,:} \mathbf{C}_{:,j}^\top$，也就是说，我们可以通过点积进行逐元素计算。
+1. 我们可以计算$\mathbf{A}_{:,j} = \mathbf{B} \mathbf{C}_{:,j}^\top$，也就是说，我们可以一次计算一列。同样，我们可以一次计算$\mathbf{A}$一行$\mathbf{A}_{i,:}$。
+1. 我们可以简单地计算$\mathbf{A} = \mathbf{B} \mathbf{C}$。
+1. 我们可以将$\mathbf{B}$和$\mathbf{C}$分成较小的区块矩阵，然后一次计算$\mathbf{A}$的一个区块。
+
+如果我们使用第一个选择，每次我们计算一个元素$\mathbf{A}_{ij}$时，都需要将一行和一列向量复制到CPU中。
+更糟糕的是，由于矩阵元素是按顺序对齐的，因此当从内存中读取它们时，我们需要访问两个向量中许多不相交的位置。
+第二种选择相对更有利：我们能够在遍历$\mathbf{B}$的同时，将列向量$\mathbf{C}_{:,j}$保留在CPU缓存中。
+它将内存带宽需求减半，相应地提高了访问速度。
+第三种选择表面上是最可取的，然而大多数矩阵可能不能完全放入缓存中。
+第四种选择提供了一个实践上很有用的方案：我们可以将矩阵的区块移到缓存中然后在本地将它们相乘。
+让我们来看看这些操作在实践中的效率如何。
+
+除了计算效率之外，Python和深度学习框架本身带来的额外开销也是相当大的。
+回想一下，每次我们执行代码时，Python解释器都会向深度学习框架发送一个命令，要求将其插入到计算图中并在调度过程中处理它。
+这样的额外开销可能是非常不利的。
+总而言之，我们最好用向量化（和矩阵）。
+
+```python
+%matplotlib inline
+from d2l import mxnet as d2l
+from mxnet import autograd, gluon, init, np, npx
+from mxnet.gluon import nn
+npx.set_np()
+
+timer = d2l.Timer()
+A = np.zeros((256, 256))
+B = np.random.normal(0, 1, (256, 256))
+C = np.random.normal(0, 1, (256, 256))
+```
+
+```python
+#@tab pytorch
+%matplotlib inline
+from d2l import torch as d2l
+import torch
+from torch import nn
+import numpy as np
+
+timer = d2l.Timer()
+A = torch.zeros(256, 256)
+B = torch.randn(256, 256)
+C = torch.randn(256, 256)
+```
+
+```python
+#@tab tensorflow
+%matplotlib inline
+from d2l import tensorflow as d2l
+import tensorflow as tf
+import numpy as np
+
+timer = d2l.Timer()
+A = tf.Variable(d2l.zeros((256, 256)))
+B = tf.Variable(d2l.normal([256, 256], 0, 1))
+C = tf.Variable(d2l.normal([256, 256], 0, 1))
+```
+
+```python
+#@tab paddle
+%matplotlib inline
+from d2l import paddle as d2l
+import warnings
+warnings.filterwarnings("ignore")
+import paddle
+from paddle import nn
+import numpy as np
+
+timer = d2l.Timer()
+A = d2l.zeros((256, 256))
+B = d2l.randn((256, 256))
+C = d2l.randn((256, 256))
+```
+
+按元素分配只需遍历分别为$\mathbf{B}$和$\mathbf{C}$的所有行和列，即可将该值分配给$\mathbf{A}$。
+
+```python
+# 逐元素计算A=BC
+timer.start()
+for i in range(256):
+    for j in range(256):
+        A[i, j] = np.dot(B[i, :], C[:, j])
+A.wait_to_read()
+timer.stop()
+```
+
+```python
+#@tab pytorch
+# 逐元素计算A=BC
+timer.start()
+for i in range(256):
+    for j in range(256):
+        A[i, j] = torch.dot(B[i, :], C[:, j])
+timer.stop()
+```
+
+```python
+#@tab tensorflow
+# 逐元素计算A=BC
+timer.start()
+for i in range(256):
+    for j in range(256):
+        A[i, j].assign(tf.tensordot(B[i, :], C[:, j], axes=1))
+timer.stop()
+```
+
+```python
+#@tab paddle
+# 逐元素计算A=BC
+timer.start()
+for i in range(256):
+    for j in range(256):
+        A[i, j] = paddle.dot(B[i, :], C[:, j])
+timer.stop()
+```
+
+更快的策略是执行按列分配。
+
+```python
+# 逐列计算A=BC
+timer.start()
+for j in range(256):
+    A[:, j] = np.dot(B, C[:, j])
+A.wait_to_read()
+timer.stop()
+```
+
+```python
+#@tab pytorch
+# 逐列计算A=BC
+timer.start()
+for j in range(256):
+    A[:, j] = torch.mv(B, C[:, j])
+timer.stop()
+```
+
+```python
+#@tab tensorflow
+timer.start()
+for j in range(256):
+    A[:, j].assign(tf.tensordot(B, C[:, j], axes=1))
+timer.stop()
+```
+
+```python
+#@tab paddle
+# 逐列计算A=BC
+timer.start()
+for j in range(256):
+    A[:, j] = paddle.mv(B, C[:, j])
+timer.stop()
+```
+
+最有效的方法是在一个区块中执行整个操作。让我们看看它们各自的操作速度是多少。
+
+```python
+# 一次性计算A=BC
+timer.start()
+A = np.dot(B, C)
+A.wait_to_read()
+timer.stop()
+
+# 乘法和加法作为单独的操作（在实践中融合）
+gigaflops = [2/i for i in timer.times]
+print(f'performance in Gigaflops: element {gigaflops[0]:.3f}, '
+      f'column {gigaflops[1]:.3f}, full {gigaflops[2]:.3f}')
+```
+
+```python
+#@tab pytorch
+# 一次性计算A=BC
+timer.start()
+A = torch.mm(B, C)
+timer.stop()
+
+# 乘法和加法作为单独的操作（在实践中融合）
+gigaflops = [2/i for i in timer.times]
+print(f'performance in Gigaflops: element {gigaflops[0]:.3f}, '
+      f'column {gigaflops[1]:.3f}, full {gigaflops[2]:.3f}')
+```
+
+```python
+#@tab tensorflow
+# 一次性计算A=BC
+timer.start()
+A.assign(tf.tensordot(B, C, axes=1))
+timer.stop()
+
+# 乘法和加法作为单独的操作（在实践中融合）
+gigaflops = [2/i for i in timer.times]
+print(f'performance in Gigaflops: element {gigaflops[0]:.3f}, '
+      f'column {gigaflops[1]:.3f}, full {gigaflops[2]:.3f}')
+```
+
+```python
+#@tab paddle
+# 一次性计算A=BC
+timer.start()
+A = paddle.mm(B, C)
+timer.stop()
+
+# 乘法和加法作为单独的操作（在实践中融合）
+gigaflops = [2/i for i in timer.times]
+print(f'performance in Gigaflops: element {gigaflops[0]:.3f}, '
+      f'column {gigaflops[1]:.3f}, full {gigaflops[2]:.3f}')
+```
+
+### 小批量
+
+之前我们会理所当然地读取数据的*小批量*，而不是观测单个数据来更新参数，现在简要解释一下原因。
+处理单个观测值需要我们执行许多单一矩阵-矢量（甚至矢量-矢量）乘法，这耗费相当大，而且对应深度学习框架也要巨大的开销。
+这既适用于计算梯度以更新参数时，也适用于用神经网络预测。
+也就是说，每当我们执行$\mathbf{w} \leftarrow \mathbf{w} - \eta_t \mathbf{g}_t$时，消耗巨大。其中
+
+$$\mathbf{g}_t = \partial_{\mathbf{w}} f(\mathbf{x}_{t}, \mathbf{w}).$$
+
+我们可以通过将其应用于一个小批量观测值来提高此操作的*计算*效率。
+也就是说，我们将梯度$\mathbf{g}_t$替换为一个小批量而不是单个观测值
+
+$$\mathbf{g}_t = \partial_{\mathbf{w}} \frac{1}{|\mathcal{B}_t|} \sum_{i \in \mathcal{B}_t} f(\mathbf{x}_{i}, \mathbf{w}).$$
+
+让我们看看这对$\mathbf{g}_t$的统计属性有什么影响：由于$\mathbf{x}_t$和小批量$\mathcal{B}_t$的所有元素都是从训练集中随机抽出的，因此梯度的期望保持不变。
+另一方面，方差显著降低。
+由于小批量梯度由正在被平均计算的$b := |\mathcal{B}_t|$个独立梯度组成，其标准差降低了$b^{-\frac{1}{2}}$。
+这本身就是一件好事，因为这意味着更新与完整的梯度更接近了。
+
+直观来说，这表明选择大型的小批量$\mathcal{B}_t$将是普遍可行的。
+然而，经过一段时间后，与计算代价的线性增长相比，标准差的额外减少是微乎其微的。
+在实践中我们选择一个足够大的小批量，它可以提供良好的计算效率同时仍适合GPU的内存。
+下面，我们来看看这些高效的代码。
+在里面我们执行相同的矩阵-矩阵乘法，但是这次我们将其一次性分为64列的“小批量”。
+
+```python
+timer.start()
+for j in range(0, 256, 64):
+    A[:, j:j+64] = np.dot(B, C[:, j:j+64])
+timer.stop()
+print(f'performance in Gigaflops: block {2 / timer.times[3]:.3f}')
+```
+
+```python
+#@tab pytorch
+timer.start()
+for j in range(0, 256, 64):
+    A[:, j:j+64] = torch.mm(B, C[:, j:j+64])
+timer.stop()
+print(f'performance in Gigaflops: block {2 / timer.times[3]:.3f}')
+```
+
+```python
+#@tab tensorflow
+timer.start()
+for j in range(0, 256, 64):
+    A[:, j:j+64].assign(tf.tensordot(B, C[:, j:j+64], axes=1))
+timer.stop()
+print(f'performance in Gigaflops: block {2 / timer.times[3]:.3f}')
+```
+
+```python
+#@tab paddle
+timer.start()
+for j in range(0, 256, 64):
+    A[:, j:j+64] = paddle.mm(B, C[:, j:j+64])
+timer.stop()
+print(f'performance in Gigaflops: block {2 / timer.times[3]:.3f}')
+```
+
+显而易见，小批量上的计算基本上与完整矩阵一样有效。
+需要注意的是，在 相关章节中，我们使用了一种在很大程度上取决于小批量中的方差的正则化。
+随着后者增加，方差会减少，随之而来的是批量规范化带来的噪声注入的好处。
+关于实例，请参阅 Ioffe（2017），了解有关如何重新缩放并计算适当项目。
+
+### 读取数据集
+
+让我们来看看如何从数据中有效地生成小批量。
+下面我们使用NASA开发的测试机翼的数据集[不同飞行器产生的噪声](https://archive.ics.uci.edu/ml/datasets/Airfoil+Self-Noise)来比较这些优化算法。
+为方便起见，我们只使用前$1,500$样本。
+数据已作预处理：我们移除了均值并将方差重新缩放到每个坐标为$1$。
+
+```python
+#@save
+d2l.DATA_HUB['airfoil'] = (d2l.DATA_URL + 'airfoil_self_noise.dat',
+                           '76e5be1548fd8222e5074cf0faae75edff8cf93f')
+
+#@save
+def get_data_ch11(batch_size=10, n=1500):
+    data = np.genfromtxt(d2l.download('airfoil'),
+                         dtype=np.float32, delimiter='\t')
+    data = (data - data.mean(axis=0)) / data.std(axis=0)
+    data_iter = d2l.load_array(
+        (data[:n, :-1], data[:n, -1]), batch_size, is_train=True)
+    return data_iter, data.shape[1]-1
+```
+
+```python
+#@tab pytorch
+#@save
+d2l.DATA_HUB['airfoil'] = (d2l.DATA_URL + 'airfoil_self_noise.dat',
+                           '76e5be1548fd8222e5074cf0faae75edff8cf93f')
+
+#@save
+def get_data_ch11(batch_size=10, n=1500):
+    data = np.genfromtxt(d2l.download('airfoil'),
+                         dtype=np.float32, delimiter='\t')
+    data = torch.from_numpy((data - data.mean(axis=0)) / data.std(axis=0))
+    data_iter = d2l.load_array((data[:n, :-1], data[:n, -1]),
+                               batch_size, is_train=True)
+    return data_iter, data.shape[1]-1
+```
+
+```python
+#@tab tensorflow
+#@save
+d2l.DATA_HUB['airfoil'] = (d2l.DATA_URL + 'airfoil_self_noise.dat',
+                           '76e5be1548fd8222e5074cf0faae75edff8cf93f')
+
+#@save
+def get_data_ch11(batch_size=10, n=1500):
+    data = np.genfromtxt(d2l.download('airfoil'),
+                         dtype=np.float32, delimiter='\t')
+    data = (data - data.mean(axis=0)) / data.std(axis=0)
+    data_iter = d2l.load_array((data[:n, :-1], data[:n, -1]),
+                               batch_size, is_train=True)
+    return data_iter, data.shape[1]-1
+```
+
+```python
+#@tab paddle
+#@save
+d2l.DATA_HUB['airfoil'] = (d2l.DATA_URL + 'airfoil_self_noise.dat',
+                           '76e5be1548fd8222e5074cf0faae75edff8cf93f')
+
+#@save
+def get_data_ch11(batch_size=10, n=1500):
+    data = np.genfromtxt(d2l.download('airfoil'),
+                         dtype=np.float32, delimiter='\t')
+    data = d2l.tensor((data - data.mean(axis=0)) / data.std(axis=0))
+    data_iter = d2l.load_array((data[:n, :-1], data[:n, -1]),
+                               batch_size, is_train=True)
+    return data_iter, data.shape[1]-1
+```
+
+### 从零开始实现
+
+ 相关章节一节中已经实现过小批量随机梯度下降算法。
+我们在这里将它的输入参数变得更加通用，主要是为了方便本章后面介绍的其他优化算法也可以使用同样的输入。
+具体来说，我们添加了一个状态输入`states`并将超参数放在字典`hyperparams`中。
+此外，我们将在训练函数里对各个小批量样本的损失求平均，因此优化算法中的梯度不需要除以批量大小。
+
+```python
+def sgd(params, states, hyperparams):
+    for p in params:
+        p[:] -= hyperparams['lr'] * p.grad
+```
+
+```python
+#@tab pytorch
+def sgd(params, states, hyperparams):
+    for p in params:
+        p.data.sub_(hyperparams['lr'] * p.grad)
+        p.grad.data.zero_()
+```
+
+```python
+#@tab tensorflow
+def sgd(params, grads, states, hyperparams):
+    for param, grad in zip(params, grads):
+        param.assign_sub(hyperparams['lr']*grad)
+```
+
+```python
+#@tab paddle
+def sgd(params, states, hyperparams):
+    a = []
+    with paddle.no_grad():
+        for p in params:
+            p = p - hyperparams['lr'] * p.grad
+            p.stop_gradient = False
+            a.append(p)
+        return a
+```
+
+下面实现一个通用的训练函数，以方便本章后面介绍的其他优化算法使用。
+它初始化了一个线性回归模型，然后可以使用小批量随机梯度下降以及后续小节介绍的其他算法来训练模型。
+
+```python
+#@save
+def train_ch11(trainer_fn, states, hyperparams, data_iter,
+               feature_dim, num_epochs=2):
+    # 初始化模型
+    w = np.random.normal(scale=0.01, size=(feature_dim, 1))
+    b = np.zeros(1)
+    w.attach_grad()
+    b.attach_grad()
+    net, loss = lambda X: d2l.linreg(X, w, b), d2l.squared_loss
+    # 训练模型
+    animator = d2l.Animator(xlabel='epoch', ylabel='loss',
+                            xlim=[0, num_epochs], ylim=[0.22, 0.35])
+    n, timer = 0, d2l.Timer()
+    for _ in range(num_epochs):
+        for X, y in data_iter:
+            with autograd.record():
+                l = loss(net(X), y).mean()
+            l.backward()
+            trainer_fn([w, b], states, hyperparams)
+            n += X.shape[0]
+            if n % 200 == 0:
+                timer.stop()
+                animator.add(n/X.shape[0]/len(data_iter),
+                             (d2l.evaluate_loss(net, data_iter, loss),))
+                timer.start()
+    print(f'loss: {animator.Y[0][-1]:.3f}, {timer.avg():.3f} sec/epoch')
+    return timer.cumsum(), animator.Y[0]
+```
+
+```python
+#@tab pytorch
+#@save
+def train_ch11(trainer_fn, states, hyperparams, data_iter,
+               feature_dim, num_epochs=2):
+    # 初始化模型
+    w = torch.normal(mean=0.0, std=0.01, size=(feature_dim, 1),
+                     requires_grad=True)
+    b = torch.zeros((1), requires_grad=True)
+    net, loss = lambda X: d2l.linreg(X, w, b), d2l.squared_loss
+    # 训练模型
+    animator = d2l.Animator(xlabel='epoch', ylabel='loss',
+                            xlim=[0, num_epochs], ylim=[0.22, 0.35])
+    n, timer = 0, d2l.Timer()
+    for _ in range(num_epochs):
+        for X, y in data_iter:
+            l = loss(net(X), y).mean()
+            l.backward()
+            trainer_fn([w, b], states, hyperparams)
+            n += X.shape[0]
+            if n % 200 == 0:
+                timer.stop()
+                animator.add(n/X.shape[0]/len(data_iter),
+                             (d2l.evaluate_loss(net, data_iter, loss),))
+                timer.start()
+    print(f'loss: {animator.Y[0][-1]:.3f}, {timer.avg():.3f} sec/epoch')
+    return timer.cumsum(), animator.Y[0]
+```
+
+```python
+#@tab tensorflow
+#@save
+def train_ch11(trainer_fn, states, hyperparams, data_iter,
+               feature_dim, num_epochs=2):
+    # 初始化模型
+    w = tf.Variable(tf.random.normal(shape=(feature_dim, 1),
+                                   mean=0, stddev=0.01),trainable=True)
+    b = tf.Variable(tf.zeros(1), trainable=True)
+
+    # 训练模型
+    net, loss = lambda X: d2l.linreg(X, w, b), d2l.squared_loss
+    animator = d2l.Animator(xlabel='epoch', ylabel='loss',
+                            xlim=[0, num_epochs], ylim=[0.22, 0.35])
+    n, timer = 0, d2l.Timer()
+
+    for _ in range(num_epochs):
+        for X, y in data_iter:
+          with tf.GradientTape() as g:
+            l = tf.math.reduce_mean(loss(net(X), y))
+
+          dw, db = g.gradient(l, [w, b])
+          trainer_fn([w, b], [dw, db], states, hyperparams)
+          n += X.shape[0]
+          if n % 200 == 0:
+              timer.stop()
+              p = n/X.shape[0]
+              q = p/tf.data.experimental.cardinality(data_iter).numpy()
+              r = (d2l.evaluate_loss(net, data_iter, loss),)
+              animator.add(q, r)
+              timer.start()
+    print(f'loss: {animator.Y[0][-1]:.3f}, {timer.avg():.3f} sec/epoch')
+    return timer.cumsum(), animator.Y[0]
+```
+
+```python
+#@tab paddle
+#@save
+def train_ch11(trainer_fn, states, hyperparams, data_iter,
+               feature_dim, num_epochs=2):
+    # 初始化模型
+    w = d2l.tensor(d2l.normal(mean=0.0, std=0.01, shape=(feature_dim, 1)), stop_gradient=False)
+    b = d2l.tensor(d2l.zeros((1,)), stop_gradient=False)
+    net, loss = lambda X: d2l.linreg(X, w, b), d2l.squared_loss
+    # 训练模型
+    animator = d2l.Animator(xlabel='epoch', ylabel='loss',
+                            xlim=[0, num_epochs], ylim=[0.22, 0.35])
+    n, timer = 0, d2l.Timer()
+    for _ in range(num_epochs):
+        for X, y in data_iter:
+            l = loss(net(X), y).mean()
+            l.backward()
+            w, b = trainer_fn([w, b], states, hyperparams)
+            n += X.shape[0]
+            if n % 200 == 0:
+                timer.stop()
+                animator.add(n/X.shape[0]/len(data_iter),
+                             (d2l.evaluate_loss(net, data_iter, loss),))
+                timer.start()
+    print(f'loss: {animator.Y[0][-1]:.3f}, {timer.avg():.3f} sec/epoch')
+    return timer.cumsum(), animator.Y[0]
+```
+
+让我们来看看批量梯度下降的优化是如何进行的。
+这可以通过将小批量设置为1500（即样本总数）来实现。
+因此，模型参数每个迭代轮数只迭代一次。
+
+```python
+#@tab all
+def train_sgd(lr, batch_size, num_epochs=2):
+    data_iter, feature_dim = get_data_ch11(batch_size)
+    return train_ch11(
+        sgd, None, {'lr': lr}, data_iter, feature_dim, num_epochs)
+
+gd_res = train_sgd(1, 1500, 10)
+```
+
+当批量大小为1时，优化使用的是随机梯度下降。
+为了简化实现，我们选择了很小的学习率。
+在随机梯度下降的实验中，每当一个样本被处理，模型参数都会更新。
+在这个例子中，这相当于每个迭代轮数有1500次更新。
+可以看到，目标函数值的下降在1个迭代轮数后就变得较为平缓。
+尽管两个例子在一个迭代轮数内都处理了1500个样本，但实验中随机梯度下降的一个迭代轮数耗时更多。
+这是因为随机梯度下降更频繁地更新了参数，而且一次处理单个观测值效率较低。
+
+```python
+#@tab all
+sgd_res = train_sgd(0.005, 1)
+```
+
+最后，当批量大小等于100时，我们使用小批量随机梯度下降进行优化。
+每个迭代轮数所需的时间比随机梯度下降和批量梯度下降所需的时间短。
+
+```python
+#@tab all
+mini1_res = train_sgd(.4, 100)
+```
+
+将批量大小减少到10，每个迭代轮数的时间都会增加，因为每批工作负载的执行效率变得更低。
+
+```python
+#@tab all
+mini2_res = train_sgd(.05, 10)
+```
+
+现在我们可以比较前四个实验的时间与损失。
+可以看出，尽管在处理的样本数方面，随机梯度下降的收敛速度快于梯度下降，但与梯度下降相比，它需要更多的时间来达到同样的损失，因为逐个样本来计算梯度并不那么有效。
+小批量随机梯度下降能够平衡收敛速度和计算效率。
+大小为10的小批量比随机梯度下降更有效；
+大小为100的小批量在运行时间上甚至优于梯度下降。
+
+```python
+#@tab all
+d2l.set_figsize([6, 3])
+d2l.plot(*list(map(list, zip(gd_res, sgd_res, mini1_res, mini2_res))),
+         'time (sec)', 'loss', xlim=[1e-2, 10],
+         legend=['gd', 'sgd', 'batch size=100', 'batch size=10'])
+d2l.plt.gca().set_xscale('log')
+```
+
+### 简洁实现
+
+下面用深度学习框架自带算法实现一个通用的训练函数，我们将在本章中其它小节使用它。
+
+```python
+#@save
+def train_concise_ch11(tr_name, hyperparams, data_iter, num_epochs=2):
+    # 初始化模型
+    net = nn.Sequential()
+    net.add(nn.Dense(1))
+    net.initialize(init.Normal(sigma=0.01))
+    trainer = gluon.Trainer(net.collect_params(), tr_name, hyperparams)
+    loss = gluon.loss.L2Loss()
+    animator = d2l.Animator(xlabel='epoch', ylabel='loss',
+                            xlim=[0, num_epochs], ylim=[0.22, 0.35])
+    n, timer = 0, d2l.Timer()
+    for _ in range(num_epochs):
+        for X, y in data_iter:
+            with autograd.record():
+                l = loss(net(X), y)
+            l.backward()
+            trainer.step(X.shape[0])
+            n += X.shape[0]
+            if n % 200 == 0:
+                timer.stop()
+                animator.add(n/X.shape[0]/len(data_iter),
+                             (d2l.evaluate_loss(net, data_iter, loss),))
+                timer.start()
+    print(f'loss: {animator.Y[0][-1]:.3f}, {timer.avg():.3f} sec/epoch')
+```
+
+```python
+#@tab pytorch
+#@save
+def train_concise_ch11(trainer_fn, hyperparams, data_iter, num_epochs=4):
+    # 初始化模型
+    net = nn.Sequential(nn.Linear(5, 1))
+    def init_weights(m):
+        if type(m) == nn.Linear:
+            torch.nn.init.normal_(m.weight, std=0.01)
+    net.apply(init_weights)
+
+    optimizer = trainer_fn(net.parameters(), **hyperparams)
+    loss = nn.MSELoss(reduction='none')
+    animator = d2l.Animator(xlabel='epoch', ylabel='loss',
+                            xlim=[0, num_epochs], ylim=[0.22, 0.35])
+    n, timer = 0, d2l.Timer()
+    for _ in range(num_epochs):
+        for X, y in data_iter:
+            optimizer.zero_grad()
+            out = net(X)
+            y = y.reshape(out.shape)
+            l = loss(out, y)
+            l.mean().backward()
+            optimizer.step()
+            n += X.shape[0]
+            if n % 200 == 0:
+                timer.stop()
+                # MSELoss计算平方误差时不带系数1/2
+                animator.add(n/X.shape[0]/len(data_iter),
+                             (d2l.evaluate_loss(net, data_iter, loss) / 2,))
+                timer.start()
+    print(f'loss: {animator.Y[0][-1]:.3f}, {timer.avg():.3f} sec/epoch')
+```
+
+```python
+#@tab tensorflow
+#@save
+def train_concise_ch11(trainer_fn, hyperparams, data_iter, num_epochs=2):
+    # 初始化模型
+    net = tf.keras.Sequential()
+    net.add(tf.keras.layers.Dense(1,
+            kernel_initializer=tf.random_normal_initializer(stddev=0.01)))
+    optimizer = trainer_fn(**hyperparams)
+    loss = tf.keras.losses.MeanSquaredError()
+    animator = d2l.Animator(xlabel='epoch', ylabel='loss',
+                            xlim=[0, num_epochs], ylim=[0.22, 0.35])
+    n, timer = 0, d2l.Timer()
+    for _ in range(num_epochs):
+        for X, y in data_iter:
+            with tf.GradientTape() as g:
+                out = net(X)
+                l = loss(y, out)
+                params = net.trainable_variables
+                grads = g.gradient(l, params)
+            optimizer.apply_gradients(zip(grads, params))
+            n += X.shape[0]
+            if n % 200 == 0:
+                timer.stop()
+                p = n/X.shape[0]
+                q = p/tf.data.experimental.cardinality(data_iter).numpy()
+                # MeanSquaredError计算平方误差时不带系数1/2
+                r = (d2l.evaluate_loss(net, data_iter, loss) / 2,)
+                animator.add(q, r)
+                timer.start()
+    print(f'loss: {animator.Y[0][-1]:.3f}, {timer.avg():.3f} sec/epoch')
+```
+
+```python
+#@tab paddle
+#@save
+def train_concise_ch11(trainer_fn, hyperparams, data_iter, num_epochs=4):
+    # 初始化模型
+    net = nn.Sequential(nn.Linear(5, 1))
+    def init_weights(m):
+        if type(m) == nn.Linear:
+            paddle.nn.initializer.Normal(m.weight, std=0.01)
+
+    net.apply(init_weights)
+
+    optimizer = trainer_fn(parameters=net.parameters(), **hyperparams)
+    loss = nn.MSELoss(reduction='none')
+    animator = d2l.Animator(xlabel='epoch', ylabel='loss',
+                            xlim=[0, num_epochs], ylim=[0.22, 0.35])
+    n, timer = 0, d2l.Timer()
+    for _ in range(num_epochs):
+        for X, y in data_iter:
+            optimizer.clear_grad()
+            out = net(X)
+            y = y.reshape(out.shape)
+            l = loss(out, y)
+            l.mean().backward()
+            optimizer.step()
+            n += X.shape[0]
+            if n % 200 == 0:
+                timer.stop()
+                # MSELoss计算平方误差时不带系数1/2
+                animator.add(n/X.shape[0]/len(data_iter),
+                             (d2l.evaluate_loss(net, data_iter, loss) / 2,))
+                timer.start()
+    print(f'loss: {animator.Y[0][-1]:.3f}, {timer.avg():.3f} sec/epoch')
+```
+
+下面使用这个训练函数，复现之前的实验。
+
+```python
+data_iter, _ = get_data_ch11(10)
+train_concise_ch11('sgd', {'learning_rate': 0.05}, data_iter)
+```
+
+```python
+#@tab pytorch
+data_iter, _ = get_data_ch11(10)
+trainer = torch.optim.SGD
+train_concise_ch11(trainer, {'lr': 0.01}, data_iter)
+```
+
+```python
+#@tab tensorflow
+data_iter, _ = get_data_ch11(10)
+trainer = tf.keras.optimizers.SGD
+train_concise_ch11(trainer, {'learning_rate': 0.05}, data_iter)
+```
+
+```python
+#@tab paddle
+data_iter, _ = get_data_ch11(10)
+trainer = paddle.optimizer.SGD
+train_concise_ch11(trainer, {'learning_rate': 0.01}, data_iter)
+```
+
+### 小结
+
+* 由于减少了深度学习框架的额外开销，使用更好的内存定位以及CPU和GPU上的缓存，向量化使代码更加高效。
+* 随机梯度下降的“统计效率”与大批量一次处理数据的“计算效率”之间存在权衡。小批量随机梯度下降提供了两全其美的答案：计算和统计效率。
+* 在小批量随机梯度下降中，我们处理通过训练数据的随机排列获得的批量数据（即每个观测值只处理一次，但按随机顺序）。
+* 在训练期间降低学习率有助于训练。
+* 一般来说，小批量随机梯度下降比随机梯度下降和梯度下降的速度快，收敛风险较小。
+
+### 练习
+
+1. 修改批量大小和学习率，并观察目标函数值的下降率以及每个迭代轮数消耗的时间。
+1. 将小批量随机梯度下降与实际从训练集中*取样替换*的变体进行比较。会看出什么？
+1. 一个邪恶的精灵在没通知你的情况下复制了你的数据集（即每个观测发生两次，数据集增加到原始大小的两倍，但没有人告诉你）。随机梯度下降、小批量随机梯度下降和梯度下降的表现将如何变化？
+
+**〔mxnet〕**
+[Discussions](https://discuss.d2l.ai/t/4324)
+
+**〔pytorch〕**
+[Discussions](https://discuss.d2l.ai/t/4325)
+
+**〔tensorflow〕**
+[Discussions](https://discuss.d2l.ai/t/4326)
+
+**〔paddle〕**
+[Discussions](https://discuss.d2l.ai/t/11850)
+
+<!-- course-full-migration:d2l:momentum -->
+## 动量法
+
+在 相关章节一节中，我们详述了如何执行随机梯度下降，即在只有嘈杂的梯度可用的情况下执行优化时会发生什么。
+对于嘈杂的梯度，我们在选择学习率需要格外谨慎。
+如果衰减速度太快，收敛就会停滞。
+相反，如果太宽松，我们可能无法收敛到最优解。
+
+### 基础
+
+本节将探讨更有效的优化算法，尤其是针对实验中常见的某些类型的优化问题。
+
+#### 泄漏平均值
+
+上一节中我们讨论了小批量随机梯度下降作为加速计算的手段。
+它也有很好的副作用，即平均梯度减小了方差。
+小批量随机梯度下降可以通过以下方式计算：
+
+$$\mathbf{g}_{t, t-1} = \partial_{\mathbf{w}} \frac{1}{|\mathcal{B}_t|} \sum_{i \in \mathcal{B}_t} f(\mathbf{x}_{i}, \mathbf{w}_{t-1}) = \frac{1}{|\mathcal{B}_t|} \sum_{i \in \mathcal{B}_t} \mathbf{h}_{i, t-1}.
+$$
+
+为了保持记法简单，在这里我们使用$\mathbf{h}_{i, t-1} = \partial_{\mathbf{w}} f(\mathbf{x}_i, \mathbf{w}_{t-1})$作为样本$i$的随机梯度下降，使用时间$t-1$时更新的权重$t-1$。
+如果我们能够从方差减少的影响中受益，甚至超过小批量上的梯度平均值，那很不错。
+完成这项任务的一种选择是用*泄漏平均值*（leaky average）取代梯度计算：
+
+$$\mathbf{v}_t = \beta \mathbf{v}_{t-1} + \mathbf{g}_{t, t-1}$$
+
+其中$\beta \in (0, 1)$。
+这有效地将瞬时梯度替换为多个“过去”梯度的平均值。
+$\mathbf{v}$被称为*动量*（momentum），
+它累加了过去的梯度。
+为了更详细地解释，让我们递归地将$\mathbf{v}_t$扩展到
+
+$$\begin{aligned}
+\mathbf{v}_t = \beta^2 \mathbf{v}_{t-2} + \beta \mathbf{g}_{t-1, t-2} + \mathbf{g}_{t, t-1}
+= \ldots, = \sum_{\tau = 0}^{t-1} \beta^{\tau} \mathbf{g}_{t-\tau, t-\tau-1}.
+\end{aligned}$$
+
+其中，较大的$\beta$相当于长期平均值，而较小的$\beta$相对于梯度法只是略有修正。
+新的梯度替换不再指向特定实例下降最陡的方向，而是指向过去梯度的加权平均值的方向。
+这使我们能够实现对单批量计算平均值的大部分好处，而不产生实际计算其梯度的代价。
+
+上述推理构成了"加速"梯度方法的基础，例如具有动量的梯度。
+在优化问题条件不佳的情况下（例如，有些方向的进展比其他方向慢得多，类似狭窄的峡谷），"加速"梯度还额外享受更有效的好处。
+此外，它们允许我们对随后的梯度计算平均值，以获得更稳定的下降方向。
+诚然，即使是对于无噪声凸问题，加速度这方面也是动量如此起效的关键原因之一。
+
+正如人们所期望的，由于其功效，动量是深度学习及其后优化中一个深入研究的主题。
+例如，请参阅[文章](https://distill.pub/2017/momentum/）（作者是 Goh（2017）)，观看深入分析和互动动画。
+动量是由 Polyak（1964）提出的。
+ Nesterov（2018）在凸优化的背景下进行了详细的理论讨论。
+长期以来，深度学习的动量一直被认为是有益的。
+有关实例的详细信息，请参阅 Sutskever 等（2013）的讨论。
+
+#### 条件不佳的问题
+
+为了更好地了解动量法的几何属性，我们复习一下梯度下降，尽管它的目标函数明显不那么令人愉快。
+回想我们在 相关章节中使用了$f(\mathbf{x}) = x_1^2 + 2 x_2^2$，即中度扭曲的椭球目标。
+我们通过向$x_1$方向伸展它来进一步扭曲这个函数
+
+$$f(\mathbf{x}) = 0.1 x_1^2 + 2 x_2^2.$$
+
+与之前一样，$f$在$(0, 0)$有最小值，
+该函数在$x_1$的方向上*非常*平坦。
+让我们看看在这个新函数上执行梯度下降时会发生什么。
+
+```python
+%matplotlib inline
+from d2l import mxnet as d2l
+from mxnet import np, npx
+npx.set_np()
+
+eta = 0.4
+def f_2d(x1, x2):
+    return 0.1 * x1 ** 2 + 2 * x2 ** 2
+def gd_2d(x1, x2, s1, s2):
+    return (x1 - eta * 0.2 * x1, x2 - eta * 4 * x2, 0, 0)
+
+d2l.show_trace_2d(f_2d, d2l.train_2d(gd_2d))
+```
+
+```python
+#@tab pytorch
+%matplotlib inline
+from d2l import torch as d2l
+import torch
+
+eta = 0.4
+def f_2d(x1, x2):
+    return 0.1 * x1 ** 2 + 2 * x2 ** 2
+def gd_2d(x1, x2, s1, s2):
+    return (x1 - eta * 0.2 * x1, x2 - eta * 4 * x2, 0, 0)
+
+d2l.show_trace_2d(f_2d, d2l.train_2d(gd_2d))
+```
+
+```python
+#@tab tensorflow
+%matplotlib inline
+from d2l import tensorflow as d2l
+import tensorflow as tf
+
+eta = 0.4
+def f_2d(x1, x2):
+    return 0.1 * x1 ** 2 + 2 * x2 ** 2
+def gd_2d(x1, x2, s1, s2):
+    return (x1 - eta * 0.2 * x1, x2 - eta * 4 * x2, 0, 0)
+
+d2l.show_trace_2d(f_2d, d2l.train_2d(gd_2d))
+```
+
+```python
+#@tab paddle
+%matplotlib inline
+from d2l import paddle as d2l
+import warnings
+warnings.filterwarnings("ignore")
+import paddle
+
+eta = 0.4
+def f_2d(x1, x2):
+    return 0.1 * x1 ** 2 + 2 * x2 ** 2
+def gd_2d(x1, x2, s1, s2):
+    return (x1 - eta * 0.2 * x1, x2 - eta * 4 * x2, 0, 0)
+
+d2l.show_trace_2d(f_2d, d2l.train_2d(gd_2d))
+```
+
+从构造来看，$x_2$方向的梯度比水平$x_1$方向的梯度大得多，变化也快得多。
+因此，我们陷入两难：如果选择较小的学习率，我们会确保解不会在$x_2$方向发散，但要承受在$x_1$方向的缓慢收敛。相反，如果学习率较高，我们在$x_1$方向上进展很快，但在$x_2$方向将会发散。
+下面的例子说明了即使学习率从$0.4$略微提高到$0.6$，也会发生变化。
+$x_1$方向上的收敛有所改善，但整体来看解的质量更差了。
+
+```python
+#@tab all
+eta = 0.6
+d2l.show_trace_2d(f_2d, d2l.train_2d(gd_2d))
+```
+
+#### 动量法
+
+*动量法*（momentum）使我们能够解决上面描述的梯度下降问题。
+观察上面的优化轨迹，我们可能会直觉到计算过去的平均梯度效果会很好。
+毕竟，在$x_1$方向上，这将聚合非常对齐的梯度，从而增加我们在每一步中覆盖的距离。
+相反，在梯度振荡的$x_2$方向，由于相互抵消了对方的振荡，聚合梯度将减小步长大小。
+使用$\mathbf{v}_t$而不是梯度$\mathbf{g}_t$可以生成以下更新等式：
+
+$$
+\begin{aligned}
+\mathbf{v}_t &\leftarrow \beta \mathbf{v}_{t-1} + \mathbf{g}_{t, t-1}, \\
+\mathbf{x}_t &\leftarrow \mathbf{x}_{t-1} - \eta_t \mathbf{v}_t.
+\end{aligned}
+$$
+
+请注意，对于$\beta = 0$，我们恢复常规的梯度下降。
+在深入研究它的数学属性之前，让我们快速看一下算法在实验中的表现如何。
+
+```python
+#@tab all
+def momentum_2d(x1, x2, v1, v2):
+    v1 = beta * v1 + 0.2 * x1
+    v2 = beta * v2 + 4 * x2
+    return x1 - eta * v1, x2 - eta * v2, v1, v2
+
+eta, beta = 0.6, 0.5
+d2l.show_trace_2d(f_2d, d2l.train_2d(momentum_2d))
+```
+
+正如所见，尽管学习率与我们以前使用的相同，动量法仍然很好地收敛了。
+让我们看看当降低动量参数时会发生什么。
+将其减半至$\beta = 0.25$会导致一条几乎没有收敛的轨迹。
+尽管如此，它比没有动量时解将会发散要好得多。
+
+```python
+#@tab all
+eta, beta = 0.6, 0.25
+d2l.show_trace_2d(f_2d, d2l.train_2d(momentum_2d))
+```
+
+请注意，我们可以将动量法与随机梯度下降，特别是小批量随机梯度下降结合起来。
+唯一的变化是，在这种情况下，我们将梯度$\mathbf{g}_{t, t-1}$替换为$\mathbf{g}_t$。
+为了方便起见，我们在时间$t=0$初始化$\mathbf{v}_0 = 0$。
+
+#### 有效样本权重
+
+回想一下$\mathbf{v}_t = \sum_{\tau = 0}^{t-1} \beta^{\tau} \mathbf{g}_{t-\tau, t-\tau-1}$。
+极限条件下，$\sum_{\tau=0}^\infty \beta^\tau = \frac{1}{1-\beta}$。
+换句话说，不同于在梯度下降或者随机梯度下降中取步长$\eta$，我们选取步长$\frac{\eta}{1-\beta}$，同时处理潜在表现可能会更好的下降方向。
+这是集两种好处于一身的做法。
+为了说明$\beta$的不同选择的权重效果如何，请参考下面的图表。
+
+```python
+#@tab all
+d2l.set_figsize()
+betas = [0.95, 0.9, 0.6, 0]
+for beta in betas:
+    x = d2l.numpy(d2l.arange(40))
+    d2l.plt.plot(x, beta ** x, label=f'beta = {beta:.2f}')
+d2l.plt.xlabel('time')
+d2l.plt.legend();
+```
+
+### 实际实验
+
+让我们来看看动量法在实验中是如何运作的。
+为此，我们需要一个更加可扩展的实现。
+
+#### 从零开始实现
+
+相比于小批量随机梯度下降，动量方法需要维护一组辅助变量，即速度。
+它与梯度以及优化问题的变量具有相同的形状。
+在下面的实现中，我们称这些变量为`states`。
+
+```python
+#@tab mxnet, pytorch
+def init_momentum_states(feature_dim):
+    v_w = d2l.zeros((feature_dim, 1))
+    v_b = d2l.zeros(1)
+    return (v_w, v_b)
+```
+
+```python
+#@tab tensorflow
+def init_momentum_states(features_dim):
+    v_w = tf.Variable(d2l.zeros((features_dim, 1)))
+    v_b = tf.Variable(d2l.zeros(1))
+    return (v_w, v_b)
+```
+
+```python
+#@tab paddle
+def init_momentum_states(feature_dim):
+    v_w = d2l.zeros((feature_dim, 1))
+    v_b = d2l.zeros([1])
+    return (v_w, v_b)
+```
+
+```python
+def sgd_momentum(params, states, hyperparams):
+    for p, v in zip(params, states):
+        v[:] = hyperparams['momentum'] * v + p.grad
+        p[:] -= hyperparams['lr'] * v
+```
+
+```python
+#@tab pytorch
+def sgd_momentum(params, states, hyperparams):
+    for p, v in zip(params, states):
+        with torch.no_grad():
+            v[:] = hyperparams['momentum'] * v + p.grad
+            p[:] -= hyperparams['lr'] * v
+        p.grad.data.zero_()
+```
+
+```python
+#@tab tensorflow
+def sgd_momentum(params, grads, states, hyperparams):
+    for p, v, g in zip(params, states, grads):
+            v[:].assign(hyperparams['momentum'] * v + g)
+            p[:].assign(p - hyperparams['lr'] * v)
+```
+
+```python
+#@tab paddle
+def sgd_momentum(params, states, hyperparams):
+    a = []
+    for p, v in zip(params, states):
+        with paddle.no_grad():
+            v[:] = hyperparams['momentum'] * v + p.grad
+            p[:] -= hyperparams['lr'] * v
+        p.grad.zero_()
+        a.append(p)
+    return a
+```
+
+让我们看看它在实验中是如何运作的。
+
+```python
+#@tab all
+def train_momentum(lr, momentum, num_epochs=2):
+    d2l.train_ch11(sgd_momentum, init_momentum_states(feature_dim),
+                   {'lr': lr, 'momentum': momentum}, data_iter,
+                   feature_dim, num_epochs)
+
+data_iter, feature_dim = d2l.get_data_ch11(batch_size=10)
+train_momentum(0.02, 0.5)
+```
+
+当我们将动量超参数`momentum`增加到0.9时，它相当于有效样本数量增加到$\frac{1}{1 - 0.9} = 10$。
+我们将学习率略微降至$0.01$，以确保可控。
+
+```python
+#@tab all
+train_momentum(0.01, 0.9)
+```
+
+降低学习率进一步解决了任何非平滑优化问题的困难，将其设置为$0.005$会产生良好的收敛性能。
+
+```python
+#@tab all
+train_momentum(0.005, 0.9)
+```
+
+#### 简洁实现
+
+由于深度学习框架中的优化求解器早已构建了动量法，设置匹配参数会产生非常类似的轨迹。
+
+```python
+d2l.train_concise_ch11('sgd', {'learning_rate': 0.005, 'momentum': 0.9},
+                       data_iter)
+```
+
+```python
+#@tab pytorch
+trainer = torch.optim.SGD
+d2l.train_concise_ch11(trainer, {'lr': 0.005, 'momentum': 0.9}, data_iter)
+```
+
+```python
+#@tab tensorflow
+trainer = tf.keras.optimizers.SGD
+d2l.train_concise_ch11(trainer, {'learning_rate': 0.005, 'momentum': 0.9},
+                       data_iter)
+```
+
+```python
+#@tab paddle
+trainer = paddle.optimizer.Momentum
+d2l.train_concise_ch11(trainer, {'learning_rate': 0.005, 'momentum': 0.9}, data_iter)
+```
+
+### 理论分析
+
+$f(x) = 0.1 x_1^2 + 2 x_2^2$的2D示例似乎相当牵强。
+下面我们将看到，它在实际生活中非常具有代表性，至少最小化凸二次目标函数的情况下是如此。
+
+#### 二次凸函数
+
+考虑这个函数
+
+$$h(\mathbf{x}) = \frac{1}{2} \mathbf{x}^\top \mathbf{Q} \mathbf{x} + \mathbf{x}^\top \mathbf{c} + b.$$
+
+这是一个普通的二次函数。
+对于正定矩阵$\mathbf{Q} \succ 0$，即对于具有正特征值的矩阵，有最小化器为$\mathbf{x}^* = -\mathbf{Q}^{-1} \mathbf{c}$，最小值为$b - \frac{1}{2} \mathbf{c}^\top \mathbf{Q}^{-1} \mathbf{c}$。
+因此我们可以将$h$重写为
+
+$$h(\mathbf{x}) = \frac{1}{2} (\mathbf{x} - \mathbf{Q}^{-1} \mathbf{c})^\top \mathbf{Q} (\mathbf{x} - \mathbf{Q}^{-1} \mathbf{c}) + b - \frac{1}{2} \mathbf{c}^\top \mathbf{Q}^{-1} \mathbf{c}.$$
+
+梯度由$\partial_{\mathbf{x}} f(\mathbf{x}) = \mathbf{Q} (\mathbf{x} - \mathbf{Q}^{-1} \mathbf{c})$给出。
+也就是说，它是由$\mathbf{x}$和最小化器之间的距离乘以$\mathbf{Q}$所得出的。
+因此，动量法还是$\mathbf{Q} (\mathbf{x}_t - \mathbf{Q}^{-1} \mathbf{c})$的线性组合。
+
+由于$\mathbf{Q}$是正定的，因此可以通过$\mathbf{Q} = \mathbf{O}^\top \boldsymbol{\Lambda} \mathbf{O}$分解为正交（旋转）矩阵$\mathbf{O}$和正特征值的对角矩阵$\boldsymbol{\Lambda}$。
+这使我们能够将变量从$\mathbf{x}$更改为$\mathbf{z} := \mathbf{O} (\mathbf{x} - \mathbf{Q}^{-1} \mathbf{c})$，以获得一个非常简化的表达式：
+
+$$h(\mathbf{z}) = \frac{1}{2} \mathbf{z}^\top \boldsymbol{\Lambda} \mathbf{z} + b'.$$
+
+这里$b' = b - \frac{1}{2} \mathbf{c}^\top \mathbf{Q}^{-1} \mathbf{c}$。
+由于$\mathbf{O}$只是一个正交矩阵，因此不会真正意义上扰动梯度。
+以$\mathbf{z}$表示的梯度下降变成
+
+$$\mathbf{z}_t = \mathbf{z}_{t-1} - \boldsymbol{\Lambda} \mathbf{z}_{t-1} = (\mathbf{I} - \boldsymbol{\Lambda}) \mathbf{z}_{t-1}.$$
+
+这个表达式中的重要事实是梯度下降在不同的特征空间之间不会混合。
+也就是说，如果用$\mathbf{Q}$的特征系统来表示，优化问题是以逐坐标顺序的方式进行的。
+这在动量法中也适用。
+
+$$\begin{aligned}
+\mathbf{v}_t & = \beta \mathbf{v}_{t-1} + \boldsymbol{\Lambda} \mathbf{z}_{t-1} \\
+\mathbf{z}_t & = \mathbf{z}_{t-1} - \eta \left(\beta \mathbf{v}_{t-1} + \boldsymbol{\Lambda} \mathbf{z}_{t-1}\right) \\
+    & = (\mathbf{I} - \eta \boldsymbol{\Lambda}) \mathbf{z}_{t-1} - \eta \beta \mathbf{v}_{t-1}.
+\end{aligned}$$
+
+在这样做的过程中，我们只是证明了以下定理：带有和带有不凸二次函数动量的梯度下降，可以分解为朝二次矩阵特征向量方向坐标顺序的优化。
+
+#### 标量函数
+
+鉴于上述结果，让我们看看当我们最小化函数$f(x) = \frac{\lambda}{2} x^2$时会发生什么。
+对于梯度下降我们有
+
+$$x_{t+1} = x_t - \eta \lambda x_t = (1 - \eta \lambda) x_t.$$
+
+每$|1 - \eta \lambda| < 1$时，这种优化以指数速度收敛，因为在$t$步之后我们可以得到$x_t = (1 - \eta \lambda)^t x_0$。
+这显示了在我们将学习率$\eta$提高到$\eta \lambda = 1$之前，收敛率最初是如何提高的。
+超过该数值之后，梯度开始发散，对于$\eta \lambda > 2$而言，优化问题将会发散。
+
+```python
+#@tab all
+lambdas = [0.1, 1, 10, 19]
+eta = 0.1
+d2l.set_figsize((6, 4))
+for lam in lambdas:
+    t = d2l.numpy(d2l.arange(20))
+    d2l.plt.plot(t, (1 - eta * lam) ** t, label=f'lambda = {lam:.2f}')
+d2l.plt.xlabel('time')
+d2l.plt.legend();
+```
+
+为了分析动量的收敛情况，我们首先用两个标量重写更新方程：一个用于$x$，另一个用于动量$v$。这产生了：
+
+$$
+\begin{bmatrix} v_{t+1} \\ x_{t+1} \end{bmatrix} =
+\begin{bmatrix} \beta & \lambda \\ -\eta \beta & (1 - \eta \lambda) \end{bmatrix}
+\begin{bmatrix} v_{t} \\ x_{t} \end{bmatrix} = \mathbf{R}(\beta, \eta, \lambda) \begin{bmatrix} v_{t} \\ x_{t} \end{bmatrix}.
+$$
+
+我们用$\mathbf{R}$来表示$2 \times 2$管理的收敛表现。
+在$t$步之后，最初的值$[v_0, x_0]$变为$\mathbf{R}(\beta, \eta, \lambda)^t [v_0, x_0]$。
+因此，收敛速度是由$\mathbf{R}$的特征值决定的。
+请参阅[文章](https://distill.pub/2017/momentum/) Goh（2017）了解精彩动画。
+请参阅 Flammarion 等（2015）了解详细分析。
+简而言之，当$0 < \eta \lambda < 2 + 2 \beta$时动量收敛。
+与梯度下降的$0 < \eta \lambda < 2$相比，这是更大范围的可行参数。
+另外，一般而言较大值的$\beta$是可取的。
+
+### 小结
+
+* 动量法用过去梯度的平均值来替换梯度，这大大加快了收敛速度。
+* 对于无噪声梯度下降和嘈杂随机梯度下降，动量法都是可取的。
+* 动量法可以防止在随机梯度下降的优化过程停滞的问题。
+* 由于对过去的数据进行了指数降权，有效梯度数为$\frac{1}{1-\beta}$。
+* 在凸二次问题中，可以对动量法进行明确而详细的分析。
+* 动量法的实现非常简单，但它需要我们存储额外的状态向量（动量$\mathbf{v}$）。
+
+### 练习
+
+1. 使用动量超参数和学习率的其他组合，观察和分析不同的实验结果。
+1. 试试梯度下降和动量法来解决一个二次问题，其中有多个特征值，即$f(x) = \frac{1}{2} \sum_i \lambda_i x_i^2$，例如$\lambda_i = 2^{-i}$。绘制出$x$的值在初始化$x_i = 1$时如何下降。
+1. 推导$h(\mathbf{x}) = \frac{1}{2} \mathbf{x}^\top \mathbf{Q} \mathbf{x} + \mathbf{x}^\top \mathbf{c} + b$的最小值和最小化器。
+1. 当我们执行带动量法的随机梯度下降时会有什么变化？当我们使用带动量法的小批量随机梯度下降时会发生什么？试验参数如何？
+
+**〔mxnet〕**
+[Discussions](https://discuss.d2l.ai/t/4327)
+
+**〔pytorch〕**
+[Discussions](https://discuss.d2l.ai/t/4328)
+
+**〔tensorflow〕**
+[Discussions](https://discuss.d2l.ai/t/4329)
+
+**〔paddle〕**
+[Discussions](https://discuss.d2l.ai/t/11851)
+
+<!-- course-full-migration:d2l:adagrad -->
+## AdaGrad算法
+
+我们从有关特征学习中并不常见的问题入手。
+
+### 稀疏特征和学习率
+
+假设我们正在训练一个语言模型。
+为了获得良好的准确性，我们大多希望在训练的过程中降低学习率，速度通常为$\mathcal{O}(t^{-\frac{1}{2}})$或更低。
+现在讨论关于稀疏特征（即只在偶尔出现的特征）的模型训练，这对自然语言来说很常见。
+例如，我们看到“预先条件”这个词比“学习”这个词的可能性要小得多。
+但是，它在计算广告学和个性化协同过滤等其他领域也很常见。
+
+只有在这些不常见的特征出现时，与其相关的参数才会得到有意义的更新。
+鉴于学习率下降，我们可能最终会面临这样的情况：常见特征的参数相当迅速地收敛到最佳值，而对于不常见的特征，我们仍缺乏足够的观测以确定其最佳值。
+换句话说，学习率要么对于常见特征而言降低太慢，要么对于不常见特征而言降低太快。
+
+解决此问题的一个方法是记录我们看到特定特征的次数，然后将其用作调整学习率。
+即我们可以使用大小为$\eta_i = \frac{\eta_0}{\sqrt{s(i, t) + c}}$的学习率，而不是$\eta = \frac{\eta_0}{\sqrt{t + c}}$。
+在这里$s(i, t)$计下了我们截至$t$时观察到功能$i$的次数。
+这其实很容易实施且不产生额外损耗。
+
+AdaGrad算法 Duchi 等（2011）通过将粗略的计数器$s(i, t)$替换为先前观察所得梯度的平方之和来解决这个问题。
+它使用$s(i, t+1) = s(i, t) + \left(\partial_i f(\mathbf{x})\right)^2$来调整学习率。
+这有两个好处：首先，我们不再需要决定梯度何时算足够大。
+其次，它会随梯度的大小自动变化。通常对应于较大梯度的坐标会显著缩小，而其他梯度较小的坐标则会得到更平滑的处理。
+在实际应用中，它促成了计算广告学及其相关问题中非常有效的优化程序。
+但是，它遮盖了AdaGrad固有的一些额外优势，这些优势在预处理环境中很容易被理解。
+
+### 预处理
+
+凸优化问题有助于分析算法的特点。
+毕竟对大多数非凸问题来说，获得有意义的理论保证很难，但是直觉和洞察往往会延续。
+让我们来看看最小化$f(\mathbf{x}) = \frac{1}{2} \mathbf{x}^\top \mathbf{Q} \mathbf{x} + \mathbf{c}^\top \mathbf{x} + b$这一问题。
+
+正如在 相关章节中那样，我们可以根据其特征分解$\mathbf{Q} = \mathbf{U}^\top \boldsymbol{\Lambda} \mathbf{U}$重写这个问题，来得到一个简化得多的问题，使每个坐标都可以单独解出：
+
+$$f(\mathbf{x}) = \bar{f}(\bar{\mathbf{x}}) = \frac{1}{2} \bar{\mathbf{x}}^\top \boldsymbol{\Lambda} \bar{\mathbf{x}} + \bar{\mathbf{c}}^\top \bar{\mathbf{x}} + b.$$
+
+在这里我们使用了$\mathbf{x} = \mathbf{U} \mathbf{x}$，且因此$\mathbf{c} = \mathbf{U} \mathbf{c}$。
+修改后优化器为$\bar{\mathbf{x}} = -\boldsymbol{\Lambda}^{-1} \bar{\mathbf{c}}$且最小值为$-\frac{1}{2} \bar{\mathbf{c}}^\top \boldsymbol{\Lambda}^{-1} \bar{\mathbf{c}} + b$。
+这样更容易计算，因为$\boldsymbol{\Lambda}$是一个包含$\mathbf{Q}$特征值的对角矩阵。
+
+如果稍微扰动$\mathbf{c}$，我们会期望在$f$的最小化器中只产生微小的变化。
+遗憾的是，情况并非如此。
+虽然$\mathbf{c}$的微小变化导致了$\bar{\mathbf{c}}$同样的微小变化，但$f$的（以及$\bar{f}$的）最小化器并非如此。
+每当特征值$\boldsymbol{\Lambda}_i$很大时，我们只会看到$\bar{x}_i$和$\bar{f}$的最小值发声微小变化。
+相反，对小的$\boldsymbol{\Lambda}_i$来说，$\bar{x}_i$的变化可能是剧烈的。
+最大和最小的特征值之比称为优化问题的*条件数*（condition number）。
+
+$$\kappa = \frac{\boldsymbol{\Lambda}_1}{\boldsymbol{\Lambda}_d}.$$
+
+如果条件编号$\kappa$很大，准确解决优化问题就会很难。
+我们需要确保在获取大量动态的特征值范围时足够谨慎：难道我们不能简单地通过扭曲空间来“修复”这个问题，从而使所有特征值都是$1$？
+理论上这很容易：我们只需要$\mathbf{Q}$的特征值和特征向量即可将问题从$\mathbf{x}$整理到$\mathbf{z} := \boldsymbol{\Lambda}^{\frac{1}{2}} \mathbf{U} \mathbf{x}$中的一个。
+在新的坐标系中，$\mathbf{x}^\top \mathbf{Q} \mathbf{x}$可以被简化为$\|\mathbf{z}\|^2$。
+可惜，这是一个相当不切实际的想法。
+一般而言，计算特征值和特征向量要比解决实际问题“贵”得多。
+
+虽然准确计算特征值可能会很昂贵，但即便只是大致猜测并计算它们，也可能已经比不做任何事情好得多。
+特别是，我们可以使用$\mathbf{Q}$的对角线条目并相应地重新缩放它。
+这比计算特征值开销小的多。
+
+$$\tilde{\mathbf{Q}} = \mathrm{diag}^{-\frac{1}{2}}(\mathbf{Q}) \mathbf{Q} \mathrm{diag}^{-\frac{1}{2}}(\mathbf{Q}).$$
+
+在这种情况下，我们得到了$\tilde{\mathbf{Q}}_{ij} = \mathbf{Q}_{ij} / \sqrt{\mathbf{Q}_{ii} \mathbf{Q}_{jj}}$，特别注意对于所有$i$，$\tilde{\mathbf{Q}}_{ii} = 1$。
+在大多数情况下，这大大简化了条件数。
+例如我们之前讨论的案例，它将完全消除眼下的问题，因为问题是轴对齐的。
+
+遗憾的是，我们还面临另一个问题：在深度学习中，我们通常情况甚至无法计算目标函数的二阶导数：对于$\mathbf{x} \in \mathbb{R}^d$，即使只在小批量上，二阶导数可能也需要$\mathcal{O}(d^2)$空间来计算，导致几乎不可行。
+AdaGrad算法巧妙的思路是，使用一个代理来表示黑塞矩阵（Hessian）的对角线，既相对易于计算又高效。
+
+为了了解它是如何生效的，让我们来看看$\bar{f}(\bar{\mathbf{x}})$。
+我们有
+
+$$\partial_{\bar{\mathbf{x}}} \bar{f}(\bar{\mathbf{x}}) = \boldsymbol{\Lambda} \bar{\mathbf{x}} + \bar{\mathbf{c}} = \boldsymbol{\Lambda} \left(\bar{\mathbf{x}} - \bar{\mathbf{x}}_0\right),$$
+
+其中$\bar{\mathbf{x}}_0$是$\bar{f}$的优化器。
+因此，梯度的大小取决于$\boldsymbol{\Lambda}$和与最佳值的差值。
+如果$\bar{\mathbf{x}} - \bar{\mathbf{x}}_0$没有改变，那这就是我们所求的。
+毕竟在这种情况下，梯度$\partial_{\bar{\mathbf{x}}} \bar{f}(\bar{\mathbf{x}})$的大小就足够了。
+由于AdaGrad算法是一种随机梯度下降算法，所以即使是在最佳值中，我们也会看到具有非零方差的梯度。
+因此，我们可以放心地使用梯度的方差作为黑塞矩阵比例的廉价替代。
+详尽的分析（要花几页解释）超出了本节的范围，请读者参考 Duchi 等（2011）。
+
+### 算法
+
+让我们接着上面正式开始讨论。
+我们使用变量$\mathbf{s}_t$来累加过去的梯度方差，如下所示：
+
+$$\begin{aligned}
+    \mathbf{g}_t & = \partial_{\mathbf{w}} l(y_t, f(\mathbf{x}_t, \mathbf{w})), \\
+    \mathbf{s}_t & = \mathbf{s}_{t-1} + \mathbf{g}_t^2, \\
+    \mathbf{w}_t & = \mathbf{w}_{t-1} - \frac{\eta}{\sqrt{\mathbf{s}_t + \epsilon}} \cdot \mathbf{g}_t.
+\end{aligned}$$
+
+在这里，操作是按照坐标顺序应用。
+也就是说，$\mathbf{v}^2$有条目$v_i^2$。
+同样，$\frac{1}{\sqrt{v}}$有条目$\frac{1}{\sqrt{v_i}}$，
+并且$\mathbf{u} \cdot \mathbf{v}$有条目$u_i v_i$。
+与之前一样，$\eta$是学习率，$\epsilon$是一个为维持数值稳定性而添加的常数，用来确保我们不会除以$0$。
+最后，我们初始化$\mathbf{s}_0 = \mathbf{0}$。
+
+就像在动量法中我们需要跟踪一个辅助变量一样，在AdaGrad算法中，我们允许每个坐标有单独的学习率。
+与SGD算法相比，这并没有明显增加AdaGrad的计算代价，因为主要计算用在$l(y_t, f(\mathbf{x}_t, \mathbf{w}))$及其导数。
+
+请注意，在$\mathbf{s}_t$中累加平方梯度意味着$\mathbf{s}_t$基本上以线性速率增长（由于梯度从最初开始衰减，实际上比线性慢一些）。
+这产生了一个学习率$\mathcal{O}(t^{-\frac{1}{2}})$，但是在单个坐标的层面上进行了调整。
+对于凸问题，这完全足够了。
+然而，在深度学习中，我们可能希望更慢地降低学习率。
+这引出了许多AdaGrad算法的变体，我们将在后续章节中讨论它们。
+眼下让我们先看看它在二次凸问题中的表现如何。
+我们仍然以同一函数为例：
+
+$$f(\mathbf{x}) = 0.1 x_1^2 + 2 x_2^2.$$
+
+我们将使用与之前相同的学习率来实现AdaGrad算法，即$\eta = 0.4$。
+可以看到，自变量的迭代轨迹较平滑。
+但由于$\boldsymbol{s}_t$的累加效果使学习率不断衰减，自变量在迭代后期的移动幅度较小。
+
+```python
+%matplotlib inline
+from d2l import mxnet as d2l
+import math
+from mxnet import np, npx
+npx.set_np()
+```
+
+```python
+#@tab pytorch
+%matplotlib inline
+from d2l import torch as d2l
+import math
+import torch
+```
+
+```python
+#@tab tensorflow
+%matplotlib inline
+from d2l import tensorflow as d2l
+import math
+import tensorflow as tf
+```
+
+```python
+#@tab paddle
+%matplotlib inline
+from d2l import paddle as d2l
+import warnings
+warnings.filterwarnings("ignore")
+import math
+import paddle
+```
+
+```python
+#@tab all
+def adagrad_2d(x1, x2, s1, s2):
+    eps = 1e-6
+    g1, g2 = 0.2 * x1, 4 * x2
+    s1 += g1 ** 2
+    s2 += g2 ** 2
+    x1 -= eta / math.sqrt(s1 + eps) * g1
+    x2 -= eta / math.sqrt(s2 + eps) * g2
+    return x1, x2, s1, s2
+
+def f_2d(x1, x2):
+    return 0.1 * x1 ** 2 + 2 * x2 ** 2
+
+eta = 0.4
+d2l.show_trace_2d(f_2d, d2l.train_2d(adagrad_2d))
+```
+
+我们将学习率提高到$2$，可以看到更好的表现。
+这已经表明，即使在无噪声的情况下，学习率的降低可能相当剧烈，我们需要确保参数能够适当地收敛。
+
+```python
+#@tab all
+eta = 2
+d2l.show_trace_2d(f_2d, d2l.train_2d(adagrad_2d))
+```
+
+### 从零开始实现
+
+同动量法一样，AdaGrad算法需要对每个自变量维护同它一样形状的状态变量。
+
+```python
+def init_adagrad_states(feature_dim):
+    s_w = d2l.zeros((feature_dim, 1))
+    s_b = d2l.zeros(1)
+    return (s_w, s_b)
+
+def adagrad(params, states, hyperparams):
+    eps = 1e-6
+    for p, s in zip(params, states):
+        s[:] += np.square(p.grad)
+        p[:] -= hyperparams['lr'] * p.grad / np.sqrt(s + eps)
+```
+
+```python
+#@tab pytorch
+def init_adagrad_states(feature_dim):
+    s_w = d2l.zeros((feature_dim, 1))
+    s_b = d2l.zeros(1)
+    return (s_w, s_b)
+
+def adagrad(params, states, hyperparams):
+    eps = 1e-6
+    for p, s in zip(params, states):
+        with torch.no_grad():
+            s[:] += torch.square(p.grad)
+            p[:] -= hyperparams['lr'] * p.grad / torch.sqrt(s + eps)
+        p.grad.data.zero_()
+```
+
+```python
+#@tab tensorflow
+def init_adagrad_states(feature_dim):
+    s_w = tf.Variable(d2l.zeros((feature_dim, 1)))
+    s_b = tf.Variable(d2l.zeros(1))
+    return (s_w, s_b)
+
+def adagrad(params, grads, states, hyperparams):
+    eps = 1e-6
+    for p, s, g in zip(params, states, grads):
+        s[:].assign(s + tf.math.square(g))
+        p[:].assign(p - hyperparams['lr'] * g / tf.math.sqrt(s + eps))
+```
+
+```python
+#@tab paddle
+def init_adagrad_states(feature_dim):
+    s_w = d2l.zeros((feature_dim, 1))
+    s_b = d2l.zeros(shape=(1, ))
+    return (s_w, s_b)
+
+def adagrad(params, states, hyperparams):
+    a = []
+    eps = 1e-6
+    for p, s in zip(params, states):
+        with paddle.no_grad():
+            s[:] += paddle.square(p.grad)
+            p[:] -= hyperparams['lr'] * p.grad / paddle.sqrt(s + eps)
+        p.grad.zero_()
+        a.append(p)
+    return a
+```
+
+与 相关章节一节中的实验相比，这里使用更大的学习率来训练模型。
+
+```python
+#@tab all
+data_iter, feature_dim = d2l.get_data_ch11(batch_size=10)
+d2l.train_ch11(adagrad, init_adagrad_states(feature_dim),
+               {'lr': 0.1}, data_iter, feature_dim);
+```
+
+### 简洁实现
+
+我们可直接使用深度学习框架中提供的AdaGrad算法来训练模型。
+
+```python
+d2l.train_concise_ch11('adagrad', {'learning_rate': 0.1}, data_iter)
+```
+
+```python
+#@tab pytorch
+trainer = torch.optim.Adagrad
+d2l.train_concise_ch11(trainer, {'lr': 0.1}, data_iter)
+```
+
+```python
+#@tab tensorflow
+trainer = tf.keras.optimizers.Adagrad
+d2l.train_concise_ch11(trainer, {'learning_rate' : 0.1}, data_iter)
+```
+
+```python
+#@tab paddle
+trainer = paddle.optimizer.Adagrad
+d2l.train_concise_ch11(trainer, {'learning_rate': 0.1}, data_iter)
+```
+
+### 小结
+
+* AdaGrad算法会在单个坐标层面动态降低学习率。
+* AdaGrad算法利用梯度的大小作为调整进度速率的手段：用较小的学习率来补偿带有较大梯度的坐标。
+* 在深度学习问题中，由于内存和计算限制，计算准确的二阶导数通常是不可行的。梯度可以作为一个有效的代理。
+* 如果优化问题的结构相当不均匀，AdaGrad算法可以帮助缓解扭曲。
+* AdaGrad算法对于稀疏特征特别有效，在此情况下由于不常出现的问题，学习率需要更慢地降低。
+* 在深度学习问题上，AdaGrad算法有时在降低学习率方面可能过于剧烈。我们将在 相关章节一节讨论缓解这种情况的策略。
+
+### 练习
+
+1. 证明对于正交矩阵$\mathbf{U}$和向量$\mathbf{c}$，以下等式成立：$\|\mathbf{c} - \mathbf{\delta}\|_2 = \|\mathbf{U} \mathbf{c} - \mathbf{U} \mathbf{\delta}\|_2$。为什么这意味着在变量的正交变化之后，扰动的程度不会改变？
+1. 尝试对函数$f(\mathbf{x}) = 0.1 x_1^2 + 2 x_2^2$、以及它旋转45度后的函数即$f(\mathbf{x}) = 0.1 (x_1 + x_2)^2 + 2 (x_1 - x_2)^2$使用AdaGrad算法。它的表现会不同吗？
+1. 证明[格什戈林圆盘定理](https://en.wikipedia.org/wiki/Gershgorin_circle_theorem)，其中提到，矩阵$\mathbf{M}$的特征值$\lambda_i$在至少一个$j$的选项中满足$|\lambda_i - \mathbf{M}_{jj}| \leq \sum_{k \neq j} |\mathbf{M}_{jk}|$的要求。
+1. 关于对角线预处理矩阵$\mathrm{diag}^{-\frac{1}{2}}(\mathbf{M}) \mathbf{M} \mathrm{diag}^{-\frac{1}{2}}(\mathbf{M})$的特征值，格什戈林的定理告诉了我们什么？
+1. 尝试对适当的深度网络使用AdaGrad算法，例如，相关章节中应用于Fashion-MNIST的深度网络。
+1. 要如何修改AdaGrad算法，才能使其在学习率方面的衰减不那么激进？
+
+**〔mxnet〕**
+[Discussions](https://discuss.d2l.ai/t/4318)
+
+**〔pytorch〕**
+[Discussions](https://discuss.d2l.ai/t/4319)
+
+**〔tensorflow〕**
+[Discussions](https://discuss.d2l.ai/t/4320)
+
+**〔paddle〕**
+[Discussions](https://discuss.d2l.ai/t/11852)
+
+<!-- course-full-migration:d2l:rmsprop -->
+## RMSProp算法
+
+相关章节中的关键问题之一，是学习率按预定时间表$\mathcal{O}(t^{-\frac{1}{2}})$显著降低。
+虽然这通常适用于凸问题，但对于深度学习中遇到的非凸问题，可能并不理想。
+但是，作为一个预处理器，Adagrad算法按坐标顺序的适应性是非常可取的。
+
+ Tieleman 等（2012）建议以RMSProp算法作为将速率调度与坐标自适应学习率分离的简单修复方法。
+问题在于，Adagrad算法将梯度$\mathbf{g}_t$的平方累加成状态矢量$\mathbf{s}_t = \mathbf{s}_{t-1} + \mathbf{g}_t^2$。
+因此，由于缺乏规范化，没有约束力，$\mathbf{s}_t$持续增长，几乎上是在算法收敛时呈线性递增。
+
+解决此问题的一种方法是使用$\mathbf{s}_t / t$。
+对$\mathbf{g}_t$的合理分布来说，它将收敛。
+遗憾的是，限制行为生效可能需要很长时间，因为该流程记住了值的完整轨迹。
+另一种方法是按动量法中的方式使用泄漏平均值，即$\mathbf{s}_t \leftarrow \gamma \mathbf{s}_{t-1} + (1-\gamma) \mathbf{g}_t^2$，其中参数$\gamma > 0$。
+保持所有其它部分不变就产生了RMSProp算法。
+
+### 算法
+
+让我们详细写出这些方程式。
+
+$$\begin{aligned}
+    \mathbf{s}_t & \leftarrow \gamma \mathbf{s}_{t-1} + (1 - \gamma) \mathbf{g}_t^2, \\
+    \mathbf{x}_t & \leftarrow \mathbf{x}_{t-1} - \frac{\eta}{\sqrt{\mathbf{s}_t + \epsilon}} \odot \mathbf{g}_t.
+\end{aligned}$$
+
+常数$\epsilon > 0$通常设置为$10^{-6}$，以确保我们不会因除以零或步长过大而受到影响。
+鉴于这种扩展，我们现在可以自由控制学习率$\eta$，而不考虑基于每个坐标应用的缩放。
+就泄漏平均值而言，我们可以采用与之前在动量法中适用的相同推理。
+扩展$\mathbf{s}_t$定义可获得
+
+$$
+\begin{aligned}
+\mathbf{s}_t & = (1 - \gamma) \mathbf{g}_t^2 + \gamma \mathbf{s}_{t-1} \\
+& = (1 - \gamma) \left(\mathbf{g}_t^2 + \gamma \mathbf{g}_{t-1}^2 + \gamma^2 \mathbf{g}_{t-2} + \ldots, \right).
+\end{aligned}
+$$
+
+同之前在 相关章节小节一样，我们使用$1 + \gamma + \gamma^2 + \ldots, = \frac{1}{1-\gamma}$。
+因此，权重总和标准化为$1$且观测值的半衰期为$\gamma^{-1}$。
+让我们图像化各种数值的$\gamma$在过去40个时间步长的权重。
+
+```python
+%matplotlib inline
+from d2l import mxnet as d2l
+import math
+from mxnet import np, npx
+
+npx.set_np()
+```
+
+```python
+#@tab pytorch
+from d2l import torch as d2l
+import torch
+import math
+```
+
+```python
+#@tab tensorflow
+from d2l import tensorflow as d2l
+import tensorflow as tf
+import math
+```
+
+```python
+#@tab paddle
+from d2l import paddle as d2l
+import warnings
+warnings.filterwarnings("ignore")
+import paddle
+import math
+```
+
+```python
+#@tab all
+d2l.set_figsize()
+gammas = [0.95, 0.9, 0.8, 0.7]
+for gamma in gammas:
+    x = d2l.numpy(d2l.arange(40))
+    d2l.plt.plot(x, (1-gamma) * gamma ** x, label=f'gamma = {gamma:.2f}')
+d2l.plt.xlabel('time');
+```
+
+### 从零开始实现
+
+和之前一样，我们使用二次函数$f(\mathbf{x})=0.1x_1^2+2x_2^2$来观察RMSProp算法的轨迹。
+回想在 相关章节一节中，当我们使用学习率为0.4的Adagrad算法时，变量在算法的后期阶段移动非常缓慢，因为学习率衰减太快。
+RMSProp算法中不会发生这种情况，因为$\eta$是单独控制的。
+
+```python
+#@tab all
+def rmsprop_2d(x1, x2, s1, s2):
+    g1, g2, eps = 0.2 * x1, 4 * x2, 1e-6
+    s1 = gamma * s1 + (1 - gamma) * g1 ** 2
+    s2 = gamma * s2 + (1 - gamma) * g2 ** 2
+    x1 -= eta / math.sqrt(s1 + eps) * g1
+    x2 -= eta / math.sqrt(s2 + eps) * g2
+    return x1, x2, s1, s2
+
+def f_2d(x1, x2):
+    return 0.1 * x1 ** 2 + 2 * x2 ** 2
+
+eta, gamma = 0.4, 0.9
+d2l.show_trace_2d(f_2d, d2l.train_2d(rmsprop_2d))
+```
+
+接下来，我们在深度网络中实现RMSProp算法。
+
+```python
+#@tab mxnet, pytorch
+def init_rmsprop_states(feature_dim):
+    s_w = d2l.zeros((feature_dim, 1))
+    s_b = d2l.zeros(1)
+    return (s_w, s_b)
+```
+
+```python
+#@tab paddle
+def init_rmsprop_states(feature_dim):
+    s_w = d2l.zeros((feature_dim, 1))
+    s_b = d2l.zeros([1])
+    return (s_w, s_b)
+```
+
+```python
+#@tab tensorflow
+def init_rmsprop_states(feature_dim):
+    s_w = tf.Variable(d2l.zeros((feature_dim, 1)))
+    s_b = tf.Variable(d2l.zeros(1))
+    return (s_w, s_b)
+```
+
+```python
+def rmsprop(params, states, hyperparams):
+    gamma, eps = hyperparams['gamma'], 1e-6
+    for p, s in zip(params, states):
+        s[:] = gamma * s + (1 - gamma) * np.square(p.grad)
+        p[:] -= hyperparams['lr'] * p.grad / np.sqrt(s + eps)
+```
+
+```python
+#@tab pytorch
+def rmsprop(params, states, hyperparams):
+    gamma, eps = hyperparams['gamma'], 1e-6
+    for p, s in zip(params, states):
+        with torch.no_grad():
+            s[:] = gamma * s + (1 - gamma) * torch.square(p.grad)
+            p[:] -= hyperparams['lr'] * p.grad / torch.sqrt(s + eps)
+        p.grad.data.zero_()
+```
+
+```python
+#@tab tensorflow
+def rmsprop(params, grads, states, hyperparams):
+    gamma, eps = hyperparams['gamma'], 1e-6
+    for p, s, g in zip(params, states, grads):
+        s[:].assign(gamma * s + (1 - gamma) * tf.math.square(g))
+        p[:].assign(p - hyperparams['lr'] * g / tf.math.sqrt(s + eps))
+```
+
+```python
+#@tab paddle
+def rmsprop(params, states, hyperparams):
+    a = []
+    gamma, eps = hyperparams['gamma'], 1e-6
+    for p, s in zip(params, states):
+        with paddle.no_grad():
+            s[:] = gamma * s + (1 - gamma) * paddle.square(p.grad)
+            p[:] -= hyperparams['lr'] * p.grad / paddle.sqrt(s + eps)
+        p.grad.zero_()
+        a.append(p)
+    return a 
+```
+
+我们将初始学习率设置为0.01，加权项$\gamma$设置为0.9。
+也就是说，$\mathbf{s}$累加了过去的$1/(1-\gamma) = 10$次平方梯度观测值的平均值。
+
+```python
+#@tab all
+data_iter, feature_dim = d2l.get_data_ch11(batch_size=10)
+d2l.train_ch11(rmsprop, init_rmsprop_states(feature_dim),
+               {'lr': 0.01, 'gamma': 0.9}, data_iter, feature_dim);
+```
+
+### 简洁实现
+
+我们可直接使用深度学习框架中提供的RMSProp算法来训练模型。
+
+```python
+d2l.train_concise_ch11('rmsprop', {'learning_rate': 0.01, 'gamma1': 0.9},
+                       data_iter)
+```
+
+```python
+#@tab pytorch
+trainer = torch.optim.RMSprop
+d2l.train_concise_ch11(trainer, {'lr': 0.01, 'alpha': 0.9},
+                       data_iter)
+```
+
+```python
+#@tab tensorflow
+trainer = tf.keras.optimizers.RMSprop
+d2l.train_concise_ch11(trainer, {'learning_rate': 0.01, 'rho': 0.9},
+                       data_iter)
+```
+
+```python
+#@tab paddle
+trainer = paddle.optimizer.RMSProp
+d2l.train_concise_ch11(trainer, {'learning_rate': 0.01, 'rho': 0.9},
+                       data_iter)
+```
+
+### 小结
+
+* RMSProp算法与Adagrad算法非常相似，因为两者都使用梯度的平方来缩放系数。
+* RMSProp算法与动量法都使用泄漏平均值。但是，RMSProp算法使用该技术来调整按系数顺序的预处理器。
+* 在实验中，学习率需要由实验者调度。
+* 系数$\gamma$决定了在调整每坐标比例时历史记录的时长。
+
+### 练习
+
+1. 如果我们设置$\gamma = 1$，实验会发生什么？为什么？
+1. 旋转优化问题以最小化$f(\mathbf{x}) = 0.1 (x_1 + x_2)^2 + 2 (x_1 - x_2)^2$。收敛会发生什么？
+1. 试试在真正的机器学习问题上应用RMSProp算法会发生什么，例如在Fashion-MNIST上的训练。试验不同的取值来调整学习率。
+1. 随着优化的进展，需要调整$\gamma$吗？RMSProp算法对此有多敏感？
+
+**〔mxnet〕**
+[Discussions](https://discuss.d2l.ai/t/4321)
+
+**〔pytorch〕**
+[Discussions](https://discuss.d2l.ai/t/4322)
+
+**〔tensorflow〕**
+[Discussions](https://discuss.d2l.ai/t/4323)
+
+**〔paddle〕**
+[Discussions](https://discuss.d2l.ai/t/11853)
+
+<!-- course-full-migration:d2l:adadelta -->
+## Adadelta
+
+Adadelta是AdaGrad的另一种变体（ 相关章节），
+主要区别在于前者减少了学习率适应坐标的数量。
+此外，广义上Adadelta被称为没有学习率，因为它使用变化量本身作为未来变化的校准。
+Adadelta算法是在 Zeiler（2012）中提出的。
+
+### Adadelta算法
+
+简而言之，Adadelta使用两个状态变量，$\mathbf{s}_t$用于存储梯度二阶导数的泄露平均值，$\Delta\mathbf{x}_t$用于存储模型本身中参数变化二阶导数的泄露平均值。请注意，为了与其他出版物和实现的兼容性，我们使用作者的原始符号和命名（没有其它真正理由让大家使用不同的希腊变量来表示在动量法、AdaGrad、RMSProp和Adadelta中用于相同用途的参数）。
+
+以下是Adadelta的技术细节。鉴于参数du jour是$\rho$，我们获得了与 相关章节类似的以下泄漏更新：
+
+$$\begin{aligned}
+    \mathbf{s}_t & = \rho \mathbf{s}_{t-1} + (1 - \rho) \mathbf{g}_t^2.
+\end{aligned}$$
+
+与 相关章节的区别在于，我们使用重新缩放的梯度$\mathbf{g}_t'$执行更新，即
+
+$$\begin{aligned}
+    \mathbf{x}_t  & = \mathbf{x}_{t-1} - \mathbf{g}_t'. \\
+\end{aligned}$$
+
+那么，调整后的梯度$\mathbf{g}_t'$是什么？我们可以按如下方式计算它：
+
+$$\begin{aligned}
+    \mathbf{g}_t' & = \frac{\sqrt{\Delta\mathbf{x}_{t-1} + \epsilon}}{\sqrt{{\mathbf{s}_t + \epsilon}}} \odot \mathbf{g}_t, \\
+\end{aligned}$$
+
+其中$\Delta \mathbf{x}_{t-1}$是重新缩放梯度的平方$\mathbf{g}_t'$的泄漏平均值。我们将$\Delta \mathbf{x}_{0}$初始化为$0$，然后在每个步骤中使用$\mathbf{g}_t'$更新它，即
+
+$$\begin{aligned}
+    \Delta \mathbf{x}_t & = \rho \Delta\mathbf{x}_{t-1} + (1 - \rho) {\mathbf{g}_t'}^2,
+\end{aligned}$$
+
+和$\epsilon$（例如$10^{-5}$这样的小值）是为了保持数字稳定性而加入的。
+
+### 代码实现
+
+Adadelta需要为每个变量维护两个状态变量，即$\mathbf{s}_t$和$\Delta\mathbf{x}_t$。这将产生以下实现。
+
+```python
+%matplotlib inline
+from d2l import mxnet as d2l
+from mxnet import np, npx
+npx.set_np()
+
+def init_adadelta_states(feature_dim):
+    s_w, s_b = d2l.zeros((feature_dim, 1)), d2l.zeros(1)
+    delta_w, delta_b = d2l.zeros((feature_dim, 1)), d2l.zeros(1)
+    return ((s_w, delta_w), (s_b, delta_b))
+
+def adadelta(params, states, hyperparams):
+    rho, eps = hyperparams['rho'], 1e-5
+    for p, (s, delta) in zip(params, states):
+        # In-placeupdatesvia[:]
+        s[:] = rho * s + (1 - rho) * np.square(p.grad)
+        g = (np.sqrt(delta + eps) / np.sqrt(s + eps)) * p.grad
+        p[:] -= g
+        delta[:] = rho * delta + (1 - rho) * g * g
+```
+
+```python
+#@tab pytorch
+%matplotlib inline
+from d2l import torch as d2l
+import torch
+
+def init_adadelta_states(feature_dim):
+    s_w, s_b = d2l.zeros((feature_dim, 1)), d2l.zeros(1)
+    delta_w, delta_b = d2l.zeros((feature_dim, 1)), d2l.zeros(1)
+    return ((s_w, delta_w), (s_b, delta_b))
+
+def adadelta(params, states, hyperparams):
+    rho, eps = hyperparams['rho'], 1e-5
+    for p, (s, delta) in zip(params, states):
+        with torch.no_grad():
+            # In-placeupdatesvia[:]
+            s[:] = rho * s + (1 - rho) * torch.square(p.grad)
+            g = (torch.sqrt(delta + eps) / torch.sqrt(s + eps)) * p.grad
+            p[:] -= g
+            delta[:] = rho * delta + (1 - rho) * g * g
+        p.grad.data.zero_()
+```
+
+```python
+#@tab tensorflow
+%matplotlib inline
+from d2l import tensorflow as d2l
+import tensorflow as tf
+
+def init_adadelta_states(feature_dim):
+    s_w = tf.Variable(d2l.zeros((feature_dim, 1)))
+    s_b = tf.Variable(d2l.zeros(1))
+    delta_w = tf.Variable(d2l.zeros((feature_dim, 1)))
+    delta_b = tf.Variable(d2l.zeros(1))
+    return ((s_w, delta_w), (s_b, delta_b))
+
+def adadelta(params, grads, states, hyperparams):
+    rho, eps = hyperparams['rho'], 1e-5
+    for p, (s, delta), grad in zip(params, states, grads):
+        s[:].assign(rho * s + (1 - rho) * tf.math.square(grad))
+        g = (tf.math.sqrt(delta + eps) / tf.math.sqrt(s + eps)) * grad
+        p[:].assign(p - g)
+        delta[:].assign(rho * delta + (1 - rho) * g * g)
+```
+
+```python
+#@tab paddle
+%matplotlib inline
+from d2l import paddle as d2l
+import warnings
+warnings.filterwarnings("ignore")
+import paddle
+
+def init_adadelta_states(feature_dim):
+    s_w, s_b = d2l.zeros(shape=(feature_dim, 1)), d2l.zeros(shape=(1, )) 
+    delta_w, delta_b = d2l.zeros(shape=(feature_dim, 1)), d2l.zeros(shape=(1, )) 
+    return ((s_w, delta_w), (s_b, delta_b))
+
+def adadelta(params, states, hyperparams):
+    a = []
+    rho, eps = hyperparams['rho'], 1e-5
+    for p, (s, delta) in zip(params, states):
+        with paddle.no_grad():
+            # In-placeupdatesvia[:]
+            s[:] = rho * s + (1 - rho) * paddle.square(p.grad)
+            g = (paddle.sqrt(delta + eps) / paddle.sqrt(s + eps)) * p.grad
+            p[:] -= g
+            delta[:] = rho * delta + (1 - rho) * g * g
+        p.grad.zero_()
+        a.append(p)
+    return a
+```
+
+对于每次参数更新，选择$\rho = 0.9$相当于10个半衰期。由此我们得到：
+
+```python
+#@tab all
+data_iter, feature_dim = d2l.get_data_ch11(batch_size=10)
+d2l.train_ch11(adadelta, init_adadelta_states(feature_dim),
+               {'rho': 0.9}, data_iter, feature_dim);
+```
+
+为了简洁实现，我们只需使用高级API中的Adadelta算法。
+
+```python
+d2l.train_concise_ch11('adadelta', {'rho': 0.9}, data_iter)
+```
+
+```python
+#@tab pytorch
+trainer = torch.optim.Adadelta
+d2l.train_concise_ch11(trainer, {'rho': 0.9}, data_iter)
+```
+
+```python
+#@tab tensorflow
+# adadeltaisnotconvergingatdefaultlearningrate
+# butit'sconvergingatlr=5.0
+trainer = tf.keras.optimizers.Adadelta
+d2l.train_concise_ch11(trainer, {'learning_rate':5.0, 'rho': 0.9}, data_iter)
+```
+
+```python
+#@tab paddle
+trainer = paddle.optimizer.Adadelta
+d2l.train_concise_ch11(trainer, {'rho': 0.9}, data_iter)
+```
+
+### 小结
+
+* Adadelta没有学习率参数。相反，它使用参数本身的变化率来调整学习率。
+* Adadelta需要两个状态变量来存储梯度的二阶导数和参数的变化。
+* Adadelta使用泄漏的平均值来保持对适当统计数据的运行估计。
+
+### 练习
+
+1. 调整$\rho$的值，会发生什么？
+1. 展示如何在不使用$\mathbf{g}_t'$的情况下实现算法。为什么这是个好主意？
+1. Adadelta真的是学习率为0吗？能找到Adadelta无法解决的优化问题吗？
+1. 将Adadelta的收敛行为与AdaGrad和RMSProp进行比较。
+
+**〔mxnet〕**
+[Discussions](https://discuss.d2l.ai/t/5771)
+
+**〔pytorch〕**
+[Discussions](https://discuss.d2l.ai/t/5772)
+
+**〔tensorflow〕**
+[Discussions](https://discuss.d2l.ai/t/5773)
+
+**〔paddle〕**
+[Discussions](https://discuss.d2l.ai/t/11854)
+
+<!-- course-full-migration:d2l:adam -->
+## Adam算法
+
+本章我们已经学习了许多有效优化的技术。
+在本节讨论之前，我们先详细回顾一下这些技术：
+
+* 在 相关章节中，我们学习了：随机梯度下降在解决优化问题时比梯度下降更有效。
+* 在 相关章节中，我们学习了：在一个小批量中使用更大的观测值集，可以通过向量化提供额外效率。这是高效的多机、多GPU和整体并行处理的关键。
+* 在 相关章节中我们添加了一种机制，用于汇总过去梯度的历史以加速收敛。
+* 在 相关章节中，我们通过对每个坐标缩放来实现高效计算的预处理器。
+* 在 相关章节中，我们通过学习率的调整来分离每个坐标的缩放。
+
+Adam算法 Kingma 等（2014）将所有这些技术汇总到一个高效的学习算法中。
+不出预料，作为深度学习中使用的更强大和有效的优化算法之一，它非常受欢迎。
+但是它并非没有问题，尤其是 Reddi 等（2019）表明，有时Adam算法可能由于方差控制不良而发散。
+在完善工作中， Zaheer 等（2018）给Adam算法提供了一个称为Yogi的热补丁来解决这些问题。
+下面我们了解一下Adam算法。
+
+### 算法
+
+Adam算法的关键组成部分之一是：它使用指数加权移动平均值来估算梯度的动量和二次矩，即它使用状态变量
+
+$$\begin{aligned}
+    \mathbf{v}_t & \leftarrow \beta_1 \mathbf{v}_{t-1} + (1 - \beta_1) \mathbf{g}_t, \\
+    \mathbf{s}_t & \leftarrow \beta_2 \mathbf{s}_{t-1} + (1 - \beta_2) \mathbf{g}_t^2.
+\end{aligned}$$
+
+这里$\beta_1$和$\beta_2$是非负加权参数。
+常将它们设置为$\beta_1 = 0.9$和$\beta_2 = 0.999$。
+也就是说，方差估计的移动远远慢于动量估计的移动。
+注意，如果我们初始化$\mathbf{v}_0 = \mathbf{s}_0 = 0$，就会获得一个相当大的初始偏差。
+我们可以通过使用$\sum_{i=0}^t \beta^i = \frac{1 - \beta^t}{1 - \beta}$来解决这个问题。
+相应地，标准化状态变量由下式获得
+
+$$\hat{\mathbf{v}}_t = \frac{\mathbf{v}_t}{1 - \beta_1^t} \text{ and } \hat{\mathbf{s}}_t = \frac{\mathbf{s}_t}{1 - \beta_2^t}.$$
+
+有了正确的估计，我们现在可以写出更新方程。
+首先，我们以非常类似于RMSProp算法的方式重新缩放梯度以获得
+
+$$\mathbf{g}_t' = \frac{\eta \hat{\mathbf{v}}_t}{\sqrt{\hat{\mathbf{s}}_t} + \epsilon}.$$
+
+与RMSProp不同，我们的更新使用动量$\hat{\mathbf{v}}_t$而不是梯度本身。
+此外，由于使用$\frac{1}{\sqrt{\hat{\mathbf{s}}_t} + \epsilon}$而不是$\frac{1}{\sqrt{\hat{\mathbf{s}}_t + \epsilon}}$进行缩放，两者会略有差异。
+前者在实践中效果略好一些，因此与RMSProp算法有所区分。
+通常，我们选择$\epsilon = 10^{-6}$，这是为了在数值稳定性和逼真度之间取得良好的平衡。
+
+最后，我们简单更新：
+
+$$\mathbf{x}_t \leftarrow \mathbf{x}_{t-1} - \mathbf{g}_t'.$$
+
+回顾Adam算法，它的设计灵感很清楚：
+首先，动量和规模在状态变量中清晰可见，
+它们相当独特的定义使我们移除偏项（这可以通过稍微不同的初始化和更新条件来修正）。
+其次，RMSProp算法中两项的组合都非常简单。
+最后，明确的学习率$\eta$使我们能够控制步长来解决收敛问题。
+
+### 实现
+
+从头开始实现Adam算法并不难。
+为方便起见，我们将时间步$t$存储在`hyperparams`字典中。
+除此之外，一切都很简单。
+
+```python
+%matplotlib inline
+from d2l import mxnet as d2l
+from mxnet import np, npx
+npx.set_np()
+
+def init_adam_states(feature_dim):
+    v_w, v_b = d2l.zeros((feature_dim, 1)), d2l.zeros(1)
+    s_w, s_b = d2l.zeros((feature_dim, 1)), d2l.zeros(1)
+    return ((v_w, s_w), (v_b, s_b))
+
+def adam(params, states, hyperparams):
+    beta1, beta2, eps = 0.9, 0.999, 1e-6
+    for p, (v, s) in zip(params, states):
+        v[:] = beta1 * v + (1 - beta1) * p.grad
+        s[:] = beta2 * s + (1 - beta2) * np.square(p.grad)
+        v_bias_corr = v / (1 - beta1 ** hyperparams['t'])
+        s_bias_corr = s / (1 - beta2 ** hyperparams['t'])
+        p[:] -= hyperparams['lr'] * v_bias_corr / (np.sqrt(s_bias_corr) + eps)
+    hyperparams['t'] += 1
+```
+
+```python
+#@tab pytorch
+%matplotlib inline
+from d2l import torch as d2l
+import torch
+
+def init_adam_states(feature_dim):
+    v_w, v_b = d2l.zeros((feature_dim, 1)), d2l.zeros(1)
+    s_w, s_b = d2l.zeros((feature_dim, 1)), d2l.zeros(1)
+    return ((v_w, s_w), (v_b, s_b))
+
+def adam(params, states, hyperparams):
+    beta1, beta2, eps = 0.9, 0.999, 1e-6
+    for p, (v, s) in zip(params, states):
+        with torch.no_grad():
+            v[:] = beta1 * v + (1 - beta1) * p.grad
+            s[:] = beta2 * s + (1 - beta2) * torch.square(p.grad)
+            v_bias_corr = v / (1 - beta1 ** hyperparams['t'])
+            s_bias_corr = s / (1 - beta2 ** hyperparams['t'])
+            p[:] -= hyperparams['lr'] * v_bias_corr / (torch.sqrt(s_bias_corr)
+                                                       + eps)
+        p.grad.data.zero_()
+    hyperparams['t'] += 1
+```
+
+```python
+#@tab tensorflow
+%matplotlib inline
+from d2l import tensorflow as d2l
+import tensorflow as tf
+
+def init_adam_states(feature_dim):
+    v_w = tf.Variable(d2l.zeros((feature_dim, 1)))
+    v_b = tf.Variable(d2l.zeros(1))
+    s_w = tf.Variable(d2l.zeros((feature_dim, 1)))
+    s_b = tf.Variable(d2l.zeros(1))
+    return ((v_w, s_w), (v_b, s_b))
+
+def adam(params, grads, states, hyperparams):
+    beta1, beta2, eps = 0.9, 0.999, 1e-6
+    for p, (v, s), grad in zip(params, states, grads):
+        v[:].assign(beta1 * v  + (1 - beta1) * grad)
+        s[:].assign(beta2 * s + (1 - beta2) * tf.math.square(grad))
+        v_bias_corr = v / (1 - beta1 ** hyperparams['t'])
+        s_bias_corr = s / (1 - beta2 ** hyperparams['t'])
+        p[:].assign(p - hyperparams['lr'] * v_bias_corr
+                    / tf.math.sqrt(s_bias_corr) + eps)
+```
+
+```python
+#@tab paddle
+%matplotlib inline
+from d2l import paddle as d2l
+import warnings
+warnings.filterwarnings("ignore")
+import paddle
+
+def init_adam_states(feature_dim):
+    v_w, v_b = d2l.zeros((feature_dim, 1)), d2l.zeros((1, ))
+    s_w, s_b = d2l.zeros((feature_dim, 1)), d2l.zeros((1, ))
+    return ((v_w, s_w), (v_b, s_b))
+
+def adam(params, states, hyperparams):
+    beta1, beta2, eps = 0.9, 0.999, 1e-6
+    a = []
+    for p, (v, s) in zip(params, states):
+        with paddle.no_grad():
+            v[:] = beta1 * v + (1 - beta1) * p.grad
+            s[:] = beta2 * s + (1 - beta2) * paddle.square(p.grad)
+            v_bias_corr = v / (1 - beta1 ** hyperparams['t'])
+            s_bias_corr = s / (1 - beta2 ** hyperparams['t'])
+            p[:] -= hyperparams['lr'] * v_bias_corr / (paddle.sqrt(s_bias_corr)
+                                                       + eps)
+        p.grad.zero_()
+        a.append(p)
+    hyperparams['t'] += 1
+    return a
+```
+
+现在，我们用以上Adam算法来训练模型，这里我们使用$\eta = 0.01$的学习率。
+
+```python
+#@tab all
+data_iter, feature_dim = d2l.get_data_ch11(batch_size=10)
+d2l.train_ch11(adam, init_adam_states(feature_dim),
+               {'lr': 0.01, 't': 1}, data_iter, feature_dim);
+```
+
+此外，我们可以用深度学习框架自带算法应用Adam算法，这里我们只需要传递配置参数。
+
+```python
+d2l.train_concise_ch11('adam', {'learning_rate': 0.01}, data_iter)
+```
+
+```python
+#@tab pytorch
+trainer = torch.optim.Adam
+d2l.train_concise_ch11(trainer, {'lr': 0.01}, data_iter)
+```
+
+```python
+#@tab tensorflow
+trainer = tf.keras.optimizers.Adam
+d2l.train_concise_ch11(trainer, {'learning_rate': 0.01}, data_iter)
+```
+
+```python
+#@tab paddle
+trainer = paddle.optimizer.Adam
+d2l.train_concise_ch11(trainer, {'learning_rate': 0.01}, data_iter)
+```
+
+### Yogi
+
+Adam算法也存在一些问题：
+即使在凸环境下，当$\mathbf{s}_t$的二次矩估计值爆炸时，它可能无法收敛。
+ Zaheer 等（2018）为$\mathbf{s}_t$提出了的改进更新和参数初始化。
+论文中建议我们重写Adam算法更新如下：
+
+$$\mathbf{s}_t \leftarrow \mathbf{s}_{t-1} + (1 - \beta_2) \left(\mathbf{g}_t^2 - \mathbf{s}_{t-1}\right).$$
+
+每当$\mathbf{g}_t^2$具有值很大的变量或更新很稀疏时，$\mathbf{s}_t$可能会太快地“忘记”过去的值。
+一个有效的解决方法是将$\mathbf{g}_t^2 - \mathbf{s}_{t-1}$替换为$\mathbf{g}_t^2 \odot \mathop{\mathrm{sgn}}(\mathbf{g}_t^2 - \mathbf{s}_{t-1})$。
+这就是Yogi更新，现在更新的规模不再取决于偏差的量。
+
+$$\mathbf{s}_t \leftarrow \mathbf{s}_{t-1} + (1 - \beta_2) \mathbf{g}_t^2 \odot \mathop{\mathrm{sgn}}(\mathbf{g}_t^2 - \mathbf{s}_{t-1}).$$
+
+论文中，作者还进一步建议用更大的初始批量来初始化动量，而不仅仅是初始的逐点估计。
+
+```python
+def yogi(params, states, hyperparams):
+    beta1, beta2, eps = 0.9, 0.999, 1e-3
+    for p, (v, s) in zip(params, states):
+        v[:] = beta1 * v + (1 - beta1) * p.grad
+        s[:] = s + (1 - beta2) * np.sign(
+            np.square(p.grad) - s) * np.square(p.grad)
+        v_bias_corr = v / (1 - beta1 ** hyperparams['t'])
+        s_bias_corr = s / (1 - beta2 ** hyperparams['t'])
+        p[:] -= hyperparams['lr'] * v_bias_corr / (np.sqrt(s_bias_corr) + eps)
+    hyperparams['t'] += 1
+
+data_iter, feature_dim = d2l.get_data_ch11(batch_size=10)
+d2l.train_ch11(yogi, init_adam_states(feature_dim),
+               {'lr': 0.01, 't': 1}, data_iter, feature_dim);
+```
+
+```python
+#@tab pytorch
+def yogi(params, states, hyperparams):
+    beta1, beta2, eps = 0.9, 0.999, 1e-3
+    for p, (v, s) in zip(params, states):
+        with torch.no_grad():
+            v[:] = beta1 * v + (1 - beta1) * p.grad
+            s[:] = s + (1 - beta2) * torch.sign(
+                torch.square(p.grad) - s) * torch.square(p.grad)
+            v_bias_corr = v / (1 - beta1 ** hyperparams['t'])
+            s_bias_corr = s / (1 - beta2 ** hyperparams['t'])
+            p[:] -= hyperparams['lr'] * v_bias_corr / (torch.sqrt(s_bias_corr)
+                                                       + eps)
+        p.grad.data.zero_()
+    hyperparams['t'] += 1
+
+data_iter, feature_dim = d2l.get_data_ch11(batch_size=10)
+d2l.train_ch11(yogi, init_adam_states(feature_dim),
+               {'lr': 0.01, 't': 1}, data_iter, feature_dim);
+```
+
+```python
+#@tab tensorflow
+def yogi(params, grads, states, hyperparams):
+    beta1, beta2, eps = 0.9, 0.999, 1e-6
+    for p, (v, s), grad in zip(params, states, grads):
+        v[:].assign(beta1 * v  + (1 - beta1) * grad)
+        s[:].assign(s + (1 - beta2) * tf.math.sign(
+                   tf.math.square(grad) - s) * tf.math.square(grad))
+        v_bias_corr = v / (1 - beta1 ** hyperparams['t'])
+        s_bias_corr = s / (1 - beta2 ** hyperparams['t'])
+        p[:].assign(p - hyperparams['lr'] * v_bias_corr
+                    / tf.math.sqrt(s_bias_corr) + eps)
+    hyperparams['t'] += 1
+
+data_iter, feature_dim = d2l.get_data_ch11(batch_size=10)
+d2l.train_ch11(yogi, init_adam_states(feature_dim),
+               {'lr': 0.01, 't': 1}, data_iter, feature_dim);
+```
+
+```python
+#@tab paddle
+def yogi(params, states, hyperparams):
+    beta1, beta2, eps = 0.9, 0.999, 1e-3
+    a=[]
+    for p, (v, s) in zip(params, states):
+        with paddle.no_grad():
+            v[:] = beta1 * v + (1 - beta1) * p.grad
+            s[:] = s + (1 - beta2) * paddle.sign(
+                paddle.square(p.grad) - s) * paddle.square(p.grad)
+            v_bias_corr = v / (1 - beta1 ** hyperparams['t'])
+            s_bias_corr = s / (1 - beta2 ** hyperparams['t'])
+            p[:] -= hyperparams['lr'] * v_bias_corr / (paddle.sqrt(s_bias_corr)
+                                                       + eps)
+        p.grad.zero_()
+        a.append(p)
+    hyperparams['t'] += 1
+    return a
+
+data_iter, feature_dim = d2l.get_data_ch11(batch_size=10)
+d2l.train_ch11(yogi, init_adam_states(feature_dim),
+               {'lr': 0.01, 't': 1}, data_iter, feature_dim);
+```
+
+### 小结
+
+* Adam算法将许多优化算法的功能结合到了相当强大的更新规则中。
+* Adam算法在RMSProp算法基础上创建的，还在小批量的随机梯度上使用EWMA。
+* 在估计动量和二次矩时，Adam算法使用偏差校正来调整缓慢的启动速度。
+* 对于具有显著差异的梯度，我们可能会遇到收敛性问题。我们可以通过使用更大的小批量或者切换到改进的估计值$\mathbf{s}_t$来修正它们。Yogi提供了这样的替代方案。
+
+### 练习
+
+1. 调节学习率，观察并分析实验结果。
+1. 试着重写动量和二次矩更新，从而使其不需要偏差校正。
+1. 收敛时为什么需要降低学习率$\eta$？
+1. 尝试构造一个使用Adam算法会发散而Yogi会收敛的例子。
+
+**〔mxnet〕**
+[Discussions](https://discuss.d2l.ai/t/4330)
+
+**〔pytorch〕**
+[Discussions](https://discuss.d2l.ai/t/4331)
+
+**〔tensorflow〕**
+[Discussions](https://discuss.d2l.ai/t/4332)
+
+**〔paddle〕**
+[Discussions](https://discuss.d2l.ai/t/11855)
 
 ## 推荐学习资源
 

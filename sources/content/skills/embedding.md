@@ -1,6 +1,6 @@
 +++
 description = "词向量与文本表示：把文本/图像等转成语义向量，使语义相近者在向量空间里距离更近。含句向量训练与对比学习、余弦相似度、指令化 embedding、向量库与近似最近邻检索、RAG 中的检索链路、常见失败模式（重复块/检索错答案）与选型评测。"
-version = 3
+version = 10
 updated = "2026-12-13"
 math = true
 +++
@@ -798,6 +798,1505 @@ class TFIDF:
 ```
 
 <!-- course-full-migration:hnlp:lesson3:end -->
+
+<!-- course-full-migration:d2l:word2vec -->
+## 词嵌入（word2vec）
+
+自然语言是用来表达人脑思维的复杂系统。
+在这个系统中，词是意义的基本单元。顾名思义，
+*词向量*是用于表示单词意义的向量，
+并且还可以被认为是单词的特征向量或表示。
+将单词映射到实向量的技术称为*词嵌入*。
+近年来，词嵌入逐渐成为自然语言处理的基础知识。
+
+### 为何独热向量是一个糟糕的选择
+
+在 相关章节中，我们使用独热向量来表示词（字符就是单词）。假设词典中不同词的数量（词典大小）为$N$，每个词对应一个从$0$到$N−1$的不同整数（索引）。为了得到索引为$i$的任意词的独热向量表示，我们创建了一个全为0的长度为$N$的向量，并将位置$i$的元素设置为1。这样，每个词都被表示为一个长度为$N$的向量，可以直接由神经网络使用。
+
+虽然独热向量很容易构建，但它们通常不是一个好的选择。一个主要原因是独热向量不能准确表达不同词之间的相似度，比如我们经常使用的“余弦相似度”。对于向量$\mathbf{x}, \mathbf{y} \in \mathbb{R}^d$，它们的余弦相似度是它们之间角度的余弦：
+
+$$\frac{\mathbf{x}^\top \mathbf{y}}{\|\mathbf{x}\| \|\mathbf{y}\|} \in [-1, 1].$$
+
+由于任意两个不同词的独热向量之间的余弦相似度为0，所以独热向量不能编码词之间的相似性。
+
+### 自监督的word2vec
+
+[word2vec](https://code.google.com/archive/p/word2vec/)工具是为了解决上述问题而提出的。它将每个词映射到一个固定长度的向量，这些向量能更好地表达不同词之间的相似性和类比关系。word2vec工具包含两个模型，即*跳元模型*（skip-gram） Mikolov 等（2013）和*连续词袋*（CBOW） Mikolov 等（2013）。对于在语义上有意义的表示，它们的训练依赖于条件概率，条件概率可以被看作使用语料库中一些词来预测另一些单词。由于是不带标签的数据，因此跳元模型和连续词袋都是自监督模型。
+
+下面，我们将介绍这两种模式及其训练方法。
+
+### 跳元模型（Skip-Gram）
+
+跳元模型假设一个词可以用来在文本序列中生成其周围的单词。以文本序列“the”“man”“loves”“his”“son”为例。假设*中心词*选择“loves”，并将上下文窗口设置为2，如图 下图所示，给定中心词“loves”，跳元模型考虑生成*上下文词*“the”“man”“him”“son”的条件概率：
+
+$$P(\textrm{"the"},\textrm{"man"},\textrm{"his"},\textrm{"son"}\mid\textrm{"loves"}).$$
+
+假设上下文词是在给定中心词的情况下独立生成的（即条件独立性）。在这种情况下，上述条件概率可以重写为：
+
+$$P(\textrm{"the"}\mid\textrm{"loves"})\cdot P(\textrm{"man"}\mid\textrm{"loves"})\cdot P(\textrm{"his"}\mid\textrm{"loves"})\cdot P(\textrm{"son"}\mid\textrm{"loves"}).$$
+
+![跳元模型考虑了在给定中心词的情况下生成周围上下文词的条件概率](/img/d2l/skip-gram.svg)
+
+在跳元模型中，每个词都有两个$d$维向量表示，用于计算条件概率。更具体地说，对于词典中索引为$i$的任何词，分别用$\mathbf{v}_i\in\mathbb{R}^d$和$\mathbf{u}_i\in\mathbb{R}^d$表示其用作*中心词*和*上下文词*时的两个向量。给定中心词$w_c$（词典中的索引$c$），生成任何上下文词$w_o$（词典中的索引$o$）的条件概率可以通过对向量点积的softmax操作来建模：
+
+$$P(w_o \mid w_c) = \frac{\text{exp}(\mathbf{u}_o^\top \mathbf{v}_c)}{ \sum_{i \in \mathcal{V}} \text{exp}(\mathbf{u}_i^\top \mathbf{v}_c)},$$
+
+其中词表索引集$\mathcal{V} = \{0, 1, \ldots, |\mathcal{V}|-1\}$。给定长度为$T$的文本序列，其中时间步$t$处的词表示为$w^{(t)}$。假设上下文词是在给定任何中心词的情况下独立生成的。对于上下文窗口$m$，跳元模型的似然函数是在给定任何中心词的情况下生成所有上下文词的概率：
+
+$$ \prod_{t=1}^{T} \prod_{-m \leq j \leq m,\ j \neq 0} P(w^{(t+j)} \mid w^{(t)}),$$
+
+其中可以省略小于$1$或大于$T$的任何时间步。
+
+#### 训练
+
+跳元模型参数是词表中每个词的中心词向量和上下文词向量。在训练中，我们通过最大化似然函数（即极大似然估计）来学习模型参数。这相当于最小化以下损失函数：
+
+$$ - \sum_{t=1}^{T} \sum_{-m \leq j \leq m,\ j \neq 0} \text{log}\, P(w^{(t+j)} \mid w^{(t)}).$$
+
+当使用随机梯度下降来最小化损失时，在每次迭代中可以随机抽样一个较短的子序列来计算该子序列的（随机）梯度，以更新模型参数。为了计算该（随机）梯度，我们需要获得对数条件概率关于中心词向量和上下文词向量的梯度。通常，根据 上式，涉及中心词$w_c$和上下文词$w_o$的对数条件概率为：
+
+$$\log P(w_o \mid w_c) =\mathbf{u}_o^\top \mathbf{v}_c - \log\left(\sum_{i \in \mathcal{V}} \text{exp}(\mathbf{u}_i^\top \mathbf{v}_c)\right).$$
+
+通过微分，我们可以获得其相对于中心词向量$\mathbf{v}_c$的梯度为
+
+$$\begin{aligned}\frac{\partial \text{log}\, P(w_o \mid w_c)}{\partial \mathbf{v}_c}&= \mathbf{u}_o - \frac{\sum_{j \in \mathcal{V}} \exp(\mathbf{u}_j^\top \mathbf{v}_c)\mathbf{u}_j}{\sum_{i \in \mathcal{V}} \exp(\mathbf{u}_i^\top \mathbf{v}_c)}\\&= \mathbf{u}_o - \sum_{j \in \mathcal{V}} \left(\frac{\text{exp}(\mathbf{u}_j^\top \mathbf{v}_c)}{ \sum_{i \in \mathcal{V}} \text{exp}(\mathbf{u}_i^\top \mathbf{v}_c)}\right) \mathbf{u}_j\\&= \mathbf{u}_o - \sum_{j \in \mathcal{V}} P(w_j \mid w_c) \mathbf{u}_j.\end{aligned}$$
+
+注意， 上式中的计算需要词典中以$w_c$为中心词的所有词的条件概率。其他词向量的梯度可以以相同的方式获得。
+
+对词典中索引为$i$的词进行训练后，得到$\mathbf{v}_i$（作为中心词）和$\mathbf{u}_i$（作为上下文词）两个词向量。在自然语言处理应用中，跳元模型的中心词向量通常用作词表示。
+
+### 连续词袋（CBOW）模型
+
+*连续词袋*（CBOW）模型类似于跳元模型。与跳元模型的主要区别在于，连续词袋模型假设中心词是基于其在文本序列中的周围上下文词生成的。例如，在文本序列“the”“man”“loves”“his”“son”中，在“loves”为中心词且上下文窗口为2的情况下，连续词袋模型考虑基于上下文词“the”“man”“him”“son”（如 下图所示）生成中心词“loves”的条件概率，即：
+
+$$P(\textrm{"loves"}\mid\textrm{"the"},\textrm{"man"},\textrm{"his"},\textrm{"son"}).$$
+
+![连续词袋模型考虑了给定周围上下文词生成中心词条件概率](/img/d2l/cbow.svg)
+
+由于连续词袋模型中存在多个上下文词，因此在计算条件概率时对这些上下文词向量进行平均。具体地说，对于字典中索引$i$的任意词，分别用$\mathbf{v}_i\in\mathbb{R}^d$和$\mathbf{u}_i\in\mathbb{R}^d$表示用作*上下文*词和*中心*词的两个向量（符号与跳元模型中相反）。给定上下文词$w_{o_1}, \ldots, w_{o_{2m}}$（在词表中索引是$o_1, \ldots, o_{2m}$）生成任意中心词$w_c$（在词表中索引是$c$）的条件概率可以由以下公式建模:
+
+$$P(w_c \mid w_{o_1}, \ldots, w_{o_{2m}}) = \frac{\text{exp}\left(\frac{1}{2m}\mathbf{u}_c^\top (\mathbf{v}_{o_1} + \ldots, + \mathbf{v}_{o_{2m}}) \right)}{ \sum_{i \in \mathcal{V}} \text{exp}\left(\frac{1}{2m}\mathbf{u}_i^\top (\mathbf{v}_{o_1} + \ldots, + \mathbf{v}_{o_{2m}}) \right)}.$$
+
+为了简洁起见，我们设为$\mathcal{W}_o= \{w_{o_1}, \ldots, w_{o_{2m}}\}$和$\bar{\mathbf{v}}_o = \left(\mathbf{v}_{o_1} + \ldots, + \mathbf{v}_{o_{2m}} \right)/(2m)$。那么 上式可以简化为：
+
+$$P(w_c \mid \mathcal{W}_o) = \frac{\exp\left(\mathbf{u}_c^\top \bar{\mathbf{v}}_o\right)}{\sum_{i \in \mathcal{V}} \exp\left(\mathbf{u}_i^\top \bar{\mathbf{v}}_o\right)}.$$
+
+给定长度为$T$的文本序列，其中时间步$t$处的词表示为$w^{(t)}$。对于上下文窗口$m$，连续词袋模型的似然函数是在给定其上下文词的情况下生成所有中心词的概率：
+
+$$ \prod_{t=1}^{T}  P(w^{(t)} \mid  w^{(t-m)}, \ldots, w^{(t-1)}, w^{(t+1)}, \ldots, w^{(t+m)}).$$
+
+#### 训练
+
+训练连续词袋模型与训练跳元模型几乎是一样的。连续词袋模型的最大似然估计等价于最小化以下损失函数：
+
+$$  -\sum_{t=1}^T  \text{log}\, P(w^{(t)} \mid  w^{(t-m)}, \ldots, w^{(t-1)}, w^{(t+1)}, \ldots, w^{(t+m)}).$$
+
+请注意，
+
+$$\log\,P(w_c \mid \mathcal{W}_o) = \mathbf{u}_c^\top \bar{\mathbf{v}}_o - \log\,\left(\sum_{i \in \mathcal{V}} \exp\left(\mathbf{u}_i^\top \bar{\mathbf{v}}_o\right)\right).$$
+
+通过微分，我们可以获得其关于任意上下文词向量$\mathbf{v}_{o_i}$（$i = 1, \ldots, 2m$）的梯度，如下：
+
+$$\frac{\partial \log\, P(w_c \mid \mathcal{W}_o)}{\partial \mathbf{v}_{o_i}} = \frac{1}{2m} \left(\mathbf{u}_c - \sum_{j \in \mathcal{V}} \frac{\exp(\mathbf{u}_j^\top \bar{\mathbf{v}}_o)\mathbf{u}_j}{ \sum_{i \in \mathcal{V}} \text{exp}(\mathbf{u}_i^\top \bar{\mathbf{v}}_o)} \right) = \frac{1}{2m}\left(\mathbf{u}_c - \sum_{j \in \mathcal{V}} P(w_j \mid \mathcal{W}_o) \mathbf{u}_j \right).$$
+
+其他词向量的梯度可以以相同的方式获得。与跳元模型不同，连续词袋模型通常使用上下文词向量作为词表示。
+
+### 小结
+
+* 词向量是用于表示单词意义的向量，也可以看作词的特征向量。将词映射到实向量的技术称为词嵌入。
+* word2vec工具包含跳元模型和连续词袋模型。
+* 跳元模型假设一个单词可用于在文本序列中，生成其周围的单词；而连续词袋模型假设基于上下文词来生成中心单词。
+
+### 练习
+
+1. 计算每个梯度的计算复杂度是多少？如果词表很大，会有什么问题呢？
+1. 英语中的一些固定短语由多个单词组成，例如“new york”。如何训练它们的词向量？提示:查看word2vec论文的第四节 Mikolov 等（2013）。
+1. 让我们以跳元模型为例来思考word2vec设计。跳元模型中两个词向量的点积与余弦相似度之间有什么关系？对于语义相似的一对词，为什么它们的词向量（由跳元模型训练）的余弦相似度可能很高？
+
+[Discussions](https://discuss.d2l.ai/t/5744)
+
+<!-- course-full-migration:d2l:approx-training -->
+## 近似训练
+
+回想一下我们在 相关章节中的讨论。跳元模型的主要思想是使用softmax运算来计算基于给定的中心词$w_c$生成上下文字$w_o$的条件概率（如 上式），对应的对数损失在 上式给出。
+
+由于softmax操作的性质，上下文词可以是词表$\mathcal{V}$中的任意项， 上式包含与整个词表大小一样多的项的求和。因此， 上式中跳元模型的梯度计算和 上式中的连续词袋模型的梯度计算都包含求和。不幸的是，在一个词典上（通常有几十万或数百万个单词）求和的梯度的计算成本是巨大的！
+
+为了降低上述计算复杂度，本节将介绍两种近似训练方法：*负采样*和*分层softmax*。
+由于跳元模型和连续词袋模型的相似性，我们将以跳元模型为例来描述这两种近似训练方法。
+
+### 负采样
+
+负采样修改了原目标函数。给定中心词$w_c$的上下文窗口，任意上下文词$w_o$来自该上下文窗口的被认为是由下式建模概率的事件：
+
+$$P(D=1\mid w_c, w_o) = \sigma(\mathbf{u}_o^\top \mathbf{v}_c),$$
+
+其中$\sigma$使用了sigmoid激活函数的定义：
+
+$$\sigma(x) = \frac{1}{1+\exp(-x)}.$$
+
+让我们从最大化文本序列中所有这些事件的联合概率开始训练词嵌入。具体而言，给定长度为$T$的文本序列，以$w^{(t)}$表示时间步$t$的词，并使上下文窗口为$m$，考虑最大化联合概率：
+
+$$ \prod_{t=1}^{T} \prod_{-m \leq j \leq m,\ j \neq 0} P(D=1\mid w^{(t)}, w^{(t+j)}).$$
+
+然而， 上式只考虑那些正样本的事件。仅当所有词向量都等于无穷大时， 上式中的联合概率才最大化为1。当然，这样的结果毫无意义。为了使目标函数更有意义，*负采样*添加从预定义分布中采样的负样本。
+
+用$S$表示上下文词$w_o$来自中心词$w_c$的上下文窗口的事件。对于这个涉及$w_o$的事件，从预定义分布$P(w)$中采样$K$个不是来自这个上下文窗口*噪声词*。用$N_k$表示噪声词$w_k$（$k=1, \ldots, K$）不是来自$w_c$的上下文窗口的事件。假设正例和负例$S, N_1, \ldots, N_K$的这些事件是相互独立的。负采样将 上式中的联合概率（仅涉及正例）重写为
+
+$$ \prod_{t=1}^{T} \prod_{-m \leq j \leq m,\ j \neq 0} P(w^{(t+j)} \mid w^{(t)}),$$
+
+通过事件$S, N_1, \ldots, N_K$近似条件概率：
+
+$$ P(w^{(t+j)} \mid w^{(t)}) =P(D=1\mid w^{(t)}, w^{(t+j)})\prod_{k=1,\ w_k \sim P(w)}^K P(D=0\mid w^{(t)}, w_k).$$
+
+分别用$i_t$和$h_k$表示词$w^{(t)}$和噪声词$w_k$在文本序列的时间步$t$处的索引。 上式中关于条件概率的对数损失为：
+
+$$
+\begin{aligned}
+-\log P(w^{(t+j)} \mid w^{(t)})
+=& -\log P(D=1\mid w^{(t)}, w^{(t+j)}) - \sum_{k=1,\ w_k \sim P(w)}^K \log P(D=0\mid w^{(t)}, w_k)\\
+=&-  \log\, \sigma\left(\mathbf{u}_{i_{t+j}}^\top \mathbf{v}_{i_t}\right) - \sum_{k=1,\ w_k \sim P(w)}^K \log\left(1-\sigma\left(\mathbf{u}_{h_k}^\top \mathbf{v}_{i_t}\right)\right)\\
+=&-  \log\, \sigma\left(\mathbf{u}_{i_{t+j}}^\top \mathbf{v}_{i_t}\right) - \sum_{k=1,\ w_k \sim P(w)}^K \log\sigma\left(-\mathbf{u}_{h_k}^\top \mathbf{v}_{i_t}\right).
+\end{aligned}
+$$
+
+我们可以看到，现在每个训练步的梯度计算成本与词表大小无关，而是线性依赖于$K$。当将超参数$K$设置为较小的值时，在负采样的每个训练步处的梯度的计算成本较小。
+
+### 层序Softmax
+
+作为另一种近似训练方法，*层序Softmax*（hierarchical softmax）使用二叉树（ 下图中说明的数据结构），其中树的每个叶节点表示词表$\mathcal{V}$中的一个词。
+
+![用于近似训练的分层softmax，其中树的每个叶节点表示词表中的一个词](/img/d2l/hi-softmax.svg)
+
+用$L(w)$表示二叉树中表示字$w$的从根节点到叶节点的路径上的节点数（包括两端）。设$n(w,j)$为该路径上的$j^\mathrm{th}$节点，其上下文字向量为$\mathbf{u}_{n(w, j)}$。例如， 下图中的$L(w_3) = 4$。分层softmax将 上式中的条件概率近似为
+
+$$P(w_o \mid w_c) = \prod_{j=1}^{L(w_o)-1} \sigma\left( [\![  n(w_o, j+1) = \text{leftChild}(n(w_o, j)) ]\!] \cdot \mathbf{u}_{n(w_o, j)}^\top \mathbf{v}_c\right),$$
+
+其中函数$\sigma$在 上式中定义，$\text{leftChild}(n)$是节点$n$的左子节点：如果$x$为真，$[\![x]\!] = 1$;否则$[\![x]\!] = -1$。
+
+为了说明，让我们计算 下图中给定词$w_c$生成词$w_3$的条件概率。这需要$w_c$的词向量$\mathbf{v}_c$和从根到$w_3$的路径（ 下图中加粗的路径）上的非叶节点向量之间的点积，该路径依次向左、向右和向左遍历：
+
+$$P(w_3 \mid w_c) = \sigma(\mathbf{u}_{n(w_3, 1)}^\top \mathbf{v}_c) \cdot \sigma(-\mathbf{u}_{n(w_3, 2)}^\top \mathbf{v}_c) \cdot \sigma(\mathbf{u}_{n(w_3, 3)}^\top \mathbf{v}_c).$$
+
+由$\sigma(x)+\sigma(-x) = 1$，它认为基于任意词$w_c$生成词表$\mathcal{V}$中所有词的条件概率总和为1：
+
+$$\sum_{w \in \mathcal{V}} P(w \mid w_c) = 1.$$
+
+幸运的是，由于二叉树结构，$L(w_o)-1$大约与$\mathcal{O}(\text{log}_2|\mathcal{V}|)$是一个数量级。当词表大小$\mathcal{V}$很大时，与没有近似训练的相比，使用分层softmax的每个训练步的计算代价显著降低。
+
+### 小结
+
+* 负采样通过考虑相互独立的事件来构造损失函数，这些事件同时涉及正例和负例。训练的计算量与每一步的噪声词数成线性关系。
+* 分层softmax使用二叉树中从根节点到叶节点的路径构造损失函数。训练的计算成本取决于词表大小的对数。
+
+### 练习
+
+1. 如何在负采样中对噪声词进行采样？
+1. 验证 上式是否有效。
+1. 如何分别使用负采样和分层softmax训练连续词袋模型？
+
+[Discussions](https://discuss.d2l.ai/t/5741)
+
+<!-- course-full-migration:d2l:word-embedding-dataset -->
+## 用于预训练词嵌入的数据集
+
+现在我们已经了解了word2vec模型的技术细节和大致的训练方法，让我们来看看它们的实现。具体地说，我们将以 相关章节的跳元模型和 相关章节的负采样为例。本节从用于预训练词嵌入模型的数据集开始：数据的原始格式将被转换为可以在训练期间迭代的小批量。
+
+```python
+from d2l import mxnet as d2l
+import math
+from mxnet import gluon, np
+import os
+import random
+```
+
+```python
+#@tab pytorch
+from d2l import torch as d2l
+import math
+import torch
+import os
+import random
+```
+
+```python
+#@tab paddle
+from d2l import paddle as d2l
+import warnings
+warnings.filterwarnings("ignore")
+import math
+import paddle
+import os
+import random
+```
+
+### 读取数据集
+
+我们在这里使用的数据集是[Penn Tree Bank（PTB）](https://catalog.ldc.upenn.edu/LDC99T42)。该语料库取自“华尔街日报”的文章，分为训练集、验证集和测试集。在原始格式中，文本文件的每一行表示由空格分隔的一句话。在这里，我们将每个单词视为一个词元。
+
+```python
+#@tab all
+#@save
+d2l.DATA_HUB['ptb'] = (d2l.DATA_URL + 'ptb.zip',
+                       '319d85e578af0cdc590547f26231e4e31cdf1e42')
+
+#@save
+def read_ptb():
+    """将PTB数据集加载到文本行的列表中"""
+    data_dir = d2l.download_extract('ptb')
+    # Readthetrainingset.
+    with open(os.path.join(data_dir, 'ptb.train.txt')) as f:
+        raw_text = f.read()
+    return [line.split() for line in raw_text.split('\n')]
+
+sentences = read_ptb()
+f'# sentences数: {len(sentences)}'
+```
+
+在读取训练集之后，我们为语料库构建了一个词表，其中出现次数少于10次的任何单词都将由“&lt;unk&gt;”词元替换。请注意，原始数据集还包含表示稀有（未知）单词的“&lt;unk&gt;”词元。
+
+```python
+#@tab all
+vocab = d2l.Vocab(sentences, min_freq=10)
+f'vocab size: {len(vocab)}'
+```
+
+### 下采样
+
+文本数据通常有“the”“a”和“in”等高频词：它们在非常大的语料库中甚至可能出现数十亿次。然而，这些词经常在上下文窗口中与许多不同的词共同出现，提供的有用信息很少。例如，考虑上下文窗口中的词“chip”：直观地说，它与低频单词“intel”的共现比与高频单词“a”的共现在训练中更有用。此外，大量（高频）单词的训练速度很慢。因此，当训练词嵌入模型时，可以对高频单词进行*下采样* Mikolov 等（2013）。具体地说，数据集中的每个词$w_i$将有概率地被丢弃
+
+$$ P(w_i) = \max\left(1 - \sqrt{\frac{t}{f(w_i)}}, 0\right),$$
+
+其中$f(w_i)$是$w_i$的词数与数据集中的总词数的比率，常量$t$是超参数（在实验中为$10^{-4}$）。我们可以看到，只有当相对比率$f(w_i) > t$时，（高频）词$w_i$才能被丢弃，且该词的相对比率越高，被丢弃的概率就越大。
+
+```python
+#@tab all
+#@save
+def subsample(sentences, vocab):
+    """下采样高频词"""
+    # 排除未知词元'<unk>'
+    sentences = [[token for token in line if vocab[token] != vocab.unk]
+                 for line in sentences]
+    counter = d2l.count_corpus(sentences)
+    num_tokens = sum(counter.values())
+
+    # 如果在下采样期间保留词元，则返回True
+    def keep(token):
+        return(random.uniform(0, 1) <
+               math.sqrt(1e-4 / counter[token] * num_tokens))
+
+    return ([[token for token in line if keep(token)] for line in sentences],
+            counter)
+
+subsampled, counter = subsample(sentences, vocab)
+```
+
+下面的代码片段绘制了下采样前后每句话的词元数量的直方图。正如预期的那样，下采样通过删除高频词来显著缩短句子，这将使训练加速。
+
+```python
+#@tab all
+d2l.show_list_len_pair_hist(
+    ['origin', 'subsampled'], '# tokens per sentence',
+    'count', sentences, subsampled);
+```
+
+对于单个词元，高频词“the”的采样率不到1/20。
+
+```python
+#@tab all
+def compare_counts(token):
+    return (f'"{token}"的数量：'
+            f'之前={sum([l.count(token) for l in sentences])}, '
+            f'之后={sum([l.count(token) for l in subsampled])}')
+
+compare_counts('the')
+```
+
+相比之下，低频词“join”则被完全保留。
+
+```python
+#@tab all
+compare_counts('join')
+```
+
+在下采样之后，我们将词元映射到它们在语料库中的索引。
+
+```python
+#@tab all
+corpus = [vocab[line] for line in subsampled]
+corpus[:3]
+```
+
+### 中心词和上下文词的提取
+
+下面的`get_centers_and_contexts`函数从`corpus`中提取所有中心词及其上下文词。它随机采样1到`max_window_size`之间的整数作为上下文窗口。对于任一中心词，与其距离不超过采样上下文窗口大小的词为其上下文词。
+
+```python
+#@tab all
+#@save
+def get_centers_and_contexts(corpus, max_window_size):
+    """返回跳元模型中的中心词和上下文词"""
+    centers, contexts = [], []
+    for line in corpus:
+        # 要形成“中心词-上下文词”对，每个句子至少需要有2个词
+        if len(line) < 2:
+            continue
+        centers += line
+        for i in range(len(line)):  # 上下文窗口中间i
+            window_size = random.randint(1, max_window_size)
+            indices = list(range(max(0, i - window_size),
+                                 min(len(line), i + 1 + window_size)))
+            # 从上下文词中排除中心词
+            indices.remove(i)
+            contexts.append([line[idx] for idx in indices])
+    return centers, contexts
+```
+
+接下来，我们创建一个人工数据集，分别包含7个和3个单词的两个句子。设置最大上下文窗口大小为2，并打印所有中心词及其上下文词。
+
+```python
+#@tab all
+tiny_dataset = [list(range(7)), list(range(7, 10))]
+print('数据集', tiny_dataset)
+for center, context in zip(*get_centers_and_contexts(tiny_dataset, 2)):
+    print('中心词', center, '的上下文词是', context)
+```
+
+在PTB数据集上进行训练时，我们将最大上下文窗口大小设置为5。下面提取数据集中的所有中心词及其上下文词。
+
+```python
+#@tab all
+all_centers, all_contexts = get_centers_and_contexts(corpus, 5)
+f'# “中心词-上下文词对”的数量: {sum([len(contexts) for contexts in all_contexts])}'
+```
+
+### 负采样
+
+我们使用负采样进行近似训练。为了根据预定义的分布对噪声词进行采样，我们定义以下`RandomGenerator`类，其中（可能未规范化的）采样分布通过变量`sampling_weights`传递。
+
+```python
+#@tab all
+#@save
+class RandomGenerator:
+    """根据n个采样权重在{1,...,n}中随机抽取"""
+    def __init__(self, sampling_weights):
+        # Exclude
+        self.population = list(range(1, len(sampling_weights) + 1))
+        self.sampling_weights = sampling_weights
+        self.candidates = []
+        self.i = 0
+
+    def draw(self):
+        if self.i == len(self.candidates):
+            # 缓存k个随机采样结果
+            self.candidates = random.choices(
+                self.population, self.sampling_weights, k=10000)
+            self.i = 0
+        self.i += 1
+        return self.candidates[self.i - 1]
+```
+
+例如，我们可以在索引1、2和3中绘制10个随机变量$X$，采样概率为$P(X=1)=2/9, P(X=2)=3/9$和$P(X=3)=4/9$，如下所示。
+
+```python
+#@tab all
+#@save
+generator = RandomGenerator([2, 3, 4])
+[generator.draw() for _ in range(10)]
+```
+
+对于一对中心词和上下文词，我们随机抽取了`K`个（实验中为5个）噪声词。根据word2vec论文中的建议，将噪声词$w$的采样概率$P(w)$设置为其在字典中的相对频率，其幂为0.75 Mikolov 等（2013）。
+
+```python
+#@tab all
+#@save
+def get_negatives(all_contexts, vocab, counter, K):
+    """返回负采样中的噪声词"""
+    # 索引为1、2、...（索引0是词表中排除的未知标记）
+    sampling_weights = [counter[vocab.to_tokens(i)]**0.75
+                        for i in range(1, len(vocab))]
+    all_negatives, generator = [], RandomGenerator(sampling_weights)
+    for contexts in all_contexts:
+        negatives = []
+        while len(negatives) < len(contexts) * K:
+            neg = generator.draw()
+            # 噪声词不能是上下文词
+            if neg not in contexts:
+                negatives.append(neg)
+        all_negatives.append(negatives)
+    return all_negatives
+
+all_negatives = get_negatives(all_contexts, vocab, counter, 5)
+```
+
+### 小批量加载训练实例
+
+在提取所有中心词及其上下文词和采样噪声词后，将它们转换成小批量的样本，在训练过程中可以迭代加载。
+
+在小批量中，$i^\mathrm{th}$个样本包括中心词及其$n_i$个上下文词和$m_i$个噪声词。由于上下文窗口大小不同，$n_i+m_i$对于不同的$i$是不同的。因此，对于每个样本，我们在`contexts_negatives`个变量中将其上下文词和噪声词连结起来，并填充零，直到连结长度达到$\max_i n_i+m_i$(`max_len`)。为了在计算损失时排除填充，我们定义了掩码变量`masks`。在`masks`中的元素和`contexts_negatives`中的元素之间存在一一对应关系，其中`masks`中的0（否则为1）对应于`contexts_negatives`中的填充。
+
+为了区分正反例，我们在`contexts_negatives`中通过一个`labels`变量将上下文词与噪声词分开。类似于`masks`，在`labels`中的元素和`contexts_negatives`中的元素之间也存在一一对应关系，其中`labels`中的1（否则为0）对应于`contexts_negatives`中的上下文词的正例。
+
+上述思想在下面的`batchify`函数中实现。其输入`data`是长度等于批量大小的列表，其中每个元素是由中心词`center`、其上下文词`context`和其噪声词`negative`组成的样本。此函数返回一个可以在训练期间加载用于计算的小批量，例如包括掩码变量。
+
+```python
+#@tab all
+#@save
+def batchify(data):
+    """返回带有负采样的跳元模型的小批量样本"""
+    max_len = max(len(c) + len(n) for _, c, n in data)
+    centers, contexts_negatives, masks, labels = [], [], [], []
+    for center, context, negative in data:
+        cur_len = len(context) + len(negative)
+        centers += [center]
+        contexts_negatives += \
+            [context + negative + [0] * (max_len - cur_len)]
+        masks += [[1] * cur_len + [0] * (max_len - cur_len)]
+        labels += [[1] * len(context) + [0] * (max_len - len(context))]
+    return (d2l.reshape(d2l.tensor(centers), (-1, 1)), d2l.tensor(
+        contexts_negatives), d2l.tensor(masks), d2l.tensor(labels))
+```
+
+让我们使用一个小批量的两个样本来测试此函数。
+
+```python
+#@tab all
+x_1 = (1, [2, 2], [3, 3, 3, 3])
+x_2 = (1, [2, 2, 2], [3, 3])
+batch = batchify((x_1, x_2))
+
+names = ['centers', 'contexts_negatives', 'masks', 'labels']
+for name, data in zip(names, batch):
+    print(name, '=', data)
+```
+
+### 整合代码
+
+最后，我们定义了读取PTB数据集并返回数据迭代器和词表的`load_data_ptb`函数。
+
+```python
+#@save
+def load_data_ptb(batch_size, max_window_size, num_noise_words):
+    """下载PTB数据集，然后将其加载到内存中"""
+    sentences = read_ptb()
+    vocab = d2l.Vocab(sentences, min_freq=10)
+    subsampled, counter = subsample(sentences, vocab)
+    corpus = [vocab[line] for line in subsampled]
+    all_centers, all_contexts = get_centers_and_contexts(
+        corpus, max_window_size)
+    all_negatives = get_negatives(
+        all_contexts, vocab, counter, num_noise_words)
+    dataset = gluon.data.ArrayDataset(
+        all_centers, all_contexts, all_negatives)
+    data_iter = gluon.data.DataLoader(
+        dataset, batch_size, shuffle=True,batchify_fn=batchify,
+        num_workers=d2l.get_dataloader_workers())
+    return data_iter, vocab
+```
+
+```python
+#@tab pytorch
+#@save
+def load_data_ptb(batch_size, max_window_size, num_noise_words):
+    """下载PTB数据集，然后将其加载到内存中"""
+    num_workers = d2l.get_dataloader_workers()
+    sentences = read_ptb()
+    vocab = d2l.Vocab(sentences, min_freq=10)
+    subsampled, counter = subsample(sentences, vocab)
+    corpus = [vocab[line] for line in subsampled]
+    all_centers, all_contexts = get_centers_and_contexts(
+        corpus, max_window_size)
+    all_negatives = get_negatives(
+        all_contexts, vocab, counter, num_noise_words)
+
+    class PTBDataset(torch.utils.data.Dataset):
+        def __init__(self, centers, contexts, negatives):
+            assert len(centers) == len(contexts) == len(negatives)
+            self.centers = centers
+            self.contexts = contexts
+            self.negatives = negatives
+
+        def __getitem__(self, index):
+            return (self.centers[index], self.contexts[index],
+                    self.negatives[index])
+
+        def __len__(self):
+            return len(self.centers)
+
+    dataset = PTBDataset(all_centers, all_contexts, all_negatives)
+
+    data_iter = torch.utils.data.DataLoader(
+        dataset, batch_size, shuffle=True, 
+        collate_fn=batchify, num_workers=num_workers)
+    return data_iter, vocab
+```
+
+```python
+#@tab paddle
+#@save
+def load_data_ptb(batch_size, max_window_size, num_noise_words):
+    """下载PTB数据集，然后将其加载到内存中"""
+    num_workers = d2l.get_dataloader_workers()
+    sentences = read_ptb()
+    vocab = d2l.Vocab(sentences, min_freq=10)
+    subsampled, counter = subsample(sentences, vocab)
+    corpus = [vocab[line] for line in subsampled]
+    all_centers, all_contexts = get_centers_and_contexts(
+        corpus, max_window_size)
+    all_negatives = get_negatives(
+        all_contexts, vocab, counter, num_noise_words)
+
+    class PTBDataset(paddle.io.Dataset):
+        def __init__(self, centers, contexts, negatives):
+            assert len(centers) == len(contexts) == len(negatives)
+            self.centers = centers
+            self.contexts = contexts
+            self.negatives = negatives
+
+        def __getitem__(self, index):
+            return (self.centers[index], self.contexts[index],
+                    self.negatives[index])
+
+        def __len__(self):
+            return len(self.centers)
+
+    dataset = PTBDataset(all_centers, all_contexts, all_negatives)
+
+    data_iter = paddle.io.DataLoader(
+        dataset, batch_size=batch_size, shuffle=True, return_list=True, 
+        collate_fn=batchify, num_workers=num_workers)
+    return data_iter, vocab
+```
+
+让我们打印数据迭代器的第一个小批量。
+
+```python
+#@tab all
+data_iter, vocab = load_data_ptb(512, 5, 5)
+for batch in data_iter:
+    for name, data in zip(names, batch):
+        print(name, 'shape:', data.shape)
+    break
+```
+
+### 小结
+
+* 高频词在训练中可能不是那么有用。我们可以对他们进行下采样，以便在训练中加快速度。
+* 为了提高计算效率，我们以小批量方式加载样本。我们可以定义其他变量来区分填充标记和非填充标记，以及正例和负例。
+
+### 练习
+
+1. 如果不使用下采样，本节中代码的运行时间会发生什么变化？
+1. `RandomGenerator`类缓存`k`个随机采样结果。将`k`设置为其他值，看看它如何影响数据加载速度。
+1. 本节代码中的哪些其他超参数可能会影响数据加载速度？
+
+**〔mxnet〕**
+[Discussions](https://discuss.d2l.ai/t/5734)
+
+**〔pytorch〕**
+[Discussions](https://discuss.d2l.ai/t/5735)
+
+**〔paddle〕**
+[Discussions](https://discuss.d2l.ai/t/11816)
+
+<!-- course-full-migration:d2l:word2vec-pretraining -->
+## 预训练word2vec
+
+我们继续实现 相关章节中定义的跳元语法模型。然后，我们将在PTB数据集上使用负采样预训练word2vec。首先，让我们通过调用`d2l.load_data_ptb`函数来获得该数据集的数据迭代器和词表，该函数在 相关章节中进行了描述。
+
+```python
+from d2l import mxnet as d2l
+import math
+from mxnet import autograd, gluon, np, npx
+from mxnet.gluon import nn
+npx.set_np()
+
+batch_size, max_window_size, num_noise_words = 512, 5, 5
+data_iter, vocab = d2l.load_data_ptb(batch_size, max_window_size,
+                                     num_noise_words)
+```
+
+```python
+#@tab pytorch
+from d2l import torch as d2l
+import math
+import torch
+from torch import nn
+
+batch_size, max_window_size, num_noise_words = 512, 5, 5
+data_iter, vocab = d2l.load_data_ptb(batch_size, max_window_size,
+                                     num_noise_words)
+```
+
+```python
+#@tab paddle
+from d2l import paddle as d2l
+import warnings
+warnings.filterwarnings("ignore")
+import math
+import paddle
+from paddle import nn
+
+batch_size, max_window_size, num_noise_words = 512, 5, 5
+data_iter, vocab = d2l.load_data_ptb(batch_size, max_window_size,
+                                     num_noise_words)
+```
+
+### 跳元模型
+
+我们通过嵌入层和批量矩阵乘法实现了跳元模型。首先，让我们回顾一下嵌入层是如何工作的。
+
+#### 嵌入层
+
+如 相关章节中所述，嵌入层将词元的索引映射到其特征向量。该层的权重是一个矩阵，其行数等于字典大小（`input_dim`），列数等于每个标记的向量维数（`output_dim`）。在词嵌入模型训练之后，这个权重就是我们所需要的。
+
+```python
+embed = nn.Embedding(input_dim=20, output_dim=4)
+embed.initialize()
+embed.weight
+```
+
+```python
+#@tab pytorch
+embed = nn.Embedding(num_embeddings=20, embedding_dim=4)
+print(f'Parameter embedding_weight ({embed.weight.shape}, '
+      f'dtype={embed.weight.dtype})')
+```
+
+```python
+#@tab paddle
+embed = nn.Embedding(num_embeddings=20, embedding_dim=4)
+print(f'Parameter embedding_weight ({embed.weight.shape}, '
+      f'dtype={embed.weight.dtype})')
+```
+
+嵌入层的输入是词元（词）的索引。对于任何词元索引$i$，其向量表示可以从嵌入层中的权重矩阵的第$i$行获得。由于向量维度（`output_dim`）被设置为4，因此当小批量词元索引的形状为（2，3）时，嵌入层返回具有形状（2，3，4）的向量。
+
+```python
+#@tab all
+x = d2l.tensor([[1, 2, 3], [4, 5, 6]])
+embed(x)
+```
+
+#### 定义前向传播
+
+在前向传播中，跳元语法模型的输入包括形状为（批量大小，1）的中心词索引`center`和形状为（批量大小，`max_len`）的上下文与噪声词索引`contexts_and_negatives`，其中`max_len`在 相关章节中定义。这两个变量首先通过嵌入层从词元索引转换成向量，然后它们的批量矩阵相乘（在 相关章节中描述）返回形状为（批量大小，1，`max_len`）的输出。输出中的每个元素是中心词向量和上下文或噪声词向量的点积。
+
+```python
+def skip_gram(center, contexts_and_negatives, embed_v, embed_u):
+    v = embed_v(center)
+    u = embed_u(contexts_and_negatives)
+    pred = npx.batch_dot(v, u.swapaxes(1, 2))
+    return pred
+```
+
+```python
+#@tab pytorch
+def skip_gram(center, contexts_and_negatives, embed_v, embed_u):
+    v = embed_v(center)
+    u = embed_u(contexts_and_negatives)
+    pred = torch.bmm(v, u.permute(0, 2, 1))
+    return pred
+```
+
+```python
+#@tab paddle
+def skip_gram(center, contexts_and_negatives, embed_v, embed_u):
+    v = embed_v(center)
+    u = embed_u(contexts_and_negatives)
+    pred = paddle.bmm(v, u.transpose(perm=[0, 2, 1]))
+    return pred
+```
+
+让我们为一些样例输入打印此`skip_gram`函数的输出形状。
+
+```python
+skip_gram(np.ones((2, 1)), np.ones((2, 4)), embed, embed).shape
+```
+
+```python
+#@tab pytorch
+skip_gram(torch.ones((2, 1), dtype=torch.long),
+          torch.ones((2, 4), dtype=torch.long), embed, embed).shape
+```
+
+```python
+#@tab paddle
+skip_gram(paddle.ones((2, 1), dtype='int64'),
+          paddle.ones((2, 4), dtype='int64'), embed, embed).shape
+```
+
+### 训练
+
+在训练带负采样的跳元模型之前，我们先定义它的损失函数。
+
+#### 二元交叉熵损失
+
+根据 相关章节中负采样损失函数的定义，我们将使用二元交叉熵损失。
+
+```python
+loss = gluon.loss.SigmoidBCELoss()
+```
+
+```python
+#@tab pytorch
+class SigmoidBCELoss(nn.Module):
+    # 带掩码的二元交叉熵损失
+    def __init__(self):
+        super().__init__()
+
+    def forward(self, inputs, target, mask=None):
+        out = nn.functional.binary_cross_entropy_with_logits(
+            inputs, target, weight=mask, reduction="none")
+        return out.mean(dim=1)
+
+loss = SigmoidBCELoss()
+```
+
+```python
+#@tab paddle
+class SigmoidBCELoss(nn.Layer):
+    # 带掩码的二元交叉熵损失
+    def __init__(self):
+        super().__init__()
+
+    def forward(self, inputs, target, mask=None):
+        out = nn.functional.binary_cross_entropy_with_logits(
+            logit=inputs, label=target, weight=mask, reduction="none")
+        return out.mean(axis=1)
+
+loss = SigmoidBCELoss()
+```
+
+回想一下我们在 相关章节中对掩码变量和标签变量的描述。下面计算给定变量的二进制交叉熵损失。
+
+```python
+#@tab mxnet, pytorch
+pred = d2l.tensor([[1.1, -2.2, 3.3, -4.4]] * 2)
+label = d2l.tensor([[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0]])
+mask = d2l.tensor([[1, 1, 1, 1], [1, 1, 0, 0]])
+loss(pred, label, mask) * mask.shape[1] / mask.sum(axis=1)
+```
+
+```python
+#@tab paddle
+pred = d2l.tensor([[1.1, -2.2, 3.3, -4.4]] * 2)
+label = d2l.tensor([[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0]])
+mask = d2l.tensor([[1, 1, 1, 1], [1, 1, 0, 0]], dtype='float32')
+loss(pred, label, mask) * mask.shape[1] / mask.sum(axis=1)
+```
+
+下面显示了如何使用二元交叉熵损失中的Sigmoid激活函数（以较低效率的方式）计算上述结果。我们可以将这两个输出视为两个规范化的损失，在非掩码预测上进行平均。
+
+```python
+#@tab all
+def sigmd(x):
+    return -math.log(1 / (1 + math.exp(-x)))
+
+print(f'{(sigmd(1.1) + sigmd(2.2) + sigmd(-3.3) + sigmd(4.4)) / 4:.4f}')
+print(f'{(sigmd(-1.1) + sigmd(-2.2)) / 2:.4f}')
+```
+
+#### 初始化模型参数
+
+我们定义了两个嵌入层，将词表中的所有单词分别作为中心词和上下文词使用。字向量维度`embed_size`被设置为100。
+
+```python
+embed_size = 100
+net = nn.Sequential()
+net.add(nn.Embedding(input_dim=len(vocab), output_dim=embed_size),
+        nn.Embedding(input_dim=len(vocab), output_dim=embed_size))
+```
+
+```python
+#@tab pytorch, paddle
+embed_size = 100
+net = nn.Sequential(nn.Embedding(num_embeddings=len(vocab),
+                                 embedding_dim=embed_size),
+                    nn.Embedding(num_embeddings=len(vocab),
+                                 embedding_dim=embed_size))
+```
+
+#### 定义训练阶段代码
+
+训练阶段代码实现定义如下。由于填充的存在，损失函数的计算与以前的训练函数略有不同。
+
+```python
+def train(net, data_iter, lr, num_epochs, device=d2l.try_gpu()):
+    net.initialize(ctx=device, force_reinit=True)
+    trainer = gluon.Trainer(net.collect_params(), 'adam',
+                            {'learning_rate': lr})
+    animator = d2l.Animator(xlabel='epoch', ylabel='loss',
+                            xlim=[1, num_epochs])
+    # 规范化的损失之和，规范化的损失数
+    metric = d2l.Accumulator(2)
+    for epoch in range(num_epochs):
+        timer, num_batches = d2l.Timer(), len(data_iter)
+        for i, batch in enumerate(data_iter):
+            center, context_negative, mask, label = [
+                data.as_in_ctx(device) for data in batch]
+            with autograd.record():
+                pred = skip_gram(center, context_negative, net[0], net[1])
+                l = (loss(pred.reshape(label.shape), label, mask) *
+                     mask.shape[1] / mask.sum(axis=1))
+            l.backward()
+            trainer.step(batch_size)
+            metric.add(l.sum(), l.size)
+            if (i + 1) % (num_batches // 5) == 0 or i == num_batches - 1:
+                animator.add(epoch + (i + 1) / num_batches,
+                             (metric[0] / metric[1],))
+    print(f'loss {metric[0] / metric[1]:.3f}, '
+          f'{metric[1] / timer.stop():.1f} tokens/sec on {str(device)}')
+```
+
+```python
+#@tab pytorch
+def train(net, data_iter, lr, num_epochs, device=d2l.try_gpu()):
+    def init_weights(m):
+        if type(m) == nn.Embedding:
+            nn.init.xavier_uniform_(m.weight)
+    net.apply(init_weights)
+    net = net.to(device)
+    optimizer = torch.optim.Adam(net.parameters(), lr=lr)
+    animator = d2l.Animator(xlabel='epoch', ylabel='loss',
+                            xlim=[1, num_epochs])
+    # 规范化的损失之和，规范化的损失数
+    metric = d2l.Accumulator(2)
+    for epoch in range(num_epochs):
+        timer, num_batches = d2l.Timer(), len(data_iter)
+        for i, batch in enumerate(data_iter):
+            optimizer.zero_grad()
+            center, context_negative, mask, label = [
+                data.to(device) for data in batch]
+
+            pred = skip_gram(center, context_negative, net[0], net[1])
+            l = (loss(pred.reshape(label.shape).float(), label.float(), mask)
+                     / mask.sum(axis=1) * mask.shape[1])
+            l.sum().backward()
+            optimizer.step()
+            metric.add(l.sum(), l.numel())
+            if (i + 1) % (num_batches // 5) == 0 or i == num_batches - 1:
+                animator.add(epoch + (i + 1) / num_batches,
+                             (metric[0] / metric[1],))
+    print(f'loss {metric[0] / metric[1]:.3f}, '
+          f'{metric[1] / timer.stop():.1f} tokens/sec on {str(device)}')
+```
+
+```python
+#@tab paddle
+def train(net, data_iter, lr, num_epochs, device=d2l.try_gpu()):
+    def init_weights(m):
+        if type(m) == nn.Embedding:
+            nn.initializer.XavierUniform(m.weight)
+    net.apply(init_weights)
+    optimizer = paddle.optimizer.Adam(learning_rate=lr, parameters=net.parameters())
+    animator = d2l.Animator(xlabel='epoch', ylabel='loss',
+                            xlim=[1, num_epochs])
+    # 规范化的损失之和，规范化的损失数
+    metric = d2l.Accumulator(2)
+    for epoch in range(num_epochs):
+        timer, num_batches = d2l.Timer(), len(data_iter)
+        for i, batch in enumerate(data_iter):
+            optimizer.clear_grad()
+            center, context_negative, mask, label = [
+                paddle.to_tensor(data, place=device) for data in batch]
+
+            pred = skip_gram(center, context_negative, net[0], net[1])
+            l = (loss(pred.reshape(label.shape), paddle.to_tensor(label, dtype='float32'), 
+                        paddle.to_tensor(mask, dtype='float32'))
+                     / mask.sum(axis=1) * mask.shape[1])
+            l.sum().backward()
+            optimizer.step()
+            metric.add(l.sum(), l.numel())
+            if (i + 1) % (num_batches // 5) == 0 or i == num_batches - 1:
+                animator.add(epoch + (i + 1) / num_batches,
+                             (metric[0] / metric[1],))
+    print(f'loss {metric[0] / metric[1]:.3f}, '
+          f'{metric[1] / timer.stop():.1f} tokens/sec on {str(device)}')
+```
+
+现在，我们可以使用负采样来训练跳元模型。
+
+```python
+#@tab all
+lr, num_epochs = 0.002, 5
+train(net, data_iter, lr, num_epochs)
+```
+
+### 应用词嵌入
+
+在训练word2vec模型之后，我们可以使用训练好模型中词向量的余弦相似度来从词表中找到与输入单词语义最相似的单词。
+
+```python
+def get_similar_tokens(query_token, k, embed):
+    W = embed.weight.data()
+    x = W[vocab[query_token]]
+    # 计算余弦相似性。增加1e-9以获得数值稳定性
+    cos = np.dot(W, x) / np.sqrt(np.sum(W * W, axis=1) * np.sum(x * x) + \
+          1e-9)
+    topk = npx.topk(cos, k=k+1, ret_typ='indices').asnumpy().astype('int32')
+    for i in topk[1:]:  # 删除输入词
+        print(f'cosine sim={float(cos[i]):.3f}: {vocab.to_tokens(i)}')
+
+get_similar_tokens('chip', 3, net[0])
+```
+
+```python
+#@tab pytorch
+def get_similar_tokens(query_token, k, embed):
+    W = embed.weight.data
+    x = W[vocab[query_token]]
+    # 计算余弦相似性。增加1e-9以获得数值稳定性
+    cos = torch.mv(W, x) / torch.sqrt(torch.sum(W * W, dim=1) *
+                                      torch.sum(x * x) + 1e-9)
+    topk = torch.topk(cos, k=k+1)[1].cpu().numpy().astype('int32')
+    for i in topk[1:]:  # 删除输入词
+        print(f'cosine sim={float(cos[i]):.3f}: {vocab.to_tokens(i)}')
+
+get_similar_tokens('chip', 3, net[0])
+```
+
+```python
+#@tab paddle
+def get_similar_tokens(query_token, k, embed):
+    W = embed.weight
+    x = W[vocab[query_token]]
+    # 计算余弦相似性。增加1e-9以获得数值稳定性
+    cos = paddle.mv(W, x) / paddle.sqrt(paddle.sum(W * W, axis=1) *
+                                        paddle.sum(x * x) + 1e-9)
+    topk = paddle.topk(cos, k=k+1)[1].numpy().astype('int32')
+    for i in topk[1:]:  # 删除输入词
+        print(f'cosine sim={float(cos[i]):.3f}: {vocab.to_tokens(i)}')
+
+get_similar_tokens('chip', 3, net[0])
+```
+
+### 小结
+
+* 我们可以使用嵌入层和二元交叉熵损失来训练带负采样的跳元模型。
+* 词嵌入的应用包括基于词向量的余弦相似度为给定词找到语义相似的词。
+
+### 练习
+
+1. 使用训练好的模型，找出其他输入词在语义上相似的词。您能通过调优超参数来改进结果吗？
+1. 当训练语料库很大时，在更新模型参数时，我们经常对当前小批量的*中心词*进行上下文词和噪声词的采样。换言之，同一中心词在不同的训练迭代轮数可以有不同的上下文词或噪声词。这种方法的好处是什么？尝试实现这种训练方法。
+
+**〔mxnet〕**
+[Discussions](https://discuss.d2l.ai/t/5739)
+
+**〔pytorch〕**
+[Discussions](https://discuss.d2l.ai/t/5740)
+
+**〔paddle〕**
+[Discussions](https://discuss.d2l.ai/t/11817)
+
+<!-- course-full-migration:d2l:subword-embedding -->
+## 子词嵌入
+
+在英语中，“helps”“helped”和“helping”等单词都是同一个词“help”的变形形式。“dog”和“dogs”之间的关系与“cat”和“cats”之间的关系相同，“boy”和“boyfriend”之间的关系与“girl”和“girlfriend”之间的关系相同。在法语和西班牙语等其他语言中，许多动词有40多种变形形式，而在芬兰语中，名词最多可能有15种变形。在语言学中，形态学研究单词形成和词汇关系。但是，word2vec和GloVe都没有对词的内部结构进行探讨。
+
+### fastText模型
+
+回想一下词在word2vec中是如何表示的。在跳元模型和连续词袋模型中，同一词的不同变形形式直接由不同的向量表示，不需要共享参数。为了使用形态信息，*fastText模型*提出了一种*子词嵌入*方法，其中子词是一个字符$n$-gram Bojanowski 等（2017）。fastText可以被认为是子词级跳元模型，而非学习词级向量表示，其中每个*中心词*由其子词级向量之和表示。
+
+让我们来说明如何以单词“where”为例获得fastText中每个中心词的子词。首先，在词的开头和末尾添加特殊字符“&lt;”和“&gt;”，以将前缀和后缀与其他子词区分开来。
+然后，从词中提取字符$n$-gram。
+例如，值$n=3$时，我们将获得长度为3的所有子词：
+“&lt;wh”“whe”“her”“ere”“re&gt;”和特殊子词“&lt;where&gt;”。
+
+在fastText中，对于任意词$w$，用$\mathcal{G}_w$表示其长度在3和6之间的所有子词与其特殊子词的并集。词表是所有词的子词的集合。假设$\mathbf{z}_g$是词典中的子词$g$的向量，则跳元模型中作为中心词的词$w$的向量$\mathbf{v}_w$是其子词向量的和：
+
+$$\mathbf{v}_w = \sum_{g\in\mathcal{G}_w} \mathbf{z}_g.$$
+
+fastText的其余部分与跳元模型相同。与跳元模型相比，fastText的词量更大，模型参数也更多。此外，为了计算一个词的表示，它的所有子词向量都必须求和，这导致了更高的计算复杂度。然而，由于具有相似结构的词之间共享来自子词的参数，罕见词甚至词表外的词在fastText中可能获得更好的向量表示。
+
+### 字节对编码（Byte Pair Encoding）
+
+在fastText中，所有提取的子词都必须是指定的长度，例如$3$到$6$，因此词表大小不能预定义。为了在固定大小的词表中允许可变长度的子词，我们可以应用一种称为*字节对编码*（Byte Pair Encoding，BPE）的压缩算法来提取子词 Sennrich 等（2015）。
+
+字节对编码执行训练数据集的统计分析，以发现单词内的公共符号，诸如任意长度的连续字符。从长度为1的符号开始，字节对编码迭代地合并最频繁的连续符号对以产生新的更长的符号。请注意，为提高效率，不考虑跨越单词边界的对。最后，我们可以使用像子词这样的符号来切分单词。字节对编码及其变体已经用于诸如GPT-2 Radford 等（2019）和RoBERTa Liu 等（2019）等自然语言处理预训练模型中的输入表示。在下面，我们将说明字节对编码是如何工作的。
+
+首先，我们将符号词表初始化为所有英文小写字符、特殊的词尾符号`'_'`和特殊的未知符号`'[UNK]'`。
+
+```python
+#@tab mxnet, pytorch
+import collections
+
+symbols = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm',
+           'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z',
+           '_', '[UNK]']
+           
+```
+
+```python
+#@tab paddle
+import collections
+
+symbols = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm',
+           'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z',
+           '_', '[UNK]']
+           
+```
+
+因为我们不考虑跨越词边界的符号对，所以我们只需要一个字典`raw_token_freqs`将词映射到数据集中的频率（出现次数）。注意，特殊符号`'_'`被附加到每个词的尾部，以便我们可以容易地从输出符号序列（例如，“a_all er_man”）恢复单词序列（例如，“a_all er_man”）。由于我们仅从单个字符和特殊符号的词开始合并处理，所以在每个词（词典`token_freqs`的键）内的每对连续字符之间插入空格。换句话说，空格是词中符号之间的分隔符。
+
+```python
+#@tab all
+raw_token_freqs = {'fast_': 4, 'faster_': 3, 'tall_': 5, 'taller_': 4}
+token_freqs = {}
+for token, freq in raw_token_freqs.items():
+    token_freqs[' '.join(list(token))] = raw_token_freqs[token]
+token_freqs
+```
+
+我们定义以下`get_max_freq_pair`函数，其返回词内最频繁的连续符号对，其中词来自输入词典`token_freqs`的键。
+
+```python
+#@tab all
+def get_max_freq_pair(token_freqs):
+    pairs = collections.defaultdict(int)
+    for token, freq in token_freqs.items():
+        symbols = token.split()
+        for i in range(len(symbols) - 1):
+            # “pairs”的键是两个连续符号的元组
+            pairs[symbols[i], symbols[i + 1]] += freq
+    return max(pairs, key=pairs.get)  # 具有最大值的“pairs”键
+```
+
+作为基于连续符号频率的贪心方法，字节对编码将使用以下`merge_symbols`函数来合并最频繁的连续符号对以产生新符号。
+
+```python
+#@tab all
+def merge_symbols(max_freq_pair, token_freqs, symbols):
+    symbols.append(''.join(max_freq_pair))
+    new_token_freqs = dict()
+    for token, freq in token_freqs.items():
+        new_token = token.replace(' '.join(max_freq_pair),
+                                  ''.join(max_freq_pair))
+        new_token_freqs[new_token] = token_freqs[token]
+    return new_token_freqs
+```
+
+现在，我们对词典`token_freqs`的键迭代地执行字节对编码算法。在第一次迭代中，最频繁的连续符号对是`'t'`和`'a'`，因此字节对编码将它们合并以产生新符号`'ta'`。在第二次迭代中，字节对编码继续合并`'ta'`和`'l'`以产生另一个新符号`'tal'`。
+
+```python
+#@tab all
+num_merges = 10
+for i in range(num_merges):
+    max_freq_pair = get_max_freq_pair(token_freqs)
+    token_freqs = merge_symbols(max_freq_pair, token_freqs, symbols)
+    print(f'合并# {i+1}:',max_freq_pair)
+```
+
+在字节对编码的10次迭代之后，我们可以看到列表`symbols`现在又包含10个从其他符号迭代合并而来的符号。
+
+```python
+#@tab all
+print(symbols)
+```
+
+对于在词典`raw_token_freqs`的键中指定的同一数据集，作为字节对编码算法的结果，数据集中的每个词现在被子词“fast_”“fast”“er_”“tall_”和“tall”分割。例如，单词“fast er_”和“tall er_”分别被分割为“fast er_”和“tall er_”。
+
+```python
+#@tab all
+print(list(token_freqs.keys()))
+```
+
+请注意，字节对编码的结果取决于正在使用的数据集。我们还可以使用从一个数据集学习的子词来切分另一个数据集的单词。作为一种贪心方法，下面的`segment_BPE`函数尝试将单词从输入参数`symbols`分成可能最长的子词。
+
+```python
+#@tab all
+def segment_BPE(tokens, symbols):
+    outputs = []
+    for token in tokens:
+        start, end = 0, len(token)
+        cur_output = []
+        # 具有符号中可能最长子字的词元段
+        while start < len(token) and start < end:
+            if token[start: end] in symbols:
+                cur_output.append(token[start: end])
+                start = end
+                end = len(token)
+            else:
+                end -= 1
+        if start < len(token):
+            cur_output.append('[UNK]')
+        outputs.append(' '.join(cur_output))
+    return outputs
+```
+
+我们使用列表`symbols`中的子词（从前面提到的数据集学习）来表示另一个数据集的`tokens`。
+
+```python
+#@tab all
+tokens = ['tallest_', 'fatter_']
+print(segment_BPE(tokens, symbols))
+```
+
+### 小结
+
+* fastText模型提出了一种子词嵌入方法：基于word2vec中的跳元模型，它将中心词表示为其子词向量之和。
+* 字节对编码执行训练数据集的统计分析，以发现词内的公共符号。作为一种贪心方法，字节对编码迭代地合并最频繁的连续符号对。
+* 子词嵌入可以提高稀有词和词典外词的表示质量。
+
+### 练习
+
+1. 例如，英语中大约有$3\times 10^8$种可能的$6$-元组。子词太多会有什么问题呢？如何解决这个问题？提示:请参阅fastText论文第3.2节末尾 Bojanowski 等（2017）。
+1. 如何在连续词袋模型的基础上设计一个子词嵌入模型？
+1. 要获得大小为$m$的词表，当初始符号词表大小为$n$时，需要多少合并操作？
+1. 如何扩展字节对编码的思想来提取短语？
+
+**〔mxnet〕**
+[Discussions](https://discuss.d2l.ai/t/5747)
+
+**〔pytorch〕**
+[Discussions](https://discuss.d2l.ai/t/5748)
+
+**〔paddle〕**
+[Discussions](https://discuss.d2l.ai/t/11818)
+
+<!-- course-full-migration:d2l:glove -->
+## 全局向量的词嵌入（GloVe）
+
+上下文窗口内的词共现可以携带丰富的语义信息。例如，在一个大型语料库中，“固体”比“气体”更有可能与“冰”共现，但“气体”一词与“蒸汽”的共现频率可能比与“冰”的共现频率更高。此外，可以预先计算此类共现的全局语料库统计数据：这可以提高训练效率。为了利用整个语料库中的统计信息进行词嵌入，让我们首先回顾 相关章节中的跳元模型，但是使用全局语料库统计（如共现计数）来解释它。
+
+### 带全局语料统计的跳元模型
+
+用$q_{ij}$表示词$w_j$的条件概率$P(w_j\mid w_i)$，在跳元模型中给定词$w_i$，我们有：
+
+$$q_{ij}=\frac{\exp(\mathbf{u}_j^\top \mathbf{v}_i)}{ \sum_{k \in \mathcal{V}} \text{exp}(\mathbf{u}_k^\top \mathbf{v}_i)},$$
+
+其中，对于任意索引$i$，向量$\mathbf{v}_i$和$\mathbf{u}_i$分别表示词$w_i$作为中心词和上下文词，且$\mathcal{V} = \{0, 1, \ldots, |\mathcal{V}|-1\}$是词表的索引集。
+
+考虑词$w_i$可能在语料库中出现多次。在整个语料库中，所有以$w_i$为中心词的上下文词形成一个词索引的*多重集*$\mathcal{C}_i$，该索引允许同一元素的多个实例。对于任何元素，其实例数称为其*重数*。举例说明，假设词$w_i$在语料库中出现两次，并且在两个上下文窗口中以$w_i$为其中心词的上下文词索引是$k, j, m, k$和$k, l, k, j$。因此，多重集$\mathcal{C}_i = \{j, j, k, k, k, k, l, m\}$，其中元素$j, k, l, m$的重数分别为2、4、1、1。
+
+现在，让我们将多重集$\mathcal{C}_i$中的元素$j$的重数表示为$x_{ij}$。这是词$w_j$（作为上下文词）和词$w_i$（作为中心词）在整个语料库的同一上下文窗口中的全局共现计数。使用这样的全局语料库统计，跳元模型的损失函数等价于：
+
+$$-\sum_{i\in\mathcal{V}}\sum_{j\in\mathcal{V}} x_{ij} \log\,q_{ij}.$$
+
+我们用$x_i$表示上下文窗口中的所有上下文词的数量，其中$w_i$作为它们的中心词出现，这相当于$|\mathcal{C}_i|$。设$p_{ij}$为用于生成上下文词$w_j$的条件概率$x_{ij}/x_i$。给定中心词$w_i$， 上式可以重写为：
+
+$$-\sum_{i\in\mathcal{V}} x_i \sum_{j\in\mathcal{V}} p_{ij} \log\,q_{ij}.$$
+
+在 上式中，$-\sum_{j\in\mathcal{V}} p_{ij} \log\,q_{ij}$计算全局语料统计的条件分布$p_{ij}$和模型预测的条件分布$q_{ij}$的交叉熵。如上所述，这一损失也按$x_i$加权。在 上式中最小化损失函数将使预测的条件分布接近全局语料库统计中的条件分布。
+
+虽然交叉熵损失函数通常用于测量概率分布之间的距离，但在这里可能不是一个好的选择。一方面，正如我们在 相关章节中提到的，规范化$q_{ij}$的代价在于整个词表的求和，这在计算上可能非常昂贵。另一方面，来自大型语料库的大量罕见事件往往被交叉熵损失建模，从而赋予过多的权重。
+
+### GloVe模型
+
+有鉴于此，*GloVe*模型基于平方损失 Pennington 等（2014）对跳元模型做了三个修改：
+
+1. 使用变量$p'_{ij}=x_{ij}$和$q'_{ij}=\exp(\mathbf{u}_j^\top \mathbf{v}_i)$
+而非概率分布，并取两者的对数。所以平方损失项是$\left(\log\,p'_{ij} - \log\,q'_{ij}\right)^2 = \left(\mathbf{u}_j^\top \mathbf{v}_i - \log\,x_{ij}\right)^2$。
+2. 为每个词$w_i$添加两个标量模型参数：中心词偏置$b_i$和上下文词偏置$c_i$。
+3. 用权重函数$h(x_{ij})$替换每个损失项的权重，其中$h(x)$在$[0, 1]$的间隔内递增。
+
+整合代码，训练GloVe是为了尽量降低以下损失函数：
+
+$$\sum_{i\in\mathcal{V}} \sum_{j\in\mathcal{V}} h(x_{ij}) \left(\mathbf{u}_j^\top \mathbf{v}_i + b_i + c_j - \log\,x_{ij}\right)^2.$$
+
+对于权重函数，建议的选择是：当$x < c$（例如，$c = 100$）时，$h(x) = (x/c) ^\alpha$（例如$\alpha = 0.75$）；否则$h(x) = 1$。在这种情况下，由于$h(0)=0$，为了提高计算效率，可以省略任意$x_{ij}=0$的平方损失项。例如，当使用小批量随机梯度下降进行训练时，在每次迭代中，我们随机抽样一小批量*非零*的$x_{ij}$来计算梯度并更新模型参数。注意，这些非零的$x_{ij}$是预先计算的全局语料库统计数据；因此，该模型GloVe被称为*全局向量*。
+
+应该强调的是，当词$w_i$出现在词$w_j$的上下文窗口时，词$w_j$也出现在词$w_i$的上下文窗口。因此，$x_{ij}=x_{ji}$。与拟合非对称条件概率$p_{ij}$的word2vec不同，GloVe拟合对称概率$\log \, x_{ij}$。因此，在GloVe模型中，任意词的中心词向量和上下文词向量在数学上是等价的。但在实际应用中，由于初始值不同，同一个词经过训练后，在这两个向量中可能得到不同的值：GloVe将它们相加作为输出向量。
+
+### 从条件概率比值理解GloVe模型
+
+我们也可以从另一个角度来理解GloVe模型。使用 相关章节中的相同符号，设$p_{ij} \stackrel{\mathrm{def}}{=} P(w_j \mid w_i)$为生成上下文词$w_j$的条件概率，给定$w_i$作为语料库中的中心词。 下图根据大量语料库的统计数据，列出了给定单词“ice”和“steam”的共现概率及其比值。
+
+大型语料库中的词-词共现概率及其比值（根据 Pennington 等（2014）中的表1改编）
+
+|$w_k$=|solid|gas|water|fashion|
+|:--|:-|:-|:-|:-|
+|$p_1=P(w_k\mid \text{ice})$|0.00019|0.000066|0.003|0.000017|
+|$p_2=P(w_k\mid\text{steam})$|0.000022|0.00078|0.0022|0.000018|
+|$p_1/p_2$|8.9|0.085|1.36|0.96|
+
+从 下图中，我们可以观察到以下几点：
+
+* 对于与“ice”相关但与“steam”无关的单词$w_k$，例如$w_k=\text{solid}$，我们预计会有更大的共现概率比值，例如8.9。
+* 对于与“steam”相关但与“ice”无关的单词$w_k$，例如$w_k=\text{gas}$，我们预计较小的共现概率比值，例如0.085。
+* 对于同时与“ice”和“steam”相关的单词$w_k$，例如$w_k=\text{water}$，我们预计其共现概率的比值接近1，例如1.36.
+* 对于与“ice”和“steam”都不相关的单词$w_k$，例如$w_k=\text{fashion}$，我们预计共现概率的比值接近1，例如0.96.
+
+由此可见，共现概率的比值能够直观地表达词与词之间的关系。因此，我们可以设计三个词向量的函数来拟合这个比值。对于共现概率${p_{ij}}/{p_{ik}}$的比值，其中$w_i$是中心词，$w_j$和$w_k$是上下文词，我们希望使用某个函数$f$来拟合该比值：
+
+$$f(\mathbf{u}_j, \mathbf{u}_k, {\mathbf{v}}_i) \approx \frac{p_{ij}}{p_{ik}}.$$
+
+在$f$的许多可能的设计中，我们只在以下几点中选择了一个合理的选择。因为共现概率的比值是标量，所以我们要求$f$是标量函数，例如$f(\mathbf{u}_j, \mathbf{u}_k, {\mathbf{v}}_i) = f\left((\mathbf{u}_j - \mathbf{u}_k)^\top {\mathbf{v}}_i\right)$。在 上式中交换词索引$j$和$k$，它必须保持$f(x)f(-x)=1$，所以一种可能性是$f(x)=\exp(x)$，即：
+
+$$f(\mathbf{u}_j, \mathbf{u}_k, {\mathbf{v}}_i) = \frac{\exp\left(\mathbf{u}_j^\top {\mathbf{v}}_i\right)}{\exp\left(\mathbf{u}_k^\top {\mathbf{v}}_i\right)} \approx \frac{p_{ij}}{p_{ik}}.$$
+
+现在让我们选择$\exp\left(\mathbf{u}_j^\top {\mathbf{v}}_i\right) \approx \alpha p_{ij}$，其中$\alpha$是常数。从$p_{ij}=x_{ij}/x_i$开始，取两边的对数得到$\mathbf{u}_j^\top {\mathbf{v}}_i \approx \log\,\alpha + \log\,x_{ij} - \log\,x_i$。我们可以使用附加的偏置项来拟合$- \log\, \alpha + \log\, x_i$，如中心词偏置$b_i$和上下文词偏置$c_j$：
+
+$$\mathbf{u}_j^\top \mathbf{v}_i + b_i + c_j \approx \log\, x_{ij}.$$
+
+通过对 上式的加权平方误差的度量，得到了 上式的GloVe损失函数。
+
+### 小结
+
+* 诸如词-词共现计数的全局语料库统计可以来解释跳元模型。
+* 交叉熵损失可能不是衡量两种概率分布差异的好选择，特别是对于大型语料库。GloVe使用平方损失来拟合预先计算的全局语料库统计数据。
+* 对于GloVe中的任意词，中心词向量和上下文词向量在数学上是等价的。
+* GloVe可以从词-词共现概率的比率来解释。
+
+### 练习
+
+1. 如果词$w_i$和$w_j$在同一上下文窗口中同时出现，我们如何使用它们在文本序列中的距离来重新设计计算条件概率$p_{ij}$的方法？提示：参见GloVe论文 Pennington 等（2014）的第4.2节。
+1. 对于任何一个词，它的中心词偏置和上下文偏置在数学上是等价的吗？为什么？
+
+[Discussions](https://discuss.d2l.ai/t/5736)
+
+<!-- course-full-migration:d2l:similarity-analogy -->
+## 词的相似性和类比任务
+
+在 相关章节中，我们在一个小的数据集上训练了一个word2vec模型，并使用它为一个输入词寻找语义相似的词。实际上，在大型语料库上预先训练的词向量可以应用于下游的自然语言处理任务，这将在后面的 相关章节中讨论。为了直观地演示大型语料库中预训练词向量的语义，让我们将预训练词向量应用到词的相似性和类比任务中。
+
+```python
+from d2l import mxnet as d2l
+from mxnet import np, npx
+import os
+
+npx.set_np()
+```
+
+```python
+#@tab pytorch
+from d2l import torch as d2l
+import torch
+from torch import nn
+import os
+```
+
+```python
+#@tab paddle
+from d2l import paddle as d2l
+import warnings
+warnings.filterwarnings("ignore")
+import paddle
+from paddle import nn
+import os
+```
+
+### 加载预训练词向量
+
+以下列出维度为50、100和300的预训练GloVe嵌入，可从[GloVe网站](https://nlp.stanford.edu/projects/glove/)下载。预训练的fastText嵌入有多种语言。这里我们使用可以从[fastText网站](https://fasttext.cc/)下载300维度的英文版本（“wiki.en”）。
+
+```python
+#@tab all
+#@save
+d2l.DATA_HUB['glove.6b.50d'] = (d2l.DATA_URL + 'glove.6B.50d.zip',
+                                '0b8703943ccdb6eb788e6f091b8946e82231bc4d')
+
+#@save
+d2l.DATA_HUB['glove.6b.100d'] = (d2l.DATA_URL + 'glove.6B.100d.zip',
+                                 'cd43bfb07e44e6f27cbcc7bc9ae3d80284fdaf5a')
+
+#@save
+d2l.DATA_HUB['glove.42b.300d'] = (d2l.DATA_URL + 'glove.42B.300d.zip',
+                                  'b5116e234e9eb9076672cfeabf5469f3eec904fa')
+
+#@save
+d2l.DATA_HUB['wiki.en'] = (d2l.DATA_URL + 'wiki.en.zip',
+                           'c1816da3821ae9f43899be655002f6c723e91b88')
+```
+
+为了加载这些预训练的GloVe和fastText嵌入，我们定义了以下`TokenEmbedding`类。
+
+```python
+#@tab all
+#@save
+class TokenEmbedding:
+    """GloVe嵌入"""
+    def __init__(self, embedding_name):
+        self.idx_to_token, self.idx_to_vec = self._load_embedding(
+            embedding_name)
+        self.unknown_idx = 0
+        self.token_to_idx = {token: idx for idx, token in
+                             enumerate(self.idx_to_token)}
+
+    def _load_embedding(self, embedding_name):
+        idx_to_token, idx_to_vec = ['<unk>'], []
+        data_dir = d2l.download_extract(embedding_name)
+        # GloVe网站：https://nlp.stanford.edu/projects/glove/
+        # fastText网站：https://fasttext.cc/
+        with open(os.path.join(data_dir, 'vec.txt'), 'r') as f:
+            for line in f:
+                elems = line.rstrip().split(' ')
+                token, elems = elems[0], [float(elem) for elem in elems[1:]]
+                # 跳过标题信息，例如fastText中的首行
+                if len(elems) > 1:
+                    idx_to_token.append(token)
+                    idx_to_vec.append(elems)
+        idx_to_vec = [[0] * len(idx_to_vec[0])] + idx_to_vec
+        return idx_to_token, d2l.tensor(idx_to_vec)
+
+    def __getitem__(self, tokens):
+        indices = [self.token_to_idx.get(token, self.unknown_idx)
+                   for token in tokens]
+        vecs = self.idx_to_vec[d2l.tensor(indices)]
+        return vecs
+
+    def __len__(self):
+        return len(self.idx_to_token)
+```
+
+下面我们加载50维GloVe嵌入（在维基百科的子集上预训练）。创建`TokenEmbedding`实例时，如果尚未下载指定的嵌入文件，则必须下载该文件。
+
+```python
+#@tab all
+glove_6b50d = TokenEmbedding('glove.6b.50d')
+```
+
+输出词表大小。词表包含400000个词（词元）和一个特殊的未知词元。
+
+```python
+#@tab all
+len(glove_6b50d)
+```
+
+我们可以得到词表中一个单词的索引，反之亦然。
+
+```python
+#@tab all
+glove_6b50d.token_to_idx['beautiful'], glove_6b50d.idx_to_token[3367]
+```
+
+### 应用预训练词向量
+
+使用加载的GloVe向量，我们将通过下面的词相似性和类比任务中来展示词向量的语义。
+
+#### 词相似度
+
+与 相关章节类似，为了根据词向量之间的余弦相似性为输入词查找语义相似的词，我们实现了以下`knn`（$k$近邻）函数。
+
+```python
+def knn(W, x, k):
+    # 增加1e-9以获得数值稳定性
+    cos = np.dot(W, x.reshape(-1,)) / (
+        np.sqrt(np.sum(W * W, axis=1) + 1e-9) * np.sqrt((x * x).sum()))
+    topk = npx.topk(cos, k=k, ret_typ='indices')
+    return topk, [cos[int(i)] for i in topk]
+```
+
+```python
+#@tab pytorch
+def knn(W, x, k):
+    # 增加1e-9以获得数值稳定性
+    cos = torch.mv(W, x.reshape(-1,)) / (
+        torch.sqrt(torch.sum(W * W, axis=1) + 1e-9) *
+        torch.sqrt((x * x).sum()))
+    _, topk = torch.topk(cos, k=k)
+    return topk, [cos[int(i)] for i in topk]
+```
+
+```python
+#@tab paddle
+def knn(W, x, k):
+    # 增加1e-9以获得数值稳定性
+    cos = paddle.mv(W, x) / (
+        paddle.sqrt(paddle.sum(W * W, axis=1) + 1e-9) *
+        paddle.sqrt((x * x).sum()))
+    _, topk = paddle.topk(cos, k=k)
+    return topk, [cos[int(i)] for i in topk]
+```
+
+然后，我们使用`TokenEmbedding`的实例`embed`中预训练好的词向量来搜索相似的词。
+
+```python
+#@tab all
+def get_similar_tokens(query_token, k, embed):
+    topk, cos = knn(embed.idx_to_vec, embed[[query_token]], k + 1)
+    for i, c in zip(topk[1:], cos[1:]):  # 排除输入词
+        print(f'{embed.idx_to_token[int(i)]}：cosine相似度={float(c):.3f}')
+```
+
+`glove_6b50d`中预训练词向量的词表包含400000个词和一个特殊的未知词元。排除输入词和未知词元后，我们在词表中找到与“chip”一词语义最相似的三个词。
+
+```python
+#@tab all
+get_similar_tokens('chip', 3, glove_6b50d)
+```
+
+下面输出与“baby”和“beautiful”相似的词。
+
+```python
+#@tab all
+get_similar_tokens('baby', 3, glove_6b50d)
+```
+
+```python
+#@tab all
+get_similar_tokens('beautiful', 3, glove_6b50d)
+```
+
+#### 词类比
+
+除了找到相似的词，我们还可以将词向量应用到词类比任务中。
+例如，“man” : “woman” :: “son” : “daughter”是一个词的类比。
+“man”是对“woman”的类比，“son”是对“daughter”的类比。
+具体来说，词类比任务可以定义为：
+对于单词类比$a : b :: c : d$，给出前三个词$a$、$b$和$c$，找到$d$。
+用$\text{vec}(w)$表示词$w$的向量，
+为了完成这个类比，我们将找到一个词，
+其向量与$\text{vec}(c)+\text{vec}(b)-\text{vec}(a)$的结果最相似。
+
+```python
+#@tab all
+def get_analogy(token_a, token_b, token_c, embed):
+    vecs = embed[[token_a, token_b, token_c]]
+    x = vecs[1] - vecs[0] + vecs[2]
+    topk, cos = knn(embed.idx_to_vec, x, 1)
+    return embed.idx_to_token[int(topk[0])]  # 删除未知词
+```
+
+让我们使用加载的词向量来验证“male-female”类比。
+
+```python
+#@tab all
+get_analogy('man', 'woman', 'son', glove_6b50d)
+```
+
+下面完成一个“首都-国家”的类比：
+“beijing” : “china” :: “tokyo” : “japan”。
+这说明了预训练词向量中的语义。
+
+```python
+#@tab all
+get_analogy('beijing', 'china', 'tokyo', glove_6b50d)
+```
+
+另外，对于“bad” : “worst” :: “big” : “biggest”等“形容词-形容词最高级”的比喻，预训练词向量可以捕捉到句法信息。
+
+```python
+#@tab all
+get_analogy('bad', 'worst', 'big', glove_6b50d)
+```
+
+为了演示在预训练词向量中捕捉到的过去式概念，我们可以使用“现在式-过去式”的类比来测试句法：“do” : “did” :: “go” : “went”。
+
+```python
+#@tab all
+get_analogy('do', 'did', 'go', glove_6b50d)
+```
+
+### 小结
+
+* 在实践中，在大型语料库上预先练的词向量可以应用于下游的自然语言处理任务。
+* 预训练的词向量可以应用于词的相似性和类比任务。
+
+### 练习
+
+1. 使用`TokenEmbedding('wiki.en')`测试fastText结果。
+1. 当词表非常大时，我们怎样才能更快地找到相似的词或完成一个词的类比呢？
+
+**〔mxnet〕**
+[Discussions](https://discuss.d2l.ai/t/5745)
+
+**〔pytorch〕**
+[Discussions](https://discuss.d2l.ai/t/5746)
+
+**〔paddle〕**
+[Discussions](https://discuss.d2l.ai/t/11819)
 
 ## 推荐学习资源
 

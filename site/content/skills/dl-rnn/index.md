@@ -6,8 +6,8 @@ level = "基础"
 status = "learning"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 21:11"
-version = 4
+updated_at = "2026-12-13 23:49"
+version = 14
 description = "循环神经网络：序列建模与隐状态、RNN cell 公式、BPTT 与梯度消失/爆炸、LSTM 三门与记忆元、GRU 重置/更新门、双向与深层 RNN、困惑度。以动手学深度学习循环网络章节为主体，含公式、图、代码与面试追问链。"
 math = true
 +++
@@ -1500,6 +1500,3482 @@ for i in range(5):
 ```
 
 <!-- course-full-migration:hnlp:lesson7:end -->
+
+<!-- course-full-migration:d2l:rnn -->
+## 循环神经网络
+
+在 相关章节中，
+我们介绍了$n$元语法模型，
+其中单词$x_t$在时间步$t$的条件概率仅取决于前面$n-1$个单词。
+对于时间步$t-(n-1)$之前的单词，
+如果我们想将其可能产生的影响合并到$x_t$上，
+需要增加$n$，然而模型参数的数量也会随之呈指数增长，
+因为词表$\mathcal{V}$需要存储$|\mathcal{V}|^n$个数字，
+因此与其将$P(x_t \mid x_{t-1}, \ldots, x_{t-n+1})$模型化，
+不如使用隐变量模型：
+
+$$P(x_t \mid x_{t-1}, \ldots, x_1) \approx P(x_t \mid h_{t-1}),$$
+
+其中$h_{t-1}$是*隐状态*（hidden state），
+也称为*隐藏变量*（hidden variable），
+它存储了到时间步$t-1$的序列信息。
+通常，我们可以基于当前输入$x_{t}$和先前隐状态$h_{t-1}$
+来计算时间步$t$处的任何时间的隐状态：
+
+$$h_t = f(x_{t}, h_{t-1}).$$
+
+对于 上式中的函数$f$，隐变量模型不是近似值。
+毕竟$h_t$是可以仅仅存储到目前为止观察到的所有数据，
+然而这样的操作可能会使计算和存储的代价都变得昂贵。
+
+回想一下，我们在 相关章节中
+讨论过的具有隐藏单元的隐藏层。
+值得注意的是，隐藏层和隐状态指的是两个截然不同的概念。
+如上所述，隐藏层是在从输入到输出的路径上（以观测角度来理解）的隐藏的层，
+而隐状态则是在给定步骤所做的任何事情（以技术角度来定义）的*输入*，
+并且这些状态只能通过先前时间步的数据来计算。
+
+*循环神经网络*（recurrent neural networks，RNNs）
+是具有隐状态的神经网络。
+在介绍循环神经网络模型之前，
+我们首先回顾 相关章节中介绍的多层感知机模型。
+
+### 无隐状态的神经网络
+
+让我们来看一看只有单隐藏层的多层感知机。
+设隐藏层的激活函数为$\phi$，
+给定一个小批量样本$\mathbf{X} \in \mathbb{R}^{n \times d}$，
+其中批量大小为$n$，输入维度为$d$，
+则隐藏层的输出$\mathbf{H} \in \mathbb{R}^{n \times h}$通过下式计算：
+
+$$\mathbf{H} = \phi(\mathbf{X} \mathbf{W}_{xh} + \mathbf{b}_h).$$
+
+在 上式中，
+我们拥有的隐藏层权重参数为$\mathbf{W}_{xh} \in \mathbb{R}^{d \times h}$，
+偏置参数为$\mathbf{b}_h \in \mathbb{R}^{1 \times h}$，
+以及隐藏单元的数目为$h$。
+因此求和时可以应用广播机制（见 相关章节）。
+接下来，将隐藏变量$\mathbf{H}$用作输出层的输入。
+输出层由下式给出：
+
+$$\mathbf{O} = \mathbf{H} \mathbf{W}_{hq} + \mathbf{b}_q,$$
+
+其中，$\mathbf{O} \in \mathbb{R}^{n \times q}$是输出变量，
+$\mathbf{W}_{hq} \in \mathbb{R}^{h \times q}$是权重参数，
+$\mathbf{b}_q \in \mathbb{R}^{1 \times q}$是输出层的偏置参数。
+如果是分类问题，我们可以用$\text{softmax}(\mathbf{O})$
+来计算输出类别的概率分布。
+
+这完全类似于之前在 相关章节中解决的回归问题，
+因此我们省略了细节。
+无须多言，只要可以随机选择“特征-标签”对，
+并且通过自动微分和随机梯度下降能够学习网络参数就可以了。
+
+### 有隐状态的循环神经网络
+
+有了隐状态后，情况就完全不同了。
+假设我们在时间步$t$有小批量输入$\mathbf{X}_t \in \mathbb{R}^{n \times d}$。
+换言之，对于$n$个序列样本的小批量，
+$\mathbf{X}_t$的每一行对应于来自该序列的时间步$t$处的一个样本。
+接下来，用$\mathbf{H}_t  \in \mathbb{R}^{n \times h}$
+表示时间步$t$的隐藏变量。
+与多层感知机不同的是，
+我们在这里保存了前一个时间步的隐藏变量$\mathbf{H}_{t-1}$，
+并引入了一个新的权重参数$\mathbf{W}_{hh} \in \mathbb{R}^{h \times h}$，
+来描述如何在当前时间步中使用前一个时间步的隐藏变量。
+具体地说，当前时间步隐藏变量由当前时间步的输入
+与前一个时间步的隐藏变量一起计算得出：
+
+$$\mathbf{H}_t = \phi(\mathbf{X}_t \mathbf{W}_{xh} + \mathbf{H}_{t-1} \mathbf{W}_{hh}  + \mathbf{b}_h).$$
+
+与 上式相比，
+ 上式多添加了一项
+$\mathbf{H}_{t-1} \mathbf{W}_{hh}$，
+从而实例化了 上式。
+从相邻时间步的隐藏变量$\mathbf{H}_t$和
+$\mathbf{H}_{t-1}$之间的关系可知，
+这些变量捕获并保留了序列直到其当前时间步的历史信息，
+就如当前时间步下神经网络的状态或记忆，
+因此这样的隐藏变量被称为*隐状态*（hidden state）。
+由于在当前时间步中，
+隐状态使用的定义与前一个时间步中使用的定义相同，
+因此 上式的计算是*循环的*（recurrent）。
+于是基于循环计算的隐状态神经网络被命名为
+*循环神经网络*（recurrent neural network）。
+在循环神经网络中执行 上式计算的层
+称为*循环层*（recurrent layer）。
+
+有许多不同的方法可以构建循环神经网络，
+由 上式定义的隐状态的循环神经网络是非常常见的一种。
+对于时间步$t$，输出层的输出类似于多层感知机中的计算：
+
+$$\mathbf{O}_t = \mathbf{H}_t \mathbf{W}_{hq} + \mathbf{b}_q.$$
+
+循环神经网络的参数包括隐藏层的权重
+$\mathbf{W}_{xh} \in \mathbb{R}^{d \times h}, \mathbf{W}_{hh} \in \mathbb{R}^{h \times h}$和偏置$\mathbf{b}_h \in \mathbb{R}^{1 \times h}$，
+以及输出层的权重$\mathbf{W}_{hq} \in \mathbb{R}^{h \times q}$
+和偏置$\mathbf{b}_q \in \mathbb{R}^{1 \times q}$。
+值得一提的是，即使在不同的时间步，循环神经网络也总是使用这些模型参数。
+因此，循环神经网络的参数开销不会随着时间步的增加而增加。
+
+ 下图展示了循环神经网络在三个相邻时间步的计算逻辑。
+在任意时间步$t$，隐状态的计算可以被视为：
+
+1. 拼接当前时间步$t$的输入$\mathbf{X}_t$和前一时间步$t-1$的隐状态$\mathbf{H}_{t-1}$；
+1. 将拼接的结果送入带有激活函数$\phi$的全连接层。
+   全连接层的输出是当前时间步$t$的隐状态$\mathbf{H}_t$。
+   
+在本例中，模型参数是$\mathbf{W}_{xh}$和$\mathbf{W}_{hh}$的拼接，
+以及$\mathbf{b}_h$的偏置，所有这些参数都来自 上式。
+当前时间步$t$的隐状态$\mathbf{H}_t$
+将参与计算下一时间步$t+1$的隐状态$\mathbf{H}_{t+1}$。
+而且$\mathbf{H}_t$还将送入全连接输出层，
+用于计算当前时间步$t$的输出$\mathbf{O}_t$。
+
+![具有隐状态的循环神经网络](/img/d2l/rnn.svg)
+
+我们刚才提到，隐状态中
+$\mathbf{X}_t \mathbf{W}_{xh} + \mathbf{H}_{t-1} \mathbf{W}_{hh}$的计算，
+相当于$\mathbf{X}_t$和$\mathbf{H}_{t-1}$的拼接
+与$\mathbf{W}_{xh}$和$\mathbf{W}_{hh}$的拼接的矩阵乘法。
+虽然这个性质可以通过数学证明，
+但在下面我们使用一个简单的代码来说明一下。
+首先，我们定义矩阵`X`、`W_xh`、`H`和`W_hh`，
+它们的形状分别为$(3，1)$、$(1，4)$、$(3，4)$和$(4，4)$。
+分别将`X`乘以`W_xh`，将`H`乘以`W_hh`，
+然后将这两个乘法相加，我们得到一个形状为$(3，4)$的矩阵。
+
+```python
+from d2l import mxnet as d2l
+from mxnet import np, npx
+npx.set_np()
+```
+
+```python
+#@tab pytorch
+from d2l import torch as d2l
+import torch
+```
+
+```python
+#@tab tensorflow
+from d2l import tensorflow as d2l
+import tensorflow as tf
+```
+
+```python
+#@tab paddle
+from d2l import paddle as d2l
+import warnings
+warnings.filterwarnings("ignore")
+import paddle
+```
+
+```python
+#@tab mxnet, pytorch, paddle
+X, W_xh = d2l.normal(0, 1, (3, 1)), d2l.normal(0, 1, (1, 4))
+H, W_hh = d2l.normal(0, 1, (3, 4)), d2l.normal(0, 1, (4, 4))
+d2l.matmul(X, W_xh) + d2l.matmul(H, W_hh)
+```
+
+```python
+#@tab tensorflow
+X, W_xh = d2l.normal((3, 1), 0, 1), d2l.normal((1, 4), 0, 1)
+H, W_hh = d2l.normal((3, 4), 0, 1), d2l.normal((4, 4), 0, 1)
+d2l.matmul(X, W_xh) + d2l.matmul(H, W_hh)
+```
+
+现在，我们沿列（轴1）拼接矩阵`X`和`H`，
+沿行（轴0）拼接矩阵`W_xh`和`W_hh`。
+这两个拼接分别产生形状$(3, 5)$和形状$(5, 4)$的矩阵。
+再将这两个拼接的矩阵相乘，
+我们得到与上面相同形状$(3, 4)$的输出矩阵。
+
+```python
+#@tab all
+d2l.matmul(d2l.concat((X, H), 1), d2l.concat((W_xh, W_hh), 0))
+```
+
+### 基于循环神经网络的字符级语言模型
+
+回想一下 相关章节中的语言模型，
+我们的目标是根据过去的和当前的词元预测下一个词元，
+因此我们将原始序列移位一个词元作为标签。
+Bengio等人首先提出使用神经网络进行语言建模
+ Bengio 等（2003）。
+接下来，我们看一下如何使用循环神经网络来构建语言模型。
+设小批量大小为1，批量中的文本序列为“machine”。
+为了简化后续部分的训练，我们考虑使用
+*字符级语言模型*（character-level language model），
+将文本词元化为字符而不是单词。
+ 下图演示了
+如何通过基于字符级语言建模的循环神经网络，
+使用当前的和先前的字符预测下一个字符。
+
+![基于循环神经网络的字符级语言模型：输入序列和标签序列分别为“machin”和“achine”](/img/d2l/rnn-train.svg)
+
+在训练过程中，我们对每个时间步的输出层的输出进行softmax操作，
+然后利用交叉熵损失计算模型输出和标签之间的误差。
+由于隐藏层中隐状态的循环计算，
+ 下图中的第$3$个时间步的输出$\mathbf{O}_3$
+由文本序列“m”“a”和“c”确定。
+由于训练数据中这个文本序列的下一个字符是“h”，
+因此第$3$个时间步的损失将取决于下一个字符的概率分布，
+而下一个字符是基于特征序列“m”“a”“c”和这个时间步的标签“h”生成的。
+
+在实践中，我们使用的批量大小为$n>1$，
+每个词元都由一个$d$维向量表示。
+因此，在时间步$t$输入$\mathbf X_t$将是一个$n\times d$矩阵，
+这与我们在 相关章节中的讨论相同。
+
+### 困惑度（Perplexity）
+
+最后，让我们讨论如何度量语言模型的质量，
+这将在后续部分中用于评估基于循环神经网络的模型。
+一个好的语言模型能够用高度准确的词元来预测我们接下来会看到什么。
+考虑一下由不同的语言模型给出的对“It is raining ...”（“...下雨了”）的续写：
+
+1. "It is raining outside"（外面下雨了）；
+1. "It is raining banana tree"（香蕉树下雨了）；
+1. "It is raining piouw;kcj pwepoiut"（piouw;kcj pwepoiut下雨了）。
+
+就质量而言，例$1$显然是最合乎情理、在逻辑上最连贯的。
+虽然这个模型可能没有很准确地反映出后续词的语义，
+比如，“It is raining in San Francisco”（旧金山下雨了）
+和“It is raining in winter”（冬天下雨了）
+可能才是更完美的合理扩展，
+但该模型已经能够捕捉到跟在后面的是哪类单词。
+例$2$则要糟糕得多，因为其产生了一个无意义的续写。
+尽管如此，至少该模型已经学会了如何拼写单词，
+以及单词之间的某种程度的相关性。
+最后，例$3$表明了训练不足的模型是无法正确地拟合数据的。
+
+我们可以通过计算序列的似然概率来度量模型的质量。
+然而这是一个难以理解、难以比较的数字。
+毕竟，较短的序列比较长的序列更有可能出现，
+因此评估模型产生托尔斯泰的巨著《战争与和平》的可能性
+不可避免地会比产生圣埃克苏佩里的中篇小说《小王子》可能性要小得多。
+而缺少的可能性值相当于平均数。
+
+在这里，信息论可以派上用场了。
+我们在引入softmax回归
+（ 相关章节）时定义了熵、惊异和交叉熵，
+并在[信息论的在线附录](https://d2l.ai/chapter_appendix-mathematics-for-deep-learning/information-theory.html)
+中讨论了更多的信息论知识。
+如果想要压缩文本，我们可以根据当前词元集预测的下一个词元。
+一个更好的语言模型应该能让我们更准确地预测下一个词元。
+因此，它应该允许我们在压缩序列时花费更少的比特。
+所以我们可以通过一个序列中所有的$n$个词元的交叉熵损失的平均值来衡量：
+
+$$\frac{1}{n} \sum_{t=1}^n -\log P(x_t \mid x_{t-1}, \ldots, x_1),$$
+
+其中$P$由语言模型给出，
+$x_t$是在时间步$t$从该序列中观察到的实际词元。
+这使得不同长度的文档的性能具有了可比性。
+由于历史原因，自然语言处理的科学家更喜欢使用一个叫做*困惑度*（perplexity）的量。
+简而言之，它是 上式的指数：
+
+$$\exp\left(-\frac{1}{n} \sum_{t=1}^n \log P(x_t \mid x_{t-1}, \ldots, x_1)\right).$$
+
+困惑度的最好的理解是“下一个词元的实际选择数的调和平均数”。
+我们看看一些案例。
+
+* 在最好的情况下，模型总是完美地估计标签词元的概率为1。
+  在这种情况下，模型的困惑度为1。
+* 在最坏的情况下，模型总是预测标签词元的概率为0。
+  在这种情况下，困惑度是正无穷大。
+* 在基线上，该模型的预测是词表的所有可用词元上的均匀分布。
+  在这种情况下，困惑度等于词表中唯一词元的数量。
+  事实上，如果我们在没有任何压缩的情况下存储序列，
+  这将是我们能做的最好的编码方式。
+  因此，这种方式提供了一个重要的上限，
+  而任何实际模型都必须超越这个上限。
+
+在接下来的小节中，我们将基于循环神经网络实现字符级语言模型，
+并使用困惑度来评估这样的模型。
+
+### 小结
+
+* 对隐状态使用循环计算的神经网络称为循环神经网络（RNN）。
+* 循环神经网络的隐状态可以捕获直到当前时间步序列的历史信息。
+* 循环神经网络模型的参数数量不会随着时间步的增加而增加。
+* 我们可以使用循环神经网络创建字符级语言模型。
+* 我们可以使用困惑度来评价语言模型的质量。
+
+### 练习
+
+1. 如果我们使用循环神经网络来预测文本序列中的下一个字符，那么任意输出所需的维度是多少？
+1. 为什么循环神经网络可以基于文本序列中所有先前的词元，在某个时间步表示当前词元的条件概率？
+1. 如果基于一个长序列进行反向传播，梯度会发生什么状况？
+1. 与本节中描述的语言模型相关的问题有哪些？
+
+**〔mxnet〕**
+[Discussions](https://discuss.d2l.ai/t/2099)
+
+**〔pytorch〕**
+[Discussions](https://discuss.d2l.ai/t/2100)
+
+**〔tensorflow〕**
+[Discussions](https://discuss.d2l.ai/t/2101)
+
+**〔paddle〕**
+[Discussions](https://discuss.d2l.ai/t/11798)
+
+<!-- course-full-migration:d2l:rnn-scratch -->
+## 循环神经网络的从零开始实现
+
+本节将根据 相关章节中的描述，
+从头开始基于循环神经网络实现字符级语言模型。
+这样的模型将在H.G.Wells的时光机器数据集上训练。
+和前面 相关章节中介绍过的一样，
+我们先读取数据集。
+
+```python
+%matplotlib inline
+from d2l import mxnet as d2l
+import math
+from mxnet import autograd, gluon, np, npx
+npx.set_np()
+```
+
+```python
+#@tab pytorch
+%matplotlib inline
+from d2l import torch as d2l
+import math
+import torch
+from torch import nn
+from torch.nn import functional as F
+```
+
+```python
+#@tab tensorflow
+%matplotlib inline
+from d2l import tensorflow as d2l
+import math
+import tensorflow as tf
+```
+
+```python
+#@tab paddle
+%matplotlib inline
+from d2l import paddle as d2l
+import warnings
+warnings.filterwarnings("ignore")
+import math
+import paddle
+from paddle import nn
+from paddle.nn import functional as F
+```
+
+```python
+#@tab all
+batch_size, num_steps = 32, 35
+train_iter, vocab = d2l.load_data_time_machine(batch_size, num_steps)
+```
+
+```python
+#@tab tensorflow
+train_random_iter, vocab_random_iter = d2l.load_data_time_machine(
+    batch_size, num_steps, use_random_iter=True)
+```
+
+### [**独热编码**]
+
+回想一下，在`train_iter`中，每个词元都表示为一个数字索引，
+将这些索引直接输入神经网络可能会使学习变得困难。
+我们通常将每个词元表示为更具表现力的特征向量。
+最简单的表示称为*独热编码*（one-hot encoding），
+它在 相关章节中介绍过。
+
+简言之，将每个索引映射为相互不同的单位向量：
+假设词表中不同词元的数目为$N$（即`len(vocab)`），
+词元索引的范围为$0$到$N-1$。
+如果词元的索引是整数$i$，
+那么我们将创建一个长度为$N$的全$0$向量，
+并将第$i$处的元素设置为$1$。
+此向量是原始词元的一个独热向量。
+索引为$0$和$2$的独热向量如下所示：
+
+```python
+npx.one_hot(np.array([0, 2]), len(vocab))
+```
+
+```python
+#@tab pytorch
+F.one_hot(torch.tensor([0, 2]), len(vocab))
+```
+
+```python
+#@tab tensorflow
+tf.one_hot(tf.constant([0, 2]), len(vocab))
+```
+
+```python
+#@tab paddle
+F.one_hot(paddle.to_tensor([0, 2]), len(vocab))
+```
+
+我们每次采样的(**小批量数据形状是二维张量：
+（批量大小，时间步数）。**)
+`one_hot`函数将这样一个小批量数据转换成三维张量，
+张量的最后一个维度等于词表大小（`len(vocab)`）。
+我们经常转换输入的维度，以便获得形状为
+（时间步数，批量大小，词表大小）的输出。
+这将使我们能够更方便地通过最外层的维度，
+一步一步地更新小批量数据的隐状态。
+
+```python
+X = d2l.reshape(d2l.arange(10), (2, 5))
+npx.one_hot(X.T, 28).shape
+```
+
+```python
+#@tab pytorch
+X = d2l.reshape(d2l.arange(10), (2, 5))
+F.one_hot(X.T, 28).shape
+```
+
+```python
+#@tab tensorflow
+X = d2l.reshape(d2l.arange(10), (2, 5))
+tf.one_hot(tf.transpose(X), 28).shape
+```
+
+```python
+#@tab paddle
+X = paddle.arange(10).reshape((2, 5))
+F.one_hot(X.T, 28).shape
+```
+
+### 初始化模型参数
+
+接下来，我们[**初始化循环神经网络模型的模型参数**]。
+隐藏单元数`num_hiddens`是一个可调的超参数。
+当训练语言模型时，输入和输出来自相同的词表。
+因此，它们具有相同的维度，即词表的大小。
+
+```python
+def get_params(vocab_size, num_hiddens, device):
+    num_inputs = num_outputs = vocab_size
+
+    def normal(shape):
+        return np.random.normal(scale=0.01, size=shape, ctx=device)
+
+    # 隐藏层参数
+    W_xh = normal((num_inputs, num_hiddens))
+    W_hh = normal((num_hiddens, num_hiddens))
+    b_h = d2l.zeros(num_hiddens, ctx=device)
+    # 输出层参数
+    W_hq = normal((num_hiddens, num_outputs))
+    b_q = d2l.zeros(num_outputs, ctx=device)
+    # 附加梯度
+    params = [W_xh, W_hh, b_h, W_hq, b_q]
+    for param in params:
+        param.attach_grad()
+    return params
+```
+
+```python
+#@tab pytorch
+def get_params(vocab_size, num_hiddens, device):
+    num_inputs = num_outputs = vocab_size
+
+    def normal(shape):
+        return torch.randn(size=shape, device=device) * 0.01
+
+    # 隐藏层参数
+    W_xh = normal((num_inputs, num_hiddens))
+    W_hh = normal((num_hiddens, num_hiddens))
+    b_h = d2l.zeros(num_hiddens, device=device)
+    # 输出层参数
+    W_hq = normal((num_hiddens, num_outputs))
+    b_q = d2l.zeros(num_outputs, device=device)
+    # 附加梯度
+    params = [W_xh, W_hh, b_h, W_hq, b_q]
+    for param in params:
+        param.requires_grad_(True)
+    return params
+```
+
+```python
+#@tab tensorflow
+def get_params(vocab_size, num_hiddens):
+    num_inputs = num_outputs = vocab_size
+    
+    def normal(shape):
+        return d2l.normal(shape=shape,stddev=0.01,mean=0,dtype=tf.float32)
+
+    # 隐藏层参数
+    W_xh = tf.Variable(normal((num_inputs, num_hiddens)), dtype=tf.float32)
+    W_hh = tf.Variable(normal((num_hiddens, num_hiddens)), dtype=tf.float32)
+    b_h = tf.Variable(d2l.zeros(num_hiddens), dtype=tf.float32)
+    # 输出层参数
+    W_hq = tf.Variable(normal((num_hiddens, num_outputs)), dtype=tf.float32)
+    b_q = tf.Variable(d2l.zeros(num_outputs), dtype=tf.float32)
+    params = [W_xh, W_hh, b_h, W_hq, b_q]
+    return params
+```
+
+```python
+#@tab paddle
+def get_params(vocab_size, num_hiddens):
+    num_inputs = num_outputs = vocab_size
+
+    def normal(shape):
+        return paddle.randn(shape=shape)* 0.01
+
+    # 隐藏层参数
+    W_xh = normal([num_inputs, num_hiddens])
+    W_hh = normal([num_hiddens, num_hiddens])
+    b_h = d2l.zeros(shape=[num_hiddens])
+    # 输出层参数
+    W_hq = normal([num_hiddens, num_outputs])
+    b_q = d2l.zeros(shape=[num_outputs])
+    # 附加梯度
+    params = [W_xh, W_hh, b_h, W_hq, b_q]
+    for param in params:
+        param.stop_gradient=False
+    return params
+```
+
+### 循环神经网络模型
+
+为了定义循环神经网络模型，
+我们首先需要[**一个`init_rnn_state`函数在初始化时返回隐状态**]。
+这个函数的返回是一个张量，张量全用0填充，
+形状为（批量大小，隐藏单元数）。
+在后面的章节中我们将会遇到隐状态包含多个变量的情况，
+而使用元组可以更容易地处理些。
+
+```python
+def init_rnn_state(batch_size, num_hiddens, device):
+    return (d2l.zeros((batch_size, num_hiddens), ctx=device), )
+```
+
+```python
+#@tab pytorch
+def init_rnn_state(batch_size, num_hiddens, device):
+    return (d2l.zeros((batch_size, num_hiddens), device=device), )
+```
+
+```python
+#@tab tensorflow
+def init_rnn_state(batch_size, num_hiddens):
+    return (d2l.zeros((batch_size, num_hiddens)), )
+```
+
+```python
+#@tab paddle
+def init_rnn_state(batch_size, num_hiddens):
+    return (paddle.zeros(shape=[batch_size, num_hiddens]), )
+```
+
+[**下面的`rnn`函数定义了如何在一个时间步内计算隐状态和输出。**]
+循环神经网络模型通过`inputs`最外层的维度实现循环，
+以便逐时间步更新小批量数据的隐状态`H`。
+此外，这里使用$\tanh$函数作为激活函数。
+如 相关章节所述，
+当元素在实数上满足均匀分布时，$\tanh$函数的平均值为0。
+
+```python
+def rnn(inputs, state, params):
+    # inputs的形状：(时间步数量，批量大小，词表大小)
+    W_xh, W_hh, b_h, W_hq, b_q = params
+    H, = state
+    outputs = []
+    # X的形状：(批量大小，词表大小)
+    for X in inputs:
+        H = np.tanh(np.dot(X, W_xh) + np.dot(H, W_hh) + b_h)
+        Y = np.dot(H, W_hq) + b_q
+        outputs.append(Y)
+    return np.concatenate(outputs, axis=0), (H,)
+```
+
+```python
+#@tab pytorch
+def rnn(inputs, state, params):
+    # inputs的形状：(时间步数量，批量大小，词表大小)
+    W_xh, W_hh, b_h, W_hq, b_q = params
+    H, = state
+    outputs = []
+    # X的形状：(批量大小，词表大小)
+    for X in inputs:
+        H = torch.tanh(torch.mm(X, W_xh) + torch.mm(H, W_hh) + b_h)
+        Y = torch.mm(H, W_hq) + b_q
+        outputs.append(Y)
+    return torch.cat(outputs, dim=0), (H,)
+```
+
+```python
+#@tab tensorflow
+def rnn(inputs, state, params):
+    # inputs的形状：(时间步数量，批量大小，词表大小)
+    W_xh, W_hh, b_h, W_hq, b_q = params
+    H, = state
+    outputs = []
+    # X的形状：(批量大小，词表大小)
+    for X in inputs:
+        X = tf.reshape(X,[-1,W_xh.shape[0]])
+        H = tf.tanh(tf.matmul(X, W_xh) + tf.matmul(H, W_hh) + b_h)
+        Y = tf.matmul(H, W_hq) + b_q
+        outputs.append(Y)
+    return d2l.concat(outputs, axis=0), (H,)
+```
+
+```python
+#@tab paddle
+def rnn(inputs, state, params):
+    # inputs的形状：(时间步数量，批量大小，词表大小)
+    W_xh, W_hh, b_h, W_hq, b_q = params
+    H, = state
+    outputs = []
+    # X的形状：(批量大小，词表大小)
+    for X in inputs:
+        H = paddle.tanh(paddle.mm(X, W_xh) + paddle.mm(H, W_hh) + b_h)
+        Y = paddle.mm(H, W_hq) + b_q
+        outputs.append(Y)
+    return paddle.concat(x=outputs, axis=0), (H,)
+```
+
+定义了所有需要的函数之后，接下来我们[**创建一个类来包装这些函数**]，
+并存储从零开始实现的循环神经网络模型的参数。
+
+```python
+class RNNModelScratch:  #@save
+    """从零开始实现的循环神经网络模型"""
+    def __init__(self, vocab_size, num_hiddens, device, get_params,
+                 init_state, forward_fn):
+        self.vocab_size, self.num_hiddens = vocab_size, num_hiddens
+        self.params = get_params(vocab_size, num_hiddens, device)
+        self.init_state, self.forward_fn = init_state, forward_fn
+
+    def __call__(self, X, state):
+        X = npx.one_hot(X.T, self.vocab_size)
+        return self.forward_fn(X, state, self.params)
+
+    def begin_state(self, batch_size, ctx):
+        return self.init_state(batch_size, self.num_hiddens, ctx)
+```
+
+```python
+#@tab pytorch
+class RNNModelScratch: #@save
+    """从零开始实现的循环神经网络模型"""
+    def __init__(self, vocab_size, num_hiddens, device,
+                 get_params, init_state, forward_fn):
+        self.vocab_size, self.num_hiddens = vocab_size, num_hiddens
+        self.params = get_params(vocab_size, num_hiddens, device)
+        self.init_state, self.forward_fn = init_state, forward_fn
+
+    def __call__(self, X, state):
+        X = F.one_hot(X.T, self.vocab_size).type(torch.float32)
+        return self.forward_fn(X, state, self.params)
+
+    def begin_state(self, batch_size, device):
+        return self.init_state(batch_size, self.num_hiddens, device)
+```
+
+```python
+#@tab tensorflow
+class RNNModelScratch: #@save
+    """从零开始实现的循环神经网络模型"""
+    def __init__(self, vocab_size, num_hiddens,
+                 init_state, forward_fn, get_params):
+        self.vocab_size, self.num_hiddens = vocab_size, num_hiddens
+        self.init_state, self.forward_fn = init_state, forward_fn
+        self.trainable_variables = get_params(vocab_size, num_hiddens)
+
+    def __call__(self, X, state):
+        X = tf.one_hot(tf.transpose(X), self.vocab_size)
+        X = tf.cast(X, tf.float32)
+        return self.forward_fn(X, state, self.trainable_variables)
+
+    def begin_state(self, batch_size, *args, **kwargs):
+        return self.init_state(batch_size, self.num_hiddens)
+```
+
+```python
+#@tab paddle
+class RNNModelScratch: #@save
+    """从零开始实现的循环神经网络模型"""
+    def __init__(self, vocab_size, num_hiddens,
+                 get_params, init_state, forward_fn):
+        self.vocab_size, self.num_hiddens = vocab_size, num_hiddens
+        self.params = get_params(vocab_size, num_hiddens)
+        self.init_state, self.forward_fn = init_state, forward_fn
+
+    def __call__(self, X, state):
+        X = F.one_hot(X.T, self.vocab_size)
+        return self.forward_fn(X, state, self.params)
+
+    def begin_state(self, batch_size):
+        return self.init_state(batch_size, self.num_hiddens)
+```
+
+让我们[**检查输出是否具有正确的形状**]。
+例如，隐状态的维数是否保持不变。
+
+```python
+#@tab mxnet
+num_hiddens = 512
+net = RNNModelScratch(len(vocab), num_hiddens, d2l.try_gpu(), get_params,
+                      init_rnn_state, rnn)
+state = net.begin_state(X.shape[0], d2l.try_gpu())
+Y, new_state = net(X.as_in_context(d2l.try_gpu()), state)
+Y.shape, len(new_state), new_state[0].shape
+```
+
+```python
+#@tab pytorch
+num_hiddens = 512
+net = RNNModelScratch(len(vocab), num_hiddens, d2l.try_gpu(), get_params,
+                      init_rnn_state, rnn)
+state = net.begin_state(X.shape[0], d2l.try_gpu())
+Y, new_state = net(X.to(d2l.try_gpu()), state)
+Y.shape, len(new_state), new_state[0].shape
+```
+
+```python
+#@tab tensorflow
+# 定义tensorflow训练策略
+device_name = d2l.try_gpu()._device_name
+strategy = tf.distribute.OneDeviceStrategy(device_name)
+
+num_hiddens = 512
+with strategy.scope():
+    net = RNNModelScratch(len(vocab), num_hiddens, init_rnn_state, rnn,
+                          get_params)
+state = net.begin_state(X.shape[0])
+Y, new_state = net(X, state)
+Y.shape, len(new_state), new_state[0].shape
+```
+
+```python
+#@tab paddle
+num_hiddens = 512
+net = RNNModelScratch(len(vocab), num_hiddens, get_params,
+                      init_rnn_state, rnn)
+state = net.begin_state(X.shape[0])
+Y, new_state = net(X, state)
+Y.shape, len(new_state), new_state[0].shape
+```
+
+我们可以看到输出形状是（时间步数$\times$批量大小，词表大小），
+而隐状态形状保持不变，即（批量大小，隐藏单元数）。
+
+### 预测
+
+让我们[**首先定义预测函数来生成`prefix`之后的新字符**]，
+其中的`prefix`是一个用户提供的包含多个字符的字符串。
+在循环遍历`prefix`中的开始字符时，
+我们不断地将隐状态传递到下一个时间步，但是不生成任何输出。
+这被称为*预热*（warm-up）期，
+因为在此期间模型会自我更新（例如，更新隐状态），
+但不会进行预测。
+预热期结束后，隐状态的值通常比刚开始的初始值更适合预测，
+从而预测字符并输出它们。
+
+```python
+def predict_ch8(prefix, num_preds, net, vocab, device):  #@save
+    """在prefix后面生成新字符"""
+    state = net.begin_state(batch_size=1, ctx=device)
+    outputs = [vocab[prefix[0]]]
+    get_input = lambda: d2l.reshape(
+        d2l.tensor([outputs[-1]], ctx=device), (1, 1))
+    for y in prefix[1:]:  # 预热期
+        _, state = net(get_input(), state)
+        outputs.append(vocab[y])
+    for _ in range(num_preds):  # 预测num_preds步
+        y, state = net(get_input(), state)
+        outputs.append(int(y.argmax(axis=1).reshape(1)))
+    return ''.join([vocab.idx_to_token[i] for i in outputs])
+```
+
+```python
+#@tab pytorch
+def predict_ch8(prefix, num_preds, net, vocab, device):  #@save
+    """在prefix后面生成新字符"""
+    state = net.begin_state(batch_size=1, device=device)
+    outputs = [vocab[prefix[0]]]
+    get_input = lambda: d2l.reshape(d2l.tensor(
+        [outputs[-1]], device=device), (1, 1))
+    for y in prefix[1:]:  # 预热期
+        _, state = net(get_input(), state)
+        outputs.append(vocab[y])
+    for _ in range(num_preds):  # 预测num_preds步
+        y, state = net(get_input(), state)
+        outputs.append(int(y.argmax(dim=1).reshape(1)))
+    return ''.join([vocab.idx_to_token[i] for i in outputs])
+```
+
+```python
+#@tab tensorflow
+def predict_ch8(prefix, num_preds, net, vocab):  #@save
+    """在prefix后面生成新字符"""
+    state = net.begin_state(batch_size=1, dtype=tf.float32)
+    outputs = [vocab[prefix[0]]]
+    get_input = lambda: d2l.reshape(d2l.tensor([outputs[-1]]), 
+                                    (1, 1)).numpy()
+    for y in prefix[1:]:  # 预热期
+        _, state = net(get_input(), state)
+        outputs.append(vocab[y])
+    for _ in range(num_preds):  # 预测num_preds步
+        y, state = net(get_input(), state)
+        outputs.append(int(y.numpy().argmax(axis=1).reshape(1)))
+    return ''.join([vocab.idx_to_token[i] for i in outputs])
+```
+
+```python
+#@tab paddle
+def predict_ch8(prefix, num_preds, net, vocab, device):  #@save
+    """在prefix后面生成新字符"""
+    state = net.begin_state(batch_size=1)
+    outputs = [vocab[prefix[0]]]
+    get_input = lambda: d2l.reshape(d2l.tensor(outputs[-1], place=device), (1, 1))
+    for y in prefix[1:]:  # 预热期
+        _, state = net(get_input(), state)
+        outputs.append(vocab[y])
+    for _ in range(num_preds):  # 预测num_preds步
+        y, state = net(get_input(), state)
+        outputs.append(int(paddle.reshape(paddle.argmax(y,axis=1),shape=[1])))
+    return ''.join([vocab.idx_to_token[i] for i in outputs])
+```
+
+现在我们可以测试`predict_ch8`函数。
+我们将前缀指定为`time traveller `，
+并基于这个前缀生成10个后续字符。
+鉴于我们还没有训练网络，它会生成荒谬的预测结果。
+
+```python
+#@tab mxnet,pytorch, paddle
+predict_ch8('time traveller ', 10, net, vocab, d2l.try_gpu())
+```
+
+```python
+#@tab tensorflow
+predict_ch8('time traveller ', 10, net, vocab)
+```
+
+### [**梯度裁剪**]
+
+对于长度为$T$的序列，我们在迭代中计算这$T$个时间步上的梯度，
+将会在反向传播过程中产生长度为$\mathcal{O}(T)$的矩阵乘法链。
+如 相关章节所述，
+当$T$较大时，它可能导致数值不稳定，
+例如可能导致梯度爆炸或梯度消失。
+因此，循环神经网络模型往往需要额外的方式来支持稳定训练。
+
+一般来说，当解决优化问题时，我们对模型参数采用更新步骤。
+假定在向量形式的$\mathbf{x}$中，
+或者在小批量数据的负梯度$\mathbf{g}$方向上。
+例如，使用$\eta > 0$作为学习率时，在一次迭代中，
+我们将$\mathbf{x}$更新为$\mathbf{x} - \eta \mathbf{g}$。
+如果我们进一步假设目标函数$f$表现良好，
+即函数$f$在常数$L$下是*利普希茨连续的*（Lipschitz continuous）。
+也就是说，对于任意$\mathbf{x}$和$\mathbf{y}$我们有：
+
+$$|f(\mathbf{x}) - f(\mathbf{y})| \leq L \|\mathbf{x} - \mathbf{y}\|.$$
+
+在这种情况下，我们可以安全地假设：
+如果我们通过$\eta \mathbf{g}$更新参数向量，则
+
+$$|f(\mathbf{x}) - f(\mathbf{x} - \eta\mathbf{g})| \leq L \eta\|\mathbf{g}\|,$$
+
+这意味着我们不会观察到超过$L \eta \|\mathbf{g}\|$的变化。
+这既是坏事也是好事。
+坏的方面，它限制了取得进展的速度；
+好的方面，它限制了事情变糟的程度，尤其当我们朝着错误的方向前进时。
+
+有时梯度可能很大，从而优化算法可能无法收敛。
+我们可以通过降低$\eta$的学习率来解决这个问题。
+但是如果我们很少得到大的梯度呢？
+在这种情况下，这种做法似乎毫无道理。
+一个流行的替代方案是通过将梯度$\mathbf{g}$投影回给定半径
+（例如$\theta$）的球来裁剪梯度$\mathbf{g}$。
+如下式：
+
+(**$$\mathbf{g} \leftarrow \min\left(1, \frac{\theta}{\|\mathbf{g}\|}\right) \mathbf{g}.$$**)
+
+通过这样做，我们知道梯度范数永远不会超过$\theta$，
+并且更新后的梯度完全与$\mathbf{g}$的原始方向对齐。
+它还有一个值得拥有的副作用，
+即限制任何给定的小批量数据（以及其中任何给定的样本）对参数向量的影响，
+这赋予了模型一定程度的稳定性。
+梯度裁剪提供了一个快速修复梯度爆炸的方法，
+虽然它并不能完全解决问题，但它是众多有效的技术之一。
+
+下面我们定义一个函数来裁剪模型的梯度，
+模型是从零开始实现的模型或由高级API构建的模型。
+我们在此计算了所有模型参数的梯度的范数。
+
+```python
+def grad_clipping(net, theta):  #@save
+    """裁剪梯度"""
+    if isinstance(net, gluon.Block):
+        params = [p.data() for p in net.collect_params().values()]
+    else:
+        params = net.params
+    norm = math.sqrt(sum((p.grad ** 2).sum() for p in params))
+    if norm > theta:
+        for param in params:
+            param.grad[:] *= theta / norm
+```
+
+```python
+#@tab pytorch
+def grad_clipping(net, theta):  #@save
+    """裁剪梯度"""
+    if isinstance(net, nn.Module):
+        params = [p for p in net.parameters() if p.requires_grad]
+    else:
+        params = net.params
+    norm = torch.sqrt(sum(torch.sum((p.grad ** 2)) for p in params))
+    if norm > theta:
+        for param in params:
+            param.grad[:] *= theta / norm
+```
+
+```python
+#@tab tensorflow
+def grad_clipping(grads, theta):  #@save
+    """裁剪梯度"""
+    theta = tf.constant(theta, dtype=tf.float32)
+    new_grad = []
+    for grad in grads:
+        if isinstance(grad, tf.IndexedSlices):
+            new_grad.append(tf.convert_to_tensor(grad))
+        else:
+            new_grad.append(grad)
+    norm = tf.math.sqrt(sum((tf.reduce_sum(grad ** 2)).numpy()
+                        for grad in new_grad))
+    norm = tf.cast(norm, tf.float32)
+    if tf.greater(norm, theta):
+        for i, grad in enumerate(new_grad):
+            new_grad[i] = grad * theta / norm
+    else:
+        new_grad = new_grad
+    return new_grad
+```
+
+```python
+#@tab paddle
+def grad_clipping(net, theta):  #@save
+    """裁剪梯度"""
+    if isinstance(net, nn.Layer):
+        params = [p for p in net.parameters() if not p.stop_gradient]
+    else:
+        params = net.params
+    norm = paddle.sqrt(sum(paddle.sum((p.grad ** 2)) for p in params))
+    if norm > theta:
+        with paddle.no_grad():
+            for param in params:
+                param.grad.set_value(param.grad * theta / norm)
+```
+
+### 训练
+
+在训练模型之前，让我们[**定义一个函数在一个迭代周期内训练模型**]。
+它与我们训练 相关章节模型的方式有三个不同之处。
+
+1. 序列数据的不同采样方法（随机采样和顺序分区）将导致隐状态初始化的差异。
+1. 我们在更新模型参数之前裁剪梯度。
+   这样的操作的目的是，即使训练过程中某个点上发生了梯度爆炸，也能保证模型不会发散。
+1. 我们用困惑度来评价模型。如 相关章节所述，
+   这样的度量确保了不同长度的序列具有可比性。
+
+具体来说，当使用顺序分区时，
+我们只在每个迭代周期的开始位置初始化隐状态。
+由于下一个小批量数据中的第$i$个子序列样本
+与当前第$i$个子序列样本相邻，
+因此当前小批量数据最后一个样本的隐状态，
+将用于初始化下一个小批量数据第一个样本的隐状态。
+这样，存储在隐状态中的序列的历史信息
+可以在一个迭代周期内流经相邻的子序列。
+然而，在任何一点隐状态的计算，
+都依赖于同一迭代周期中前面所有的小批量数据，
+这使得梯度计算变得复杂。
+为了降低计算量，在处理任何一个小批量数据之前，
+我们先分离梯度，使得隐状态的梯度计算总是限制在一个小批量数据的时间步内。
+
+当使用随机抽样时，因为每个样本都是在一个随机位置抽样的，
+因此需要为每个迭代周期重新初始化隐状态。
+与 相关章节中的
+`train_epoch_ch3`函数相同，
+`updater`是更新模型参数的常用函数。
+它既可以是从头开始实现的`d2l.sgd`函数，
+也可以是深度学习框架中内置的优化函数。
+
+```python
+#@save
+def train_epoch_ch8(net, train_iter, loss, updater, device, use_random_iter):
+    """训练模型一个迭代周期（定义见第8章）"""
+    state, timer = None, d2l.Timer()
+    metric = d2l.Accumulator(2)  # 训练损失之和,词元数量
+    for X, Y in train_iter:
+        if state is None or use_random_iter:
+            # 在第一次迭代或使用随机抽样时初始化state
+            state = net.begin_state(batch_size=X.shape[0], ctx=device)
+        else:
+            for s in state:
+                s.detach()
+        y = Y.T.reshape(-1)
+        X, y = X.as_in_ctx(device), y.as_in_ctx(device)
+        with autograd.record():
+            y_hat, state = net(X, state)
+            l = loss(y_hat, y).mean()
+        l.backward()
+        grad_clipping(net, 1)
+        updater(batch_size=1)  # 因为已经调用了mean函数
+        metric.add(l * d2l.size(y), d2l.size(y))
+    return math.exp(metric[0] / metric[1]), metric[1] / timer.stop()
+```
+
+```python
+#@tab pytorch
+#@save
+def train_epoch_ch8(net, train_iter, loss, updater, device, use_random_iter):
+    """训练网络一个迭代周期（定义见第8章）"""
+    state, timer = None, d2l.Timer()
+    metric = d2l.Accumulator(2)  # 训练损失之和,词元数量
+    for X, Y in train_iter:
+        if state is None or use_random_iter:
+            # 在第一次迭代或使用随机抽样时初始化state
+            state = net.begin_state(batch_size=X.shape[0], device=device)
+        else:
+            if isinstance(net, nn.Module) and not isinstance(state, tuple):
+                # state对于nn.GRU是个张量
+                state.detach_()
+            else:
+                # state对于nn.LSTM或对于我们从零开始实现的模型是个张量
+                for s in state:
+                    s.detach_()
+        y = Y.T.reshape(-1)
+        X, y = X.to(device), y.to(device)
+        y_hat, state = net(X, state)
+        l = loss(y_hat, y.long()).mean()
+        if isinstance(updater, torch.optim.Optimizer):
+            updater.zero_grad()
+            l.backward()
+            grad_clipping(net, 1)
+            updater.step()
+        else:
+            l.backward()
+            grad_clipping(net, 1)
+            # 因为已经调用了mean函数
+            updater(batch_size=1)
+        metric.add(l * d2l.size(y), d2l.size(y))
+    return math.exp(metric[0] / metric[1]), metric[1] / timer.stop()
+```
+
+```python
+#@tab tensorflow
+#@save
+def train_epoch_ch8(net, train_iter, loss, updater, use_random_iter):
+    """训练模型一个迭代周期（定义见第8章）"""
+    state, timer = None, d2l.Timer()
+    metric = d2l.Accumulator(2)  # 训练损失之和,词元数量
+    for X, Y in train_iter:
+        if state is None or use_random_iter:
+            # 在第一次迭代或使用随机抽样时初始化state
+            state = net.begin_state(batch_size=X.shape[0], dtype=tf.float32)
+        with tf.GradientTape(persistent=True) as g:
+            y_hat, state = net(X, state)
+            y = d2l.reshape(tf.transpose(Y), (-1))
+            l = loss(y, y_hat)
+        params = net.trainable_variables
+        grads = g.gradient(l, params)
+        grads = grad_clipping(grads, 1)
+        updater.apply_gradients(zip(grads, params))
+        # Keras默认返回一个批量中的平均损失
+        metric.add(l * d2l.size(y), d2l.size(y))
+    return math.exp(metric[0] / metric[1]), metric[1] / timer.stop()
+```
+
+```python
+#@tab paddle
+#@save
+def train_epoch_ch8(net, train_iter, loss, updater, device, use_random_iter):
+    """训练网络一个迭代周期（定义见第8章)"""
+    state, timer = None, d2l.Timer()
+    metric = d2l.Accumulator(2)  # 训练损失之和,词元数量
+    for X, Y in train_iter:
+        if state is None or use_random_iter:
+            # 在第一次迭代或使用随机抽样时初始化state
+            state = net.begin_state(batch_size=X.shape[0])
+        else:
+            if isinstance(net, nn.Layer) and not isinstance(state, tuple):
+                # state对于nn.GRU是个张量
+                state.stop_gradient=True
+            else:
+                # state对于nn.LSTM或对于我们从零开始实现的模型是个张量
+                for s in state:
+                    s.stop_gradient=True
+        y = paddle.reshape(Y.T,shape=[-1])
+        X = paddle.to_tensor(X, place=device)
+        y = paddle.to_tensor(y, place=device)
+        y_hat, state = net(X, state)
+        l = loss(y_hat, y).mean()
+        if isinstance(updater, paddle.optimizer.Optimizer):
+            updater.clear_grad()
+            l.backward()
+            grad_clipping(net, 1)
+            updater.step()
+        else:
+            l.backward()
+            grad_clipping(net, 1)
+            # 因为已经调用了mean函数
+            updater(batch_size=1)
+        
+        metric.add(l * d2l.size(y), d2l.size(y))
+    return math.exp(metric[0] / metric[1]), metric[1] / timer.stop()
+```
+
+[**循环神经网络模型的训练函数既支持从零开始实现，
+也可以使用高级API来实现。**]
+
+```python
+def train_ch8(net, train_iter, vocab, lr, num_epochs, device,  #@save
+              use_random_iter=False):
+    """训练模型（定义见第8章）"""
+    loss = gluon.loss.SoftmaxCrossEntropyLoss()
+    animator = d2l.Animator(xlabel='epoch', ylabel='perplexity',
+                            legend=['train'], xlim=[10, num_epochs])
+    # 初始化
+    if isinstance(net, gluon.Block):
+        net.initialize(ctx=device, force_reinit=True,
+                         init=init.Normal(0.01))
+        trainer = gluon.Trainer(net.collect_params(),
+                                'sgd', {'learning_rate': lr})
+        updater = lambda batch_size: trainer.step(batch_size)
+    else:
+        updater = lambda batch_size: d2l.sgd(net.params, lr, batch_size)
+    predict = lambda prefix: predict_ch8(prefix, 50, net, vocab, device)
+    # 训练和预测
+    for epoch in range(num_epochs):
+        ppl, speed = train_epoch_ch8(
+            net, train_iter, loss, updater, device, use_random_iter)
+        if (epoch + 1) % 10 == 0:
+            animator.add(epoch + 1, [ppl])
+    print(f'困惑度 {ppl:.1f}, {speed:.1f} 词元/秒 {str(device)}')
+    print(predict('time traveller'))
+    print(predict('traveller'))
+```
+
+```python
+#@tab pytorch
+#@save
+def train_ch8(net, train_iter, vocab, lr, num_epochs, device,
+              use_random_iter=False):
+    """训练模型（定义见第8章）"""
+    loss = nn.CrossEntropyLoss()
+    animator = d2l.Animator(xlabel='epoch', ylabel='perplexity',
+                            legend=['train'], xlim=[10, num_epochs])
+    # 初始化
+    if isinstance(net, nn.Module):
+        updater = torch.optim.SGD(net.parameters(), lr)
+    else:
+        updater = lambda batch_size: d2l.sgd(net.params, lr, batch_size)
+    predict = lambda prefix: predict_ch8(prefix, 50, net, vocab, device)
+    # 训练和预测
+    for epoch in range(num_epochs):
+        ppl, speed = train_epoch_ch8(
+            net, train_iter, loss, updater, device, use_random_iter)
+        if (epoch + 1) % 10 == 0:
+            print(predict('time traveller'))
+            animator.add(epoch + 1, [ppl])
+    print(f'困惑度 {ppl:.1f}, {speed:.1f} 词元/秒 {str(device)}')
+    print(predict('time traveller'))
+    print(predict('traveller'))
+```
+
+```python
+#@tab tensorflow
+#@save
+def train_ch8(net, train_iter, vocab, lr, num_epochs, strategy,
+              use_random_iter=False):
+    """训练模型（定义见第8章）"""
+    with strategy.scope():
+        loss = tf.keras.losses.SparseCategoricalCrossentropy(
+            from_logits=True)
+        updater = tf.keras.optimizers.SGD(lr)
+    animator = d2l.Animator(xlabel='epoch', ylabel='perplexity',
+                            legend=['train'], xlim=[10, num_epochs])
+    predict = lambda prefix: predict_ch8(prefix, 50, net, vocab)
+    # 训练和预测
+    for epoch in range(num_epochs):
+        ppl, speed = train_epoch_ch8(net, train_iter, loss, updater,
+                                     use_random_iter)
+        if (epoch + 1) % 10 == 0:
+            print(predict('time traveller'))
+            animator.add(epoch + 1, [ppl])
+    device = d2l.try_gpu()._device_name
+    print(f'困惑度 {ppl:.1f}, {speed:.1f} 词元/秒 {str(device)}')
+    print(predict('time traveller'))
+    print(predict('traveller'))
+```
+
+```python
+#@tab paddle
+#@save
+def train_ch8(net, train_iter, vocab, lr, num_epochs, device, use_random_iter=False):
+    """训练模型（定义见第8章）"""
+    loss = nn.CrossEntropyLoss()
+    animator = d2l.Animator(xlabel='epoch', ylabel='perplexity',
+                            legend=['train'], xlim=[10, num_epochs])
+    # 初始化
+    if isinstance(net, nn.Layer):
+        updater = paddle.optimizer.SGD(
+                learning_rate=lr, parameters=net.parameters())
+    else:
+        updater = lambda batch_size: d2l.sgd(net.params, lr, batch_size)
+    predict = lambda prefix: predict_ch8(prefix, 50, net, vocab, device)
+    # 训练和预测
+    for epoch in range(num_epochs):
+        ppl, speed = train_epoch_ch8(
+            net, train_iter, loss, updater, device, use_random_iter)
+        if (epoch + 1) % 10 == 0:
+            print(predict('time traveller'))
+            animator.add(epoch + 1, [ppl])
+    print(f'困惑度 {ppl:.1f}, {speed:.1f} 词元/秒 {str(device)}')
+    print(predict('time traveller'))
+    print(predict('traveller'))
+```
+
+[**现在，我们训练循环神经网络模型。**]
+因为我们在数据集中只使用了10000个词元，
+所以模型需要更多的迭代周期来更好地收敛。
+
+```python
+#@tab mxnet,pytorch, paddle
+num_epochs, lr = 500, 1
+train_ch8(net, train_iter, vocab, lr, num_epochs, d2l.try_gpu())
+```
+
+```python
+#@tab tensorflow
+num_epochs, lr = 500, 1
+train_ch8(net, train_iter, vocab, lr, num_epochs, strategy)
+```
+
+[**最后，让我们检查一下使用随机抽样方法的结果。**]
+
+```python
+#@tab mxnet,pytorch
+net = RNNModelScratch(len(vocab), num_hiddens, d2l.try_gpu(), get_params,
+                      init_rnn_state, rnn)
+train_ch8(net, train_iter, vocab, lr, num_epochs, d2l.try_gpu(),
+          use_random_iter=True)
+```
+
+```python
+#@tab tensorflow
+with strategy.scope():
+    net = RNNModelScratch(len(vocab), num_hiddens, init_rnn_state, rnn,
+                          get_params)
+train_ch8(net, train_iter, vocab_random_iter, lr, num_epochs, strategy,
+          use_random_iter=True)
+```
+
+```python
+#@tab paddle
+net = RNNModelScratch(len(vocab), num_hiddens, get_params,
+                      init_rnn_state, rnn)
+train_ch8(net, train_iter, vocab, lr, num_epochs, d2l.try_gpu(),
+          use_random_iter=True)
+```
+
+从零开始实现上述循环神经网络模型，
+虽然有指导意义，但是并不方便。
+在下一节中，我们将学习如何改进循环神经网络模型。
+例如，如何使其实现地更容易，且运行速度更快。
+
+### 小结
+
+* 我们可以训练一个基于循环神经网络的字符级语言模型，根据用户提供的文本的前缀生成后续文本。
+* 一个简单的循环神经网络语言模型包括输入编码、循环神经网络模型和输出生成。
+* 循环神经网络模型在训练以前需要初始化状态，不过随机抽样和顺序划分使用初始化方法不同。
+* 当使用顺序划分时，我们需要分离梯度以减少计算量。
+* 在进行任何预测之前，模型通过预热期进行自我更新（例如，获得比初始值更好的隐状态）。
+* 梯度裁剪可以防止梯度爆炸，但不能应对梯度消失。
+
+### 练习
+
+1. 尝试说明独热编码等价于为每个对象选择不同的嵌入表示。
+1. 通过调整超参数（如迭代周期数、隐藏单元数、小批量数据的时间步数、学习率等）来改善困惑度。
+    * 困惑度可以降到多少？
+    * 用可学习的嵌入表示替换独热编码，是否会带来更好的表现？
+    * 如果用H.G.Wells的其他书作为数据集时效果如何，
+      例如[*世界大战*](http://www.gutenberg.org/ebooks/36)？
+1. 修改预测函数，例如使用采样，而不是选择最有可能的下一个字符。
+    * 会发生什么？
+    * 调整模型使之偏向更可能的输出，例如，当$\alpha > 1$，从$q(x_t \mid x_{t-1}, \ldots, x_1) \propto P(x_t \mid x_{t-1}, \ldots, x_1)^\alpha$中采样。
+1. 在不裁剪梯度的情况下运行本节中的代码会发生什么？
+1. 更改顺序划分，使其不会从计算图中分离隐状态。运行时间会有变化吗？困惑度呢？
+1. 用ReLU替换本节中使用的激活函数，并重复本节中的实验。我们还需要梯度裁剪吗？为什么？
+
+**〔mxnet〕**
+[Discussions](https://discuss.d2l.ai/t/2102)
+
+**〔pytorch〕**
+[Discussions](https://discuss.d2l.ai/t/2103)
+
+**〔tensorflow〕**
+[Discussions](https://discuss.d2l.ai/t/2104)
+
+**〔paddle〕**
+[Discussions](https://discuss.d2l.ai/t/11799)
+
+<!-- course-full-migration:d2l:rnn-concise -->
+## 循环神经网络的简洁实现
+
+虽然 相关章节
+对了解循环神经网络的实现方式具有指导意义，但并不方便。
+本节将展示如何使用深度学习框架的高级API提供的函数更有效地实现相同的语言模型。
+我们仍然从读取时光机器数据集开始。
+
+```python
+from d2l import mxnet as d2l
+from mxnet import np, npx
+from mxnet.gluon import nn, rnn
+npx.set_np()
+
+batch_size, num_steps = 32, 35
+train_iter, vocab = d2l.load_data_time_machine(batch_size, num_steps)
+```
+
+```python
+#@tab pytorch
+from d2l import torch as d2l
+import torch
+from torch import nn
+from torch.nn import functional as F
+
+batch_size, num_steps = 32, 35
+train_iter, vocab = d2l.load_data_time_machine(batch_size, num_steps)
+```
+
+```python
+#@tab tensorflow
+from d2l import tensorflow as d2l
+import tensorflow as tf
+batch_size, num_steps = 32, 35
+train_iter, vocab = d2l.load_data_time_machine(batch_size, num_steps)
+```
+
+```python
+#@tab paddle
+from d2l import paddle as d2l
+import warnings
+warnings.filterwarnings("ignore")
+import paddle
+from paddle import nn
+from paddle.nn import functional as F
+
+batch_size, num_steps = 32, 35
+train_iter, vocab = d2l.load_data_time_machine(batch_size, num_steps)
+```
+
+### [**定义模型**]
+
+高级API提供了循环神经网络的实现。
+我们构造一个具有256个隐藏单元的单隐藏层的循环神经网络层`rnn_layer`。
+事实上，我们还没有讨论多层循环神经网络的意义（这将在 相关章节中介绍）。
+现在仅需要将多层理解为一层循环神经网络的输出被用作下一层循环神经网络的输入就足够了。
+
+```python
+num_hiddens = 256
+rnn_layer = rnn.RNN(num_hiddens)
+rnn_layer.initialize()
+```
+
+```python
+#@tab pytorch
+num_hiddens = 256
+rnn_layer = nn.RNN(len(vocab), num_hiddens)
+```
+
+```python
+#@tab tensorflow
+num_hiddens = 256
+rnn_cell = tf.keras.layers.SimpleRNNCell(num_hiddens,
+    kernel_initializer='glorot_uniform')
+rnn_layer = tf.keras.layers.RNN(rnn_cell, time_major=True,
+    return_sequences=True, return_state=True)
+```
+
+```python
+#@tab paddle
+num_hiddens = 256
+rnn_layer = nn.SimpleRNN(len(vocab), num_hiddens, time_major=True)
+```
+
+**〔mxnet〕**
+初始化隐状态是简单的，只需要调用成员函数`begin_state`即可。
+函数将返回一个列表（`state`），列表中包含了初始隐状态用于小批量数据中的每个样本，
+其形状为（隐藏层数，批量大小，隐藏单元数）。
+对于以后要介绍的一些模型（例如长-短期记忆网络），这样的列表还会包含其他信息。
+
+**〔pytorch〕**
+我们(**使用张量来初始化隐状态**)，它的形状是（隐藏层数，批量大小，隐藏单元数）。
+
+```python
+state = rnn_layer.begin_state(batch_size=batch_size)
+len(state), state[0].shape
+```
+
+```python
+#@tab pytorch
+state = torch.zeros((1, batch_size, num_hiddens))
+state.shape
+```
+
+```python
+#@tab tensorflow
+state = rnn_cell.get_initial_state(batch_size=batch_size, dtype=tf.float32)
+state.shape
+```
+
+```python
+#@tab paddle
+state = paddle.zeros(shape=[1, batch_size, num_hiddens])
+state.shape
+```
+
+[**通过一个隐状态和一个输入，我们就可以用更新后的隐状态计算输出。**]
+需要强调的是，`rnn_layer`的“输出”（`Y`）不涉及输出层的计算：
+它是指每个时间步的隐状态，这些隐状态可以用作后续输出层的输入。
+
+**〔mxnet〕**
+此外，`rnn_layer`返回的更新后的隐状态（`state_new`）
+是指小批量数据的最后时间步的隐状态。
+这个隐状态可以用来初始化顺序分区中一个迭代周期内下一个小批量数据的隐状态。
+对于多个隐藏层，每一层的隐状态将存储在（`state_new`）变量中。
+至于稍后要介绍的某些模型（例如，长－短期记忆），此变量还包含其他信息。
+
+```python
+X = np.random.uniform(size=(num_steps, batch_size, len(vocab)))
+Y, state_new = rnn_layer(X, state)
+Y.shape, len(state_new), state_new[0].shape
+```
+
+```python
+#@tab pytorch
+X = torch.rand(size=(num_steps, batch_size, len(vocab)))
+Y, state_new = rnn_layer(X, state)
+Y.shape, state_new.shape
+```
+
+```python
+#@tab tensorflow
+X = tf.random.uniform((num_steps, batch_size, len(vocab)))
+Y, state_new = rnn_layer(X, state)
+Y.shape, len(state_new), state_new[0].shape
+```
+
+```python
+#@tab paddle
+X = paddle.rand(shape=[num_steps, batch_size, len(vocab)])
+Y, state_new = rnn_layer(X, state)
+Y.shape, state_new.shape
+```
+
+与 相关章节类似，
+[**我们为一个完整的循环神经网络模型定义了一个`RNNModel`类**]。
+注意，`rnn_layer`只包含隐藏的循环层，我们还需要创建一个单独的输出层。
+
+```python
+#@save
+class RNNModel(nn.Block):
+    """循环神经网络模型"""
+    def __init__(self, rnn_layer, vocab_size, **kwargs):
+        super(RNNModel, self).__init__(**kwargs)
+        self.rnn = rnn_layer
+        self.vocab_size = vocab_size
+        self.dense = nn.Dense(vocab_size)
+
+    def forward(self, inputs, state):
+        X = npx.one_hot(inputs.T, self.vocab_size)
+        Y, state = self.rnn(X, state)
+        # 全连接层首先将Y的形状改为(时间步数*批量大小,隐藏单元数)
+        # 它的输出形状是(时间步数*批量大小,词表大小)
+        output = self.dense(Y.reshape(-1, Y.shape[-1]))
+        return output, state
+
+    def begin_state(self, *args, **kwargs):
+        return self.rnn.begin_state(*args, **kwargs)
+```
+
+```python
+#@tab pytorch
+#@save
+class RNNModel(nn.Module):
+    """循环神经网络模型"""
+    def __init__(self, rnn_layer, vocab_size, **kwargs):
+        super(RNNModel, self).__init__(**kwargs)
+        self.rnn = rnn_layer
+        self.vocab_size = vocab_size
+        self.num_hiddens = self.rnn.hidden_size
+        # 如果RNN是双向的（之后将介绍），num_directions应该是2，否则应该是1
+        if not self.rnn.bidirectional:
+            self.num_directions = 1
+            self.linear = nn.Linear(self.num_hiddens, self.vocab_size)
+        else:
+            self.num_directions = 2
+            self.linear = nn.Linear(self.num_hiddens * 2, self.vocab_size)
+
+    def forward(self, inputs, state):
+        X = F.one_hot(inputs.T.long(), self.vocab_size)
+        X = X.to(torch.float32)
+        Y, state = self.rnn(X, state)
+        # 全连接层首先将Y的形状改为(时间步数*批量大小,隐藏单元数)
+        # 它的输出形状是(时间步数*批量大小,词表大小)。
+        output = self.linear(Y.reshape((-1, Y.shape[-1])))
+        return output, state
+
+    def begin_state(self, device, batch_size=1):
+        if not isinstance(self.rnn, nn.LSTM):
+            # nn.GRU以张量作为隐状态
+            return  torch.zeros((self.num_directions * self.rnn.num_layers,
+                                 batch_size, self.num_hiddens), 
+                                device=device)
+        else:
+            # nn.LSTM以元组作为隐状态
+            return (torch.zeros((
+                self.num_directions * self.rnn.num_layers,
+                batch_size, self.num_hiddens), device=device),
+                    torch.zeros((
+                        self.num_directions * self.rnn.num_layers,
+                        batch_size, self.num_hiddens), device=device))
+```
+
+```python
+#@tab tensorflow
+#@save
+class RNNModel(tf.keras.layers.Layer):
+    def __init__(self, rnn_layer, vocab_size, **kwargs):
+        super(RNNModel, self).__init__(**kwargs)
+        self.rnn = rnn_layer
+        self.vocab_size = vocab_size
+        self.dense = tf.keras.layers.Dense(vocab_size)
+
+    def call(self, inputs, state):
+        X = tf.one_hot(tf.transpose(inputs), self.vocab_size)
+        # rnn返回两个以上的值
+        Y, *state = self.rnn(X, state)
+        output = self.dense(tf.reshape(Y, (-1, Y.shape[-1])))
+        return output, state
+
+    def begin_state(self, *args, **kwargs):
+        return self.rnn.cell.get_initial_state(*args, **kwargs)
+```
+
+```python
+#@tab paddle
+#@save
+class RNNModel(nn.Layer):   
+    """循环神经网络模型"""
+    def __init__(self, rnn_layer, vocab_size, **kwargs):
+        super(RNNModel, self).__init__(**kwargs)
+        self.rnn = rnn_layer
+        self.vocab_size = vocab_size
+        self.num_hiddens = self.rnn.hidden_size
+        # 如果RNN是双向的（之后将介绍），num_directions应该是2，否则应该是1
+        if self.rnn.num_directions==1:
+            self.num_directions = 1
+            self.linear = nn.Linear(self.num_hiddens, self.vocab_size)
+        else:
+            self.num_directions = 2
+            self.linear = nn.Linear(self.num_hiddens * 2, self.vocab_size)
+
+    def forward(self, inputs, state):
+        X = F.one_hot(inputs.T, self.vocab_size) 
+        Y, state = self.rnn(X, state)
+        # 全连接层首先将Y的形状改为(时间步数*批量大小,隐藏单元数)
+        # 它的输出形状是(时间步数*批量大小,词表大小)。
+        output = self.linear(Y.reshape((-1, Y.shape[-1])))
+        return output, state
+
+    def begin_state(self, batch_size=1):
+        if not isinstance(self.rnn, nn.LSTM):
+            # nn.GRU以张量作为隐状态
+            return  paddle.zeros(shape=[self.num_directions * self.rnn.num_layers,
+                                                           batch_size, self.num_hiddens])
+        else:
+            # nn.LSTM以元组作为隐状态
+            return (paddle.zeros(
+                shape=[self.num_directions * self.rnn.num_layers,
+                batch_size, self.num_hiddens]),
+                    paddle.zeros(
+                        shape=[self.num_directions * self.rnn.num_layers,
+                        batch_size, self.num_hiddens]))
+```
+
+### 训练与预测
+
+在训练模型之前，让我们[**基于一个具有随机权重的模型进行预测**]。
+
+```python
+device = d2l.try_gpu()
+net = RNNModel(rnn_layer, len(vocab))
+net.initialize(force_reinit=True, ctx=device)
+d2l.predict_ch8('time traveller', 10, net, vocab, device)
+```
+
+```python
+#@tab pytorch
+device = d2l.try_gpu()
+net = RNNModel(rnn_layer, vocab_size=len(vocab))
+net = net.to(device)
+d2l.predict_ch8('time traveller', 10, net, vocab, device)
+```
+
+```python
+#@tab tensorflow
+device_name = d2l.try_gpu()._device_name
+strategy = tf.distribute.OneDeviceStrategy(device_name)
+with strategy.scope():
+    net = RNNModel(rnn_layer, vocab_size=len(vocab))
+
+d2l.predict_ch8('time traveller', 10, net, vocab)
+```
+
+```python
+#@tab paddle
+device = d2l.try_gpu()
+net = RNNModel(rnn_layer, vocab_size=len(vocab))
+d2l.predict_ch8('time traveller', 10, net, vocab, device)
+```
+
+很明显，这种模型根本不能输出好的结果。
+接下来，我们使用 相关章节中
+定义的超参数调用`train_ch8`，并且[**使用高级API训练模型**]。
+
+```python
+num_epochs, lr = 500, 1
+d2l.train_ch8(net, train_iter, vocab, lr, num_epochs, device)
+```
+
+```python
+#@tab pytorch
+num_epochs, lr = 500, 1
+d2l.train_ch8(net, train_iter, vocab, lr, num_epochs, device)
+```
+
+```python
+#@tab tensorflow
+num_epochs, lr = 500, 1
+d2l.train_ch8(net, train_iter, vocab, lr, num_epochs, strategy)
+```
+
+```python
+#@tab paddle
+num_epochs, lr = 500, 1.0
+d2l.train_ch8(net, train_iter, vocab, lr, num_epochs, device)
+```
+
+与上一节相比，由于深度学习框架的高级API对代码进行了更多的优化，
+该模型在较短的时间内达到了较低的困惑度。
+
+### 小结
+
+* 深度学习框架的高级API提供了循环神经网络层的实现。
+* 高级API的循环神经网络层返回一个输出和一个更新后的隐状态，我们还需要计算整个模型的输出层。
+* 相比从零开始实现的循环神经网络，使用高级API实现可以加速训练。
+
+### 练习
+
+1. 尝试使用高级API，能使循环神经网络模型过拟合吗？
+1. 如果在循环神经网络模型中增加隐藏层的数量会发生什么？能使模型正常工作吗？
+1. 尝试使用循环神经网络实现 相关章节的自回归模型。
+
+**〔mxnet〕**
+[Discussions](https://discuss.d2l.ai/t/2105)
+
+**〔pytorch〕**
+[Discussions](https://discuss.d2l.ai/t/2106)
+
+**〔tensorflow〕**
+[Discussions](https://discuss.d2l.ai/t/5766)
+
+**〔paddle〕**
+[Discussions](https://discuss.d2l.ai/t/11800)
+
+<!-- course-full-migration:d2l:bptt -->
+## 通过时间反向传播
+
+到目前为止，我们已经反复提到像*梯度爆炸*或*梯度消失*，
+以及需要对循环神经网络*分离梯度*。
+例如，在 相关章节中，
+我们在序列上调用了`detach`函数。
+为了能够快速构建模型并了解其工作原理，
+上面所说的这些概念都没有得到充分的解释。
+本节将更深入地探讨序列模型反向传播的细节，
+以及相关的数学原理。
+
+当我们首次实现循环神经网络（ 相关章节）时，
+遇到了梯度爆炸的问题。
+如果做了练习题，就会发现梯度截断对于确保模型收敛至关重要。
+为了更好地理解此问题，本节将回顾序列模型梯度的计算方式，
+它的工作原理没有什么新概念，毕竟我们使用的仍然是链式法则来计算梯度。
+
+我们在 相关章节中描述了多层感知机中的
+前向与反向传播及相关的计算图。
+循环神经网络中的前向传播相对简单。
+*通过时间反向传播*（backpropagation through time，BPTT）
+ Werbos（1990）实际上是循环神经网络中反向传播技术的一个特定应用。
+它要求我们将循环神经网络的计算图一次展开一个时间步，
+以获得模型变量和参数之间的依赖关系。
+然后，基于链式法则，应用反向传播来计算和存储梯度。
+由于序列可能相当长，因此依赖关系也可能相当长。
+例如，某个1000个字符的序列，
+其第一个词元可能会对最后位置的词元产生重大影响。
+这在计算上是不可行的（它需要的时间和内存都太多了），
+并且还需要超过1000个矩阵的乘积才能得到非常难以捉摸的梯度。
+这个过程充满了计算与统计的不确定性。
+在下文中，我们将阐明会发生什么以及如何在实践中解决它们。
+
+### 循环神经网络的梯度分析
+
+我们从一个描述循环神经网络工作原理的简化模型开始，
+此模型忽略了隐状态的特性及其更新方式的细节。
+这里的数学表示没有像过去那样明确地区分标量、向量和矩阵，
+因为这些细节对于分析并不重要，
+反而只会使本小节中的符号变得混乱。
+
+在这个简化模型中，我们将时间步$t$的隐状态表示为$h_t$，
+输入表示为$x_t$，输出表示为$o_t$。
+回想一下我们在 相关章节中的讨论，
+输入和隐状态可以拼接后与隐藏层中的一个权重变量相乘。
+因此，我们分别使用$w_h$和$w_o$来表示隐藏层和输出层的权重。
+每个时间步的隐状态和输出可以写为：
+
+$$\begin{aligned}h_t &= f(x_t, h_{t-1}, w_h),\\o_t &= g(h_t, w_o),\end{aligned}$$
+
+其中$f$和$g$分别是隐藏层和输出层的变换。
+因此，我们有一个链
+$\{\ldots, (x_{t-1}, h_{t-1}, o_{t-1}), (x_{t}, h_{t}, o_t), \ldots\}$，
+它们通过循环计算彼此依赖。
+前向传播相当简单，一次一个时间步的遍历三元组$(x_t, h_t, o_t)$，
+然后通过一个目标函数在所有$T$个时间步内
+评估输出$o_t$和对应的标签$y_t$之间的差异：
+
+$$L(x_1, \ldots, x_T, y_1, \ldots, y_T, w_h, w_o) = \frac{1}{T}\sum_{t=1}^T l(y_t, o_t).$$
+
+对于反向传播，问题则有点棘手，
+特别是当我们计算目标函数$L$关于参数$w_h$的梯度时。
+具体来说，按照链式法则：
+
+$$\begin{aligned}\frac{\partial L}{\partial w_h}  & = \frac{1}{T}\sum_{t=1}^T \frac{\partial l(y_t, o_t)}{\partial w_h}  \\& = \frac{1}{T}\sum_{t=1}^T \frac{\partial l(y_t, o_t)}{\partial o_t} \frac{\partial g(h_t, w_o)}{\partial h_t}  \frac{\partial h_t}{\partial w_h}.\end{aligned}$$
+
+在 上式中乘积的第一项和第二项很容易计算，
+而第三项$\partial h_t/\partial w_h$是使事情变得棘手的地方，
+因为我们需要循环地计算参数$w_h$对$h_t$的影响。
+根据 上式中的递归计算，
+$h_t$既依赖于$h_{t-1}$又依赖于$w_h$，
+其中$h_{t-1}$的计算也依赖于$w_h$。
+因此，使用链式法则产生：
+
+$$\frac{\partial h_t}{\partial w_h}= \frac{\partial f(x_{t},h_{t-1},w_h)}{\partial w_h} +\frac{\partial f(x_{t},h_{t-1},w_h)}{\partial h_{t-1}} \frac{\partial h_{t-1}}{\partial w_h}.$$
+
+为了导出上述梯度，假设我们有三个序列$\{a_{t}\},\{b_{t}\},\{c_{t}\}$，
+当$t=1,2,\ldots$时，序列满足$a_{0}=0$且$a_{t}=b_{t}+c_{t}a_{t-1}$。
+对于$t\geq 1$，就很容易得出：
+
+$$a_{t}=b_{t}+\sum_{i=1}^{t-1}\left(\prod_{j=i+1}^{t}c_{j}\right)b_{i}.$$
+
+基于下列公式替换$a_t$、$b_t$和$c_t$：
+
+$$\begin{aligned}a_t &= \frac{\partial h_t}{\partial w_h},\\
+b_t &= \frac{\partial f(x_{t},h_{t-1},w_h)}{\partial w_h}, \\
+c_t &= \frac{\partial f(x_{t},h_{t-1},w_h)}{\partial h_{t-1}},\end{aligned}$$
+
+公式 上式中的梯度计算
+满足$a_{t}=b_{t}+c_{t}a_{t-1}$。
+因此，对于每个 上式，
+我们可以使用下面的公式移除 上式中的循环计算
+
+$$\frac{\partial h_t}{\partial w_h}=\frac{\partial f(x_{t},h_{t-1},w_h)}{\partial w_h}+\sum_{i=1}^{t-1}\left(\prod_{j=i+1}^{t} \frac{\partial f(x_{j},h_{j-1},w_h)}{\partial h_{j-1}} \right) \frac{\partial f(x_{i},h_{i-1},w_h)}{\partial w_h}.$$
+
+虽然我们可以使用链式法则递归地计算$\partial h_t/\partial w_h$，
+但当$t$很大时这个链就会变得很长。
+我们需要想想办法来处理这一问题.
+
+#### 完全计算 ###
+
+显然，我们可以仅仅计算 上式中的全部总和，
+然而，这样的计算非常缓慢，并且可能会发生梯度爆炸，
+因为初始条件的微小变化就可能会对结果产生巨大的影响。
+也就是说，我们可以观察到类似于蝴蝶效应的现象，
+即初始条件的很小变化就会导致结果发生不成比例的变化。
+这对于我们想要估计的模型而言是非常不可取的。
+毕竟，我们正在寻找的是能够很好地泛化高稳定性模型的估计器。
+因此，在实践中，这种方法几乎从未使用过。
+
+#### 截断时间步 ###
+
+或者，我们可以在$\tau$步后截断
+ 上式中的求和计算。
+这是我们到目前为止一直在讨论的内容，
+例如在 相关章节中分离梯度时。
+这会带来真实梯度的*近似*，
+只需将求和终止为$\partial h_{t-\tau}/\partial w_h$。
+在实践中，这种方式工作得很好。
+它通常被称为截断的通过时间反向传播 Jaeger（2002）。
+这样做导致该模型主要侧重于短期影响，而不是长期影响。
+这在现实中是可取的，因为它会将估计值偏向更简单和更稳定的模型。
+
+#### 随机截断 ###
+
+最后，我们可以用一个随机变量替换$\partial h_t/\partial w_h$，
+该随机变量在预期中是正确的，但是会截断序列。
+这个随机变量是通过使用序列$\xi_t$来实现的，
+序列预定义了$0 \leq \pi_t \leq 1$，
+其中$P(\xi_t = 0) = 1-\pi_t$且$P(\xi_t = \pi_t^{-1}) = \pi_t$，
+因此$E[\xi_t] = 1$。
+我们使用它来替换 上式中的
+梯度$\partial h_t/\partial w_h$得到：
+
+$$z_t= \frac{\partial f(x_{t},h_{t-1},w_h)}{\partial w_h} +\xi_t \frac{\partial f(x_{t},h_{t-1},w_h)}{\partial h_{t-1}} \frac{\partial h_{t-1}}{\partial w_h}.$$
+
+从$\xi_t$的定义中推导出来$E[z_t] = \partial h_t/\partial w_h$。
+每当$\xi_t = 0$时，递归计算终止在这个$t$时间步。
+这导致了不同长度序列的加权和，其中长序列出现的很少，
+所以将适当地加大权重。
+这个想法是由塔莱克和奥利维尔 Tallec 等（2017）提出的。
+
+#### 比较策略
+
+![比较RNN中计算梯度的策略，3行自上而下分别为：随机截断、常规截断、完整计算](/img/d2l/truncated-bptt.svg)
+
+ 下图说明了
+当基于循环神经网络使用通过时间反向传播
+分析《时间机器》书中前几个字符的三种策略：
+
+* 第一行采用随机截断，方法是将文本划分为不同长度的片断；
+* 第二行采用常规截断，方法是将文本分解为相同长度的子序列。
+  这也是我们在循环神经网络实验中一直在做的；
+* 第三行采用通过时间的完全反向传播，结果是产生了在计算上不可行的表达式。
+
+遗憾的是，虽然随机截断在理论上具有吸引力，
+但很可能是由于多种因素在实践中并不比常规截断更好。
+首先，在对过去若干个时间步经过反向传播后，
+观测结果足以捕获实际的依赖关系。
+其次，增加的方差抵消了时间步数越多梯度越精确的事实。
+第三，我们真正想要的是只有短范围交互的模型。
+因此，模型需要的正是截断的通过时间反向传播方法所具备的轻度正则化效果。
+
+### 通过时间反向传播的细节
+
+在讨论一般性原则之后，我们看一下通过时间反向传播问题的细节。
+与 相关章节中的分析不同，
+下面我们将展示如何计算目标函数相对于所有分解模型参数的梯度。
+为了保持简单，我们考虑一个没有偏置参数的循环神经网络，
+其在隐藏层中的激活函数使用恒等映射（$\phi(x)=x$）。
+对于时间步$t$，设单个样本的输入及其对应的标签分别为
+$\mathbf{x}_t \in \mathbb{R}^d$和$y_t$。
+计算隐状态$\mathbf{h}_t \in \mathbb{R}^h$和
+输出$\mathbf{o}_t \in \mathbb{R}^q$的方式为：
+
+$$\begin{aligned}\mathbf{h}_t &= \mathbf{W}_{hx} \mathbf{x}_t + \mathbf{W}_{hh} \mathbf{h}_{t-1},\\
+\mathbf{o}_t &= \mathbf{W}_{qh} \mathbf{h}_{t},\end{aligned}$$
+
+其中权重参数为$\mathbf{W}_{hx} \in \mathbb{R}^{h \times d}$、
+$\mathbf{W}_{hh} \in \mathbb{R}^{h \times h}$和
+$\mathbf{W}_{qh} \in \mathbb{R}^{q \times h}$。
+用$l(\mathbf{o}_t, y_t)$表示时间步$t$处
+（即从序列开始起的超过$T$个时间步）的损失函数，
+则我们的目标函数的总体损失是：
+
+$$L = \frac{1}{T} \sum_{t=1}^T l(\mathbf{o}_t, y_t).$$
+
+为了在循环神经网络的计算过程中可视化模型变量和参数之间的依赖关系，
+我们可以为模型绘制一个计算图，
+如 下图所示。
+例如，时间步3的隐状态$\mathbf{h}_3$的计算
+取决于模型参数$\mathbf{W}_{hx}$和$\mathbf{W}_{hh}$，
+以及最终时间步的隐状态$\mathbf{h}_2$
+以及当前时间步的输入$\mathbf{x}_3$。
+
+![上图表示具有三个时间步的循环神经网络模型依赖关系的计算图。未着色的方框表示变量，着色的方框表示参数，圆表示运算符](/img/d2l/rnn-bptt.svg)
+
+正如刚才所说， 下图中的模型参数是
+$\mathbf{W}_{hx}$、$\mathbf{W}_{hh}$和$\mathbf{W}_{qh}$。
+通常，训练该模型需要对这些参数进行梯度计算：
+$\partial L/\partial \mathbf{W}_{hx}$、
+$\partial L/\partial \mathbf{W}_{hh}$和
+$\partial L/\partial \mathbf{W}_{qh}$。
+根据 下图中的依赖关系，
+我们可以沿箭头的相反方向遍历计算图，依次计算和存储梯度。
+为了灵活地表示链式法则中不同形状的矩阵、向量和标量的乘法，
+我们继续使用如 相关章节中
+所述的$\text{prod}$运算符。
+
+首先，在任意时间步$t$，
+目标函数关于模型输出的微分计算是相当简单的：
+
+$$\frac{\partial L}{\partial \mathbf{o}_t} =  \frac{\partial l (\mathbf{o}_t, y_t)}{T \cdot \partial \mathbf{o}_t} \in \mathbb{R}^q.$$
+
+现在，我们可以计算目标函数关于输出层中参数$\mathbf{W}_{qh}$的梯度：
+$\partial L/\partial \mathbf{W}_{qh} \in \mathbb{R}^{q \times h}$。
+基于 下图，
+目标函数$L$通过$\mathbf{o}_1, \ldots, \mathbf{o}_T$
+依赖于$\mathbf{W}_{qh}$。
+依据链式法则，得到
+
+$$
+\frac{\partial L}{\partial \mathbf{W}_{qh}}
+= \sum_{t=1}^T \text{prod}\left(\frac{\partial L}{\partial \mathbf{o}_t}, \frac{\partial \mathbf{o}_t}{\partial \mathbf{W}_{qh}}\right)
+= \sum_{t=1}^T \frac{\partial L}{\partial \mathbf{o}_t} \mathbf{h}_t^\top,
+$$
+
+其中$\partial L/\partial \mathbf{o}_t$是
+由 上式给出的。
+
+接下来，如 下图所示，
+在最后的时间步$T$，目标函数$L$仅通过$\mathbf{o}_T$
+依赖于隐状态$\mathbf{h}_T$。
+因此，我们通过使用链式法可以很容易地得到梯度
+$\partial L/\partial \mathbf{h}_T \in \mathbb{R}^h$：
+
+$$\frac{\partial L}{\partial \mathbf{h}_T} = \text{prod}\left(\frac{\partial L}{\partial \mathbf{o}_T}, \frac{\partial \mathbf{o}_T}{\partial \mathbf{h}_T} \right) = \mathbf{W}_{qh}^\top \frac{\partial L}{\partial \mathbf{o}_T}.$$
+
+当目标函数$L$通过$\mathbf{h}_{t+1}$和$\mathbf{o}_t$
+依赖$\mathbf{h}_t$时，
+对任意时间步$t < T$来说都变得更加棘手。
+根据链式法则，隐状态的梯度
+$\partial L/\partial \mathbf{h}_t \in \mathbb{R}^h$
+在任何时间步骤$t < T$时都可以递归地计算为：
+
+$$\frac{\partial L}{\partial \mathbf{h}_t} = \text{prod}\left(\frac{\partial L}{\partial \mathbf{h}_{t+1}}, \frac{\partial \mathbf{h}_{t+1}}{\partial \mathbf{h}_t} \right) + \text{prod}\left(\frac{\partial L}{\partial \mathbf{o}_t}, \frac{\partial \mathbf{o}_t}{\partial \mathbf{h}_t} \right) = \mathbf{W}_{hh}^\top \frac{\partial L}{\partial \mathbf{h}_{t+1}} + \mathbf{W}_{qh}^\top \frac{\partial L}{\partial \mathbf{o}_t}.$$
+
+为了进行分析，对于任何时间步$1 \leq t \leq T$展开递归计算得
+
+$$\frac{\partial L}{\partial \mathbf{h}_t}= \sum_{i=t}^T {\left(\mathbf{W}_{hh}^\top\right)}^{T-i} \mathbf{W}_{qh}^\top \frac{\partial L}{\partial \mathbf{o}_{T+t-i}}.$$
+
+我们可以从 上式中看到，
+这个简单的线性例子已经展现了长序列模型的一些关键问题：
+它陷入到$\mathbf{W}_{hh}^\top$的潜在的非常大的幂。
+在这个幂中，小于1的特征值将会消失，大于1的特征值将会发散。
+这在数值上是不稳定的，表现形式为梯度消失或梯度爆炸。
+解决此问题的一种方法是按照计算方便的需要截断时间步长的尺寸
+如 相关章节中所述。
+实际上，这种截断是通过在给定数量的时间步之后分离梯度来实现的。
+稍后，我们将学习更复杂的序列模型（如长短期记忆模型）
+是如何进一步缓解这一问题的。
+
+最后， 下图表明：
+目标函数$L$通过隐状态$\mathbf{h}_1, \ldots, \mathbf{h}_T$
+依赖于隐藏层中的模型参数$\mathbf{W}_{hx}$和$\mathbf{W}_{hh}$。
+为了计算有关这些参数的梯度
+$\partial L / \partial \mathbf{W}_{hx} \in \mathbb{R}^{h \times d}$和$\partial L / \partial \mathbf{W}_{hh} \in \mathbb{R}^{h \times h}$，
+我们应用链式规则得：
+
+$$
+\begin{aligned}
+\frac{\partial L}{\partial \mathbf{W}_{hx}}
+&= \sum_{t=1}^T \text{prod}\left(\frac{\partial L}{\partial \mathbf{h}_t}, \frac{\partial \mathbf{h}_t}{\partial \mathbf{W}_{hx}}\right)
+= \sum_{t=1}^T \frac{\partial L}{\partial \mathbf{h}_t} \mathbf{x}_t^\top,\\
+\frac{\partial L}{\partial \mathbf{W}_{hh}}
+&= \sum_{t=1}^T \text{prod}\left(\frac{\partial L}{\partial \mathbf{h}_t}, \frac{\partial \mathbf{h}_t}{\partial \mathbf{W}_{hh}}\right)
+= \sum_{t=1}^T \frac{\partial L}{\partial \mathbf{h}_t} \mathbf{h}_{t-1}^\top,
+\end{aligned}
+$$
+
+其中$\partial L/\partial \mathbf{h}_t$
+是由 上式和
+ 上式递归计算得到的，
+是影响数值稳定性的关键量。
+
+正如我们在 相关章节中所解释的那样，
+由于通过时间反向传播是反向传播在循环神经网络中的应用方式，
+所以训练循环神经网络交替使用前向传播和通过时间反向传播。
+通过时间反向传播依次计算并存储上述梯度。
+具体而言，存储的中间值会被重复使用，以避免重复计算，
+例如存储$\partial L/\partial \mathbf{h}_t$，
+以便在计算$\partial L / \partial \mathbf{W}_{hx}$和
+$\partial L / \partial \mathbf{W}_{hh}$时使用。
+
+### 小结
+
+* “通过时间反向传播”仅仅适用于反向传播在具有隐状态的序列模型。
+* 截断是计算方便性和数值稳定性的需要。截断包括：规则截断和随机截断。
+* 矩阵的高次幂可能导致神经网络特征值的发散或消失，将以梯度爆炸或梯度消失的形式表现。
+* 为了计算的效率，“通过时间反向传播”在计算期间会缓存中间值。
+
+### 练习
+
+1. 假设我们拥有一个对称矩阵$\mathbf{M} \in \mathbb{R}^{n \times n}$，其特征值为$\lambda_i$，对应的特征向量是$\mathbf{v}_i$（$i = 1, \ldots, n$）。通常情况下，假设特征值的序列顺序为$|\lambda_i| \geq |\lambda_{i+1}|$。
+   1. 证明$\mathbf{M}^k$拥有特征值$\lambda_i^k$。
+   1. 证明对于一个随机向量$\mathbf{x} \in \mathbb{R}^n$，$\mathbf{M}^k \mathbf{x}$将有较高概率与$\mathbf{M}$的特征向量$\mathbf{v}_1$在一条直线上。形式化这个证明过程。
+   1. 上述结果对于循环神经网络中的梯度意味着什么？
+1. 除了梯度截断，还有其他方法来应对循环神经网络中的梯度爆炸吗？
+
+[Discussions](https://discuss.d2l.ai/t/2107)
+
+<!-- course-full-migration:d2l:lstm -->
+## 长短期记忆网络（LSTM）
+
+长期以来，隐变量模型存在着长期信息保存和短期输入缺失的问题。
+解决这一问题的最早方法之一是长短期存储器（long short-term memory，LSTM）
+ Hochreiter 等（1997）。
+它有许多与门控循环单元（ 相关章节）一样的属性。
+有趣的是，长短期记忆网络的设计比门控循环单元稍微复杂一些，
+却比门控循环单元早诞生了近20年。
+
+### 门控记忆元
+
+可以说，长短期记忆网络的设计灵感来自于计算机的逻辑门。
+长短期记忆网络引入了*记忆元*（memory cell），或简称为*单元*（cell）。
+有些文献认为记忆元是隐状态的一种特殊类型，
+它们与隐状态具有相同的形状，其设计目的是用于记录附加的信息。
+为了控制记忆元，我们需要许多门。
+其中一个门用来从单元中输出条目，我们将其称为*输出门*（output gate）。
+另外一个门用来决定何时将数据读入单元，我们将其称为*输入门*（input gate）。
+我们还需要一种机制来重置单元的内容，由*遗忘门*（forget gate）来管理，
+这种设计的动机与门控循环单元相同，
+能够通过专用机制决定什么时候记忆或忽略隐状态中的输入。
+让我们看看这在实践中是如何运作的。
+
+#### 输入门、忘记门和输出门
+
+就如在门控循环单元中一样，
+当前时间步的输入和前一个时间步的隐状态
+作为数据送入长短期记忆网络的门中，
+如 下图所示。
+它们由三个具有sigmoid激活函数的全连接层处理，
+以计算输入门、遗忘门和输出门的值。
+因此，这三个门的值都在$(0, 1)$的范围内。
+
+![长短期记忆模型中的输入门、遗忘门和输出门](/img/d2l/lstm-0.svg)
+
+我们来细化一下长短期记忆网络的数学表达。
+假设有$h$个隐藏单元，批量大小为$n$，输入数为$d$。
+因此，输入为$\mathbf{X}_t \in \mathbb{R}^{n \times d}$，
+前一时间步的隐状态为$\mathbf{H}_{t-1} \in \mathbb{R}^{n \times h}$。
+相应地，时间步$t$的门被定义如下：
+输入门是$\mathbf{I}_t \in \mathbb{R}^{n \times h}$，
+遗忘门是$\mathbf{F}_t \in \mathbb{R}^{n \times h}$，
+输出门是$\mathbf{O}_t \in \mathbb{R}^{n \times h}$。
+它们的计算方法如下：
+
+$$
+\begin{aligned}
+\mathbf{I}_t &= \sigma(\mathbf{X}_t \mathbf{W}_{xi} + \mathbf{H}_{t-1} \mathbf{W}_{hi} + \mathbf{b}_i),\\
+\mathbf{F}_t &= \sigma(\mathbf{X}_t \mathbf{W}_{xf} + \mathbf{H}_{t-1} \mathbf{W}_{hf} + \mathbf{b}_f),\\
+\mathbf{O}_t &= \sigma(\mathbf{X}_t \mathbf{W}_{xo} + \mathbf{H}_{t-1} \mathbf{W}_{ho} + \mathbf{b}_o),
+\end{aligned}
+$$
+
+其中$\mathbf{W}_{xi}, \mathbf{W}_{xf}, \mathbf{W}_{xo} \in \mathbb{R}^{d \times h}$
+和$\mathbf{W}_{hi}, \mathbf{W}_{hf}, \mathbf{W}_{ho} \in \mathbb{R}^{h \times h}$是权重参数，
+$\mathbf{b}_i, \mathbf{b}_f, \mathbf{b}_o \in \mathbb{R}^{1 \times h}$是偏置参数。
+
+#### 候选记忆元
+
+由于还没有指定各种门的操作，所以先介绍*候选记忆元*（candidate memory cell）
+$\tilde{\mathbf{C}}_t \in \mathbb{R}^{n \times h}$。
+它的计算与上面描述的三个门的计算类似，
+但是使用$\tanh$函数作为激活函数，函数的值范围为$(-1, 1)$。
+下面导出在时间步$t$处的方程：
+
+$$\tilde{\mathbf{C}}_t = \text{tanh}(\mathbf{X}_t \mathbf{W}_{xc} + \mathbf{H}_{t-1} \mathbf{W}_{hc} + \mathbf{b}_c),$$
+
+其中$\mathbf{W}_{xc} \in \mathbb{R}^{d \times h}$和
+$\mathbf{W}_{hc} \in \mathbb{R}^{h \times h}$是权重参数，
+$\mathbf{b}_c \in \mathbb{R}^{1 \times h}$是偏置参数。
+
+候选记忆元的如 下图所示。
+
+![长短期记忆模型中的候选记忆元](/img/d2l/lstm-1.svg)
+
+#### 记忆元
+
+在门控循环单元中，有一种机制来控制输入和遗忘（或跳过）。
+类似地，在长短期记忆网络中，也有两个门用于这样的目的：
+输入门$\mathbf{I}_t$控制采用多少来自$\tilde{\mathbf{C}}_t$的新数据，
+而遗忘门$\mathbf{F}_t$控制保留多少过去的
+记忆元$\mathbf{C}_{t-1} \in \mathbb{R}^{n \times h}$的内容。
+使用按元素乘法，得出：
+
+$$\mathbf{C}_t = \mathbf{F}_t \odot \mathbf{C}_{t-1} + \mathbf{I}_t \odot \tilde{\mathbf{C}}_t.$$
+
+如果遗忘门始终为$1$且输入门始终为$0$，
+则过去的记忆元$\mathbf{C}_{t-1}$
+将随时间被保存并传递到当前时间步。
+引入这种设计是为了缓解梯度消失问题，
+并更好地捕获序列中的长距离依赖关系。
+
+这样我们就得到了计算记忆元的流程图，如 下图。
+
+![在长短期记忆网络模型中计算记忆元](/img/d2l/lstm-2.svg)
+
+#### 隐状态
+
+最后，我们需要定义如何计算隐状态
+$\mathbf{H}_t \in \mathbb{R}^{n \times h}$，
+这就是输出门发挥作用的地方。
+在长短期记忆网络中，它仅仅是记忆元的$\tanh$的门控版本。
+这就确保了$\mathbf{H}_t$的值始终在区间$(-1, 1)$内：
+
+$$\mathbf{H}_t = \mathbf{O}_t \odot \tanh(\mathbf{C}_t).$$
+
+只要输出门接近$1$，我们就能够有效地将所有记忆信息传递给预测部分，
+而对于输出门接近$0$，我们只保留记忆元内的所有信息，而不需要更新隐状态。
+
+ 下图提供了数据流的图形化演示。
+
+![在长短期记忆模型中计算隐状态](/img/d2l/lstm-3.svg)
+
+### 从零开始实现
+
+现在，我们从零开始实现长短期记忆网络。
+与 相关章节中的实验相同，
+我们首先加载时光机器数据集。
+
+```python
+from d2l import mxnet as d2l
+from mxnet import np, npx
+from mxnet.gluon import rnn
+npx.set_np()
+
+batch_size, num_steps = 32, 35
+train_iter, vocab = d2l.load_data_time_machine(batch_size, num_steps)
+```
+
+```python
+#@tab pytorch
+from d2l import torch as d2l
+import torch
+from torch import nn
+
+batch_size, num_steps = 32, 35
+train_iter, vocab = d2l.load_data_time_machine(batch_size, num_steps)
+```
+
+```python
+#@tab tensorflow
+from d2l import tensorflow as d2l
+import tensorflow as tf
+batch_size, num_steps = 32, 35
+train_iter, vocab = d2l.load_data_time_machine(batch_size, num_steps)
+```
+
+```python
+#@tab paddle
+from d2l import paddle as d2l
+import warnings
+warnings.filterwarnings("ignore")
+import paddle
+from paddle import nn
+import paddle.nn.functional as Function
+
+batch_size, num_steps = 32, 35
+train_iter, vocab = d2l.load_data_time_machine(batch_size, num_steps)
+```
+
+#### [**初始化模型参数**]
+
+接下来，我们需要定义和初始化模型参数。
+如前所述，超参数`num_hiddens`定义隐藏单元的数量。
+我们按照标准差$0.01$的高斯分布初始化权重，并将偏置项设为$0$。
+
+```python
+def get_lstm_params(vocab_size, num_hiddens, device):
+    num_inputs = num_outputs = vocab_size
+
+    def normal(shape):
+        return np.random.normal(scale=0.01, size=shape, ctx=device)
+
+    def three():
+        return (normal((num_inputs, num_hiddens)),
+                normal((num_hiddens, num_hiddens)),
+                np.zeros(num_hiddens, ctx=device))
+
+    W_xi, W_hi, b_i = three()  # 输入门参数
+    W_xf, W_hf, b_f = three()  # 遗忘门参数
+    W_xo, W_ho, b_o = three()  # 输出门参数
+    W_xc, W_hc, b_c = three()  # 候选记忆元参数
+    # 输出层参数
+    W_hq = normal((num_hiddens, num_outputs))
+    b_q = np.zeros(num_outputs, ctx=device)
+    # 附加梯度
+    params = [W_xi, W_hi, b_i, W_xf, W_hf, b_f, W_xo, W_ho, b_o, W_xc, W_hc,
+              b_c, W_hq, b_q]
+    for param in params:
+        param.attach_grad()
+    return params
+```
+
+```python
+#@tab pytorch
+def get_lstm_params(vocab_size, num_hiddens, device):
+    num_inputs = num_outputs = vocab_size
+
+    def normal(shape):
+        return torch.randn(size=shape, device=device)*0.01
+
+    def three():
+        return (normal((num_inputs, num_hiddens)),
+                normal((num_hiddens, num_hiddens)),
+                d2l.zeros(num_hiddens, device=device))
+
+    W_xi, W_hi, b_i = three()  # 输入门参数
+    W_xf, W_hf, b_f = three()  # 遗忘门参数
+    W_xo, W_ho, b_o = three()  # 输出门参数
+    W_xc, W_hc, b_c = three()  # 候选记忆元参数
+    # 输出层参数
+    W_hq = normal((num_hiddens, num_outputs))
+    b_q = d2l.zeros(num_outputs, device=device)
+    # 附加梯度
+    params = [W_xi, W_hi, b_i, W_xf, W_hf, b_f, W_xo, W_ho, b_o, W_xc, W_hc,
+              b_c, W_hq, b_q]
+    for param in params:
+        param.requires_grad_(True)
+    return params
+```
+
+```python
+#@tab tensorflow
+def get_lstm_params(vocab_size, num_hiddens):
+    num_inputs = num_outputs = vocab_size
+
+    def normal(shape):
+        return tf.Variable(tf.random.normal(shape=shape, stddev=0.01,
+                                            mean=0, dtype=tf.float32))
+    def three():
+        return (normal((num_inputs, num_hiddens)),
+                normal((num_hiddens, num_hiddens)),
+                tf.Variable(tf.zeros(num_hiddens), dtype=tf.float32))
+
+    W_xi, W_hi, b_i = three()  # 输入门参数
+    W_xf, W_hf, b_f = three()  # 遗忘门参数
+    W_xo, W_ho, b_o = three()  # 输出门参数
+    W_xc, W_hc, b_c = three()  # 候选记忆元参数
+    # 输出层参数
+    W_hq = normal((num_hiddens, num_outputs))
+    b_q = tf.Variable(tf.zeros(num_outputs), dtype=tf.float32)
+    # 附加梯度
+    params = [W_xi, W_hi, b_i, W_xf, W_hf, b_f, W_xo, W_ho, b_o, W_xc, W_hc,
+              b_c, W_hq, b_q]
+    return params
+```
+
+```python
+#@tab paddle
+def get_lstm_params(vocab_size, num_hiddens):
+    num_inputs = num_outputs = vocab_size
+
+    def normal(shape):
+        return paddle.randn(shape=shape)*0.01
+
+    def three():
+        return (normal((num_inputs, num_hiddens)),
+                normal((num_hiddens, num_hiddens)),
+                d2l.zeros([num_hiddens]))
+
+    W_xi, W_hi, b_i = three()  # 输入门参数
+    W_xf, W_hf, b_f = three()  # 遗忘门参数
+    W_xo, W_ho, b_o = three()  # 输出门参数
+    W_xc, W_hc, b_c = three()  # 候选记忆元参数
+    # 输出层参数
+    W_hq = normal((num_hiddens, num_outputs))
+    b_q = d2l.zeros([num_outputs])
+    # 附加梯度
+    params = [W_xi, W_hi, b_i, W_xf, W_hf, b_f, W_xo, W_ho, b_o, W_xc, W_hc,
+              b_c, W_hq, b_q]
+    for param in params:
+        param.stop_gradient = False
+    return params
+```
+
+#### 定义模型
+
+在[**初始化函数**]中，
+长短期记忆网络的隐状态需要返回一个*额外*的记忆元，
+单元的值为0，形状为（批量大小，隐藏单元数）。
+因此，我们得到以下的状态初始化。
+
+```python
+def init_lstm_state(batch_size, num_hiddens, device):
+    return (np.zeros((batch_size, num_hiddens), ctx=device),
+            np.zeros((batch_size, num_hiddens), ctx=device))
+```
+
+```python
+#@tab pytorch
+def init_lstm_state(batch_size, num_hiddens, device):
+    return (torch.zeros((batch_size, num_hiddens), device=device),
+            torch.zeros((batch_size, num_hiddens), device=device))
+```
+
+```python
+#@tab tensorflow
+def init_lstm_state(batch_size, num_hiddens):
+    return (tf.zeros(shape=(batch_size, num_hiddens)),
+            tf.zeros(shape=(batch_size, num_hiddens)))
+```
+
+```python
+#@tab paddle
+def init_lstm_state(batch_size, num_hiddens):
+    return (paddle.zeros([batch_size, num_hiddens]),
+            paddle.zeros([batch_size, num_hiddens]))
+```
+
+[**实际模型**]的定义与我们前面讨论的一样：
+提供三个门和一个额外的记忆元。
+请注意，只有隐状态才会传递到输出层，
+而记忆元$\mathbf{C}_t$不直接参与输出计算。
+
+```python
+def lstm(inputs, state, params):
+    [W_xi, W_hi, b_i, W_xf, W_hf, b_f, W_xo, W_ho, b_o, W_xc, W_hc, b_c,
+     W_hq, b_q] = params
+    (H, C) = state
+    outputs = []
+    for X in inputs:
+        I = npx.sigmoid(np.dot(X, W_xi) + np.dot(H, W_hi) + b_i)
+        F = npx.sigmoid(np.dot(X, W_xf) + np.dot(H, W_hf) + b_f)
+        O = npx.sigmoid(np.dot(X, W_xo) + np.dot(H, W_ho) + b_o)
+        C_tilda = np.tanh(np.dot(X, W_xc) + np.dot(H, W_hc) + b_c)
+        C = F * C + I * C_tilda
+        H = O * np.tanh(C)
+        Y = np.dot(H, W_hq) + b_q
+        outputs.append(Y)
+    return np.concatenate(outputs, axis=0), (H, C)
+```
+
+```python
+#@tab pytorch
+def lstm(inputs, state, params):
+    [W_xi, W_hi, b_i, W_xf, W_hf, b_f, W_xo, W_ho, b_o, W_xc, W_hc, b_c,
+     W_hq, b_q] = params
+    (H, C) = state
+    outputs = []
+    for X in inputs:
+        I = torch.sigmoid((X @ W_xi) + (H @ W_hi) + b_i)
+        F = torch.sigmoid((X @ W_xf) + (H @ W_hf) + b_f)
+        O = torch.sigmoid((X @ W_xo) + (H @ W_ho) + b_o)
+        C_tilda = torch.tanh((X @ W_xc) + (H @ W_hc) + b_c)
+        C = F * C + I * C_tilda
+        H = O * torch.tanh(C)
+        Y = (H @ W_hq) + b_q
+        outputs.append(Y)
+    return torch.cat(outputs, dim=0), (H, C)
+```
+
+```python
+#@tab tensorflow
+def lstm(inputs, state, params):
+    W_xi, W_hi, b_i, W_xf, W_hf, b_f, W_xo, W_ho, b_o, W_xc, W_hc, b_c, W_hq, b_q = params
+    (H, C) = state
+    outputs = []
+    for X in inputs:
+        X=tf.reshape(X,[-1,W_xi.shape[0]])
+        I = tf.sigmoid(tf.matmul(X, W_xi) + tf.matmul(H, W_hi) + b_i)
+        F = tf.sigmoid(tf.matmul(X, W_xf) + tf.matmul(H, W_hf) + b_f)
+        O = tf.sigmoid(tf.matmul(X, W_xo) + tf.matmul(H, W_ho) + b_o)
+        C_tilda = tf.tanh(tf.matmul(X, W_xc) + tf.matmul(H, W_hc) + b_c)
+        C = F * C + I * C_tilda
+        H = O * tf.tanh(C)
+        Y = tf.matmul(H, W_hq) + b_q
+        outputs.append(Y)
+    return tf.concat(outputs, axis=0), (H,C)
+```
+
+```python
+#@tab paddle
+def lstm(inputs, state, params):
+    [W_xi, W_hi, b_i, W_xf, W_hf, b_f, W_xo, W_ho, b_o, W_xc, W_hc, b_c,
+     W_hq, b_q] = params
+    (H, C) = state
+    outputs = []
+    for X in inputs:
+        I = Function.sigmoid((X @ W_xi) + (H @ W_hi) + b_i)
+        F = Function.sigmoid((X @ W_xf) + (H @ W_hf) + b_f)
+        O = Function.sigmoid((X @ W_xo) + (H @ W_ho) + b_o)
+        C_tilda = paddle.tanh((X @ W_xc) + (H @ W_hc) + b_c)
+        C = F * C + I * C_tilda
+        H = O * paddle.tanh(C)
+        Y = (H @ W_hq) + b_q
+        outputs.append(Y)
+    return paddle.concat(outputs, axis=0), (H, C)
+```
+
+#### [**训练**]和预测
+
+让我们通过实例化 相关章节中
+引入的`RNNModelScratch`类来训练一个长短期记忆网络，
+就如我们在 相关章节中所做的一样。
+
+```python
+#@tab mxnet, pytorch
+vocab_size, num_hiddens, device = len(vocab), 256, d2l.try_gpu()
+num_epochs, lr = 500, 1
+model = d2l.RNNModelScratch(len(vocab), num_hiddens, device, get_lstm_params,
+                            init_lstm_state, lstm)
+d2l.train_ch8(model, train_iter, vocab, lr, num_epochs, device)
+```
+
+```python
+#@tab tensorflow
+vocab_size, num_hiddens, device_name = len(vocab), 256, d2l.try_gpu()._device_name
+num_epochs, lr = 500, 1
+strategy = tf.distribute.OneDeviceStrategy(device_name)
+with strategy.scope():
+    model = d2l.RNNModelScratch(len(vocab), num_hiddens, init_lstm_state, lstm, get_lstm_params)
+d2l.train_ch8(model, train_iter, vocab, lr, num_epochs, strategy)
+```
+
+```python
+#@tab paddle
+vocab_size, num_hiddens, device = len(vocab), 256, d2l.try_gpu()
+num_epochs, lr = 500, 1.0
+model = d2l.RNNModelScratch(len(vocab), num_hiddens, get_lstm_params,
+                            init_lstm_state, lstm)
+d2l.train_ch8(model, train_iter, vocab, lr, num_epochs, device)
+```
+
+### [**简洁实现**]
+
+使用高级API，我们可以直接实例化`LSTM`模型。
+高级API封装了前文介绍的所有配置细节。
+这段代码的运行速度要快得多，
+因为它使用的是编译好的运算符而不是Python来处理之前阐述的许多细节。
+
+```python
+lstm_layer = rnn.LSTM(num_hiddens)
+model = d2l.RNNModel(lstm_layer, len(vocab))
+d2l.train_ch8(model, train_iter, vocab, lr, num_epochs, device)
+```
+
+```python
+#@tab pytorch
+num_inputs = vocab_size
+lstm_layer = nn.LSTM(num_inputs, num_hiddens)
+model = d2l.RNNModel(lstm_layer, len(vocab))
+model = model.to(device)
+d2l.train_ch8(model, train_iter, vocab, lr, num_epochs, device)
+```
+
+```python
+#@tab tensorflow
+lstm_cell = tf.keras.layers.LSTMCell(num_hiddens,
+    kernel_initializer='glorot_uniform')
+lstm_layer = tf.keras.layers.RNN(lstm_cell, time_major=True,
+    return_sequences=True, return_state=True)
+device_name = d2l.try_gpu()._device_name
+strategy = tf.distribute.OneDeviceStrategy(device_name)
+with strategy.scope():
+    model = d2l.RNNModel(lstm_layer, vocab_size=len(vocab))
+d2l.train_ch8(model, train_iter, vocab, lr, num_epochs, strategy)
+```
+
+```python
+#@tab paddle
+num_inputs = vocab_size
+lstm_layer = nn.LSTM(num_inputs, num_hiddens, time_major=True)
+model = d2l.RNNModel(lstm_layer, len(vocab))
+d2l.train_ch8(model, train_iter, vocab, lr, num_epochs, device)
+```
+
+长短期记忆网络是典型的具有重要状态控制的隐变量自回归模型。
+多年来已经提出了其许多变体，例如，多层、残差连接、不同类型的正则化。
+然而，由于序列的长距离依赖性，训练长短期记忆网络
+和其他序列模型（例如门控循环单元）的成本是相当高的。
+在后面的内容中，我们将讲述更高级的替代模型，如Transformer。
+
+### 小结
+
+* 长短期记忆网络有三种类型的门：输入门、遗忘门和输出门。
+* 长短期记忆网络的隐藏层输出包括“隐状态”和“记忆元”。只有隐状态会传递到输出层，而记忆元完全属于内部信息。
+* 长短期记忆网络可以缓解梯度消失和梯度爆炸。
+
+### 练习
+
+1. 调整和分析超参数对运行时间、困惑度和输出顺序的影响。
+1. 如何更改模型以生成适当的单词，而不是字符序列？
+1. 在给定隐藏层维度的情况下，比较门控循环单元、长短期记忆网络和常规循环神经网络的计算成本。要特别注意训练和推断成本。
+1. 既然候选记忆元通过使用$\tanh$函数来确保值范围在$(-1,1)$之间，那么为什么隐状态需要再次使用$\tanh$函数来确保输出值范围在$(-1,1)$之间呢？
+1. 实现一个能够基于时间序列进行预测而不是基于字符序列进行预测的长短期记忆网络模型。
+
+**〔mxnet〕**
+[Discussions](https://discuss.d2l.ai/t/2766)
+
+**〔pytorch〕**
+[Discussions](https://discuss.d2l.ai/t/2768)
+
+**〔paddle〕**
+[Discussions](https://discuss.d2l.ai/t/11833)
+
+<!-- course-full-migration:d2l:deep-rnn -->
+## 深度循环神经网络
+
+到目前为止，我们只讨论了具有一个单向隐藏层的循环神经网络。
+其中，隐变量和观测值与具体的函数形式的交互方式是相当随意的。
+只要交互类型建模具有足够的灵活性，这就不是一个大问题。
+然而，对一个单层来说，这可能具有相当的挑战性。
+之前在线性模型中，我们通过添加更多的层来解决这个问题。
+而在循环神经网络中，我们首先需要确定如何添加更多的层，
+以及在哪里添加额外的非线性，因此这个问题有点棘手。
+
+事实上，我们可以将多层循环神经网络堆叠在一起，
+通过对几个简单层的组合，产生了一个灵活的机制。
+特别是，数据可能与不同层的堆叠有关。
+例如，我们可能希望保持有关金融市场状况
+（熊市或牛市）的宏观数据可用，
+而微观数据只记录较短期的时间动态。
+
+ 下图描述了一个具有$L$个隐藏层的深度循环神经网络，
+每个隐状态都连续地传递到当前层的下一个时间步和下一层的当前时间步。
+
+![深度循环神经网络结构](/img/d2l/deep-rnn.svg)
+
+### 函数依赖关系
+
+我们可以将深度架构中的函数依赖关系形式化，
+这个架构是由 下图中描述了$L$个隐藏层构成。
+后续的讨论主要集中在经典的循环神经网络模型上，
+但是这些讨论也适应于其他序列模型。
+
+假设在时间步$t$有一个小批量的输入数据
+$\mathbf{X}_t \in \mathbb{R}^{n \times d}$
+（样本数：$n$，每个样本中的输入数：$d$）。
+同时，将$l^\mathrm{th}$隐藏层（$l=1,\ldots,L$）
+的隐状态设为$\mathbf{H}_t^{(l)}  \in \mathbb{R}^{n \times h}$
+（隐藏单元数：$h$），
+输出层变量设为$\mathbf{O}_t \in \mathbb{R}^{n \times q}$
+（输出数：$q$）。
+设置$\mathbf{H}_t^{(0)} = \mathbf{X}_t$，
+第$l$个隐藏层的隐状态使用激活函数$\phi_l$，则：
+
+$$\mathbf{H}_t^{(l)} = \phi_l(\mathbf{H}_t^{(l-1)} \mathbf{W}_{xh}^{(l)} + \mathbf{H}_{t-1}^{(l)} \mathbf{W}_{hh}^{(l)}  + \mathbf{b}_h^{(l)}),$$
+
+其中，权重$\mathbf{W}_{xh}^{(l)} \in \mathbb{R}^{h \times h}$，
+$\mathbf{W}_{hh}^{(l)} \in \mathbb{R}^{h \times h}$和
+偏置$\mathbf{b}_h^{(l)} \in \mathbb{R}^{1 \times h}$
+都是第$l$个隐藏层的模型参数。
+
+最后，输出层的计算仅基于第$l$个隐藏层最终的隐状态：
+
+$$\mathbf{O}_t = \mathbf{H}_t^{(L)} \mathbf{W}_{hq} + \mathbf{b}_q,$$
+
+其中，权重$\mathbf{W}_{hq} \in \mathbb{R}^{h \times q}$和偏置$\mathbf{b}_q \in \mathbb{R}^{1 \times q}$都是输出层的模型参数。
+
+与多层感知机一样，隐藏层数目$L$和隐藏单元数目$h$都是超参数。
+也就是说，它们可以由我们调整的。
+另外，用门控循环单元或长短期记忆网络的隐状态
+来代替 上式中的隐状态进行计算，
+可以很容易地得到深度门控循环神经网络或深度长短期记忆神经网络。
+
+### 简洁实现
+
+实现多层循环神经网络所需的许多逻辑细节在高级API中都是现成的。
+简单起见，我们仅示范使用此类内置函数的实现方式。
+以长短期记忆网络模型为例，
+该代码与之前在 相关章节中使用的代码非常相似，
+实际上唯一的区别是我们指定了层的数量，
+而不是使用单一层这个默认值。
+像往常一样，我们从加载数据集开始。
+
+```python
+from d2l import mxnet as d2l
+from mxnet import npx
+from mxnet.gluon import rnn
+npx.set_np()
+
+batch_size, num_steps = 32, 35
+train_iter, vocab = d2l.load_data_time_machine(batch_size, num_steps)
+```
+
+```python
+#@tab pytorch
+from d2l import torch as d2l
+import torch
+from torch import nn
+
+batch_size, num_steps = 32, 35
+train_iter, vocab = d2l.load_data_time_machine(batch_size, num_steps)
+```
+
+```python
+#@tab paddle
+from d2l import paddle as d2l
+import warnings
+warnings.filterwarnings("ignore")
+import paddle
+from paddle import nn
+
+batch_size, num_steps = 32, 35
+train_iter, vocab = d2l.load_data_time_machine(batch_size, num_steps)
+```
+
+像选择超参数这类架构决策也跟 相关章节中的决策非常相似。
+因为我们有不同的词元，所以输入和输出都选择相同数量，即`vocab_size`。
+隐藏单元的数量仍然是$256$。
+唯一的区别是，我们现在(**通过`num_layers`的值来设定隐藏层数**)。
+
+```python
+vocab_size, num_hiddens, num_layers = len(vocab), 256, 2
+device = d2l.try_gpu()
+lstm_layer = rnn.LSTM(num_hiddens, num_layers)
+model = d2l.RNNModel(lstm_layer, len(vocab))
+```
+
+```python
+#@tab pytorch
+vocab_size, num_hiddens, num_layers = len(vocab), 256, 2
+num_inputs = vocab_size
+device = d2l.try_gpu()
+lstm_layer = nn.LSTM(num_inputs, num_hiddens, num_layers)
+model = d2l.RNNModel(lstm_layer, len(vocab))
+model = model.to(device)
+```
+
+```python
+#@tab paddle
+vocab_size, num_hiddens, num_layers = len(vocab), 256, 2
+num_inputs = vocab_size
+device = d2l.try_gpu()
+lstm_layer = nn.LSTM(num_inputs, num_hiddens, num_layers, time_major=True)
+model = d2l.RNNModel(lstm_layer, len(vocab))
+```
+
+### [**训练**]与预测
+
+由于使用了长短期记忆网络模型来实例化两个层，因此训练速度被大大降低了。
+
+```python
+#@tab all
+num_epochs, lr = 500, 2
+d2l.train_ch8(model, train_iter, vocab, lr*1.0, num_epochs, device)
+```
+
+### 小结
+
+* 在深度循环神经网络中，隐状态的信息被传递到当前层的下一时间步和下一层的当前时间步。
+* 有许多不同风格的深度循环神经网络，
+  如长短期记忆网络、门控循环单元、或经典循环神经网络。
+  这些模型在深度学习框架的高级API中都有涵盖。
+* 总体而言，深度循环神经网络需要大量的调参（如学习率和修剪）
+  来确保合适的收敛，模型的初始化也需要谨慎。
+
+### 练习
+
+1. 基于我们在 相关章节中讨论的单层实现，
+   尝试从零开始实现两层循环神经网络。
+1. 在本节训练模型中，比较使用门控循环单元替换长短期记忆网络后模型的精确度和训练速度。
+1. 如果增加训练数据，能够将困惑度降到多低？
+1. 在为文本建模时，是否可以将不同作者的源数据合并？有何优劣呢？
+
+**〔mxnet〕**
+[Discussions](https://discuss.d2l.ai/t/2771)
+
+**〔pytorch〕**
+[Discussions](https://discuss.d2l.ai/t/2770)
+
+**〔paddle〕**
+[Discussions](https://discuss.d2l.ai/t/11834)
+
+<!-- course-full-migration:d2l:gru -->
+## 门控循环单元（GRU）
+
+在 相关章节中，
+我们讨论了如何在循环神经网络中计算梯度，
+以及矩阵连续乘积可以导致梯度消失或梯度爆炸的问题。
+下面我们简单思考一下这种梯度异常在实践中的意义：
+
+* 我们可能会遇到这样的情况：早期观测值对预测所有未来观测值具有非常重要的意义。
+  考虑一个极端情况，其中第一个观测值包含一个校验和，
+  目标是在序列的末尾辨别校验和是否正确。
+  在这种情况下，第一个词元的影响至关重要。
+  我们希望有某些机制能够在一个记忆元里存储重要的早期信息。
+  如果没有这样的机制，我们将不得不给这个观测值指定一个非常大的梯度，
+  因为它会影响所有后续的观测值。
+* 我们可能会遇到这样的情况：一些词元没有相关的观测值。
+  例如，在对网页内容进行情感分析时，
+  可能有一些辅助HTML代码与网页传达的情绪无关。
+  我们希望有一些机制来*跳过*隐状态表示中的此类词元。
+* 我们可能会遇到这样的情况：序列的各个部分之间存在逻辑中断。
+  例如，书的章节之间可能会有过渡存在，
+  或者证券的熊市和牛市之间可能会有过渡存在。
+  在这种情况下，最好有一种方法来*重置*我们的内部状态表示。
+
+在学术界已经提出了许多方法来解决这类问题。
+其中最早的方法是"长短期记忆"（long-short-term memory，LSTM）
+ Hochreiter 等（1997），
+我们将在 相关章节中讨论。
+门控循环单元（gated recurrent unit，GRU）
+ Cho 等（2014）
+是一个稍微简化的变体，通常能够提供同等的效果，
+并且计算 Chung 等（2014）的速度明显更快。
+由于门控循环单元更简单，我们从它开始解读。
+
+### 门控隐状态
+
+门控循环单元与普通的循环神经网络之间的关键区别在于：
+前者支持隐状态的门控。
+这意味着模型有专门的机制来确定应该何时更新隐状态，
+以及应该何时重置隐状态。
+这些机制是可学习的，并且能够解决了上面列出的问题。
+例如，如果第一个词元非常重要，
+模型将学会在第一次观测之后不更新隐状态。
+同样，模型也可以学会跳过不相关的临时观测。
+最后，模型还将学会在需要的时候重置隐状态。
+下面我们将详细讨论各类门控。
+
+#### 重置门和更新门
+
+我们首先介绍*重置门*（reset gate）和*更新门*（update gate）。
+我们把它们设计成$(0, 1)$区间中的向量，
+这样我们就可以进行凸组合。
+重置门允许我们控制“可能还想记住”的过去状态的数量；
+更新门将允许我们控制新状态中有多少个是旧状态的副本。
+
+我们从构造这些门控开始。 下图
+描述了门控循环单元中的重置门和更新门的输入，
+输入是由当前时间步的输入和前一时间步的隐状态给出。
+两个门的输出是由使用sigmoid激活函数的两个全连接层给出。
+
+![在门控循环单元模型中计算重置门和更新门](/img/d2l/gru-1.svg)
+
+我们来看一下门控循环单元的数学表达。
+对于给定的时间步$t$，假设输入是一个小批量
+$\mathbf{X}_t \in \mathbb{R}^{n \times d}$
+（样本个数$n$，输入个数$d$），
+上一个时间步的隐状态是
+$\mathbf{H}_{t-1} \in \mathbb{R}^{n \times h}$
+（隐藏单元个数$h$）。
+那么，重置门$\mathbf{R}_t \in \mathbb{R}^{n \times h}$和
+更新门$\mathbf{Z}_t \in \mathbb{R}^{n \times h}$的计算如下所示：
+
+$$
+\begin{aligned}
+\mathbf{R}_t = \sigma(\mathbf{X}_t \mathbf{W}_{xr} + \mathbf{H}_{t-1} \mathbf{W}_{hr} + \mathbf{b}_r),\\
+\mathbf{Z}_t = \sigma(\mathbf{X}_t \mathbf{W}_{xz} + \mathbf{H}_{t-1} \mathbf{W}_{hz} + \mathbf{b}_z),
+\end{aligned}
+$$
+
+其中$\mathbf{W}_{xr}, \mathbf{W}_{xz} \in \mathbb{R}^{d \times h}$
+和$\mathbf{W}_{hr}, \mathbf{W}_{hz} \in \mathbb{R}^{h \times h}$是权重参数，
+$\mathbf{b}_r, \mathbf{b}_z \in \mathbb{R}^{1 \times h}$是偏置参数。
+请注意，在求和过程中会触发广播机制
+（请参阅 相关章节）。
+我们使用sigmoid函数（如 相关章节中介绍的）
+将输入值转换到区间$(0, 1)$。
+
+#### 候选隐状态
+
+接下来，让我们将重置门$\mathbf{R}_t$
+与 上式
+中的常规隐状态更新机制集成，
+得到在时间步$t$的*候选隐状态*（candidate hidden state）
+$\tilde{\mathbf{H}}_t \in \mathbb{R}^{n \times h}$。
+
+$$\tilde{\mathbf{H}}_t = \tanh(\mathbf{X}_t \mathbf{W}_{xh} + \left(\mathbf{R}_t \odot \mathbf{H}_{t-1}\right) \mathbf{W}_{hh} + \mathbf{b}_h),$$
+
+其中$\mathbf{W}_{xh} \in \mathbb{R}^{d \times h}$
+和$\mathbf{W}_{hh} \in \mathbb{R}^{h \times h}$是权重参数，
+$\mathbf{b}_h \in \mathbb{R}^{1 \times h}$是偏置项，
+符号$\odot$是Hadamard积（按元素乘积）运算符。
+在这里，我们使用tanh非线性激活函数来确保候选隐状态中的值保持在区间$(-1, 1)$中。
+
+与 上式相比，
+ 上式中的$\mathbf{R}_t$和$\mathbf{H}_{t-1}$
+的元素相乘可以减少以往状态的影响。
+每当重置门$\mathbf{R}_t$中的项接近$1$时，
+我们恢复一个如 上式中的普通的循环神经网络。
+对于重置门$\mathbf{R}_t$中所有接近$0$的项，
+候选隐状态是以$\mathbf{X}_t$作为输入的多层感知机的结果。
+因此，任何预先存在的隐状态都会被*重置*为默认值。
+
+ 下图说明了应用重置门之后的计算流程。
+
+![在门控循环单元模型中计算候选隐状态](/img/d2l/gru-2.svg)
+
+#### 隐状态
+
+上述的计算结果只是候选隐状态，我们仍然需要结合更新门$\mathbf{Z}_t$的效果。
+这一步确定新的隐状态$\mathbf{H}_t \in \mathbb{R}^{n \times h}$
+在多大程度上来自旧的状态$\mathbf{H}_{t-1}$和
+新的候选状态$\tilde{\mathbf{H}}_t$。
+更新门$\mathbf{Z}_t$仅需要在
+$\mathbf{H}_{t-1}$和$\tilde{\mathbf{H}}_t$
+之间进行按元素的凸组合就可以实现这个目标。
+这就得出了门控循环单元的最终更新公式：
+
+$$\mathbf{H}_t = \mathbf{Z}_t \odot \mathbf{H}_{t-1}  + (1 - \mathbf{Z}_t) \odot \tilde{\mathbf{H}}_t.$$
+
+每当更新门$\mathbf{Z}_t$接近$1$时，模型就倾向只保留旧状态。
+此时，来自$\mathbf{X}_t$的信息基本上被忽略，
+从而有效地跳过了依赖链条中的时间步$t$。
+相反，当$\mathbf{Z}_t$接近$0$时，
+新的隐状态$\mathbf{H}_t$就会接近候选隐状态$\tilde{\mathbf{H}}_t$。
+这些设计可以帮助我们处理循环神经网络中的梯度消失问题，
+并更好地捕获时间步距离很长的序列的依赖关系。
+例如，如果整个子序列的所有时间步的更新门都接近于$1$，
+则无论序列的长度如何，在序列起始时间步的旧隐状态都将很容易保留并传递到序列结束。
+
+ 下图说明了更新门起作用后的计算流。
+
+![计算门控循环单元模型中的隐状态](/img/d2l/gru-3.svg)
+
+总之，门控循环单元具有以下两个显著特征：
+
+* 重置门有助于捕获序列中的短期依赖关系；
+* 更新门有助于捕获序列中的长期依赖关系。
+
+### 从零开始实现
+
+为了更好地理解门控循环单元模型，我们从零开始实现它。
+首先，我们读取 相关章节中使用的时间机器数据集：
+
+```python
+from d2l import mxnet as d2l
+from mxnet import np, npx
+from mxnet.gluon import rnn
+npx.set_np()
+
+batch_size, num_steps = 32, 35
+train_iter, vocab = d2l.load_data_time_machine(batch_size, num_steps)
+```
+
+```python
+#@tab pytorch
+from d2l import torch as d2l
+import torch
+from torch import nn
+
+batch_size, num_steps = 32, 35
+train_iter, vocab = d2l.load_data_time_machine(batch_size, num_steps)
+```
+
+```python
+#@tab tensorflow
+from d2l import tensorflow as d2l
+import tensorflow as tf
+
+batch_size, num_steps = 32, 35
+train_iter, vocab = d2l.load_data_time_machine(batch_size, num_steps)
+```
+
+```python
+#@tab paddle
+from d2l import paddle as d2l
+import warnings
+warnings.filterwarnings("ignore")
+import paddle
+import paddle.nn.functional as F
+from paddle import nn
+
+batch_size, num_steps = 32, 35
+train_iter, vocab = d2l.load_data_time_machine(batch_size, num_steps)
+```
+
+#### [**初始化模型参数**]
+
+下一步是初始化模型参数。
+我们从标准差为$0.01$的高斯分布中提取权重，
+并将偏置项设为$0$，超参数`num_hiddens`定义隐藏单元的数量，
+实例化与更新门、重置门、候选隐状态和输出层相关的所有权重和偏置。
+
+```python
+def get_params(vocab_size, num_hiddens, device):
+    num_inputs = num_outputs = vocab_size
+
+    def normal(shape):
+        return np.random.normal(scale=0.01, size=shape, ctx=device)
+
+    def three():
+        return (normal((num_inputs, num_hiddens)),
+                normal((num_hiddens, num_hiddens)),
+                np.zeros(num_hiddens, ctx=device))
+
+    W_xz, W_hz, b_z = three()  # 更新门参数
+    W_xr, W_hr, b_r = three()  # 重置门参数
+    W_xh, W_hh, b_h = three()  # 候选隐状态参数
+    # 输出层参数
+    W_hq = normal((num_hiddens, num_outputs))
+    b_q = np.zeros(num_outputs, ctx=device)
+    # 附加梯度
+    params = [W_xz, W_hz, b_z, W_xr, W_hr, b_r, W_xh, W_hh, b_h, W_hq, b_q]
+    for param in params:
+        param.attach_grad()
+    return params
+```
+
+```python
+#@tab pytorch
+def get_params(vocab_size, num_hiddens, device):
+    num_inputs = num_outputs = vocab_size
+
+    def normal(shape):
+        return torch.randn(size=shape, device=device)*0.01
+
+    def three():
+        return (normal((num_inputs, num_hiddens)),
+                normal((num_hiddens, num_hiddens)),
+                d2l.zeros(num_hiddens, device=device))
+
+    W_xz, W_hz, b_z = three()  # 更新门参数
+    W_xr, W_hr, b_r = three()  # 重置门参数
+    W_xh, W_hh, b_h = three()  # 候选隐状态参数
+    # 输出层参数
+    W_hq = normal((num_hiddens, num_outputs))
+    b_q = d2l.zeros(num_outputs, device=device)
+    # 附加梯度
+    params = [W_xz, W_hz, b_z, W_xr, W_hr, b_r, W_xh, W_hh, b_h, W_hq, b_q]
+    for param in params:
+        param.requires_grad_(True)
+    return params
+```
+
+```python
+#@tab tensorflow
+def get_params(vocab_size, num_hiddens):
+    num_inputs = num_outputs = vocab_size
+
+    def normal(shape):
+        return d2l.normal(shape=shape,stddev=0.01,mean=0,dtype=tf.float32)
+
+    def three():
+        return (tf.Variable(normal((num_inputs, num_hiddens)), dtype=tf.float32),
+                tf.Variable(normal((num_hiddens, num_hiddens)), dtype=tf.float32),
+                tf.Variable(d2l.zeros(num_hiddens), dtype=tf.float32))
+
+    W_xz, W_hz, b_z = three()  # 更新门参数
+    W_xr, W_hr, b_r = three()  # 重置门参数
+    W_xh, W_hh, b_h = three()  # 候选隐状态参数
+    # 输出层参数
+    W_hq = tf.Variable(normal((num_hiddens, num_outputs)), dtype=tf.float32)
+    b_q = tf.Variable(d2l.zeros(num_outputs), dtype=tf.float32)
+    params = [W_xz, W_hz, b_z, W_xr, W_hr, b_r, W_xh, W_hh, b_h, W_hq, b_q]
+    return params
+```
+
+```python
+#@tab paddle
+def get_params(vocab_size, num_hiddens):
+    num_inputs = num_outputs = vocab_size
+
+    def normal(shape):
+        return paddle.randn(shape=shape)*0.01
+
+    def three():
+        return (normal((num_inputs, num_hiddens)),
+                normal((num_hiddens, num_hiddens)),
+                paddle.zeros([num_hiddens]))
+
+    W_xz, W_hz, b_z = three()  # 更新门参数
+    W_xr, W_hr, b_r = three()  # 重置门参数
+    W_xh, W_hh, b_h = three()  # 候选隐状态参数
+    # 输出层参数
+    W_hq = normal((num_hiddens, num_outputs))
+    b_q = paddle.zeros([num_outputs])
+    # 附加梯度
+    params = [W_xz, W_hz, b_z, W_xr, W_hr, b_r, W_xh, W_hh, b_h, W_hq, b_q]
+    for param in params:
+        param.stop_gradient = False
+    return params
+```
+
+#### 定义模型
+
+现在我们将[**定义隐状态的初始化函数**]`init_gru_state`。
+与 相关章节中定义的`init_rnn_state`函数一样，
+此函数返回一个形状为（批量大小，隐藏单元个数）的张量，张量的值全部为零。
+
+```python
+def init_gru_state(batch_size, num_hiddens, device):
+    return (np.zeros(shape=(batch_size, num_hiddens), ctx=device), )
+```
+
+```python
+#@tab pytorch
+def init_gru_state(batch_size, num_hiddens, device):
+    return (torch.zeros((batch_size, num_hiddens), device=device), )
+```
+
+```python
+#@tab tensorflow
+def init_gru_state(batch_size, num_hiddens):
+    return (d2l.zeros((batch_size, num_hiddens)), )
+```
+
+```python
+#@tab paddle
+def init_gru_state(batch_size, num_hiddens):
+    return (paddle.zeros([batch_size, num_hiddens]), )
+```
+
+现在我们准备[**定义门控循环单元模型**]，
+模型的架构与基本的循环神经网络单元是相同的，
+只是权重更新公式更为复杂。
+
+```python
+def gru(inputs, state, params):
+    W_xz, W_hz, b_z, W_xr, W_hr, b_r, W_xh, W_hh, b_h, W_hq, b_q = params
+    H, = state
+    outputs = []
+    for X in inputs:
+        Z = npx.sigmoid(np.dot(X, W_xz) + np.dot(H, W_hz) + b_z)
+        R = npx.sigmoid(np.dot(X, W_xr) + np.dot(H, W_hr) + b_r)
+        H_tilda = np.tanh(np.dot(X, W_xh) + np.dot(R * H, W_hh) + b_h)
+        H = Z * H + (1 - Z) * H_tilda
+        Y = np.dot(H, W_hq) + b_q
+        outputs.append(Y)
+    return np.concatenate(outputs, axis=0), (H,)
+```
+
+```python
+#@tab pytorch
+def gru(inputs, state, params):
+    W_xz, W_hz, b_z, W_xr, W_hr, b_r, W_xh, W_hh, b_h, W_hq, b_q = params
+    H, = state
+    outputs = []
+    for X in inputs:
+        Z = torch.sigmoid((X @ W_xz) + (H @ W_hz) + b_z)
+        R = torch.sigmoid((X @ W_xr) + (H @ W_hr) + b_r)
+        H_tilda = torch.tanh((X @ W_xh) + ((R * H) @ W_hh) + b_h)
+        H = Z * H + (1 - Z) * H_tilda
+        Y = H @ W_hq + b_q
+        outputs.append(Y)
+    return torch.cat(outputs, dim=0), (H,)
+```
+
+```python
+#@tab tensorflow
+def gru(inputs, state, params):
+    W_xz, W_hz, b_z, W_xr, W_hr, b_r, W_xh, W_hh, b_h, W_hq, b_q = params
+    H, = state
+    outputs = []
+    for X in inputs:
+        X = tf.reshape(X,[-1,W_xh.shape[0]])
+        Z = tf.sigmoid(tf.matmul(X, W_xz) + tf.matmul(H, W_hz) + b_z)
+        R = tf.sigmoid(tf.matmul(X, W_xr) + tf.matmul(H, W_hr) + b_r)
+        H_tilda = tf.tanh(tf.matmul(X, W_xh) + tf.matmul(R * H, W_hh) + b_h)
+        H = Z * H + (1 - Z) * H_tilda
+        Y = tf.matmul(H, W_hq) + b_q
+        outputs.append(Y)
+    return tf.concat(outputs, axis=0), (H,)
+```
+
+```python
+#@tab paddle
+def gru(inputs, state, params):
+    W_xz, W_hz, b_z, W_xr, W_hr, b_r, W_xh, W_hh, b_h, W_hq, b_q = params
+    H,*_ = state
+    outputs = []
+    for X in inputs:
+        Z = F.sigmoid((X @ W_xz) + (H @ W_hz) + b_z)
+        R = F.sigmoid((X @ W_xr) + (H @ W_hr) + b_r)
+        H_tilda = paddle.tanh((X @ W_xh) + ((R * H) @ W_hh) + b_h)
+        H = Z * H + (1 - Z) * H_tilda
+        Y = H @ W_hq + b_q
+        outputs.append(Y)
+    return paddle.concat(outputs, axis=0), (H,*_)
+```
+
+#### [**训练**]与预测
+
+训练和预测的工作方式与 相关章节完全相同。
+训练结束后，我们分别打印输出训练集的困惑度，
+以及前缀“time traveler”和“traveler”的预测序列上的困惑度。
+
+```python
+#@tab mxnet, pytorch
+vocab_size, num_hiddens, device = len(vocab), 256, d2l.try_gpu()
+num_epochs, lr = 500, 1
+model = d2l.RNNModelScratch(len(vocab), num_hiddens, device, get_params,
+                            init_gru_state, gru)
+d2l.train_ch8(model, train_iter, vocab, lr, num_epochs, device)
+```
+
+```python
+#@tab tensorflow
+vocab_size, num_hiddens, device_name = len(vocab), 256, d2l.try_gpu()._device_name
+# 定义训练策略
+strategy = tf.distribute.OneDeviceStrategy(device_name)
+num_epochs, lr = 500, 1
+with strategy.scope():
+    model = d2l.RNNModelScratch(len(vocab), num_hiddens, init_gru_state, gru, get_params)
+
+d2l.train_ch8(model, train_iter, vocab, lr, num_epochs, strategy)
+```
+
+```python
+#@tab paddle
+vocab_size, num_hiddens, device = len(vocab), 256, d2l.try_gpu()
+num_epochs, lr = 500, 1.0
+model = d2l.RNNModelScratch(len(vocab), num_hiddens, get_params,
+                            init_gru_state, gru)
+d2l.train_ch8(model, train_iter, vocab, lr, num_epochs, device)
+```
+
+### [**简洁实现**]
+
+高级API包含了前文介绍的所有配置细节，
+所以我们可以直接实例化门控循环单元模型。
+这段代码的运行速度要快得多，
+因为它使用的是编译好的运算符而不是Python来处理之前阐述的许多细节。
+
+```python
+gru_layer = rnn.GRU(num_hiddens)
+model = d2l.RNNModel(gru_layer, len(vocab))
+d2l.train_ch8(model, train_iter, vocab, lr, num_epochs, device)
+```
+
+```python
+#@tab pytorch
+num_inputs = vocab_size
+gru_layer = nn.GRU(num_inputs, num_hiddens)
+model = d2l.RNNModel(gru_layer, len(vocab))
+model = model.to(device)
+d2l.train_ch8(model, train_iter, vocab, lr, num_epochs, device)
+```
+
+```python
+#@tab tensorflow
+gru_cell = tf.keras.layers.GRUCell(num_hiddens,
+    kernel_initializer='glorot_uniform')
+gru_layer = tf.keras.layers.RNN(gru_cell, time_major=True,
+    return_sequences=True, return_state=True)
+
+device_name = d2l.try_gpu()._device_name
+strategy = tf.distribute.OneDeviceStrategy(device_name)
+with strategy.scope():
+    model = d2l.RNNModel(gru_layer, vocab_size=len(vocab))
+
+d2l.train_ch8(model, train_iter, vocab, lr, num_epochs, strategy)
+```
+
+```python
+#@tab paddle
+num_inputs = vocab_size
+gru_layer = nn.GRU(num_inputs, num_hiddens, time_major=True)
+model = d2l.RNNModel(gru_layer, len(vocab))
+d2l.train_ch8(model, train_iter, vocab, lr, num_epochs, device)
+```
+
+### 小结
+
+* 门控循环神经网络可以更好地捕获时间步距离很长的序列上的依赖关系。
+* 重置门有助于捕获序列中的短期依赖关系。
+* 更新门有助于捕获序列中的长期依赖关系。
+* 重置门打开时，门控循环单元包含基本循环神经网络；更新门打开时，门控循环单元可以跳过子序列。
+
+### 练习
+
+1. 假设我们只想使用时间步$t'$的输入来预测时间步$t > t'$的输出。对于每个时间步，重置门和更新门的最佳值是什么？
+1. 调整和分析超参数对运行时间、困惑度和输出顺序的影响。
+1. 比较`rnn.RNN`和`rnn.GRU`的不同实现对运行时间、困惑度和输出字符串的影响。
+1. 如果仅仅实现门控循环单元的一部分，例如，只有一个重置门或一个更新门会怎样？
+
+**〔mxnet〕**
+[Discussions](https://discuss.d2l.ai/t/2764)
+
+**〔pytorch〕**
+[Discussions](https://discuss.d2l.ai/t/2763)
+
+**〔paddle〕**
+[Discussions](https://discuss.d2l.ai/t/11812)
+
+<!-- course-full-migration:d2l:bi-rnn -->
+## 双向循环神经网络
+
+在序列学习中，我们以往假设的目标是：
+在给定观测的情况下
+（例如，在时间序列的上下文中或在语言模型的上下文中），
+对下一个输出进行建模。
+虽然这是一个典型情景，但不是唯一的。
+还可能发生什么其它的情况呢？
+我们考虑以下三个在文本序列中填空的任务。
+
+* 我`___`。
+* 我`___`饿了。
+* 我`___`饿了，我可以吃半头猪。
+
+根据可获得的信息量，我们可以用不同的词填空，
+如“很高兴”（"happy"）、“不”（"not"）和“非常”（"very"）。
+很明显，每个短语的“下文”传达了重要信息（如果有的话），
+而这些信息关乎到选择哪个词来填空，
+所以无法利用这一点的序列模型将在相关任务上表现不佳。
+例如，如果要做好命名实体识别
+（例如，识别“Green”指的是“格林先生”还是绿色），
+不同长度的上下文范围重要性是相同的。
+为了获得一些解决问题的灵感，让我们先迂回到概率图模型。
+
+### 隐马尔可夫模型中的动态规划
+
+这一小节是用来说明动态规划问题的，
+具体的技术细节对于理解深度学习模型并不重要，
+但它有助于我们思考为什么要使用深度学习，
+以及为什么要选择特定的架构。
+
+如果我们想用概率图模型来解决这个问题，
+可以设计一个隐变量模型：
+在任意时间步$t$，假设存在某个隐变量$h_t$，
+通过概率$P(x_t \mid h_t)$控制我们观测到的$x_t$。
+此外，任何$h_t \to h_{t+1}$转移
+都是由一些状态转移概率$P(h_{t+1} \mid h_{t})$给出。
+这个概率图模型就是一个*隐马尔可夫模型*（hidden Markov model，HMM），
+如 下图所示。
+
+![隐马尔可夫模型](/img/d2l/hmm.svg)
+
+因此，对于有$T$个观测值的序列，
+我们在观测状态和隐状态上具有以下联合概率分布：
+
+$$P(x_1, \ldots, x_T, h_1, \ldots, h_T) = \prod_{t=1}^T P(h_t \mid h_{t-1}) P(x_t \mid h_t), \text{ where } P(h_1 \mid h_0) = P(h_1).$$
+
+现在，假设我们观测到所有的$x_i$，除了$x_j$，
+并且我们的目标是计算$P(x_j \mid x_{-j})$，
+其中$x_{-j} = (x_1, \ldots, x_{j-1}, x_{j+1}, \ldots, x_{T})$。
+由于$P(x_j \mid x_{-j})$中没有隐变量，
+因此我们考虑对$h_1, \ldots, h_T$选择构成的
+所有可能的组合进行求和。
+如果任何$h_i$可以接受$k$个不同的值（有限的状态数），
+这意味着我们需要对$k^T$个项求和，
+这个任务显然难于登天。
+幸运的是，有个巧妙的解决方案：*动态规划*（dynamic programming）。
+
+要了解动态规划的工作方式，
+我们考虑对隐变量$h_1, \ldots, h_T$的依次求和。
+根据 上式，将得出：
+
+$$\begin{aligned}
+    &P(x_1, \ldots, x_T) \\
+    =& \sum_{h_1, \ldots, h_T} P(x_1, \ldots, x_T, h_1, \ldots, h_T) \\
+    =& \sum_{h_1, \ldots, h_T} \prod_{t=1}^T P(h_t \mid h_{t-1}) P(x_t \mid h_t) \\
+    =& \sum_{h_2, \ldots, h_T} \underbrace{\left[\sum_{h_1} P(h_1) P(x_1 \mid h_1) P(h_2 \mid h_1)\right]}_{\pi_2(h_2) \stackrel{\mathrm{def}}{=}}
+    P(x_2 \mid h_2) \prod_{t=3}^T P(h_t \mid h_{t-1}) P(x_t \mid h_t) \\
+    =& \sum_{h_3, \ldots, h_T} \underbrace{\left[\sum_{h_2} \pi_2(h_2) P(x_2 \mid h_2) P(h_3 \mid h_2)\right]}_{\pi_3(h_3)\stackrel{\mathrm{def}}{=}}
+    P(x_3 \mid h_3) \prod_{t=4}^T P(h_t \mid h_{t-1}) P(x_t \mid h_t)\\
+    =& \dots \\
+    =& \sum_{h_T} \pi_T(h_T) P(x_T \mid h_T).
+\end{aligned}$$
+
+通常，我们将*前向递归*（forward recursion）写为：
+
+$$\pi_{t+1}(h_{t+1}) = \sum_{h_t} \pi_t(h_t) P(x_t \mid h_t) P(h_{t+1} \mid h_t).$$
+
+递归被初始化为$\pi_1(h_1) = P(h_1)$。
+符号简化，也可以写成$\pi_{t+1} = f(\pi_t, x_t)$，
+其中$f$是一些可学习的函数。
+这看起来就像我们在循环神经网络中讨论的隐变量模型中的更新方程。
+
+与前向递归一样，我们也可以使用后向递归对同一组隐变量求和。这将得到：
+
+$$\begin{aligned}
+    & P(x_1, \ldots, x_T) \\
+     =& \sum_{h_1, \ldots, h_T} P(x_1, \ldots, x_T, h_1, \ldots, h_T) \\
+    =& \sum_{h_1, \ldots, h_T} \prod_{t=1}^{T-1} P(h_t \mid h_{t-1}) P(x_t \mid h_t) \cdot P(h_T \mid h_{T-1}) P(x_T \mid h_T) \\
+    =& \sum_{h_1, \ldots, h_{T-1}} \prod_{t=1}^{T-1} P(h_t \mid h_{t-1}) P(x_t \mid h_t) \cdot
+    \underbrace{\left[\sum_{h_T} P(h_T \mid h_{T-1}) P(x_T \mid h_T)\right]}_{\rho_{T-1}(h_{T-1})\stackrel{\mathrm{def}}{=}} \\
+    =& \sum_{h_1, \ldots, h_{T-2}} \prod_{t=1}^{T-2} P(h_t \mid h_{t-1}) P(x_t \mid h_t) \cdot
+    \underbrace{\left[\sum_{h_{T-1}} P(h_{T-1} \mid h_{T-2}) P(x_{T-1} \mid h_{T-1}) \rho_{T-1}(h_{T-1}) \right]}_{\rho_{T-2}(h_{T-2})\stackrel{\mathrm{def}}{=}} \\
+    =& \ldots \\
+    =& \sum_{h_1} P(h_1) P(x_1 \mid h_1)\rho_{1}(h_{1}).
+\end{aligned}$$
+
+因此，我们可以将*后向递归*（backward recursion）写为：
+
+$$\rho_{t-1}(h_{t-1})= \sum_{h_{t}} P(h_{t} \mid h_{t-1}) P(x_{t} \mid h_{t}) \rho_{t}(h_{t}),$$
+
+初始化$\rho_T(h_T) = 1$。
+前向和后向递归都允许我们对$T$个隐变量在$\mathcal{O}(kT)$
+（线性而不是指数）时间内对$(h_1, \ldots, h_T)$的所有值求和。
+这是使用图模型进行概率推理的巨大好处之一。
+它也是通用消息传递算法 Aji 等（2000）的一个非常特殊的例子。
+结合前向和后向递归，我们能够计算
+
+$$P(x_j \mid x_{-j}) \propto \sum_{h_j} \pi_j(h_j) \rho_j(h_j) P(x_j \mid h_j).$$
+
+因为符号简化的需要，后向递归也可以写为$\rho_{t-1} = g(\rho_t, x_t)$，
+其中$g$是一个可以学习的函数。
+同样，这看起来非常像一个更新方程，
+只是不像我们在循环神经网络中看到的那样前向运算，而是后向计算。
+事实上，知道未来数据何时可用对隐马尔可夫模型是有益的。
+信号处理学家将是否知道未来观测这两种情况区分为内插和外推，
+有关更多详细信息，请参阅 Doucet 等（2001）。
+
+### 双向模型
+
+如果我们希望在循环神经网络中拥有一种机制，
+使之能够提供与隐马尔可夫模型类似的前瞻能力，
+我们就需要修改循环神经网络的设计。
+幸运的是，这在概念上很容易，
+只需要增加一个“从最后一个词元开始从后向前运行”的循环神经网络，
+而不是只有一个在前向模式下“从第一个词元开始运行”的循环神经网络。
+*双向循环神经网络*（bidirectional RNNs）
+添加了反向传递信息的隐藏层，以便更灵活地处理此类信息。
+ 下图描述了具有单个隐藏层的双向循环神经网络的架构。
+
+![双向循环神经网络架构](/img/d2l/birnn.svg)
+
+事实上，这与隐马尔可夫模型中的动态规划的前向和后向递归没有太大区别。
+其主要区别是，在隐马尔可夫模型中的方程具有特定的统计意义。
+双向循环神经网络没有这样容易理解的解释，
+我们只能把它们当作通用的、可学习的函数。
+这种转变集中体现了现代深度网络的设计原则：
+首先使用经典统计模型的函数依赖类型，然后将其参数化为通用形式。
+
+#### 定义
+
+双向循环神经网络是由 Schuster 等（1997）提出的，
+关于各种架构的详细讨论请参阅 Graves 等（2005）。
+让我们看看这样一个网络的细节。
+
+对于任意时间步$t$，给定一个小批量的输入数据
+$\mathbf{X}_t \in \mathbb{R}^{n \times d}$
+（样本数$n$，每个示例中的输入数$d$），
+并且令隐藏层激活函数为$\phi$。
+在双向架构中，我们设该时间步的前向和反向隐状态分别为
+$\overrightarrow{\mathbf{H}}_t  \in \mathbb{R}^{n \times h}$和
+$\overleftarrow{\mathbf{H}}_t  \in \mathbb{R}^{n \times h}$，
+其中$h$是隐藏单元的数目。
+前向和反向隐状态的更新如下：
+
+$$
+\begin{aligned}
+\overrightarrow{\mathbf{H}}_t &= \phi(\mathbf{X}_t \mathbf{W}_{xh}^{(f)} + \overrightarrow{\mathbf{H}}_{t-1} \mathbf{W}_{hh}^{(f)}  + \mathbf{b}_h^{(f)}),\\
+\overleftarrow{\mathbf{H}}_t &= \phi(\mathbf{X}_t \mathbf{W}_{xh}^{(b)} + \overleftarrow{\mathbf{H}}_{t+1} \mathbf{W}_{hh}^{(b)}  + \mathbf{b}_h^{(b)}),
+\end{aligned}
+$$
+
+其中，权重$\mathbf{W}_{xh}^{(f)} \in \mathbb{R}^{d \times h}, \mathbf{W}_{hh}^{(f)} \in \mathbb{R}^{h \times h}, \mathbf{W}_{xh}^{(b)} \in \mathbb{R}^{d \times h}, \mathbf{W}_{hh}^{(b)} \in \mathbb{R}^{h \times h}$
+和偏置$\mathbf{b}_h^{(f)} \in \mathbb{R}^{1 \times h}, \mathbf{b}_h^{(b)} \in \mathbb{R}^{1 \times h}$都是模型参数。
+
+接下来，将前向隐状态$\overrightarrow{\mathbf{H}}_t$
+和反向隐状态$\overleftarrow{\mathbf{H}}_t$连接起来，
+获得需要送入输出层的隐状态$\mathbf{H}_t \in \mathbb{R}^{n \times 2h}$。
+在具有多个隐藏层的深度双向循环神经网络中，
+该信息作为输入传递到下一个双向层。
+最后，输出层计算得到的输出为
+$\mathbf{O}_t \in \mathbb{R}^{n \times q}$（$q$是输出单元的数目）：
+
+$$\mathbf{O}_t = \mathbf{H}_t \mathbf{W}_{hq} + \mathbf{b}_q.$$
+
+这里，权重矩阵$\mathbf{W}_{hq} \in \mathbb{R}^{2h \times q}$
+和偏置$\mathbf{b}_q \in \mathbb{R}^{1 \times q}$
+是输出层的模型参数。
+事实上，这两个方向可以拥有不同数量的隐藏单元。
+
+#### 模型的计算代价及其应用
+
+双向循环神经网络的一个关键特性是：使用来自序列两端的信息来估计输出。
+也就是说，我们使用来自过去和未来的观测信息来预测当前的观测。
+但是在对下一个词元进行预测的情况中，这样的模型并不是我们所需的。
+因为在预测下一个词元时，我们终究无法知道下一个词元的下文是什么，
+所以将不会得到很好的精度。
+具体地说，在训练期间，我们能够利用过去和未来的数据来估计现在空缺的词；
+而在测试期间，我们只有过去的数据，因此精度将会很差。
+下面的实验将说明这一点。
+
+另一个严重问题是，双向循环神经网络的计算速度非常慢。
+其主要原因是网络的前向传播需要在双向层中进行前向和后向递归，
+并且网络的反向传播还依赖于前向传播的结果。
+因此，梯度求解将有一个非常长的链。
+
+双向层的使用在实践中非常少，并且仅仅应用于部分场合。
+例如，填充缺失的单词、词元注释（例如，用于命名实体识别）
+以及作为序列处理流水线中的一个步骤对序列进行编码（例如，用于机器翻译）。
+在 相关章节和 相关章节中，
+我们将介绍如何使用双向循环神经网络编码文本序列。
+
+### (**双向循环神经网络的错误应用**)
+
+由于双向循环神经网络使用了过去的和未来的数据，
+所以我们不能盲目地将这一语言模型应用于任何预测任务。
+尽管模型产出的困惑度是合理的，
+该模型预测未来词元的能力却可能存在严重缺陷。
+我们用下面的示例代码引以为戒，以防在错误的环境中使用它们。
+
+```python
+from d2l import mxnet as d2l
+from mxnet import npx
+from mxnet.gluon import rnn
+npx.set_np()
+
+# 加载数据
+batch_size, num_steps, device = 32, 35, d2l.try_gpu()
+train_iter, vocab = d2l.load_data_time_machine(batch_size, num_steps)
+# 通过设置“bidirective=True”来定义双向LSTM模型
+vocab_size, num_hiddens, num_layers = len(vocab), 256, 2
+lstm_layer = rnn.LSTM(num_hiddens, num_layers, bidirectional=True)
+model = d2l.RNNModel(lstm_layer, len(vocab))
+# 训练模型
+num_epochs, lr = 500, 1
+d2l.train_ch8(model, train_iter, vocab, lr, num_epochs, device)
+```
+
+```python
+#@tab pytorch
+from d2l import torch as d2l
+import torch
+from torch import nn
+
+# 加载数据
+batch_size, num_steps, device = 32, 35, d2l.try_gpu()
+train_iter, vocab = d2l.load_data_time_machine(batch_size, num_steps)
+# 通过设置“bidirective=True”来定义双向LSTM模型
+vocab_size, num_hiddens, num_layers = len(vocab), 256, 2
+num_inputs = vocab_size
+lstm_layer = nn.LSTM(num_inputs, num_hiddens, num_layers, bidirectional=True)
+model = d2l.RNNModel(lstm_layer, len(vocab))
+model = model.to(device)
+# 训练模型
+num_epochs, lr = 500, 1
+d2l.train_ch8(model, train_iter, vocab, lr, num_epochs, device)
+```
+
+```python
+#@tab paddle
+from d2l import paddle as d2l
+import warnings
+warnings.filterwarnings("ignore")
+import paddle
+from paddle import nn
+
+#加载数据
+batch_size, num_steps, device  = 32, 35, d2l.try_gpu()
+train_iter, vocab = d2l.load_data_time_machine(batch_size, num_steps)
+#通过设置“direction='bidirect'”来定义双向LSTM模型
+vocab_size, num_hiddens, num_layers = len(vocab), 256, 2
+num_inputs = vocab_size
+lstm_layer = nn.LSTM(num_inputs, num_hiddens, num_layers, direction='bidirect', time_major=True)
+model = d2l.RNNModel(lstm_layer, len(vocab))
+#训练模型
+num_epochs, lr = 500, 1.0
+d2l.train_ch8(model, train_iter, vocab, lr, num_epochs, device)
+```
+
+上述结果显然令人瞠目结舌。
+关于如何更有效地使用双向循环神经网络的讨论，
+请参阅 相关章节中的情感分类应用。
+
+### 小结
+
+* 在双向循环神经网络中，每个时间步的隐状态由当前时间步的前后数据同时决定。
+* 双向循环神经网络与概率图模型中的“前向-后向”算法具有相似性。
+* 双向循环神经网络主要用于序列编码和给定双向上下文的观测估计。
+* 由于梯度链更长，因此双向循环神经网络的训练代价非常高。
+
+### 练习
+
+1. 如果不同方向使用不同数量的隐藏单位，$\mathbf{H_t}$的形状会发生怎样的变化？
+1. 设计一个具有多个隐藏层的双向循环神经网络。
+1. 在自然语言中一词多义很常见。例如，“bank”一词在不同的上下文“i went to the bank to deposit cash”和“i went to the bank to sit down”中有不同的含义。如何设计一个神经网络模型，使其在给定上下文序列和单词的情况下，返回该单词在此上下文中的向量表示？哪种类型的神经网络架构更适合处理一词多义？
+
+**〔mxnet〕**
+[Discussions](https://discuss.d2l.ai/t/2774)
+
+**〔pytorch〕**
+[Discussions](https://discuss.d2l.ai/t/2773)
+
+**〔paddle〕**
+[Discussions](https://discuss.d2l.ai/t/11835)
 
 ## 推荐学习资源
 

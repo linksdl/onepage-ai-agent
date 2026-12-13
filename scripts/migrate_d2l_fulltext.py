@@ -31,6 +31,134 @@ PLAN = [
     ("image-classification-dataset", "chapter_linear-networks/image-classification-dataset.md", "pt-data"),
     ("batch-norm", "chapter_convolutional-modern/batch-norm.md", "norm"),
     ("resnet", "chapter_convolutional-modern/resnet.md", "residual"),
+    # 情感分析（已迁，纳入幂等管理）
+    ("sentiment-dataset", "chapter_natural-language-processing-applications/sentiment-analysis-and-dataset.md", "sentiment"),
+    ("sentiment-rnn", "chapter_natural-language-processing-applications/sentiment-analysis-rnn.md", "sentiment"),
+    ("sentiment-cnn", "chapter_natural-language-processing-applications/sentiment-analysis-cnn.md", "sentiment"),
+    # 第2章 预备知识
+    ("linear-algebra", "chapter_preliminaries/linear-algebra.md", "math-linear"),
+    ("lookup-api", "chapter_preliminaries/lookup-api.md", "python"),
+    # 第3章 线性神经网络
+    ("linear-regression", "chapter_linear-networks/linear-regression.md", "ml-linear"),
+    ("linear-regression-scratch", "chapter_linear-networks/linear-regression-scratch.md", "ml-linear"),
+    ("linear-regression-concise", "chapter_linear-networks/linear-regression-concise.md", "ml-linear"),
+    ("softmax-regression", "chapter_linear-networks/softmax-regression.md", "ml-linear"),
+    ("softmax-regression-scratch", "chapter_linear-networks/softmax-regression-scratch.md", "ml-linear"),
+    ("softmax-regression-concise", "chapter_linear-networks/softmax-regression-concise.md", "ml-linear"),
+    # 第4章 多层感知机
+    ("mlp", "chapter_multilayer-perceptrons/mlp.md", "nn-basic"),
+    ("mlp-scratch", "chapter_multilayer-perceptrons/mlp-scratch.md", "nn-basic"),
+    ("mlp-concise", "chapter_multilayer-perceptrons/mlp-concise.md", "nn-basic"),
+    ("underfit-overfit", "chapter_multilayer-perceptrons/underfit-overfit.md", "dl-train"),
+    ("weight-decay", "chapter_multilayer-perceptrons/weight-decay.md", "dl-train"),
+    ("dropout", "chapter_multilayer-perceptrons/dropout.md", "dl-train"),
+    ("backprop", "chapter_multilayer-perceptrons/backprop.md", "dl-matrixcalc"),
+    ("numerical-stability-and-init", "chapter_multilayer-perceptrons/numerical-stability-and-init.md", "init"),
+    ("kaggle-house-price", "chapter_multilayer-perceptrons/kaggle-house-price.md", "feat-eng"),
+    ("environment", "chapter_multilayer-perceptrons/environment.md", "distribution-shift"),
+    # 第5章 深度学习计算
+    ("use-gpu", "chapter_deep-learning-computation/use-gpu.md", "pytorch"),
+    ("parameters", "chapter_deep-learning-computation/parameters.md", "pytorch"),
+    ("deferred-init", "chapter_deep-learning-computation/deferred-init.md", "pytorch"),
+    ("custom-layer", "chapter_deep-learning-computation/custom-layer.md", "pytorch"),
+    # 第6章 卷积神经网络
+    ("why-conv", "chapter_convolutional-neural-networks/why-conv.md", "dl-cnn"),
+    ("conv-layer", "chapter_convolutional-neural-networks/conv-layer.md", "dl-cnn"),
+    ("padding-and-strides", "chapter_convolutional-neural-networks/padding-and-strides.md", "dl-cnn"),
+    ("channels", "chapter_convolutional-neural-networks/channels.md", "dl-cnn"),
+    ("pooling", "chapter_convolutional-neural-networks/pooling.md", "dl-cnn"),
+    ("lenet", "chapter_convolutional-neural-networks/lenet.md", "dl-cnn"),
+    # 第7章 现代卷积网络
+    ("alexnet", "chapter_convolutional-modern/alexnet.md", "image-cls"),
+    ("vgg", "chapter_convolutional-modern/vgg.md", "image-cls"),
+    ("nin", "chapter_convolutional-modern/nin.md", "image-cls"),
+    ("googlenet", "chapter_convolutional-modern/googlenet.md", "image-cls"),
+    ("densenet", "chapter_convolutional-modern/densenet.md", "image-cls"),
+    # 第8章 循环神经网络
+    ("sequence", "chapter_recurrent-neural-networks/sequence.md", "tokenization"),
+    ("text-preprocessing", "chapter_recurrent-neural-networks/text-preprocessing.md", "tokenization"),
+    ("language-models-and-dataset", "chapter_recurrent-neural-networks/language-models-and-dataset.md", "lm-objective"),
+    ("rnn", "chapter_recurrent-neural-networks/rnn.md", "dl-rnn"),
+    ("rnn-scratch", "chapter_recurrent-neural-networks/rnn-scratch.md", "dl-rnn"),
+    ("rnn-concise", "chapter_recurrent-neural-networks/rnn-concise.md", "dl-rnn"),
+    ("bptt", "chapter_recurrent-neural-networks/bptt.md", "dl-rnn"),
+    # 第9章 现代循环神经网络
+    ("gru", "chapter_recurrent-modern/gru.md", "dl-rnn"),
+    ("lstm", "chapter_recurrent-modern/lstm.md", "dl-rnn"),
+    ("deep-rnn", "chapter_recurrent-modern/deep-rnn.md", "dl-rnn"),
+    ("bi-rnn", "chapter_recurrent-modern/bi-rnn.md", "dl-rnn"),
+    ("machine-translation-and-dataset", "chapter_recurrent-modern/machine-translation-and-dataset.md", "mt"),
+    ("encoder-decoder", "chapter_recurrent-modern/encoder-decoder.md", "mt"),
+    ("seq2seq", "chapter_recurrent-modern/seq2seq.md", "mt"),
+    ("beam-search", "chapter_recurrent-modern/beam-search.md", "mt"),
+    # 第10章 注意力机制
+    ("attention-cues", "chapter_attention-mechanisms/attention-cues.md", "tf-attention"),
+    ("nadaraya-waston", "chapter_attention-mechanisms/nadaraya-waston.md", "tf-attention"),
+    ("attention-scoring-functions", "chapter_attention-mechanisms/attention-scoring-functions.md", "tf-attention"),
+    ("bahdanau-attention", "chapter_attention-mechanisms/bahdanau-attention.md", "tf-attention"),
+    ("multihead-attention", "chapter_attention-mechanisms/multihead-attention.md", "transformer"),
+    ("self-attention-and-positional-encoding", "chapter_attention-mechanisms/self-attention-and-positional-encoding.md", "tf-pos"),
+    ("transformer", "chapter_attention-mechanisms/transformer.md", "transformer"),
+    # 第11章 优化算法
+    ("optimization-intro", "chapter_optimization/optimization-intro.md", "math-opt"),
+    ("convexity", "chapter_optimization/convexity.md", "math-opt"),
+    ("gd", "chapter_optimization/gd.md", "math-opt"),
+    ("sgd", "chapter_optimization/sgd.md", "dl-opt"),
+    ("minibatch-sgd", "chapter_optimization/minibatch-sgd.md", "dl-opt"),
+    ("momentum", "chapter_optimization/momentum.md", "dl-opt"),
+    ("adagrad", "chapter_optimization/adagrad.md", "dl-opt"),
+    ("rmsprop", "chapter_optimization/rmsprop.md", "dl-opt"),
+    ("adadelta", "chapter_optimization/adadelta.md", "dl-opt"),
+    ("adam", "chapter_optimization/adam.md", "dl-opt"),
+    ("lr-scheduler", "chapter_optimization/lr-scheduler.md", "tuning"),
+    # 第12章 计算性能
+    ("hardware", "chapter_computational-performance/hardware.md", "cuda"),
+    ("hybridize", "chapter_computational-performance/hybridize.md", "pytorch"),
+    ("async-computation", "chapter_computational-performance/async-computation.md", "pytorch"),
+    ("auto-parallelism", "chapter_computational-performance/auto-parallelism.md", "pytorch"),
+    ("multiple-gpus", "chapter_computational-performance/multiple-gpus.md", "dist-train"),
+    ("multiple-gpus-concise", "chapter_computational-performance/multiple-gpus-concise.md", "dist-train"),
+    ("parameterserver", "chapter_computational-performance/parameterserver.md", "dist-train"),
+    # 第13章 计算机视觉
+    ("image-augmentation", "chapter_computer-vision/image-augmentation.md", "data-aug"),
+    ("fine-tuning", "chapter_computer-vision/fine-tuning.md", "transfer-learning"),
+    ("bounding-box", "chapter_computer-vision/bounding-box.md", "cv-det"),
+    ("anchor", "chapter_computer-vision/anchor.md", "cv-det"),
+    ("multiscale-object-detection", "chapter_computer-vision/multiscale-object-detection.md", "cv-det"),
+    ("object-detection-dataset", "chapter_computer-vision/object-detection-dataset.md", "cv-det"),
+    ("ssd", "chapter_computer-vision/ssd.md", "cv-det"),
+    ("rcnn", "chapter_computer-vision/rcnn.md", "cv-det"),
+    ("semantic-segmentation-and-dataset", "chapter_computer-vision/semantic-segmentation-and-dataset.md", "cv-seg"),
+    ("transposed-conv", "chapter_computer-vision/transposed-conv.md", "dl-cnn"),
+    ("fcn", "chapter_computer-vision/fcn.md", "cv-seg"),
+    ("neural-style", "chapter_computer-vision/neural-style.md", "img-edit"),
+    ("kaggle-cifar10", "chapter_computer-vision/kaggle-cifar10.md", "image-cls"),
+    ("kaggle-dog", "chapter_computer-vision/kaggle-dog.md", "image-cls"),
+    # 第14章 自然语言处理：预训练
+    ("word2vec", "chapter_natural-language-processing-pretraining/word2vec.md", "embedding"),
+    ("approx-training", "chapter_natural-language-processing-pretraining/approx-training.md", "embedding"),
+    ("word-embedding-dataset", "chapter_natural-language-processing-pretraining/word-embedding-dataset.md", "embedding"),
+    ("word2vec-pretraining", "chapter_natural-language-processing-pretraining/word2vec-pretraining.md", "embedding"),
+    ("subword-embedding", "chapter_natural-language-processing-pretraining/subword-embedding.md", "embedding"),
+    ("glove", "chapter_natural-language-processing-pretraining/glove.md", "embedding"),
+    ("similarity-analogy", "chapter_natural-language-processing-pretraining/similarity-analogy.md", "embedding"),
+    ("bert", "chapter_natural-language-processing-pretraining/bert.md", "transformer"),
+    ("bert-dataset", "chapter_natural-language-processing-pretraining/bert-dataset.md", "mask-recon"),
+    ("bert-pretraining", "chapter_natural-language-processing-pretraining/bert-pretraining.md", "mask-recon"),
+    # 第15章 自然语言处理：应用
+    ("finetuning-bert", "chapter_natural-language-processing-applications/finetuning-bert.md", "nlp-cls"),
+    ("natural-language-inference-and-dataset", "chapter_natural-language-processing-applications/natural-language-inference-and-dataset.md", "nlp-cls"),
+    ("natural-language-inference-attention", "chapter_natural-language-processing-applications/natural-language-inference-attention.md", "nlp-cls"),
+    ("natural-language-inference-bert", "chapter_natural-language-processing-applications/natural-language-inference-bert.md", "nlp-cls"),
+    # 附录：选 GPU / Jupyter（AWS、SageMaker、贡献指南不属于课程知识，不迁）
+    ("selecting-servers-gpus", "chapter_appendix-tools-for-deep-learning/selecting-servers-gpus.md", "cuda"),
+    ("jupyter", "chapter_appendix-tools-for-deep-learning/jupyter.md", "python"),
+    # 第16章 推荐系统（正式教材章节，仓库中位于 contrib/）
+    ("rec-movielens", "contrib/chapter_recommender-systems/movielens.md", "rec-system"),
+    ("rec-mf", "contrib/chapter_recommender-systems/mf.md", "rec-system"),
+    ("rec-autorec", "contrib/chapter_recommender-systems/autorec.md", "rec-system"),
+    ("rec-fm", "contrib/chapter_recommender-systems/fm.md", "rec-system"),
+    ("rec-ctr", "contrib/chapter_recommender-systems/ctr.md", "rec-system"),
 ]
 
 
@@ -42,15 +170,18 @@ def mark_of(key):
 IMG_FALLBACK = {
     "blocks.svg", "cat-dog-pixels.png", "residual-block.svg", "resnet-block.svg", "resnet18.svg",
 }
-CITE_RE = re.compile(r':cite:`([A-Za-z0-9.]+?)(?:\*\d*)?`')
+CITE_RE = re.compile(r':cite:`([A-Za-z0-9.,\-]+?)(?:\*\d*)?`')
 
 
 def _cite(mm):
-    """文献引用键 He.Zhang.Ren.ea.2016 → He 等（2016）。"""
-    parts = mm.group(1).split('.')
-    year = parts[-1] if re.match(r'\d{4}', parts[-1]) else ''
-    who = parts[0] + (' 等' if len(parts) > 2 else '')
-    return f"{who}（{year}）" if year else who
+    """文献引用键 He.Zhang.Ren.ea.2016 → He 等（2016）；多键以逗号分隔。"""
+    outs = []
+    for key in mm.group(1).split(','):
+        parts = key.strip().split('.')
+        year = parts[-1] if re.match(r'\d{4}', parts[-1]) else ''
+        who = parts[0] + (' 等' if len(parts) > 2 else '')
+        outs.append(f"{who}（{year}）" if year else who)
+    return '、'.join(outs)
 
 
 def adapt(raw):
@@ -75,7 +206,8 @@ def adapt(raw):
         # 图片：公开站地址；公开站已下线的图用站内静态副本；去掉宽度指令
         def _img(mm):
             name = mm.group(2)
-            url = f"/img/d2l/{name}" if name in IMG_FALLBACK else IMG_URL + name
+            local = os.path.join(ROOT, 'site/static/img/d2l', name)
+            url = f"/img/d2l/{name}" if (name in IMG_FALLBACK or os.path.exists(local)) else IMG_URL + name
             return mm.group(1) + url
         ln = re.sub(r'(\]\()\.\./img/([^)\s]+)', _img, ln)
         ln = re.sub(r'\s+:width:`[^`]*`\s*$', '', ln)
@@ -110,9 +242,22 @@ def migrate(key, rel):
     mt = re.search(r'(?m)^#\s+(.+?)\s*$', raw)
     title = mt.group(1).strip() if mt else key
     t = adapt(raw)
-    for bad in ('/Users/', 'shengdaolin', 'Techs/', '../img/', ':begin_tab:', ':end_tab:', ':label:', '{.input}', ':numref:', ':cite:', '../img/'):
-        if bad in t:
-            return None, f"结构适配残留 {bad}，拒绝迁移"
+    # 守卫只看代码块之外的正文：代码里的 '../img/xx.jpg'、docstring 里的 :numref: 是教材原代码，原样保留
+    prose, in_code = [], False
+    for ln in t.splitlines():
+        s = ln.strip()
+        if in_code:
+            if s.startswith('```') or s.startswith('~~~'):
+                in_code = False
+            continue
+        if s.startswith('```') or s.startswith('~~~'):
+            in_code = True; continue
+        prose.append(ln)
+    prose = '\n'.join(prose)
+    for bad in ('/Users/', 'shengdaolin', 'Techs/', '](../img/', ':begin_tab:', ':end_tab:', ':label:', '{.input}', ':numref:', ':cite:', ':eqref:'):
+        if bad in prose:
+            i = prose.index(bad)
+            return None, f"结构适配残留 {bad}，拒绝迁移：{prose[max(0,i-40):i+60]!r}"
     return f"{mark_of(key)}\n## {title}\n\n{t}\n", None
 
 
@@ -147,7 +292,19 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--preview', help='预览某章节适配后的正文')
     ap.add_argument('--only', help='只处理某章节键')
+    ap.add_argument('--collect-images', action='store_true', help='只列出待迁章节引用的图片名（用于核查公开站可用性）')
     args = ap.parse_args()
+    if args.collect_images:
+        names = set()
+        for key, rel, sid in PLAN:
+            sec, err = migrate(key, rel)
+            if err:
+                continue
+            names |= set(re.findall(r'zh\.d2l\.ai/img/([^\s)]+)', sec))
+        with open('/tmp/iv/d2l_imgs.txt', 'w') as f:
+            f.write('\n'.join(sorted(names)))
+        print(len(names), '张图片 → /tmp/iv/d2l_imgs.txt')
+        return
     ok = skip = fail = 0
     for key, rel, sid in PLAN:
         if (args.preview or args.only) and key not in (args.preview, args.only):

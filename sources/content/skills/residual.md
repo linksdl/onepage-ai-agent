@@ -1,6 +1,6 @@
 +++
 description = "残差连接：用捷径把输入直接加到输出上，为梯度开一条高速路，让上百层网络可训练。含残差块公式与梯度推导、退化问题、Bottleneck/Pre-Activation 结构、与 LayerNorm 残差流的关系（Pre/Post-Norm）、DenseNet 密集连接对比。"
-version = 4
+version = 5
 updated = "2026-12-13"
 math = true
 +++
@@ -107,7 +107,7 @@ $$f^*_\mathcal{F} := \mathop{\mathrm{argmin}}_f L(\mathbf{X}, \mathbf{y}, f) \te
 在 下图的左边，虽然$\mathcal{F}_3$比$\mathcal{F}_1$更接近$f^*$，但$\mathcal{F}_6$却离的更远了。
 相反对于 下图右侧的嵌套函数（nested function）类$\mathcal{F}_1 \subseteq \ldots \subseteq \mathcal{F}_6$，我们可以避免上述问题。
 
-![对于非嵌套函数类，较复杂（由较大区域表示）的函数类不能保证更接近“真”函数（ $f^*$ ）。这种现象在嵌套函数类中不会发生。](https://zh.d2l.ai/img/functionclasses.svg)
+![对于非嵌套函数类，较复杂（由较大区域表示）的函数类不能保证更接近“真”函数（ $f^*$ ）。这种现象在嵌套函数类中不会发生。](/img/d2l/functionclasses.svg)
 
 因此，只有当较复杂的函数类包含较小的函数类时，我们才能确保提高它们的性能。
 对于深度神经网络，如果我们能将新添加的层训练成*恒等映射*（identity function）$f(\mathbf{x}) = \mathbf{x}$，新模型和原模型将同样有效。

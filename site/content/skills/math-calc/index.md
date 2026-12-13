@@ -6,8 +6,8 @@ level = "入门"
 status = "mastered"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 22:21"
-version = 3
+updated_at = "2026-12-13 23:49"
+version = 4
 description = "深度学习的微积分地基：导数与数值微分、偏导、梯度向量与常用求导公式、链式法则（反向传播的数学本质）。含梯度下降方向、Taylor/Hessian 延伸与面试追问链。"
 math = true
 +++
@@ -210,7 +210,7 @@ print(np.allclose(num_grad, ana_grad, atol=1e-4))  # True
 如 下图所示，内接多边形的等长边越多，就越接近圆。
 这个过程也被称为*逼近法*（method of exhaustion）。
 
-![用逼近法求圆的面积](https://zh.d2l.ai/img/polygon-circle.svg)
+![用逼近法求圆的面积](/img/d2l/polygon-circle.svg)
 
 事实上，逼近法就是*积分*（integral calculus）的起源。
 2000多年后，微积分的另一支，*微分*（differential calculus）被发明出来。

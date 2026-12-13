@@ -1,6 +1,6 @@
 +++
 description = "2D 目标检测：边界框与 IoU、锚框机制、两阶段 R-CNN 系（R-CNN/Fast/Faster/Mask）与单阶段 SSD/YOLO、多尺度预测、NMS，并延伸到 anchor-free 与 DETR 端到端检测。以动手学深度学习目标检测章节为主体，含公式、图与面试追问链。"
-version = 3
+version = 12
 updated = "2026-12-13"
 math = true
 +++
@@ -537,6 +537,2776 @@ for i, images in enumerate(pred_files):
 ```
 
 <!-- course-full-migration:hcv:lesson12:end -->
+
+<!-- course-full-migration:d2l:object-detection-dataset -->
+## 目标检测数据集
+
+目标检测领域没有像MNIST和Fashion-MNIST那样的小数据集。
+为了快速测试目标检测模型，[**我们收集并标记了一个小型数据集**]。
+首先，我们拍摄了一组香蕉的照片，并生成了1000张不同角度和大小的香蕉图像。
+然后，我们在一些背景图片的随机位置上放一张香蕉的图像。
+最后，我们在图片上为这些香蕉标记了边界框。
+
+### [**下载数据集**]
+
+包含所有图像和CSV标签文件的香蕉检测数据集可以直接从互联网下载。
+
+```python
+%matplotlib inline
+from d2l import mxnet as d2l
+from mxnet import gluon, image, np, npx
+import os
+import pandas as pd
+
+npx.set_np()
+```
+
+```python
+#@tab pytorch
+%matplotlib inline
+from d2l import torch as d2l
+import torch
+import torchvision
+import os
+import pandas as pd
+```
+
+```python
+#@tab paddle
+%matplotlib inline
+from d2l import paddle as d2l
+import warnings
+warnings.filterwarnings("ignore")
+import os
+import pandas as pd
+import paddle
+import paddle.vision as paddlevision
+```
+
+```python
+#@tab all
+#@save
+d2l.DATA_HUB['banana-detection'] = (
+    d2l.DATA_URL + 'banana-detection.zip',
+    '5de26c8fce5ccdea9f91267273464dc968d20d72')
+```
+
+### 读取数据集
+
+通过`read_data_bananas`函数，我们[**读取香蕉检测数据集**]。
+该数据集包括一个的CSV文件，内含目标类别标签和位于左上角和右下角的真实边界框坐标。
+
+```python
+#@save
+def read_data_bananas(is_train=True):
+    """读取香蕉检测数据集中的图像和标签"""
+    data_dir = d2l.download_extract('banana-detection')
+    csv_fname = os.path.join(data_dir, 'bananas_train' if is_train
+                             else 'bananas_val', 'label.csv')
+    csv_data = pd.read_csv(csv_fname)
+    csv_data = csv_data.set_index('img_name')
+    images, targets = [], []
+    for img_name, target in csv_data.iterrows():
+        images.append(image.imread(
+            os.path.join(data_dir, 'bananas_train' if is_train else
+                         'bananas_val', 'images', f'{img_name}')))
+        # 这里的target包含（类别，左上角x，左上角y，右下角x，右下角y），
+        # 其中所有图像都具有相同的香蕉类（索引为0）
+        targets.append(list(target))
+    return images, np.expand_dims(np.array(targets), 1) / 256
+```
+
+```python
+#@tab pytorch
+#@save
+def read_data_bananas(is_train=True):
+    """读取香蕉检测数据集中的图像和标签"""
+    data_dir = d2l.download_extract('banana-detection')
+    csv_fname = os.path.join(data_dir, 'bananas_train' if is_train
+                             else 'bananas_val', 'label.csv')
+    csv_data = pd.read_csv(csv_fname)
+    csv_data = csv_data.set_index('img_name')
+    images, targets = [], []
+    for img_name, target in csv_data.iterrows():
+        images.append(torchvision.io.read_image(
+            os.path.join(data_dir, 'bananas_train' if is_train else
+                         'bananas_val', 'images', f'{img_name}')))
+        # 这里的target包含（类别，左上角x，左上角y，右下角x，右下角y），
+        # 其中所有图像都具有相同的香蕉类（索引为0）
+        targets.append(list(target))
+    return images, torch.tensor(targets).unsqueeze(1) / 256
+```
+
+```python
+#@tab paddle
+#@save
+def read_data_bananas(is_train=True):
+    """读取香蕉检测数据集中的图像和标签"""
+    data_dir = d2l.download_extract('banana-detection')
+    csv_fname = os.path.join(data_dir, 'bananas_train' if is_train
+                             else 'bananas_val', 'label.csv')
+    csv_data = pd.read_csv(csv_fname)
+    csv_data = csv_data.set_index('img_name')
+    images, targets = [], []
+    for img_name, target in csv_data.iterrows():
+        paddle.vision.set_image_backend('cv2')
+        images.append(paddlevision.image_load(os.path.join(data_dir, 'bananas_train' if is_train else
+        'bananas_val', 'images', f'{img_name}'))[..., ::-1])
+        # 这里的target包含（类别，左上角x，左上角y，右下角x，右下角y）
+        # 其中所有图像都具有相同的香蕉类（索引为0）
+        targets.append(list(target))
+    return images, paddle.to_tensor(targets).unsqueeze(1) / 256
+```
+
+通过使用`read_data_bananas`函数读取图像和标签，以下`BananasDataset`类别将允许我们[**创建一个自定义`Dataset`实例**]来加载香蕉检测数据集。
+
+```python
+#@save
+class BananasDataset(gluon.data.Dataset):
+    """一个用于加载香蕉检测数据集的自定义数据集"""
+    def __init__(self, is_train):
+        self.features, self.labels = read_data_bananas(is_train)
+        print('read ' + str(len(self.features)) + (f' training examples' if
+              is_train else f' validation examples'))
+
+    def __getitem__(self, idx):
+        return (self.features[idx].astype('float32').transpose(2, 0, 1),
+                self.labels[idx])
+
+    def __len__(self):
+        return len(self.features)
+```
+
+```python
+#@tab pytorch
+#@save
+class BananasDataset(torch.utils.data.Dataset):
+    """一个用于加载香蕉检测数据集的自定义数据集"""
+    def __init__(self, is_train):
+        self.features, self.labels = read_data_bananas(is_train)
+        print('read ' + str(len(self.features)) + (f' training examples' if
+              is_train else f' validation examples'))
+
+    def __getitem__(self, idx):
+        return (self.features[idx].float(), self.labels[idx])
+
+    def __len__(self):
+        return len(self.features)
+```
+
+```python
+#@tab paddle
+#@save
+class BananasDataset(paddle.io.Dataset):
+    """一个用于加载香蕉检测数据集的自定义数据集"""
+    def __init__(self, is_train):
+        self.features, self.labels = read_data_bananas(is_train)
+        print('read ' + str(len(self.features)) + (f' training examples' if
+              is_train else f' validation examples'))
+
+    def __getitem__(self, idx):
+        return (paddle.to_tensor(self.features[idx], dtype='float32').transpose([2, 0, 1]), self.labels[idx])
+
+    def __len__(self):
+        return len(self.features)
+```
+
+最后，我们定义`load_data_bananas`函数，来[**为训练集和测试集返回两个数据加载器实例**]。对于测试集，无须按随机顺序读取它。
+
+```python
+#@save
+def load_data_bananas(batch_size):
+    """加载香蕉检测数据集"""
+    train_iter = gluon.data.DataLoader(BananasDataset(is_train=True),
+                                       batch_size, shuffle=True)
+    val_iter = gluon.data.DataLoader(BananasDataset(is_train=False),
+                                     batch_size)
+    return train_iter, val_iter
+```
+
+```python
+#@tab pytorch
+#@save
+def load_data_bananas(batch_size):
+    """加载香蕉检测数据集"""
+    train_iter = torch.utils.data.DataLoader(BananasDataset(is_train=True),
+                                             batch_size, shuffle=True)
+    val_iter = torch.utils.data.DataLoader(BananasDataset(is_train=False),
+                                           batch_size)
+    return train_iter, val_iter
+```
+
+```python
+#@tab paddle
+#@save
+def load_data_bananas(batch_size):
+    """加载香蕉检测数据集"""
+    train_iter = paddle.io.DataLoader(BananasDataset(is_train=True),
+                                      batch_size=batch_size, return_list=True, shuffle=True)
+    val_iter = paddle.io.DataLoader(BananasDataset(is_train=False),
+                                    batch_size=batch_size, return_list=True)
+    return train_iter, val_iter
+```
+
+让我们[**读取一个小批量，并打印其中的图像和标签的形状**]。
+图像的小批量的形状为（批量大小、通道数、高度、宽度），看起来很眼熟：它与我们之前图像分类任务中的相同。
+标签的小批量的形状为（批量大小，$m$，5），其中$m$是数据集的任何图像中边界框可能出现的最大数量。
+
+小批量计算虽然高效，但它要求每张图像含有相同数量的边界框，以便放在同一个批量中。
+通常来说，图像可能拥有不同数量个边界框；因此，在达到$m$之前，边界框少于$m$的图像将被非法边界框填充。
+这样，每个边界框的标签将被长度为5的数组表示。
+数组中的第一个元素是边界框中对象的类别，其中-1表示用于填充的非法边界框。
+数组的其余四个元素是边界框左上角和右下角的（$x$，$y$）坐标值（值域在0～1之间）。
+对于香蕉数据集而言，由于每张图像上只有一个边界框，因此$m=1$。
+
+```python
+#@tab all
+batch_size, edge_size = 32, 256
+train_iter, _ = load_data_bananas(batch_size)
+batch = next(iter(train_iter))
+batch[0].shape, batch[1].shape
+```
+
+### [**演示**]
+
+让我们展示10幅带有真实边界框的图像。
+我们可以看到在所有这些图像中香蕉的旋转角度、大小和位置都有所不同。
+当然，这只是一个简单的人工数据集，实践中真实世界的数据集通常要复杂得多。
+
+```python
+imgs = (batch[0][0:10].transpose(0, 2, 3, 1)) / 255
+axes = d2l.show_images(imgs, 2, 5, scale=2)
+for ax, label in zip(axes, batch[1][0:10]):
+    d2l.show_bboxes(ax, [label[0][1:5] * edge_size], colors=['w'])
+```
+
+```python
+#@tab pytorch
+imgs = (batch[0][0:10].permute(0, 2, 3, 1)) / 255
+axes = d2l.show_images(imgs, 2, 5, scale=2)
+for ax, label in zip(axes, batch[1][0:10]):
+    d2l.show_bboxes(ax, [label[0][1:5] * edge_size], colors=['w'])
+```
+
+```python
+#@tab paddle
+imgs = (batch[0][0:10].transpose([0, 2, 3, 1])) / 255
+axes = d2l.show_images(imgs, 2, 5, scale=2)
+for ax, label in zip(axes, batch[1][0:10]):
+    d2l.show_bboxes(ax, [label[0][1:5] * edge_size], colors=['w'])
+```
+
+### 小结
+
+* 我们收集的香蕉检测数据集可用于演示目标检测模型。
+* 用于目标检测的数据加载与图像分类的数据加载类似。但是，在目标检测中，标签还包含真实边界框的信息，它不出现在图像分类中。
+
+### 练习
+
+1. 在香蕉检测数据集中演示其他带有真实边界框的图像。它们在边界框和目标方面有什么不同？
+1. 假设我们想要将数据增强（例如随机裁剪）应用于目标检测。它与图像分类中的有什么不同？提示：如果裁剪的图像只包含物体的一小部分会怎样？
+
+**〔mxnet〕**
+[Discussions](https://discuss.d2l.ai/t/3203)
+
+**〔pytorch〕**
+[Discussions](https://discuss.d2l.ai/t/3202)
+
+**〔paddle〕**
+[Discussions](https://discuss.d2l.ai/t/11806)
+
+<!-- course-full-migration:d2l:bounding-box -->
+## 目标检测和边界框
+
+前面的章节（例如 相关章节— 相关章节）介绍了各种图像分类模型。
+在图像分类任务中，我们假设图像中只有一个主要物体对象，我们只关注如何识别其类别。
+然而，很多时候图像里有多个我们感兴趣的目标，我们不仅想知道它们的类别，还想得到它们在图像中的具体位置。
+在计算机视觉里，我们将这类任务称为*目标检测*（object detection）或*目标识别*（object recognition）。
+
+目标检测在多个领域中被广泛使用。
+例如，在无人驾驶里，我们需要通过识别拍摄到的视频图像里的车辆、行人、道路和障碍物的位置来规划行进线路。
+机器人也常通过该任务来检测感兴趣的目标。安防领域则需要检测异常目标，如歹徒或者炸弹。
+
+接下来的几节将介绍几种用于目标检测的深度学习方法。
+我们将首先介绍目标的*位置*。
+
+```python
+%matplotlib inline
+from d2l import mxnet as d2l
+from mxnet import image, npx, np
+
+npx.set_np()
+```
+
+```python
+#@tab pytorch
+%matplotlib inline
+from d2l import torch as d2l
+import torch
+```
+
+```python
+#@tab tensorflow
+%matplotlib inline
+from d2l import tensorflow as d2l
+import tensorflow as tf
+```
+
+```python
+#@tab paddle
+%matplotlib inline
+from d2l import paddle as d2l
+import warnings
+warnings.filterwarnings("ignore")
+import paddle
+```
+
+下面加载本节将使用的示例图像。可以看到图像左边是一只狗，右边是一只猫。
+它们是这张图像里的两个主要目标。
+
+```python
+d2l.set_figsize()
+img = image.imread('../img/catdog.jpg').asnumpy()
+d2l.plt.imshow(img);
+```
+
+```python
+#@tab pytorch, tensorflow, paddle
+d2l.set_figsize()
+img = d2l.plt.imread('../img/catdog.jpg')
+d2l.plt.imshow(img);
+```
+
+### 边界框
+
+在目标检测中，我们通常使用*边界框*（bounding box）来描述对象的空间位置。
+边界框是矩形的，由矩形左上角的以及右下角的$x$和$y$坐标决定。
+另一种常用的边界框表示方法是边界框中心的$(x, y)$轴坐标以及框的宽度和高度。
+
+在这里，我们[**定义在这两种表示法之间进行转换的函数**]：`box_corner_to_center`从两角表示法转换为中心宽度表示法，而`box_center_to_corner`反之亦然。
+输入参数`boxes`可以是长度为4的张量，也可以是形状为（$n$，4）的二维张量，其中$n$是边界框的数量。
+
+```python
+#@tab all
+#@save
+def box_corner_to_center(boxes):
+    """从（左上，右下）转换到（中间，宽度，高度）"""
+    x1, y1, x2, y2 = boxes[:, 0], boxes[:, 1], boxes[:, 2], boxes[:, 3]
+    cx = (x1 + x2) / 2
+    cy = (y1 + y2) / 2
+    w = x2 - x1
+    h = y2 - y1
+    boxes = d2l.stack((cx, cy, w, h), axis=-1)
+    return boxes
+
+#@save
+def box_center_to_corner(boxes):
+    """从（中间，宽度，高度）转换到（左上，右下）"""
+    cx, cy, w, h = boxes[:, 0], boxes[:, 1], boxes[:, 2], boxes[:, 3]
+    x1 = cx - 0.5 * w
+    y1 = cy - 0.5 * h
+    x2 = cx + 0.5 * w
+    y2 = cy + 0.5 * h
+    boxes = d2l.stack((x1, y1, x2, y2), axis=-1)
+    return boxes
+```
+
+我们将根据坐标信息[**定义图像中狗和猫的边界框**]。
+图像中坐标的原点是图像的左上角，向右的方向为$x$轴的正方向，向下的方向为$y$轴的正方向。
+
+```python
+#@tab all
+# bbox是边界框的英文缩写
+dog_bbox, cat_bbox = [60.0, 45.0, 378.0, 516.0], [400.0, 112.0, 655.0, 493.0]
+```
+
+我们可以通过转换两次来验证边界框转换函数的正确性。
+
+```python
+#@tab all
+boxes = d2l.tensor((dog_bbox, cat_bbox))
+box_center_to_corner(box_corner_to_center(boxes)) == boxes
+```
+
+我们可以[**将边界框在图中画出**]，以检查其是否准确。
+画之前，我们定义一个辅助函数`bbox_to_rect`。
+它将边界框表示成`matplotlib`的边界框格式。
+
+```python
+#@tab all
+#@save
+def bbox_to_rect(bbox, color):
+    # 将边界框(左上x,左上y,右下x,右下y)格式转换成matplotlib格式：
+    # ((左上x,左上y),宽,高)
+    return d2l.plt.Rectangle(
+        xy=(bbox[0], bbox[1]), width=bbox[2]-bbox[0], height=bbox[3]-bbox[1],
+        fill=False, edgecolor=color, linewidth=2)
+```
+
+在图像上添加边界框之后，我们可以看到两个物体的主要轮廓基本上在两个框内。
+
+```python
+#@tab all
+fig = d2l.plt.imshow(img)
+fig.axes.add_patch(bbox_to_rect(dog_bbox, 'blue'))
+fig.axes.add_patch(bbox_to_rect(cat_bbox, 'red'));
+```
+
+### 小结
+
+* 目标检测不仅可以识别图像中所有感兴趣的物体，还能识别它们的位置，该位置通常由矩形边界框表示。
+* 我们可以在两种常用的边界框表示（中间，宽度，高度）和（左上，右下）坐标之间进行转换。
+
+### 练习
+
+1. 找到另一张图像，然后尝试标记包含该对象的边界框。比较标注边界框和标注类别哪个需要更长的时间？
+1. 为什么`box_corner_to_center`和`box_center_to_corner`的输入参数的最内层维度总是4？
+
+**〔mxnet〕**
+[Discussions](https://discuss.d2l.ai/t/2943)
+
+**〔pytorch〕**
+[Discussions](https://discuss.d2l.ai/t/2944)
+
+**〔paddle〕**
+[Discussions](https://discuss.d2l.ai/t/11803)
+
+<!-- course-full-migration:d2l:anchor -->
+## 锚框
+
+目标检测算法通常会在输入图像中采样大量的区域，然后判断这些区域中是否包含我们感兴趣的目标，并调整区域边界从而更准确地预测目标的*真实边界框*（ground-truth bounding box）。
+不同的模型使用的区域采样方法可能不同。
+这里我们介绍其中的一种方法：以每个像素为中心，生成多个缩放比和宽高比（aspect ratio）不同的边界框。
+这些边界框被称为*锚框*（anchor box）我们将在 相关章节中设计一个基于锚框的目标检测模型。
+
+首先，让我们修改输出精度，以获得更简洁的输出。
+
+```python
+%matplotlib inline
+from d2l import mxnet as d2l
+from mxnet import gluon, image, np, npx
+
+np.set_printoptions(2)  # 精简输出精度
+npx.set_np()
+```
+
+```python
+#@tab pytorch
+%matplotlib inline
+from d2l import torch as d2l
+import torch
+
+torch.set_printoptions(2)  # 精简输出精度
+```
+
+```python
+#@tab paddle
+%matplotlib inline
+from d2l import paddle as d2l
+import warnings
+warnings.filterwarnings("ignore")
+import paddle
+import numpy as np
+
+paddle.set_printoptions(2)  # 精简输出精度
+```
+
+### 生成多个锚框
+
+假设输入图像的高度为$h$，宽度为$w$。
+我们以图像的每个像素为中心生成不同形状的锚框：*缩放比*为$s\in (0, 1]$，*宽高比*为$r > 0$。
+那么[**锚框的宽度和高度分别是$hs\sqrt{r}$和$hs/\sqrt{r}$。**]
+请注意，当中心位置给定时，已知宽和高的锚框是确定的。
+
+要生成多个不同形状的锚框，让我们设置许多缩放比（scale）取值$s_1,\ldots, s_n$和许多宽高比（aspect ratio）取值$r_1,\ldots, r_m$。
+当使用这些比例和长宽比的所有组合以每个像素为中心时，输入图像将总共有$whnm$个锚框。
+尽管这些锚框可能会覆盖所有真实边界框，但计算复杂性很容易过高。
+在实践中，(**我们只考虑**)包含$s_1$或$r_1$的(**组合：**)
+
+(**
+$$(s_1, r_1), (s_1, r_2), \ldots, (s_1, r_m), (s_2, r_1), (s_3, r_1), \ldots, (s_n, r_1).$$
+**)
+
+也就是说，以同一像素为中心的锚框的数量是$n+m-1$。
+对于整个输入图像，将共生成$wh(n+m-1)$个锚框。
+
+上述生成锚框的方法在下面的`multibox_prior`函数中实现。
+我们指定输入图像、尺寸列表和宽高比列表，然后此函数将返回所有的锚框。
+
+```python
+#@save
+def multibox_prior(data, sizes, ratios):
+    """生成以每个像素为中心具有不同形状的锚框"""
+    in_height, in_width = data.shape[-2:]
+    device, num_sizes, num_ratios = data.ctx, len(sizes), len(ratios)
+    boxes_per_pixel = (num_sizes + num_ratios - 1)
+    size_tensor = d2l.tensor(sizes, ctx=device)
+    ratio_tensor = d2l.tensor(ratios, ctx=device)
+
+    # 为了将锚点移动到像素的中心，需要设置偏移量。
+    # 因为一个像素的高为1且宽为1，我们选择偏移我们的中心0.5
+    offset_h, offset_w = 0.5, 0.5
+    steps_h = 1.0 / in_height  # 在y轴上缩放步长
+    steps_w = 1.0 / in_width  # 在x轴上缩放步长
+
+    # 生成锚框的所有中心点
+    center_h = (d2l.arange(in_height, ctx=device) + offset_h) * steps_h
+    center_w = (d2l.arange(in_width, ctx=device) + offset_w) * steps_w
+    shift_x, shift_y = d2l.meshgrid(center_w, center_h)
+    shift_x, shift_y = shift_x.reshape(-1), shift_y.reshape(-1)
+
+    # 生成“boxes_per_pixel”个高和宽，
+    # 之后用于创建锚框的四角坐标(xmin,xmax,ymin,ymax)
+    w = np.concatenate((size_tensor * np.sqrt(ratio_tensor[0]),
+                        sizes[0] * np.sqrt(ratio_tensor[1:]))) \
+                        * in_height / in_width  # 处理矩形输入
+    h = np.concatenate((size_tensor / np.sqrt(ratio_tensor[0]),
+                        sizes[0] / np.sqrt(ratio_tensor[1:])))
+    # 除以2来获得半高和半宽
+    anchor_manipulations = np.tile(np.stack((-w, -h, w, h)).T,
+                                   (in_height * in_width, 1)) / 2
+
+    # 每个中心点都将有“boxes_per_pixel”个锚框，
+    # 所以生成含所有锚框中心的网格，重复了“boxes_per_pixel”次
+    out_grid = d2l.stack([shift_x, shift_y, shift_x, shift_y],
+                         axis=1).repeat(boxes_per_pixel, axis=0)
+    output = out_grid + anchor_manipulations
+    return np.expand_dims(output, axis=0)
+```
+
+```python
+#@tab pytorch
+#@save
+def multibox_prior(data, sizes, ratios):
+    """生成以每个像素为中心具有不同形状的锚框"""
+    in_height, in_width = data.shape[-2:]
+    device, num_sizes, num_ratios = data.device, len(sizes), len(ratios)
+    boxes_per_pixel = (num_sizes + num_ratios - 1)
+    size_tensor = d2l.tensor(sizes, device=device)
+    ratio_tensor = d2l.tensor(ratios, device=device)
+
+    # 为了将锚点移动到像素的中心，需要设置偏移量。
+    # 因为一个像素的高为1且宽为1，我们选择偏移我们的中心0.5
+    offset_h, offset_w = 0.5, 0.5
+    steps_h = 1.0 / in_height  # 在y轴上缩放步长
+    steps_w = 1.0 / in_width  # 在x轴上缩放步长
+
+    # 生成锚框的所有中心点
+    center_h = (torch.arange(in_height, device=device) + offset_h) * steps_h
+    center_w = (torch.arange(in_width, device=device) + offset_w) * steps_w
+    shift_y, shift_x = torch.meshgrid(center_h, center_w, indexing='ij')
+    shift_y, shift_x = shift_y.reshape(-1), shift_x.reshape(-1)
+
+    # 生成“boxes_per_pixel”个高和宽，
+    # 之后用于创建锚框的四角坐标(xmin,xmax,ymin,ymax)
+    w = torch.cat((size_tensor * torch.sqrt(ratio_tensor[0]),
+                   sizes[0] * torch.sqrt(ratio_tensor[1:])))\
+                   * in_height / in_width  # 处理矩形输入
+    h = torch.cat((size_tensor / torch.sqrt(ratio_tensor[0]),
+                   sizes[0] / torch.sqrt(ratio_tensor[1:])))
+    # 除以2来获得半高和半宽
+    anchor_manipulations = torch.stack((-w, -h, w, h)).T.repeat(
+                                        in_height * in_width, 1) / 2
+
+    # 每个中心点都将有“boxes_per_pixel”个锚框，
+    # 所以生成含所有锚框中心的网格，重复了“boxes_per_pixel”次
+    out_grid = torch.stack([shift_x, shift_y, shift_x, shift_y],
+                dim=1).repeat_interleave(boxes_per_pixel, dim=0)
+    output = out_grid + anchor_manipulations
+    return output.unsqueeze(0)
+```
+
+```python
+#@tab paddle
+#@save
+def multibox_prior(data, sizes, ratios):
+    """生成以每个像素为中心具有不同形状的锚框"""
+    in_height, in_width = data.shape[-2:]
+    place, num_sizes, num_ratios = data.place, len(sizes), len(ratios)
+    boxes_per_pixel = (num_sizes + num_ratios - 1)
+    size_tensor = paddle.to_tensor(sizes, place=place)
+    ratio_tensor = paddle.to_tensor(ratios, place=place)
+
+    # 为了将锚点移动到像素的中心，需要设置偏移量。
+    # 因为一个像素的的高为1且宽为1，我们选择偏移我们的中心0.5
+    offset_h, offset_w = 0.5, 0.5
+    steps_h = 1.0 / in_height  # 在y轴上缩放步长
+    steps_w = 1.0 / in_width  # 在x轴上缩放步长
+
+    # 生成锚框的所有中心点
+    center_h = (paddle.arange(in_height) + offset_h) * steps_h
+    center_w = (paddle.arange(in_width) + offset_w) * steps_w
+    shift_y, shift_x = paddle.meshgrid(center_h, center_w)
+    shift_y, shift_x = shift_y.reshape([-1]), shift_x.reshape([-1])
+
+    # 生成“boxes_per_pixel”个高和宽，
+    # 之后用于创建锚框的四角坐标(xmin,xmax,ymin,ymax)
+    w = paddle.concat((size_tensor * paddle.sqrt(ratio_tensor[0]),
+                       sizes[0] * paddle.sqrt(ratio_tensor[1:])))\
+                       * in_height / in_width  # 处理矩形输入
+    h = paddle.concat((size_tensor / paddle.sqrt(ratio_tensor[0]),
+                   sizes[0] / paddle.sqrt(ratio_tensor[1:])))
+    # 除以2来获得半高和半宽
+    anchor_manipulations = paddle.tile(paddle.stack((-w, -h, w, h)).T,
+                                        (in_height * in_width, 1)) / 2
+
+    # 每个中心点都将有“boxes_per_pixel”个锚框，
+    # 所以生成含所有锚框中心的网格，重复了“boxes_per_pixel”次
+    out_grid = paddle.stack([shift_x, shift_y, shift_x, shift_y], axis=1)
+    out_grid = paddle.tile(out_grid, repeat_times=[boxes_per_pixel]).reshape((-1, out_grid.shape[1]))
+    output = out_grid + anchor_manipulations
+    return output.unsqueeze(0)
+```
+
+可以看到[**返回的锚框变量`Y`的形状**]是（批量大小，锚框的数量，4）。
+
+```python
+img = image.imread('../img/catdog.jpg').asnumpy()
+h, w = img.shape[:2]
+
+print(h, w)
+X = np.random.uniform(size=(1, 3, h, w))
+Y = multibox_prior(X, sizes=[0.75, 0.5, 0.25], ratios=[1, 2, 0.5])
+Y.shape
+```
+
+```python
+#@tab pytorch
+img = d2l.plt.imread('../img/catdog.jpg')
+h, w = img.shape[:2]
+
+print(h, w)
+X = torch.rand(size=(1, 3, h, w))
+Y = multibox_prior(X, sizes=[0.75, 0.5, 0.25], ratios=[1, 2, 0.5])
+Y.shape
+```
+
+```python
+#@tab paddle
+img = d2l.plt.imread('../img/catdog.jpg')
+h, w = img.shape[:2]
+
+print(h, w)
+X = paddle.rand(shape=(1, 3, h, w))
+Y = multibox_prior(X, sizes=[0.75, 0.5, 0.25], ratios=[1, 2, 0.5])
+Y.shape
+```
+
+将锚框变量`Y`的形状更改为(图像高度,图像宽度,以同一像素为中心的锚框的数量,4)后，我们可以获得以指定像素的位置为中心的所有锚框。
+在接下来的内容中，我们[**访问以（250,250）为中心的第一个锚框**]。
+它有四个元素：锚框左上角的$(x, y)$轴坐标和右下角的$(x, y)$轴坐标。
+输出中两个轴的坐标各分别除以了图像的宽度和高度。
+
+```python
+#@tab mxnet, pytorch
+boxes = Y.reshape(h, w, 5, 4)
+boxes[250, 250, 0, :]
+```
+
+```python
+#@tab paddle
+boxes = Y.reshape([h, w, 5, 4])
+boxes[250, 250, 0, :]
+```
+
+为了[**显示以图像中以某个像素为中心的所有锚框**]，定义下面的`show_bboxes`函数来在图像上绘制多个边界框。
+
+```python
+#@tab all
+#@save
+def show_bboxes(axes, bboxes, labels=None, colors=None):
+    """显示所有边界框"""
+    def _make_list(obj, default_values=None):
+        if obj is None:
+            obj = default_values
+        elif not isinstance(obj, (list, tuple)):
+            obj = [obj]
+        return obj
+        
+    labels = _make_list(labels)
+    colors = _make_list(colors, ['b', 'g', 'r', 'm', 'c'])
+    for i, bbox in enumerate(bboxes):
+        color = colors[i % len(colors)]
+        rect = d2l.bbox_to_rect(d2l.numpy(bbox), color)
+        axes.add_patch(rect)
+        if labels and len(labels) > i:
+            text_color = 'k' if color == 'w' else 'w'
+            axes.text(rect.xy[0], rect.xy[1], labels[i],
+                      va='center', ha='center', fontsize=9, color=text_color,
+                      bbox=dict(facecolor=color, lw=0))
+```
+
+正如从上面代码中所看到的，变量`boxes`中$x$轴和$y$轴的坐标值已分别除以图像的宽度和高度。
+绘制锚框时，我们需要恢复它们原始的坐标值。
+因此，在下面定义了变量`bbox_scale`。
+现在可以绘制出图像中所有以(250,250)为中心的锚框了。
+如下所示，缩放比为0.75且宽高比为1的蓝色锚框很好地围绕着图像中的狗。
+
+```python
+#@tab all
+d2l.set_figsize()
+bbox_scale = d2l.tensor((w, h, w, h))
+fig = d2l.plt.imshow(img)
+show_bboxes(fig.axes, boxes[250, 250, :, :] * bbox_scale,
+            ['s=0.75, r=1', 's=0.5, r=1', 's=0.25, r=1', 's=0.75, r=2',
+             's=0.75, r=0.5'])
+```
+
+### [**交并比（IoU）**]
+
+我们刚刚提到某个锚框“较好地”覆盖了图像中的狗。
+如果已知目标的真实边界框，那么这里的“好”该如何如何量化呢？
+直观地说，可以衡量锚框和真实边界框之间的相似性。
+*杰卡德系数*（Jaccard）可以衡量两组之间的相似性。
+给定集合$\mathcal{A}$和$\mathcal{B}$，他们的杰卡德系数是他们交集的大小除以他们并集的大小：
+
+$$J(\mathcal{A},\mathcal{B}) = \frac{\left|\mathcal{A} \cap \mathcal{B}\right|}{\left| \mathcal{A} \cup \mathcal{B}\right|}.$$
+
+事实上，我们可以将任何边界框的像素区域视为一组像素。通
+过这种方式，我们可以通过其像素集的杰卡德系数来测量两个边界框的相似性。
+对于两个边界框，它们的杰卡德系数通常称为*交并比*（intersection over union，IoU），即两个边界框相交面积与相并面积之比，如 下图所示。
+交并比的取值范围在0和1之间：0表示两个边界框无重合像素，1表示两个边界框完全重合。
+
+![交并比是两个边界框相交面积与相并面积之比。](/img/d2l/iou.svg)
+
+接下来部分将使用交并比来衡量锚框和真实边界框之间、以及不同锚框之间的相似度。
+给定两个锚框或边界框的列表，以下`box_iou`函数将在这两个列表中计算它们成对的交并比。
+
+```python
+#@save
+def box_iou(boxes1, boxes2):
+    """计算两个锚框或边界框列表中成对的交并比"""
+    box_area = lambda boxes: ((boxes[:, 2] - boxes[:, 0]) *
+                              (boxes[:, 3] - boxes[:, 1]))
+    # boxes1,boxes2,areas1,areas2的形状:
+    # boxes1：(boxes1的数量,4),
+    # boxes2：(boxes2的数量,4),
+    # areas1：(boxes1的数量,),
+    # areas2：(boxes2的数量,)
+    areas1 = box_area(boxes1)
+    areas2 = box_area(boxes2)
+
+    # inter_upperlefts,inter_lowerrights,inters的形状:
+    # (boxes1的数量,boxes2的数量,2)
+    inter_upperlefts = np.maximum(boxes1[:, None, :2], boxes2[:, :2])
+    inter_lowerrights = np.minimum(boxes1[:, None, 2:], boxes2[:, 2:])
+    inters = (inter_lowerrights - inter_upperlefts).clip(min=0)
+    # inter_areasandunion_areas的形状:(boxes1的数量,boxes2的数量)
+    inter_areas = inters[:, :, 0] * inters[:, :, 1]
+    union_areas = areas1[:, None] + areas2 - inter_areas
+    return inter_areas / union_areas
+```
+
+```python
+#@tab pytorch
+#@save
+def box_iou(boxes1, boxes2):
+    """计算两个锚框或边界框列表中成对的交并比"""
+    box_area = lambda boxes: ((boxes[:, 2] - boxes[:, 0]) *
+                              (boxes[:, 3] - boxes[:, 1]))
+    # boxes1,boxes2,areas1,areas2的形状:
+    # boxes1：(boxes1的数量,4),
+    # boxes2：(boxes2的数量,4),
+    # areas1：(boxes1的数量,),
+    # areas2：(boxes2的数量,)
+    areas1 = box_area(boxes1)
+    areas2 = box_area(boxes2)
+    # inter_upperlefts,inter_lowerrights,inters的形状:
+    # (boxes1的数量,boxes2的数量,2)
+    inter_upperlefts = torch.max(boxes1[:, None, :2], boxes2[:, :2])
+    inter_lowerrights = torch.min(boxes1[:, None, 2:], boxes2[:, 2:])
+    inters = (inter_lowerrights - inter_upperlefts).clamp(min=0)
+    # inter_areasandunion_areas的形状:(boxes1的数量,boxes2的数量)
+    inter_areas = inters[:, :, 0] * inters[:, :, 1]
+    union_areas = areas1[:, None] + areas2 - inter_areas
+    return inter_areas / union_areas
+```
+
+```python
+#@tab paddle
+#@save
+def box_iou(boxes1, boxes2):
+    """计算两个锚框或边界框列表中成对的交并比"""
+    box_area = lambda boxes: ((boxes[:, 2] - boxes[:, 0]) *
+                              (boxes[:, 3] - boxes[:, 1]))
+    # boxes1,boxes2,areas1,areas2的形状:
+    # boxes1：(boxes1的数量,4),
+    # boxes2：(boxes2的数量,4),
+    # areas1：(boxes1的数量,),
+    # areas2：(boxes2的数量,)
+    areas1 = box_area(boxes1)
+    areas2 = box_area(boxes2)
+    # inter_upperlefts,inter_lowerrights,inters的形状:
+    # (boxes1的数量,boxes2的数量,2)
+    inter_upperlefts = paddle.maximum(boxes1[:, None, :2], boxes2[:, :2])
+    inter_lowerrights = paddle.minimum(boxes1[:, None, 2:], boxes2[:, 2:])
+    inters = (inter_lowerrights - inter_upperlefts).clip(min=0)
+    # inter_areasandunion_areas的形状:(boxes1的数量,boxes2的数量)
+    inter_areas = inters[:, :, 0] * inters[:, :, 1]
+    union_areas = areas1[:, None] + areas2 - inter_areas
+    return inter_areas / union_areas
+```
+
+### 在训练数据中标注锚框
+
+在训练集中，我们将每个锚框视为一个训练样本。
+为了训练目标检测模型，我们需要每个锚框的*类别*（class）和*偏移量*（offset）标签，其中前者是与锚框相关的对象的类别，后者是真实边界框相对于锚框的偏移量。
+在预测时，我们为每个图像生成多个锚框，预测所有锚框的类别和偏移量，根据预测的偏移量调整它们的位置以获得预测的边界框，最后只输出符合特定条件的预测边界框。
+
+目标检测训练集带有*真实边界框*的位置及其包围物体类别的标签。
+要标记任何生成的锚框，我们可以参考分配到的最接近此锚框的真实边界框的位置和类别标签。
+下文将介绍一个算法，它能够把最接近的真实边界框分配给锚框。
+
+#### [**将真实边界框分配给锚框**]
+
+给定图像，假设锚框是$A_1, A_2, \ldots, A_{n_a}$，真实边界框是$B_1, B_2, \ldots, B_{n_b}$，其中$n_a \geq n_b$。
+让我们定义一个矩阵$\mathbf{X} \in \mathbb{R}^{n_a \times n_b}$，其中第$i$行、第$j$列的元素$x_{ij}$是锚框$A_i$和真实边界框$B_j$的IoU。
+该算法包含以下步骤。
+
+1. 在矩阵$\mathbf{X}$中找到最大的元素，并将它的行索引和列索引分别表示为$i_1$和$j_1$。然后将真实边界框$B_{j_1}$分配给锚框$A_{i_1}$。这很直观，因为$A_{i_1}$和$B_{j_1}$是所有锚框和真实边界框配对中最相近的。在第一个分配完成后，丢弃矩阵中${i_1}^\mathrm{th}$行和${j_1}^\mathrm{th}$列中的所有元素。
+1. 在矩阵$\mathbf{X}$中找到剩余元素中最大的元素，并将它的行索引和列索引分别表示为$i_2$和$j_2$。我们将真实边界框$B_{j_2}$分配给锚框$A_{i_2}$，并丢弃矩阵中${i_2}^\mathrm{th}$行和${j_2}^\mathrm{th}$列中的所有元素。
+1. 此时，矩阵$\mathbf{X}$中两行和两列中的元素已被丢弃。我们继续，直到丢弃掉矩阵$\mathbf{X}$中$n_b$列中的所有元素。此时已经为这$n_b$个锚框各自分配了一个真实边界框。
+1. 只遍历剩下的$n_a - n_b$个锚框。例如，给定任何锚框$A_i$，在矩阵$\mathbf{X}$的第$i^\mathrm{th}$行中找到与$A_i$的IoU最大的真实边界框$B_j$，只有当此IoU大于预定义的阈值时，才将$B_j$分配给$A_i$。
+
+下面用一个具体的例子来说明上述算法。
+如 下图（左）所示，假设矩阵$\mathbf{X}$中的最大值为$x_{23}$，我们将真实边界框$B_3$分配给锚框$A_2$。
+然后，我们丢弃矩阵第2行和第3列中的所有元素，在剩余元素（阴影区域）中找到最大的$x_{71}$，然后将真实边界框$B_1$分配给锚框$A_7$。
+接下来，如 下图（中）所示，丢弃矩阵第7行和第1列中的所有元素，在剩余元素（阴影区域）中找到最大的$x_{54}$，然后将真实边界框$B_4$分配给锚框$A_5$。
+最后，如 下图（右）所示，丢弃矩阵第5行和第4列中的所有元素，在剩余元素（阴影区域）中找到最大的$x_{92}$，然后将真实边界框$B_2$分配给锚框$A_9$。
+之后，我们只需要遍历剩余的锚框$A_1, A_3, A_4, A_6, A_8$，然后根据阈值确定是否为它们分配真实边界框。
+
+![将真实边界框分配给锚框。](/img/d2l/anchor-label.svg)
+
+此算法在下面的`assign_anchor_to_bbox`函数中实现。
+
+```python
+#@save
+def assign_anchor_to_bbox(ground_truth, anchors, device, iou_threshold=0.5):
+    """将最接近的真实边界框分配给锚框"""
+    num_anchors, num_gt_boxes = anchors.shape[0], ground_truth.shape[0]
+    # 位于第i行和第j列的元素x_ij是锚框i和真实边界框j的IoU
+    jaccard = box_iou(anchors, ground_truth)
+    # 对于每个锚框，分配的真实边界框的张量
+    anchors_bbox_map = np.full((num_anchors,), -1, dtype=np.int32, ctx=device)
+    # 根据阈值，决定是否分配真实边界框
+    max_ious, indices = np.max(jaccard, axis=1), np.argmax(jaccard, axis=1)
+    anc_i = np.nonzero(max_ious >= iou_threshold)[0]
+    box_j = indices[max_ious >= iou_threshold]
+    anchors_bbox_map[anc_i] = box_j
+    col_discard = np.full((num_anchors,), -1)
+    row_discard = np.full((num_gt_boxes,), -1)
+    for _ in range(num_gt_boxes):
+        max_idx = np.argmax(jaccard)
+        box_idx = (max_idx % num_gt_boxes).astype('int32')
+        anc_idx = (max_idx / num_gt_boxes).astype('int32')
+        anchors_bbox_map[anc_idx] = box_idx
+        jaccard[:, box_idx] = col_discard
+        jaccard[anc_idx, :] = row_discard
+    return anchors_bbox_map
+```
+
+```python
+#@tab pytorch
+#@save
+def assign_anchor_to_bbox(ground_truth, anchors, device, iou_threshold=0.5):
+    """将最接近的真实边界框分配给锚框"""
+    num_anchors, num_gt_boxes = anchors.shape[0], ground_truth.shape[0]
+    # 位于第i行和第j列的元素x_ij是锚框i和真实边界框j的IoU
+    jaccard = box_iou(anchors, ground_truth)
+    # 对于每个锚框，分配的真实边界框的张量
+    anchors_bbox_map = torch.full((num_anchors,), -1, dtype=torch.long,
+                                  device=device)
+    # 根据阈值，决定是否分配真实边界框
+    max_ious, indices = torch.max(jaccard, dim=1)
+    anc_i = torch.nonzero(max_ious >= iou_threshold).reshape(-1)
+    box_j = indices[max_ious >= iou_threshold]
+    anchors_bbox_map[anc_i] = box_j
+    col_discard = torch.full((num_anchors,), -1)
+    row_discard = torch.full((num_gt_boxes,), -1)
+    for _ in range(num_gt_boxes):
+        max_idx = torch.argmax(jaccard)
+        box_idx = (max_idx % num_gt_boxes).long()
+        anc_idx = (max_idx / num_gt_boxes).long()
+        anchors_bbox_map[anc_idx] = box_idx
+        jaccard[:, box_idx] = col_discard
+        jaccard[anc_idx, :] = row_discard
+    return anchors_bbox_map
+```
+
+```python
+#@tab paddle
+#@save
+def assign_anchor_to_bbox(ground_truth, anchors, place, iou_threshold=0.5):
+    """将最接近的真实边界框分配给锚框"""
+    num_anchors, num_gt_boxes = anchors.shape[0], ground_truth.shape[0]
+    # 位于第i行和第j列的元素x_ij是锚框i和真实边界框j的IoU
+    jaccard = box_iou(anchors, ground_truth)
+    # 对于每个锚框，分配的真实边界框的张量
+    anchors_bbox_map = paddle.full((num_anchors,), -1, dtype=paddle.int64)
+    # 根据阈值，决定是否分配真实边界框
+    max_ious = paddle.max(jaccard, axis=1)
+    indices = paddle.argmax(jaccard, axis=1)
+    anc_i = paddle.nonzero(max_ious >= 0.5).reshape([-1])
+    box_j = indices[max_ious >= 0.5]
+    anchors_bbox_map[anc_i] = box_j
+    col_discard = paddle.full((num_anchors,), -1)
+    row_discard = paddle.full((num_gt_boxes,), -1)
+    for _ in range(num_gt_boxes):
+        max_idx = paddle.argmax(jaccard)
+        box_idx = paddle.cast((max_idx % num_gt_boxes), dtype='int64')
+        anc_idx = paddle.cast((max_idx / num_gt_boxes), dtype='int64')
+        anchors_bbox_map[anc_idx] = box_idx
+        jaccard[:, box_idx] = col_discard
+        jaccard[anc_idx, :] = row_discard
+    return anchors_bbox_map
+```
+
+#### 标记类别和偏移量
+
+现在我们可以为每个锚框标记类别和偏移量了。
+假设一个锚框$A$被分配了一个真实边界框$B$。
+一方面，锚框$A$的类别将被标记为与$B$相同。
+另一方面，锚框$A$的偏移量将根据$B$和$A$中心坐标的相对位置以及这两个框的相对大小进行标记。
+鉴于数据集内不同的框的位置和大小不同，我们可以对那些相对位置和大小应用变换，使其获得分布更均匀且易于拟合的偏移量。
+这里介绍一种常见的变换。
+[**给定框$A$和$B$，中心坐标分别为$(x_a, y_a)$和$(x_b, y_b)$，宽度分别为$w_a$和$w_b$，高度分别为$h_a$和$h_b$，可以将$A$的偏移量标记为：
+
+$$\left( \frac{ \frac{x_b - x_a}{w_a} - \mu_x }{\sigma_x},
+\frac{ \frac{y_b - y_a}{h_a} - \mu_y }{\sigma_y},
+\frac{ \log \frac{w_b}{w_a} - \mu_w }{\sigma_w},
+\frac{ \log \frac{h_b}{h_a} - \mu_h }{\sigma_h}\right),$$
+**]
+其中常量的默认值为 $\mu_x = \mu_y = \mu_w = \mu_h = 0, \sigma_x=\sigma_y=0.1$ ， $\sigma_w=\sigma_h=0.2$。
+这种转换在下面的 `offset_boxes` 函数中实现。
+
+```python
+#@tab all
+#@save
+def offset_boxes(anchors, assigned_bb, eps=1e-6):
+    """对锚框偏移量的转换"""
+    c_anc = d2l.box_corner_to_center(anchors)
+    c_assigned_bb = d2l.box_corner_to_center(assigned_bb)
+    offset_xy = 10 * (c_assigned_bb[:, :2] - c_anc[:, :2]) / c_anc[:, 2:]
+    offset_wh = 5 * d2l.log(eps + c_assigned_bb[:, 2:] / c_anc[:, 2:])
+    offset = d2l.concat([offset_xy, offset_wh], axis=1)
+    return offset
+```
+
+如果一个锚框没有被分配真实边界框，我们只需将锚框的类别标记为*背景*（background）。
+背景类别的锚框通常被称为*负类*锚框，其余的被称为*正类*锚框。
+我们使用真实边界框（`labels`参数）实现以下`multibox_target`函数，来[**标记锚框的类别和偏移量**]（`anchors`参数）。
+此函数将背景类别的索引设置为零，然后将新类别的整数索引递增一。
+
+```python
+#@save
+def multibox_target(anchors, labels):
+    """使用真实边界框标记锚框"""
+    batch_size, anchors = labels.shape[0], anchors.squeeze(0)
+    batch_offset, batch_mask, batch_class_labels = [], [], []
+    device, num_anchors = anchors.ctx, anchors.shape[0]
+    for i in range(batch_size):
+        label = labels[i, :, :]
+        anchors_bbox_map = assign_anchor_to_bbox(
+            label[:, 1:], anchors, device)
+        bbox_mask = np.tile((np.expand_dims((anchors_bbox_map >= 0),
+                                            axis=-1)), (1, 4)).astype('int32')
+        # 将类标签和分配的边界框坐标初始化为零
+        class_labels = d2l.zeros(num_anchors, dtype=np.int32, ctx=device)
+        assigned_bb = d2l.zeros((num_anchors, 4), dtype=np.float32,
+                                ctx=device)
+        # 使用真实边界框来标记锚框的类别。
+        # 如果一个锚框没有被分配，标记其为背景（值为零）
+        indices_true = np.nonzero(anchors_bbox_map >= 0)[0]
+        bb_idx = anchors_bbox_map[indices_true]
+        class_labels[indices_true] = label[bb_idx, 0].astype('int32') + 1
+        assigned_bb[indices_true] = label[bb_idx, 1:]
+        # 偏移量转换
+        offset = offset_boxes(anchors, assigned_bb) * bbox_mask
+        batch_offset.append(offset.reshape(-1))
+        batch_mask.append(bbox_mask.reshape(-1))
+        batch_class_labels.append(class_labels)
+    bbox_offset = d2l.stack(batch_offset)
+    bbox_mask = d2l.stack(batch_mask)
+    class_labels = d2l.stack(batch_class_labels)
+    return (bbox_offset, bbox_mask, class_labels)
+```
+
+```python
+#@tab pytorch
+#@save
+def multibox_target(anchors, labels):
+    """使用真实边界框标记锚框"""
+    batch_size, anchors = labels.shape[0], anchors.squeeze(0)
+    batch_offset, batch_mask, batch_class_labels = [], [], []
+    device, num_anchors = anchors.device, anchors.shape[0]
+    for i in range(batch_size):
+        label = labels[i, :, :]
+        anchors_bbox_map = assign_anchor_to_bbox(
+            label[:, 1:], anchors, device)
+        bbox_mask = ((anchors_bbox_map >= 0).float().unsqueeze(-1)).repeat(
+            1, 4)
+        # 将类标签和分配的边界框坐标初始化为零
+        class_labels = torch.zeros(num_anchors, dtype=torch.long,
+                                   device=device)
+        assigned_bb = torch.zeros((num_anchors, 4), dtype=torch.float32,
+                                  device=device)
+        # 使用真实边界框来标记锚框的类别。
+        # 如果一个锚框没有被分配，标记其为背景（值为零）
+        indices_true = torch.nonzero(anchors_bbox_map >= 0)
+        bb_idx = anchors_bbox_map[indices_true]
+        class_labels[indices_true] = label[bb_idx, 0].long() + 1
+        assigned_bb[indices_true] = label[bb_idx, 1:]
+        # 偏移量转换
+        offset = offset_boxes(anchors, assigned_bb) * bbox_mask
+        batch_offset.append(offset.reshape(-1))
+        batch_mask.append(bbox_mask.reshape(-1))
+        batch_class_labels.append(class_labels)
+    bbox_offset = torch.stack(batch_offset)
+    bbox_mask = torch.stack(batch_mask)
+    class_labels = torch.stack(batch_class_labels)
+    return (bbox_offset, bbox_mask, class_labels)
+```
+
+```python
+#@tab paddle
+#@save
+def multibox_target(anchors, labels):
+    """使用真实边界框标记锚框"""
+    batch_size, anchors = labels.shape[0], anchors.squeeze(0)
+    batch_offset, batch_mask, batch_class_labels = [], [], []
+    place, num_anchors = anchors.place, anchors.shape[0]
+    for i in range(batch_size):
+        label = labels[i, :, :]
+        anchors_bbox_map = assign_anchor_to_bbox(
+            label[:, 1:], anchors, place)
+        bbox_mask = paddle.tile(paddle.to_tensor((anchors_bbox_map >= 0), dtype='float32').unsqueeze(-1), (1, 4))
+        # 将类标签和分配的边界框坐标初始化为零
+        class_labels = paddle.zeros(paddle.to_tensor(num_anchors), dtype=paddle.int64)
+        assigned_bb = paddle.zeros(paddle.to_tensor((num_anchors, 4)), dtype=paddle.float32)
+        # 使用真实边界框来标记锚框的类别。
+        # 如果一个锚框没有被分配，我们标记其为背景（值为零）
+        indices_true = paddle.nonzero(anchors_bbox_map >= 0).numpy()
+        bb_idx = anchors_bbox_map[indices_true].numpy()
+        class_labels[indices_true] = label.numpy()[bb_idx, 0][:] + 1
+        assigned_bb[indices_true] = label.numpy()[bb_idx, 1:]
+        class_labels = paddle.to_tensor(class_labels)
+        assigned_bb = paddle.to_tensor(assigned_bb)
+        # 偏移量转换
+        offset = offset_boxes(anchors, assigned_bb) * bbox_mask
+        batch_offset.append(offset.reshape([-1]))
+        batch_mask.append(bbox_mask.reshape([-1]))
+        batch_class_labels.append(class_labels)
+    bbox_offset = paddle.stack(batch_offset)
+    bbox_mask = paddle.stack(batch_mask)
+    class_labels = paddle.stack(batch_class_labels)
+    return (bbox_offset, bbox_mask, class_labels)
+```
+
+#### 一个例子
+
+下面通过一个具体的例子来说明锚框标签。
+我们已经为加载图像中的狗和猫定义了真实边界框，其中第一个元素是类别（0代表狗，1代表猫），其余四个元素是左上角和右下角的$(x, y)$轴坐标（范围介于0和1之间）。
+我们还构建了五个锚框，用左上角和右下角的坐标进行标记：$A_0, \ldots, A_4$（索引从0开始）。
+然后我们[**在图像中绘制这些真实边界框和锚框**]。
+
+```python
+#@tab all
+ground_truth = d2l.tensor([[0, 0.1, 0.08, 0.52, 0.92],
+                         [1, 0.55, 0.2, 0.9, 0.88]])
+anchors = d2l.tensor([[0, 0.1, 0.2, 0.3], [0.15, 0.2, 0.4, 0.4],
+                    [0.63, 0.05, 0.88, 0.98], [0.66, 0.45, 0.8, 0.8],
+                    [0.57, 0.3, 0.92, 0.9]])
+
+fig = d2l.plt.imshow(img)
+show_bboxes(fig.axes, ground_truth[:, 1:] * bbox_scale, ['dog', 'cat'], 'k')
+show_bboxes(fig.axes, anchors * bbox_scale, ['0', '1', '2', '3', '4']);
+```
+
+使用上面定义的`multibox_target`函数，我们可以[**根据狗和猫的真实边界框，标注这些锚框的分类和偏移量**]。
+在这个例子中，背景、狗和猫的类索引分别为0、1和2。
+下面我们为锚框和真实边界框样本添加一个维度。
+
+```python
+labels = multibox_target(np.expand_dims(anchors, axis=0),
+                         np.expand_dims(ground_truth, axis=0))
+```
+
+```python
+#@tab pytorch
+labels = multibox_target(anchors.unsqueeze(dim=0),
+                         ground_truth.unsqueeze(dim=0))
+```
+
+```python
+#@tab paddle
+labels = multibox_target(anchors.unsqueeze(axis=0),
+                         ground_truth.unsqueeze(axis=0))
+```
+
+返回的结果中有三个元素，都是张量格式。第三个元素包含标记的输入锚框的类别。
+
+让我们根据图像中的锚框和真实边界框的位置来分析下面返回的类别标签。
+首先，在所有的锚框和真实边界框配对中，锚框$A_4$与猫的真实边界框的IoU是最大的。
+因此，$A_4$的类别被标记为猫。
+去除包含$A_4$或猫的真实边界框的配对，在剩下的配对中，锚框$A_1$和狗的真实边界框有最大的IoU。
+因此，$A_1$的类别被标记为狗。
+接下来，我们需要遍历剩下的三个未标记的锚框：$A_0$、$A_2$和$A_3$。
+对于$A_0$，与其拥有最大IoU的真实边界框的类别是狗，但IoU低于预定义的阈值（0.5），因此该类别被标记为背景；
+对于$A_2$，与其拥有最大IoU的真实边界框的类别是猫，IoU超过阈值，所以类别被标记为猫；
+对于$A_3$，与其拥有最大IoU的真实边界框的类别是猫，但值低于阈值，因此该类别被标记为背景。
+
+```python
+#@tab all
+labels[2]
+```
+
+返回的第二个元素是掩码（mask）变量，形状为（批量大小，锚框数的四倍）。
+掩码变量中的元素与每个锚框的4个偏移量一一对应。
+由于我们不关心对背景的检测，负类的偏移量不应影响目标函数。
+通过元素乘法，掩码变量中的零将在计算目标函数之前过滤掉负类偏移量。
+
+```python
+#@tab all
+labels[1]
+```
+
+返回的第一个元素包含了为每个锚框标记的四个偏移值。
+请注意，负类锚框的偏移量被标记为零。
+
+```python
+#@tab all
+labels[0]
+```
+
+### 使用非极大值抑制预测边界框
+
+在预测时，我们先为图像生成多个锚框，再为这些锚框一一预测类别和偏移量。
+一个*预测好的边界框*则根据其中某个带有预测偏移量的锚框而生成。
+下面我们实现了`offset_inverse`函数，该函数将锚框和偏移量预测作为输入，并[**应用逆偏移变换来返回预测的边界框坐标**]。
+
+```python
+#@tab all
+#@save
+def offset_inverse(anchors, offset_preds):
+    """根据带有预测偏移量的锚框来预测边界框"""
+    anc = d2l.box_corner_to_center(anchors)
+    pred_bbox_xy = (offset_preds[:, :2] * anc[:, 2:] / 10) + anc[:, :2]
+    pred_bbox_wh = d2l.exp(offset_preds[:, 2:] / 5) * anc[:, 2:]
+    pred_bbox = d2l.concat((pred_bbox_xy, pred_bbox_wh), axis=1)
+    predicted_bbox = d2l.box_center_to_corner(pred_bbox)
+    return predicted_bbox
+```
+
+当有许多锚框时，可能会输出许多相似的具有明显重叠的预测边界框，都围绕着同一目标。
+为了简化输出，我们可以使用*非极大值抑制*（non-maximum suppression，NMS）合并属于同一目标的类似的预测边界框。
+
+以下是非极大值抑制的工作原理。
+对于一个预测边界框$B$，目标检测模型会计算每个类别的预测概率。
+假设最大的预测概率为$p$，则该概率所对应的类别$B$即为预测的类别。
+具体来说，我们将$p$称为预测边界框$B$的*置信度*（confidence）。
+在同一张图像中，所有预测的非背景边界框都按置信度降序排序，以生成列表$L$。然后我们通过以下步骤操作排序列表$L$。
+
+1. 从$L$中选取置信度最高的预测边界框$B_1$作为基准，然后将所有与$B_1$的IoU超过预定阈值$\epsilon$的非基准预测边界框从$L$中移除。这时，$L$保留了置信度最高的预测边界框，去除了与其太过相似的其他预测边界框。简而言之，那些具有*非极大值*置信度的边界框被*抑制*了。
+1. 从$L$中选取置信度第二高的预测边界框$B_2$作为又一个基准，然后将所有与$B_2$的IoU大于$\epsilon$的非基准预测边界框从$L$中移除。
+1. 重复上述过程，直到$L$中的所有预测边界框都曾被用作基准。此时，$L$中任意一对预测边界框的IoU都小于阈值$\epsilon$；因此，没有一对边界框过于相似。
+1. 输出列表$L$中的所有预测边界框。
+
+[**以下`nms`函数按降序对置信度进行排序并返回其索引**]。
+
+```python
+#@save
+def nms(boxes, scores, iou_threshold):
+    """对预测边界框的置信度进行排序"""
+    B = scores.argsort()[::-1]
+    keep = []  # 保留预测边界框的指标
+    while B.size > 0:
+        i = B[0]
+        keep.append(i)
+        if B.size == 1: break
+        iou = box_iou(boxes[i, :].reshape(-1, 4),
+                      boxes[B[1:], :].reshape(-1, 4)).reshape(-1)
+        inds = np.nonzero(iou <= iou_threshold)[0]
+        B = B[inds + 1]
+    return np.array(keep, dtype=np.int32, ctx=boxes.ctx)
+```
+
+```python
+#@tab pytorch
+#@save
+def nms(boxes, scores, iou_threshold):
+    """对预测边界框的置信度进行排序"""
+    B = torch.argsort(scores, dim=-1, descending=True)
+    keep = []  # 保留预测边界框的指标
+    while B.numel() > 0:
+        i = B[0]
+        keep.append(i)
+        if B.numel() == 1: break
+        iou = box_iou(boxes[i, :].reshape(-1, 4),
+                      boxes[B[1:], :].reshape(-1, 4)).reshape(-1)
+        inds = torch.nonzero(iou <= iou_threshold).reshape(-1)
+        B = B[inds + 1]
+    return d2l.tensor(keep, device=boxes.device)
+```
+
+```python
+#@tab paddle
+#@save
+def nms(boxes, scores, iou_threshold):
+    """对预测边界框的置信度进行排序"""
+    B = paddle.argsort(scores, axis=-1, descending=True)
+    keep = []  # 保留预测边界框的指标
+    while B.numel().item() > 0:
+        i = B[0]
+        keep.append(i.item())
+        if B.numel().item() == 1: break
+        iou = box_iou(boxes[i.numpy(), :].reshape([-1, 4]),
+                      paddle.to_tensor(boxes.numpy()[B[1:].numpy(), :]).reshape([-1, 4])).reshape([-1])
+        inds = paddle.nonzero(iou <= iou_threshold).numpy().reshape([-1])
+        B = paddle.to_tensor(B.numpy()[inds + 1])
+    return paddle.to_tensor(keep, place=boxes.place, dtype='int64')
+```
+
+我们定义以下`multibox_detection`函数来[**将非极大值抑制应用于预测边界框**]。
+这里的实现有点复杂，请不要担心。我们将在实现之后，马上用一个具体的例子来展示它是如何工作的。
+
+```python
+#@save
+def multibox_detection(cls_probs, offset_preds, anchors, nms_threshold=0.5,
+                       pos_threshold=0.009999999):
+    """使用非极大值抑制来预测边界框"""
+    device, batch_size = cls_probs.ctx, cls_probs.shape[0]
+    anchors = np.squeeze(anchors, axis=0)
+    num_classes, num_anchors = cls_probs.shape[1], cls_probs.shape[2]
+    out = []
+    for i in range(batch_size):
+        cls_prob, offset_pred = cls_probs[i], offset_preds[i].reshape(-1, 4)
+        conf, class_id = np.max(cls_prob[1:], 0), np.argmax(cls_prob[1:], 0)
+        predicted_bb = offset_inverse(anchors, offset_pred)
+        keep = nms(predicted_bb, conf, nms_threshold)
+
+        # 找到所有的non_keep索引，并将类设置为背景
+        all_idx = np.arange(num_anchors, dtype=np.int32, ctx=device)
+        combined = d2l.concat((keep, all_idx))
+        unique, counts = np.unique(combined, return_counts=True)
+        non_keep = unique[counts == 1]
+        all_id_sorted = d2l.concat((keep, non_keep))
+        class_id[non_keep] = -1
+        class_id = class_id[all_id_sorted].astype('float32')
+        conf, predicted_bb = conf[all_id_sorted], predicted_bb[all_id_sorted]
+        # pos_threshold是一个用于非背景预测的阈值
+        below_min_idx = (conf < pos_threshold)
+        class_id[below_min_idx] = -1
+        conf[below_min_idx] = 1 - conf[below_min_idx]
+        pred_info = d2l.concat((np.expand_dims(class_id, axis=1),
+                                np.expand_dims(conf, axis=1),
+                                predicted_bb), axis=1)
+        out.append(pred_info)
+    return d2l.stack(out)
+```
+
+```python
+#@tab pytorch
+#@save
+def multibox_detection(cls_probs, offset_preds, anchors, nms_threshold=0.5,
+                       pos_threshold=0.009999999):
+    """使用非极大值抑制来预测边界框"""
+    device, batch_size = cls_probs.device, cls_probs.shape[0]
+    anchors = anchors.squeeze(0)
+    num_classes, num_anchors = cls_probs.shape[1], cls_probs.shape[2]
+    out = []
+    for i in range(batch_size):
+        cls_prob, offset_pred = cls_probs[i], offset_preds[i].reshape(-1, 4)
+        conf, class_id = torch.max(cls_prob[1:], 0)
+        predicted_bb = offset_inverse(anchors, offset_pred)
+        keep = nms(predicted_bb, conf, nms_threshold)
+
+        # 找到所有的non_keep索引，并将类设置为背景
+        all_idx = torch.arange(num_anchors, dtype=torch.long, device=device)
+        combined = torch.cat((keep, all_idx))
+        uniques, counts = combined.unique(return_counts=True)
+        non_keep = uniques[counts == 1]
+        all_id_sorted = torch.cat((keep, non_keep))
+        class_id[non_keep] = -1
+        class_id = class_id[all_id_sorted]
+        conf, predicted_bb = conf[all_id_sorted], predicted_bb[all_id_sorted]
+        # pos_threshold是一个用于非背景预测的阈值
+        below_min_idx = (conf < pos_threshold)
+        class_id[below_min_idx] = -1
+        conf[below_min_idx] = 1 - conf[below_min_idx]
+        pred_info = torch.cat((class_id.unsqueeze(1),
+                               conf.unsqueeze(1),
+                               predicted_bb), dim=1)
+        out.append(pred_info)
+    return d2l.stack(out)
+```
+
+```python
+#@tab paddle
+#@save
+def multibox_detection(cls_probs, offset_preds, anchors, nms_threshold=0.5,
+                       pos_threshold=0.009999999):
+    """使用非极大值抑制来预测边界框"""
+    batch_size = cls_probs.shape[0]
+    anchors = anchors.squeeze(0)
+    num_classes, num_anchors = cls_probs.shape[1], cls_probs.shape[2]
+    out = []
+    for i in range(batch_size):
+        cls_prob, offset_pred = cls_probs[i], offset_preds[i].reshape([-1, 4])
+        conf = paddle.max(cls_prob[1:], 0)
+        class_id = paddle.argmax(cls_prob[1:], 0)
+        predicted_bb = offset_inverse(anchors, offset_pred)
+        keep = nms(predicted_bb, conf, nms_threshold)
+
+        # 找到所有的non_keep索引，并将类设置为背景
+        all_idx = paddle.arange(num_anchors, dtype='int64')
+        combined = paddle.concat((keep, all_idx))
+        uniques, counts = combined.unique(return_counts=True)
+        non_keep = uniques[counts == 1]
+        all_id_sorted = paddle.concat([keep, non_keep])
+        class_id[non_keep.numpy()] = -1
+        class_id = class_id[all_id_sorted]
+        conf, predicted_bb = conf[all_id_sorted], predicted_bb[all_id_sorted]
+        # pos_threshold是一个用于非背景预测的阈值
+        below_min_idx = (conf < pos_threshold)
+        class_id[below_min_idx.numpy()] = -1
+        conf[below_min_idx.numpy()] = 1 - conf[below_min_idx.numpy()]
+        pred_info = paddle.concat((paddle.to_tensor(class_id, dtype='float32').unsqueeze(1),
+                               paddle.to_tensor(conf, dtype='float32').unsqueeze(1),
+                               predicted_bb), axis=1)
+        out.append(pred_info)
+    return paddle.stack(out)
+```
+
+现在让我们[**将上述算法应用到一个带有四个锚框的具体示例中**]。
+为简单起见，我们假设预测的偏移量都是零，这意味着预测的边界框即是锚框。
+对于背景、狗和猫其中的每个类，我们还定义了它的预测概率。
+
+```python
+#@tab mxnet, pytorch
+anchors = d2l.tensor([[0.1, 0.08, 0.52, 0.92], [0.08, 0.2, 0.56, 0.95],
+                      [0.15, 0.3, 0.62, 0.91], [0.55, 0.2, 0.9, 0.88]])
+offset_preds = d2l.tensor([0] * d2l.size(anchors))
+cls_probs = d2l.tensor([[0] * 4,  # 背景的预测概率
+                      [0.9, 0.8, 0.7, 0.1],  # 狗的预测概率
+                      [0.1, 0.2, 0.3, 0.9]])  # 猫的预测概率
+```
+
+```python
+#@tab paddle
+anchors = d2l.tensor([[0.1, 0.08, 0.52, 0.92], [0.08, 0.2, 0.56, 0.95],
+                      [0.15, 0.3, 0.62, 0.91], [0.55, 0.2, 0.9, 0.88]])
+offset_preds = d2l.tensor([0] * anchors.numel().item())
+cls_probs = d2l.tensor([[0] * 4,  # 背景的预测概率
+                      [0.9, 0.8, 0.7, 0.1],  # 狗的预测概率
+                      [0.1, 0.2, 0.3, 0.9]])  # 猫的预测概率
+```
+
+我们可以[**在图像上绘制这些预测边界框和置信度**]。
+
+```python
+#@tab all
+fig = d2l.plt.imshow(img)
+show_bboxes(fig.axes, anchors * bbox_scale,
+            ['dog=0.9', 'dog=0.8', 'dog=0.7', 'cat=0.9'])
+```
+
+现在我们可以调用`multibox_detection`函数来执行非极大值抑制，其中阈值设置为0.5。
+请注意，我们在示例的张量输入中添加了维度。
+
+我们可以看到[**返回结果的形状是（批量大小，锚框的数量，6）**]。
+最内层维度中的六个元素提供了同一预测边界框的输出信息。
+第一个元素是预测的类索引，从0开始（0代表狗，1代表猫），值-1表示背景或在非极大值抑制中被移除了。
+第二个元素是预测的边界框的置信度。
+其余四个元素分别是预测边界框左上角和右下角的$(x, y)$轴坐标（范围介于0和1之间）。
+
+```python
+output = multibox_detection(np.expand_dims(cls_probs, axis=0),
+                            np.expand_dims(offset_preds, axis=0),
+                            np.expand_dims(anchors, axis=0),
+                            nms_threshold=0.5)
+output
+```
+
+```python
+#@tab pytorch
+output = multibox_detection(cls_probs.unsqueeze(dim=0),
+                            offset_preds.unsqueeze(dim=0),
+                            anchors.unsqueeze(dim=0),
+                            nms_threshold=0.5)
+output
+```
+
+```python
+#@tab paddle
+output = multibox_detection(cls_probs.unsqueeze(axis=0),
+                            offset_preds.unsqueeze(axis=0),
+                            anchors.unsqueeze(axis=0),
+                            nms_threshold=0.5)
+output
+```
+
+删除-1类别（背景）的预测边界框后，我们可以[**输出由非极大值抑制保存的最终预测边界框**]。
+
+```python
+#@tab all
+fig = d2l.plt.imshow(img)
+for i in d2l.numpy(output[0]):
+    if i[0] == -1:
+        continue
+    label = ('dog=', 'cat=')[int(i[0])] + str(i[1])
+    show_bboxes(fig.axes, [d2l.tensor(i[2:]) * bbox_scale], label)
+```
+
+实践中，在执行非极大值抑制前，我们甚至可以将置信度较低的预测边界框移除，从而减少此算法中的计算量。
+我们也可以对非极大值抑制的输出结果进行后处理。例如，只保留置信度更高的结果作为最终输出。
+
+### 小结
+
+* 我们以图像的每个像素为中心生成不同形状的锚框。
+* 交并比（IoU）也被称为杰卡德系数，用于衡量两个边界框的相似性。它是相交面积与相并面积的比率。
+* 在训练集中，我们需要给每个锚框两种类型的标签。一个是与锚框中目标检测的类别，另一个是锚框真实相对于边界框的偏移量。
+* 预测期间可以使用非极大值抑制（NMS）来移除类似的预测边界框，从而简化输出。
+
+### 练习
+
+1. 在`multibox_prior`函数中更改`sizes`和`ratios`的值。生成的锚框有什么变化？
+1. 构建并可视化两个IoU为0.5的边界框。它们是怎样重叠的？
+1. 在 相关章节和 相关章节中修改变量`anchors`，结果如何变化？
+1. 非极大值抑制是一种贪心算法，它通过*移除*来抑制预测的边界框。是否存在一种可能，被移除的一些框实际上是有用的？如何修改这个算法来柔和地抑制？可以参考Soft-NMS Bodla 等（2017）。
+1. 如果非手动，非最大限度的抑制可以被学习吗？
+
+**〔mxnet〕**
+[Discussions](https://discuss.d2l.ai/t/2945)
+
+**〔pytorch〕**
+[Discussions](https://discuss.d2l.ai/t/2946)
+
+**〔paddle〕**
+[Discussions](https://discuss.d2l.ai/t/11804)
+
+<!-- course-full-migration:d2l:multiscale-object-detection -->
+## 多尺度目标检测
+
+在 相关章节中，我们以输入图像的每个像素为中心，生成了多个锚框。
+基本而言，这些锚框代表了图像不同区域的样本。
+然而，如果为每个像素都生成的锚框，我们最终可能会得到太多需要计算的锚框。
+想象一个$561 \times 728$的输入图像，如果以每个像素为中心生成五个形状不同的锚框，就需要在图像上标记和预测超过200万个锚框（$561 \times 728 \times 5$）。
+
+### 多尺度锚框
+
+减少图像上的锚框数量并不困难。
+比如，我们可以在输入图像中均匀采样一小部分像素，并以它们为中心生成锚框。
+此外，在不同尺度下，我们可以生成不同数量和不同大小的锚框。
+直观地说，比起较大的目标，较小的目标在图像上出现的可能性更多样。
+例如，$1 \times 1$、$1 \times 2$和$2 \times 2$的目标可以分别以4、2和1种可能的方式出现在$2 \times 2$图像上。
+因此，当使用较小的锚框检测较小的物体时，我们可以采样更多的区域，而对于较大的物体，我们可以采样较少的区域。
+
+为了演示如何在多个尺度下生成锚框，让我们先读取一张图像。
+它的高度和宽度分别为561和728像素。
+
+```python
+%matplotlib inline
+from d2l import mxnet as d2l
+from mxnet import image, np, npx
+
+npx.set_np()
+
+img = image.imread('../img/catdog.jpg')
+h, w = img.shape[:2]
+h, w
+```
+
+```python
+#@tab pytorch
+%matplotlib inline
+from d2l import torch as d2l
+import torch
+
+img = d2l.plt.imread('../img/catdog.jpg')
+h, w = img.shape[:2]
+h, w
+```
+
+```python
+#@tab paddle
+%matplotlib inline
+from d2l import paddle as d2l
+import warnings
+warnings.filterwarnings("ignore")
+import paddle
+
+img = d2l.plt.imread('../img/catdog.jpg')
+h, w = img.shape[:2]
+h, w
+```
+
+回想一下，在 相关章节中，我们将卷积图层的二维数组输出称为特征图。
+通过定义特征图的形状，我们可以确定任何图像上均匀采样锚框的中心。
+
+`display_anchors`函数定义如下。
+我们[**在特征图（`fmap`）上生成锚框（`anchors`），每个单位（像素）作为锚框的中心**]。
+由于锚框中的$(x, y)$轴坐标值（`anchors`）已经被除以特征图（`fmap`）的宽度和高度，因此这些值介于0和1之间，表示特征图中锚框的相对位置。
+
+由于锚框（`anchors`）的中心分布于特征图（`fmap`）上的所有单位，因此这些中心必须根据其相对空间位置在任何输入图像上*均匀*分布。
+更具体地说，给定特征图的宽度和高度`fmap_w`和`fmap_h`，以下函数将*均匀地*对任何输入图像中`fmap_h`行和`fmap_w`列中的像素进行采样。
+以这些均匀采样的像素为中心，将会生成大小为`s`（假设列表`s`的长度为1）且宽高比（`ratios`）不同的锚框。
+
+```python
+def display_anchors(fmap_w, fmap_h, s):
+    d2l.set_figsize()
+    # 前两个维度上的值不影响输出
+    fmap = np.zeros((1, 10, fmap_h, fmap_w))
+    anchors = npx.multibox_prior(fmap, sizes=s, ratios=[1, 2, 0.5])
+    bbox_scale = np.array((w, h, w, h))
+    d2l.show_bboxes(d2l.plt.imshow(img.asnumpy()).axes,
+                    anchors[0] * bbox_scale)
+```
+
+```python
+#@tab pytorch
+def display_anchors(fmap_w, fmap_h, s):
+    d2l.set_figsize()
+    # 前两个维度上的值不影响输出
+    fmap = d2l.zeros((1, 10, fmap_h, fmap_w))
+    anchors = d2l.multibox_prior(fmap, sizes=s, ratios=[1, 2, 0.5])
+    bbox_scale = d2l.tensor((w, h, w, h))
+    d2l.show_bboxes(d2l.plt.imshow(img).axes,
+                    anchors[0] * bbox_scale)
+```
+
+```python
+#@tab paddle
+def display_anchors(fmap_w, fmap_h, s):
+    d2l.set_figsize()
+    # 前两个维度上的值不影响输出
+    fmap = paddle.zeros(shape=[1, 10, fmap_h, fmap_w])
+    anchors = d2l.multibox_prior(fmap, sizes=s, ratios=[1, 2, 0.5])
+    bbox_scale = paddle.to_tensor((w, h, w, h))
+    d2l.show_bboxes(d2l.plt.imshow(img).axes,
+                    anchors[0] * bbox_scale)
+```
+
+首先，让我们考虑[**探测小目标**]。
+为了在显示时更容易分辨，在这里具有不同中心的锚框不会重叠：
+锚框的尺度设置为0.15，特征图的高度和宽度设置为4。
+我们可以看到，图像上4行和4列的锚框的中心是均匀分布的。
+
+```python
+#@tab all
+display_anchors(fmap_w=4, fmap_h=4, s=[0.15])
+```
+
+然后，我们[**将特征图的高度和宽度减小一半，然后使用较大的锚框来检测较大的目标**]。
+当尺度设置为0.4时，一些锚框将彼此重叠。
+
+```python
+#@tab all
+display_anchors(fmap_w=2, fmap_h=2, s=[0.4])
+```
+
+最后，我们进一步[**将特征图的高度和宽度减小一半，然后将锚框的尺度增加到0.8**]。
+此时，锚框的中心即是图像的中心。
+
+```python
+#@tab all
+display_anchors(fmap_w=1, fmap_h=1, s=[0.8])
+```
+
+### 多尺度检测
+
+既然我们已经生成了多尺度的锚框，我们就将使用它们来检测不同尺度下各种大小的目标。
+下面，我们介绍一种基于CNN的多尺度目标检测方法，将在 相关章节中实现。
+
+在某种规模上，假设我们有$c$张形状为$h \times w$的特征图。
+使用 相关章节中的方法，我们生成了$hw$组锚框，其中每组都有$a$个中心相同的锚框。
+例如，在 相关章节实验的第一个尺度上，给定10个（通道数量）$4 \times 4$的特征图，我们生成了16组锚框，每组包含3个中心相同的锚框。
+接下来，每个锚框都根据真实值边界框来标记了类和偏移量。
+在当前尺度下，目标检测模型需要预测输入图像上$hw$组锚框类别和偏移量，其中不同组锚框具有不同的中心。
+
+假设此处的$c$张特征图是CNN基于输入图像的正向传播算法获得的中间输出。
+既然每张特征图上都有$hw$个不同的空间位置，那么相同空间位置可以看作含有$c$个单元。
+根据 相关章节中对感受野的定义，特征图在相同空间位置的$c$个单元在输入图像上的感受野相同：
+它们表征了同一感受野内的输入图像信息。
+因此，我们可以将特征图在同一空间位置的$c$个单元变换为使用此空间位置生成的$a$个锚框类别和偏移量。
+本质上，我们用输入图像在某个感受野区域内的信息，来预测输入图像上与该区域位置相近的锚框类别和偏移量。
+
+当不同层的特征图在输入图像上分别拥有不同大小的感受野时，它们可以用于检测不同大小的目标。
+例如，我们可以设计一个神经网络，其中靠近输出层的特征图单元具有更宽的感受野，这样它们就可以从输入图像中检测到较大的目标。
+
+简言之，我们可以利用深层神经网络在多个层次上对图像进行分层表示，从而实现多尺度目标检测。
+在 相关章节，我们将通过一个具体的例子来说明它是如何工作的。
+
+### 小结
+
+* 在多个尺度下，我们可以生成不同尺寸的锚框来检测不同尺寸的目标。
+* 通过定义特征图的形状，我们可以决定任何图像上均匀采样的锚框的中心。
+* 我们使用输入图像在某个感受野区域内的信息，来预测输入图像上与该区域位置相近的锚框类别和偏移量。
+* 我们可以通过深入学习，在多个层次上的图像分层表示进行多尺度目标检测。
+
+### 练习
+
+1. 根据我们在 相关章节中的讨论，深度神经网络学习图像特征级别抽象层次，随网络深度的增加而升级。在多尺度目标检测中，不同尺度的特征映射是否对应于不同的抽象层次？为什么？
+1. 在 相关章节中的实验里的第一个尺度（`fmap_w=4, fmap_h=4`）下，生成可能重叠的均匀分布的锚框。
+1. 给定形状为$1 \times c \times h \times w$的特征图变量，其中$c$、$h$和$w$分别是特征图的通道数、高度和宽度。怎样才能将这个变量转换为锚框类别和偏移量？输出的形状是什么？
+
+**〔mxnet〕**
+[Discussions](https://discuss.d2l.ai/t/2947)
+
+**〔pytorch〕**
+[Discussions](https://discuss.d2l.ai/t/2948)
+
+**〔paddle〕**
+[Discussions](https://discuss.d2l.ai/t/11805)
+
+<!-- course-full-migration:d2l:ssd -->
+## 单发多框检测（SSD）
+
+在 相关章节— 相关章节中，我们分别介绍了边界框、锚框、多尺度目标检测和用于目标检测的数据集。
+现在我们已经准备好使用这样的背景知识来设计一个目标检测模型：单发多框检测（SSD） Liu 等（2016）。
+该模型简单、快速且被广泛使用。尽管这只是其中一种目标检测模型，但本节中的一些设计原则和实现细节也适用于其他模型。
+
+### 模型
+
+ 下图描述了单发多框检测模型的设计。
+此模型主要由基础网络组成，其后是几个多尺度特征块。
+基本网络用于从输入图像中提取特征，因此它可以使用深度卷积神经网络。
+单发多框检测论文中选用了在分类层之前截断的VGG Liu 等（2016），现在也常用ResNet替代。
+我们可以设计基础网络，使它输出的高和宽较大。
+这样一来，基于该特征图生成的锚框数量较多，可以用来检测尺寸较小的目标。
+接下来的每个多尺度特征块将上一层提供的特征图的高和宽缩小（如减半），并使特征图中每个单元在输入图像上的感受野变得更广阔。
+
+回想一下在 相关章节中，通过深度神经网络分层表示图像的多尺度目标检测的设计。
+由于接近 下图顶部的多尺度特征图较小，但具有较大的感受野，它们适合检测较少但较大的物体。
+简而言之，通过多尺度特征块，单发多框检测生成不同大小的锚框，并通过预测边界框的类别和偏移量来检测大小不同的目标，因此这是一个多尺度目标检测模型。
+
+![单发多框检测模型主要由一个基础网络块和若干多尺度特征块串联而成。](/img/d2l/ssd.svg)
+
+在下面，我们将介绍 下图中不同块的实施细节。
+首先，我们将讨论如何实施类别和边界框预测。
+
+#### [**类别预测层**]
+
+设目标类别的数量为$q$。这样一来，锚框有$q+1$个类别，其中0类是背景。
+在某个尺度下，设特征图的高和宽分别为$h$和$w$。
+如果以其中每个单元为中心生成$a$个锚框，那么我们需要对$hwa$个锚框进行分类。
+如果使用全连接层作为输出，很容易导致模型参数过多。
+回忆 相关章节一节介绍的使用卷积层的通道来输出类别预测的方法，
+单发多框检测采用同样的方法来降低模型复杂度。
+
+具体来说，类别预测层使用一个保持输入高和宽的卷积层。
+这样一来，输出和输入在特征图宽和高上的空间坐标一一对应。
+考虑输出和输入同一空间坐标（$x$、$y$）：输出特征图上（$x$、$y$）坐标的通道里包含了以输入特征图（$x$、$y$）坐标为中心生成的所有锚框的类别预测。
+因此输出通道数为$a(q+1)$，其中索引为$i(q+1) + j$（$0 \leq j \leq q$）的通道代表了索引为$i$的锚框有关类别索引为$j$的预测。
+
+在下面，我们定义了这样一个类别预测层，通过参数`num_anchors`和`num_classes`分别指定了$a$和$q$。
+该图层使用填充为1的$3\times3$的卷积层。此卷积层的输入和输出的宽度和高度保持不变。
+
+```python
+%matplotlib inline
+from d2l import mxnet as d2l
+from mxnet import autograd, gluon, image, init, np, npx
+from mxnet.gluon import nn
+
+npx.set_np()
+
+def cls_predictor(num_anchors, num_classes):
+    return nn.Conv2D(num_anchors * (num_classes + 1), kernel_size=3,
+                     padding=1)
+```
+
+```python
+#@tab pytorch
+%matplotlib inline
+from d2l import torch as d2l
+import torch
+import torchvision
+from torch import nn
+from torch.nn import functional as F
+
+def cls_predictor(num_inputs, num_anchors, num_classes):
+    return nn.Conv2d(num_inputs, num_anchors * (num_classes + 1),
+                     kernel_size=3, padding=1)
+```
+
+```python
+#@tab paddle
+%matplotlib inline
+from d2l import paddle as d2l
+import warnings
+warnings.filterwarnings("ignore")
+import paddle
+from paddle import nn
+from paddle.nn import functional as F
+import paddle.vision as paddlevision
+
+def cls_predictor(num_inputs, num_anchors, num_classes):
+    return nn.Conv2D(num_inputs, num_anchors * (num_classes + 1),
+                     kernel_size=3, padding=1)
+```
+
+#### (**边界框预测层**)
+
+边界框预测层的设计与类别预测层的设计类似。
+唯一不同的是，这里需要为每个锚框预测4个偏移量，而不是$q+1$个类别。
+
+```python
+def bbox_predictor(num_anchors):
+    return nn.Conv2D(num_anchors * 4, kernel_size=3, padding=1)
+```
+
+```python
+#@tab pytorch
+def bbox_predictor(num_inputs, num_anchors):
+    return nn.Conv2d(num_inputs, num_anchors * 4, kernel_size=3, padding=1)
+```
+
+```python
+#@tab paddle
+def bbox_predictor(num_inputs, num_anchors):
+    return nn.Conv2D(num_inputs, num_anchors * 4, kernel_size=3, padding=1)
+```
+
+#### [**连结多尺度的预测**]
+
+正如我们所提到的，单发多框检测使用多尺度特征图来生成锚框并预测其类别和偏移量。
+在不同的尺度下，特征图的形状或以同一单元为中心的锚框的数量可能会有所不同。
+因此，不同尺度下预测输出的形状可能会有所不同。
+
+在以下示例中，我们为同一个小批量构建两个不同比例（`Y1`和`Y2`）的特征图，其中`Y2`的高度和宽度是`Y1`的一半。
+以类别预测为例，假设`Y1`和`Y2`的每个单元分别生成了$5$个和$3$个锚框。
+进一步假设目标类别的数量为$10$，对于特征图`Y1`和`Y2`，类别预测输出中的通道数分别为$5\times(10+1)=55$和$3\times(10+1)=33$，其中任一输出的形状是（批量大小，通道数，高度，宽度）。
+
+```python
+def forward(x, block):
+    block.initialize()
+    return block(x)
+
+Y1 = forward(np.zeros((2, 8, 20, 20)), cls_predictor(5, 10))
+Y2 = forward(np.zeros((2, 16, 10, 10)), cls_predictor(3, 10))
+Y1.shape, Y2.shape
+```
+
+```python
+#@tab pytorch
+def forward(x, block):
+    return block(x)
+
+Y1 = forward(torch.zeros((2, 8, 20, 20)), cls_predictor(8, 5, 10))
+Y2 = forward(torch.zeros((2, 16, 10, 10)), cls_predictor(16, 3, 10))
+Y1.shape, Y2.shape
+```
+
+```python
+#@tab paddle
+def forward(x, block):
+    return block(x)
+
+Y1 = forward(paddle.zeros((2, 8, 20, 20)), cls_predictor(8, 5, 10))
+Y2 = forward(paddle.zeros((2, 16, 10, 10)), cls_predictor(16, 3, 10))
+Y1.shape, Y2.shape
+```
+
+正如我们所看到的，除了批量大小这一维度外，其他三个维度都具有不同的尺寸。
+为了将这两个预测输出链接起来以提高计算效率，我们将把这些张量转换为更一致的格式。
+
+通道维包含中心相同的锚框的预测结果。我们首先将通道维移到最后一维。
+因为不同尺度下批量大小仍保持不变，我们可以将预测结果转成二维的（批量大小，高$\times$宽$\times$通道数）的格式，以方便之后在维度$1$上的连结。
+
+```python
+def flatten_pred(pred):
+    return npx.batch_flatten(pred.transpose(0, 2, 3, 1))
+
+def concat_preds(preds):
+    return np.concatenate([flatten_pred(p) for p in preds], axis=1)
+```
+
+```python
+#@tab pytorch
+def flatten_pred(pred):
+    return torch.flatten(pred.permute(0, 2, 3, 1), start_dim=1)
+
+def concat_preds(preds):
+    return torch.cat([flatten_pred(p) for p in preds], dim=1)
+```
+
+```python
+#@tab paddle
+def flatten_pred(pred):
+    return paddle.flatten(pred.transpose([0, 2, 3, 1]), start_axis=1)
+
+def concat_preds(preds):
+    return paddle.concat([flatten_pred(p) for p in preds], axis=1)
+```
+
+这样一来，尽管`Y1`和`Y2`在通道数、高度和宽度方面具有不同的大小，我们仍然可以在同一个小批量的两个不同尺度上连接这两个预测输出。
+
+```python
+#@tab all
+concat_preds([Y1, Y2]).shape
+```
+
+#### [**高和宽减半块**]
+
+为了在多个尺度下检测目标，我们在下面定义了高和宽减半块`down_sample_blk`，该模块将输入特征图的高度和宽度减半。
+事实上，该块应用了在 相关章节中的VGG模块设计。
+更具体地说，每个高和宽减半块由两个填充为$1$的$3\times3$的卷积层、以及步幅为$2$的$2\times2$最大汇聚层组成。
+我们知道，填充为$1$的$3\times3$卷积层不改变特征图的形状。但是，其后的$2\times2$的最大汇聚层将输入特征图的高度和宽度减少了一半。
+对于此高和宽减半块的输入和输出特征图，因为$1\times 2+(3-1)+(3-1)=6$，所以输出中的每个单元在输入上都有一个$6\times6$的感受野。因此，高和宽减半块会扩大每个单元在其输出特征图中的感受野。
+
+```python
+def down_sample_blk(num_channels):
+    blk = nn.Sequential()
+    for _ in range(2):
+        blk.add(nn.Conv2D(num_channels, kernel_size=3, padding=1),
+                nn.BatchNorm(in_channels=num_channels),
+                nn.Activation('relu'))
+    blk.add(nn.MaxPool2D(2))
+    return blk
+```
+
+```python
+#@tab pytorch
+def down_sample_blk(in_channels, out_channels):
+    blk = []
+    for _ in range(2):
+        blk.append(nn.Conv2d(in_channels, out_channels,
+                             kernel_size=3, padding=1))
+        blk.append(nn.BatchNorm2d(out_channels))
+        blk.append(nn.ReLU())
+        in_channels = out_channels
+    blk.append(nn.MaxPool2d(2))
+    return nn.Sequential(*blk)
+```
+
+```python
+#@tab paddle
+def down_sample_blk(in_channels, out_channels):
+    blk = []
+    for _ in range(2):
+        blk.append(nn.Conv2D(in_channels, out_channels,
+                             kernel_size=3, padding=1))
+        blk.append(nn.BatchNorm2D(out_channels))
+        blk.append(nn.ReLU())
+        in_channels = out_channels
+    blk.append(nn.MaxPool2D(2))
+    return nn.Sequential(*blk)
+```
+
+在以下示例中，我们构建的高和宽减半块会更改输入通道的数量，并将输入特征图的高度和宽度减半。
+
+```python
+forward(np.zeros((2, 3, 20, 20)), down_sample_blk(10)).shape
+```
+
+```python
+#@tab pytorch
+forward(torch.zeros((2, 3, 20, 20)), down_sample_blk(3, 10)).shape
+```
+
+```python
+#@tab paddle
+forward(paddle.zeros((2, 3, 20, 20)), down_sample_blk(3, 10)).shape
+```
+
+#### [**基本网络块**]
+
+基本网络块用于从输入图像中抽取特征。
+为了计算简洁，我们构造了一个小的基础网络，该网络串联3个高和宽减半块，并逐步将通道数翻倍。
+给定输入图像的形状为$256\times256$，此基本网络块输出的特征图形状为$32 \times 32$（$256/2^3=32$）。
+
+```python
+def base_net():
+    blk = nn.Sequential()
+    for num_filters in [16, 32, 64]:
+        blk.add(down_sample_blk(num_filters))
+    return blk
+
+forward(np.zeros((2, 3, 256, 256)), base_net()).shape
+```
+
+```python
+#@tab pytorch
+def base_net():
+    blk = []
+    num_filters = [3, 16, 32, 64]
+    for i in range(len(num_filters) - 1):
+        blk.append(down_sample_blk(num_filters[i], num_filters[i+1]))
+    return nn.Sequential(*blk)
+
+forward(torch.zeros((2, 3, 256, 256)), base_net()).shape
+```
+
+```python
+#@tab paddle
+def base_net():
+    blk = []
+    num_filters = [3, 16, 32, 64]
+    for i in range(len(num_filters) - 1):
+        blk.append(down_sample_blk(num_filters[i], num_filters[i+1]))
+    return nn.Sequential(*blk)
+
+forward(paddle.zeros((2, 3, 256, 256)), base_net()).shape
+```
+
+#### 完整的模型
+
+[**完整的单发多框检测模型由五个模块组成**]。每个块生成的特征图既用于生成锚框，又用于预测这些锚框的类别和偏移量。在这五个模块中，第一个是基本网络块，第二个到第四个是高和宽减半块，最后一个模块使用全局最大池将高度和宽度都降到1。从技术上讲，第二到第五个区块都是 下图中的多尺度特征块。
+
+```python
+def get_blk(i):
+    if i == 0:
+        blk = base_net()
+    elif i == 4:
+        blk = nn.GlobalMaxPool2D()
+    else:
+        blk = down_sample_blk(128)
+    return blk
+```
+
+```python
+#@tab pytorch
+def get_blk(i):
+    if i == 0:
+        blk = base_net()
+    elif i == 1:
+        blk = down_sample_blk(64, 128)
+    elif i == 4:
+        blk = nn.AdaptiveMaxPool2d((1,1))
+    else:
+        blk = down_sample_blk(128, 128)
+    return blk
+```
+
+```python
+#@tab paddle
+def get_blk(i):
+    if i == 0:
+        blk = base_net()
+    elif i == 1:
+        blk = down_sample_blk(64, 128)
+    elif i == 4:
+        blk = nn.AdaptiveMaxPool2D((1,1))
+    else:
+        blk = down_sample_blk(128, 128)
+    return blk
+```
+
+现在我们[**为每个块定义前向传播**]。与图像分类任务不同，此处的输出包括：CNN特征图`Y`；在当前尺度下根据`Y`生成的锚框；预测的这些锚框的类别和偏移量（基于`Y`）。
+
+```python
+def blk_forward(X, blk, size, ratio, cls_predictor, bbox_predictor):
+    Y = blk(X)
+    anchors = d2l.multibox_prior(Y, sizes=size, ratios=ratio)
+    cls_preds = cls_predictor(Y)
+    bbox_preds = bbox_predictor(Y)
+    return (Y, anchors, cls_preds, bbox_preds)
+```
+
+```python
+#@tab pytorch
+def blk_forward(X, blk, size, ratio, cls_predictor, bbox_predictor):
+    Y = blk(X)
+    anchors = d2l.multibox_prior(Y, sizes=size, ratios=ratio)
+    cls_preds = cls_predictor(Y)
+    bbox_preds = bbox_predictor(Y)
+    return (Y, anchors, cls_preds, bbox_preds)
+```
+
+```python
+#@tab paddle
+def blk_forward(X, blk, size, ratio, cls_predictor, bbox_predictor):
+    Y = blk(X)
+    anchors = d2l.multibox_prior(Y, sizes=size, ratios=ratio)
+    cls_preds = cls_predictor(Y)
+    bbox_preds = bbox_predictor(Y)
+    return (Y, anchors, cls_preds, bbox_preds)
+```
+
+回想一下，在 下图中，一个较接近顶部的多尺度特征块是用于检测较大目标的，因此需要生成更大的锚框。
+在上面的前向传播中，在每个多尺度特征块上，我们通过调用的`multibox_prior`函数（见 相关章节）的`sizes`参数传递两个比例值的列表。
+在下面，0.2和1.05之间的区间被均匀分成五个部分，以确定五个模块的在不同尺度下的较小值：0.2、0.37、0.54、0.71和0.88。
+之后，他们较大的值由$\sqrt{0.2 \times 0.37} = 0.272$、$\sqrt{0.37 \times 0.54} = 0.447$等给出。
+
+[~~超参数~~]
+
+```python
+#@tab all
+sizes = [[0.2, 0.272], [0.37, 0.447], [0.54, 0.619], [0.71, 0.79],
+         [0.88, 0.961]]
+ratios = [[1, 2, 0.5]] * 5
+num_anchors = len(sizes[0]) + len(ratios[0]) - 1
+```
+
+现在，我们就可以按如下方式[**定义完整的模型**]`TinySSD`了。
+
+```python
+class TinySSD(nn.Block):
+    def __init__(self, num_classes, **kwargs):
+        super(TinySSD, self).__init__(**kwargs)
+        self.num_classes = num_classes
+        for i in range(5):
+            # 即赋值语句self.blk_i=get_blk(i)
+            setattr(self, f'blk_{i}', get_blk(i))
+            setattr(self, f'cls_{i}', cls_predictor(num_anchors, num_classes))
+            setattr(self, f'bbox_{i}', bbox_predictor(num_anchors))
+
+    def forward(self, X):
+        anchors, cls_preds, bbox_preds = [None] * 5, [None] * 5, [None] * 5
+        for i in range(5):
+            # getattr(self,'blk_%d'%i)即访问self.blk_i
+            X, anchors[i], cls_preds[i], bbox_preds[i] = blk_forward(
+                X, getattr(self, f'blk_{i}'), sizes[i], ratios[i],
+                getattr(self, f'cls_{i}'), getattr(self, f'bbox_{i}'))
+        anchors = np.concatenate(anchors, axis=1)
+        cls_preds = concat_preds(cls_preds)
+        cls_preds = cls_preds.reshape(
+            cls_preds.shape[0], -1, self.num_classes + 1)
+        bbox_preds = concat_preds(bbox_preds)
+        return anchors, cls_preds, bbox_preds
+```
+
+```python
+#@tab pytorch
+class TinySSD(nn.Module):
+    def __init__(self, num_classes, **kwargs):
+        super(TinySSD, self).__init__(**kwargs)
+        self.num_classes = num_classes
+        idx_to_in_channels = [64, 128, 128, 128, 128]
+        for i in range(5):
+            # 即赋值语句self.blk_i=get_blk(i)
+            setattr(self, f'blk_{i}', get_blk(i))
+            setattr(self, f'cls_{i}', cls_predictor(idx_to_in_channels[i],
+                                                    num_anchors, num_classes))
+            setattr(self, f'bbox_{i}', bbox_predictor(idx_to_in_channels[i],
+                                                      num_anchors))
+
+    def forward(self, X):
+        anchors, cls_preds, bbox_preds = [None] * 5, [None] * 5, [None] * 5
+        for i in range(5):
+            # getattr(self,'blk_%d'%i)即访问self.blk_i
+            X, anchors[i], cls_preds[i], bbox_preds[i] = blk_forward(
+                X, getattr(self, f'blk_{i}'), sizes[i], ratios[i],
+                getattr(self, f'cls_{i}'), getattr(self, f'bbox_{i}'))
+        anchors = torch.cat(anchors, dim=1)
+        cls_preds = concat_preds(cls_preds)
+        cls_preds = cls_preds.reshape(
+            cls_preds.shape[0], -1, self.num_classes + 1)
+        bbox_preds = concat_preds(bbox_preds)
+        return anchors, cls_preds, bbox_preds
+```
+
+```python
+#@tab paddle
+class TinySSD(nn.Layer):
+    def __init__(self, num_classes, **kwargs):
+        super(TinySSD, self).__init__(**kwargs)
+        self.num_classes = num_classes
+        idx_to_in_channels = [64, 128, 128, 128, 128]
+        for i in range(5):
+            # 即赋值语句self.blk_i=get_blk(i)
+            setattr(self, f'blk_{i}', get_blk(i))
+            setattr(self, f'cls_{i}', cls_predictor(idx_to_in_channels[i],
+                                                    num_anchors, num_classes))
+            setattr(self, f'bbox_{i}', bbox_predictor(idx_to_in_channels[i],
+                                                      num_anchors))
+
+    def forward(self, X):
+        anchors, cls_preds, bbox_preds = [None] * 5, [None] * 5, [None] * 5
+        for i in range(5):
+            # getattr(self,'blk_%d'%i)即访问self.blk_i
+            X, anchors[i], cls_preds[i], bbox_preds[i] = blk_forward(
+                X, getattr(self, f'blk_{i}'), sizes[i], ratios[i],
+                getattr(self, f'cls_{i}'), getattr(self, f'bbox_{i}'))
+        anchors = paddle.concat(anchors, axis=1)
+        cls_preds = concat_preds(cls_preds)
+        cls_preds = cls_preds.reshape(
+            (cls_preds.shape[0], -1, self.num_classes + 1))
+        bbox_preds = concat_preds(bbox_preds)
+        return anchors, cls_preds, bbox_preds
+```
+
+我们[**创建一个模型实例，然后使用它**]对一个$256 \times 256$像素的小批量图像`X`(**执行前向传播**)。
+
+如本节前面部分所示，第一个模块输出特征图的形状为$32 \times 32$。
+回想一下，第二到第四个模块为高和宽减半块，第五个模块为全局汇聚层。
+由于以特征图的每个单元为中心有$4$个锚框生成，因此在所有五个尺度下，每个图像总共生成$(32^2 + 16^2 + 8^2 + 4^2 + 1)\times 4 = 5444$个锚框。
+
+```python
+net = TinySSD(num_classes=1)
+net.initialize()
+X = np.zeros((32, 3, 256, 256))
+anchors, cls_preds, bbox_preds = net(X)
+
+print('output anchors:', anchors.shape)
+print('output class preds:', cls_preds.shape)
+print('output bbox preds:', bbox_preds.shape)
+```
+
+```python
+#@tab pytorch
+net = TinySSD(num_classes=1)
+X = torch.zeros((32, 3, 256, 256))
+anchors, cls_preds, bbox_preds = net(X)
+
+print('output anchors:', anchors.shape)
+print('output class preds:', cls_preds.shape)
+print('output bbox preds:', bbox_preds.shape)
+```
+
+```python
+#@tab paddle
+net = TinySSD(num_classes=1)
+X = paddle.zeros((32, 3, 256, 256))
+anchors, cls_preds, bbox_preds = net(X)
+
+print('output anchors:', anchors.shape)
+print('output class preds:', cls_preds.shape)
+print('output bbox preds:', bbox_preds.shape)
+```
+
+### 训练模型
+
+现在，我们将描述如何训练用于目标检测的单发多框检测模型。
+
+#### 读取数据集和初始化
+
+首先，让我们[**读取**] 相关章节中描述的(**香蕉检测数据集**)。
+
+```python
+#@tab all
+batch_size = 32
+train_iter, _ = d2l.load_data_bananas(batch_size)
+```
+
+香蕉检测数据集中，目标的类别数为1。
+定义好模型后，我们需要(**初始化其参数并定义优化算法**)。
+
+```python
+device, net = d2l.try_gpu(), TinySSD(num_classes=1)
+net.initialize(init=init.Xavier(), ctx=device)
+trainer = gluon.Trainer(net.collect_params(), 'sgd',
+                        {'learning_rate': 0.2, 'wd': 5e-4})
+```
+
+```python
+#@tab pytorch
+device, net = d2l.try_gpu(), TinySSD(num_classes=1)
+trainer = torch.optim.SGD(net.parameters(), lr=0.2, weight_decay=5e-4)
+```
+
+```python
+#@tab paddle
+device, net = d2l.try_gpu(), TinySSD(num_classes=1)
+trainer = paddle.optimizer.SGD(learning_rate=0.2, 
+                               parameters=net.parameters(), 
+                               weight_decay=5e-4)
+```
+
+#### [**定义损失函数和评价函数**]
+
+目标检测有两种类型的损失。
+第一种有关锚框类别的损失：我们可以简单地复用之前图像分类问题里一直使用的交叉熵损失函数来计算；
+第二种有关正类锚框偏移量的损失：预测偏移量是一个回归问题。
+但是，对于这个回归问题，我们在这里不使用 相关章节中描述的平方损失，而是使用$L_1$范数损失，即预测值和真实值之差的绝对值。
+掩码变量`bbox_masks`令负类锚框和填充锚框不参与损失的计算。
+最后，我们将锚框类别和偏移量的损失相加，以获得模型的最终损失函数。
+
+```python
+cls_loss = gluon.loss.SoftmaxCrossEntropyLoss()
+bbox_loss = gluon.loss.L1Loss()
+
+def calc_loss(cls_preds, cls_labels, bbox_preds, bbox_labels, bbox_masks):
+    cls = cls_loss(cls_preds, cls_labels)
+    bbox = bbox_loss(bbox_preds * bbox_masks, bbox_labels * bbox_masks)
+    return cls + bbox
+```
+
+```python
+#@tab pytorch
+cls_loss = nn.CrossEntropyLoss(reduction='none')
+bbox_loss = nn.L1Loss(reduction='none')
+
+def calc_loss(cls_preds, cls_labels, bbox_preds, bbox_labels, bbox_masks):
+    batch_size, num_classes = cls_preds.shape[0], cls_preds.shape[2]
+    cls = cls_loss(cls_preds.reshape(-1, num_classes),
+                   cls_labels.reshape(-1)).reshape(batch_size, -1).mean(dim=1)
+    bbox = bbox_loss(bbox_preds * bbox_masks,
+                     bbox_labels * bbox_masks).mean(dim=1)
+    return cls + bbox
+```
+
+```python
+#@tab paddle
+cls_loss = nn.CrossEntropyLoss(reduction='none')
+bbox_loss = nn.L1Loss(reduction='none')
+
+def calc_loss(cls_preds, cls_labels, bbox_preds, bbox_labels, bbox_masks):
+    batch_size, num_classes = cls_preds.shape[0], cls_preds.shape[2]
+    cls = cls_loss(cls_preds.reshape((-1, num_classes)),
+                   cls_labels.reshape([-1])).reshape((batch_size, -1)).mean(axis=1)
+    bbox = bbox_loss(bbox_preds * bbox_masks,
+                     bbox_labels * bbox_masks).mean(axis=1)
+    return cls + bbox
+```
+
+我们可以沿用准确率评价分类结果。
+由于偏移量使用了$L_1$范数损失，我们使用*平均绝对误差*来评价边界框的预测结果。这些预测结果是从生成的锚框及其预测偏移量中获得的。
+
+```python
+def cls_eval(cls_preds, cls_labels):
+    # 由于类别预测结果放在最后一维，argmax需要指定最后一维。
+    return float((cls_preds.argmax(axis=-1).astype(
+        cls_labels.dtype) == cls_labels).sum())
+
+def bbox_eval(bbox_preds, bbox_labels, bbox_masks):
+    return float((np.abs((bbox_labels - bbox_preds) * bbox_masks)).sum())
+```
+
+```python
+#@tab pytorch
+def cls_eval(cls_preds, cls_labels):
+    # 由于类别预测结果放在最后一维，argmax需要指定最后一维。
+    return float((cls_preds.argmax(dim=-1).type(
+        cls_labels.dtype) == cls_labels).sum())
+
+def bbox_eval(bbox_preds, bbox_labels, bbox_masks):
+    return float((torch.abs((bbox_labels - bbox_preds) * bbox_masks)).sum())
+```
+
+```python
+#@tab paddle
+def cls_eval(cls_preds, cls_labels):
+    # 由于类别预测结果放在最后一维，argmax需要指定最后一维。
+    return float((cls_preds.argmax(axis=-1).astype(
+        cls_labels.dtype) == cls_labels).sum())
+
+def bbox_eval(bbox_preds, bbox_labels, bbox_masks):
+    return float((paddle.abs((bbox_labels - bbox_preds) * bbox_masks)).sum())
+```
+
+#### [**训练模型**]
+
+在训练模型时，我们需要在模型的前向传播过程中生成多尺度锚框（`anchors`），并预测其类别（`cls_preds`）和偏移量（`bbox_preds`）。
+然后，我们根据标签信息`Y`为生成的锚框标记类别（`cls_labels`）和偏移量（`bbox_labels`）。
+最后，我们根据类别和偏移量的预测和标注值计算损失函数。为了代码简洁，这里没有评价测试数据集。
+
+```python
+num_epochs, timer = 20, d2l.Timer()
+animator = d2l.Animator(xlabel='epoch', xlim=[1, num_epochs],
+                        legend=['class error', 'bbox mae'])
+for epoch in range(num_epochs):
+    # 指标包括：训练精确度的和，训练精确度的和中的示例数，
+    # 绝对误差的和，绝对误差的和中的示例数
+    metric = d2l.Accumulator(4)
+    for features, target in train_iter:
+        timer.start()
+        X = features.as_in_ctx(device)
+        Y = target.as_in_ctx(device)
+        with autograd.record():
+            # 生成多尺度的锚框，为每个锚框预测类别和偏移量
+            anchors, cls_preds, bbox_preds = net(X)
+            # 为每个锚框标注类别和偏移量
+            bbox_labels, bbox_masks, cls_labels = d2l.multibox_target(anchors,
+                                                                      Y)
+            # 根据类别和偏移量的预测和标注值计算损失函数
+            l = calc_loss(cls_preds, cls_labels, bbox_preds, bbox_labels,
+                          bbox_masks)
+        l.backward()
+        trainer.step(batch_size)
+        metric.add(cls_eval(cls_preds, cls_labels), cls_labels.size,
+                   bbox_eval(bbox_preds, bbox_labels, bbox_masks),
+                   bbox_labels.size)
+    cls_err, bbox_mae = 1 - metric[0] / metric[1], metric[2] / metric[3]
+    animator.add(epoch + 1, (cls_err, bbox_mae))
+print(f'class err {cls_err:.2e}, bbox mae {bbox_mae:.2e}')
+print(f'{len(train_iter._dataset) / timer.stop():.1f} examples/sec on '
+      f'{str(device)}')
+```
+
+```python
+#@tab pytorch
+num_epochs, timer = 20, d2l.Timer()
+animator = d2l.Animator(xlabel='epoch', xlim=[1, num_epochs],
+                        legend=['class error', 'bbox mae'])
+net = net.to(device)
+for epoch in range(num_epochs):
+    # 训练精确度的和，训练精确度的和中的示例数
+    # 绝对误差的和，绝对误差的和中的示例数
+    metric = d2l.Accumulator(4)
+    net.train()
+    for features, target in train_iter:
+        timer.start()
+        trainer.zero_grad()
+        X, Y = features.to(device), target.to(device)
+        # 生成多尺度的锚框，为每个锚框预测类别和偏移量
+        anchors, cls_preds, bbox_preds = net(X)
+        # 为每个锚框标注类别和偏移量
+        bbox_labels, bbox_masks, cls_labels = d2l.multibox_target(anchors, Y)
+        # 根据类别和偏移量的预测和标注值计算损失函数
+        l = calc_loss(cls_preds, cls_labels, bbox_preds, bbox_labels,
+                      bbox_masks)
+        l.mean().backward()
+        trainer.step()
+        metric.add(cls_eval(cls_preds, cls_labels), cls_labels.numel(),
+                   bbox_eval(bbox_preds, bbox_labels, bbox_masks),
+                   bbox_labels.numel())
+    cls_err, bbox_mae = 1 - metric[0] / metric[1], metric[2] / metric[3]
+    animator.add(epoch + 1, (cls_err, bbox_mae))
+print(f'class err {cls_err:.2e}, bbox mae {bbox_mae:.2e}')
+print(f'{len(train_iter.dataset) / timer.stop():.1f} examples/sec on '
+      f'{str(device)}')
+```
+
+```python
+#@tab paddle
+num_epochs, timer = 20, d2l.Timer()
+animator = d2l.Animator(xlabel='epoch', xlim=[1, num_epochs],
+                        legend=['class error', 'bbox mae'])
+for epoch in range(num_epochs):
+    # 训练精确度的和，训练精确度的和中的示例数
+    # 绝对误差的和，绝对误差的和中的示例数
+    metric = d2l.Accumulator(4)
+    net.train()
+    for features, target in train_iter:
+        timer.start()
+        trainer.clear_grad()
+        X, Y = features, target
+        # 生成多尺度的锚框，为每个锚框预测类别和偏移量
+        anchors, cls_preds, bbox_preds = net(X)
+        # 为每个锚框标注类别和偏移量
+        bbox_labels, bbox_masks, cls_labels = d2l.multibox_target(anchors, Y)
+        # 根据类别和偏移量的预测和标注值计算损失函数
+        l = calc_loss(cls_preds, cls_labels, bbox_preds, bbox_labels,
+                      bbox_masks)
+        l.mean().backward()
+        trainer.step()
+        metric.add(cls_eval(cls_preds, cls_labels), cls_labels.numel(),
+                   bbox_eval(bbox_preds, bbox_labels, bbox_masks),
+                   bbox_labels.numel())
+    cls_err, bbox_mae = 1 - metric[0] / metric[1], metric[2] / metric[3]
+    animator.add(epoch + 1, (cls_err, bbox_mae))
+print(f'class err {cls_err:.2e}, bbox mae {bbox_mae:.2e}')
+print(f'{len(train_iter.dataset) / timer.stop():.1f} examples/sec on '
+      f'{str(device)}')
+```
+
+### [**预测目标**]
+
+在预测阶段，我们希望能把图像里面所有我们感兴趣的目标检测出来。在下面，我们读取并调整测试图像的大小，然后将其转成卷积层需要的四维格式。
+
+```python
+img = image.imread('../img/banana.jpg')
+feature = image.imresize(img, 256, 256).astype('float32')
+X = np.expand_dims(feature.transpose(2, 0, 1), axis=0)
+```
+
+```python
+#@tab pytorch
+X = torchvision.io.read_image('../img/banana.jpg').unsqueeze(0).float()
+img = X.squeeze(0).permute(1, 2, 0).long()
+```
+
+```python
+#@tab paddle
+X = paddle.to_tensor(
+            paddlevision.image.image_load(
+                '../img/banana.jpg', backend="cv2"
+                )[..., ::-1].transpose([2,0,1])
+                ).unsqueeze(0).astype(paddle.float32)
+img = X.squeeze(0).transpose([1, 2, 0]).astype(paddle.int64)
+```
+
+使用下面的`multibox_detection`函数，我们可以根据锚框及其预测偏移量得到预测边界框。然后，通过非极大值抑制来移除相似的预测边界框。
+
+```python
+def predict(X):
+    anchors, cls_preds, bbox_preds = net(X.as_in_ctx(device))
+    cls_probs = npx.softmax(cls_preds).transpose(0, 2, 1)
+    output = d2l.multibox_detection(cls_probs, bbox_preds, anchors)
+    idx = [i for i, row in enumerate(output[0]) if row[0] != -1]
+    return output[0, idx]
+
+output = predict(X)
+```
+
+```python
+#@tab pytorch
+def predict(X):
+    net.eval()
+    anchors, cls_preds, bbox_preds = net(X.to(device))
+    cls_probs = F.softmax(cls_preds, dim=2).permute(0, 2, 1)
+    output = d2l.multibox_detection(cls_probs, bbox_preds, anchors)
+    idx = [i for i, row in enumerate(output[0]) if row[0] != -1]
+    return output[0, idx]
+
+output = predict(X)
+```
+
+```python
+#@tab paddle
+def predict(X):
+    net.eval()
+    anchors, cls_preds, bbox_preds = net(X)
+    cls_probs = F.softmax(cls_preds, axis=2).transpose([0, 2, 1])
+    output = d2l.multibox_detection(cls_probs, bbox_preds, anchors)
+    idx = [i for i, row in enumerate(output[0]) if row[0] != -1]
+    return output[0, :][idx]
+
+output = predict(X)
+```
+
+最后，我们[**筛选所有置信度不低于0.9的边界框，做为最终输出**]。
+
+```python
+def display(img, output, threshold):
+    d2l.set_figsize((5, 5))
+    fig = d2l.plt.imshow(img.asnumpy())
+    for row in output:
+        score = float(row[1])
+        if score < threshold:
+            continue
+        h, w = img.shape[0:2]
+        bbox = [row[2:6] * np.array((w, h, w, h), ctx=row.ctx)]
+        d2l.show_bboxes(fig.axes, bbox, '%.2f' % score, 'w')
+
+display(img, output, threshold=0.9)
+```
+
+```python
+#@tab pytorch
+def display(img, output, threshold):
+    d2l.set_figsize((5, 5))
+    fig = d2l.plt.imshow(img)
+    for row in output:
+        score = float(row[1])
+        if score < threshold:
+            continue
+        h, w = img.shape[0:2]
+        bbox = [row[2:6] * torch.tensor((w, h, w, h), device=row.device)]
+        d2l.show_bboxes(fig.axes, bbox, '%.2f' % score, 'w')
+
+display(img, output.cpu(), threshold=0.9)
+```
+
+```python
+#@tab paddle
+def display(img, output, threshold):
+    d2l.set_figsize((5, 5))
+    fig = d2l.plt.imshow(img)
+    for row in output:
+        score = float(row[1])
+        if score < threshold:
+            continue
+        h, w = img.shape[0:2]
+        bbox = [row[2:6] * paddle.to_tensor((w, h, w, h))]
+        d2l.show_bboxes(fig.axes, bbox, '%.2f' % score, 'w')
+
+display(img, output.cpu(), threshold=0.9)
+```
+
+### 小结
+
+* 单发多框检测是一种多尺度目标检测模型。基于基础网络块和各个多尺度特征块，单发多框检测生成不同数量和不同大小的锚框，并通过预测这些锚框的类别和偏移量检测不同大小的目标。
+* 在训练单发多框检测模型时，损失函数是根据锚框的类别和偏移量的预测及标注值计算得出的。
+
+### 练习
+
+1. 能通过改进损失函数来改进单发多框检测吗？例如，将预测偏移量用到的$L_1$范数损失替换为平滑$L_1$范数损失。它在零点附近使用平方函数从而更加平滑，这是通过一个超参数$\sigma$来控制平滑区域的：
+
+$$
+f(x) =
+    \begin{cases}
+    (\sigma x)^2/2,& \text{if }|x| < 1/\sigma^2\\
+    |x|-0.5/\sigma^2,& \text{otherwise}
+    \end{cases}
+$$
+
+当$\sigma$非常大时，这种损失类似于$L_1$范数损失。当它的值较小时，损失函数较平滑。
+
+```python
+sigmas = [10, 1, 0.5]
+lines = ['-', '--', '-.']
+x = np.arange(-2, 2, 0.1)
+d2l.set_figsize()
+
+for l, s in zip(lines, sigmas):
+    y = npx.smooth_l1(x, scalar=s)
+    d2l.plt.plot(x.asnumpy(), y.asnumpy(), l, label='sigma=%.1f' % s)
+d2l.plt.legend();
+```
+
+```python
+#@tab pytorch
+def smooth_l1(data, scalar):
+    out = []
+    for i in data:
+        if abs(i) < 1 / (scalar ** 2):
+            out.append(((scalar * i) ** 2) / 2)
+        else:
+            out.append(abs(i) - 0.5 / (scalar ** 2))
+    return torch.tensor(out)
+
+sigmas = [10, 1, 0.5]
+lines = ['-', '--', '-.']
+x = torch.arange(-2, 2, 0.1)
+d2l.set_figsize()
+
+for l, s in zip(lines, sigmas):
+    y = smooth_l1(x, scalar=s)
+    d2l.plt.plot(x, y, l, label='sigma=%.1f' % s)
+d2l.plt.legend();
+```
+
+```python
+#@tab paddle
+def smooth_l1(data, scalar):
+    out = []
+    for i in data.numpy():
+        if abs(i) < 1 / (scalar ** 2):
+            out.append(((scalar * i) ** 2) / 2)
+        else:
+            out.append(abs(i) - 0.5 / (scalar ** 2))
+    return paddle.to_tensor(out)
+
+sigmas = [10, 1, 0.5]
+lines = ['-', '--', '-.']
+x = paddle.arange(-2.0, 2.0, 0.1, dtype=paddle.float32)
+d2l.set_figsize()
+
+for l, s in zip(lines, sigmas):
+    y = smooth_l1(x, scalar=s)
+    d2l.plt.plot(x, y, l, label='sigma=%.1f' % s)
+d2l.plt.legend();
+```
+
+此外，在类别预测时，实验中使用了交叉熵损失：设真实类别$j$的预测概率是$p_j$，交叉熵损失为$-\log p_j$。我们还可以使用焦点损失 Lin 等（2017）。给定超参数$\gamma > 0$和$\alpha > 0$，此损失的定义为：
+
+$$ - \alpha (1-p_j)^{\gamma} \log p_j.$$
+
+可以看到，增大$\gamma$可以有效地减少正类预测概率较大时（例如$p_j > 0.5$）的相对损失，因此训练可以更集中在那些错误分类的困难示例上。
+
+```python
+def focal_loss(gamma, x):
+    return -(1 - x) ** gamma * np.log(x)
+
+x = np.arange(0.01, 1, 0.01)
+for l, gamma in zip(lines, [0, 1, 5]):
+    y = d2l.plt.plot(x.asnumpy(), focal_loss(gamma, x).asnumpy(), l,
+                     label='gamma=%.1f' % gamma)
+d2l.plt.legend();
+```
+
+```python
+#@tab pytorch
+def focal_loss(gamma, x):
+    return -(1 - x) ** gamma * torch.log(x)
+
+x = torch.arange(0.01, 1, 0.01)
+for l, gamma in zip(lines, [0, 1, 5]):
+    y = d2l.plt.plot(x, focal_loss(gamma, x), l, label='gamma=%.1f' % gamma)
+d2l.plt.legend();
+```
+
+```python
+#@tab paddle
+def focal_loss(gamma, x):
+    return -(1 - x) ** gamma * paddle.log(x)
+
+x = paddle.arange(0.01, 1, 0.01, dtype=paddle.float32)
+for l, gamma in zip(lines, [0, 1, 5]):
+    y = d2l.plt.plot(x, focal_loss(gamma, x), l, label='gamma=%.1f' % gamma)
+d2l.plt.legend();
+```
+
+2. 由于篇幅限制，我们在本节中省略了单发多框检测模型的一些实现细节。能否从以下几个方面进一步改进模型：
+    1. 当目标比图像小得多时，模型可以将输入图像调大；
+    1. 通常会存在大量的负锚框。为了使类别分布更加平衡，我们可以将负锚框的高和宽减半；
+    1. 在损失函数中，给类别损失和偏移损失设置不同比重的超参数；
+    1. 使用其他方法评估目标检测模型，例如单发多框检测论文 Liu 等（2016）中的方法。
+
+**〔mxnet〕**
+[Discussions](https://discuss.d2l.ai/t/3205)
+
+**〔pytorch〕**
+[Discussions](https://discuss.d2l.ai/t/3204)
+
+**〔paddle〕**
+[Discussions](https://discuss.d2l.ai/t/11807)
+
+<!-- course-full-migration:d2l:rcnn -->
+## 区域卷积神经网络（R-CNN）系列
+
+除了 相关章节中描述的单发多框检测之外，
+区域卷积神经网络（region-based CNN或regions with CNN features，R-CNN） Girshick 等（2014）也是将深度模型应用于目标检测的开创性工作之一。
+本节将介绍R-CNN及其一系列改进方法：快速的R-CNN（Fast R-CNN） Girshick（2015）、更快的R-CNN（Faster R-CNN） Ren 等（2015）和掩码R-CNN（Mask R-CNN） He 等（2017）。
+限于篇幅，我们只着重介绍这些模型的设计思路。
+
+### R-CNN
+
+*R-CNN*首先从输入图像中选取若干（例如2000个）*提议区域*（如锚框也是一种选取方法），并标注它们的类别和边界框（如偏移量）。 Girshick 等（2014）然后，用卷积神经网络对每个提议区域进行前向传播以抽取其特征。
+接下来，我们用每个提议区域的特征来预测类别和边界框。
+
+![R-CNN模型](/img/d2l/r-cnn.svg)
+
+ 下图展示了R-CNN模型。具体来说，R-CNN包括以下四个步骤：
+
+1. 对输入图像使用*选择性搜索*来选取多个高质量的提议区域 Uijlings 等（2013）。这些提议区域通常是在多个尺度下选取的，并具有不同的形状和大小。每个提议区域都将被标注类别和真实边界框；
+1. 选择一个预训练的卷积神经网络，并将其在输出层之前截断。将每个提议区域变形为网络需要的输入尺寸，并通过前向传播输出抽取的提议区域特征；
+1. 将每个提议区域的特征连同其标注的类别作为一个样本。训练多个支持向量机对目标分类，其中每个支持向量机用来判断样本是否属于某一个类别；
+1. 将每个提议区域的特征连同其标注的边界框作为一个样本，训练线性回归模型来预测真实边界框。
+
+尽管R-CNN模型通过预训练的卷积神经网络有效地抽取了图像特征，但它的速度很慢。
+想象一下，我们可能从一张图像中选出上千个提议区域，这需要上千次的卷积神经网络的前向传播来执行目标检测。
+这种庞大的计算量使得R-CNN在现实世界中难以被广泛应用。
+
+### Fast R-CNN
+
+R-CNN的主要性能瓶颈在于，对每个提议区域，卷积神经网络的前向传播是独立的，而没有共享计算。
+由于这些区域通常有重叠，独立的特征抽取会导致重复的计算。
+*Fast R-CNN* Girshick（2015）对R-CNN的主要改进之一，是仅在整张图象上执行卷积神经网络的前向传播。
+
+![Fast R-CNN模型](/img/d2l/fast-rcnn.svg)
+
+ 下图中描述了Fast R-CNN模型。它的主要计算如下：
+
+1. 与R-CNN相比，Fast R-CNN用来提取特征的卷积神经网络的输入是整个图像，而不是各个提议区域。此外，这个网络通常会参与训练。设输入为一张图像，将卷积神经网络的输出的形状记为$1 \times c \times h_1  \times w_1$；
+1. 假设选择性搜索生成了$n$个提议区域。这些形状各异的提议区域在卷积神经网络的输出上分别标出了形状各异的兴趣区域。然后，这些感兴趣的区域需要进一步抽取出形状相同的特征（比如指定高度$h_2$和宽度$w_2$），以便于连结后输出。为了实现这一目标，Fast R-CNN引入了*兴趣区域汇聚层*（RoI pooling）：将卷积神经网络的输出和提议区域作为输入，输出连结后的各个提议区域抽取的特征，形状为$n \times c \times h_2 \times w_2$；
+1. 通过全连接层将输出形状变换为$n \times d$，其中超参数$d$取决于模型设计；
+1. 预测$n$个提议区域中每个区域的类别和边界框。更具体地说，在预测类别和边界框时，将全连接层的输出分别转换为形状为$n \times q$（$q$是类别的数量）的输出和形状为$n \times 4$的输出。其中预测类别时使用softmax回归。
+
+在Fast R-CNN中提出的兴趣区域汇聚层与 相关章节中介绍的汇聚层有所不同。在汇聚层中，我们通过设置汇聚窗口、填充和步幅的大小来间接控制输出形状。而兴趣区域汇聚层对每个区域的输出形状是可以直接指定的。
+
+例如，指定每个区域输出的高和宽分别为$h_2$和$w_2$。
+对于任何形状为$h \times w$的兴趣区域窗口，该窗口将被划分为$h_2 \times w_2$子窗口网格，其中每个子窗口的大小约为$(h/h_2) \times (w/w_2)$。
+在实践中，任何子窗口的高度和宽度都应向上取整，其中的最大元素作为该子窗口的输出。
+因此，兴趣区域汇聚层可从形状各异的兴趣区域中均抽取出形状相同的特征。
+
+作为说明性示例， 下图中提到，在$4 \times 4$的输入中，我们选取了左上角$3\times 3$的兴趣区域。
+对于该兴趣区域，我们通过$2\times 2$的兴趣区域汇聚层得到一个$2\times 2$的输出。
+请注意，四个划分后的子窗口中分别含有元素0、1、4、5（5最大）；2、6（6最大）；8、9（9最大）；以及10。
+
+![一个 $2\times 2$ 的兴趣区域汇聚层](/img/d2l/roi.svg)
+
+下面，我们演示了兴趣区域汇聚层的计算方法。
+假设卷积神经网络抽取的特征`X`的高度和宽度都是4，且只有单通道。
+
+```python
+from mxnet import np, npx
+
+npx.set_np()
+
+X = np.arange(16).reshape(1, 1, 4, 4)
+X
+```
+
+```python
+#@tab pytorch
+import torch
+import torchvision
+
+X = torch.arange(16.).reshape(1, 1, 4, 4)
+X
+```
+
+```python
+#@tab paddle
+import warnings
+warnings.filterwarnings("ignore")
+import paddle
+import paddle.vision as paddlevision
+
+X = paddle.reshape(paddle.arange(16, dtype='float32'), (1,1,4,4))
+X
+```
+
+让我们进一步假设输入图像的高度和宽度都是40像素，且选择性搜索在此图像上生成了两个提议区域。
+每个区域由5个元素表示：区域目标类别、左上角和右下角的$(x, y)$坐标。
+
+```python
+rois = np.array([[0, 0, 0, 20, 20], [0, 0, 10, 30, 30]])
+```
+
+```python
+#@tab pytorch
+rois = torch.Tensor([[0, 0, 0, 20, 20], [0, 0, 10, 30, 30]])
+```
+
+```python
+#@tab paddle
+rois = paddle.to_tensor([[0, 0, 20, 20], [0, 10, 30, 30]]).astype('float32')
+```
+
+由于`X`的高和宽是输入图像高和宽的$1/10$，因此，两个提议区域的坐标先按`spatial_scale`乘以0.1。
+然后，在`X`上分别标出这两个兴趣区域`X[:, :, 0:3, 0:3]`和`X[:, :, 1:4, 0:4]`。
+最后，在$2\times 2$的兴趣区域汇聚层中，每个兴趣区域被划分为子窗口网格，并进一步抽取相同形状$2\times 2$的特征。
+
+```python
+npx.roi_pooling(X, rois, pooled_size=(2, 2), spatial_scale=0.1)
+```
+
+```python
+#@tab pytorch
+torchvision.ops.roi_pool(X, rois, output_size=(2, 2), spatial_scale=0.1)
+```
+
+```python
+#@tab paddle
+boxes_num = paddle.to_tensor([len(rois)]).astype('int32')
+paddlevision.ops.roi_pool(X, rois, boxes_num, output_size=(2, 2), spatial_scale=0.1)
+```
+
+### Faster R-CNN
+
+为了较精确地检测目标结果，Fast R-CNN模型通常需要在选择性搜索中生成大量的提议区域。
+*Faster R-CNN* Ren 等（2015）提出将选择性搜索替换为*区域提议网络*（region proposal network），从而减少提议区域的生成数量，并保证目标检测的精度。
+
+![Faster R-CNN 模型](/img/d2l/faster-rcnn.svg)
+
+ 下图描述了Faster R-CNN模型。
+与Fast R-CNN相比，Faster R-CNN只将生成提议区域的方法从选择性搜索改为了区域提议网络，模型的其余部分保持不变。具体来说，区域提议网络的计算步骤如下：
+
+1. 使用填充为1的$3\times 3$的卷积层变换卷积神经网络的输出，并将输出通道数记为$c$。这样，卷积神经网络为图像抽取的特征图中的每个单元均得到一个长度为$c$的新特征。
+1. 以特征图的每个像素为中心，生成多个不同大小和宽高比的锚框并标注它们。
+1. 使用锚框中心单元长度为$c$的特征，分别预测该锚框的二元类别（含目标还是背景）和边界框。
+1. 使用非极大值抑制，从预测类别为目标的预测边界框中移除相似的结果。最终输出的预测边界框即是兴趣区域汇聚层所需的提议区域。
+
+值得一提的是，区域提议网络作为Faster R-CNN模型的一部分，是和整个模型一起训练得到的。
+换句话说，Faster R-CNN的目标函数不仅包括目标检测中的类别和边界框预测，还包括区域提议网络中锚框的二元类别和边界框预测。
+作为端到端训练的结果，区域提议网络能够学习到如何生成高质量的提议区域，从而在减少了从数据中学习的提议区域的数量的情况下，仍保持目标检测的精度。
+
+### Mask R-CNN
+
+如果在训练集中还标注了每个目标在图像上的像素级位置，那么*Mask R-CNN* He 等（2017）能够有效地利用这些详尽的标注信息进一步提升目标检测的精度。
+
+![Mask R-CNN 模型](/img/d2l/mask-rcnn.svg)
+
+如 下图所示，Mask R-CNN是基于Faster R-CNN修改而来的。
+具体来说，Mask R-CNN将兴趣区域汇聚层替换为了
+*兴趣区域对齐*层，使用*双线性插值*（bilinear interpolation）来保留特征图上的空间信息，从而更适于像素级预测。
+兴趣区域对齐层的输出包含了所有与兴趣区域的形状相同的特征图。
+它们不仅被用于预测每个兴趣区域的类别和边界框，还通过额外的全卷积网络预测目标的像素级位置。
+本章的后续章节将更详细地介绍如何使用全卷积网络预测图像中像素级的语义。
+
+### 小结
+
+* R-CNN对图像选取若干提议区域，使用卷积神经网络对每个提议区域执行前向传播以抽取其特征，然后再用这些特征来预测提议区域的类别和边界框。
+* Fast R-CNN对R-CNN的一个主要改进：只对整个图像做卷积神经网络的前向传播。它还引入了兴趣区域汇聚层，从而为具有不同形状的兴趣区域抽取相同形状的特征。
+* Faster R-CNN将Fast R-CNN中使用的选择性搜索替换为参与训练的区域提议网络，这样后者可以在减少提议区域数量的情况下仍保证目标检测的精度。
+* Mask R-CNN在Faster R-CNN的基础上引入了一个全卷积网络，从而借助目标的像素级位置进一步提升目标检测的精度。
+
+### 练习
+
+1. 我们能否将目标检测视为回归问题（例如预测边界框和类别的概率）？可以参考YOLO模型 Redmon 等（2016）的设计。
+1. 将单发多框检测与本节介绍的方法进行比较。他们的主要区别是什么？可以参考 Zhao 等（2019）中的图2。
+
+**〔mxnet〕**
+[讨论区](https://discuss.d2l.ai/t/3206)
+
+**〔pytorch〕**
+[讨论区](https://discuss.d2l.ai/t/3207)
+
+**〔paddle〕**
+[讨论区](https://discuss.d2l.ai/t/11808)
 
 ## 推荐学习资源
 

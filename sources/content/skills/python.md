@@ -1,6 +1,6 @@
 +++
 description = "Python 技能讲解：从零基础到实战的系统路径——环境搭建、语法基础、数据结构、面向对象、模块与包、文件 I/O、异常处理、标准库，再到生成器/装饰器/typing/asyncio 核心特性与 uv/ruff 工程化工具链；每章附代码示例与自测。"
-version = 2
+version = 4
 updated = "2026-12-13"
 math = false
 +++
@@ -378,6 +378,236 @@ ruff + pytest + pre-commit，从"会写"到"能交付"）**。
   vs 原生多线程）
 - `docker` / `git` / `shell`：同属 L0 工程工具前置，uv 管住解释器与
   依赖后，容器层只需关心系统库
+
+<!-- course-full-migration:d2l:lookup-api -->
+## 查阅文档
+
+**〔mxnet〕**
+由于篇幅限制，本书不可能介绍每一个MXNet函数和类。
+API文档、其他教程和示例提供了本书之外的大量文档。
+本节提供了一些查看MXNet API的指导。
+
+**〔pytorch〕**
+由于篇幅限制，本书不可能介绍每一个PyTorch函数和类。
+API文档、其他教程和示例提供了本书之外的大量文档。
+本节提供了一些查看PyTorch API的指导。
+
+**〔tensorflow〕**
+由于篇幅限制，本书不可能介绍每一个TensorFlow函数和类。
+API文档、其他教程和示例提供了本书之外的大量文档。
+本节提供了一些查TensorFlow API的指导。
+
+### 查找模块中的所有函数和类
+
+为了知道模块中可以调用哪些函数和类，可以调用`dir`函数。
+例如，我们可以(**查询随机数生成模块中的所有属性：**)
+
+```python
+from mxnet import np
+print(dir(np.random))
+```
+
+```python
+#@tab pytorch
+import torch
+print(dir(torch.distributions))
+```
+
+```python
+#@tab tensorflow
+import tensorflow as tf
+print(dir(tf.random))
+```
+
+```python
+#@tab paddle
+import warnings
+warnings.filterwarnings(action='ignore')
+import paddle
+print(dir(paddle.distribution))
+```
+
+通常可以忽略以“`__`”（双下划线）开始和结束的函数，它们是Python中的特殊对象，
+或以单个“`_`”（单下划线）开始的函数，它们通常是内部函数。
+根据剩余的函数名或属性名，我们可能会猜测这个模块提供了各种生成随机数的方法，
+包括从均匀分布（`uniform`）、正态分布（`normal`）和多项分布（`multinomial`）中采样。
+
+### 查找特定函数和类的用法
+
+有关如何使用给定函数或类的更具体说明，可以调用`help`函数。
+例如，我们来[**查看张量`ones`函数的用法。**]
+
+```python
+help(np.ones)
+```
+
+```python
+#@tab pytorch
+help(torch.ones)
+```
+
+```python
+#@tab tensorflow
+help(tf.ones)
+```
+
+```python
+#@tab paddle
+help(paddle.ones)
+```
+
+从文档中，我们可以看到`ones`函数创建一个具有指定形状的新张量，并将所有元素值设置为1。
+下面来[**运行一个快速测试**]来确认这一解释：
+
+```python
+np.ones(4)
+```
+
+```python
+#@tab pytorch
+torch.ones(4)
+```
+
+```python
+#@tab tensorflow
+tf.ones(4)
+```
+
+```python
+#@tab paddle
+paddle.ones([4], dtype='float32')
+```
+
+在Jupyter记事本中，我们可以使用`?`指令在另一个浏览器窗口中显示文档。
+例如，`list?`指令将创建与`help(list)`指令几乎相同的内容，并在新的浏览器窗口中显示它。
+此外，如果我们使用两个问号，如`list??`，将显示实现该函数的Python代码。
+
+### 小结
+
+* 官方文档提供了本书之外的大量描述和示例。
+* 可以通过调用`dir`和`help`函数或在Jupyter记事本中使用`?`和`??`查看API的用法文档。
+
+### 练习
+
+1. 在深度学习框架中查找任何函数或类的文档。请尝试在这个框架的官方网站上找到文档。
+
+**〔mxnet〕**
+[Discussions](https://discuss.d2l.ai/t/1764)
+
+**〔pytorch〕**
+[Discussions](https://discuss.d2l.ai/t/1765)
+
+**〔tensorflow〕**
+[Discussions](https://discuss.d2l.ai/t/1763)
+
+**〔paddle〕**
+[Discussions](https://discuss.d2l.ai/t/11686)
+
+<!-- course-full-migration:d2l:jupyter -->
+## 使用Jupyter Notebook
+
+本节介绍如何使用Jupyter Notebook编辑和运行本书各章中的代码。确保你已按照 :ref:`chap_installation`中的说明安装了Jupyter并下载了代码。如果你想了解更多关于Jupyter的信息，请参阅其[文档](https://jupyter.readthedocs.io/en/latest/)中的优秀教程。 
+
+### 在本地编辑和运行代码
+
+假设本书代码的本地路径为`xx/yy/d2l-en/`。使用shell将目录更改为此路径（`cd xx/yy/d2l-en`）并运行命令`jupyter notebook`。如果浏览器未自动打开，请打开http://localhost:8888。此时你将看到Jupyter的界面以及包含本书代码的所有文件夹，如 下图所示
+
+![包含本书代码的文件夹](/img/d2l/jupyter00.png)
+:width:`600px`
+
+你可以通过单击网页上显示的文件夹来访问notebook文件。它们通常有后缀“.ipynb”。为了简洁起见，我们创建了一个临时的“test.ipynb”文件。单击后显示的内容如 下图所示。此notebook包括一个标记单元格和一个代码单元格。标记单元格中的内容包括“This Is a Title”和“This is text.”。代码单元包含两行Python代码。 
+
+![“test.ipynb”文件中的markdown和代码块](/img/d2l/jupyter01.png)
+:width:`600px`
+
+双击标记单元格以进入编辑模式。在单元格末尾添加一个新的文本字符串“Hello world.”，如 下图所示。 
+
+![编辑markdown单元格](/img/d2l/jupyter02.png)
+:width:`600px`
+
+如 下图所示，单击菜单栏中的“Cell” $\rightarrow$ “Run Cells”以运行编辑后的单元格。 
+
+![运行单元格](/img/d2l/jupyter03.png)
+:width:`600px`
+
+运行后，markdown单元格如 下图所示。 
+
+![编辑后的markdown单元格](/img/d2l/jupyter04.png)
+:width:`600px`
+
+接下来，单击代码单元。将最后一行代码后的元素乘以2，如 下图所示。 
+
+![编辑代码单元格](/img/d2l/jupyter05.png)
+:width:`600px`
+
+你还可以使用快捷键（默认情况下为Ctrl+Enter）运行单元格，并从 下图获取输出结果。 
+
+![运行代码单元格以获得输出](/img/d2l/jupyter06.png)
+:width:`600px`
+
+当一个notebook包含更多单元格时，我们可以单击菜单栏中的“Kernel”$\rightarrow$“Restart & Run All”来运行整个notebook中的所有单元格。通过单击菜单栏中的“Help”$\rightarrow$“Edit Keyboard Shortcuts”，可以根据你的首选项编辑快捷键。 
+
+### 高级选项
+
+除了本地编辑，还有两件事非常重要：以markdown格式编辑notebook和远程运行Jupyter。当我们想要在更快的服务器上运行代码时，后者很重要。前者很重要，因为Jupyter原生的ipynb格式存储了大量辅助数据，这些数据实际上并不特定于notebook中的内容，主要与代码的运行方式和运行位置有关。这让git感到困惑，并且使得合并贡献非常困难。幸运的是，还有另一种选择——在markdown中进行本地编辑。 
+
+#### Jupyter中的Markdown文件
+
+如果你希望对本书的内容有所贡献，则需要在GitHub上修改源文件（md文件，而不是ipynb文件）。使用notedown插件，我们可以直接在Jupyter中修改md格式的notebook。 
+
+首先，安装notedown插件，运行Jupyter Notebook并加载插件：
+
+```
+pip install d2l-notedown  # 你可能需要卸载原始notedown
+jupyter notebook --NotebookApp.contents_manager_class='notedown.NotedownContentsManager'
+```
+
+要在运行Jupyter Notebook时默认打开notedown插件，请执行以下操作：首先，生成一个Jupyter Notebook配置文件（如果已经生成了，可以跳过此步骤）。
+
+```
+jupyter notebook --generate-config
+```
+
+然后，在Jupyter Notebook配置文件的末尾添加以下行（对于Linux/macOS，通常位于`~/.jupyter/jupyter_notebook_config.py`）：
+
+```
+c.NotebookApp.contents_manager_class = 'notedown.NotedownContentsManager'
+```
+
+在这之后，你只需要运行`jupyter notebook`命令就可以默认打开notedown插件。 
+
+#### 在远程服务器上运行Jupyter Notebook
+
+有时，你可能希望在远程服务器上运行Jupyter Notebook，并通过本地计算机上的浏览器访问它。如果本地计算机上安装了Linux或MacOS（Windows也可以通过PuTTY等第三方软件支持此功能），则可以使用端口转发：
+
+```
+ssh myserver -L 8888:localhost:8888
+```
+
+以上是远程服务器`myserver`的地址。然后我们可以使用http://localhost:8888 访问运行Jupyter Notebook的远程服务器`myserver`。下一节将详细介绍如何在AWS实例上运行Jupyter Notebook。 
+
+#### 执行时间
+
+我们可以使用`ExecuteTime`插件来计算Jupyter Notebook中每个代码单元的执行时间。使用以下命令安装插件：
+
+```
+pip install jupyter_contrib_nbextensions
+jupyter contrib nbextension install --user
+jupyter nbextension enable execute_time/ExecuteTime
+```
+
+### 小结
+
+* 使用Jupyter Notebook工具，我们可以编辑、运行和为本书做贡献。
+* 使用端口转发在远程服务器上运行Jupyter Notebook。
+
+### 练习
+
+1. 在本地计算机上使用Jupyter Notebook编辑并运行本书中的代码。
+1. 使用Jupyter Notebook通过端口转发来远程编辑和运行本书中的代码。
+1. 对于两个方矩阵，测量$\mathbf{A}^\top \mathbf{B}$与$\mathbf{A} \mathbf{B}$在$\mathbb{R}^{1024 \times 1024}$中的运行时间。哪一个更快？
+
+[Discussions](https://discuss.d2l.ai/t/5731)
 
 ## 推荐学习资源
 

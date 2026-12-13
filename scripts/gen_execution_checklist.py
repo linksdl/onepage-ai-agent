@@ -111,13 +111,22 @@ def main():
         else:
             L.append(f"| {c} | {len(v)} | 未完成 | 只有课程映射，正文未迁移 |")
     # 李沐《动手学深度学习》：按正文里的 d2l 小节标记计进度（分母 = 课程小节 md 数，不含 index/_origin）
+    # 分母不含前言/安装/符号/参考文献，以及附录中的 AWS/SageMaker/贡献指南/本项目说明（非课程知识）
+    SKIP_CH = ("chapter_preface", "chapter_installation", "chapter_notation", "chapter_references")
+    SKIP_F = ("aws", "sagemaker", "contributing", "d2l")
     d2l_total = 0
     for dp, dn, fn in os.walk(os.path.join("/Users/shengdaolin/Techs", "AI Basics/Dive_Into_Deep_Learning-Pytorch/Version2/d2l-zh-master/d2l-zh-master")):
-        if os.sep + "img" in dp:
+        base = os.path.basename(dp)
+        is_ch = base.startswith("chapter_") and base not in SKIP_CH
+        is_rec = base == "chapter_recommender-systems" and dp.endswith(os.path.join("contrib", base))
+        if "to-rm-mx-contrib-text" in dp or not (is_ch or is_rec):   # 仓库中待删除的旧版 contrib 文本，不是课程内容
             continue
-        d2l_total += sum(1 for f in fn if f.endswith(".md") and not f.startswith("index") and not f.endswith("_origin.md"))
+        d2l_total += sum(1 for f in fn if f.endswith(".md") and not f.startswith("index") and not f.endswith("_origin.md")
+                         and not (dp.endswith("chapter_appendix-tools-for-deep-learning") and f.split(".")[0] in SKIP_F))
     d2l_done = sum(v for k, v in mk.items() if k == "d2l")
-    L.append(f"| 《动手学深度学习》李沐版 | {d2l_total} | 进行中 | 正文块 {d2l_done} 个（已迁移 {d2l_done}/{d2l_total} 节，其余待后续批次） |")
+    d2l_st = "已完成" if d2l_done >= d2l_total else "进行中"
+    d2l_note = f"正文块 {d2l_done} 个；重跑只校验落点 |" if d2l_done >= d2l_total else f"正文块 {d2l_done} 个（已迁移 {d2l_done}/{d2l_total} 节，其余待后续批次） |"
+    L.append(f"| 《动手学深度学习》李沐版 | {d2l_total} | {d2l_st} | {d2l_note}")
     for name, path, note in pending_courses:
         L.append(f"| {name} | — | 未完成 | {note}（`{path}`） |")
     L += ["", "## B · 面试题 → 面试导航", "", "| 题库 | 题数 | 已挂技能点 | 状态 |", "|---|---|---|---|"]
@@ -131,7 +140,8 @@ def main():
     L += ["", f"## C · 论文 → 论文导航", "", f"- 已登记 {n_papers} 篇；本地知识库中的 PDF 尚未逐篇核对登记，属于未完成项。", "",
           f"## D · 资源 → 资源导航", "", f"- 已登记 {n_res} 条；死链核查已完成一次（只删 404/410 真死链），后续重跑仅校正。", ""]
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    open(OUT, "w", encoding="utf-8").write("\n".join(L))
+    with open(OUT, "w", encoding="utf-8") as f:
+        f.write("\n".join(L))
     print("\n".join(L[:16]))
 
 
