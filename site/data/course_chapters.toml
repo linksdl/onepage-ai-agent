@@ -182,7 +182,7 @@ skills = ["cv-feature"]
 [[course.chapters]]
 no = 8
 title = "图像拼接"
-skills = ["cv-seg"]
+skills = ["image-stitch", "cv-feature"]
 
 [[course.chapters]]
 no = 9
@@ -207,12 +207,12 @@ skills = ["cv-det"]
 [[course.chapters]]
 no = 13
 title = "实例分割"
-skills = ["cv-det"]
+skills = ["cv-seg", "cv-det"]
 
 [[course.chapters]]
 no = 14
 title = "人体姿态估计"
-skills = ["pose-6d"]
+skills = ["human-pose"]
 
 [[course.chapters]]
 no = 15
@@ -222,12 +222,12 @@ skills = ["video-underst"]
 [[course.chapters]]
 no = 16
 title = "照相机标定"
-skills = ["multisensor-calib"]
+skills = ["camera-calib", "multisensor-calib"]
 
 [[course.chapters]]
 no = 17
 title = "光流和运动场"
-skills = ["depth-est", "occ-flow"]
+skills = ["optical-flow"]
 
 [[course.chapters]]
 no = 18
@@ -237,7 +237,7 @@ skills = ["depth-est"]
 [[course.chapters]]
 no = 19
 title = "三维重建"
-skills = ["3d-gen"]
+skills = ["sfm-recon", "slam"]
 
 [[course]]
 name = "动手学强化学习"

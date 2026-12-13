@@ -407,6 +407,97 @@ color = "#00ff9d"
 
 
 [[resource]]
+id = "hcv"
+name = "动手学计算机视觉"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-CV"
+note = "伯禹《动手学计算机视觉》官方教程：卷积与经典特征到拼接/分割/检测/标定/光流/双目/三维重建的完整中文教材"
+[[resource.skill]]
+id = "dl-cnn"
+name = "卷积神经网络"
+level = "基础"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "cv-feature"
+name = "特征提取与匹配"
+level = "基础"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "image-stitch"
+name = "图像拼接与配准"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "cv-seg"
+name = "图像分割"
+level = "基础"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "bovw"
+name = "视觉词袋图像分类"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "cv-det"
+name = "2D 目标检测"
+level = "基础"
+domain = "自动驾驶"
+color = "#ff9f43"
+
+[[resource.skill]]
+id = "human-pose"
+name = "人体姿态估计"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "video-underst"
+name = "视频理解"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "camera-calib"
+name = "相机标定"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "optical-flow"
+name = "光流估计"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "depth-est"
+name = "深度估计"
+level = "进阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+[[resource.skill]]
+id = "sfm-recon"
+name = "几何三维重建"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+
+[[resource]]
 id = "llm-survey"
 name = "LLM综述"
 type = "专栏"
@@ -2111,6 +2202,20 @@ type = "课程"
 link = "https://building-a-coding-agent-from-scratch-course.decodingai.com/"
 
 [[skill_resource]]
+id = "bovw"
+[[skill_resource.res]]
+name = "动手学计算机视觉"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-CV"
+
+[[skill_resource]]
+id = "camera-calib"
+[[skill_resource.res]]
+name = "动手学计算机视觉"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-CV"
+
+[[skill_resource]]
 id = "carla"
 [[skill_resource.res]]
 name = "CARLA"
@@ -2142,12 +2247,20 @@ link = "https://github.com/google-deepmind/open_x_embodiment"
 [[skill_resource]]
 id = "cv-det"
 [[skill_resource.res]]
+name = "动手学计算机视觉"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-CV"
+[[skill_resource.res]]
 name = "Grounding DINO"
 type = "开源项目"
 link = "https://github.com/IDEA-Research/GroundingDINO"
 
 [[skill_resource]]
 id = "cv-feature"
+[[skill_resource.res]]
+name = "动手学计算机视觉"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-CV"
 [[skill_resource.res]]
 name = "OpenCV Calib3d"
 type = "文档"
@@ -2156,6 +2269,10 @@ link = "https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html"
 [[skill_resource]]
 id = "cv-seg"
 [[skill_resource.res]]
+name = "动手学计算机视觉"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-CV"
+[[skill_resource.res]]
 name = "SAM 2"
 type = "开源项目"
 link = "https://github.com/facebookresearch/sam2"
@@ -2163,6 +2280,10 @@ link = "https://github.com/facebookresearch/sam2"
 [[skill_resource]]
 id = "depth-est"
 paper = ["VGGT"]
+[[skill_resource.res]]
+name = "动手学计算机视觉"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-CV"
 
 [[skill_resource]]
 id = "diffusion-rl"
@@ -2177,6 +2298,10 @@ paper = ["OmniBrain-0"]
 
 [[skill_resource]]
 id = "dl-cnn"
+[[skill_resource.res]]
+name = "动手学计算机视觉"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-CV"
 [[skill_resource.res]]
 name = "动手学深度学习"
 type = "课程"
@@ -2397,6 +2522,13 @@ type = "专栏"
 link = "https://tingdeliu.github.io/Machine-Learning-Survey/"
 
 [[skill_resource]]
+id = "human-pose"
+[[skill_resource.res]]
+name = "动手学计算机视觉"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-CV"
+
+[[skill_resource]]
 id = "humanoid"
 [[skill_resource.res]]
 name = "NVIDIA Isaac GR00T"
@@ -2417,6 +2549,13 @@ id = "il"
 name = "动手学强化学习"
 type = "课程"
 link = "https://github.com/boyu-ai/Hands-on-RL"
+
+[[skill_resource]]
+id = "image-stitch"
+[[skill_resource.res]]
+name = "动手学计算机视觉"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-CV"
 
 [[skill_resource]]
 id = "ipc"
@@ -2584,6 +2723,13 @@ id = "open-vocab"
 name = "Grounding DINO"
 type = "开源项目"
 link = "https://github.com/IDEA-Research/GroundingDINO"
+
+[[skill_resource]]
+id = "optical-flow"
+[[skill_resource.res]]
+name = "动手学计算机视觉"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-CV"
 
 [[skill_resource]]
 id = "path-planning"
@@ -2854,6 +3000,13 @@ type = "课程"
 link = "https://rail.eecs.berkeley.edu/deeprlcourse/"
 
 [[skill_resource]]
+id = "sfm-recon"
+[[skill_resource.res]]
+name = "动手学计算机视觉"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-CV"
+
+[[skill_resource]]
 id = "sft"
 [[skill_resource.res]]
 name = "TRL"
@@ -2978,6 +3131,13 @@ id = "triton"
 name = "xformers"
 type = "开源项目"
 link = "https://github.com/facebookresearch/xformers"
+
+[[skill_resource]]
+id = "video-underst"
+[[skill_resource.res]]
+name = "动手学计算机视觉"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-CV"
 
 [[skill_resource]]
 id = "vit"

@@ -2910,6 +2910,46 @@ questions = [
 ]
 
 [[link]]
+id = "image-stitch"
+neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "nerf", "gs", "pointcloud"]
+positions = [
+]
+questions = [
+]
+
+[[link]]
+id = "human-pose"
+neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "nerf", "gs", "pointcloud"]
+positions = [
+]
+questions = [
+]
+
+[[link]]
+id = "camera-calib"
+neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "nerf", "gs", "pointcloud"]
+positions = [
+]
+questions = [
+]
+
+[[link]]
+id = "optical-flow"
+neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "nerf", "gs", "pointcloud"]
+positions = [
+]
+questions = [
+]
+
+[[link]]
+id = "sfm-recon"
+neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "nerf", "gs", "pointcloud"]
+positions = [
+]
+questions = [
+]
+
+[[link]]
 id = "nodejs"
 neighbors = ["python", "cpp", "go-lang", "java", "js-ts", "rust"]
 positions = [

@@ -1,6 +1,6 @@
 +++
 description = "传统计算机视觉与图像处理：颜色空间(BGR/HSV/YUV)、图像滤波(均值/高斯/中值/双边)、形态学、插值与几何变换、边缘检测(Sobel/Canny)、Hough 变换、特征提取(SIFT/SURF/ORB/HOG/LBP)、模板匹配互相关、相机标定与单应性、Lucas-Kanade 光流。面试高频基础，含原理、公式与追问链。"
-version = 2
+version = 7
 updated = "2026-12-13"
 math = true
 +++
@@ -515,3 +515,1478 @@ $J(G) = a J_{\text{content}( C,G)} + \beta J_{{style}}(S,G)$
 - MatConvNet. <http://www.vlfeat.org/matconvnet/pretrained/>
 
 <!-- course-full-migration:wu-dl:lesson13:end -->
+
+
+<!-- course-full-migration:hcv:lesson3:start -->
+
+## 动手学计算机视觉 · 第3章 滤波
+
+接下来将编程实现椒盐噪声。
+
+```python
+# 第2章编写了utils函数包文件，本书编写的函数都会封装到utils函数包中。
+from utils import *
+
+# 添加椒盐噪声
+def add_Salt(img, pro):
+    # img为输入图像
+    # pro为椒盐噪声的比例
+    
+    # 添加黑色像素点
+    noise = np.random.uniform(0, 255, img[:, :, 0].shape)
+    # mask为添加噪声的掩模
+    mask = noise < pro * 255
+    # 扩展mask的维度
+    mask = np.expand_dims(mask, axis=2)
+    mask = np.repeat(mask, 3, axis=2)    
+    img = img * (1 - mask)
+     
+    # 添加白色像素点
+    mask = noise > 255 - pro * 255    
+    mask = np.expand_dims(mask, axis=2)
+    mask = np.repeat(mask, 3, axis=2)
+    noise_img = 255 * mask + img * (1 - mask)
+    
+    return noise_img
+
+img = cv2.imread('lenaface.jpg')
+# 添加椒盐噪声的图像：
+img_salt = add_Salt(img, 0.05)
+plt.imshow(img_salt[:,:,::-1])
+plt.axis('off')
+plt.show()
+```
+
+下面，我们将编程实现高斯噪声，首先按照二维高斯分布随机生成噪声样本，并将其添加到图像中。
+
+```python
+def add_Gaussian(img, sigma=20, mean=0):
+    lab = cv2.cvtColor(img, cv2.COLOR_BGR2Lab)
+    # 生成高斯噪声
+    noise = np.random.normal(mean, sigma, lab[:, :, 0].shape)
+    lab = lab.astype(float)
+    # 添加高斯噪声
+    lab[:, :, 0] = lab[:, :, 0] + noise
+    lab[:, :, 0] = np.clip(lab[:, :, 0], 0, 255)
+    lab = lab.astype(np.uint8)
+    noise_img = cv2.cvtColor(lab, cv2.COLOR_Lab2BGR)
+    return noise_img
+
+# 添加高斯噪声的图像
+img_gaussian = add_Gaussian(img)
+plt.imshow(img_gaussian[:,:,::-1])
+plt.axis('off')
+plt.show()
+```
+
+接下来，我们对3.2.2节生成的有高斯噪声的人脸图像进行均值滤波，并观察它的效果。
+
+```python
+# 均值滤波器 size=3
+size = 3
+k3 = 1/size/size * np.ones((size, size))
+
+# 展示输入图像与滤波核
+conv_gaussian = conv_2d(img_gaussian, k3)
+conv_gaussian.plot()
+
+# 展示卷积结果
+conv_gaussian.plot_conv()
+```
+
+可以看出图像变的平滑了，但噪声依旧存在。我们增加均值滤波器的大小，并再次测试。
+
+```python
+# 均值滤波器 size=5
+size = 5
+k5 = 1/size/size *np.ones((size,size))
+
+conv = conv_2d(img_gaussian, k5)
+
+# 展示卷积结果
+conv.plot_conv()
+
+# 均值滤波器 size=9
+size = 9
+k9 = 1/size/size * np.ones((size, size))
+
+conv = conv_2d(img_gaussian, k9)
+# 展示卷积结果
+conv.plot_conv()
+```
+
+这时，可以很明显的看出，当均值滤波器的大小为$5\times5$时，噪声基本消失不见；而当滤波器大小为$9\times9$时，不仅噪声消除了，图像也变得模糊了。因此在实际滤波过程中，需要为滤波器选择合适的大小，尽可能在保留图像特征的情况下消除噪声。
+
+接下来，将编程实现高斯滤波器，并测试其效果。
+
+```python
+# 定义高斯核
+
+def gauss(kernel_size, sigma):
+    
+    kernel = np.zeros((kernel_size, kernel_size))
+    # 定义中心点坐标
+    center = kernel_size // 2
+    s = sigma ** 2
+    sum_val =  0
+    # 计算每个位置的高斯核权重
+    for i in range(kernel_size):
+        for j in range(kernel_size):
+            x, y = i-center, j-center
+            
+            kernel[i, j] = np.exp(-(x**2 + y**2)/ 2 * s)
+            sum_val += kernel[i, j]
+    
+    kernel = kernel/sum_val
+    
+    return kernel
+
+k_gaussian = gauss(9, 0.5)
+# 展示输入图像与滤波核
+conv = conv_2d(img_gaussian, k_gaussian)
+conv.plot()
+
+# 展示卷积结果
+conv.plot_conv()
+```
+
+我们通过对比输入图像和输出图像，可以很明显的看出高斯噪声被有效地抑制，看来高斯噪声还得是高斯滤波器才能有效地去除。我们改变高斯核的大小，并再次测试。
+
+```python
+# 高斯核大小为5
+conv1 = conv_2d(img_gaussian, gauss(5, 0.5))
+conv1.plot_conv()
+
+# 高斯核大小为7
+conv2 = conv_2d(img_gaussian, gauss(7, 0.5))
+conv2.plot_conv()
+
+# 高斯核大小为11
+conv3 = conv_2d(img_gaussian, gauss(11, 0.5))
+conv3.plot_conv()
+```
+
+可以看出，高斯滤波器在有效处理高斯噪声的同时，也避免了使用均值滤波时出现的“块状效应”。在之后的代码中，我们可以使用cv2.GaussianBlur()对图像进行高斯滤波。
+
+我们把双边滤波器的实现留给大家作为作业，我们将调用库函数cv2.bilateralFilter()对图像进行双边滤波。
+
+```python
+# 为了之后展示图像更加方便，我们将该功能封装成一个函数
+def plot_image(img, name, camp='gray'):
+    plt.imshow(img, cmap=camp)
+    plt.title(name)
+    plt.axis('off')
+    plt.show()
+
+# 展示双边滤波器过滤高斯噪声的效果
+plot_image(cv2.bilateralFilter(np.uint8(img_gaussian),10,110,5)[:, :, ::-1], 'output')
+```
+
+如图所示，双边滤波器在去噪的同时也很好的保持图像内容的清晰度，例如眼睛部位灰色的色块明显减少了。
+
+祛痘也是美颜修图时的一个常用操作。人脸上的“痘”其实就是一种椒盐噪声。我们先试试高斯滤波器对椒盐噪声的效果，观察高斯滤波器能否有效“祛痘”。
+
+```python
+# 使用高斯滤波器过滤椒盐噪声
+conv_salt = conv_2d(np.uint8(img_salt), gauss(5, 1))
+conv_salt.plot_conv()
+```
+
+看来高斯滤波器无法有效处理椒盐噪声，因为高斯滤波器本质上是将部分像素点加权求和，并不能够抵抗椒盐噪声的影响。那么接下来，我们将介绍一种有效处理椒盐噪声的滤波器：中值滤波器。
+
+我们把中值滤波器的实现留给大家作为作业，我们将调用库函数cv2.medianBlur()对图像进行中值滤波，观察其对椒盐噪声的抑制效果。
+
+```python
+conv_salt = conv_2d(img_salt, k3)
+plot_image(cv2.medianBlur(np.uint8(img_salt),5)[:, :, ::-1], 'output')
+```
+
+图中的人脸是不是看上去非常清晰？经过中值滤波器滤波之后，图像中连一点椒盐噪声的影子都看不见了。看来中值滤波器对椒盐噪声确实非常有效。
+
+既然可以通过滤波的方式让图像变得平滑，那么也可以让图像变得清晰，这一过程被称作图像锐化。如前所述，图像平滑是滤掉图像中高频信息，保留低频信息，那么图像锐化是不是反其道而行之，去掉低频信息，保留高频信息就可以实现了？试想一下，当一张图像经过高斯滤波之后，它的高频信息被滤波器所去除，只保留了低频信息。如果我们用原图像减去滤波后的图像，是不是就可以得到图像中更多的高频信息？那我们先这样试验一下：
+
+```python
+# 由于卷积具有分配律，我们可以直接计算叠加后的卷积核
+size = 3
+k0 = np.zeros((size, size))
+k0[int((size-1)/2)][int((size-1)/2)] = 1
+
+kg = gauss(size, 1)
+k_shapen = 1 * (k0 - kg)
+
+# 得到高斯滤波的图像
+img_gau = cv2.GaussianBlur(img, (9,9), 5)
+shapen = conv_2d(img_gau, k_shapen)
+# 展示锐化效果
+shapen.plot_conv()
+```
+
+好像和预计的结果不相符，大家知道是哪里出了问题吗？图像中的高频信息是很少的，低频信息才是主体，所以仅保留高频信息得到的就是这样一张“黑图”。修正我们的想法：图像锐化是增强高频信息，而不是完全去除低频信息。
+
+所以再进行以下尝试：再把原图加回到上面这张“黑图”，那就是在保留原来图像低频信息的同时，将高频信息增加了一倍。那如果把上面这张“黑图”多次叠加到原图上，图像是不是会越来越清晰？
+
+```python
+# 构建滤波核
+k_shapen = k0 + 1 * (k0 - kg)
+img_gau = cv2.GaussianBlur(img, (3,3), 1)
+shapen = conv_2d(img_gau, k_shapen)
+shapen.plot_conv()
+```
+
+图像明显变得清晰了。将高频信息与原图像多次叠加，并测试其效果。
+
+```python
+k_shapen = k0 + 10 * (k0 - kg)
+img_gau = cv2.GaussianBlur(img, (3,3), 1)
+shapen = conv_2d(img_gau, k_shapen)
+shapen.plot_conv()
+```
+
+由此可见将原图减去高斯滤波后的图像，即图像的高频信息，反复叠加在原图上，可以不断增强锐化的效果。
+
+<!-- course-full-migration:hcv:lesson3:end -->
+
+
+<!-- course-full-migration:hcv:lesson4:start -->
+
+## 动手学计算机视觉 · 第4章 模版匹配
+
+我们编程实现互相关公式，并测试下是否可以达到想要的模板匹配效果。
+
+```python
+!pip install scipy
+!pip install -U scikit-learn
+```
+
+```python
+pip list
+```
+
+```python
+# utils 为之前章节已经撰写完成的函数包
+from utils import *
+
+import cv2
+from matplotlib import pyplot as plt
+import numpy as np
+
+# 计算互相关
+def CCORR(img, temp):
+    w, h = temp.shape[::-1]
+    W, H = img.shape[::-1]
+    img = np.array(img, dtype='float')
+    temp = np.array(temp, dtype='float')
+    res = np.zeros((W - w + 1, H - h + 1))
+    
+    # 利用循环计算互相关的值
+    for i in range(W - w + 1):
+        for j in range(H - h + 1):
+            res[i, j] = np.sum(temp * img[j:j + h, i:i + w])
+    return res
+    
+
+# 构建单目标匹配类
+class temp_match_single():
+    def __init__(self, img, temp):
+        self.img = img
+        self.temp = temp
+        
+    def match(self):
+        # 输入目标图像
+        img = cv2.cvtColor(self.img, cv2.COLOR_BGR2GRAY)
+        # 输入模板图像
+        temp = cv2.cvtColor(self.temp, cv2.COLOR_BGR2GRAY)
+        w, h = temp.shape[::-1]
+        
+        # 计算互相关
+        res = CCORR(img, temp)
+        
+        # 找到互相关值最大的位置
+        loc = np.where(res == np.max(res))
+        top_left = [int(loc[0]), int(loc[1])]
+        bottom_right = (top_left[0] + w, top_left[1] + h)
+        
+        # 将其框出
+        cv2.rectangle(self.img, top_left, bottom_right, (255,255,255), 1)
+        plot_image(self.img[:, :, ::-1], 'Matching Result by CCORR')
+```
+
+我们导入一张图像和一个模板，进行模板匹配。
+
+```python
+img = cv2.imread('lena_tri.jpg')
+template = cv2.imread('lena_small.png')
+
+test = temp_match_single(img, template)
+plot_image(test.temp[:, :, ::-1], 'Template Image')
+plot_image(test.img[:, :, ::-1], 'Target Image')
+
+test.match()
+```
+
+结果有没有出乎大家的意料？我们并没有匹配到正确目标！问题出在哪里呢？给大家一点时间思考。
+
+大家仔细观察互相关的公式，其结果是模板图像像素值和输入图像子图像素值直接相乘，那么在模板一定的情况下，子图整体像素值越大（也就是越亮），那么它们之间的乘积也就越大。所以互相关更容易找到输入图像中亮度高的区域，而不是和模板最相似的区域。那么如何解决这个问题呢？显然我们需要该相似度度量与输入图像中每个子图整体像素值大小无关，这就需要标准化。接下来我们引入另一种度量指标——标准化互相关。
+
+##### 4.2.2.2 标准化互相关
+
+再编程实现标准化互相关，这里重写CCORR()函数，再试试是否可以找到想要的目标区域。
+
+```python
+# 对原有CCORR()函数进行改写，定义标准化互相关
+def CCORR(img, temp, normalize=True):
+    w, h = temp.shape[::-1]
+    W, H = img.shape[::-1]
+    res = np.zeros((W-w+1, H-h+1))
+    img = np.array(img, dtype='float')
+    temp = np.array(temp, dtype='float')
+    t = np.sqrt(np.sum(temp**2))
+    for i in range(W-w+1):
+        for j in range(H-h+1):
+            res[i,j] = np.sum(temp*img[j:j+h, i:i+w])
+            # 在这里进行归一化操作
+            if normalize:
+                res[i,j] = res[i,j] / t / np.sqrt(np.sum(img[j:j+h, i:i+w]**2)) 
+    return res
+    
+img = cv2.imread('lena_tri.jpg')
+template = cv2.imread('lena_small.png')
+
+test = temp_match_single(img, template)
+
+test.match()
+```
+
+由结果可见，我们通过标准化，消除了输入图像子图整体亮度变化对相似度计算的影响，提升了互相关度量的鲁棒性。
+
+接下来，将实现多目标模板匹配。
+为了方便，我们将直接使用标准化互相关作为度量指标，并直接调用库函数cv2.TM_CCORR_NORMED()来完成标准化互相关。
+
+```python
+import numpy as np
+
+# 利用快速排序算法找到数列中第k大的值
+def findKth(s, k):
+    return findKth_c(s, 0, len(s) - 1, k)
+
+def findKth_c(s, low, high, k):
+    m = partition(s, low, high)
+    if m == len(s) - k:
+        return s[m]
+    elif m < len(s) - k:
+        return findKth_c(s, m + 1, high, k)
+    else:
+        return findKth_c(s, low, m - 1, k)
+
+def partition(s, low, high):
+    pivot, j = s[low], low
+    for i in range(low + 1, high + 1):
+        if s[i] <= pivot:
+            j += 1
+            s[i], s[j] = s[j], s[i]
+    s[j], s[low] = s[low], s[j]
+    return j
+
+# 构建多目标模板匹配类
+class temp_match_multi():
+    def __init__(self, img, temp, k=50):
+        self.img = img
+        self.temp = temp
+        # 定义需要匹配的个数
+        self.k = k
+        
+    def match(self):
+        # 输入模板图像和目标图像
+        temp = cv2.cvtColor(self.temp, cv2.COLOR_BGR2GRAY)
+        img = cv2.cvtColor(self.img, cv2.COLOR_BGR2GRAY)
+
+        w, h = temp.shape[::-1]
+        method = eval('cv2.TM_CCORR_NORMED')
+        res = cv2.matchTemplate(img, temp, method)
+        temp = list(np.array(res).flatten())
+        
+        # 寻找res中第k大的值
+        threshold = findKth(temp, self.k+1)
+        print('设定的阈值为：', threshold)
+        loc = np.where(res >= threshold)
+        
+        # 将找到的子图框选出
+        for pt in zip(*loc[::-1]):
+            cv2.rectangle(self.img, pt, (pt[0] + w, pt[1] + h), (255,255,255), 1)
+            plt.imshow(self.img[:, :, ::-1]), plt.xticks([]), plt.yticks([])
+        plt.show()
+```
+
+```python
+img = cv2.imread('img.png')
+template = cv2.imread('temp.png')
+
+test_multi = temp_match_multi(img, template, k=50)
+plot_image(test_multi.temp[:, :, ::-1], 'Template Image')
+plot_image(test_multi.img[:, :, ::-1], 'Target Image')
+test_multi.match()
+```
+
+<!-- course-full-migration:hcv:lesson4:end -->
+
+
+<!-- course-full-migration:hcv:lesson5:start -->
+
+## 动手学计算机视觉 · 第5章 边缘检测
+
+接下来，我们编程实现Sobel算子与图像的卷积，首先先导入lena图像，并编写沿$X$轴方向和$Y$轴方向的Sobel算子。
+
+```python
+import cv2
+import numpy as np
+import matplotlib.pyplot as plt
+# 输入图像
+img = cv2.imread('lena.jpeg')
+
+# X轴方向算子
+kx = np.array([
+    [1,0,-1],
+    [2,0,-2],
+    [1,0,-1]
+])
+
+# Y轴方向Sobel算子
+ky = np.array([
+    [1, 2, 1],
+    [0, 0, 0],
+    [-1,-2,-1]
+])
+
+# 展示输入图像
+plt.imshow(img[:, :, ::-1])
+plt.axis('off')
+```
+
+接着，先计算$X$轴方向的梯度。利用已经学习过的卷积的知识，可以很轻松的编写出相应的代码。
+
+```python
+# X轴方向Sobel算子与图像进行卷积
+conv_x = cv2.filter2D(img, -1, kx)
+plt.imshow(conv_x[:, :, ::-1])
+plt.axis('off')
+```
+
+可以观察到，沿$X$轴方向的梯度$\boldsymbol{I}_x$，也就是垂直方向上的边缘信息被有效检测出，如手臂的线条、帽子等。然后，再计算图像$Y$轴方向的梯度。
+
+```python
+# Y轴方向Sobel算子与图像进行卷积
+conv_y = cv2.filter2D(img, -1, ky)
+plt.imshow(conv_y[:, :, ::-1])
+plt.axis('off')
+```
+
+```python
+E = abs(conv_x) + abs(conv_y)
+plt.imshow(E[:, :, ::-1])
+plt.axis('off')
+```
+
+接下来进行Canny算子的编写。首先进行图像平滑。
+
+```python
+from utils import *
+# 设定高斯核的大小与方差
+kernel_size = 5
+sigma = 1.5
+
+# 导入一张图像
+img = Image.open('lena.jpeg')
+
+# 将其转为灰度图像
+img = img.convert('L')
+img = np.array(img)
+
+# 构造高斯卷积核
+kernel = gaussian_kernel(kernel_size, sigma)
+
+# 与图像进行卷积
+smoothed = cv2.filter2D(img, -1, kernel)
+
+# 展示图像
+plot_image(img, 'Original image')
+plot_image(smoothed, 'Smoothed image')
+```
+
+对图像梯度进行计算。
+
+```python
+# 求X轴方向梯度
+def partial_x(img):
+    
+    # 获得图像的大小
+    Hi, Wi = img.shape  
+    out = np.zeros((Hi, Wi))
+    
+    # 这里将卷积核均值化
+    k = np.array([[0,0,0],[0.5,0,-0.5],[0,0,0]])
+    
+    # 对图像进行卷积
+    out = cv2.filter2D(img, -1, k)
+    
+    return out
+
+# 求Y轴方向梯度
+def partial_y(img):
+    Hi, Wi = img.shape  
+    out = np.zeros((Hi, Wi))
+    k = np.array([[0,0.5,0],[0,0,0],[0,-0.5,0]])
+    out = cv2.filter2D(img, -1, k)
+    return out
+
+# 获得在两个方向上图像的梯度
+Gx = partial_x(smoothed)
+Gy = partial_y(smoothed)
+
+# 绘制图像梯度
+plot_image(Gx, 'Derivative in x direction')
+plot_image(Gy, 'Derivative in y direction')
+```
+
+```python
+# 计算梯度以及方向
+def gradient(img):
+    G = np.zeros(img.shape)
+    theta = np.zeros(img.shape)
+    dx = partial_x(img)
+    dy = partial_y(img)
+    
+    # 获得图像梯度
+    G = np.sqrt(dx**2 + dy**2)
+    
+    # 获得梯度方向
+    theta = np.rad2deg(np.arctan2(dy, dx))
+    
+    # 将梯度方向的大小调整为0-360之间
+    theta %= 360
+
+    return G, theta
+
+G, theta = gradient(smoothed)
+
+# 展示利用图像梯度得到的结果
+plot_image(np.uint8(G), 'Gradient magnitude')
+```
+
+使用边缘强度非最大值抑制。
+
+```python
+# 非最大值抑制算法
+def non_maximum_suppression(G, theta):
+    
+    # 获得梯度图的大小
+    H, W = G.shape
+
+    # 将梯度方向投影到最近的45度角空间中
+    theta = np.floor((theta + 22.5) / 45) * 45
+    theta %= 360
+    
+    # 最后输出的图像梯度
+    out = G.copy()
+    
+    for i in range(1, H-1):
+        for j in range(1,W-1):
+            
+            # 当前像素点的角度大小，可以将其分为4类
+            angle = theta[i,j]
+            
+            if angle == 0 or angle == 180:
+                ma = max(G[i, j-1], G[i, j+1])
+                
+            elif angle == 45 or angle == 45 + 180:
+                ma = max(G[i-1, j-1], G[i+1, j+1])
+                
+            elif angle == 90 or angle == 90 + 180:
+                ma = max(G[i-1, j], G[i+1,j])
+                
+            elif angle == 135 or angle == 135 + 180:
+                ma = max(G[i-1, j+1], G[i+1, j-1])
+                
+            else:
+                print(angle)
+                raise
+            # ma是当前像素点相邻两个邻居点的像素梯度的最大值
+            
+            # 如果ma的值大于当前像素点的梯度值，则认为当前点非边缘
+            # 并将该点的梯度值设置为0
+            if ma > G[i,j]:
+                out[i,j]=0
+    return out
+
+nms = non_maximum_suppression(G, theta)
+plot_image(np.uint8(nms), 'Non-maximum suppressed')
+```
+
+编程实现通过双阈值确定强弱边缘。
+
+```python
+# 双阈值确定强弱边缘
+def double_thresholding(img, high, low):
+    # 初始化强弱边缘为布尔矩阵
+    strong_edges = np.zeros(img.shape, dtype=np.bool_)
+    weak_edges = np.zeros(img.shape, dtype=np.bool_)
+    
+    # 获得输入图像大小
+    a,b = img.shape
+    for i in range(a):
+        for j in range(b):
+            # 大于Th阈值则为强边缘
+            if img[i,j] > high:
+                strong_edges[i,j] = 1
+                
+            # 小于Th阈值大于Tl阈值则为弱边缘
+            elif img[i,j] <= high and img[i,j] > low:
+                weak_edges[i, j] = 1
+
+    return strong_edges, weak_edges
+
+low_threshold = 3
+high_threshold = 6
+
+strong_edges, weak_edges = double_thresholding(nms, 
+                    high_threshold, low_threshold)
+
+# 返回强弱边缘叠加的边缘图
+edges = strong_edges * 1.0 + weak_edges * 0.5
+
+plot_image(strong_edges, 'Strong Edges')
+plot_image(edges, 'Strong+Weak Edges')
+```
+
+实现对弱边缘点的确定过程。
+
+```python
+# 获得在(x，y)处点的邻居
+def get_neighbors(x, y, H, W):
+    neighbors = []
+    for i in (x - 1, x, x + 1):
+        for j in (y - 1, y, y + 1):
+            if i >= 0 and i < H and j >= 0 and j < W:
+                if (i == x and j == y):
+                    continue
+                neighbors.append((i, j))
+
+    return neighbors
+
+# 判断弱边缘点是否为边缘
+def link_edges(strong_edges, weak_edges):
+    # 获得图的大小
+    H, W = strong_edges.shape
+    
+    # 获得强边缘点的位置
+    indices = np.stack(np.nonzero(strong_edges)).T
+    
+    # 初始化最终的结果，为布尔矩阵
+    edges = np.zeros((H, W), dtype=np.bool_)
+
+    weak_edges = np.copy(weak_edges)
+    edges = np.copy(strong_edges)
+    
+    # 将所有强边缘点的坐标组合成一个列表
+    q = [(i,j) for i in range(H) for j in range(W) if strong_edges[i,j]]
+    
+    while q:
+        
+        # pop()函数返回列表中的末尾元素，并将其从列表中删除
+        i, j = q.pop()
+        
+        # (a, b)是(i, j)的邻居
+        for a, b in get_neighbors(i, j, H, W):
+            
+            # 如果当前点是弱边缘点且在强边缘点的邻域内，即可认为该点是边缘点
+            if weak_edges[a][b]:
+                # 为了避免对同一弱边缘点重复判断，便将其值设置为0
+                weak_edges[a][b] = 0
+                
+                # 在边缘点中添加该弱边缘点
+                edges[a][b] = 1
+                
+                # 由于该弱边缘点已经变成边缘点，因此需要将其加入q中
+                # 通过将该点放进q中，在下一次迭代中可判断该点周围是否存在弱边缘点
+                q.append((a,b))
+                
+    return edges
+
+# 获得最终边缘图
+edges = link_edges(strong_edges, weak_edges)
+plot_image(edges, 'Final image')
+```
+
+综上，我们将Canny边缘检测器封装成如下函数：
+
+```python
+def canny(img, kernel_size=5, sigma=1.5, high=6, low=3):
+    
+    # 获取高斯滤波器
+    kernel = gaussian_kernel(kernel_size, sigma)
+    # 将图像进行高斯滤波
+    smoothed = cv2.filter2D(img, -1, kernel)    
+    # 得到图像的梯度图
+    G, theta = gradient(smoothed)
+    # 对梯度图进行nms
+    nms = non_maximum_suppression(G, theta)
+    # 获得强弱边缘信息
+    strong_edges, weak_edges = double_thresholding(nms, high, low)
+    # 对弱边缘进行分类，得到最终的边缘图
+    edge = link_edges(strong_edges, weak_edges)
+
+    return edge
+
+plot_image(img, 'Original image')
+canny_img = canny(img)
+plot_image(canny_img, 'Edges of image')
+```
+
+调整高斯核的大小与标准差，观察比较不同的平滑程度对边缘检测结果的影响。
+
+```python
+canny2 = canny(img, kernel_size=7, sigma=2)
+plot_image(canny2, 'Kernel Size: 7, Sigma: 2')
+
+canny2 = canny(img, kernel_size=9, sigma=2.5)
+plot_image(canny2, 'Kernel Size: 9, Sigma: 2.5')
+
+canny2 = canny(img, kernel_size=9, sigma=3)
+plot_image(canny2, 'Kernel Size: 9, Sigma: 3')
+```
+
+<!-- course-full-migration:hcv:lesson5:end -->
+
+
+<!-- course-full-migration:hcv:lesson6:start -->
+
+## 动手学计算机视觉 · 第6章 角点检测
+
+```python
+from utils import *
+
+# 计算角点响应函数
+def responseFunc(M):
+    # 设置超参数
+    k = 0.04
+    
+    # 计算M的行列式
+    det = np.linalg.det(M)
+    # 计算M的迹
+    trace = np.trace(M)
+    
+    # 计算角点响应函数
+    R = det - k * trace ** 2
+    
+    return R
+
+# Harris角点检测算法
+def harris_corners(src, NMS=False):
+    
+    # 获得输入图像的长宽
+    h, w = src.shape[:2]
+    
+    # 将图像转为灰度图像
+    gray_image = cv2.cvtColor(src, cv2.COLOR_BGR2GRAY)
+    
+    # 初始化角点矩阵
+    cornerPoint = np.zeros_like(gray_image,dtype=np.float32)
+    
+    # 计算图像沿横轴和纵轴的梯度
+    grad = np.zeros((h, w, 2), dtype=np.float32)
+    # x轴梯度
+    grad[:,:,0] = cv2.Sobel(gray_image, cv2.CV_16S, 1, 0)
+    # y轴梯度
+    grad[:,:,1] = cv2.Sobel(gray_image, cv2.CV_16S, 0, 1)
+    
+    # 计算黑塞矩阵内元素的值，此时的值是求和的结果，即M矩阵的元素
+    Ixx = grad[:,:,0] ** 2
+    Iyy = grad[:,:,1] ** 2
+    Ixy = grad[:,:,0] * grad[:,:,1]
+     
+    # 计算窗口内黑塞矩阵元素的值，窗函数使用高斯函数
+    Ixx = cv2.GaussianBlur(Ixx, (3, 3), sigmaX=2)
+    Iyy = cv2.GaussianBlur(Iyy, (3, 3), sigmaX=2)
+    Ixy = cv2.GaussianBlur(Ixy, (3, 3), sigmaX=2)
+    
+    for i in range(gray_image.shape[0]):
+        for j in range(gray_image.shape[1]):
+            
+            # 构建M矩阵
+            struture_matrix = [[Ixx[i][j], Ixy[i][j]], 
+                               [Ixy[i][j], Iyy[i][j]]]
+
+            # 计算角点响应函数
+            R = responseFunc(struture_matrix)
+            cornerPoint[i][j] = R
+
+    # 非最大抑制
+    corners = np.zeros_like(gray_image, dtype=np.float32)
+    threshold = 0.01
+    
+    # 返回所有角点响应的最大值
+    maxValue = np.max(cornerPoint)
+    
+    # 我们将角点响应函数的阈值设定为 threshold * maxValue
+    
+    for i in range(cornerPoint.shape[0]):
+        for j in range(cornerPoint.shape[1]):
+            
+            # 如果进行NMS操作
+            if NMS:
+                # 当前角点响应值大于阈值，同时也是邻居周围的最大值
+                if cornerPoint[i][j] > threshold * maxValue and \
+                    cornerPoint[i][j] == np.max(
+                    cornerPoint[max(0, i - 1):min(i + 1, h - 1), 
+                    max(0, j - 1):min(j + 1, w - 1)]):
+                    
+                    corners[i][j] = 255
+            else:
+                # 当前角点响应值大于阈值
+                if cornerPoint[i][j] > threshold * maxValue:
+                    corners[i][j] = 255
+                    
+    # 返回检测到的角点
+    return corners
+```
+
+```python
+# 图像素材来自opencvpython网站
+img = cv2.imread('sudoku.png')
+
+plt.imshow(img[:, :, ::-1])
+plt.axis('off')
+plt.title('Original Input')
+plt.show()
+
+response = harris_corners(img)
+img[response == 255] = [0, 0, 255]
+plt.imshow(img[:, :, ::-1])
+plt.axis('off')
+plt.title('Harris Corner Response')
+plt.show()
+```
+
+<!-- course-full-migration:hcv:lesson6:end -->
+
+
+<!-- course-full-migration:hcv:lesson7:start -->
+
+## 动手学计算机视觉 · 第7章 特征检测
+
+我们将通过编程实现SIFT算法。将SIFT的每一步流程都编写成一个函数。首先，我们来实现尺度空间的生成。
+
+```python
+import cv2
+import numpy as np
+from scipy.ndimage import maximum_filter
+import matplotlib.pyplot as plt
+import random
+
+# 生成指定数目的高斯核，并对图像做高斯滤波
+def generateGimage(image, sigma, num_layers = 8, k_stride = 2):
+    sigma_res = np.sqrt(np.max([(sigma ** 2) - ((1) ** 2), 0.01]))
+    # (0,0)表示卷积核的大小根据sigma来决定
+    image = cv2.GaussianBlur(image, (0, 0), sigmaX=sigma_res, 
+                             sigmaY=sigma_res)
+    
+    # 生成高斯核
+    k = 2 ** (1 / k_stride)
+    gaussian_kernels = np.zeros(num_layers)
+    # 第一层高斯就是1.6
+    gaussian_kernels[0] = sigma
+    
+    for i in range(1, num_layers):
+        # 根据高斯的性质，可以将大的高斯核拆分，减少计算量
+        gaussian_old = k**(i-1) * sigma
+        gaussian_new = k * gaussian_old
+        gaussian_kernels[i] = np.sqrt(gaussian_new**2 - gaussian_old**2)
+    
+    # 至此，我们已经得到一系列高斯核
+    
+    # 进行高斯模糊
+    gaussian_images = [image]
+    for kernel in gaussian_kernels:
+        tmp_image = cv2.GaussianBlur(image, (0, 0), sigmaX=kernel, 
+                                     sigmaY=kernel)
+        gaussian_images.append(tmp_image)
+    
+    # 返回不同高斯核对图像滤波的结果
+    return np.array(gaussian_images)
+        
+    
+# 生成DoG空间
+def generateDoGSpace(gaussian_images):
+    dog_images = []
+    for img1, img2 in zip(gaussian_images, gaussian_images[1:]):
+        dog_images.append(img2 - img1)
+    return dog_images
+```
+
+在生成图像的尺度空间之后，需要检测图像的特征点，这包含以下两个步骤：1.判断每个位置其是否为局部极值点；2.若为极值点，则对其进行定位与筛选，并计算最终选出的特征点的特征。
+
+```python
+# 1.判别当前像素点是否为局部最大值点
+def isLocalExtremum(l1, l2, l3, threshold):
+    # l1，l2，l3是DoG尺度空间中相邻的3层，大小均已被切片成 3*3
+    # 即[l1,l2,l3]是一个cube
+    # 需要确定l2层的中心位置，即(1,1)位置是否为极值点
+    # threshold是一个设定的阈值，l2[1,1]必须大于阈值才可进行极值点的判定
+    if l2[1,1] > threshold:
+        if l2[1,1] > 0:
+            return np.all(l2[1,1]>=l1) and np.all(l2[1,1]>=l3) \
+                    and np.sum(l2[1,1]<l2)==0
+        
+        elif l2[1,1] < 0:
+            return np.all(l2[1,1]<=l1) and np.all(l2[1,1]<=l3) \
+                    and np.sum(l2[1,1]>l2)==0
+    return False
+```
+
+```python
+# 2.若为极值点，则对其进行定位与筛选，并计算最终选出的特征点的特征。
+# 在这一模块中，我们将编写实现计算特征点各个属性
+# 参考7.2.2节以及7.2.3节
+
+# 计算极值点特征
+def computeBlobAttribute(x, y, layer, dog_images, sigma, threshold,
+                        border, num_layers, g_image, corners, 
+                        scales, orientations, layers):
+    # 计算(x,y)位置的特征点的特征
+    # 此时假设该位置的点为邻域内的最大值
+    # 首先需要对其进行筛选，根据牛顿迭代法判定是否为真正的极值点
+    # 筛除低对比度的特征点
+    # 消除边缘响应
+    # 在此之后便可得到特征点的信息
+    
+    gamma = 10
+    image_shape = dog_images[0].shape
+    out_flag = False
+    
+    # 使用牛顿迭代法得到极值点
+    # 至多更新5次，如果未收敛，则认为该候选点不是极值点
+    for iter_num in range(5):
+        # 得到DoG空间中相邻的3层
+        img1, img2, img3 = dog_images[layer-1:layer+2]
+        # 对这3层进行切片，得到大小为3*3的3层
+        cube = np.array([img1[x-1:x+2, y-1:y+2], 
+                         img2[x-1:x+2, y-1:y+2],
+                         img3[x-1:x+2, y-1:y+2]])
+        
+        # 分别得到cube的一二阶导数
+        grad = compute1derivative(cube)
+        hessian = compute2derivative(cube)
+        
+        # 解方程得到牛顿迭代的更新值
+        update = -np.linalg.lstsq(hessian, grad, rcond=None)[0]
+        # 如果移动的距离太小，说明当前点里极值已收敛，直接返回当前点即可
+        if abs(update[0]) < 0.5 and abs(update[1]) < 0.5 \
+            and abs(update[2]) < 0.5:
+            break
+        # 更新当前点
+        y += int(round(update[0]))
+        x += int(round(update[1]))
+        layer += int(round(update[2]))
+        # 确保新的cube在DoG空间里
+        if x < border or x >= image_shape[0] - border \
+                        or y < border \
+                        or y >= image_shape[1] - border \
+                        or layer < 1 or layer > num_layers - 2:
+            # 若不在空间中，则 out_flag = True
+            out_flag = True
+            break
+        
+    # 超出空间大小或者未不收敛，直接返回
+    if out_flag or iter_num >= 4:
+        return 
+    
+    # 使用公式计算极值点的对比度
+    Extremum = cube[1, 1, 1] + 0.5 * np.dot(grad, update)
+    # 筛除低对比度的特征点
+    if np.abs(Extremum) >= threshold:
+        # 得到xy的黑塞矩阵
+        xy_hessian = hessian[:2, :2]
+        xy_hessian_trace = np.trace(xy_hessian)
+        xy_hessian_det = np.linalg.det(xy_hessian)
+        # 消除边缘响应
+        if xy_hessian_det > 0 and \
+            (xy_hessian_trace ** 2) / xy_hessian_det < \
+            ((gamma + 1) ** 2) / gamma:
+            # 极值点坐标
+            pt = ((y + update[0]), (x + update[1]))
+            # 极值点尺度
+            size = sigma * (2 ** ((layer + update[2])))
+            # 计算特征点的方向（主方向和辅方向）
+            # 利用computeOrien()函数进行计算
+            orien_list = computeOrien(pt, size, layer, g_image)
+            for tmp_orien in orien_list:
+                # 尺度
+                scales.append(size)
+                # 位置
+                layers.append(layer)
+                corners.append(pt)
+                # 方向
+                orientations.append(tmp_orien)
+    return
+```
+
+接着对上述代码中出现的一些函数进行进一步的实现。
+
+```python
+# 编写一些数学函数
+
+# 计算一阶导数
+def compute1derivative(cube):
+    # cube是由DoG空间中相邻的3层组成，其中每层的大小被切片成 3*3
+    # 需要计算cube正中心位置的梯度
+    dx = (cube[1, 1, 2] - cube[1, 1, 0]) / 2
+    dy = (cube[1, 2, 1] - cube[1, 0, 1]) / 2
+    ds = (cube[2, 1, 1] - cube[0, 1, 1]) / 2
+    return np.array([dx, dy, ds])
+
+# 计算二阶导数
+def compute2derivative(cube):
+    # cube是由DoG空间中相邻的3层组成，其中每层的大小被切片成 3*3
+    # 需要计算cube正中心位置的梯度
+    
+    # 根据二阶导数的定义写出各个分量
+    center = cube[1, 1, 1]
+    
+    dxx = cube[1, 1, 2] + cube[1, 1, 0] - 2 * center
+    dyy = cube[1, 2, 1] + cube[1, 0, 1] - 2 * center
+    dss = cube[2, 1, 1] + cube[0, 1, 1] - 2 * center
+
+    dxy = (cube[1, 2, 2] - cube[1, 2, 0] 
+           - cube[1, 0, 2] + cube[1, 0, 0]) / 4
+    dxs = (cube[2, 1, 2] - cube[2, 1, 0] 
+           - cube[0, 1, 2] + cube[0, 1, 0]) / 4
+    dys = (cube[2, 2, 1] - cube[2, 0, 1] 
+           - cube[0, 2, 1] + cube[0, 0, 1]) / 4
+    
+    return np.array([[dxx, dxy, dxs], [dxy, dyy, dys],[dxs, dys, dss]])
+```
+
+```python
+# 计算特征点的方向
+def computeOrien(pt, size, layer, g_image):
+    # pt为特征点的位置
+    # size为对应的尺度大小
+    # layer为特征点所在层级
+    # g_image为高斯尺度空间的一层，即 g_images[layer]
+    
+    # 1.5倍的3sigma原则，决定圆半径的大小
+    radius = int(round(3 * size * 1.5))
+    image_shape = g_image.shape
+    # 设置直方图柱的数量
+    num_bins = 36
+    histogram = np.zeros(num_bins)
+    smooth_histogram = np.zeros(num_bins)
+    orien_list = []
+
+    # 遍历以特征点为中心的块状区域，块状区域的边长为2*radius
+    for i in range(-radius, radius + 1):
+        y = int(round(pt[1])) + i
+        # 判断坐标是否越界
+        if y > 0 and y < image_shape[0] - 1:
+            for j in range(-radius, radius + 1):
+                x = int(round(pt[0])) + j
+                # 判断坐标是否越界
+                if x > 0 and x < image_shape[1] - 1:
+                    # 计算当前位置的dx和dy
+                    dx = 0.5 * (g_image[y, x + 1] - g_image[y, x - 1])
+                    dy = 0.5 * (g_image[y + 1, x] - g_image[y - 1, x])
+                    # 计算当前位置梯度的值
+                    value = np.sqrt(dx * dx + dy * dy)
+                    # 计算当前位置梯度的方向
+                    orien = np.rad2deg(np.arctan2(dy, dx))
+                    # 高斯加权
+                    weight = np.exp(
+                        -0.5 / ((size*1.5) ** 2) 
+                        * (i ** 2 + j ** 2)
+                        )  
+                    histogram_index = int(
+                        round(orien * num_bins / 360.)
+                        )
+                    histogram[histogram_index % num_bins] += \
+                                weight * value
+
+    # 对直方图进行高斯平滑
+    for n in range(num_bins):
+        smooth_histogram[n] = (6 * histogram[n] 
+            + 4 * (histogram[n-1] + histogram[(n+1) % num_bins]) 
+            + histogram[n-2] + histogram[(n+2) % num_bins]) / 16.
+    # 选择主方向
+    orien_max = np.max(smooth_histogram)
+    orien_local_max = list(i for i in range(len(smooth_histogram)) 
+            if smooth_histogram[i] > smooth_histogram[i-1] and
+            smooth_histogram[i] > smooth_histogram[(i+1)%num_bins])
+    
+    # 选择辅方向
+    for index in orien_local_max:
+        if smooth_histogram[index] >= 0.8 * orien_max:
+            orien_list.append(index * 360. / num_bins)
+    
+    return orien_list
+```
+
+至此，可以编写确定特征点的函数模块。
+
+```python
+# 对一张图像进行特征点检测
+def detect_blobs(image):
+    sigma = 1.6
+    num_layers = 4
+    border = 5
+    k_stride = 1
+    
+    # 生成高斯尺度空间
+    g_images = generateGimage(image, sigma, num_layers, k_stride)
+    # 生成DoG空间
+    dog_images = generateDoGSpace(g_images)
+        
+    # 开始寻找块状区域
+    threshold = 0.02
+    corners = []
+    scales = []
+    orientations = []
+    layers = []
+    
+    for layer, (image1, image2, image3) in \
+        enumerate(zip(dog_images, dog_images[1:], dog_images[2:])):
+        # 忽略太靠近边缘的点
+        for x in range(border, image1.shape[0]-border):
+            for y in range(border, image2.shape[1]-border):
+                # 检测当前位置是否为局部极值
+                if isLocalExtremum(image1[x-1:x+2, y-1:y+2], 
+                                   image2[x-1:x+2, y-1:y+2], 
+                                   image3[x-1:x+2, y-1:y+2], 
+                                   threshold):
+                    # 如果是候选点，则进行进一步定位筛选，并返回其信息
+                    computeBlobAttribute(x, y, layer+1, dog_images, 
+                                         sigma, threshold, border, 
+                                         num_layers, g_images[layer], 
+                                         corners, scales, orientations, 
+                                         layers)
+                    
+    return g_images, corners, scales, orientations, layers
+```
+
+接下来，对检测到的特征点进行描述符的生成。
+
+```python
+# SIFT特征点描述符的生成
+def compute_descriptors(g_images, corners, scales, 
+                        orientations, layers):
+ 
+    if len(corners) != len(scales) \
+        or len(corners) != len(orientations):
+        raise ValueError(
+          '`corners`, `scales` and `orientations` \
+          must all have the same length.')
+    
+    descriptors_list = []
+    
+    for pt, size, orien, layer in \
+        zip(corners, scales, orientations, layers):
+        
+        # 读取特征点的各项信息
+        g_image = g_images[layer]
+        x, y = np.round(np.array(pt)).astype(np.int32)
+        orien = 360 - orien
+        
+        # 计算块状区域大小
+        win_s = 3 * size
+        win_l = int(round(min(2**0.5 * win_s * (4+1) / 2, 
+            np.sqrt(g_image.shape[0]**2+g_image.shape[1]**2))))
+        
+        # 用列表依次存储块状区域内所有点的信息
+        i_index = []
+        j_index = []
+        value_list = []
+        orien_index = []
+        
+        # 三维数组存储16个窗口的8个方向，为防止计算时边界溢出，
+        # 在行、列的首尾各扩展一次
+        result_cube = np.zeros((4 + 2, 4 + 2, 8)) 
+        
+        # 统计一个块状区域内16个子区域的像素梯度直方图
+        for i in range(-win_l, win_l+1):
+            for j in range(-win_l, win_l+1):
+                
+                # 获得旋转之后的坐标
+                i_rotate = j * np.sin(np.deg2rad(orien)) \
+                        + i * np.cos(np.deg2rad(orien))
+                j_rotate = j * np.cos(np.deg2rad(orien)) \
+                        - i * np.sin(np.deg2rad(orien))
+                
+                # 计算4*4子区域对应的下标
+                tmp_i = (i_rotate / win_s) + 2 - 0.5
+                tmp_j = (j_rotate / win_s) + 2 - 0.5
+                
+                # 邻域的点在旋转后，仍然处于4*4的区域内
+                if tmp_i > -1 and tmp_j > -1 \
+                    and tmp_i < 4 and tmp_j < 4:
+                    
+                    # 该特征点在原图像中的位置
+                    i_inimg = int(round(y + i))
+                    j_inimg = int(round(x + j))
+                    
+                    if i_inimg > 0 and j_inimg > 0 \
+                        and i_inimg < g_image.shape[0]-1 \
+                        and j_inimg < g_image.shape[1]-1:
+                        # 计算梯度大小
+                        dx = g_image[i_inimg, j_inimg + 1] \
+                            - g_image[i_inimg, j_inimg - 1]
+                        dy = g_image[i_inimg - 1, j_inimg] \
+                            - g_image[i_inimg + 1, j_inimg]
+                        grad_value = np.sqrt(dx**2 + dy**2)
+                        # 计算梯度方向
+                        grad_orien = np.rad2deg(
+                            np.arctan2(dy, dx)) % 360
+                        
+                        i_index.append(tmp_i)
+                        j_index.append(tmp_j)
+                        # 进行高斯加权
+                        g_weight = np.exp(-1 / 8 * (
+                            (i_rotate / win_s) ** 2 + 
+                            (j_rotate / win_s) ** 2)
+                            )
+                        value_list.append(g_weight * grad_value)
+                        # 将梯度方向投影到8个方向
+                        # 这里的grad_orien是原图像中的梯度
+                        # 需要叠加上旋转之后的角度
+                        orien_index.append(
+                            (grad_orien - orien) * 8 / 360)
+        
+        # 将每个方向的幅值插入进矩阵result_cube中
+        for i, j, value, orien1 in zip(i_index, j_index, value_list, orien_index):
+            tirlinearInterpolation(i, j, value, orien1, result_cube)
+            
+        descriptor = result_cube[1:-1, 1:-1, :].flatten()  
+        # 计算描述符的大小
+        l2norm = np.linalg.norm(descriptor)
+        # 设定阈值
+        threshold = l2norm * 0.2
+        # 将描述符进行截断，将大于阈值的值设定为阈值
+        descriptor[descriptor > threshold] = threshold
+        # 归一化，确保描述符具有尺度不变性
+        descriptor /= l2norm
+        # 添加描述符
+        descriptors_list.append(descriptor)
+        
+    return descriptors_list
+
+# 将每个方向的幅值插入进矩阵result_cube中
+def tirlinearInterpolation(i, j, value, orien, result_cube):
+    
+    # 由于位置坐标(i,j,orien)是一个浮点数，没有办法直接在result_cube中赋值
+    # 考虑到该浮点位置会对临近的8个整数坐标都有一定的贡献
+    # （可以将该浮点坐标想象成一个正方体中的一点，它对正方体的8个顶点都有贡献）
+    # 我们可以根据三线性插值法，根据该点到各顶点的距离为相邻的8个顶点赋值
+    # 感兴趣的同学可以自行学习三线性插值法
+    
+    # 对坐标先进性量化，将其转换为整数
+    i_quant = int(np.floor(i))
+    j_quant = int(np.floor(j))
+    orien_quant = int(np.floor(orien)) % 8
+    
+    # 计算量化前后的偏移量
+    i_residual = i - i_quant
+    j_residual =  j - j_quant
+    orien_residual = (orien - orien_quant) % 8
+    
+    # 根据三线性插值法写出当前位置对每个顶点的权重
+    c0 = (1 - i_residual) * value
+    c1 = i_residual * value
+    c11 = c1 * j_residual
+    c10 = c1 * (1 - j_residual)
+    c01 = c0 * j_residual
+    c00 = c0 * (1 - j_residual)
+    
+    c111 = c11 * orien_residual
+    c110 = c11 * (1 - orien_residual)
+    c101 = c10 * orien_residual
+    c100 = c10 * (1 - orien_residual)
+    c011 = c01 * orien_residual
+    c010 = c01 * (1 - orien_residual)
+    c001 = c00 * orien_residual
+    c000 = c00 * (1 - orien_residual)
+    
+    # 进行赋值操作
+    result_cube[i_quant + 1, j_quant + 1, orien_quant] += c000
+    result_cube[i_quant + 1, j_quant + 1, (orien_quant + 1) % 8] += c001
+    result_cube[i_quant + 1, j_quant + 2, orien_quant] += c010
+    result_cube[i_quant + 1, j_quant + 2, (orien_quant + 1) % 8] += c011
+    result_cube[i_quant + 2, j_quant + 1, orien_quant] += c100
+    result_cube[i_quant + 2, j_quant + 1, (orien_quant + 1) % 8] += c101
+    result_cube[i_quant + 2, j_quant + 2, orien_quant] += c110
+    result_cube[i_quant + 2, j_quant + 2, (orien_quant + 1) % 8] += c111
+    
+    return
+```
+
+至此，我们已经完成SIFT特征的编写。先导入两张图像，寻找他们的特征点。
+
+```python
+# 展示图像中的特征点
+def draw(img, corners):
+    # corners为特征点的坐标
+    img1 = img.copy()
+    for m in corners:
+        pt = (int(m[0]), int(m[1]))
+        cv2.circle(img1, pt, 1, (0,255,0), 2)
+    return img1
+```
+
+```python
+# 读取图像
+# img1 = cv2.imread('sift1.png', cv2.IMREAD_COLOR)
+# img2 = cv2.imread('sift2.png', cv2.IMREAD_COLOR)
+
+img1 = cv2.imread('test1.png', cv2.IMREAD_COLOR)
+img2 = cv2.imread('test2.png', cv2.IMREAD_COLOR)
+
+gray1 = cv2.cvtColor(img1, cv2.COLOR_BGR2GRAY) / 255.0
+gray2 = cv2.cvtColor(img2, cv2.COLOR_BGR2GRAY) / 255.0
+
+# 获得两张图像特征点的各项信息
+g_images1, corners1, scales1, orientations1, layers1 = \
+                                    detect_blobs(gray1)
+g_images2, corners2, scales2, orientations2, layers2 = \
+                                    detect_blobs(gray2)
+
+# 获得两张图像的SIFT特征点
+descriptors1 = compute_descriptors(g_images1, corners1, scales1, 
+                                   orientations1, layers1)
+descriptors2 = compute_descriptors(g_images2, corners2, scales2, 
+                                   orientations2, layers2)
+
+img1_detect = draw(img1, corners1)
+img2_detect = draw(img2, corners2)
+```
+
+```python
+# 展示两张图像的特征点
+plt.title('Output1')
+plt.axis('off')
+plt.imshow(img1_detect[:, :, ::-1])
+plt.show()
+
+plt.title('Output2')
+plt.axis('off')
+plt.imshow(img2_detect[:, :, ::-1])
+plt.show()
+```
+
+接下来，需要将寻找出的特征点进行匹配
+
+```python
+# 特征点匹配
+def match_descriptors(descriptors1, descriptors2):
+
+    max_index = np.zeros((len(descriptors1))) - 1
+    # 初始化第一和第二近的特征点对数组
+    maxmatch = np.zeros((len(descriptors1))) + 1e10
+    secmatch = np.zeros((len(descriptors1))) + 1e10
+    # 设定阈值
+    threshold = 0.8
+
+    for vec1_index in range(len(descriptors1)):
+        for vec2_index in range(len(descriptors2)):
+            # 计算特征点对的距离
+            distance = np.linalg.norm(descriptors1[vec1_index] \
+                                      - descriptors2[vec2_index])
+            if distance < maxmatch[vec1_index]:
+                # 更新当前最匹配的特征点
+                maxmatch[vec1_index] = distance
+                # 记录当前特征点对的距离
+                max_index[vec1_index] = vec2_index
+                
+            elif distance < secmatch[vec1_index]:
+                # 更新第二近特征点对的距离
+                # 这里只需要更新距离即可，因为不关心哪一个点是第二近的
+                secmatch[vec1_index] = distance
+
+    matches = []
+    # 返回匹配的特征点对的坐标信息
+    for i in range(len(descriptors1)):
+        if maxmatch[i] / secmatch[i] < threshold:
+            matches.append((i, int(max_index[i])))
+
+    return matches
+```
+
+```python
+def draw_matches(image1, image2, corners1, corners2, matches):
+    # 获得两张图像的分辨率
+    h1, w1 = image1.shape
+    h2, w2 = image2.shape
+    hres = 0
+    if h1 >= h2:
+        hres = int((h1 - h2) / 2)
+    
+        # 将两张图像拼接成高度一致的图像，方便进行特征点对的比对
+        match_image = np.zeros((h1, w1 + w2, 3), np.uint8)
+
+        # 对R、G、B图像分别处理
+        for i in range(3):
+            match_image[: h1, : w1, i] = image1
+            match_image[hres: hres + h2, w1: w1 + w2, i] = image2
+
+        for i in range(len(matches)):
+            m = matches[i]
+            # 获得匹配的特征点对在图中的坐标
+            pt1 = (int(corners1[m[0]][0]), int(corners1[m[0]][1]))
+            pt2 = (int(corners2[m[1]][0] + w1), 
+                   int(corners2[m[1]][1] + hres))
+            # 将其圈出
+            cv2.circle(match_image, pt1, 1, (0,255,0), 2)
+            cv2.circle(match_image, (pt2[0], pt2[1]), 1, (0,255,0), 2)
+            # 画线相连
+            cv2.line(match_image, pt1, pt2, (0, 0, 255))
+    else:
+        hres = int((h2 - h1) / 2)
+        
+         # 将两张图像拼接成高度一致的图像，方便进行特征点对的比对
+        match_image = np.zeros((h2, w1 + w2, 3), np.uint8)
+
+        # 对R、G、B图像分别处理
+        for i in range(3):
+            match_image[hres: hres + h1, : w1, i] = image1
+            match_image[: h2, w1: w1 + w2, i] = image2
+
+        for i in range(len(matches)):
+            m = matches[i]
+            # 获得匹配的特征点对在图中的坐标
+            pt1 = (int(corners1[m[0]][0]), 
+                   int(corners1[m[0]][1] + hres))
+            pt2 = (int(corners2[m[1]][0] + w1), 
+                   int(corners2[m[1]][1]))
+            # 将其圈出
+            cv2.circle(match_image, pt1, 1, (0,255,0), 2)
+            cv2.circle(match_image, (pt2[0], pt2[1]), 1, (0,255,0), 2)
+            # 画线相连
+            cv2.line(match_image, pt1, pt2, (0, 0, 255))
+        
+    return match_image
+```
+
+```python
+# 进行图像匹配
+matches = match_descriptors(descriptors1, descriptors2)
+# image1 = cv2.imread('sift1.png', cv2.IMREAD_GRAYSCALE)
+# image2 = cv2.imread('sift2.png', cv2.IMREAD_GRAYSCALE)
+
+image1 = cv2.imread('test1.png', cv2.IMREAD_GRAYSCALE)
+image2 = cv2.imread('test2.png', cv2.IMREAD_GRAYSCALE)
+
+# 绘制匹配连线
+match_image = draw_matches(image1, image2, corners1, corners2, matches)
+
+plt.title('Match')
+plt.imshow(match_image)
+plt.axis('off')
+```
+
+可以很明显的看出，两幅图像中相同的特征点完美的匹配在了一起。再这之后，便可以进行图像拼接等一系列后续操作了。
+
+<!-- course-full-migration:hcv:lesson7:end -->

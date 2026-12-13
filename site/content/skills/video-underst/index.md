@@ -6,8 +6,8 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
-version = 2
+updated_at = "2026-12-13 21:02"
+version = 3
 description = "视频理解：时序建模（3D卷积/双流/ViViT）、动作识别、时序动作定位与视频问答，含对比表、代码与面试追问链。"
 math = false
 +++
@@ -91,6 +91,136 @@ class VideoCls(nn.Module):
 - **Q：时序动作定位和目标检测区别？** → 定位是在时间轴上找动作起止（1D 区间），检测是在空间找目标框（2D）。
 - **Q：光流为什么贵？** → 需逐像素估计运动场，计算密集，常用 FlowNet/RAFT 加速。
 - **Q：视频理解和视频生成的联系？** → 理解是从视频提取语义（判别），生成是从文本/条件造视频（生成，见 `t2v`），表征可互相借鉴。
+
+<!-- course-full-migration:hcv:lesson15:start -->
+
+## 动手学计算机视觉 · 第15章 动作识别
+
+我们将开始动手实现一个C3D模型并在UCF101数据集上进行训练和测试。
+
+```python
+import torch.nn as nn
+
+class C3D(nn.Module):
+    """
+    C3D，Convolution 3D，即三维卷积
+    """
+
+    def __init__(self):
+        super(C3D, self).__init__()
+        # 注意到核函数为三维，符合三维卷积的要求
+        self.conv1 = nn.Conv3d(3, 64, kernel_size=(3, 3, 3), padding=(1, 1, 1))
+        self.pool1 = nn.MaxPool3d(kernel_size=(1, 2, 2), stride=(1, 2, 2))
+
+        self.conv2 = nn.Conv3d(64, 128, kernel_size=(3, 3, 3), padding=(1, 1, 1))
+        self.pool2 = nn.MaxPool3d(kernel_size=(2, 2, 2), stride=(2, 2, 2))
+
+        self.conv3a = nn.Conv3d(128, 256, kernel_size=(3, 3, 3), padding=(1, 1, 1))
+        self.conv3b = nn.Conv3d(256, 256, kernel_size=(3, 3, 3), padding=(1, 1, 1))
+        self.pool3 = nn.MaxPool3d(kernel_size=(2, 2, 2), stride=(2, 2, 2))
+
+        self.conv4a = nn.Conv3d(256, 512, kernel_size=(3, 3, 3), padding=(1, 1, 1))
+        self.conv4b = nn.Conv3d(512, 512, kernel_size=(3, 3, 3), padding=(1, 1, 1))
+        self.pool4 = nn.MaxPool3d(kernel_size=(2, 2, 2), stride=(2, 2, 2))
+
+        self.conv5a = nn.Conv3d(512, 512, kernel_size=(3, 3, 3), padding=(1, 1, 1))
+        self.conv5b = nn.Conv3d(512, 512, kernel_size=(3, 3, 3), padding=(1, 1, 1))
+        self.pool5 = nn.MaxPool3d(kernel_size=(2, 2, 2), stride=(2, 2, 2), padding=(0, 1, 1))
+
+        self.fc6 = nn.Linear(8192, 4096)
+        self.fc7 = nn.Linear(4096, 4096)
+        self.fc8 = nn.Linear(4096, 487)
+
+        self.dropout = nn.Dropout(p=0.5)
+
+        self.relu = nn.ReLU()
+        self.softmax = nn.Softmax()
+
+    def forward(self, x):
+
+        h = self.relu(self.conv1(x))
+        h = self.pool1(h)
+
+        h = self.relu(self.conv2(h))
+        h = self.pool2(h)
+
+        h = self.relu(self.conv3a(h))
+        h = self.relu(self.conv3b(h))
+        h = self.pool3(h)
+
+        h = self.relu(self.conv4a(h))
+        h = self.relu(self.conv4b(h))
+        h = self.pool4(h)
+
+        h = self.relu(self.conv5a(h))
+        h = self.relu(self.conv5b(h))
+        h = self.pool5(h)
+
+        h = h.view(-1, 8192)
+        h = self.relu(self.fc6(h))
+        h = self.dropout(h)
+        h = self.relu(self.fc7(h))
+        h = self.dropout(h)
+
+        logits = self.fc8(h)
+        probs = self.softmax(logits)
+
+        return probs
+```
+
+我们将基于C3D在UCF101数据集中实现视频动作识别。这里我们将直接调用已经完成的代码，你可以在GitHub链接中查看详细的项目。
+
+```python
+!git clone https://github.com/Niki173/C3D
+```
+
+在配置好UCF101数据集和模型预训练的权重之后，我们便可以进行C3D的训练。
+
+```python
+!python train.py
+```
+
+这里我们只展示部分训练流程。
+
+<center>
+    <img style="border-radius: 0.3125em;" 
+    src="https://pic4.zhimg.com/80/v2-bd336d8be7e7f738db8e2ab5ae73005f_1440w.jpg" width=1000>
+    <br>
+    <div style="color:orange; 
+    display: inline-block;
+    color: #999;
+    padding: 2px;"></div>
+</center>
+
+最后，我们在测试集上进行测试，准确率可达 96\%。
+
+<center>
+    <img style="border-radius: 0.3125em;" 
+    src="https://pic3.zhimg.com/80/v2-6ef00350bc6f67a587ff4aca92e6f16e_1440w.jpg" width=1000>
+    <br>
+    <div style="color:orange; 
+    display: inline-block;
+    color: #999;
+    padding: 2px;"></div>
+</center>
+
+<center>
+    <img style="border-radius: 0.3125em;" 
+    src="https://pic4.zhimg.com/80/v2-70f46ed956b35461b3539053311877c7_1440w.jpg" width=600>
+    <br>
+    <div style="color:orange; 
+    display: inline-block;
+    color: #999;
+    padding: 2px;"></div>
+</center>
+
+<!-- 目前的困难：
+1. 姿态估计的精确度问题：由于人体姿态估计系统使用的是多种视觉信息，如果它们不能够准确地追踪到人体的每个部位，那么估计出来的结果也会不准确。
+1. 尺度不变性问题：尽管现有的人体姿态估计算法可以处理不同尺度的图像，但它们仍然存在尺度不变性问题，即当姿态发生变化时，估计的结果可能会受到影响。
+1. 光照变化问题：由于光照变化会对视觉信息产生影响，因此人体姿态估计系统可能无法准确地识别不同光照环境下的人体部位。
+1. 复杂背景问题：复杂的背景可能会干扰人体姿态估计系统的性能，使得它无法准确地识别人体部位。 -->
+
+<!-- course-full-migration:hcv:lesson15:end -->
 
 ## 推荐学习资源
 
