@@ -6,8 +6,8 @@ level = "基础"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 15:47"
-version = 2
+updated_at = "2026-12-13 18:38"
+version = 3
 description = "聚类与降维：KMeans/KMeans++、DBSCAN、层次聚类、GMM，以及 PCA/t-SNE/UMAP 降维可视化，含原理、公式、对比表、代码与面试追问链。"
 math = true
 +++
@@ -102,6 +102,257 @@ Z = PCA(n_components=2).fit_transform(X)       # 线性降到2维
 - **Q：PCA 为什么要中心化/标准化？** → 中心化消除均值影响，标准化消除量纲差异。
 - **Q：t-SNE 和 PCA 区别？** → PCA 线性、保全局、可逆；t-SNE 非线性、保局部、主要用于可视化且结果随机。
 - **Q：怎么评估聚类效果（无标签）？** → 轮廓系数、Calinski-Harabasz、Davies-Bouldin 等内部指标（见 `metrics`）。
+
+<!-- course-full-migration:hands-on-ml:start -->
+## 第14章 k 均值聚类
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+dataset = np.loadtxt('kmeans_data.csv', delimiter=',')
+print('数据集大小：', len(dataset))
+```
+
+```text
+数据集大小： 80
+```
+
+```python
+# 绘图函数
+def show_cluster(dataset, cluster, centroids=None):  
+    # dataset：数据
+    # centroids：聚类中心点的坐标
+    # cluster：每个样本所属聚类
+    # 不同种类的颜色，用以区分划分的数据的类别
+    colors = ['blue', 'red', 'green', 'purple']
+    markers = ['o', '^', 's', 'd']
+    # 画出所有样例
+    K = len(np.unique(cluster))
+    for i in range(K):
+        plt.scatter(dataset[cluster == i, 0], dataset[cluster == i, 1], 
+            color=colors[i], marker=markers[i])
+
+    # 画出中心点
+    if centroids is not None:
+        plt.scatter(centroids[:, 0], centroids[:, 1], 
+            color=colors[:K], marker='+', s=150)  
+        
+    plt.show()
+
+# 初始时不区分类别
+show_cluster(dataset, np.zeros(len(dataset), dtype=int))
+```
+
+```python
+def random_init(dataset, K):
+    # 随机选取是不重复的
+    idx = np.random.choice(np.arange(len(dataset)), size=K, replace=False)
+    return dataset[idx]
+```
+
+```python
+def Kmeans(dataset, K, init_cent):
+    # dataset：数据集
+    # K：目标聚类数
+    # init_cent：初始化中心点的函数
+    centroids = init_cent(dataset, K)
+    cluster = np.zeros(len(dataset), dtype=int)
+    changed = True
+    # 开始迭代
+    itr = 0
+    while changed:
+        changed = False
+        loss = 0
+        for i, data in enumerate(dataset):
+            # 寻找最近的中心点
+            dis = np.sum((centroids - data) ** 2, axis=-1)
+            k = np.argmin(dis)
+            # 更新当前样本所属的聚类
+            if cluster[i] != k:
+                cluster[i] = k
+                changed = True
+            # 计算损失函数
+            loss += np.sum((data - centroids[k]) ** 2)
+        # 绘图
+        print(f'Iteration {itr}, Loss {loss:.3f}')
+        show_cluster(dataset, cluster, centroids)
+        # 更新中心点
+        for i in range(K):
+            centroids[i] = np.mean(dataset[cluster == i], axis=0)
+        itr += 1
+
+    return centroids, cluster
+```
+
+```python
+np.random.seed(0)
+cent, cluster = Kmeans(dataset, 4, random_init)
+```
+
+```text
+Iteration 0, Loss 711.336
+```
+
+```text
+Iteration 1, Loss 409.495
+```
+
+```text
+Iteration 2, Loss 395.264
+```
+
+```text
+Iteration 3, Loss 346.068
+```
+
+```text
+Iteration 4, Loss 294.244
+```
+
+```text
+Iteration 5, Loss 178.808
+```
+
+```text
+Iteration 6, Loss 151.090
+```
+
+```python
+def kmeanspp_init(dataset, K):
+    # 随机第一个中心点
+    idx = np.random.choice(np.arange(len(dataset)))
+    centroids = dataset[idx][None]
+    for k in range(1, K):
+        d = []
+        # 计算每个点到当前中心点的距离
+        for data in dataset:
+            dis = np.sum((centroids - data) ** 2, axis=-1)
+            # 取最短距离的平方
+            d.append(np.min(dis) ** 2)
+        # 归一化
+        d = np.array(d)
+        d /= np.sum(d)
+        # 按概率选取下一个中心点
+        cent_id = np.random.choice(np.arange(len(dataset)), p=d)
+        cent = dataset[cent_id]
+        centroids = np.concatenate([centroids, cent[None]], axis=0)
+
+    return centroids
+```
+
+```python
+cent, cluster = Kmeans(dataset, 4, kmeanspp_init)
+```
+
+```text
+Iteration 0, Loss 373.939
+```
+
+```text
+Iteration 1, Loss 158.147
+```
+
+```text
+Iteration 2, Loss 151.273
+```
+
+## 第15章 主成分分析
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+# 导入数据集
+data = np.loadtxt('PCA_dataset.csv', delimiter=',')
+print('数据集大小：', len(data))
+
+# 可视化
+plt.figure()
+plt.scatter(data[:, 0], data[:, 1], color='blue', s=10)
+plt.axis('square')
+plt.ylim(-2, 8)
+plt.grid()
+plt.xlabel(r'$x_1$')
+plt.ylabel(r'$x_2$')
+plt.show()
+```
+
+```text
+数据集大小： 500
+```
+
+```python
+def pca(X, k):
+    d, m = X.shape
+    if d < k:
+        print('k应该小于特征数')
+        return X, None
+
+    # 中心化
+    X = X - np.mean(X, axis=0)
+    # 计算协方差矩阵
+    cov = X.T @ X
+    # 计算特征值和特征向量
+    eig_values, eig_vectors = np.linalg.eig(cov)
+    # 获取最大的k个特征值的下标
+    idx = np.argsort(-eig_values)[:k]
+    # 对应的特征向量
+    W = eig_vectors[:, idx]
+    # 降维
+    X = X @ W
+    return X, W
+```
+
+```python
+X, W = pca(data, 2)
+print('变换矩阵：\n', W)
+
+# 绘图
+plt.figure()
+plt.scatter(X[:, 0], X[:, 1], color='blue', s=10)
+plt.axis('square')
+plt.ylim(-5, 5)
+plt.grid()
+plt.xlabel(r'$x_1$')
+plt.ylabel(r'$x_2$')
+plt.show()
+```
+
+```text
+变换矩阵：
+ [[ 0.90322448 -0.42916843]
+ [ 0.42916843  0.90322448]]
+```
+
+```python
+from sklearn.decomposition import PCA
+
+# 中心化
+X = data - np.mean(data, axis=0)
+pca_res = PCA(n_components=2).fit(X)
+W = pca_res.components_.T
+print ('sklearn计算的变换矩阵：\n', W)
+X_pca = X @ W
+
+# 绘图
+plt.figure()
+plt.scatter(X_pca[:, 0], X_pca[:, 1], color='blue', s=10)
+plt.axis('square')
+plt.ylim(-5, 5)
+plt.grid()
+plt.xlabel(r'$x_1$')
+plt.ylabel(r'$x_2$')
+plt.show()
+```
+
+```text
+sklearn计算的变换矩阵：
+ [[-0.90322448  0.42916843]
+ [-0.42916843 -0.90322448]]
+```
+
+<!-- course-full-migration:hands-on-ml:end -->
 
 ## 推荐学习资源
 
