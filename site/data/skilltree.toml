@@ -678,6 +678,14 @@ status = "planned"
 subdomains = ["机器学习"]
 
 [[skill]]
+id = "distribution-shift"
+name = "分布偏移与域适应"
+note = "协变量/标签/概念偏移、经验风险 vs 真实风险、重要性加权、在线学习与反馈循环"
+level = "基础"
+status = "planned"
+subdomains = ["机器学习"]
+
+[[skill]]
 id = "cpp-perf"
 name = "C++ 性能调优"
 note = "profiling、缓存友好代码、零成本抽象、内联与编译优化"
@@ -3345,7 +3353,7 @@ name = "人工智能"
 prefix = "算法"
 note = "算法工程师的地基：经典机器学习方法与深度学习训练工程。"
 color = "#38bdf8"
-skills = ["ml-linear", "metrics", "norm", "activation", "pt-autograd", "pt-data", "ml-tree", "ml-svm", "ml-cluster", "knn", "naive-bayes", "hmm", "dl-cnn", "dl-rnn", "transformer", "dl-train", "cv-det", "cv-seg", "cv-track", "cv-feature", "tf-attention", "tf-pos", "vit", "nlp-cls", "sentiment", "loss-func", "residual", "init", "data-aug", "rl-mdp", "rl-pg", "rl-ppo", "embedding", "vlm", "nerf", "gs", "pointcloud", "video-underst", "dqn", "sac", "a2c", "dialog-mgmt", "pose-6d", "depth-est", "mm-fusion", "feat-eng", "imbalanced", "gan-vae", "diffusion", "gnn", "t2i", "asr", "tts", "ocr", "img-edit", "ner", "mt", "summ", "ie", "eval-ml", "rl-lib", "semi-sup", "sparse-reward", "3d-gen", "3d-llm", "contrastive", "mask-recon", "moe", "rl-robot", "model-rl", "offline-rl", "marl", "flow-match", "kg", "safety-align", "automl", "meta-learn", "fed-learn", "t2v", "audio-lm", "omni", "open-vocab", "mlops", "model-monitor", "mamba", "ff-3d", "data-system", "data-loop"]
+skills = ["ml-linear", "metrics", "norm", "activation", "pt-autograd", "pt-data", "ml-tree", "ml-svm", "ml-cluster", "knn", "naive-bayes", "hmm", "dl-cnn", "dl-rnn", "transformer", "dl-train", "cv-det", "cv-seg", "cv-track", "cv-feature", "tf-attention", "tf-pos", "vit", "nlp-cls", "sentiment", "loss-func", "residual", "init", "data-aug", "distribution-shift", "rl-mdp", "rl-pg", "rl-ppo", "embedding", "vlm", "nerf", "gs", "pointcloud", "video-underst", "dqn", "sac", "a2c", "dialog-mgmt", "pose-6d", "depth-est", "mm-fusion", "feat-eng", "imbalanced", "gan-vae", "diffusion", "gnn", "t2i", "asr", "tts", "ocr", "img-edit", "ner", "mt", "summ", "ie", "eval-ml", "rl-lib", "semi-sup", "sparse-reward", "3d-gen", "3d-llm", "contrastive", "mask-recon", "moe", "rl-robot", "model-rl", "offline-rl", "marl", "flow-match", "kg", "safety-align", "automl", "meta-learn", "fed-learn", "t2v", "audio-lm", "omni", "open-vocab", "mlops", "model-monitor", "mamba", "ff-3d", "data-system", "data-loop"]
 
 [[domain]]
 name = "大小模型"

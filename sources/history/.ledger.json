@@ -2373,6 +2373,7 @@
  "site/content/skills/digital-twin/index.md": "8543ea3a13424679c71e51c283beb428bfe09a7c46591158751c3d119b93b98d",
  "site/content/skills/dist-train/index.md": "d9e2d1c232f7df24779c8981a3bebd9d3df7a1b190b57c1ad32139c862cb3dec",
  "site/content/skills/distill/index.md": "b9d439ee83bac53edc8e1a6ab5806b050de3613355cd2bafaaeeedb8bfe45b0f",
+ "site/content/skills/distribution-shift/index.md": "557895c9f5e57380d4c50a6b60f90cd7ab5c60b98f5045183b1f8c1014330bde",
  "site/content/skills/dl-cnn/index.md": "b4a9607271486135720c9ffe70cfa64d3ba7ded3755018dbf166674081e9f1e2",
  "site/content/skills/dl-gen/index.md": "da30b08b6917d4a18357a06b3bc4c1b1b7dc02a9907057ca5ed3b78a9644e5af",
  "site/content/skills/dl-matrixcalc/index.md": "7c16ff41ef8ed80552fd4c36efc92fb5a8f3d98c6766b0cf1b389e1ffb1e1dfe",
@@ -5007,6 +5008,7 @@
  "sources/content/skills/digital-twin.md": "ba86ccbc6414e9cab8f6ffbe5342690f5b58f7a9b6b9eefb0e02bc07eb607d0e",
  "sources/content/skills/dist-train.md": "eb1a51a5c9c839dd307986ee542f24d4249fd46552a4b29d90be01f8f782b581",
  "sources/content/skills/distill.md": "7f73cdee55dc9ed666411d7c4a78862c9b6b7ebb9b804eac82a520477ff75f71",
+ "sources/content/skills/distribution-shift.md": "15ddb4026cfc76856a3859d7f7335f9e1014e84e3c3d2295853bc08577c605c4",
  "sources/content/skills/dl-cnn.md": "928fb49359e56229e406b8b181451e1958d84225438ff33ee977f7fd155b8eb3",
  "sources/content/skills/dl-gen.md": "efb3ce59ee6d0bcd808a45e5ea76b186d1df5794fc2fa029c207a3f629d9f233",
  "sources/content/skills/dl-matrixcalc.md": "36a0fbcea42aed17ad5411f6dba15bc37754e2a429152cad190e6423208d0acf",
@@ -5289,6 +5291,6 @@
  "sources/positions.md": "a7484828d2f2e6df159590879c11af1184130c138cb773bf68362278846d12bd",
  "sources/research.md": "47e5ca681625fcb2c3f6a03cd380d1a1c612ac88ce0e9e5d36dc40cc993e90bd",
  "sources/resources.md": "4e658ae4147d81bade3c754c5df9f47288a0bf98c06d75fc9ef575741371ab43",
- "sources/skills.md": "e155d1ba6b466715874dcbac1d3d57025e56b6be26ca2340f3d38a6d65fc36aa",
+ "sources/skills.md": "a2a18824f69d86a7a9aa8f2e6acb7578c68c1411081d1026a13fbc44e6977391",
  "sources/techs.md": "fef143942cb1cb158bf0afcdb483c8f0c4521f54d0946ecfd2ff376b602d060c"
 }

@@ -1729,6 +1729,99 @@
       "corrected": [],
       "removed_wrong": [],
       "note": "算法岗宝典 readme.md，映射 无精准技能。"
+    },
+    "动手学深度学习 d2l::chapter_preliminaries/lookup-api.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "查阅文档：dir/help/?/?? 查 PyTorch API 的用法，纯工具使用方法，无精准技能映射。"
+    },
+    "动手学深度学习 d2l::chapter_linear-networks/linear-regression-concise.md": {
+      "verified_skills": [
+        "ml-linear",
+        "dl-train",
+        "init"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "线性回归简洁实现：DataLoader/Sequential(nn.Linear)/MSELoss/SGD/参数初始化/训练循环。核心知识点已被 ml-linear、dl-train、init 完整覆盖，属代码实战，跳过不重复。"
+    },
+    "动手学深度学习 d2l::chapter_linear-networks/linear-regression-scratch.md": {
+      "verified_skills": [
+        "ml-linear",
+        "dl-train",
+        "init",
+        "pt-autograd"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "线性回归从零实现：合成数据y=Xw+b+噪声、data_iter小批量、squared_loss、手写SGD、autograd。均属 ml-linear/dl-train 已讲内容，代码实战跳过。"
+    },
+    "动手学深度学习 d2l::chapter_linear-networks/softmax-regression-concise.md": {
+      "verified_skills": [
+        "nlp-cls",
+        "dl-num",
+        "loss-func"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "softmax简洁实现：重点讲 LogSumExp 数值稳定（减max防上溢、softmax+CE合并消exp），该知识点已在 dl-num/loss-func 覆盖；CrossEntropyLoss(from_logits) 与 nlp-cls 一致，跳过。"
+    },
+    "动手学深度学习 d2l::chapter_linear-networks/softmax-regression-scratch.md": {
+      "verified_skills": [
+        "nlp-cls",
+        "dl-train",
+        "loss-func"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "softmax从零实现：手写softmax/交叉熵/分类精度/训练。属 nlp-cls+dl-train 已覆盖的代码实战；练习提到 exp(50) 上溢问题已在 dl-num 讲，跳过。"
+    },
+    "动手学深度学习 d2l::chapter_multilayer-perceptrons/environment.md": {
+      "verified_skills": [
+        "distribution-shift",
+        "dl-train",
+        "rl-mdp"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "环境和分布偏移：三类偏移(协变量/标签/概念)、经验风险vs真实风险、重要性加权纠正、在线学习/老虎机/控制/RL分类法、反馈循环与公平性。旧映射无此技能——新建 distribution-shift.md 完整落文档；在线/RL分类部分 rl-mdp 已覆盖。"
+    },
+    "动手学深度学习 d2l::chapter_multilayer-perceptrons/kaggle-house-price.md": {
+      "verified_skills": [
+        "dl-train",
+        "feat-eng"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "Kaggle房价实战：数据预处理(缺失值/标准化/对数变换)、K折交叉验证、模型选择、提交。K折与模型选择已在 dl-train 完整覆盖，特征工程在 feat-eng，跳过。"
+    },
+    "动手学深度学习 d2l::chapter_multilayer-perceptrons/mlp-concise.md": {
+      "verified_skills": [
+        "activation",
+        "dl-train"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "MLP简洁实现：Sequential+Flatten+Linear+ReLU+Linear，训练同softmax。ReLU激活在 activation、训练在 dl-train 已覆盖，代码实战跳过。"
+    },
+    "动手学深度学习 d2l::chapter_multilayer-perceptrons/mlp-scratch.md": {
+      "verified_skills": [
+        "activation",
+        "dl-train",
+        "init"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "MLP从零实现：手写参数初始化、ReLU、模型、平方损失、训练。均属 activation/dl-train/init 已覆盖内容，代码实战跳过。"
+    },
+    "动手学深度学习 d2l::chapter_deep-learning-computation/custom-layer.md": {
+      "verified_skills": [
+        "dl-train"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "自定义层：继承 nn.Module 实现无参数层(CenteredLayer)与带参数层(MyLinear)、nn.Parameter、参数管理序列化。属框架工程实现，dl-train 已覆盖训练范式，无独立理论技能，跳过。"
     }
   }
 }

@@ -969,6 +969,14 @@ questions = [
 ]
 
 [[link]]
+id = "distribution-shift"
+neighbors = ["ml-linear", "metrics", "ml-tree", "ml-svm", "ml-cluster", "knn", "naive-bayes", "hmm"]
+positions = [
+]
+questions = [
+]
+
+[[link]]
 id = "cpp-perf"
 neighbors = ["pt-amp", "cuda", "pt-ckpt", "tuning", "simd", "dist-train", "quant", "prune"]
 positions = [

@@ -15,10 +15,10 @@
 6. 把该文档 key 写入 `docs-reading-state.json` 值为 `已读`，刷新本清单；当天 memory 日志追加一行。
 7. **一轮只处理 1 篇文档**；不 commit/push。
 
-## 进度：210/451 篇文档已读
+## 进度：220/451 篇文档已读
 
 
-## 动手学深度学习 d2l（99/129）
+## 动手学深度学习 d2l（109/129）
 
 
 ### chapter_preliminaries
@@ -28,7 +28,7 @@
 | `autograd.md` | 自动微分 | ✅ 已读 |
 | `calculus.md` | 微积分 | ✅ 已读 |
 | `linear-algebra.md` | 线性代数 | ✅ 已读 |
-| `lookup-api.md` | 查阅文档 | ⬜ 待读 |
+| `lookup-api.md` | 查阅文档 | ✅ 已读 |
 | `ndarray.md` | 数据操作 | ✅ 已读 |
 | `pandas.md` | 数据预处理 | ✅ 已读 |
 | `probability.md` | 概率 | ✅ 已读 |
@@ -38,11 +38,11 @@
 | 文档 | 标题/主题 | 状态 |
 |---|---|---|
 | `image-classification-dataset.md` | 图像分类数据集 | ✅ 已读 |
-| `linear-regression-concise.md` | 线性回归的简洁实现 | ⬜ 待读 |
-| `linear-regression-scratch.md` | 线性回归的从零开始实现 | ⬜ 待读 |
+| `linear-regression-concise.md` | 线性回归的简洁实现 | ✅ 已读 |
+| `linear-regression-scratch.md` | 线性回归的从零开始实现 | ✅ 已读 |
 | `linear-regression.md` | 线性回归 | ✅ 已读 |
-| `softmax-regression-concise.md` | softmax回归的简洁实现 | ⬜ 待读 |
-| `softmax-regression-scratch.md` | softmax回归的从零开始实现 | ⬜ 待读 |
+| `softmax-regression-concise.md` | softmax回归的简洁实现 | ✅ 已读 |
+| `softmax-regression-scratch.md` | softmax回归的从零开始实现 | ✅ 已读 |
 | `softmax-regression.md` | softmax回归 | ✅ 已读 |
 
 ### chapter_multilayer-perceptrons
@@ -51,10 +51,10 @@
 |---|---|---|
 | `backprop.md` | 前向传播、反向传播和计算图 | ✅ 已读 |
 | `dropout.md` | 暂退法（Dropout） | ✅ 已读 |
-| `environment.md` | 环境和分布偏移 | ⬜ 待读 |
-| `kaggle-house-price.md` | 实战Kaggle比赛：预测房价 | ⬜ 待读 |
-| `mlp-concise.md` | 多层感知机的简洁实现 | ⬜ 待读 |
-| `mlp-scratch.md` | 多层感知机的从零开始实现 | ⬜ 待读 |
+| `environment.md` | 环境和分布偏移 | ✅ 已读 |
+| `kaggle-house-price.md` | 实战Kaggle比赛：预测房价 | ✅ 已读 |
+| `mlp-concise.md` | 多层感知机的简洁实现 | ✅ 已读 |
+| `mlp-scratch.md` | 多层感知机的从零开始实现 | ✅ 已读 |
 | `mlp.md` | 多层感知机 | ✅ 已读 |
 | `numerical-stability-and-init.md` | 数值稳定性和模型初始化 | ✅ 已读 |
 | `underfit-overfit.md` | 模型选择、欠拟合和过拟合 | ✅ 已读 |
@@ -64,7 +64,7 @@
 
 | 文档 | 标题/主题 | 状态 |
 |---|---|---|
-| `custom-layer.md` | 自定义层 | ⬜ 待读 |
+| `custom-layer.md` | 自定义层 | ✅ 已读 |
 | `deferred-init.md` | 延后初始化 | ⬜ 待读 |
 | `model-construction.md` | 层和块 | ⬜ 待读 |
 | `parameters.md` | 参数管理 | ⬜ 待读 |
