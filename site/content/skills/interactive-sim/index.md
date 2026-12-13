@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "交互式世界仿真：动作条件生成环境、闭环 rollout、状态记忆、实时反馈与 sim-to-real 校准。"
 math = false

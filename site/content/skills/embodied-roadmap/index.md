@@ -6,6 +6,7 @@ level = "资深"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "机器人技术路线规划：从 demo 到产品的成功率、安全、成本权衡，含对比表与面试追问链。"
 math = false

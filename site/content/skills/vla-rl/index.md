@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "VLA 在线 RL 后训练：成功信号组内优势、Flow-Noise/SDE、专家干预与数字孪生抗过拟合。"
 math = true

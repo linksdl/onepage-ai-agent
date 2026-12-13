@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "结构化/非结构化剪枝、稀疏训练、迭代幅度剪枝、Lottery Ticket 假设与剪枝微调，含方法对比、代码与面试追问链。"
 math = false

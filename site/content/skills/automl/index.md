@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "AutoML：超参数优化（贝叶斯优化）、神经架构搜索（NAS）、早停与多保真度，含对比表与面试追问链。"
 math = false

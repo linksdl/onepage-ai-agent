@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "传感器仿真：相机-LiDAR 联合生成、多视角同步、噪声模型与时间偏移建模。"
 math = true

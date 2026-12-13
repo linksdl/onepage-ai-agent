@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "全模态大模型：文本/图像/音频/视频统一建模、多模态架构（LLaVA/Qwen-VL/Gemini）、跨模态对齐与指令微调，含对比表与面试追问链。"
 math = false

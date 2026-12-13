@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "蒙特卡洛与时序差分：MC 预测/控制、TD(0)/TD(λ)、Sarsa vs Q-learning、自举与采样、偏差-方差权衡与收敛性，含公式、对比表、代码与面试追问链。"
 math = true

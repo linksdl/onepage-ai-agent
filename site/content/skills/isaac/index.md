@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "Isaac Sim/Gym：NVIDIA GPU 并行物理仿真、Isaac Lab RL 训练环境、域随机化与 Sim2Real，含代码与面试追问链。"
 math = false

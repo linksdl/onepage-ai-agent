@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "世界模型长时程 rollout 漂移：误差累积、理论界与漂移控制。"
 math = true

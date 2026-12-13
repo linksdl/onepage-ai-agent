@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "仿真到现实的差距度量：SRCC、离线回放误差、轨迹 MAE/RMSE、视觉 FID/SSIM。"
 math = true

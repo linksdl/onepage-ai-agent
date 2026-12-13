@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "GAN 与 VAE：对抗训练、变分下界与重参数化、隐空间结构，以及 AE/去噪 AE/稀疏 AE/VAE/GAN 的取舍与稳定性工程。"
 math = false

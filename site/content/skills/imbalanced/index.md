@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "类别不平衡学习：重采样、类别权重、代价敏感与 Focal Loss，阈值选择、校准、PR-AUC 评测与业务落地。"
 math = false

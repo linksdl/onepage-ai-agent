@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "共享黑板协作：Blackboard 模式、共享状态与并发读写、冲突控制与版本一致性，含对比表与面试追问链。"
 math = false

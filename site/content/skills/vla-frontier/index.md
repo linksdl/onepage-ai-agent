@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "前沿 VLA 变体：CoT-VLA 视觉思维链、SmolVLA 轻量高效、ForceVLA 力感知 MoE、TLA/VTLA 触觉语言动作、VLA 蒸馏与 action head 对比，含谱系、对比表、代码与面试追问链。"
 +++

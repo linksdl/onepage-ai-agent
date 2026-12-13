@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "PBR 基于物理的渲染：材质与光照模型、BRDF、能量守恒、仿真保真度与实时渲染权衡，含公式、对比表与面试追问链。"
 math = true

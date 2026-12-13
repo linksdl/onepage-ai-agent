@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "多轮对话管理：对话状态跟踪、槽位管理、上下文衔接与话题切换，含对比表与面试追问链。"
 math = false

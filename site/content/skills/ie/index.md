@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "信息抽取：命名实体、关系与事件抽取、结构化输出 schema、小模型微调与高吞吐隐私敏感场景落地。"
 math = false

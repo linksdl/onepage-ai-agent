@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "预训练数据工程：清洗/去重/配比/质量过滤、数据污染检测、中期训练退火（Llama3/OLMo2/Qwen3），含对比表与面试追问链。"
 math = false

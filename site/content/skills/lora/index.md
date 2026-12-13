@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "LoRA / QLoRA 参数高效微调：冻结底座权重，用一对低秩矩阵拟合参数更新量，训练只动极小一部分参数、推理可合并零延迟。含低秩分解原理与初始化门道、rank/alpha/target_modules 选型、QLoRA 的 NF4+双重量化+分页优化器三件套、AdaLoRA/DoRA 等变体、PEFT 库实战与显存优化。"
 math = true

@@ -6,6 +6,7 @@ level = "基础"
 status = "learning"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "目标跟踪：单目标跟踪、相关滤波、SDE/判别式跟踪方法，与多目标跟踪的区别，含对比表与面试追问链。"
 math = false

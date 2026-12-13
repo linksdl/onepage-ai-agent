@@ -6,6 +6,7 @@ level = "基础"
 status = "learning"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "图像分割：语义/实例/全景分割的区别、转置卷积与上采样、FCN 全卷积网络、U-Net 编解码跳连，并延伸到 Mask R-CNN、DeepLab 与 Segment Anything(SAM)。以动手学深度学习语义分割章节为主体，含公式、图、代码与面试追问链。"
 math = true

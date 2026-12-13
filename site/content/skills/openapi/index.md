@@ -6,6 +6,7 @@ level = "基础"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "OpenAPI 与 JSON-RPC：接口描述协议、schema 驱动的工具生成、代码生成与 API 调试，含规范对比、代码与面试追问链。"
 math = false

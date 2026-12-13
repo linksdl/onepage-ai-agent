@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "子 Agent 派发：上下文隔离、任务契约、结果回传、Worker 池与文件隔离并行。"
 math = false

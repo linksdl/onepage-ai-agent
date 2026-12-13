@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "Actor-Critic 方法：A2C/A3C 优势 Actor-Critic、GAE 广义优势估计、IMPALA 重要性加权与并行采样，含公式、对比表与面试追问链。"
 math = true

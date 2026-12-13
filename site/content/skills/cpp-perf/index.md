@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "C++ 性能调优：profiling 定位瓶颈、缓存友好数据结构、零成本抽象、内联与编译器优化，含对比表与面试追问链。"
 math = false

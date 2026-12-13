@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "开放词表感知：CLIP 文本-图像对齐、开放词表检测与分割（OWL-ViT/GroundingDINO/SAM+文本）、零样本迁移，含机制、对比表、代码与面试追问链。"
 math = false

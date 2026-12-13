@@ -6,6 +6,7 @@ level = "基础"
 status = "learning"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "ReAct：推理-行动交替、轨迹组织、失败恢复、CoT-only 幻觉/Act-only 规划缺失对照、扩展推理与工具调用原生统一，含机制、对比表与面试追问链。"
 math = false

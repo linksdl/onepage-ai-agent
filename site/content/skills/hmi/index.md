@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "人机共驾 HMI：接管请求 TOR、驾驶权交接、驾驶员状态监测、多模态提示、模式混淆防御与接管质量评测。"
 math = false

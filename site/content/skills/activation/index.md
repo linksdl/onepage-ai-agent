@@ -6,6 +6,7 @@ level = "入门"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "激活函数：为什么必须用非线性、Sigmoid/Tanh/ReLU 家族到 GELU/SiLU 的演进、梯度消失与神经元死亡的成因、零中心化，以及现代大模型如何选型。含公式(KaTeX)、家族谱系图(Mermaid)、对比表、PyTorch 代码与面试追问链。"
 math = true

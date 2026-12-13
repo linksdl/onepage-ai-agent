@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "文本摘要：抽取式与生成式方法、Seq2Seq/Transformer 与大模型摘要、长文档处理（分层/检索）、评估指标 ROUGE，含对比表与面试追问链。"
 math = false

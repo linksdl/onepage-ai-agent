@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "指令数据合成：Self-Instruct、Evol-Instruct、Magpie、多智能体协同与质量过滤。"
 math = false

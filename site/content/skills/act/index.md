@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "ACT：CVAE 动作分块、高频双臂模仿、Action Chunking 与时序聚合，缓解模仿学习的因果混淆与复合误差，含对比表与面试追问链。"
 math = false

@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "时延吞吐调优：TTFT/TPOT 指标、批调度与并发调参、KV Cache 与显存权衡，含对比表与面试追问链。"
 math = false

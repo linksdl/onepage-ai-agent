@@ -6,6 +6,7 @@ level = "基础"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "MCP：工具、资源、提示三大原语，服务器开发、客户端集成，以及 WebMCP/MHS 等扩展方向。"
 math = false

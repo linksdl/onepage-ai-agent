@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "世界基础模型：面向物理 AI 的全模态 WFM、后训练、仿真与合成数据。"
 math = false

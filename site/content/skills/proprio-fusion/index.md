@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "本体感知融合：关节编码器/IMU/力矩/视觉的时空对齐、卡尔曼与 complementary filter、状态估计与漂移抑制，含公式与面试追问链。"
 math = true

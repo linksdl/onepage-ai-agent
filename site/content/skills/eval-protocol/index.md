@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "评测协议设计：可复现、低方差的评测流程，涵盖数据集划分、指标选择、统计显著性与防泄漏，含对比表与面试追问链。"
 math = false

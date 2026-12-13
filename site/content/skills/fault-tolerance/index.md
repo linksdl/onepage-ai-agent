@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "容错与故障恢复：看门狗、心跳≠健康分层检查、租约/fencing 防双主、重试-退避-熔断、幂等对账、单调时钟与时间同步预算，含面试追问链。"
 math = false

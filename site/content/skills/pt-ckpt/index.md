@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "checkpoint 与显存优化：模型保存恢复、梯度累积、显存分析、混合精度与 offload/重计算，含公式与面试追问链。"
 math = false

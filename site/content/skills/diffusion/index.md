@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "扩散模型：先系统性加噪再学反向去噪，从纯噪声一步步生成数据。含 DDPM 前向闭式解与反向建模、预测噪声的简化损失、DDIM 加速采样、Latent Diffusion 与 DiT、噪声调度与工程要点。"
 math = true

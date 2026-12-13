@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "混合专家 MoE：稀疏门控路由、Top-k 选择、专家负载均衡、稀疏推理与训练稳定性，含公式、对比表与面试追问链。"
 math = true

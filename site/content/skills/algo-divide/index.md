@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "分治：归并排序、快速选择（第 k 大，平均 O(n)）、最近点对，含递推分析、代码要点与面试追问链。"
 math = false

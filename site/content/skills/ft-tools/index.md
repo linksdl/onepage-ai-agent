@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "微调与 RL 训练工具：LLaMA-Factory/Axolotl/unsloth 微调框架、veRL/OpenRLHF 强化对齐、Rollout 引擎与权重同步、Reward 服务化，含对比表与面试追问链。"
 math = false

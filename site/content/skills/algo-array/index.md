@@ -6,6 +6,7 @@ level = "入门"
 status = "learning"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "数组与双指针：动态数组均摊扩容、前缀和/差分、双指针与滑动窗口，含复杂度对比、代码模板与面试追问链。"
 math = false

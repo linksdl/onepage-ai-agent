@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "视频词元化：连续/离散 latent 路线、时空压缩率与重建质量权衡。"
 math = true

@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "跨会话持久记忆：写入与检索策略、生命周期、三路混合检索、时近度/重要度/相关度加权与记忆失效治理。"
 math = false

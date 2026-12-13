@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "灵巧手操作：多指手（Allegro/Shadow/LEAP）建模、抓取与手内操作、触觉反馈、模仿学习与强化学习训练，含对比表与面试追问链。"
 math = false

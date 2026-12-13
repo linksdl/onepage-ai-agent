@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "点云处理与学习：PointNet 系、EdgeConv 动态图、Point Transformer、三维对比预训练、ICP/NDT 配准、下采样与几何特征，含架构对比、代码与面试追问链。"
 math = true

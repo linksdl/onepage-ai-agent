@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "世界基座模型下游定制：从通用 WFM 微调到场景/本体/任务专用世界模型。"
 math = false

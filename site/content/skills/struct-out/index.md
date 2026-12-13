@@ -6,6 +6,7 @@ level = "基础"
 status = "learning"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "结构化输出：JSON Schema 约束、函数式调用、校验修复与契约演进。"
 math = false

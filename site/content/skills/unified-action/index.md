@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "统一动作空间：跨具身维度规范化、离散化 token 化与可执行反解。"
 math = true

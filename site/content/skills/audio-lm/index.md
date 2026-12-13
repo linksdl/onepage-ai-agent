@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "音频语言模型：音频 token 化（SoundStream/EnCodec）、语音对话架构（SpeechGPT/Qwen-Audio）、实时语音交互与音频理解生成，含对比表与面试追问链。"
 math = false

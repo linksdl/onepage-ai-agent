@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "vLLM/SGLang 推理服务：PagedAttention、连续批处理、KV Cache 与吞吐调优。"
 math = false

@@ -6,6 +6,7 @@ level = "基础"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "自动驾驶硬件与计算平台：线控底盘、Orin/Thor/DriveOS、华为 MDC/地平线 J6 算力格局，含对比表与面试追问链。"
 math = false

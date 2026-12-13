@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "长上下文：RoPE 外推、位置插值与 NTK/YaRN、Ring Attention、LongLoRA、StreamingLLM 与上下文压缩。"
 math = false

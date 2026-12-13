@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "6D 位姿估计：PoseCNN/DenseFusion 等模型法与 PnP 等几何法、旋转表示与损失函数、遮挡与对称物体处理，含对比表与面试追问链。"
 math = true

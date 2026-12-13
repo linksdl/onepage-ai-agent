@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "视觉伺服：IBVS/PBVS、手眼标定与视觉闭环操作。"
 math = true

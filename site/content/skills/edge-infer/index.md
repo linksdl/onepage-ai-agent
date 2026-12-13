@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "端侧推理框架：MLC-LLM/MNN/llama.cpp/ExecuTorch/Ollama 与 NPU 适配，量化、算子融合与跨平台部署，含对比表与面试追问链。"
 math = false

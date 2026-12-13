@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-12"
 updated = "2026-12-12"
+updated_at = "2026-12-13 13:42"
 version = 1
 description = "REINFORCE、基线与方差缩减、探索-利用（ε-greedy/熵正则/参数噪声）、GAE"
 math = false

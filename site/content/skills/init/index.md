@@ -6,6 +6,7 @@ level = "基础"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "参数初始化：为什么初始化决定训练能否开始，梯度消失/爆炸与对称性破坏问题，Xavier/Glorot 与 Kaiming/He 初始化的推导与选择，正交初始化与预训练即初始化。以动手学深度学习「数值稳定性和模型初始化」一节为主体，含公式、代码与面试追问链。"
 math = true

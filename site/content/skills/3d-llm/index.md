@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "三维场景语言模型：点云 token 注入、ScanRefer 三维定位、EmbodiedScan 第一人称多任务、多视角 LMM、几何编码器接入、场景图持久记忆，含对比表与面试追问链。"
 math = false

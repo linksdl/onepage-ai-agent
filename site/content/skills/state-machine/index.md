@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "Agent 任务状态机：显式状态、转换守卫、断点恢复、循环控制与幂等执行。"
 math = false

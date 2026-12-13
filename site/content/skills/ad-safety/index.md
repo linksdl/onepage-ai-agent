@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "功能安全与法规：ISO 26262/ASIL 分级、SOTIF、冗余设计、L3+ 责任划分与各国法规，含对比表与面试追问链。"
 math = false

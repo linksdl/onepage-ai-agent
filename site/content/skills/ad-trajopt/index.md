@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "凸优化与轨迹规划：QP/SQP/MPC、Frenet 规划、EM Planner、安全走廊、PMP/HJB，含对比表与面试追问链。"
 math = false

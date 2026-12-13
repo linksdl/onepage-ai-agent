@@ -6,6 +6,7 @@ level = "基础"
 status = "mastered"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "Shell 工程能力：管道与重定向、文本处理、脚本编程、进程管理与安全执行。"
 math = false

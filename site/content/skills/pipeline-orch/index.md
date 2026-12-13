@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "流水线编排：阶段衔接、数据流传递、失败重试与断点恢复、并行阶段与依赖管理，含模式对比、代码与面试追问链。"
 math = false

@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "长时程世界状态保持：物体恒存、延迟物理效应、因果后果建模与可回滚的世界状态记忆。"
 math = false

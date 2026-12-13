@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "图像编辑：inpainting、指令式编辑、扩散模型可控生成、身份与风格保持、掩码设计和编辑质量评测。"
 math = false

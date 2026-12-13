@@ -6,6 +6,7 @@ level = "进阶"
 status = "learning"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 15:47"
 version = 2
 description = "Embedding 嵌入：把文本/图像等转成语义向量，使语义相近者在向量空间里距离更近。含句向量训练与对比学习、余弦相似度、指令化 embedding、向量库与近似最近邻检索、RAG 中的检索链路、常见失败模式（重复块/检索错答案）与选型评测。"
 math = true

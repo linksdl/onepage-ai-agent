@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "人体动作到机器人本体的重定向：运动学映射、约束优化、接触一致性与安全过滤。"
 math = true

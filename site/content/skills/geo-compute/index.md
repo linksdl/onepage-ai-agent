@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "计算几何在机器人中的应用：凸包、Voronoi、最近邻、GJK/SAT 碰撞检测，以及 k-d tree/BVH/octree/R-tree 空间索引。"
 math = false

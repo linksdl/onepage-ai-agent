@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "移动机器人：差速/阿克曼/全向底盘运动学、四足步态与 WBC、人形 ZMP/MPC、自主导航分层架构，含运动学推导、对比表、代码与面试追问链。"
 math = true

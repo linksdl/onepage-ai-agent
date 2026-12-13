@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "具身世界模型：潜在动态模型、Dreamer 潜想象、序列决策与观测模型、视频预测规划、世界模型中的 KL 散度与奖励预测，含公式、对比表、代码与面试追问链。"
 math = true

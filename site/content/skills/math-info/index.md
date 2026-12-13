@@ -6,6 +6,7 @@ level = "基础"
 status = "mastered"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "信息论：熵、条件熵与互信息、交叉熵、KL 散度、Jensen 不等式、最大熵及其在机器学习中的应用。"
 math = false

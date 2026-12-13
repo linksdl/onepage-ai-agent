@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 14:08"
 version = 2
 description = "深度学习优化器：从 SGD 到 Momentum、AdaGrad、RMSProp、Adam/AdamW 的演进与公式，学习率调度（warmup/cosine/阶梯）、梯度裁剪与训练稳定性，并延伸到 Muon/SOAP 等现代矩阵优化器。以动手学深度学习优化章节为主体，含公式、图、代码与面试追问链。"
 math = true

@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "车队学习：影子模式、数据回流与挖掘、OTA 迭代闭环、数据闭环与持续部署，含流程、对比表、代码与面试追问链。"
 math = false

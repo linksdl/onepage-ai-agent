@@ -6,6 +6,7 @@ level = "资深"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "部署感知系统共设计：实时性作为建模一等公民（Kairos）、延迟预算分解与端到端联合优化，含对比表与面试追问链。"
 math = false

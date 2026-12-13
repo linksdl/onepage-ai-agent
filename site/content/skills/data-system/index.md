@@ -6,6 +6,7 @@ level = "资深"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "数据方法论：数据分布分析、数据价值评估、以数据为中心的系统化改进思路，含对比表与面试追问链。"
 math = false

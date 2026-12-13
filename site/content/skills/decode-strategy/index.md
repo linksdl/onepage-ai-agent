@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "自回归解码策略：Greedy/Beam Search、Temperature/Top-k/Top-p 采样、Repetition Penalty，确定性与多样性权衡调参，含对比表与面试追问链。"
 math = false

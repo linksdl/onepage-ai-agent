@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "RL for Agent：用环境反馈与可验证奖励优化大模型 Agent，涵盖 RLHF/RLAIF、GRPO、工具使用与长程任务，含对比表与面试追问链。"
 math = false

@@ -6,6 +6,7 @@ level = "基础"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "残差连接：用捷径把输入直接加到输出上，为梯度开一条高速路，让上百层网络可训练。含残差块公式与梯度推导、退化问题、Bottleneck/Pre-Activation 结构、与 LayerNorm 残差流的关系（Pre/Post-Norm）、DenseNet 密集连接对比。"
 math = true

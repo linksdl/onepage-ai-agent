@@ -6,6 +6,7 @@ level = "入门"
 status = "learning"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "链表：虚拟头节点、快慢指针（Floyd 环检测/中点）、反转、跳表（Redis ZSet），含对比表与面试追问链。"
 math = false

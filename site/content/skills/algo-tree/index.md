@@ -6,6 +6,7 @@ level = "入门"
 status = "learning"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "树：四种遍历、BST 验证、AVL vs 红黑树、堆与 Top K，含对比表与面试追问链。"
 math = false

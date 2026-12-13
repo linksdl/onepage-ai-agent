@@ -6,6 +6,7 @@ level = "基础"
 status = "learning"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "思维链 CoT：让模型把复杂问题拆成一步步推理再给答案。含 CoT 为何有效的机制、Zero-shot/Few-shot CoT、Self-Consistency/Least-to-Most/ReAct/PoT 谱系、ToT/GoT/AoT 结构化搜索，以及从 prompt 层技巧到 o1/R1 训练层推理与 test-time scaling 的演进。"
 math = true

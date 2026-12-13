@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "人形全身运动控制：GMR 动作重定向、教师-学生全身跟踪、分层 RL 导航、蹲姿/行走 MDP 与 Isaac Gym 大规模并行训练，含架构、对比表、代码与面试追问链。"
 +++

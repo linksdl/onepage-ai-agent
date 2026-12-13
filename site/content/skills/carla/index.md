@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "CARLA 自动驾驶仿真：服务端/客户端架构、地图与天气、传感器套件、Actor 与自动驾驶Agent、场景批量生成、传感器同步与数据录制，含代码与面试追问链。"
 math = false

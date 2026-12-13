@@ -6,6 +6,7 @@ level = "基础"
 status = "learning"
 date = "2026-11-26"
 updated = "2026-11-26"
+updated_at = "2026-12-13 13:42"
 version = 1
 description = "自动驾驶入门知识框架：SAE 分级、传感器硬件、感知/定位/预测/规划/控制全栈、仿真数据集、端到端、V2X 与功能安全"
 math = false

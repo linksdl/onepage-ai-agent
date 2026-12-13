@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "自动标注：大模型蒸馏标注、4D 自动标注管线、VLM 自动打标与数据闭环，含对比表与面试追问链。"
 math = false

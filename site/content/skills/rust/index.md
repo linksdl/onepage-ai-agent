@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "Rust 内存安全与所有权、Send/Sync 并发、零成本抽象，以及 candle/mistral.rs 推理生态。"
 math = false

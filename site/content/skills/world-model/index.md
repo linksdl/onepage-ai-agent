@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "世界模型：视频生成式场景合成与隐式规划，自驾与具身通用，扩散/自回归两条路线。"
 math = true

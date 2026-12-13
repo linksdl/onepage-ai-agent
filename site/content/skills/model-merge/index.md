@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "模型融合：权重平均、Task Arithmetic、TIES/DARE、mergekit 与 LoRA 合并，含公式、对比表与面试追问链。"
 math = true

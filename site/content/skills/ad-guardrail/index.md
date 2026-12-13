@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "驾驶安全护栏：RSS 责任敏感安全模型、形式化安全判据、规则兜底与安全降级策略，含对比表与面试追问链。"
 math = false

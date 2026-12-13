@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "ZMP/Capture Point、步态规划与全身平衡，双足机器人稳定行走的核心判据。"
 math = true

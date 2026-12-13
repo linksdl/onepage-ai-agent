@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "文生图：扩散模型原理（DDPM/score）、DiT 架构、CLIP 文本对齐、Classifier-Free Guidance 与 ControlNet 可控生成，含公式与面试追问链。"
 math = true

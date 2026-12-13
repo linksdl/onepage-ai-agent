@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "缩放定律：Kaplan/Chinchilla 尺度律、数据-参数-算力配比、过训练与最优计算分配、涌现能力，含公式与面试追问链。"
 math = true

@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "Agent Skills：SKILL.md 规范、渐进式披露、打包分发、Prompt/Tool/Skill/Subagent 四层边界、自由度分级与三级发现优先级，含对比表与面试追问链。"
 math = false

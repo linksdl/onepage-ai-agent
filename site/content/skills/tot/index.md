@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "思维树：分支搜索、价值评估与回溯，IO/CoT/ToT 对比及 RAP 式 MCTS 推理。"
 math = false

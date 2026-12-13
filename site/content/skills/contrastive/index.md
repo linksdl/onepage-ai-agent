@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "对比学习：InfoNCE 损失、正负样本构造、MoCo/SimCLR/SimSiam/SwAV 自监督范式、温度系数与坍塌问题，含公式与面试追问链。"
 math = true

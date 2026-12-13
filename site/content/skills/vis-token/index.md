@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "视觉 token 化：patch/特征压缩、离散 token 与连续特征的表征选择。"
 math = false

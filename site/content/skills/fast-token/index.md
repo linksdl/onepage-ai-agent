@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "FAST：动作序列 token 化压缩、DCT 变换与离散化，提升自回归/VLA 动作生成的效率与精度，含对比表与面试追问链。"
 math = false

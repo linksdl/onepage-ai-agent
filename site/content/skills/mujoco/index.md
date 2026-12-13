@@ -6,6 +6,7 @@ level = "基础"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "MuJoCo：MJCF 建模、接触精度与软接触、MJX 并行仿真、DM Control/RoboSuite/robomimic/MetaWorld 基准，含建模要点、对比表与面试追问链。"
 math = false

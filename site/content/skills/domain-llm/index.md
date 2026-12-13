@@ -6,6 +6,7 @@ level = "资深"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "领域大模型落地方法论：场景定义、数据、技术选型（RAG/CPT/SFT/对齐）、评测与部署迭代的完整路径，含对比表与面试追问链。"
 math = false

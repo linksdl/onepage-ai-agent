@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 15:48"
 version = 2
 description = "HuggingFace 生态：transformers/datasets/accelerate/peft/trl、模型与数据集托管、pipeline 与微调工作流，含代码与面试追问链。"
 math = false

@@ -6,6 +6,7 @@ level = "基础"
 status = "mastered"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 15:44"
 version = 2
 description = "优化理论：凸集与凸函数（詹森不等式、Hessian 判据）、梯度下降/SGD（批量大小的统计-计算权衡）、牛顿法、拉格朗日对偶、L1/L2 正则与近端梯度。含公式与面试追问链。"
 math = true

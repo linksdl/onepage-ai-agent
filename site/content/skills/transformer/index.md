@@ -6,6 +6,7 @@ level = "基础"
 status = "planned"
 date = "2026-11-26"
 updated = "2026-11-26"
+updated_at = "2026-12-13 13:42"
 version = 1
 description = "Transformer 与 Attention 系统学习指南：架构组件、完整架构、预训练微调范式、架构变体全景、高效训练推理、长上下文与 Attention 机制专题"
 math = true

@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-12"
 updated = "2026-12-12"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "检索增强生成：让大模型在回答前先从外部知识库检索证据，用证据约束生成，缓解幻觉、时效与私域数据问题。含完整链路、分块/检索/重排优化与评测。"
 math = true

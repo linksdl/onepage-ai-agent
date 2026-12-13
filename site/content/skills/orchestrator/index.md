@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "Orchestrator 模式：主从式 Agent 编排、任务分派与结果汇总、子 Agent 生命周期管理与失败恢复，含架构、对比表、代码与面试追问链。"
 math = false

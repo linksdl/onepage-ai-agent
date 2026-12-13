@@ -6,6 +6,7 @@ level = "入门"
 status = "mastered"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "深度学习的微积分地基：导数与数值微分、偏导、梯度向量与常用求导公式、链式法则（反向传播的数学本质）。含梯度下降方向、Taylor/Hessian 延伸与面试追问链。"
 math = true

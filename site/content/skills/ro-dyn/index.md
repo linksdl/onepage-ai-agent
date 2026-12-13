@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "Euler-Lagrange 推导、M/C/g 标准动力学、牛顿-欧拉递推与接触互补问题。"
 math = true

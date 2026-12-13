@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "提示词工程：结构化提示、few-shot、思维链、角色设定与输出约束，含模式对比表与面试追问链。"
 math = false

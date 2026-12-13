@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "VLM 空间推理：坐标关系、距离判断、VSI-Bench、SpaceR 可验证奖励与分层空间认知。"
 math = false

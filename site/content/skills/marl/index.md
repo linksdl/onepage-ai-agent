@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "多智能体强化学习 MARL：CTDE 范式、QMIX/VDN 值分解、MAPPO 与独立学习、信用分配与非平稳性，含公式、对比表与面试追问链。"
 math = true

@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "第一人称数据管线：EgoMimic 类 egocentric 视频数据工程、手部/物体轨迹提取、动作重建与本体映射，含对比表与面试追问链。"
 math = false

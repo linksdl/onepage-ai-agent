@@ -6,6 +6,7 @@ level = "基础"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "高精度定位：GNSS/RTK/PPP-RTK、组合导航、VIO、LiDAR 定位（ICP/NDT/Scan Context），含对比表与面试追问链。"
 math = false

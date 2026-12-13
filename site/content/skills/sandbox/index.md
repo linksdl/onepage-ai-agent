@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "Agent 工具执行沙箱：容器隔离、资源限制、文件系统边界与网络最小权限。"
 math = false

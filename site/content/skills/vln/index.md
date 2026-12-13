@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "视觉语言导航：指令-路径对齐、R2R/REVERIE、地图记忆与前瞻探索。"
 math = false

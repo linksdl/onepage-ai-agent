@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "知识图谱：实体关系抽取、图谱构建与存储（Neo4j/SPARQL）、知识推理与补全、GraphRAG，含对比表与面试追问链。"
 math = true

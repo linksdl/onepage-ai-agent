@@ -6,6 +6,7 @@ level = "基础"
 status = "mastered"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "相机、LiDAR、毫米波特性，内外参标定、时间同步与多传感器融合基础。"
 math = true

@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "策略-控制接口设计：模型输出到执行器的映射、动作空间归一化、平滑滤波与安全限幅、控制频率与延迟处理，含代码与面试追问链。"
 math = true

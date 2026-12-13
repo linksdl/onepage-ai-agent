@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "三维生成：Zero-1-to-3 新视角合成、LRM 前馈单图重建、CAT3D 少图多视角、SAM 3D 几何+纹理+布局、可探索三维世界生成，含对比表与面试追问链。"
 math = false

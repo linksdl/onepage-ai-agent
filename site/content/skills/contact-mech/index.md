@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "接触力学：摩擦锥、接触动力学建模、软接触与抓取力学，机器人操作稳定性的物理基础，含对比表与面试追问链。"
 math = false

@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "cross-encoder 重排、混合检索融合、RRF 分数归一与 Top-K 质量问题定位。"
 math = true

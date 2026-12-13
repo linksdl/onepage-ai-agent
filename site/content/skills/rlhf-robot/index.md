@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "机器人策略偏好对齐：成对轨迹反馈、奖励模型、PPO/GRPO 更新与安全约束。"
 math = true

@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "知识蒸馏：软标签、特征蒸馏、大模型蒸馏、推理轨迹蒸馏（R1）、在线策略蒸馏（GKD），含对比表与面试追问链。"
 math = false

@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "NVIDIA Jetson 边缘计算：JetPack 工具链、TensorRT 推理部署、功耗与性能模式、传感器驱动与相机Pipeline，含代码命令与面试追问链。"
 math = false

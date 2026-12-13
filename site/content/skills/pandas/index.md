@@ -6,6 +6,7 @@ level = "基础"
 status = "mastered"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "Pandas 数据预处理：CSV/表读写、缺失值处理（插值/删除）、类别编码 get_dummies、转张量，并延伸到 groupby 聚合与大规模数据分块读写。以动手学深度学习「数据预处理」一节为主体，含代码与面试追问链。"
 math = false

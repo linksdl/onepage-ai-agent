@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "域随机化：视觉/物理/动力学参数扰动、随机化策略与课程、Sim2Real 泛化训练，含对比表与面试追问链。"
 math = false

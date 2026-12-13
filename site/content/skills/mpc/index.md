@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-12"
 updated = "2026-12-12"
+updated_at = "2026-12-13 13:42"
 version = 1
 description = "滚动时域优化、约束处理、OSQP/QP 求解器"
 math = false

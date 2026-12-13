@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "JEPA 联合嵌入预测架构：在表征空间预测被遮蔽内容，避免像素级重建，用于视觉、视频与具身世界模型。"
 math = false

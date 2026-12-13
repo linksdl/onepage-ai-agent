@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "轨迹预测：多模态轨迹生成、地图先验融合、交互建模与评估指标（ADE/FDE），含公式、对比表与面试追问链。"
 math = true

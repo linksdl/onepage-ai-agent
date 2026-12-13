@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "大模型评测：评测集建设、污染控制、基准选择、自动化评测框架、人工评测与统计显著性。"
 math = false

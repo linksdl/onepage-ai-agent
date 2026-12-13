@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "Triton：Python 级 GPU kernel 编程、tl.load/store 与块编程、算子融合与 FlashAttention 定制、性能调优，含代码与面试追问链。"
 math = true

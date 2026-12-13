@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "命名实体识别 NER：BIO/BILOU 标注、BiLSTM-CRF/BERT-CRF、嵌套实体与跨度方法、少样本与大模型抽取，含对比表与面试追问链。"
 math = true

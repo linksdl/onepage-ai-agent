@@ -6,6 +6,7 @@ level = "基础"
 status = "learning"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "三维几何与旋转表示：SO(3)/SE(3)、欧拉角与四元数、李代数扰动模型、坐标变换链，含公式、对比表、代码与面试追问链。"
 math = true

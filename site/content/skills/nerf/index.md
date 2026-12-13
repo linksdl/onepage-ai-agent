@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "NeRF：体渲染方程、位置编码、Instant-NGP 加速、Mip-NeRF 无界场景、Block-NeRF 城市级重建，含公式、对比表、代码与面试追问链。"
 math = true

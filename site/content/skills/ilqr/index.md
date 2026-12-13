@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "iLQR/DDP 轨迹优化：非线性动力学的局部线性二次近似、反向递推、前向线搜索、约束处理与人形机器人应用。"
 math = false

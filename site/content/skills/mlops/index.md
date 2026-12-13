@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "MLOps：实验追踪（MLflow/W&B）、特征与数据版本、模型注册与部署管线、CI/CD 与监控再训练，含对比表与面试追问链。"
 math = false

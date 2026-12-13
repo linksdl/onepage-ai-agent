@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "具身数据质量评估：演示轨迹打分、轨迹多样性度量、异常轨迹清洗与数据筛选管线，含指标、对比表与面试追问链。"
 math = false

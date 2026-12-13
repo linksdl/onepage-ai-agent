@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "运动控制：伺服控制与 PID、阻抗/导纳控制、力控制、全身控制 WBC（QP 力分配），含控制律推导、对比表、代码与面试追问链。"
 math = true

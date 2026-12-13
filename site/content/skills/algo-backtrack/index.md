@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "回溯：递归模板、全排列/子集/组合、N 皇后、剪枝优化，含代码模板、复杂度与面试追问链。"
 math = false

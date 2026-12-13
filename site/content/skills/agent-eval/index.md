@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "Agent 评测：任务成功率、轨迹分析、回归评测集、过程指标（恢复次数/人工介入率/结果待定率）、固定变量对比归因，含对比表与面试追问链。"
 math = false

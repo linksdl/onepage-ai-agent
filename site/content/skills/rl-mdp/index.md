@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "马尔可夫决策过程、Bellman 方程、值函数与动作值函数、策略迭代与值迭代。"
 math = true

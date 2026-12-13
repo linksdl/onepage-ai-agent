@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "推理预算控制：思考 token 分配、成本-质量权衡、分级思考与动态路由。"
 math = false

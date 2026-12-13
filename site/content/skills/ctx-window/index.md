@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "上下文窗口管理：预算分配、分段与溢出处理、上下文工程四操作（写入/选择/压缩/隔离）、三类失效（污染/干扰/混淆），含对比表与面试追问链。"
 math = false

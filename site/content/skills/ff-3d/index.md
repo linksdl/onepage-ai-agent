@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "前馈几何基础模型：DUSt3R/VGGT 点图前馈、MapAnything 任意先验与度量尺度、流式长序列与寄存器注意力扩展，含对比表与面试追问链。"
 math = false

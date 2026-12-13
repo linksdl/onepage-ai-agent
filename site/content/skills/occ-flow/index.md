@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "占用流预测：Occupancy Grid 与 Occupancy Flow、时序占用演化、场景流与可行驶空间预测，含对比表与面试追问链。"
 math = true

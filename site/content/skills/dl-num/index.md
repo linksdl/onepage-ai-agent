@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "数值方法：FP16/BF16/FP32 浮点格式、Loss Scaling、LogSumExp 稳定性、PTQ/QAT 量化数学，含对比表与面试追问链。"
 math = false

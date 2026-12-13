@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "Maximal Update Parameterization（μP）：宽度相关的初始化与学习率缩放、μTransfer 小模型调参迁移大模型，含缩放规则、对比表与面试追问链。"
 math = true

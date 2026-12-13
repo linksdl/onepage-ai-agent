@@ -6,6 +6,7 @@ level = "基础"
 status = "learning"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "卷积神经网络：为什么用卷积（平移不变性/局部性）、互相关与卷积运算、填充步幅、多通道、汇聚池化、感受野，以及 LeNet→AlexNet→VGG→GoogLeNet→ResNet→DenseNet 经典结构演进。以动手学深度学习卷积网络章节为主体，含公式、图、代码与面试追问链。"
 math = true

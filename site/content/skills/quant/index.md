@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "模型量化：PTQ/QAT、INT8/INT4、GPTQ/AWQ/SmoothQuant/bitsandbytes 工具链、量化感知训练与精度-速度权衡，含方法对比、代码与面试追问链。"
 math = true

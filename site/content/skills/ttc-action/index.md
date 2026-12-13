@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "动作测试时扩展：best-of-n 采样、候选评分与安全约束下的动作选择。"
 math = true

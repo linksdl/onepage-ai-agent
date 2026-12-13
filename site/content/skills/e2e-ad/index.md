@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "端到端自动驾驶：UniAD 范式、感知-决策全可微训练、中间监督设计与模块化对比，含对比表与面试追问链。"
 math = false

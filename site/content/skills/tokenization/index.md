@@ -6,6 +6,7 @@ level = "基础"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 15:47"
 version = 2
 description = "分词与词表：文本规范化（大小写折叠/词目还原）、空格与正则分词、BPE 完整算法（频次合并/词尾符/贪心切分）、SentencePiece、分句、token 成本、中文词表设计与跨模型兼容。"
 math = false

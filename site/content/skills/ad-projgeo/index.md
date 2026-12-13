@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "射影几何：针孔模型/畸变、对极几何、单应、PnP/三角化、Bundle Adjustment、BEV 变换、Zhang 标定、SGM 与 Census 代价，含对比表与面试追问链。"
 math = false

@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "视觉语言模型 VLM：视觉编码器 + 投影层 + LLM 架构、两阶段训练、高分辨率与视觉 token 压缩、评测与代表模型，含代码与面试追问链。"
 math = false

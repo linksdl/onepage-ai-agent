@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "故障恢复与重试：异常检测-降级-恢复策略链、重试与幂等、熔断与回退，构建鲁棒系统，含对比表与面试追问链。"
 math = false

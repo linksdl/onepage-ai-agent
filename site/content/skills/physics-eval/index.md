@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "物理理解评测：物理常识一致性、Physics-IQ 类基准、世界模型物理保真度评估、反事实与因果推理测试，含基准对比与面试追问链。"
 math = false

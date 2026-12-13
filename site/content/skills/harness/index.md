@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "Agent Harness 工程：上下文准备、工具调度、进度保存、结果验证、中断恢复、类型化技能契约、幂等账本与动作护栏。"
 math = false

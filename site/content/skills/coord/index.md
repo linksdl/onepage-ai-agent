@@ -6,6 +6,7 @@ level = "入门"
 status = "mastered"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "坐标变换与后处理：欧拉角/四元数、齐次变换、3D 检测后处理（NMS/解码）、坐标系约定，含公式与面试追问链。"
 math = true

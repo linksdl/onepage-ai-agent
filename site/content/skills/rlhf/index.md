@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "RLHF 基于人类反馈的强化学习：SFT→奖励模型→PPO 三阶段，把模型输出对齐到人类偏好。含偏好数据与奖励建模、PPO 采样/反馈/学习循环与四模型、对齐税、RLAIF/Constitutional AI、DPO/GRPO 等无 RM/免 critic 替代路线，以及从 InstructGPT 到 DeepSeek-R1 的对齐演化。"
 math = true

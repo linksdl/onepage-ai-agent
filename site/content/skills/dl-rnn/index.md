@@ -6,6 +6,7 @@ level = "基础"
 status = "learning"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 15:48"
 version = 2
 description = "循环神经网络：序列建模与隐状态、RNN cell 公式、BPTT 与梯度消失/爆炸、LSTM 三门与记忆元、GRU 重置/更新门、双向与深层 RNN、困惑度。以动手学深度学习循环网络章节为主体，含公式、图、代码与面试追问链。"
 math = true

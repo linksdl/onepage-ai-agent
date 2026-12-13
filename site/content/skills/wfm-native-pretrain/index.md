@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "世界模型原生预训练 vs 通用视频生成器后训练改造的范式对比。"
 math = false

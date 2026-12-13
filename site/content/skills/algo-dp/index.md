@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "动态规划：状态设计五步法、背包（0-1/完全/多重）、LCS/LIS/编辑距离、区间/状压/树形 DP、滚动数组优化，含对比表与面试追问链。"
 math = false

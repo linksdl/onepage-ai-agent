@@ -6,6 +6,7 @@ level = "基础"
 status = "learning"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "PyTorch autograd：计算图如何动态构建、requires_grad 与叶子张量、backward 的标量前提与梯度累积、detach 分离子图、no_grad/inference_mode 关梯度、非标量反向传播与钩子。以动手学深度学习的自动微分一节为准，含公式、计算图、代码与面试追问链。"
 math = true

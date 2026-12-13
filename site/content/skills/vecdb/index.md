@@ -6,6 +6,7 @@ level = "进阶"
 status = "learning"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "向量库与检索：HNSW/IVF 索引、Milvus/faiss 选型、过滤与召回质量调优。"
 math = true

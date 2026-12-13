@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "文生视频与视频生成：扩散/自回归范式、时序一致性与运动建模、长视频扩展、Sora/可灵/视频编辑，含对比表与面试追问链。"
 math = true

@@ -6,6 +6,7 @@ level = "基础"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "Gazebo 仿真：与 ROS2 集成、SDF 世界建模、传感器插件、物理参数配置与真机对照，含代码与面试追问链。"
 math = false

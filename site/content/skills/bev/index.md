@@ -6,6 +6,7 @@ level = "基础"
 status = "learning"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "BEV 感知：视图变换（LSS 深度分布/BEVFormer Transformer）、多相机融合、时序 BEV 与占据栅格，含对比表与面试追问链。"
 math = true

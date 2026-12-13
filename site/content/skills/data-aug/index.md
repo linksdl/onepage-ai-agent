@@ -6,6 +6,7 @@ level = "基础"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "数据增强：图像几何/颜色变换（翻转、裁剪、缩放、色彩抖动）、Mixup/CutMix/RandAugment/AutoAugment 等强增强、文本与语音增强，以及语义保持约束与增强强度选择。以动手学深度学习图像增广章节为主体，含代码与面试追问链。"
 math = false

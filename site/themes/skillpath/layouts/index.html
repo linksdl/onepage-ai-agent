@@ -60,7 +60,7 @@
 
 {{/* 最近更新的技能：按技能页 updated 日期降序取前 10（version 作次键），点标题直接进正文阅读 */}}
 {{ $skillPages := where .Site.RegularPages "Section" "skills" }}
-{{ $recentSkills := first 10 (sort (sort $skillPages "Params.version" "desc") "Params.updated" "desc") }}
+{{ $recentSkills := first 10 (sort (sort (sort $skillPages "Params.version" "desc") "Params.updated" "desc") "Params.updated_at" "desc") }}
 {{ with $recentSkills }}
 <section class="home-recent">
   <h2 class="section-title" data-i18n>最近更新 · 技能</h2>
@@ -76,7 +76,7 @@
         </span>
         <span class="rc-meta">
           <span class="rc-lv lv-{{ $lvc }}">{{ $p.Params.level }}</span>
-          <span class="rc-date">{{ $p.Params.updated }}</span>
+          <span class="rc-date">{{ $p.Params.updated_at | default $p.Params.updated }}</span>
         </span>
       </a>
     {{ end }}

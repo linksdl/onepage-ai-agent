@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "SLAM 同时定位与建图：前端-后端-回环架构、视觉 SLAM（ORB-SLAM3/VINS）、LiDAR SLAM（LOAM/LIO-SAM）、回环检测、图优化与非线性最小二乘（Gauss-Newton/LM/Ceres）、卡尔曼/粒子滤波、多传感器紧耦合松耦合、BA。含原理、公式与面试追问链。"
 math = true

@@ -6,6 +6,7 @@ level = "资深"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "Agent 技能生态：能力抽象、技能包分发、版本治理、发现机制与回归评测。"
 math = false

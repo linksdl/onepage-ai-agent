@@ -39,6 +39,7 @@ import hashlib
 import json
 import re
 import shutil
+import subprocess
 import sys
 import tomllib
 from datetime import date, datetime
@@ -931,6 +932,57 @@ def parse_library(idset, dom_names, dir_names, paper_abbrs, item_titles):
     return lib, errs, warns
 
 
+def skill_update_times():
+    """技能最后修订时间（精确到分钟，YYYY-MM-DD HH:MM）——首页「最近更新」排序依据。
+
+    updated 只有日期粒度，392 个技能里 386 个同为 2026-12-13，
+    直接按 updated/version 排序会退化成标题字典序（2D 目标检测排第一）。
+    规则：工作区有未提交改动的技能 → 当前时间；否则 → 该技能最后一次 git 提交时间。
+    这样刚改完还没提交的技能也能立刻排到最前，提交后结果稳定可复现。
+    """
+    def fmt(s):
+        try:
+            return datetime.fromisoformat(str(s)).strftime("%Y-%m-%d %H:%M")
+        except Exception:
+            return str(s)[:16]
+
+    times, changed = {}, set()
+    try:
+        out = subprocess.run(
+            ["git", "status", "--porcelain", "--", "sources/content/skills/"],
+            cwd=ROOT, capture_output=True, text=True, timeout=30,
+        ).stdout
+        for line in out.splitlines():
+            p = line[3:].strip().split(" -> ")[-1]
+            if p.endswith(".md"):
+                changed.add(Path(p).stem)
+    except Exception:
+        pass
+    try:
+        out = subprocess.run(
+            ["git", "log", "--format=%cI", "--name-only", "--", "sources/content/skills/"],
+            cwd=ROOT, capture_output=True, text=True, timeout=60,
+        ).stdout
+        cur = ""
+        for line in out.splitlines():
+            line = line.strip()
+            if not line:
+                continue
+            if re.match(r"^\d{4}-\d{2}-\d{2}T", line):
+                cur = line
+                continue
+            if line.startswith("sources/content/skills/") and line.endswith(".md"):
+                sid = Path(line).stem
+                if sid not in times:
+                    times[sid] = fmt(cur)
+    except Exception:
+        pass
+    now = datetime.now().strftime("%Y-%m-%d %H:%M")
+    for sid in changed:
+        times[sid] = now
+    return times
+
+
 def emit_library(lib, skills):
     """发布内容库 → site/content/ 对应板块（发布副本勿手改；幂等）。
 
@@ -941,6 +993,7 @@ def emit_library(lib, skills):
     - draft 不发布；内容一致跳过（幂等）
     """
     skmap = {s["id"]: s for s in skills}
+    stamps = skill_update_times()
     pub_root = SITE / "content"
     expect = {sec: {} for sec in LIB_SECTIONS}
     n_draft = 0
@@ -968,6 +1021,7 @@ def emit_library(lib, skills):
                     f'status = "{STATUS_CN2EN.get(sk.get("status", ""), "planned")}"',
                     f'date = "{pub_date}"',
                     f'updated = "{upd_raw}"',
+                    f'updated_at = "{stamps.get(fname, upd_raw + " 00:00")}"',
                     f"version = {rec.get('version', 1)}",
                 ]
                 desc = str(rec["fm"].get("description", "") or "")

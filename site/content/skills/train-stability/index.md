@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "大模型训练稳定性：loss spike 诊断、梯度裁剪、QK-Norm/QK-Clip 与自动回滚。"
 math = true

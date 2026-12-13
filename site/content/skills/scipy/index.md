@@ -6,6 +6,7 @@ level = "基础"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "SciPy 数值计算：积分、插值、稀疏矩阵、线性代数与 optimize 优化器。"
 math = true

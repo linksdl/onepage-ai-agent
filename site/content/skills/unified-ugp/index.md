@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "理解-生成-预测统一架构：Mixture-of-Transformers 栈与统一 token 空间多任务。"
 math = false

@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "语音识别 ASR：声学特征、CTC/Attention/Transducer 端到端架构、Whisper 与流式识别、热词与领域适配，含对比表与面试追问链。"
 math = true

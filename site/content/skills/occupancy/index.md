@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "Occupancy 占用网络：类别无关障碍物表达、体素/Tpv/高斯表示演进、时序世界模型化，含表示对比、架构、代码与面试追问链。"
 math = false

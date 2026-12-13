@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "CoT 蒸馏、test-time scaling 训练范式、R1 四阶段对齐、PRM vs ORM、安全与推理解耦。"
 math = true

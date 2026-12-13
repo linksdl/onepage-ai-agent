@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "Genesis 生成式物理仿真：统一多物理场景、并行求解、可微仿真、传感器建模与合成数据生成，及其与 Isaac/Gazebo/MuJoCo 的取舍。"
 math = false

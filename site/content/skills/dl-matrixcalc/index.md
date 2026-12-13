@@ -6,6 +6,7 @@ level = "进阶"
 status = "learning"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "矩阵微积分与自动微分：用 Jacobian 理解向量/矩阵求导，链式法则的矩阵形式，前向模式与反向模式 AD 的计算复杂度差异，为何深度学习偏爱反向模式；VJP 与 PyTorch 非标量 backward 的梯度权重、Hessian 与二阶导开销、HVP 双反向技巧。"
 math = true

@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "高精地图：OpenDRIVE/Lanelet2/Apollo 格式、重地图与轻地图/无地图路线（HDMapNet/MapTR）、地图构建与定位应用，含对比表与面试追问链。"
 math = false

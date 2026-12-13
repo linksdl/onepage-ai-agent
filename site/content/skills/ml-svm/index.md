@@ -6,6 +6,7 @@ level = "基础"
 status = "learning"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "支持向量机：最大间隔与硬/软间隔、对偶问题与拉格朗日、核技巧与常见核函数、SMO 求解、SVR 回归，含完整推导、对比表、代码与面试追问链。"
 math = true

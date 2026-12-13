@@ -6,6 +6,7 @@ level = "基础"
 status = "mastered"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "Docker：镜像与容器、Dockerfile 多阶段构建、分层缓存、compose 编排、GPU 容器与最佳实践，含对比表与面试追问链。"
 math = false

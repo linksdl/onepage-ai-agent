@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "仿真合成数据：场景与轨迹生成、真实性-多样性-标注质量权衡与数据混合。"
 math = false

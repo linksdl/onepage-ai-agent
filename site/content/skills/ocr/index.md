@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "OCR 光学字符识别：图像到可编辑文本的完整链路。含 CRNN（CNN+BiLSTM+CTC）结构、CTC blank 去冗余机制、Attention OCR 对比、文本检测两派（回归/分割，EAST/DBNet/PSENet）、弯曲文本纠偏 TPS、版面与多语言处理、检测/识别评估指标。"
 math = true

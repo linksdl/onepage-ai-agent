@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "代码即行动：Code as Policies 生成可执行代码与报错反馈重生成、Voyager 终身学习（技能库/自动课程/迭代提示），含对比表与面试追问链。"
 math = false

@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "投机解码：小模型草稿、大模型并行验证、接受概率与吞吐加速。"
 math = true

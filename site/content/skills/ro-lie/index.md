@@ -6,6 +6,7 @@ level = "基础"
 status = "learning"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "SO(3)/SE(3)、hat/vee、指数与对数映射、Rodrigues 公式、伴随表示。"
 math = true

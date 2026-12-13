@@ -6,6 +6,7 @@ level = "基础"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "损失函数：损失/代价/目标函数的概念区分，回归损失（MSE/MAE/Huber）、分类损失（交叉熵/BCE/Focal）、分布损失（KL）、对比损失（InfoNCE），以及 Label Smoothing 等技巧与选型指南。以算法岗面试宝典损失函数知识点为基础，含公式、对比表与面试追问链。"
 math = true

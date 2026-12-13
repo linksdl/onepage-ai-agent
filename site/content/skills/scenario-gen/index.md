@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "驾驶场景合成、危险场景构造、世界图条件化重生成与回放验证。"
 math = false

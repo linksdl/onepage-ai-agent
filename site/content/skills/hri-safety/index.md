@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "人机共处安全：协作机器人模式、安全距离、速度与功率/力限制、风险评估、急停与验证，面向人形与服务机器人。"
 math = false

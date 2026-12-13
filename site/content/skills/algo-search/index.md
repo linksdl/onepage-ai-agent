@@ -6,6 +6,7 @@ level = "入门"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "搜索算法：二分变体（旋转数组/边界）、BFS vs DFS、A* 启发式搜索，含对比表与面试追问链。"
 math = false

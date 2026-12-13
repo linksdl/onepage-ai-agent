@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "GRPO 组相对策略优化：无 critic 的组基线优势、PPO 式裁剪更新、可验证奖励与推理强化，以及 DAPO/Dr.GRPO/GSPO/VAPO/CISPO 等改进方向。"
 math = false

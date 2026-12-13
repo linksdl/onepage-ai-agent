@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "视频理解：时序建模（3D卷积/双流/ViViT）、动作识别、时序动作定位与视频问答，含对比表、代码与面试追问链。"
 math = false

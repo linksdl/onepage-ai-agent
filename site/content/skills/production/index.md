@@ -6,6 +6,7 @@ level = "资深"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "生产级系统：算力预算、容量规划、失效模式分析（FMEA）、安全冗余与降级、SLA 保障，含方法论、对比表与面试追问链。"
 math = false

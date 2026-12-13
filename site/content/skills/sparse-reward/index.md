@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "稀疏奖励与内在激励：奖励塑形、HER、课程学习、ICM 好奇心与 Reward Hacking。"
 math = true

@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "Diffusion Policy：扩散策略动作去噪、多模态动作分布建模、动作分块与滚动时域控制，含对比表与面试追问链。"
 math = false

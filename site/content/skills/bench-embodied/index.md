@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "具身评测基准：LIBERO/CALVIN/RoboCasa 与真机长程任务、仿真与真机评测的差异与指标，含对比表与面试追问链。"
 math = false

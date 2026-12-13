@@ -6,6 +6,7 @@ level = "入门"
 status = "mastered"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "深度学习所需的线性代数：标量/向量/矩阵/张量与形状、降维与广播、点积/矩阵乘、L1/L2/Frobenius 范数及其作为目标函数，并延伸到特征分解、SVD、正定矩阵与 PCA。以动手学深度学习线性代数一节为主体，联网补 SVD/PCA，含公式、图、代码与面试追问链。"
 math = true

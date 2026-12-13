@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "小语言模型 SLM：1B-7B 高质量数据精选、Phi/Qwen/Llama 小模型、蒸馏与裁剪、端侧部署与够用即好的取舍，含对比表与面试追问链。"
 math = false

@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "NVIDIA Cosmos：Predict/Transfer/Sim 世界基础模型与 Framework 训练-后训练-推理全周期，世界模型驱动的物理 AI 数据飞轮，含对比表与面试追问链。"
 math = false

@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "柔性物体操作：布/绳/电缆的形变建模、状态表征与操作策略，含对比表与面试追问链。"
 math = false

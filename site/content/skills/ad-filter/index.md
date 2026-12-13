@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "贝叶斯滤波与状态估计：KF/EKF/UKF/ESKF、因子图优化、IMU 预积分、多传感器融合，含对比表与面试追问链。"
 math = false

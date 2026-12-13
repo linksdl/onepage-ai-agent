@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "LeRobot：HF 机器人开源库、LeRobotDataset 数据格式、ACT/Diffusion Policy 训练管线、真机与仿真接入，含代码与面试追问链。"
 math = false

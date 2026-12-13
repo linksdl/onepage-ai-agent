@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "权限分级：最小授权、作用域控制、角色与能力分级、Agent 工具权限策略，含模型、对比表与面试追问链。"
 math = false

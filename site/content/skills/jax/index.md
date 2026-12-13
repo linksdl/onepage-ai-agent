@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "JAX：jit/vmap/grad 函数变换、XLA 编译、pytree、Flax/Equinox 神经网络库，含代码与面试追问链。"
 math = true

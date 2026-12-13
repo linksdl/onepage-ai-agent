@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "提示注入防御：指令层级、不可信内容隔离、工具输出净化、来源可信验证、越狱红队与运行时策略执行。"
 math = false

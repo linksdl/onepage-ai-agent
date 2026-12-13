@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "DAgger：数据集聚合、模仿学习的分布偏移修正、专家在线回标，含理论保证、变体与面试追问链。"
 math = false

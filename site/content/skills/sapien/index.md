@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "SAPIEN 仿真平台、PartNet-Mobility 铰链物体与接触丰富的物理交互仿真。"
 math = false

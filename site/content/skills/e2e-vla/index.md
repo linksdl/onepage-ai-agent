@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "端到端 VLA 自驾：感知到控制一体化、UniAD/VAD/UAD 模块化端到端、驾驶 VLA 与世界模型路线、数据格式与闭环评测，含架构对比、代码与面试追问链。"
 +++

@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "Go 语言：goroutine/channel 并发模型、context 取消、sync 原语与云原生推理服务实践，含对比表与面试追问链。"
 math = false

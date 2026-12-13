@@ -6,6 +6,7 @@ level = "资深"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "算法选型与技术路线决策：在成本、精度、时延间做工程取舍并说服团队，含评估框架、决策表与面试追问链。"
 math = false

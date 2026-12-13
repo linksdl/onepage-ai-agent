@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "并发工具调用：并行编排、Promise.allSettled、结果聚合、超时与部分失败处理、并发度控制，含模式对比、代码与面试追问链。"
 math = false

@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "V2X 车联网：V2V/V2I/V2P/V2N 四类通信、C-V2X vs DSRC、PC5/ Uu 接口、路侧感知与云端协同、协同感知/决策，含对比表、协议栈、代码与面试追问链。"
 math = false

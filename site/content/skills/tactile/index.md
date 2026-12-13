@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "视触传感：GelSight/DIGIT 接触形变、力估计、滑移检测与视触融合策略。"
 math = true

@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "位姿图优化、RRT/RRT*/PRM、CHOMP/TrajOpt、高斯过程、贝叶斯优化与最优传输。"
 math = true

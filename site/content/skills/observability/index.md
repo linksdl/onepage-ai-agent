@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "可观测性：OpenTelemetry、指标/日志/追踪三大支柱、指令级关联（task_id/command_id/世界版本）、关键时间点记录、五类故障来源区分，含架构、对比表与面试追问链。"
 math = false

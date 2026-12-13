@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "交通要素感知：红绿灯识别与灯态判断、标志牌分类、标线与可行驶区域。"
 math = false

@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "主动感知：视点规划、信息增益驱动的数据采集、探索式重建与 next-best-view，含对比表与面试追问链。"
 math = false

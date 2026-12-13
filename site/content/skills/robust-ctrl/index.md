@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "LQG/H∞、滑模控制、自适应控制的鲁棒性设计与不确定性建模。"
 math = true

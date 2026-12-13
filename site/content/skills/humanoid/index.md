@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "人形机器人控制：双足稳定、全身控制、质心动力学与整机强化学习训练栈，以及仿真到真机安全落地。"
 math = false

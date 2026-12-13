@@ -6,6 +6,7 @@ level = "进阶"
 status = "learning"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "大模型全流程：预训练、微调、对齐、推理与评测，以及作为 VLA/VLN 语言底座的能力迁移。"
 math = false

@@ -6,6 +6,7 @@ level = "基础"
 status = "mastered"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "NumPy/pytorch 张量操作基础：创建与形状、按元素运算、广播机制、索引切片、内存原地操作、与 Python 对象互转，并延伸到 einsum、视图与拷贝、向量化思维。以动手学深度学习「数据操作」一节为主体，含代码、图与面试追问链。"
 math = true

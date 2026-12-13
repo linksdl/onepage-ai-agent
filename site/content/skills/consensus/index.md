@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "一致性裁决：投票机制、共识算法与冲突消解，多 Agent 分歧下的决策聚合，含对比表与面试追问链。"
 math = false

@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "多模态传感器融合：视觉-深度/触觉/惯性融合、早中晚期融合架构、时空对齐与模态缺失鲁棒性，含对比表与面试追问链。"
 math = false

@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "拒答训练、红队测试、越狱与提示注入防御、安全评测与分层兜底。"
 math = false

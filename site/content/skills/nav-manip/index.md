@@ -6,6 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "移动操作：导航-操作协同、全身移动操作（Mobile Manipulation）架构、基座-机械臂联合规划、长程任务的分层与记忆，含架构、对比表、代码与面试追问链。"
 math = false

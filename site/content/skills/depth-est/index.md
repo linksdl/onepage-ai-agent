@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:51"
 version = 2
 description = "深度估计：单目/双目、Metric3D 几何自适应、Depth Anything 半监督数据引擎、DPT ViT 密集预测、Marigold 扩散先验，含对比表与面试追问链。"
 math = false

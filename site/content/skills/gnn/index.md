@@ -6,6 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
+updated_at = "2026-12-13 13:42"
 version = 2
 description = "图神经网络：消息传递框架、GCN/GAT/GraphSAGE、图注意力与readout、过平滑问题与图分类任务，含公式、对比表、代码与面试追问链。"
 math = true
