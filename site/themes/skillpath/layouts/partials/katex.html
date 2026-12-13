@@ -4,16 +4,36 @@
 <script defer src="{{ "katex/auto-render.min.js" | relURL }}"></script>
 <script>
   document.addEventListener('DOMContentLoaded', function () {
-    if (window.renderMathInElement) {
-      renderMathInElement(document.body, {
-        delimiters: [
-          { left: '$$', right: '$$', display: true },
-          { left: '\\[', right: '\\]', display: true },
-          { left: '\\(', right: '\\)', display: false },
-          { left: '$', right: '$', display: false }
-        ],
-        throwOnError: false
-      });
-    }
+    if (!window.renderMathInElement) return;
+    // Goldmark 会把公式里的 _..._ 误解析为 <em>、__...__ 为 <strong>，破坏 LaTeX 下标。
+    // 只在「整段是 $$...$$ 的 <p>」内把标签还原成下划线，不碰正文里的真斜体。
+    document.querySelectorAll('p').forEach(function (p) {
+      var t = p.textContent.trim();
+      if (t.indexOf('$$') === 0 && t.lastIndexOf('$$') === t.length - 2) {
+        p.innerHTML = p.innerHTML
+          .replace(/<\/?em>/g, '_')
+          .replace(/<\/?strong>/g, '__');
+      }
+    });
+    renderMathInElement(document.querySelector('.doc-body.post-content') || document.body, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '\\[', right: '\\]', display: true },
+        { left: '\\(', right: '\\)', display: false },
+        { left: '$', right: '$', display: false }
+      ],
+      ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'option'],
+      // 公式送入 KaTeX 前的兼容修正，不改讲义源文件：
+      //  1) _\# 后跟转义井号需要显式分组（_\#p_0 → _{\#}p_0）
+      //  2) Goldmark 吞掉 $\#$ 的反斜杠变成裸 #，补回（# → \#）
+      preProcess: function (tex) {
+        return tex
+          .replace(/_\#/g, '_{\\#}')       // _\# → _\{\#}
+          .replace(/^#$/g, '\\#')           // 裸 # → \#
+          .replace(/\^\s*_/g, '^{}_');      // 讲义笔误 ^_ → ^{}_（空上标）
+      },
+      throwOnError: false,
+      strict: false
+    });
   });
 </script>
