@@ -16,10 +16,10 @@ MARK = "wu-dl"
 # 16 篇 week -> (章号, 章名, 正文归位主技能, [映射导航技能...])
 # 正文只进主技能(1:1不重复)，其余技能仅作课程映射导航标签。
 WEEKS = [
-    ("lesson1-week1.md",  1,  "深度学习引言", "dl-tensor", ["dl-tensor"]),
+    ("lesson1-week1.md",  1,  "深度学习引言", "nn-basic",  ["nn-basic"]),
     ("lesson1-week2.md",  2,  "神经网络的编程基础", "ml-linear", ["ml-linear", "loss-func"]),
-    ("lesson1-week3.md",  3,  "浅层神经网络", "dl-tensor", ["dl-tensor", "activation"]),
-    ("lesson1-week4.md",  4,  "深层神经网络", "dl-tensor", ["dl-tensor"]),
+    ("lesson1-week3.md",  3,  "浅层神经网络", "nn-basic",  ["nn-basic", "activation"]),
+    ("lesson1-week4.md",  4,  "深层神经网络", "nn-basic",  ["nn-basic"]),
     ("lesson2-week1.md",  5,  "深度学习的实践层面", "dl-train", ["dl-train", "norm"]),
     ("lesson2-week2.md",  6,  "优化算法", "dl-opt", ["dl-opt"]),
     ("lesson2-week3.md",  7,  "超参数调试与Batch Norm", "tuning", ["tuning", "norm"]),

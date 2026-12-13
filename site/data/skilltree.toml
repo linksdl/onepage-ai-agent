@@ -174,6 +174,22 @@ status = "planned"
 subdomains = ["工具使用"]
 
 [[skill]]
+id = "dp-rl"
+name = "动态规划求解 MDP"
+note = "贝尔曼期望/最优方程、策略评估、策略迭代、值迭代、收缩映射收敛、截断值迭代"
+level = "入门"
+status = "planned"
+subdomains = ["强化学习"]
+
+[[skill]]
+id = "bandit"
+name = "多臂老虎机与探索利用"
+note = "K 臂老虎机、探索与利用权衡、ε-贪心、UCB、Thompson 采样、遗憾界"
+level = "入门"
+status = "planned"
+subdomains = ["强化学习"]
+
+[[skill]]
 id = "linux"
 name = "Linux"
 note = "文件系统与权限、进程管理、系统服务、性能排查"
@@ -748,6 +764,14 @@ note = "SIFT 尺度空间与 DoG、SURF、ORB、HOG 描述子、关键点定位�
 level = "基础"
 status = "planned"
 subdomains = ["计算机视觉"]
+
+[[skill]]
+id = "nn-basic"
+name = "神经网络基础"
+note = "感知机与多层感知机、前向传播、反向传播链式法则、损失函数、梯度下降、参数初始化、深浅层网络训练要点"
+level = "基础"
+status = "planned"
+subdomains = ["深度学习"]
 
 [[skill]]
 id = "cpp-perf"
@@ -2150,6 +2174,30 @@ note = "对极几何、基础/本质矩阵、八点法、三角测量、从运�
 level = "进阶"
 status = "planned"
 subdomains = ["计算机视觉"]
+
+[[skill]]
+id = "instance-seg"
+name = "实例分割"
+note = "检测+分割联合任务、Mask R-CNN 两阶段、RoI Align、Mask 分支、YOLACT/SOLO 单阶段、Mask AP"
+level = "进阶"
+status = "planned"
+subdomains = ["计算机视觉"]
+
+[[skill]]
+id = "semantic-seg"
+name = "语义分割"
+note = "逐像素分类、FCN、编码器-解码器 U-Net、空洞卷积与 ASPP、DeepLab 系列、Dice 损失、mIoU"
+level = "进阶"
+status = "planned"
+subdomains = ["计算机视觉"]
+
+[[skill]]
+id = "ddpg"
+name = "DDPG"
+note = "确定性策略梯度、Actor-Critic 连续控制、经验回放、目标网络软更新、OU/高斯噪声探索"
+level = "进阶"
+status = "planned"
+subdomains = ["强化学习"]
 
 [[skill]]
 id = "nodejs"
@@ -3580,7 +3628,7 @@ name = "人工智能"
 prefix = "算法"
 note = "算法工程师的地基：经典机器学习方法与深度学习训练工程。"
 color = "#38bdf8"
-skills = ["ml-linear", "metrics", "norm", "activation", "pt-autograd", "pt-data", "ml-tree", "ml-svm", "pgm-em", "ml-cluster", "knn", "naive-bayes", "hmm", "dl-cnn", "dl-rnn", "transformer", "dl-train", "cv-det", "cv-seg", "cv-track", "cv-feature", "tf-attention", "tf-pos", "tokenization", "vit", "nlp-cls", "sentiment", "loss-func", "residual", "init", "data-aug", "distribution-shift", "image-filter", "template-matching", "edge-detection", "corner-detection", "feature-detect", "rl-mdp", "rl-pg", "rl-ppo", "embedding", "vlm", "nerf", "gs", "pointcloud", "video-underst", "dqn", "sac", "a2c", "dialog-mgmt", "pose-6d", "depth-est", "mm-fusion", "feat-eng", "imbalanced", "gan-vae", "diffusion", "gnn", "t2i", "asr", "tts", "ocr", "img-edit", "bovw", "ner", "mt", "summ", "ie", "syn-parse", "coref", "eval-ml", "hf-stack", "rl-lib", "semi-sup", "sparse-reward", "3d-gen", "3d-llm", "rec-system", "quadruped-rl", "causal-infer", "feature-store", "time-series", "mc-td", "image-stitch", "human-pose", "camera-calib", "optical-flow", "sfm-recon", "contrastive", "mask-recon", "moe", "rl-robot", "model-rl", "offline-rl", "marl", "flow-match", "kg", "safety-align", "automl", "meta-learn", "fed-learn", "t2v", "audio-lm", "omni", "open-vocab", "mlops", "model-monitor", "mamba", "ff-3d", "data-system", "data-loop"]
+skills = ["ml-linear", "metrics", "norm", "activation", "dp-rl", "bandit", "pt-autograd", "pt-data", "ml-tree", "ml-svm", "pgm-em", "ml-cluster", "knn", "naive-bayes", "hmm", "dl-cnn", "dl-rnn", "transformer", "dl-train", "cv-det", "cv-seg", "cv-track", "cv-feature", "tf-attention", "tf-pos", "tokenization", "vit", "nlp-cls", "sentiment", "loss-func", "residual", "init", "data-aug", "distribution-shift", "image-filter", "template-matching", "edge-detection", "corner-detection", "feature-detect", "nn-basic", "rl-mdp", "rl-pg", "rl-ppo", "embedding", "vlm", "nerf", "gs", "pointcloud", "video-underst", "dqn", "sac", "a2c", "dialog-mgmt", "pose-6d", "depth-est", "mm-fusion", "feat-eng", "imbalanced", "gan-vae", "diffusion", "gnn", "t2i", "asr", "tts", "ocr", "img-edit", "bovw", "ner", "mt", "summ", "ie", "syn-parse", "coref", "eval-ml", "hf-stack", "rl-lib", "semi-sup", "sparse-reward", "3d-gen", "3d-llm", "rec-system", "quadruped-rl", "causal-infer", "feature-store", "time-series", "mc-td", "image-stitch", "human-pose", "camera-calib", "optical-flow", "sfm-recon", "instance-seg", "semantic-seg", "ddpg", "contrastive", "mask-recon", "moe", "rl-robot", "model-rl", "offline-rl", "marl", "flow-match", "kg", "safety-align", "automl", "meta-learn", "fed-learn", "t2v", "audio-lm", "omni", "open-vocab", "mlops", "model-monitor", "mamba", "ff-3d", "data-system", "data-loop"]
 
 [[domain]]
 name = "大小模型"
@@ -3601,7 +3649,7 @@ name = "具身智能"
 prefix = "机器人"
 note = "机器人大模型时代：大脑/小脑/VLA + 机器人栈，大量复用其他领域技能点。"
 color = "#00ff9d"
-skills = ["kinematics", "cv-feature", "ad-geo", "ad-datasets", "path-planning", "ro-kin", "robot-overview", "ros2", "ipc", "gazebo", "mujoco", "rl-mdp", "rl-pg", "rl-ppo", "llm", "vlm", "occupancy", "ro-diffgeo", "ro-dyn", "ro-control", "slam", "manipulation", "mobile-robots", "vla", "il", "teleop", "geo-compute", "contact-mech", "nerf", "gs", "pointcloud", "mpc", "visual-servo", "zmp", "dqn", "sac", "a2c", "dp", "act", "dagger", "grasp-6dof", "tactile", "dexterous", "domain-rand", "sysid", "digital-twin", "isaac", "carla", "sapien", "genesis", "moveit", "ethercat", "pose-6d", "depth-est", "proprio-fusion", "mm-fusion", "synthetic-data", "demo-aug", "fault-recovery", "bench-embodied", "anomaly-det", "rl-lib", "robot-sdk", "jetson", "sparse-reward", "fault-tolerance", "3d-llm", "hand-eye-calib", "quadruped-rl", "humanoid-wholebody", "robot-numopt", "vla-frontier", "embodied-world-model", "mc-td", "vln", "wam", "ad-safety", "world-model", "ro-probopt", "rl-robot", "vla-efficient", "motion-control", "ilqr", "model-rl", "offline-rl", "marl", "gail", "flow-match", "artic-obj", "deformable", "retarget", "nav-manip", "humanoid", "sim2real", "rlhf-robot", "lam", "jepa", "embodied-scaling", "generalist-policy", "hier-policy", "ttc-action", "unified-action", "fast-token", "vis-token", "spatial-reason", "active-percep", "ego-data", "cross-embod", "data-quality", "human-video-pretrain", "rt-loop", "policy-iface", "safety-layer", "eval-protocol", "s2r-gap", "risk-pred", "hri-safety", "corner-case", "closed-loop-eval", "ad-guardrail", "ad-interpret", "hmi", "lerobot", "dyn-lib", "diffusion-rl", "vla-rl", "ff-3d", "embodied-data", "embodied-roadmap"]
+skills = ["kinematics", "dp-rl", "bandit", "cv-feature", "ad-geo", "ad-datasets", "path-planning", "ro-kin", "robot-overview", "ros2", "ipc", "gazebo", "mujoco", "rl-mdp", "rl-pg", "rl-ppo", "llm", "vlm", "occupancy", "ro-diffgeo", "ro-dyn", "ro-control", "slam", "manipulation", "mobile-robots", "vla", "il", "teleop", "geo-compute", "contact-mech", "nerf", "gs", "pointcloud", "mpc", "visual-servo", "zmp", "dqn", "sac", "a2c", "dp", "act", "dagger", "grasp-6dof", "tactile", "dexterous", "domain-rand", "sysid", "digital-twin", "isaac", "carla", "sapien", "genesis", "moveit", "ethercat", "pose-6d", "depth-est", "proprio-fusion", "mm-fusion", "synthetic-data", "demo-aug", "fault-recovery", "bench-embodied", "anomaly-det", "rl-lib", "robot-sdk", "jetson", "sparse-reward", "fault-tolerance", "3d-llm", "hand-eye-calib", "quadruped-rl", "humanoid-wholebody", "robot-numopt", "vla-frontier", "embodied-world-model", "mc-td", "ddpg", "vln", "wam", "ad-safety", "world-model", "ro-probopt", "rl-robot", "vla-efficient", "motion-control", "ilqr", "model-rl", "offline-rl", "marl", "gail", "flow-match", "artic-obj", "deformable", "retarget", "nav-manip", "humanoid", "sim2real", "rlhf-robot", "lam", "jepa", "embodied-scaling", "generalist-policy", "hier-policy", "ttc-action", "unified-action", "fast-token", "vis-token", "spatial-reason", "active-percep", "ego-data", "cross-embod", "data-quality", "human-video-pretrain", "rt-loop", "policy-iface", "safety-layer", "eval-protocol", "s2r-gap", "risk-pred", "hri-safety", "corner-case", "closed-loop-eval", "ad-guardrail", "ad-interpret", "hmi", "lerobot", "dyn-lib", "diffusion-rl", "vla-rl", "ff-3d", "embodied-data", "embodied-roadmap"]
 
 [[domain]]
 name = "物理 AI"

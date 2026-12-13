@@ -29,7 +29,7 @@ skills = ["rec-system"]
 [[course.chapters]]
 no = 8
 title = "神经网络与多层感知机"
-skills = ["dl-tensor", "activation", "init", "dl-train"]
+skills = ["nn-basic", "activation", "init", "dl-train"]
 
 [[course.chapters]]
 no = 9
@@ -197,7 +197,7 @@ skills = ["bovw", "vit"]
 [[course.chapters]]
 no = 11
 title = "语义分割"
-skills = ["cv-seg"]
+skills = ["semantic-seg"]
 
 [[course.chapters]]
 no = 12
@@ -207,7 +207,7 @@ skills = ["cv-det"]
 [[course.chapters]]
 no = 13
 title = "实例分割"
-skills = ["cv-seg", "cv-det"]
+skills = ["instance-seg", "cv-det"]
 
 [[course.chapters]]
 no = 14
@@ -246,7 +246,7 @@ chapter_count = 20
 [[course.chapters]]
 no = 2
 title = "多臂老虎机问题"
-skills = ["rl-mdp", "rl-pg"]
+skills = ["bandit"]
 
 [[course.chapters]]
 no = 3
@@ -256,7 +256,7 @@ skills = ["rl-mdp", "mc-td"]
 [[course.chapters]]
 no = 4
 title = "动态规划算法"
-skills = ["rl-mdp"]
+skills = ["dp-rl"]
 
 [[course.chapters]]
 no = 5
@@ -301,7 +301,7 @@ skills = ["rl-ppo"]
 [[course.chapters]]
 no = 13
 title = "DDPG 算法"
-skills = ["sac"]
+skills = ["ddpg"]
 
 [[course.chapters]]
 no = 14
@@ -360,7 +360,7 @@ skills = ["ml-linear", "loss-func"]
 [[course.chapters]]
 no = 3
 title = "多层感知机"
-skills = ["dl-tensor", "activation", "init"]
+skills = ["nn-basic", "activation", "init"]
 
 [[course.chapters]]
 no = 4
@@ -627,7 +627,7 @@ skills = ["ml-tree"]
 [[course.chapters]]
 no = 5
 title = "神经网络"
-skills = ["dl-tensor"]
+skills = ["nn-basic"]
 
 [[course.chapters]]
 no = 6
@@ -706,7 +706,7 @@ skills = ["loss-func"]
 [[course.chapters]]
 no = 4
 title = "神经网络：表述"
-skills = ["dl-tensor"]
+skills = ["nn-basic"]
 
 [[course.chapters]]
 no = 5
@@ -760,7 +760,7 @@ chapter_count = 16
 [[course.chapters]]
 no = 1
 title = "深度学习引言"
-skills = ["dl-tensor"]
+skills = ["nn-basic"]
 
 [[course.chapters]]
 no = 2
@@ -770,12 +770,12 @@ skills = ["ml-linear", "loss-func"]
 [[course.chapters]]
 no = 3
 title = "浅层神经网络"
-skills = ["dl-tensor", "activation"]
+skills = ["nn-basic", "activation"]
 
 [[course.chapters]]
 no = 4
 title = "深层神经网络"
-skills = ["dl-tensor"]
+skills = ["nn-basic"]
 
 [[course.chapters]]
 no = 5

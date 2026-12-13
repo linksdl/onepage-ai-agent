@@ -405,6 +405,27 @@ level = "高阶"
 domain = "具身智能"
 color = "#00ff9d"
 
+[[resource.skill]]
+id = "bandit"
+name = "多臂老虎机与探索利用"
+level = "入门"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "dp-rl"
+name = "动态规划求解 MDP"
+level = "入门"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "ddpg"
+name = "DDPG"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+
 
 [[resource]]
 id = "hcv"
@@ -492,6 +513,55 @@ color = "#00ff9d"
 [[resource.skill]]
 id = "sfm-recon"
 name = "几何三维重建"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "image-filter"
+name = "图像滤波"
+level = "基础"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "template-matching"
+name = "模板匹配"
+level = "基础"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "edge-detection"
+name = "边缘检测"
+level = "基础"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "corner-detection"
+name = "角点检测"
+level = "基础"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "feature-detect"
+name = "局部特征检测"
+level = "基础"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "semantic-seg"
+name = "语义分割"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "instance-seg"
+name = "实例分割"
 level = "进阶"
 domain = "人工智能"
 color = "#38bdf8"
@@ -2293,6 +2363,13 @@ type = "课程"
 link = "https://building-a-coding-agent-from-scratch-course.decodingai.com/"
 
 [[skill_resource]]
+id = "bandit"
+[[skill_resource.res]]
+name = "动手学强化学习"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-RL"
+
+[[skill_resource]]
 id = "bovw"
 [[skill_resource.res]]
 name = "动手学计算机视觉"
@@ -2327,6 +2404,13 @@ id = "coref"
 name = "动手学自然语言处理"
 type = "课程"
 link = "https://github.com/boyu-ai/Hands-on-NLP"
+
+[[skill_resource]]
+id = "corner-detection"
+[[skill_resource.res]]
+name = "动手学计算机视觉"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-CV"
 
 [[skill_resource]]
 id = "cosmos"
@@ -2374,6 +2458,13 @@ link = "https://github.com/boyu-ai/Hands-on-CV"
 name = "SAM 2"
 type = "开源项目"
 link = "https://github.com/facebookresearch/sam2"
+
+[[skill_resource]]
+id = "ddpg"
+[[skill_resource.res]]
+name = "动手学强化学习"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-RL"
 
 [[skill_resource]]
 id = "depth-est"
@@ -2443,6 +2534,13 @@ id = "dp"
 paper = ["Diffusion Policy"]
 
 [[skill_resource]]
+id = "dp-rl"
+[[skill_resource.res]]
+name = "动手学强化学习"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-RL"
+
+[[skill_resource]]
 id = "dqn"
 paper = ["arxiv:2410.19113", "arxiv:2302.02948", "arxiv:1812.05905", "arxiv:1802.09477", "arxiv:1509.06461", "arxiv:1509.02971"]
 [[skill_resource.res]]
@@ -2472,6 +2570,13 @@ link = "https://github.com/commaai/openpilot"
 name = "CARLA"
 type = "开源项目"
 link = "https://carla.org"
+
+[[skill_resource]]
+id = "edge-detection"
+[[skill_resource.res]]
+name = "动手学计算机视觉"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-CV"
 
 [[skill_resource]]
 id = "edge-infer"
@@ -2506,6 +2611,13 @@ id = "fault-tolerance"
 name = "Embodied Agent综述"
 type = "专栏"
 link = "https://tingdeliu.github.io/Embodied-Agent-Harness-Survey/"
+
+[[skill_resource]]
+id = "feature-detect"
+[[skill_resource.res]]
+name = "动手学计算机视觉"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-CV"
 
 [[skill_resource]]
 id = "ff-3d"
@@ -2664,7 +2776,21 @@ type = "课程"
 link = "https://github.com/boyu-ai/Hands-on-RL"
 
 [[skill_resource]]
+id = "image-filter"
+[[skill_resource.res]]
+name = "动手学计算机视觉"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-CV"
+
+[[skill_resource]]
 id = "image-stitch"
+[[skill_resource.res]]
+name = "动手学计算机视觉"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-CV"
+
+[[skill_resource]]
+id = "instance-seg"
 [[skill_resource.res]]
 name = "动手学计算机视觉"
 type = "课程"
@@ -3145,6 +3271,13 @@ type = "课程"
 link = "https://rail.eecs.berkeley.edu/deeprlcourse/"
 
 [[skill_resource]]
+id = "semantic-seg"
+[[skill_resource.res]]
+name = "动手学计算机视觉"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-CV"
+
+[[skill_resource]]
 id = "sfm-recon"
 [[skill_resource.res]]
 name = "动手学计算机视觉"
@@ -3207,6 +3340,13 @@ id = "teleop"
 name = "Fast-RUA"
 type = "开源项目"
 link = "https://github.com/roboterax/Fast-RUA"
+
+[[skill_resource]]
+id = "template-matching"
+[[skill_resource.res]]
+name = "动手学计算机视觉"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-CV"
 
 [[skill_resource]]
 id = "tf-attention"

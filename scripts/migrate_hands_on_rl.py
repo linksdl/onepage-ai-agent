@@ -24,9 +24,9 @@ TODAY = "2026-12-13"
 
 # (源文件相对路径, 官方章号, 章名, 正文主技能, 课程映射技能标签)
 CHAPTERS = [
-    ("1.基础篇/01.多臂老虎机.ipynb",        2,  "多臂老虎机问题",       "rl-mdp",       ["rl-mdp", "rl-pg"]),
+    ("1.基础篇/01.多臂老虎机.ipynb",        2,  "多臂老虎机问题",       "bandit",       ["bandit", "rl-pg"]),
     ("1.基础篇/02.马尔可夫决策过程.ipynb",  3,  "马尔可夫决策过程",     "rl-mdp",       ["rl-mdp", "mc-td"]),
-    ("1.基础篇/03.动态规划算法.ipynb",      4,  "动态规划算法",         "rl-mdp",       ["rl-mdp"]),
+    ("1.基础篇/03.动态规划算法.ipynb",      4,  "动态规划算法",         "dp-rl",        ["dp-rl"]),
     ("1.基础篇/04.时序差分算法.ipynb",      5,  "时序差分算法",         "mc-td",        ["mc-td"]),
     ("1.基础篇/05.Dyna-Q 算法.ipynb",       6,  "Dyna-Q 算法",          "mc-td",        ["mc-td"]),
     ("2.进阶篇/06.DQN 算法.ipynb",          7,  "DQN 算法",             "dqn",          ["dqn"]),
@@ -35,7 +35,7 @@ CHAPTERS = [
     ("2.进阶篇/09.Actor-Critic 算法.ipynb", 10, "Actor-Critic 算法",    "a2c",          ["a2c"]),
     ("2.进阶篇/10.TRPO 算法.ipynb",         11, "TRPO 算法",            "rl-ppo",       ["rl-ppo"]),
     ("2.进阶篇/11.PPO 算法.ipynb",          12, "PPO 算法",             "rl-ppo",       ["rl-ppo"]),
-    ("2.进阶篇/12.DDPG 算法.ipynb",         13, "DDPG 算法",            "sac",          ["sac"]),
+    ("2.进阶篇/12.DDPG 算法.ipynb",         13, "DDPG 算法",            "ddpg",         ["ddpg"]),
     ("2.进阶篇/13.SAC 算法.ipynb",          14, "SAC 算法",             "sac",          ["sac"]),
     ("3.前沿篇/14.模仿学习.ipynb",          15, "模仿学习",             "il",           ["il", "gail"]),
     ("3.前沿篇/15.模型预测控制.ipynb",      16, "模型预测控制",         "mpc",          ["mpc", "model-rl"]),
