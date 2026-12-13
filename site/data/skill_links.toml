@@ -111,6 +111,8 @@ neighbors = ["math-linear", "math-calc", "math-opt", "math-info", "dl-tensor", "
 positions = [
 ]
 questions = [
+  { title = "困惑度（PPL）与交叉熵的关系是什么？", slug = "2026-12-13-llm-supp-1-2-2", position = "大模型算法工程师" },
+  { title = "分类问题为什么用交叉熵而不是均方误差？", slug = "2026-12-13-llm-supp-1-2-4", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -137,6 +139,9 @@ positions = [
   { name = "Agent 评测工程师", domain = "AI Agent", salary = "40-75", note = "评测集/可观测/安全护栏 · Bad Case 分析与 Agent 效果评估 · LLM 全链路追踪 · 提示注入防御与" },
 ]
 questions = [
+  { title = "分类问题为什么用交叉熵而不是均方误差？", slug = "2026-12-13-llm-supp-1-2-4", position = "大模型算法工程师" },
+  { title = "多任务学习各 loss 差异过大如何处理？", slug = "2026-12-13-llm-supp-1-2-5", position = "大模型算法工程师" },
+  { title = "大模型怎么评测？有哪些评估方法和工具？", slug = "2026-12-13-llm-supp-6-2-5", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -304,6 +309,7 @@ questions = [
   { title = "DataLoader读取数据流程", slug = "2026-12-12-alg-6-6-1-23-578dee", position = "算法工程师" },
   { title = "nn.DataParallel 函数参数更新方式 ？", slug = "2026-12-12-llm-3-3-1-189-7ab276", position = "大模型算法工程师" },
   { title = "nn.parallel.DistributedDataParalle", slug = "2026-12-12-llm-3-3-1-196-1a13e4", position = "大模型算法工程师" },
+  { title = "增量预训练中 loss 上升是否正常？学习率如何设置？", slug = "2026-12-13-llm-supp-3-2-1", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -993,6 +999,7 @@ questions = [
   { title = "如果想要在某个模型基础上做全参数微调，究竟需要多少显存？", slug = "2026-12-12-llm-3-3-1-36-30180e", position = "大模型算法工程师" },
   { title = "增量预训练训练流程是怎么样？", slug = "2026-12-12-llm-3-3-1-4-b0931b", position = "大模型算法工程师" },
   { title = "有哪些省内存的大语言模型训练/微调/推理方法？", slug = "2026-12-12-llm-5-5-1-6-cc7947", position = "大模型算法工程师" },
+  { title = "为什么大模型训练用 bf16 而不是 fp16？", slug = "2026-12-13-llm-supp-1-2-1", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -1079,6 +1086,9 @@ positions = [
 questions = [
   { title = "**1. 什么是采样器？**", slug = "2026-12-12-alg-1-1-1-3-698532", position = "算法工程师" },
   { title = "什么是混合精度训练", slug = "2026-12-12-llm-14-14-1-235-14f398", position = "大模型算法工程师" },
+  { title = "为什么大模型训练用 bf16 而不是 fp16？", slug = "2026-12-13-llm-supp-1-2-1", position = "大模型算法工程师" },
+  { title = "softmax 的 e 次方超过 float 范围怎么办？", slug = "2026-12-13-llm-supp-1-2-3", position = "大模型算法工程师" },
+  { title = "如何估算 7B 模型 4K 序列的 KV Cache 显存？", slug = "2026-12-13-llm-supp-5-2-4", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -1229,6 +1239,7 @@ positions = [
 questions = [
   { title = "如何对数据进行检索（Retrieval）？", slug = "2026-12-12-llm-6-6-1-40-11a7d7", position = "大模型算法工程师" },
   { title = "RAG 各模块有哪些优化策略？", slug = "2026-12-12-llm-6-6-1-45-521b22", position = "大模型算法工程师" },
+  { title = "RAG 检索召回率低如何系统排查和优化？", slug = "2026-12-13-llm-supp-6-2-3", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -1242,6 +1253,7 @@ positions = [
 ]
 questions = [
   { title = "生成模型与大语言模型的区别", slug = "2026-12-12-llm-20-20-1-9-9b249d", position = "大模型算法工程师" },
+  { title = "什么是查询转换（Query Transformation）？", slug = "2026-12-13-llm-supp-6-2-2", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -1252,6 +1264,9 @@ positions = [
 questions = [
   { title = "如何缓解 LLMs 复读机问题？", slug = "2026-12-12-llm-3-3-1-68-880535", position = "大模型算法工程师" },
   { title = "大模型生成时的参数怎么设置？", slug = "2026-12-12-llm-5-5-1-5-2f84b6", position = "大模型算法工程师" },
+  { title = "什么是投机解码（Speculative Decoding），为什么无", slug = "2026-12-13-llm-supp-5-2-1", position = "大模型算法工程师" },
+  { title = "解码策略：temperature、top-k、top-p 分别起什么", slug = "2026-12-13-llm-supp-5-2-3", position = "大模型算法工程师" },
+  { title = "StreamingLLM 为什么能实现无限长流式生成？", slug = "2026-12-13-llm-supp-5-2-5", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -1267,6 +1282,8 @@ questions = [
   { title = "请解释什么是过拟合和欠拟合，并说明如何在大模型评测中避免它们。", slug = "2026-12-12-llm-14-14-1-142-8984d5", position = "大模型算法工程师" },
   { title = "在大模型评测中，你如何进行特征选择和模型调优？", slug = "2026-12-12-llm-14-14-1-143-457892", position = "大模型算法工程师" },
   { title = "请谈谈你对A/B 测试的理解，并说明它在大模型评测中的应用。", slug = "2026-12-12-llm-14-14-1-144-f2a7fb", position = "大模型算法工程师" },
+  { title = "如何缓解大模型的幻觉？", slug = "2026-12-13-llm-supp-6-2-4", position = "大模型算法工程师" },
+  { title = "大模型怎么评测？有哪些评估方法和工具？", slug = "2026-12-13-llm-supp-6-2-5", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -2725,6 +2742,10 @@ neighbors = ["ml-linear", "metrics", "ml-tree", "ml-svm", "ml-cluster", "knn", "
 positions = [
 ]
 questions = [
+  { title = "RAG 与 SFT 各适合解决什么问题，如何配合？", slug = "2026-12-13-llm-supp-6-2-1", position = "大模型算法工程师" },
+  { title = "什么是查询转换（Query Transformation）？", slug = "2026-12-13-llm-supp-6-2-2", position = "大模型算法工程师" },
+  { title = "RAG 检索召回率低如何系统排查和优化？", slug = "2026-12-13-llm-supp-6-2-3", position = "大模型算法工程师" },
+  { title = "如何缓解大模型的幻觉？", slug = "2026-12-13-llm-supp-6-2-4", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -2931,6 +2952,9 @@ positions = [
   { name = "AI Agent 研发工程师", domain = "AI Agent", salary = "72-96", note = "业务问题定义与归因 · Agent 架构设计与核心闭环工程 · 评测与观测体系 · 性能成本与稳定性治理（45-60K/" },
 ]
 questions = [
+  { title = "什么是投机解码（Speculative Decoding），为什么无", slug = "2026-12-13-llm-supp-5-2-1", position = "大模型算法工程师" },
+  { title = "如何估算 7B 模型 4K 序列的 KV Cache 显存？", slug = "2026-12-13-llm-supp-5-2-4", position = "大模型算法工程师" },
+  { title = "StreamingLLM 为什么能实现无限长流式生成？", slug = "2026-12-13-llm-supp-5-2-5", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -3485,6 +3509,8 @@ neighbors = ["tf-attention", "onnx-trt", "edge-infer", "vllm", "infer-kv", "late
 positions = [
 ]
 questions = [
+  { title = "什么是投机解码（Speculative Decoding），为什么无", slug = "2026-12-13-llm-supp-5-2-1", position = "大模型算法工程师" },
+  { title = "解码策略：temperature、top-k、top-p 分别起什么", slug = "2026-12-13-llm-supp-5-2-3", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -3664,6 +3690,7 @@ positions = [
   { name = "机器人数据工程师", domain = "具身智能", salary = "40-70", note = "遥操作采集与数据管线 · 演示数据增广 · 仿真合成数据 · 具身数据质量评估与跨本体混训（具身数据 JD）" },
 ]
 questions = [
+  { title = "RAG 检索召回率低如何系统排查和优化？", slug = "2026-12-13-llm-supp-6-2-3", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -3718,6 +3745,8 @@ positions = [
   { name = "多模态算法工程师", domain = "人工智能", salary = "52.5-97.5", note = "CV+LLM 融合 · 多模态大模型/Agent · 数据闭环与场景泛化（猎聘 JD 35-65K·15薪）" },
 ]
 questions = [
+  { title = "困惑度（PPL）与交叉熵的关系是什么？", slug = "2026-12-13-llm-supp-1-2-2", position = "大模型算法工程师" },
+  { title = "大模型怎么评测？有哪些评估方法和工具？", slug = "2026-12-13-llm-supp-6-2-5", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -4279,6 +4308,7 @@ neighbors = ["func-call", "embedding", "vecdb", "rerank", "prompt-eng", "decode-
 positions = [
 ]
 questions = [
+  { title = "RAG 与 SFT 各适合解决什么问题，如何配合？", slug = "2026-12-13-llm-supp-6-2-1", position = "大模型算法工程师" },
 ]
 
 [[link]]
