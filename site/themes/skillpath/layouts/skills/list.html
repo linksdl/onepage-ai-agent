@@ -142,9 +142,9 @@
             {{ range $sd := hugo.Data.skilltree.subdomain }}
               {{ $members := slice }}
               {{ range $inDomain }}
-                {{ $s := . }}{{ $primary := "" }}
-                {{ with $s.subdomains }}{{ $primary = index . 0 }}{{ end }}
-                {{ if eq $primary $sd.name }}{{ $members = $members | append $s }}{{ end }}
+                {{ $s := . }}
+                {{/* 跨领域技能在它声明的每个子领域下都可见，不再只看第一个 */}}
+                {{ with $s.subdomains }}{{ if in . $sd.name }}{{ $members = $members | append $s }}{{ end }}{{ end }}
               {{ end }}
               {{ with $members }}
                 <div class="tag-section">

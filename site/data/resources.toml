@@ -31,8 +31,8 @@ note = "模型 / 数据集 / Space 生态门户，多模态与具身模型集散
 id = "hf-stack"
 name = "HuggingFace"
 level = "进阶"
-domain = "工具平台"
-color = "#facc15"
+domain = "人工智能"
+color = "#38bdf8"
 
 
 [[resource]]
@@ -45,8 +45,8 @@ note = "HF 神经网络库官方仓：预训练模型事实标准"
 id = "hf-stack"
 name = "HuggingFace"
 level = "进阶"
-domain = "工具平台"
-color = "#facc15"
+domain = "人工智能"
+color = "#38bdf8"
 
 
 [[resource]]
@@ -718,10 +718,10 @@ color = "#38bdf8"
 
 [[resource.skill]]
 id = "tokenization"
-name = "分词与词表"
+name = "文本规范化与分词"
 level = "基础"
-domain = "大小模型"
-color = "#a78bfa"
+domain = "人工智能"
+color = "#38bdf8"
 
 
 [[resource]]
@@ -921,10 +921,10 @@ link = "https://github.com/karpathy/minbpe"
 note = "BPE tokenizer 最小实现"
 [[resource.skill]]
 id = "tokenization"
-name = "分词与词表"
+name = "文本规范化与分词"
 level = "基础"
-domain = "大小模型"
-color = "#a78bfa"
+domain = "人工智能"
+color = "#38bdf8"
 
 
 [[resource]]

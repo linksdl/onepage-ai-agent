@@ -74,12 +74,12 @@
 | `math-info` | 信息论 | 熵、条件熵/互信息、交叉熵、KL 散度、Jensen 不等式、最大熵 | 已点亮 | — | — | 数学基础 | 建库 |
 | `ml-tree` | 树模型与集成 | 决策树、随机森林、GBDT/XGBoost/LightGBM | 学习中 | — | — | 机器学习 | 建库 |
 | `ml-svm` | 支持向量机 | 间隔最大化、对偶、核技巧、SVM 推导 | 学习中 | — | — | 机器学习 | 建库 |
-| `ml-cluster` | 聚类与降维 | KMeans/DBSCAN、层次聚类、PCA/t-SNE/UMAP | 待攻克 | — | — | 机器学习 | 建库 |
+| `ml-cluster` | 聚类与降维 | KMeans/GMM/EM、文本聚类TF-IDF L2归一化、PCA/t-SNE/UMAP | 待攻克 | — | — | 自然语言处理;机器学习 | 建库 |
 | `knn` | K 近邻 | 距离度量与 K 选择、决策边界、维数灾难 | 待攻克 | — | — | 机器学习 | ML 综述 2026-11-25 |
 | `naive-bayes` | 朴素贝叶斯 | 条件独立假设、拉普拉斯平滑、文本分类应用 | 待攻克 | — | — | 机器学习 | ML 综述 2026-11-25 |
-| `hmm` | 隐马尔可夫模型 | 前向-后向算法、维特比解码、Baum-Welch 参数估计 | 待攻克 | — | — | 机器学习 | ML 综述 2026-11-25 |
+| `hmm` | 隐马尔可夫模型 | 有标签MLE计数、Viterbi+BIO解码、无监督Baum-Welch | 待攻克 | — | — | 自然语言处理;机器学习 | ML 综述 2026-11-25 |
 | `dl-cnn` | 卷积神经网络 | 卷积/池化、感受野、经典结构（ResNet 系）、特征金字塔 | 学习中 | — | — | 深度学习 | 建库 |
-| `dl-rnn` | 循环神经网络 | RNN/LSTM/GRU、序列建模、梯度消失与截断 BPTT | 学习中 | — | — | 深度学习 | 建库 |
+| `dl-rnn` | 循环神经网络 | RNN/LSTM/GRU、语言模型、seq2seq/Bahdanau、梯度裁剪与暴露偏差 | 学习中 | — | — | 自然语言处理;深度学习 | 建库 |
 | `transformer` | Transformer | 三谱系架构（Encoder-only/Decoder-only/Enc-Dec）、残差+Pre-Norm 骨架、FFN/SwiGLU 知识存储、MoE 混合专家、Teacher Forcing、BERT/GPT/ViT 谱系、nanoGPT 最小实现（注意力见 tf-attention、位置编码见 tf-pos） | 待攻克 | — | — | 深度学习 | 用户补点 2026-11-26 |
 | `dl-train` | 训练范式 | 正则化（Dropout/权重衰减）、优化器选择、过拟合诊断 | 学习中 | — | — | 深度学习 | 建库 |
 | `cv-det` | 2D 目标检测 | 两阶段/单阶段、anchor-free、DETR 系列 | 已点亮 | — | — | 感知;计算机视觉 | 建库 |
@@ -88,7 +88,7 @@
 | `cv-feature` | 特征提取与匹配 | SIFT/ORB、特征匹配、RANSAC 几何验证 | 已点亮 | — | — | 计算机视觉;感知与表征 | 建库 |
 | `tf-attention` | Attention | 注意力公式推导、多头注意力、变体（MQA/GQA/FlashAttention/MLA、稀疏 NSA/DSA、混合线性注意力） | 学习中 | — | — | 深度学习;推理与部署 | 建库 |
 | `tf-pos` | 位置编码 | 正弦编码、可学习 PE、RoPE、ALiBi | 学习中 | — | — | 深度学习;预训练 | 建库 |
-| `tokenization` | 分词与词表 | BPE/SentencePiece、token 成本、中文词表设计 | 待攻克 | — | — | 预训练 | 建库 |
+| `tokenization` | 文本规范化与分词 | 大小写折叠/词目还原、空格正则分词、BPE 频次合并与词尾符、分句歧义 | 待攻克 | — | — | 自然语言处理;预训练 | 动手学自然语言处理 2026-12-13 |
 | `lm-objective` | 语言模型训练目标 | CLM/MLM、FIM/MTP 多 Token 预测（DeepSeek-V3）、Scaling Law 直觉 | 待攻克 | — | — | 预训练 | 建库 |
 | `cot` | CoT | zero-shot/few-shot CoT、自洽性、CoT 的适用边界 | 学习中 | — | — | 模型与推理 | 建库 |
 | `react` | ReAct | 推理-行动交替、轨迹组织、失败恢复、CoT-only 幻觉/Act-only 规划缺失对照、扩展推理与工具调用原生统一 | 学习中 | — | — | 模型与推理 | 建库 |
@@ -117,7 +117,7 @@
 | `gazebo` | Gazebo | Gazebo/ROS 集成仿真、传感器插件与世界建模 | 待攻克 | — | — | 仿真平台 | 词表 2026-11-24 |
 | `mujoco` | MuJoCo | MJCF 建模、接触精度、MJX 并行、DM Control/RoboSuite/robomimic/MetaWorld 基准 | 待攻克 | — | — | 仿真平台 | 词表 2026-11-24 |
 | `openapi` | OpenAPI / JSON-RPC | 接口描述协议、schema 驱动的工具生成、Postman/ApiFox 调试 | 待攻克 | — | — | 工具与协议;Agent 工具链 | Agent 体系 2026-11-24 |
-| `nlp-cls` | 文本分类 | 预训练模型微调、多标签与层次分类 | 待攻克 | — | — | 自然语言处理 | 人工智能 L0 2026-11-24 |
+| `nlp-cls` | 文本分类 | 经典Pipeline(NB/TF-IDF/LR)、BERT微调、多标签与层次分类、宏微F1 | 待攻克 | — | — | 自然语言处理 | 人工智能 L0 2026-11-24 |
 | `sentiment` | 情感分析 | 细粒度情感、方面级与立场检测 | 待攻克 | — | — | 自然语言处理 | 人工智能 L0 2026-11-24 |
 | `loss-func` | 损失函数 | MSE/Huber/CE/BCE/Focal/KL/InfoNCE 选型、Label Smoothing | 待攻克 | — | — | 深度学习 | DL 综述 2026-11-25 |
 | `residual` | 残差连接 | Skip Connection、Pre-Activation、DenseNet、梯度高速路 | 待攻克 | — | — | 深度学习 | DL 综述 2026-11-25 |
@@ -148,7 +148,7 @@
 | `lora` | LoRA / QLoRA | 低秩分解、秩选择、QLoRA 量化基座、AdaLoRA SVD 动态分配秩、DoRA 幅值+方向分解、Prefix/Adapter/Prompt Tuning/P-Tuning v2/(IA)³ PEFT 谱系（参数效率 100%→0.01%）、全线性层覆盖、learns less/forgets less | 待攻克 | — | — | 后训练与对齐;轻量化与压缩 | 建库;微调技术清单 2026-11-26 |
 | `rlhf` | RLHF | 偏好数据、奖励建模、PPO 对齐训练、RLAIF/Constitutional AI、对齐税 | 待攻克 | — | — | 后训练与对齐;工程与部署 | 建库 |
 | `dpo` | DPO | 直接偏好优化、无奖励模型的推导与应用、IPO/KTO/ORPO/SimPO 变体 | 待攻克 | — | — | 后训练与对齐;工程与部署 | 建库 |
-| `embedding` | Embedding | 句向量训练、对比目标、指令化 embedding | 学习中 | rag | — | 大模型应用与工程;自然语言处理 | 建库 |
+| `embedding` | 词向量与文本表示 | word2vec/GloVe/TF-IDF、句向量对比学习、指令化 embedding | 学习中 | rag | — | 自然语言处理;大模型应用与工程 | 建库 |
 | `vecdb` | 向量库与检索 | ANN 索引（HNSW/IVF）、Milvus/faiss 选型 | 学习中 | rag | — | 大模型应用与工程;记忆与知识;Agent 工具链 | 建库 |
 | `rerank` | 重排序 | cross-encoder 重排、混合检索融合 | 待攻克 | rag | — | 大模型应用与工程 | 建库 |
 | `prompt-eng` | 提示词工程 | 结构化提示词、few-shot、思维链提示 | 待攻克 | — | — | 模型与推理;大模型应用与工程 | 建库 |
@@ -261,7 +261,7 @@
 | `java` | Java | JVM 生态、企业级平台与大数据侧 | 待攻克 | — | — | 编程语言 | 工具平台体系 2026-11-24 |
 | `js-ts` | JavaScript/TypeScript | Node 生态、Web demo 与 Agent 前端 | 待攻克 | — | — | 编程语言 | 工具平台体系 2026-11-24 |
 | `pytorch` | PyTorch | （复合技能）研究标配训练框架：autograd/数据/精度/显存 | 学习中 | — | pt-autograd;pt-data;pt-amp;pt-ckpt | 工具使用 | 工具平台体系 2026-11-24 |
-| `hf-stack` | HuggingFace | transformers/datasets/accelerate/peft/trl、模型与数据集托管标准 | 待攻克 | — | — | 大模型工具链 | 工具平台体系 2026-11-24 |
+| `hf-stack` | HuggingFace | transformers/datasets/Trainer、fill-mask、pipeline、CLM/分类头选择 | 待攻克 | — | — | 自然语言处理;大模型工具链 | 工具平台体系 2026-11-24 |
 | `ft-tools` | 微调与 RL 训练工具 | LLaMA-Factory/Axolotl/unsloth、veRL/OpenRLHF、Rollout 引擎（vLLM/SGLang）、权重同步、Reward 服务化 | 待攻克 | — | — | 大模型工具链 | 工具平台体系 2026-11-24 |
 | `agent-lowcode` | 低代码 Agent 平台 | Dify/Coze/n8n 可视化编排 | 待攻克 | — | — | Agent 工具链 | 工具平台体系 2026-11-24 |
 | `rl-lib` | RL 训练框架库 | rl_games/RSL-RL/Stable-Baselines3/CleanRL | 待攻克 | — | — | 强化学习;机器人工具链 | 工具平台体系 2026-11-24 |
@@ -464,7 +464,7 @@
 | 学习路线·AI②机器学习基础 | 线性回归(损失/评估) → 特征工程 → KNN/朴素贝叶斯/HMM → 树模型/SVM/聚类 → 推荐系统 → 数据增强 → 不平衡 → 分布偏移 → 半监督 | ml-linear → loss-func → metrics → feat-eng → knn → naive-bayes → hmm → ml-tree → ml-svm → ml-cluster → rec-system → data-aug → imbalanced → distribution-shift → semi-sup |
 | 学习路线·AI③神经网络核心 | 张量/矩阵微分 → 激活函数 → 归一化 → 初始化 → 训练范式 → 优化器 → 残差连接 → CNN → RNN | dl-tensor → dl-matrixcalc → activation → norm → init → dl-train → dl-opt → residual → dl-cnn → dl-rnn |
 | 学习路线·AI④注意力与 Transformer | 注意力机制 → 位置编码 → Transformer → 词嵌入/对比学习 → 掩码重建 | tf-attention → tf-pos → transformer → embedding → contrastive → mask-recon |
-| 学习路线·AI⑤自然语言处理 | 文本分类 → 情感分析 → 命名实体识别 → 信息抽取 → 句法分析 → 篇章语义 → 机器翻译 → 文本摘要 | nlp-cls → sentiment → ner → ie → syn-parse → coref → mt → summ |
+| 学习路线·AI⑤自然语言处理 | 分词与词表 → 词向量表示 → 文本分类 → 文本聚类 → 语言模型 → 序列标注 → 句法分析 → 篇章语义 → 信息抽取 → 机器翻译 → 文本摘要 | tokenization → embedding → nlp-cls → ml-cluster → dl-rnn → hmm → syn-parse → coref → ie → mt → summ |
 | 学习路线·AI⑥计算机视觉 | 视觉 Transformer → OCR → 图像编辑 → 开放词汇 → 目标检测 → 图像分割 | vit → ocr → img-edit → open-vocab → cv-det → cv-seg |
 | 学习路线·AI⑦生成模型与多模态 | GAN/VAE → 扩散模型 → 文生图 → 语音识别/合成 → 视频理解/生成 → 音频语言模型 → 全模态 | gan-vae → diffusion → t2i → asr → tts → video-underst → t2v → audio-lm → omni |
 | 学习路线·AI⑧强化学习 | MDP → 策略梯度 → PPO/A2C → DQN → SAC → 稀疏奖励 → 模型型 → 离线 → 多智能体 | rl-mdp → rl-pg → rl-ppo → a2c → dqn → sac → sparse-reward → model-rl → offline-rl → marl |
@@ -480,7 +480,7 @@
 | 多模态 | 人工智能 | VLM、视频理解与语音、生成式多模态 |
 | 强化学习 | 人工智能;具身智能 | MDP 到策略优化，机器与具身共用 |
 | 计算机视觉 | 人工智能 | 检测/分割/跟踪/特征与 3D 视觉 |
-| 自然语言处理 | 人工智能 | 文本分类/NER/翻译/摘要/信息抽取与对话 |
+| 自然语言处理 | 人工智能 | 分词与词表/词向量/文本分类聚类/语言模型/序列标注/句法篇章/信息抽取/翻译摘要/HF 工程 |
 | 知识图谱 | 人工智能 | （待补充技能点） |
 | 推荐系统 | 人工智能 | （待补充技能点） |
 | 算法与数据结构 | 算法基础 | 数据结构与算法体系（刷题与工程双用） |

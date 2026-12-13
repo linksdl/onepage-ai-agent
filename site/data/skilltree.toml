@@ -288,10 +288,10 @@ subdomains = ["机器学习"]
 [[skill]]
 id = "ml-cluster"
 name = "聚类与降维"
-note = "KMeans/DBSCAN、层次聚类、PCA/t-SNE/UMAP"
+note = "KMeans/GMM/EM、文本聚类TF-IDF L2归一化、PCA/t-SNE/UMAP"
 level = "基础"
 status = "planned"
-subdomains = ["机器学习"]
+subdomains = ["自然语言处理", "机器学习"]
 
 [[skill]]
 id = "knn"
@@ -312,10 +312,10 @@ subdomains = ["机器学习"]
 [[skill]]
 id = "hmm"
 name = "隐马尔可夫模型"
-note = "前向-后向算法、维特比解码、Baum-Welch 参数估计"
+note = "有标签MLE计数、Viterbi+BIO解码、无监督Baum-Welch"
 level = "基础"
 status = "planned"
-subdomains = ["机器学习"]
+subdomains = ["自然语言处理", "机器学习"]
 
 [[skill]]
 id = "dl-cnn"
@@ -328,10 +328,10 @@ subdomains = ["深度学习"]
 [[skill]]
 id = "dl-rnn"
 name = "循环神经网络"
-note = "RNN/LSTM/GRU、序列建模、梯度消失与截断 BPTT"
+note = "RNN/LSTM/GRU、语言模型、seq2seq/Bahdanau、梯度裁剪与暴露偏差"
 level = "基础"
 status = "learning"
-subdomains = ["深度学习"]
+subdomains = ["自然语言处理", "深度学习"]
 
 [[skill]]
 id = "transformer"
@@ -399,11 +399,11 @@ subdomains = ["深度学习", "预训练"]
 
 [[skill]]
 id = "tokenization"
-name = "分词与词表"
-note = "BPE/SentencePiece、token 成本、中文词表设计"
+name = "文本规范化与分词"
+note = "大小写折叠/词目还原、空格正则分词、BPE 频次合并与词尾符、分句歧义"
 level = "基础"
 status = "planned"
-subdomains = ["预训练"]
+subdomains = ["自然语言处理", "预训练"]
 
 [[skill]]
 id = "lm-objective"
@@ -632,7 +632,7 @@ subdomains = ["工具与协议", "Agent 工具链"]
 [[skill]]
 id = "nlp-cls"
 name = "文本分类"
-note = "预训练模型微调、多标签与层次分类"
+note = "经典Pipeline(NB/TF-IDF/LR)、BERT微调、多标签与层次分类、宏微F1"
 level = "基础"
 status = "planned"
 subdomains = ["自然语言处理"]
@@ -839,11 +839,11 @@ subdomains = ["后训练与对齐", "工程与部署"]
 
 [[skill]]
 id = "embedding"
-name = "Embedding"
-note = "句向量训练、对比目标、指令化 embedding"
+name = "词向量与文本表示"
+note = "word2vec/GloVe/TF-IDF、句向量对比学习、指令化 embedding"
 level = "进阶"
 status = "learning"
-subdomains = ["大模型应用与工程", "自然语言处理"]
+subdomains = ["自然语言处理", "大模型应用与工程"]
 
 [[skill]]
 id = "vecdb"
@@ -1746,10 +1746,10 @@ subdomains = ["工具使用"]
 [[skill]]
 id = "hf-stack"
 name = "HuggingFace"
-note = "transformers/datasets/accelerate/peft/trl、模型与数据集托管标准"
+note = "transformers/datasets/Trainer、fill-mask、pipeline、CLM/分类头选择"
 level = "进阶"
 status = "planned"
-subdomains = ["大模型工具链"]
+subdomains = ["自然语言处理", "大模型工具链"]
 
 [[skill]]
 id = "ft-tools"
@@ -3215,8 +3215,8 @@ skills = ["tf-attention", "tf-pos", "transformer", "embedding", "contrastive", "
 
 [[module]]
 name = "学习路线·AI⑤自然语言处理"
-note = "文本分类 → 情感分析 → 命名实体识别 → 信息抽取 → 句法分析 → 篇章语义 → 机器翻译 → 文本摘要"
-skills = ["nlp-cls", "sentiment", "ner", "ie", "syn-parse", "coref", "mt", "summ"]
+note = "分词与词表 → 词向量表示 → 文本分类 → 文本聚类 → 语言模型 → 序列标注 → 句法分析 → 篇章语义 → 信息抽取 → 机器翻译 → 文本摘要"
+skills = ["tokenization", "embedding", "nlp-cls", "ml-cluster", "dl-rnn", "hmm", "syn-parse", "coref", "ie", "mt", "summ"]
 
 [[module]]
 name = "学习路线·AI⑥计算机视觉"
@@ -3273,7 +3273,7 @@ note = "检测/分割/跟踪/特征与 3D 视觉"
 [[subdomain]]
 name = "自然语言处理"
 areas = ["人工智能"]
-note = "文本分类/NER/翻译/摘要/信息抽取与对话"
+note = "分词与词表/词向量/文本分类聚类/语言模型/序列标注/句法篇章/信息抽取/翻译摘要/HF 工程"
 
 [[subdomain]]
 name = "知识图谱"
@@ -3502,7 +3502,7 @@ name = "人工智能"
 prefix = "算法"
 note = "算法工程师的地基：经典机器学习方法与深度学习训练工程。"
 color = "#38bdf8"
-skills = ["ml-linear", "metrics", "norm", "activation", "pt-autograd", "pt-data", "ml-tree", "ml-svm", "ml-cluster", "knn", "naive-bayes", "hmm", "dl-cnn", "dl-rnn", "transformer", "dl-train", "cv-det", "cv-seg", "cv-track", "cv-feature", "tf-attention", "tf-pos", "vit", "nlp-cls", "sentiment", "loss-func", "residual", "init", "data-aug", "distribution-shift", "rl-mdp", "rl-pg", "rl-ppo", "embedding", "vlm", "nerf", "gs", "pointcloud", "video-underst", "dqn", "sac", "a2c", "dialog-mgmt", "pose-6d", "depth-est", "mm-fusion", "feat-eng", "imbalanced", "gan-vae", "diffusion", "gnn", "t2i", "asr", "tts", "ocr", "img-edit", "ner", "mt", "summ", "ie", "syn-parse", "coref", "eval-ml", "rl-lib", "semi-sup", "sparse-reward", "3d-gen", "3d-llm", "rec-system", "quadruped-rl", "mc-td", "contrastive", "mask-recon", "moe", "rl-robot", "model-rl", "offline-rl", "marl", "flow-match", "kg", "safety-align", "automl", "meta-learn", "fed-learn", "t2v", "audio-lm", "omni", "open-vocab", "mlops", "model-monitor", "mamba", "ff-3d", "data-system", "data-loop"]
+skills = ["ml-linear", "metrics", "norm", "activation", "pt-autograd", "pt-data", "ml-tree", "ml-svm", "ml-cluster", "knn", "naive-bayes", "hmm", "dl-cnn", "dl-rnn", "transformer", "dl-train", "cv-det", "cv-seg", "cv-track", "cv-feature", "tf-attention", "tf-pos", "tokenization", "vit", "nlp-cls", "sentiment", "loss-func", "residual", "init", "data-aug", "distribution-shift", "rl-mdp", "rl-pg", "rl-ppo", "embedding", "vlm", "nerf", "gs", "pointcloud", "video-underst", "dqn", "sac", "a2c", "dialog-mgmt", "pose-6d", "depth-est", "mm-fusion", "feat-eng", "imbalanced", "gan-vae", "diffusion", "gnn", "t2i", "asr", "tts", "ocr", "img-edit", "ner", "mt", "summ", "ie", "syn-parse", "coref", "eval-ml", "hf-stack", "rl-lib", "semi-sup", "sparse-reward", "3d-gen", "3d-llm", "rec-system", "quadruped-rl", "mc-td", "contrastive", "mask-recon", "moe", "rl-robot", "model-rl", "offline-rl", "marl", "flow-match", "kg", "safety-align", "automl", "meta-learn", "fed-learn", "t2v", "audio-lm", "omni", "open-vocab", "mlops", "model-monitor", "mamba", "ff-3d", "data-system", "data-loop"]
 
 [[domain]]
 name = "大小模型"

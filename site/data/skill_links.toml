@@ -375,7 +375,7 @@ questions = [
 
 [[link]]
 id = "ml-cluster"
-neighbors = ["ml-linear", "metrics", "ml-tree", "ml-svm", "knn", "naive-bayes", "hmm", "data-aug"]
+neighbors = ["hmm", "dl-rnn", "tokenization", "nlp-cls", "sentiment", "embedding", "dialog-mgmt", "ner"]
 positions = [
   { name = "机器学习算法工程师", domain = "人工智能", salary = "42-70", note = "经典 ML 建模与特征工程 · NLP/扩散/GNN 与系统化实验复现（猎聘 JD 30-50K·14薪）" },
 ]
@@ -407,7 +407,7 @@ questions = [
 
 [[link]]
 id = "hmm"
-neighbors = ["ml-linear", "metrics", "ml-tree", "ml-svm", "ml-cluster", "knn", "naive-bayes", "data-aug"]
+neighbors = ["ml-cluster", "dl-rnn", "tokenization", "nlp-cls", "sentiment", "embedding", "dialog-mgmt", "ner"]
 positions = [
 ]
 questions = [
@@ -431,7 +431,7 @@ questions = [
 
 [[link]]
 id = "dl-rnn"
-neighbors = ["norm", "activation", "pt-autograd", "pt-data", "dl-cnn", "transformer", "dl-train", "tf-attention"]
+neighbors = ["ml-cluster", "hmm", "tokenization", "nlp-cls", "sentiment", "embedding", "dialog-mgmt", "ner"]
 positions = [
 ]
 questions = [
@@ -565,7 +565,7 @@ questions = [
 
 [[link]]
 id = "tokenization"
-neighbors = ["pt-amp", "tf-pos", "lm-objective", "llm", "vlm", "data-pipeline", "scaling-law", "forgetting"]
+neighbors = ["ml-cluster", "hmm", "dl-rnn", "nlp-cls", "sentiment", "embedding", "dialog-mgmt", "ner"]
 positions = [
 ]
 questions = [
@@ -894,7 +894,7 @@ questions = [
 
 [[link]]
 id = "nlp-cls"
-neighbors = ["sentiment", "embedding", "dialog-mgmt", "ner", "mt", "summ", "ie", "syn-parse"]
+neighbors = ["ml-cluster", "hmm", "dl-rnn", "tokenization", "sentiment", "embedding", "dialog-mgmt", "ner"]
 positions = [
   { name = "NLP 算法工程师", domain = "人工智能", salary = "35-56", note = "自然语言理解/语义检索 · 大模型微调与 Function Calling · 端侧部署（猎聘 JD 25-40K·14" },
 ]
@@ -908,7 +908,7 @@ questions = [
 
 [[link]]
 id = "sentiment"
-neighbors = ["nlp-cls", "embedding", "dialog-mgmt", "ner", "mt", "summ", "ie", "syn-parse"]
+neighbors = ["ml-cluster", "hmm", "dl-rnn", "tokenization", "nlp-cls", "embedding", "dialog-mgmt", "ner"]
 positions = [
   { name = "NLP 算法工程师", domain = "人工智能", salary = "35-56", note = "自然语言理解/语义检索 · 大模型微调与 Function Calling · 端侧部署（猎聘 JD 25-40K·14" },
   { name = "具身智能算法工程师", domain = "具身智能", salary = "80-128", note = "Embodied VLM/VLA/VLN/世界模型 · 训练微调部署" },
@@ -1200,7 +1200,7 @@ questions = [
 
 [[link]]
 id = "embedding"
-neighbors = ["func-call", "vecdb", "rerank", "prompt-eng", "decode-strategy", "llm-eval", "rag", "deep-research"]
+neighbors = ["ml-cluster", "hmm", "dl-rnn", "tokenization", "nlp-cls", "sentiment", "dialog-mgmt", "ner"]
 positions = [
   { name = "NLP 算法工程师", domain = "人工智能", salary = "35-56", note = "自然语言理解/语义检索 · 大模型微调与 Function Calling · 端侧部署（猎聘 JD 25-40K·14" },
   { name = "大模型应用工程师", domain = "大小模型", salary = "30-45", note = "RAG/Agent 应用与工具调用 · Prompt/记忆/评测 · Token 成本治理（猎聘 JD 20-30K·1" },
@@ -2415,7 +2415,7 @@ questions = [
 
 [[link]]
 id = "ner"
-neighbors = ["nlp-cls", "sentiment", "embedding", "dialog-mgmt", "mt", "summ", "ie", "syn-parse"]
+neighbors = ["ml-cluster", "hmm", "dl-rnn", "tokenization", "nlp-cls", "sentiment", "embedding", "dialog-mgmt"]
 positions = [
 ]
 questions = [
@@ -2428,7 +2428,7 @@ questions = [
 
 [[link]]
 id = "mt"
-neighbors = ["nlp-cls", "sentiment", "embedding", "dialog-mgmt", "ner", "summ", "ie", "syn-parse"]
+neighbors = ["ml-cluster", "hmm", "dl-rnn", "tokenization", "nlp-cls", "sentiment", "embedding", "dialog-mgmt"]
 positions = [
 ]
 questions = [
@@ -2441,7 +2441,7 @@ questions = [
 
 [[link]]
 id = "summ"
-neighbors = ["nlp-cls", "sentiment", "embedding", "dialog-mgmt", "ner", "mt", "ie", "syn-parse"]
+neighbors = ["ml-cluster", "hmm", "dl-rnn", "tokenization", "nlp-cls", "sentiment", "embedding", "dialog-mgmt"]
 positions = [
 ]
 questions = [
@@ -2454,7 +2454,7 @@ questions = [
 
 [[link]]
 id = "ie"
-neighbors = ["nlp-cls", "sentiment", "embedding", "dialog-mgmt", "ner", "mt", "summ", "syn-parse"]
+neighbors = ["ml-cluster", "hmm", "dl-rnn", "tokenization", "nlp-cls", "sentiment", "embedding", "dialog-mgmt"]
 positions = [
 ]
 questions = [
@@ -2463,7 +2463,7 @@ questions = [
 
 [[link]]
 id = "syn-parse"
-neighbors = ["nlp-cls", "sentiment", "embedding", "dialog-mgmt", "ner", "mt", "summ", "ie"]
+neighbors = ["ml-cluster", "hmm", "dl-rnn", "tokenization", "nlp-cls", "sentiment", "embedding", "dialog-mgmt"]
 positions = [
 ]
 questions = [
@@ -2471,7 +2471,7 @@ questions = [
 
 [[link]]
 id = "coref"
-neighbors = ["nlp-cls", "sentiment", "embedding", "dialog-mgmt", "ner", "mt", "summ", "ie"]
+neighbors = ["ml-cluster", "hmm", "dl-rnn", "tokenization", "nlp-cls", "sentiment", "embedding", "dialog-mgmt"]
 positions = [
 ]
 questions = [
@@ -2546,7 +2546,7 @@ questions = [
 
 [[link]]
 id = "hf-stack"
-neighbors = ["onnx-trt", "edge-infer", "ft-tools", "vllm", "train-framework", "mlops"]
+neighbors = ["ml-cluster", "hmm", "dl-rnn", "tokenization", "nlp-cls", "sentiment", "embedding", "dialog-mgmt"]
 positions = [
 ]
 questions = [
