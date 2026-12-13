@@ -1,7 +1,7 @@
 +++
 description = "运动控制：伺服控制与 PID、阻抗/导纳控制、力控制、全身控制 WBC（QP 力分配），含控制律推导、对比表、代码与面试追问链。"
-version = 3
-updated = "2026-12-13"
+version = 5
+updated = "2026-12-14"
 math = true
 +++
 
@@ -458,6 +458,1244 @@ flowchart TD
 
 - [Isaac Lab 官方文档](https://isaac-sim.github.io/IsaacLab/main/index.html)；[RSL-RL 官方文档](https://leggedrobotics.github.io/rsl_rl/)。
 - [MuJoCo Playground](https://github.com/google-deepmind/mujoco_playground)；[Unitree RL Lab](https://github.com/unitreerobotics/unitree_rl_lab)。
+
+<!-- course-full-migration:autodrive:深蓝学院-规划控制实战-d7bf071c -->
+## 深蓝学院 / 自动驾驶之心课程讲义 · 深蓝学院-规划控制实战-ok · L3 Autonomous Vehicle
+
+Autonomous Vehicle
+Planning and Control
+Wu Ning
+
+Session 3  Vehicle Lateral control
+
+Outline
+1. Lateral vehicle dynamics
+a. Kinematic bicycle model
+b. Ackermann steering geometry
+c. Limitation of bicycle model
+2. Modern control review
+a. Problem of classical control
+b. Modern control: State space
+c. Controllability, observability
+d. State space system stability
+3. Vehicle lateral control with geometric model
+a. Pure Pursuit and its tuning
+b. Stanley Method and its tuning
+
+Lateral Vehicle Dynamics
+
+The bicycle model is derived assuming both front and rear wheels can be steered.
+Assumption:
+• The vehicle’s motion is restricted to the X-Y plane i.e. There is no “up & down” movement taken into
+consideration.
+• Same left and right wheel steer motion; the left and right wheels are lumped together into a single wheel.
+• Ignore wheel‘s slip angle. the velocity vectors at points A and B are in the direction of the orientation of the
+front and rear wheels respectively.
+• Ignore the load shift;
+• Assume the vehicle is rigid body
+Kinematic Model of Lateral Vehicle Motion
+
+Input:
+• Steer angle δδ
+• Throttel/brake: acceleration aa = ̇vv
+State:
+• Vehicle position (xx, yy);
+• Velocity; velocity rate (accel)
+• Yaw; yaw rate ψ, ̇ψψ
+Kinematic Model of Lateral Vehicle Motion
+The bicycle model is derived assuming both front and rear wheels can be steered.
+
+1. Apply the sine rule to triangle OCA and OCB;
+2.
+3.
+Kinematics Bicycle of lateral vehicle motion
+tan δf cos β − sin ββ = llff RR
+sin ββ − tan δr cos β = llrr RR
+Kinematic Model of Lateral Vehicle Motion
+
+3.
+4. ttaatt δδff − ttaatt δδrr cccccc ββ =
+llff+llrr
+RR
+5. For low speed motion, the rate of change of
+orientation of the vehicle must be equal to the
+angular velocity of the vehicle.
+̇ψψ ≈ rr = VV RR = VV � 1 RR = VV � ttaatt δδff − ttaatt δδrr cccccc ββ llff + llrr
+= VVcccccc ββ llff + llrr ttaatt δδff − ttaatt δδrr
+Kinematics Bicycle of lateral vehicle motion
+tan δf cos β − sin ββ = llff RR
+sin ββ − tan δr cos β = llrr RR
+Kinematic Model of Lateral Vehicle Motion
+
+The overall equations of motion:
+• Global X axis coordinate: ̇XX = VVcccccc ψψ + ββ
+• Global Y axis coordinate: ̇YY = VVccVVtt ψψ + ββ
+• Yaw angle (Orientation): ̇ψψ = VVVVVVVV ββ llff+llrr ttaattδδff − ttaattδδrr
+• Slip angle: ββ = ttaatt−1 llff ttttttδδrr +llrr ttttttδδff
+llff+llrr
+Kinematics Bicycle of lateral vehicle motion
+Kinematic Model of Lateral Vehicle Motion
+
+The overall equations of motion:
+• Let the above equations equals each other:
+• Slip angle:
+Kinematics Bicycle of lateral vehicle motion
+llrr × (tan δf cos β − sin ββ ) = llffllrr RR
+llff × (sin ββ − tan δr cos β ) = llffllrr RR
+Kinematic Model of Lateral Vehicle Motion
+
+Assume the slip angle ββ is small, the yaw motion can be approximated as
+̇ψψ = rr = VVVVVVVV ββ llff+llrr (tan δδff − tan(δδrr))
+LL = llff + llrr
+• Yaw Motion: ̇ψψ = VV RR ≈ VV δδ LL
+• Average Steering: δδ ≈
+LL
+RR
+• Outer turning: δδVV =
+LL
+RR+llww/2
+• Inner turning: δδii =
+LL
+RR−llww/2
+Ackerman turning geometry
+Ackerman turning geometry
+
+Assume left and right steering angles are same. But actually no.
+• Outer turning: δδVV =
+LL
+RR+llww/2
+• Inner turning: δδii =
+LL
+RR−llww/2
+• The average steer: δδ = (δδii + δδVV)/2
+• Difference: δδii − δδVV =
+LLllww
+RR2−llww2 /4
+∵ llww2 is much smaller than RR2
+∴ δδii −δδVV ≈ LL � lww RR2 = δδ2 lww LL
+Differential steer from a trapezoidal tie-rod arrangement
+The difference in the steering angles of the two front wheels is proportional to
+the square of the average steering angle.
+Limitation of "bicycle" model
+
+Due to the assumption we made for deriving the kinematic bicycle model, it is more suitable for the
+following situation (like parking in slow speed):
+• Slow driving
+• Moderate turn
+Break down scenarios:
+• High speed
+• Very tight turn
+Scenarios to use kinematic bicycle model
+
+Modern Control Theory Background​
+
+A SISO system with proper rational transfer function G(s) is BIBO stable if and only if all the poles of G(s) are in
+the open left-half s-plane or, equivalently, all the poles of G(s) have negative real parts.
+Proof: If G(s) is a proper transfer function, it can be expressed as
+GG cc = γγ + � ββiiii
+cc − λλii ii
+This means that the impulse response gg(tt) is a sum of finite number of terms ttii−1eeλλiitt and possibly the δδ function
+(corresponding to the inverse Laplace of a constant.) Since terms like ttii−1eeλλiitt is absolutely integrable
+(i.e., ∫0
+∞
+gg tt ddtt ≤ kk < ∞) if and only if λλii has negative real part. Hence, we conclude that the system is BIBO
+stable if and only all the poles of GG(cc) have negative real parts. If the transfer function has at least one pole
+with zero or positive real part, then the system is not BIBO stable.
+Stability (SISO) based on Transfer Function
+
+Consider the system:
+• Where the plant is unstable given by:
+• Compensator(controller) is chosen to be:
+The system is stable?
+The problem with Classical Control
+
+Convert the system back into ODE first:
+YY(VV)
+UU(VV) =
+1
+VV−1  ̇yy − yy = uu and
+UU VV
+VV(VV) =
+s−1
+VV+1  ̇uu + uu = ̇vv − vv
+Then take Laplace transform without assuming zero initial condition
+yy tt = eettyy 0 + 1 2 eett − ee−tt uu 0 + � 0 tt e−ttvv tt − ττ dττ
+Because of the term eett, we can see that the system is stable only of the initial condition is 0, which what
+transfer function assumes.
+Conclusion:
+• The internal behavior of a system is more complicated than is indicated by the external behavior.
+• It was the state equation analysis in the examples that first clarified these and related questions.
+The problem with Classical Control
+
+The Laplace Transform are:
+ccXX cc − xx 0 = AAXX cc + BBUU cc
+YY cc = CCXX cc + DDUU cc
+Let's consider the system whose transfer function:
+YY cc
+UU cc = GG cc
+This system may be represented in state space by the following equations:
+̇xx = AAxx + BBuu
+yy = CCxx + DDuu
+Notice that is equal to the characteristic polynomial of GG cc . In other words, the eigenvalues of AA are
+identical to the poles of GG cc .
+State space equation
+⇒
+GG cc = CC ccss − AA −1BB + DD
+GG cc = QQ cc ccII − AA
+
+Let's look at a classic mass-spring-damper system and apply Newton Second law, we get
+mm ̈yy + bb ̇yy + kkyy = uu
+where AA(tt) is called the state matrix, BB(tt) the input matrix, CC(tt) the output matrix, and DD(tt)
+the direct transmission matrix
+Rearranging the equation and let xx = yy ̇yy
+We have:
+̇xx = AAxx + BBuu
+yy = CCxx + DDuu
+Where
+AA =
+0 1
+− kk mm − bb mm , BB =
+0
+1
+mm
+, CC = 1 0 , DD = 0
+Linear State Space
+
+Given that
+̇xx = AAxx + BBuu
+yy = CCxx + DDuu
+If the system is asymptotically stable, all the eigenvalues of the matrix AA have negative real parts.
+We know that the poles of GG(cc) are eigenvalues of AA.
+Then asymptotic stability implies BIBO (Bounded-input-bounded-output) stable
+Hence, it follows that all poles of GG(ss) have negative real parts. So the system is BIBO stable.
+Note that the converse of this theorem is not true in general; i.e., BIBO stability does not always imply
+asymptotic stability.
+Stability based on State Space Equation
+GG cc = CC ccss − AA −1BB + DD
+GG cc = QQ cc ccII − AA
+
+e.g. For the following system
+̇xx1
+̇xx2 = 1 0 0 −2 xx1 xx2 + 0 1 uu
+yy = −1 1 xx1 xx2
+1. Is the system asymptotically stable? Answer: No, since eigenvalues of AA are 1 and –2.
+2. Is the system BIBO stable? Answer: yes, since the transfer function is
+GG cc = CC ccII − AA −1BB + DD = −1 1
+1
+cc − 1 0
+0 1 cc + 2
+0
+1 = 1 cc + 2
+All its poles, i.e. the pole at –2 has negative real part
+Once again, it proves the limitation of transfer function
+Stability based on State Space Equation
+
+In modern control theory, systems are analyzed in state-space, a time domain representation of the system.
+What is the state of a system?
+State at present: The information needed to predict the future assuming the current and all the future inputs are known.
+Modern Control vs Classical Control
+Classical Control Modern Control
+single-input, single-output system. multiple-input, multiple-output system
+linear linear or nonlinear
+Time invariant Time invariant or time varying,
+a complex frequency-domain approach essentially time-domain approach and
+frequency domain approach
+
+Controllability and Observability are unique features of state-space analysis. These ideas were first
+introduced by E.G.Gilbert and R.F. Kalman in the early 1960s.
+They give a clear explanation as to why cancellation of unstable poles are undesirable even if perfect
+cancellation is possible. Basically, these 2 concepts tell us that:
+• Can we drive x(t) wherever we want using u?
+• Can we cause x(t) to follow a given path?
+• Can the measurement of y(t) tell us what x(t0) was?
+• Can we track x(t) by observing y(t)?
+Controllability and Observability
+https://link.springer.com/chapter/10.1007/978-94-011-5654-
+7_9#:~:text=Controllability%20measures%20the%20ability%20of,the%20states%20of%20the%20system.
+
+Definition : A Linear Time-invariant system (1) or the pair (A,B) is said to be controllable if there exists
+an input, uu(tt), 0 ≤ tt ≤ tt1 that drives the system from any initial state xx(0) = xx0 to any other state
+xx(tt1) = xx1 in a finite time tt1. Otherwise, (1) or (A,B) is said to be uncontrollable.
+Theorem: The system is controllable if the controllability matrix has full row rank, where the
+controllability matrix is defined as
+UU = BB AABB ⋯ AAtt−1BB
+e.g. Let's look at the following system. Assuming there is a force f acting
+on both cars besides the spring, and the cars have initial position x1 and
+x2.
+It is well known from the law of physics that we can control the relative
+position of the 2 cars by controlling the force f.
+However, can we control x1 and x2 Independently?
+Controllability
+
+The equations of motion of the system can be
+shown to be
+̇xx1 = xx3
+̇xx2 = xx4
+̇xx3 = − kk mm1 xx1 − xx2 − ff mm1
+̇xx4 = − kk mm2 xx2 − xx1 + ff mm2
+where
+BB =
+0
+0
+−
+1
+mm1
+1
+mm2
+Clearly it is not a full rank matrix.
+Therefore, the system is uncontrollable.
+Controllability
+UU = BB AABB ⋯ AAtt−1BB
+2
+1 1 12
+2
+2 12 2
+2
+1 1 12
+2
+2 12 2
+100
+100
+1 00
+1 00
+−+
+
+−−
+
+−+
+
+−−
+
+kk
+m m mm
+kk
+m mm mU= kk
+m m mm
+kk
+m mm m
+
+Definition : A linear time-invariant system is observable if every unknown initial state xx(0) can be
+determined from the knowledge of uu(tt) and the observation of yy(tt) over a finite time interval. Otherwise,
+the LTI system is said to be unobservable.
+Theorem: The system is observable if the observability matrix has full column rank, where the
+observability matrix is defined as
+OO =
+CC
+CCAA
+⋮
+CCAAtt−1
+Observability
+https://link.springer.com/chapter/10.1007/978-94-011-5654-
+7_9#:~:text=Controllability%20measures%20the%20ability%20of,the%20states%20of%20the%20system.
+
+Consider this simple system
+�
+̇xx1 = xx2
+̇xx2 = 0
+yy = xx2
+The above shows that yy(tt) will always be a constant. Hence, observing yy(tt) does not tell us what xx1 is doing.
+Represent the system in state space equation, we have:
+The observability matrix is:
+which is not a full column rank, and therefore the system is unobservable.
+Observability
+
+Controllability and Observability are unique features of state-space analysis. These ideas were first
+introduced by E.G.Gilbert and R.F. Kalman in the early 1960s.
+They give a clear explanation as to why cancellation of unstable poles are undesirable even if perfect
+cancellation is possible. Basically, these 2 concepts tell us that:
+• Can we drive x(t) wherever we want using u?
+• Can we cause x(t) to follow a given path?
+• Can the measurement of y(t) tell us what x(t0) was?
+• Can we track x(t) by observing y(t)?
+Controllability and Observability
+
+Lateral control based on
+Vehicle Geometric Model
+
+Pure Pursuit
+
+A common simplification of an Ackerman steered vehicle used for geometric path tracking is the bicycle
+model.
+tan δδ = LL RR
+This model approximates the motion of a car reasonably well at low speeds and moderate steering
+angles.
+Geometric Bicycle Model
+where
+• δδ is the steering angle of the front wheel,
+• LL is the distance between the front axle and rear
+axle (wheelbase),
+• RR is the radius of the circle that the rear axle will
+travel along at the given steering angle.
+Pure Pursuit
+
+The pure pursuit method:
+• The curvature of a circular arc that connects the rear axle location
+to a goal point on the path ahead of the vehicle.
+• The goal point is determined from a look-ahead distance ldd from
+the current rear axle position to the desired path.
+Pure Pursuit geometry
+Pure Pursuit
+
+The vehicle’s steering angle δδ can be determined using only the goal point location and the angle αα
+between the vehicle’s heading vector and the look-ahead vector.
+Pure Pursuit geometry
+Pure pursuit is a proportional controller of the steering angle operating on a cross track error.
+some look-ahead distance in front of the vehicle and having a gain of
+2LL
+ldd 2 .
+Pure Pursuit
+ldd
+ccVVtt 2αα = RR ccVVtt ππ 2 − αα ⇒ ldd 2ccVVtt αα cccccc αα = RR cccccc αα ⇒ ldd ccVVtt αα = 2RR
+1
+RR = 2ccVVtt αα ldd
+tan δδ = LL RR ⇒ δδ = ttaatt−1 LL RR ⇒ δδ tt = ttaatt−1 2LLccVVtt αα tt ldd
+ccVVtt αα =
+eeldd
+ldd
+⇒ δδ tt = ttaatt−1 2LL ldd 2 eeldd (tt)
+
+Basic procedures:
+• Determine the current location of the vehicle;
+• Find the path point closest to the vehicle;
+• Find the goal point GG;
+• Transform the goal point to the vehicle coordinate;
+• Calculate the curvature and request the vehicle to set the steering
+to that curvature δδ tt = ttaatt−1 2LL ldd 2 eeldd (tt) ;
+• Update the vehicle’s position.
+Pure Pursuit geometry
+Pure Pursuit
+
+Most common way:
+• Scaling the look-ahead distance (lldd) with speed;
+• With set up a range: [min, max];
+Characteristic:
+1. A short look-ahead distance provides more accurate tracking while a longer distance provides
+smoother tracking.
+2. kk value that is too small will cause instability and a kk value that is too large will cause poor
+tracking.
+3. High level of robustness: e.g. good handling on the discontinuity in the path.
+δδ tt = tan−1 2LL sin αα tt lldd
+= tan−1 2LL sin αα tt iivvxx tt
+Pure Pursuit Tuning
+
+• Care should be taken to prevent over tuning Pure Pursuit to a specific course since changing
+the look-ahead distance simply changes the radius of curvature that the vehicle will travel and
+therefore can compensate for the increased (compared to the kinematic bicycle
+model prediction) radius that results from the understeer gradient of the vehicle. If tuned to
+insure stability, performance can be greatly reduced by cutting corners on the path due to a
+longer look-ahead distance.
+• Steady state error in curves also becomes a problem as speed increases.
+Challenges of Pure Pursuit
+Pure Pursuit geometry
+• How to pick the best look-ahead distance. Varying the look-ahead distance
+with speed is a common approach, but it makes sense that the look-ahead
+distance could be a function of path curvature and maybe even cross track
+error in addition to longitudinal velocity.
+
+Stanley Controller
+
+The Stanley method is the path tracking approach used by Stanford University’s autonomous vehicle
+entry in the DARPA Grand Challenge, Stanley.
+Stanley Method
+• Uses the center of the front axle as a
+reference point
+• Look at both the error in heading and the
+error in position relative to the closet point on
+the path
+• Define an intuitive steering law to
+• Correct heading error
+• Correct position error
+• Obey max steering angle bounds
+
+(ccxx, ccyy)
+Essentially, it is combined three requirements:
+• Steer to align heading with desired heading (proportional to heading error): θθee
+δδ tt = θθee tt
+• Steer to eliminate cross track error: ee
+• Essentially proportional to error
+• Inversely proportional to speed
+• Limit effect for large error with the inverse tan
+• Gain k determined experimentally
+δδ tt = δδee(tt)= ttaatt−1 iiee tt vvff tt
+• Max and min steering angles:
+δδ tt ∈ [δδmmiitt, δδmmttxx]
+Stanley method geometry
+Stanley Method
+
+(ccxx, ccyy)
+• Stanley control law
+• If there is no heading error, large cross track error
+case. Steering angle will be capped by both δδmmttxx
+and ttaatt−1(tt) ∈ (− ππ 2 , ππ 2)
+Stanley Method
+δδ tt = θθee tt + ttaatt−1 iiee tt vvff tt , δδ tt ∈ [δδmmiitt, δδmmttxx]
+
+• For large heading error, steer in opposite direction
+• The larger the heading error, the larger the steering correction
+• Fixed at limit beyond maximum steering angle, assuming no cross
+track error
+• For large positive cross track error
+• ttaatt−1 iiee tt vvff tt ≈ ππ 2 → δδ tt ≈ θθee tt + ππ 2
+• As heading changes due to the steering angle, the heading
+correction counteracts the cross track correction, and drives the
+steering angle back to zero
+• The vehicle approaches the path, cross track error drops, and
+steering command stars to correct heading alignment.
+Stanley Method
+θθee
+θθee
+θθee
+
+The error dynamics when not at max steering angle are:
+̇ee tt = −vvff tt sin δδee = −vvff tt sin(tan−1 kkee tt vvff tt )
+=
+−iiee(tt)
+(1+ kkkk tt vvff
+2
+)
+For the small cross track error, leads to exponential decay
+characteristics
+̇ee tt ≈ −kkee(tt)
+Stanley controller analysis
+Phase portrait of the system
+
+1. Low speed operation
+• Inverse speed can cause numerical instability
+• Add positive softening constant to controller
+δδ tt = θθee tt + ttaatt−1 kkee tt kkVV + vvf tt
+2. Extra damping on heading
+• Becomes an issue at higher speed in real vehicle
+3. Steer into constant radius curves
+• Improves tracking on curves by adding a feedforward term on heading
+Stanley Method Adjustment
+
+• the Stanley method is more intuitive to tune when compared to Pure Pursuit, but it
+suffers from similar pitfalls when tuning.
+• The Stanley tracker can be over-tuned to a specific course in a similar manner
+because the only way it can overcome dynamic effects is with a high gain that may
+lead to instability on other paths.
+• In contrast to Pure Pursuit, a well-tuned Stanley tracker will not ”cut corners” but
+rather overshoot turns. This effect can be attributed to not having a look-ahead.
+• Similar to the Pure Pursuit method, steady state errors in curves at moderate
+speeds become significant.
+Stanley Method Summary
+
+感谢聆听
+Thanks for Listening
+
+<!-- course-full-migration:autodrive:深蓝学院-规划控制实战-7840ab6d -->
+## 深蓝学院 / 自动驾驶之心课程讲义 · 深蓝学院-规划控制实战-ok · L2 Vehicle Longitudinal Control
+
+Autonomous Vehicle
+Planning and Control
+Wu Ning
+
+Vehicle Longitudinal Control
+Session 2
+
+Outline
+• Longitudinal vehicle dynamics
+• Aerodynamic drag force
+• Vehicle longitudinal tire force
+• Rolling resistance
+• Classical feedback control
+• Transfer Function
+• Open loop VS closed loop
+• PID controller and it’s tuning
+• Cruise control
+• Adaptive cruise control
+
+Longitudinal vehicle dynamics
+
+Longitudinal force
+A force balance along the vehicle longitudinal axis yields:
+mm ̈xx = FFxxxx+FFxxrr − FFaaaarraa − RRxxxx − RRxxrr − mmmm sin(θθ)
+where
+FFxxxx is the longitudinal tire force at the front tires,
+FFxxrr is the longitudinal tire force at the rear tires,
+FFaaaarraa is the equivalent longitudinal aerodynamic drag force,
+RRxxxx is the force due to rolling resistance at the front tires,
+RRxxrr is the force due to rolling resistance at the rear tires,
+mm is the mass of the vehicle,
+mm is the acceleration due to gravity,
+θθ is the angle of inclination of the road on which the vehicle is traveling.
+
+Aerodynamic drag force
+Aerodynamic drag is the force needed to overcome these miniature forces when an object moves through
+air at a certain velocity.
+where
+• ρρ is the mass density of air,
+• CCdd is the aerodynamic drag coefficient,
+• AAFF is the frontal area of the vehicle, which is the projected
+area of the vehicle in the direction of travel,
+• VVxx is the longitudinal vehicle velocity,
+• VVwwwwwwdd is the wind velocity (positive for a headwind and
+negative for a tailwind).
+Drag coefficient of airfoil type vehicle (left), and change in drag
+coefficient through years proportional to the body of the vehicle (right)
+FFaaaarraa = 1 2 ρρCCddAAFF(VVxx+ VVwwwwwwdd)2
+
+Longitudinal tire force
+The longitudinal tire forces FFxxxx and FFxxrr are friction forces from the ground that act on
+the tires, which is generated by each tire depends on
+1. the slip ratio.
+2. the normal load on the tire (vertical force FFzzxx, FFzzrr )
+• comes from a portion of the weight of the vehicle
+• is influenced by the location of the c.g., vehicle longitudinal
+acceleration, aerodynamic drag forces and grade of the road
+3. the friction coefficient of the tire-road interface.
+
+Longitudinal slip ratio
+AccelerationDeceleration
+
+Longitudinal slip ratio
+σσxx =
+rraaxxxxωωww − VVxx
+VVxx
+during braking
+rraaxxxxωωww − VVxx
+rraaxxxxωωww
+during acceleration
+​Slip ratio σσxx is defined as
+Wheels are skidding, this happens
+during deceleration of vehicle, during
+normally braking.
+Wheels are spinning, this happens
+in acceleration, especially in low
+friction driving (icy road)
+Wheels are locked, this happens during
+heavy or panic braking where the
+vehicle loses its desired traction.
+rraaxxxxωωww < VVxx
+rraaxxxxωωww > VVxx
+rraaxxxxωωww = 0
+
+Longitudinal tire force
+​The tire force in this small-slip region can then be modeled as:
+FFxxxx = CCσσxxσσxxxx
+FFxxrr = CCσσrrσσxxrr
+σσxx =
+rraaxxxxωωww − VVxx
+VVxx
+during braking
+rraaxxxxωωww − VVxx
+rraaxxxxωωww
+during acceleration
+where CCσσxx and CCσσrr are called the longitudinal tire stiffness
+parameters of the front and rear tires respectively
+Longitudinal tire force as a function of slip ratio
+
+Rolling resistance
+Typically, the rolling resistance is modeled as being roughly proportional to the normal force on each set of
+tires i.e.
+where ff is the rolling resistance coefficient.  A value of 0.015 is typical for passenger cars with radial tires
+(Wong, 2001). And FFzzxx, FFzzrr are the normal load (vertical force) on the tire.
+RRxxxx + RRxxrr = ff(FFzzxx + FFzzrr)
+
+Rolling resistance
+Typically, the rolling resistance is modeled as being roughly proportional to the normal force on each set of
+tires i.e. RRxxxx + RRxxrr = ff(FFzzxx + FFzzrr)
+FFzzxx = −FFaaaarraahaaaarraa − mm ̈xxh − mmmmh sin θθ + mmmmlrr cos(θθ) lxx + lrr
+FFzzrr = FFaaaarraahaaaarraa + mm ̈xxh + mmmmh sin θθ + mmmmlxx cos(θθ) lxx + lrr
+FFzzxx lxx + lrr + FFaaaarraahaaaarraa + mmmmh sin θθ − mmmmlrr cos θθ + mm ̈xxh = 0
+• h is the hight of c. g
+• haarraaaa is the hight of FFaaaarraa
+FFzzrr lxx + lrr − FFaaaarraahaaaarraa − mmmmh sin θθ − mmmmlf cos θθ − mm ̈xxh = 0
+
+Summary of Vehicle Longitudinal control
+● Longitudinal tire force:
+● Rolling resistance:
+● Primary vehicle dynamic:
+● Aerodynamic drag force:
+mm ̈xx = FFxxxx+FFxxrr − FFaaaarraa − RRxxxx − RRxxrr − mmmm sin(θθ)
+FFxxxx = CCσσxxσσxxxx FFxxrr = CCσσrrσσxxrr
+RRxxxx + RRxxrr = ff(FFzzxx+ FFzzrr)
+FFaaaarraa = 1 2 ρρCCddAAFF(VVxx + VVwwwwwwdd)2
+FFzzxx = −FFaaaarraahaaaarraa − mm ̈xxh − mmmmh sin θθ + mmmmlrr cos(θθ) lxx + lrr
+FFzzrr = FFaaaarraahaaaarraa + mm ̈xxh + mmmmh sin θθ + mmmmlxx cos(θθ) lxx + lrr
+σσxx =
+rraaxxxxωωww − VVxx
+VVxx
+during braking
+rraaxxxxωωww − VVxx
+rraaxxxxωωww
+during acceleration
+
+Vehicle Longitudinal control
+"Longitudinal controller" is typically used in referring to any control system that controls the longitudinal
+motion of the vehicle.
+Control state: longitudinal velocity, acceleration or its longitudinal distance
+Control input: (the actuators used to implement longitudinal control): throttle and brakes
+Actual implementation:
+• Adaptive cruise control
+• Collision avoidance
+• Automated highway systems
+
+Background
+Classical feedback control
+
+What is a controller?
+• A controller is a device that generates an output signal based on the input signal it receives.
+• The input signal is often an error signal, which is the diff between the measured variable and the desired
+value (set point).
+Temperature
+Transmitter
+Heat Exchanger
+Cold Oil
+In
+Cold Water
+Out
+Hot Oil
+In
+T TT CControl
+Volve
+Hot Water
+In Temperature
+Controller
+Setpoint Control
+Action
+Measured
+Variable
+Summing
+Junction
+Error
+Output to
+Control
+Valve
+Setpoint
+Controller
+
+Classical Control
+• A Physical system can be modeled in the "time domain", where the response of a given system is a function of
+the various inputs, the previous system values, and time. As time progresses, the state of the system and its
+response change. However, time-domain models for systems are frequently modeled using high-order
+differential equations which can become impossibly difficult for humans to solve and some of which can even
+become impossible for modern computer systems to solve efficiently.
+Laplace Transform
+• To counteract this problem, classical control theory uses the Laplace transform to change an
+Ordinary Differential Equation (ODE) in the time domain into a regular algebraic polynomial in the frequency
+domain. Once a given system has been converted into the frequency domain it can be manipulated with greater
+ease.
+What is Classical Control and why?
+
+• Definition of Laplace Transform:
+FF ss = ∫0
+∞
+ff tt ee−ssssddtt, ss = σσ + jjωω
+• Time-domain differentiation: if there is LL ff tt = FF (ss)
+LL fff tt = ssFF ss − ff(0)
+LL fff tt = ss2FF ss − ssff 0 − fff(0)
+∴ LL ffww tt = sswwFF ss − �
+kk−1
+ww
+sskk−1ffww−kk(0)
+• Time-domain Integration: if there is LL ff tt = FF (ss)
+LL{�
+0
+ss
+ff ττ ddττ} = 1 ss FF (ss)
+What is Laplace Transform?
+
+Common Laplace Transform
+Function Time domain S domain
+Unit impulse δδ(tt) 1
+Delay impulse δδ(tt − ττ) ee−τss
+Unit step uu(tt) 1
+ss
+Delay step uu(tt − ττ) 1
+ss ee−ττss
+Unit ramp tt 1
+ss2
+Exponential ee−aass 1
+ss + aa
+Time multiplied Exponential ttwwee−aass nn!
+ss + aa ww
+
+What is Transfer function?
+The transfer function of a linear, time-invariant, differential equation system is defined as the ratio of the
+Laplace transform of the output (response function) to the Laplace transform of the input (driving function)
+under the assumption that  all initial conditions are zero.
+Consider the linear time-invariant system defined by the following differential equation:
+aa0
+ddnnyy
+ddss + aa1
+ddnn−1yy
+ddss +··· +aaww−1
+ddyy
+ddss + aawwyy = bb0
+ddmmxx
+ddss + bb1
+ddmm−1xx
+ddss +··· +bbmm−1
+ddxx
+ddss + bbmmxx (nn ≥ mm)
+where yy is the output of the system and xx is the input. The transfer function of this system is the ratio of
+the Laplace transformed output to the Laplace transformed input when all initial conditions are zero
+YY(ss)
+XX(ss) = bb0ssmm + bb1ssmm−1 +··· +bbmm−1ss + bbmm aa0ssww + aa1ssww−1 +··· +aaww−1ss + aaww
+GG(ss) = L oouuttoouutt L iinnoouutt |zzaarraa wwwwwwsswwaaii ccaawwddwwsswwaawwss
+
+Open loop system
+The equation for the load elements is
+JJ ̈cc + BB ̇cc = TT
+where TT is the torque, c is the rotation angle.
+By taking Laplace transforms of both sides of this last equation,
+assuming the zero initial conditions, we obtain
+JJssJCC(ss) + BBssCC(ss) = TT(ss)
+Therefore, the open loop transfer function between CC(ss) and TT(ss)
+is:
+CC(ss)
+TT(ss)=
+1
+ss(JJs+BB)
+
+Closed loop system
+Open loop transfer function
+GGaaoo ss =
+CC(ss)
+TT(ss)=
+1
+ss(JJs+BB)
+Closed loop transfer function between CC(ss) and reference RR(ss) is:
+GGccii(ss) = CC ss RR ss
+CC ss = RR ss − CC ss KK 1 ss JJss + BB
+CC ss
+RR ss =
+KK
+ss JJss + BB
+1 + KK ss JJss + BB = K JJss2 + BBss + K
+Rewrite it into the following form:
+CC ss
+RR ss = ωωww2 ss2 + 2ζζωωwwss + ωωww 2
+where ζζ =
+BB
+2 JJJJ is called damping ratio, ωωww =
+JJ
+JJ is natural frequency
+
+• Underdamped case (0 < ζζ < 1)
+Faster reaches steady state, however will
+oscillate
+• Overdamped case (ζζ > 1)
+Takes a long time to reach steady state, no
+overshoot
+• Critically damped case (ζζ = 1)
+Reaches steady state with fairly short time
+without oscillation
+Step Response of a Second Order System
+GG ss = ωωww2
+ss2 + 2ζζωωwwss + ωωww2
+
+It consists of two graphs:
+Logarithm of the magnitude of a sinusoidal transfer
+function:
+20 log10 |GG(jjω)|
+Phase angle:
+⦞GG jjω = φφ = tan−1 iimmaammiinnaarrtt ooaarrtt ooff GG(jjω)| rreeaarr ooaarrtt ooff GG(jjω)|
+Bode plot: Graphical forms representation of system frequency response
+characteristics
+GG ss = ωωww2
+ss2 + 2ζζωωwwss + ωωww 2
+
+PID Controller
+
+Why PID Control?
+Below set point-> on
+
+Why PID Control?
+Above set point-> off
+
+Why PID Control?
+On/Off controller
+Bang Bang controller
+
+Why PID Control?
+
+Why PID Control?
+
+Why PID Control?
+
+PID Control
+
+PID Control
+• "Textbook" version of PID algorithm in transfer function representation:
+• It is also known as non-interacting (parallel) form PID controller.
+• A slightly different version (series or interacting form) commonly found in commercial controllers is given
+by
+GG ss = U ss EE(ss) = KKPP + KKII ss + ssKKDD
+GG′ s = KKPP ′ + KKII ′ ss 1 + ssKKDD ′
+uu tt = KKPPee tt + KKII �
+0
+ss
+ee ττ ddττ + KKDD
+ddee tt
+ddtt
+PP
+II
+DD
+Σee uu
+II
+PP Σ uuΣ
+DD
+ee
+(a) Non-interacting form
+(b) Interacting form
+
+• For the pure proportional control, the control law:
+• There will be always a steady state error in proportional control. The error will decrease with increasing gain,
+but the tendency towards oscillation will also increase. Let's design a PP controller for the following system:
+• The closed loop transfer function will be:
+• Steady state:
+Proportional Action
+uu = KKPP rr − cc + uubbwwaass KKPP ssyysstteemm+ - + + rr c
+uubbwwaass
+GG ss = 1 ss2 + ss + 1 HH ss = KKPP
+GGcc ss = GG ss HH ss 1 + GG ss HH ss = KKPP ss2 + ss + 1 + KKPP
+GGcc 0 = KKPP 1 + KKPP
+• Damping ratio:
+ζζ = 1 2 1 + KKoo
+
+• The proportional part creates immediate output change to reposition the final control element within
+relatively short period of time in response to the error and the integral part continuously reposition final
+control element until the error is reduced to 0.
+• The main disadvantage of the integral mode is that the controller output does not immediately direct
+the final control element to a new position in response to an error signal.
+• The controller output changes at a defined rate of change, and the time is needed for the final control
+element to be repositioned.
+Integral Action: PI controller
+
+• Steady state: GGcc 0 = 1
+• Given KKPP is fixed, we can see that the higher the KKII,
+the faster the output converges to the set point.
+(can be seen from red and orange line in the right plot )
+• However, it creates more oscillations into the system.
+Let's design a PI controller for the following system
+Effect of KKII
+GG ss = 1 ss2 + ss + 1 HH ss = KKPP + KKII ss
+GGcc ss = GG ss HH ss 1 + GG ss HH ss = KKPPss + KKII ss3 + ss2 + (1 + KKPP)ss + KKII
+
+• The higher the error signal rate of change, the sooner the final control element is positioned to the
+desired value.
+• The added derivative action reduces initial overshoot of the measured variable, and therefore aids in
+stabilizing the process sooner.
+• This control mode is called proportional plus rate (PD) control because the derivative section responds
+to the rate of change of the error signal.
+Derivative Action: PD controller
+
+• Steady state: GGcc 0 =
+JJPP
+1+JJPP
+• Given KKPP is fixed, we can see that the higher the KKDD, the
+less the oscillations .
+• However, it will result in slower convergence to the set point.
+Let's design a PD controller for the following system
+Effect of KKDD
+GG ss = 1 ss2 + ss + 1 HH ss = KKPP + KKDDss
+GGcc ss = GG ss HH ss 1 + GG ss HH ss = KKDDss + KKPP ss2 + (1 + KKDD)ss + (1 + KKPP)
+
+Modifications of the PID algorithm
+Derivative approximation
+ddaa(ss)
+ddss requires differentiation of a the error signal which in many cases can be very noisy. Such noise will result in
+large control signal especially when noise is in high frequency. Therefore, it is essential to limit the gain in high
+frequency region. This can be done by implementing the derivative term as:
+DD = ssKDD
+1
+KKDD
+NN ss + 1
+Consider a PD controller in in the following format, where KKww = 0:
+GG ss = KKPP + KKII ss + ssKKDD
+uu tt = KKPPee tt + KKII �
+0
+ss
+ee ττ ddττ + KKDD
+ddee tt
+ddtt
+This can be seen as a the ideal derivative ssKKdd filtered by a first-
+order system with the time constant KKDD/NN. The approximation
+acts as a derivative for low-frequency signal components.
+
+Modifications of the PID algorithm
+• All actuators have limitations: a motor has limited speed, a valve cannot be more than fully opened or
+fully closed, etc. For a control system with wide range of operating conditions, it may happen that control
+variable reaches the actuator limits.
+• When this happens the feedback path will be broken, because the actuator will remain saturated even if
+the process output changes.
+• If the controller with integrating action is used, the error will continue to be integrated. This means that
+the integral term may become very large or is “winds up”: integrator windup.
+• It is then required that error has opposite sign for a long period before things return to normal. The
+consequence is that any controller with integral action may give large transients when the actuator
+saturates.
+Integrator Windup
+
+Modifications of the PID algorithm
+• Setpoint Limitation
+Introduce limiters on the setpoint variables so that the controller output will never reach the actuator bounds. Does not work
+for windup causes by disturbances, another problem is limitations on controller performance.
+• Clamping
+Limit the upper and lower bound of integration
+• Back-calculation
+Windup is avoided by inhibiting the integration whenever the output saturates. This method is equivalent to
+back‐calculation. It is also easy to limit the rate of change of the control signal
+Integrator Windup: how to avoid?
+Kd
+Kp
+s
+Kp
+1
+ss
+ΣΣΣΣ
+Actuator
+Model Actuator
+ΣΣ
+Ku
+ΣΣ
+-
++
+y
+r
+-+
++
++
++
+-
++
+
+Common methods of PID tuning
+Example: Ziegle-Nichols(Z-N) Oscillation Method​
+Zero KKII and KKDD, set KKPP low.
+Set command to zero.
+Raise KKPP to KKMMMMMM , the minimum value that causes sustained oscillation.
+Note ff0, the frequency of oscillation.
+Set control law.
+KKPP = 0.5KKMMMMMM
+KKII = 0
+KKDD = 0
+KKPP = 0.45KKMMMMMM
+KKII = 2ff0
+KKDD = 0
+KKPP = 0.6KKMMMMMM
+KKII = 2ff0
+KKDD = 0.125/ff0
+Done
+P control PI control PID control
+
+Other PID Tuning Techniques
+Pros Cons
+heuristic tuning
+• It’s a quick and easy way to obtain a
+reasonable result.
+• It has an intuitive approach, i.e. no (explicit)
+assumptions are made about the process.
+• Little process knowledge is required.
+• It’s time-consuming. It takes a long time to achieve good
+performance.
+• It doesn’t guarantee reaching a robust and stable solution. This
+can represent a risk for the entire plant.
+Ziegler-Nichols
+tuning method
+• It’s simple, intuitive and you get a reasonable
+performance for simple loops.
+• Little process knowledge is required.
+• Results in an oscillatory closed loop response (max overshoot
+at 25%).
+• Only suitable for small dead time processes (dead time is
+smaller than the process time constant)
+• High proportional gains (due to the 25% overshoot design
+specification), low integral action with too low damping of the
+closed loop system and too low robustness against changes in
+the process dynamics, including non-linearities.
+• It can’t define control objectives or closed loop performance
+requirements.
+Cohen-Coon
+tuning method
+• Same advantages as Ziegler-Nichols.
+• Additionally, works well specifically for
+systems with a larger time delay.
+• Same disadvantages as Ziegler-Nichols
+
+Other PID Tuning Techniques
+Pros Cons
+Kappa-
+Tau tuning
+method
+• Less oscillatory response.
+• Originally designed for load disturbance response. It can also deal
+with setpoint tracking by using setpoint weighting.
+• Results in optimal disturbance rejection with no overshoot.
+• The tuning parameter for the design is the sensitivity of the
+controller towards process disturbances. Allows choosing
+between faster or slower response.
+• It can’t define control objectives or closed
+loop performance requirements.
+Lambda tuning
+method
+• Enables choosing a desired closed-loop time constant, i.e. how
+fast the controller responds.
+• Works well specifically for systems with a large time delay (dead
+time is close to the process time constant).
+• Results in high robustness against changes in the process
+dynamics, including non-linearities.
+• Results in a response with no overshoot.
+• Results in a slow rejection of disturbances, especially
+for slow systems.
+• It can’t define control objectives and is limited in
+closed loop performance requirements.
+• Only suited for PI controller tuning. The parameter
+derivative cannot be taken into consideration.
+Model-based
+tuning
+• Allows a structured tuning method that considers both
+your process behavior and your control needs.
+• Enables a balance between the engineering
+objectives’ performance and robustness.
+• It’s a flexible method. It will search for the optimal solution close
+to your requirements. You can compare and test scenarios.
+• You need to follow a strict workflow. The method
+requires making explicit how you want the process
+to behave in closed loop.
+• Requires you to identify a sufficiently accurate
+model, otherwise you will never get the right loop
+tuning.
+
+Cruise Control
+
+In a standard cruise control system, the speed of the vehicle is controlled to a desired value using the
+throttle control input.
+Input:
+• Speed set point (target speed)
+Output:
+• Desired acceleration=> Throttle/brake
+46
+Upper Controller
+Lower Controller
+speed set point
+desired acceleration
+throttle/brake
+Cruise Control
+
+Upper level PI controller
+When designing upper level, we will consider the imperfection of the lower level controller due to finite
+bandwidth. Therefore, we will assume a 1st order system to model the response in lower level controller:
+̈XX = 1 ττss + 1 ̈XXddaass
+The plant model for the upper controller is the transfer function between desired acceleration and actual
+vehicle speed
+Since ̈xx =
+1
+ττss+1 ̈xxddaass, or  sVV ss =
+1
+ττss+1 AAddaass(ss)
+P s = VVxx(ss) AAddaass ss = 1 ss(ττss + 1)
+
+Upper level PI controller
+A typical algorithm used for the upper controller is PI control using error in speed as the
+feedback signal:
+The PI controller is  CC ss = kkoo +
+kkii
+ss , P s =
+1
+ss(ττss+1)
+the closed-loop transfer function is
+VVxx
+VVddaass
+= PPCC 1 + PPCC = kkooss + kkww ττss3 + ss2 + kkooss + kkww
+uu(tt) = −kkoo ̇xx− ̇xxddaass − kkII(xx − xxddaass)
+uu(tt) = − kkoo VVxx − VVrraaxx − kkII �
+0
+ss
+VVxx − VVrraaxx ddtt
+
+Lower level controller
+In the lower controller, the throttle input is calculated so as to track the desired acceleration determined
+by the upper controller.
+The key is finding the relationship between acceleration and throttle/brake.
+Approaches:
+1. Vehicle model
+2. Look up table
+
+Lower level controller
+Vehicle model:
+• Assume the vehicle speed directly to the engine speed ̇xx = rraaxxxxωωww ; ̈xx = rraaxxxxRR ̇ωωaa
+where ωωe is the angular speed of the engine output and R is the gear ratio.
+• The vehicle longitudinal dynamic model: mm ̈xx = FFxx − RRxx − FFaaaarraa;
+FFxx = mmrraaxxxxRR ̇ωωaa + RRxx + FFaaaarraa
+• From wheel rotational dynamics, transmission dynamics, and engine rotational dynamics, and
+assumption of FFaaaarraa aass FFaaaarraa = ccaa rraaxxxxRRωωaa
+2
+(since FFaaaarraa is  quadratic function of vehicle velocity and
+can also be expressed in terms of a quadratic in ωωaa ), we can get the relationship of torque and ̈xxwwddaass.
+
+Lower level controller
+Vehicle model:
+• The net torque:
+• The dynamics relating engine acceleration ̇ωωe to the pseudo-inputs “net combustion torque”  TTwwaass can
+be modelled by the single first-order ode ( ordinary differential equation)
+where JJaa = IIaa + mmrraaxxxx 2 + IIωω RR2 is the effective inertia reflected on the engine side, RR is the gear ratio
+and rraaxxxx the tire radius.
+TTwwaass = JJaa RRreff ̈xxwwddaass + ccaaRR3rraaxxxx 3ωωaa2 + RR(rraaxxxxRRxx)
+
+Adaptive Cruise Control
+
+What is ACC?
+Adaptive cruise control (ACC) is an available cruise control advanced driver-assistance
+system for road vehicles that automatically adjusts the vehicle speed to maintain a safe distance from
+vehicles ahead by using certain sensors, such as Radar.
+Input:
+• Driver-set velocity (VVssaass: similar as cruise control's target speed)
+• Velocity of the ego car VVaaeeaa
+• Relative distance to the lead car (preceding vehicle in the same lane)
+• Relative velocity of the lead car
+• Time gap
+Output: Acceleration of ego car =>Throttle/Brake (same as Cruise control)
+Ego car Lead car
+VVaaeeaa VViiaaaadd
+Relative distance
+
+ACC
+ACC system have two modes of steady state operation:
+• Speed control: The ego car travels at a driver-set speed.
+• Spacing control (i.e. Vehicle following): The ego car maintains a safe distance from the lead car.
+Basic Principle: Switch between
+• Too close: Spacing control, The control goal is to maintain the safe distance
+• Further away: Speed control, The control goal is to track the driver-set velocity
+
+Why time gap not constant distance?
+Steady state spacing control is called vehicle following. In the vehicle following mode, the longitudinal
+controller must ensure that the following two properties are satisfied:
+1. Individual vehicle stability, in which spacing error converges to zero if the preceding vehicle travels at
+constant velocity
+2. String stability, in which spacing error does not amplify as it propagates towards the tail of a string of
+vehicles.
+The constant time-gap spacing policy in which the desired spacing is proportional to speed should be
+used. With the constant time-gap spacing policy, both string stability and individual vehicle stability can
+be ensured in an autonomous manner.
+
+ACC
+• The safe distance between the lead car and the ego car is a function of the ego car velocity,
+• The ACC can be summaried as:
+• DDddaaxxaaddiiss is the standstill default spacing
+• TTeeaaoo is the time gap between the vehicles
+DDrraaii<DDssaaxxaa, ̈xxddaass tt = −kkoo(DDrraaii − DDssaass)−kkww �
+0
+ss
+(DDrraaii − DDssaass) dt
+DDrraaii ≥ DDssaaxxaa, ̈xxddaass tt = −kkoo(VVaaeeaa − VVssaass)−kkww �
+0
+ss
+(VVaaeeaa − VVssaass) dt
+
+Summary
+In this session, we have learned:
+• Vehicle dynamics in longitudinal direction
+• Classical control theory and its application
+• Modeling of a mechanical system
+• PID controller and its usage in real application
+• Cruise Control
+• Upper level control and lower level control
+• Adaptive Cruise Control: time gap
+
+感谢聆听
+Thanks for Listening
 
 ## 推荐学习资源
 
