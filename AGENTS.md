@@ -588,6 +588,12 @@ sources/content/（内容库：技能讲解/论文精读/博客/研究/面试题
 - **Techs 台账保留**：`sources/techs.md`（信息源清单）与
   `materials/techs/skill_source_map.json`（技能↔文档语义映射）作为**离线参考数据**
   保留，但不再用于向公开站注入内容。Techs 目录只读扫描、永不修改。
+- **已解读材料台账（2026-12-13 用户定，读取前必查）**：
+  `materials/已解读材料台账.md` 登记全部**已推送 / 已解读**的课程章节与文档
+  （7 门课程 132 个正文块 + 617 篇已读文档；由 `python3 scripts/gen_read_manifest.py` 生成）。
+  **后续任何解读、同步、校验、链接复查流程，动手前先查此台账：命中"已解读"的一律跳过，
+  不再重复访问源文件**（正文里的 `course-full-migration:*` 标记即已上线事实）。
+  每完成一门课程 / 一批文档的 1:1 上线后重跑脚本刷新台账；技能正文内不写任何迁移声明。
 - **Zone.Identifier**：Techs 里 Windows 下载标记文件（4158 个 0 字节垃圾）
   已于 2026-12-12 清理，备份在 `Techs_zoneid_backup_20261212/`。
 - **Zone.Identifier**：Techs 里 Windows 下载标记文件（4158 个 0 字节垃圾）
