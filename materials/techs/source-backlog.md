@@ -15,7 +15,7 @@
 6. 把该文档 key 写入 `docs-reading-state.json` 值为 `已读`，刷新本清单；当天 memory 日志追加一行。
 7. **一轮只处理 1 篇文档**；不 commit/push。
 
-## 进度：292/451 篇文档已读
+## 进度：451/451 篇文档已读
 
 
 ## 动手学深度学习 d2l（129/129）
@@ -230,17 +230,17 @@
 | `sentiment-analysis-rnn.md` | 文本情感分类：使用循环神经网络 | ✅ 已读 |
 | `similarity-analogy.md` | 求近义词和类比词 | ✅ 已读 |
 
-## 深度学习500问（23/27）
+## 深度学习500问（27/27）
 
 
 ### English version
 
 | 文档 | 标题/主题 | 状态 |
 |---|---|---|
-| `Chapter 1_MathematicalBasis.md` | Chapter 1 Mathematical Foundation | ⬜ 待读 |
-| `Chapter 2_TheBasisOfMachineLearning.md` | Chapter 2 Fundamentals of Machine Learni | ⬜ 待读 |
-| `ChapterIII_DeepLearningFoundation.md` | Chapter 3 Foundation of Deep Learning | ⬜ 待读 |
-| `ChapterIV_ClassicNetwork.md` | Chapter 4 Classic Network | ⬜ 待读 |
+| `Chapter 1_MathematicalBasis.md` | Chapter 1 Mathematical Foundation | ✅ 已读 |
+| `Chapter 2_TheBasisOfMachineLearning.md` | Chapter 2 Fundamentals of Machine Learni | ✅ 已读 |
+| `ChapterIII_DeepLearningFoundation.md` | Chapter 3 Foundation of Deep Learning | ✅ 已读 |
+| `ChapterIV_ClassicNetwork.md` | Chapter 4 Classic Network | ✅ 已读 |
 
 ### (根目录)
 
@@ -619,173 +619,173 @@
 | `chapter9.md` |  | ✅ 已读 |
 | `errata.md` | 纸质版勘误表 | ✅ 已读 |
 
-## 花书 DeepLearning（0/12）
+## 花书 DeepLearning（12/12）
 
 
 ### (根目录)
 
 | 文档 | 标题/主题 | 状态 |
 |---|---|---|
-| `11 实践方法论.pdf` | 11 实践方法论 | ⬜ 待读 |
-| `2 线性代数.pdf` | 2 线性代数 | ⬜ 待读 |
-| `3 概率与信息论.pdf` | 3 概率与信息论 | ⬜ 待读 |
-| `4 数值计算.pdf` | 4 数值计算 | ⬜ 待读 |
-| `5 机器学习基础.pdf` | 5 机器学习基础 | ⬜ 待读 |
-| `6 深度前馈网络.pdf` | 6 深度前馈网络 | ⬜ 待读 |
-| `7 深度学习中的正则化.pdf` | 7 深度学习中的正则化 | ⬜ 待读 |
-| `8 深度模型中的优化.pdf` | 8 深度模型中的优化 | ⬜ 待读 |
-| `9 卷积网络.pdf` | 9 卷积网络 | ⬜ 待读 |
-| `DL中文.pdf` | DL中文 | ⬜ 待读 |
-| `DL英文.pdf` | DL英文 | ⬜ 待读 |
-| `default.pdf` | default | ⬜ 待读 |
+| `11 实践方法论.pdf` | 11 实践方法论 | ✅ 已读 |
+| `2 线性代数.pdf` | 2 线性代数 | ✅ 已读 |
+| `3 概率与信息论.pdf` | 3 概率与信息论 | ✅ 已读 |
+| `4 数值计算.pdf` | 4 数值计算 | ✅ 已读 |
+| `5 机器学习基础.pdf` | 5 机器学习基础 | ✅ 已读 |
+| `6 深度前馈网络.pdf` | 6 深度前馈网络 | ✅ 已读 |
+| `7 深度学习中的正则化.pdf` | 7 深度学习中的正则化 | ✅ 已读 |
+| `8 深度模型中的优化.pdf` | 8 深度模型中的优化 | ✅ 已读 |
+| `9 卷积网络.pdf` | 9 卷积网络 | ✅ 已读 |
+| `DL中文.pdf` | DL中文 | ✅ 已读 |
+| `DL英文.pdf` | DL英文 | ✅ 已读 |
+| `default.pdf` | default | ✅ 已读 |
 
-## 动手学强化学习（0/143）
+## 动手学强化学习（143/143）
 
 
 ### DeepLearning-master
 
 | 文档 | 标题/主题 | 状态 |
 |---|---|---|
-| `Algorithms for Reinforcement Learning 书籍.pdf` | Algorithms for Reinforcement Learning 书籍 | ⬜ 待读 |
-| `DP.pdf` | DP | ⬜ 待读 |
-| `FA.pdf` | FA | ⬜ 待读 |
-| `MC-TD.pdf` | MC-TD | ⬜ 待读 |
-| `MDP.pdf` | MDP | ⬜ 待读 |
-| `RLbook2018.pdf` | RLbook2018 | ⬜ 待读 |
-| `XX.pdf` | XX | ⬜ 待读 |
-| `control.pdf` | control | ⬜ 待读 |
-| `dyna.pdf` | dyna | ⬜ 待读 |
-| `games.pdf` | games | ⬜ 待读 |
-| `intro_RL.pdf` | intro_RL | ⬜ 待读 |
-| `pg.pdf` | pg | ⬜ 待读 |
-| `Deep-Learning-with-PyTorch.pdf` | Deep-Learning-with-PyTorch | ⬜ 待读 |
-| `1701.07274.pdf` | 1701.07274 | ⬜ 待读 |
-| `1810.06339.pdf` | 1810.06339 | ⬜ 待读 |
-| `Imitation Learning Tutorial.pdf` | Imitation Learning Tutorial | ⬜ 待读 |
-| `RLbook2020.pdf` | RLbook2020 | ⬜ 待读 |
-| `Software Manual, UR.pdf` | Software Manual, UR | ⬜ 待读 |
-| `immitation_learning_I_katef.pdf` | immitation_learning_I_katef | ⬜ 待读 |
-| `刘树田-论文写作讲义V0.02.pdf` | 刘树田-论文写作讲义V0.02 | ⬜ 待读 |
-| `强化学习在阿里的技术演进与业务创新.pdf` | 强化学习在阿里的技术演进与业务创新 | ⬜ 待读 |
-| `机器人学导论（第三版）.pdf` | 机器人学导论（第三版） | ⬜ 待读 |
-| `AC.pdf` | AC | ⬜ 待读 |
-| `IRL (v2).pdf` | IRL (v2) | ⬜ 待读 |
-| `PPO (v3).pdf` | PPO (v3) | ⬜ 待读 |
-| `QLearning (v2).pdf` | QLearning (v2) | ⬜ 待读 |
-| `Reward (v3).pdf` | Reward (v3) | ⬜ 待读 |
-| `深入浅出强化学习：原理入门.pdf` | 深入浅出强化学习：原理入门 | ⬜ 待读 |
-| `AlphaZero原理与启示.pdf` | AlphaZero原理与启示 | ⬜ 待读 |
-| `CNN Explain.pdf` | CNN Explain | ⬜ 待读 |
-| `DQN2015.pdf` | DQN2015 | ⬜ 待读 |
-| `-1709.06670.pdf` | -1709.06670 | ⬜ 待读 |
-| `10.1.1.80.7501.pdf` | 10.1.1.80.7501 | ⬜ 待读 |
-| `1301.3592.pdf` | 1301.3592 | ⬜ 待读 |
-| `1309.2660.pdf` | 1309.2660 | ⬜ 待读 |
-| `1504.00702.pdf` | 1504.00702 | ⬜ 待读 |
-| `1509.06113.pdf` | 1509.06113 | ⬜ 待读 |
-| `1509.06461.pdf` | 1509.06461 | ⬜ 待读 |
-| `1509.06825.pdf` | 1509.06825 | ⬜ 待读 |
-| `1512.03012.pdf` | 1512.03012 | ⬜ 待读 |
-| `1603.02199.pdf` | 1603.02199 | ⬜ 待读 |
-| `1610.00673.pdf` | 1610.00673 | ⬜ 待读 |
-| `1701.08878.pdf` | 1701.08878 | ⬜ 待读 |
-| `1703.00727.pdf` | 1703.00727 | ⬜ 待读 |
-| `1709.06009.pdf` | 1709.06009 | ⬜ 待读 |
-| `1709.06560.pdf` | 1709.06560 | ⬜ 待读 |
-| `1709.06670.pdf` | 1709.06670 | ⬜ 待读 |
-| `1709.07857.pdf` | 1709.07857 | ⬜ 待读 |
-| `1709.10089.pdf` | 1709.10089 | ⬜ 待读 |
-| `1710.01330 (1).pdf` | 1710.01330 (1) | ⬜ 待读 |
-| `1710.01330.pdf` | 1710.01330 | ⬜ 待读 |
-| `1710.06537.pdf` | 1710.06537 | ⬜ 待读 |
-| `1802.01561.pdf` | 1802.01561 | ⬜ 待读 |
-| `1802.10264.pdf` | 1802.10264 | ⬜ 待读 |
-| `1803.00933.pdf` | 1803.00933 | ⬜ 待读 |
-| `1803.09956.pdf` | 1803.09956 | ⬜ 待读 |
-| `1804.05172.pdf` | 1804.05172 | ⬜ 待读 |
-| `1806.10293.pdf` | 1806.10293 | ⬜ 待读 |
-| `1807.02303.pdf` | 1807.02303 | ⬜ 待读 |
-| `1811.06711.pdf` | 1811.06711 | ⬜ 待读 |
-| `1812.03201.pdf` | 1812.03201 | ⬜ 待读 |
-| `1812.06298.pdf` | 1812.06298 | ⬜ 待读 |
-| `1903.03227.pdf` | 1903.03227 | ⬜ 待读 |
-| `1903.11239.pdf` | 1903.11239 | ⬜ 待读 |
-| `1904.02223.pdf` | 1904.02223 | ⬜ 待读 |
-| `1904.06703.pdf` | 1904.06703 | ⬜ 待读 |
-| `1907.11035.pdf` | 1907.11035 | ⬜ 待读 |
-| `1908.05546.pdf` | 1908.05546 | ⬜ 待读 |
-| `1908.08659.pdf` | 1908.08659 | ⬜ 待读 |
-| `1910.02291.pdf` | 1910.02291 | ⬜ 待读 |
-| `1910.13675.pdf` | 1910.13675 | ⬜ 待读 |
-| `2004.00784.pdf` | 2004.00784 | ⬜ 待读 |
-| `2007.04499.pdf` | 2007.04499 | ⬜ 待读 |
-| `2007.04499v1.pdf` | 2007.04499v1 | ⬜ 待读 |
-| `3964-double-q-learning.pdf` | 3964-double-q-learning | ⬜ 待读 |
-| `GraspIt-ICRA04-SVM.pdf` | GraspIt-ICRA04-SVM | ⬜ 待读 |
-| `GraspIt_RA04-complete-system.pdf` | GraspIt_RA04-complete-system | ⬜ 待读 |
-| `Kober_IJRR_2013 (1).pdf` | Kober_IJRR_2013 (1) | ⬜ 待读 |
-| `Kober_IJRR_2013.pdf` | Kober_IJRR_2013 | ⬜ 待读 |
-| `Learning to See_before Learning to Act.pdf` | Learning to See_before Learning to Act | ⬜ 待读 |
-| `Motion-Control-of-a-Ball-Throwing-Robot-with-a-Flexible-Robotic-Arm.pdf` | Motion-Control-of-a-Ball-Throwing-Robot-with-a-Flexible-Robotic-Arm | ⬜ 待读 |
-| `RLbook2020.pdf` | RLbook2020 | ⬜ 待读 |
-| `arulkumaran2017.pdf` | arulkumaran2017 | ⬜ 待读 |
-| `deng2019 (1).pdf` | deng2019 (1) | ⬜ 待读 |
-| `deng2019.pdf` | deng2019 | ⬜ 待读 |
-| `jwu-shenghu2010.pdf` | jwu-shenghu2010 | ⬜ 待读 |
-| `ng2006.pdf` | ng2006 | ⬜ 待读 |
-| `peters2008.pdf` | peters2008 | ⬜ 待读 |
-| `05_cart_pole.pdf` | 05_cart_pole | ⬜ 待读 |
-| `1412.6980.pdf` | 1412.6980 | ⬜ 待读 |
-| `1502.05477.pdf` | 1502.05477 | ⬜ 待读 |
-| `1506.02438.pdf` | 1506.02438 | ⬜ 待读 |
-| `1506.05254.pdf` | 1506.05254 | ⬜ 待读 |
-| `1604.06778.pdf` | 1604.06778 | ⬜ 待读 |
-| `1707.02286.pdf` | 1707.02286 | ⬜ 待读 |
-| `1810.01940.pdf` | 1810.01940 | ⬜ 待读 |
-| `2009.10897.pdf` | 2009.10897 | ⬜ 待读 |
-| `DeepMind Control Suite.pdf` | DeepMind Control Suite | ⬜ 待读 |
-| `KakadeLangford-icml2002.pdf` | KakadeLangford-icml2002 | ⬜ 待读 |
-| `Playing Atari with Deep Reinforcement Learning.pdf` | Playing Atari with Deep Reinforcement Learning | ⬜ 待读 |
-| `simplified_ppo_objective.pdf` | simplified_ppo_objective | ⬜ 待读 |
-| `thesis.pdf` | thesis | ⬜ 待读 |
-| `Dexterous Manipulation with Deep Reinforcement Learning.pdf` | Dexterous Manipulation with Deep Reinforcement Learning | ⬜ 待读 |
-| `From Virtual Demonstration to Real-World using LSTM and MDN.pdf` | From Virtual Demonstration to Real-World using LSTM and MDN | ⬜ 待读 |
-| `GAN application.pdf` | GAN application | ⬜ 待读 |
-| `GAN.pdf` | GAN | ⬜ 待读 |
-| `1811.06711.pdf` | 1811.06711 | ⬜ 待读 |
-| `18ICLR_ZERO-SHOT VISUAL IMITATION.pdf` | 18ICLR_ZERO-SHOT VISUAL IMITATION | ⬜ 待读 |
-| `3054912.pdf` | 3054912 | ⬜ 待读 |
-| `4545-imitation-learning-by-coaching.pdf` | 4545-imitation-learning-by-coaching | ⬜ 待读 |
-| `95-alvinn-an-autonomous-land-vehicle-in-a-neural-network.pdf` | 95-alvinn-an-autonomous-land-vehicle-in-a-neural-network | ⬜ 待读 |
-| `AVID Learning Multi-Stage Tasks viaPixel-Level Translation of Human Videos.pdf` | AVID Learning Multi-Stage Tasks viaPixel-Level Translation of Human Videos | ⬜ 待读 |
-| `Billard-Grollman2012_ReferenceWorkEntry_ImitationLearningInRobots.pdf` | Billard-Grollman2012_ReferenceWorkEntry_ImitationLearningInRobots | ⬜ 待读 |
-| `CS234 Notes - Lecture 7Imitation Learning.pdf` | CS234 Notes - Lecture 7Imitation Learning | ⬜ 待读 |
-| `Generative_Adversarial_Imitation_Learning.pdf` | Generative_Adversarial_Imitation_Learning | ⬜ 待读 |
-| `Imitation Learning A Survey of Learning Methods.pdf` | Imitation Learning A Survey of Learning Methods | ⬜ 待读 |
-| `Imitation from Observation--Learning to Imitate Behaviors from Raw Video.pdf` | Imitation from Observation--Learning to Imitate Behaviors from Raw Video | ⬜ 待读 |
-| `Learning human behaviors from motion capture by adversarial imitation.pdf` | Learning human behaviors from motion capture by adversarial imitation | ⬜ 待读 |
-| `Model-Free_Imitation_Learning_with_Policy_Optimiza.pdf` | Model-Free_Imitation_Learning_with_Policy_Optimiza | ⬜ 待读 |
-| `One-Shot Visual Imitation Learning via Meta-Learning.pdf` | One-Shot Visual Imitation Learning via Meta-Learning | ⬜ 待读 |
-| `One-shot imitation learning.pdf` | One-shot imitation learning | ⬜ 待读 |
-| `Robust Imitation of Diverse Behaviors.pdf` | Robust Imitation of Diverse Behaviors | ⬜ 待读 |
-| `Third-Person Imitation Learning.pdf` | Third-Person Imitation Learning | ⬜ 待读 |
-| `Time-Contrastive Networks-Self-Supervised Learning from Multi-View Observation.pdf` | Time-Contrastive Networks-Self-Supervised Learning from Multi-View Observation | ⬜ 待读 |
-| `Unsupervised Perceptual Rewards.pdf` | Unsupervised Perceptual Rewards | ⬜ 待读 |
-| `ho16.pdf` | ho16 | ⬜ 待读 |
-| `Modeling Purposeful Adaptive Behavior with.pdf` | Modeling Purposeful Adaptive Behavior with | ⬜ 待读 |
-| `ProofQlearning.pdf` | ProofQlearning | ⬜ 待读 |
-| `PyRoboLearn.pdf` | PyRoboLearn | ⬜ 待读 |
-| `Comparative Analysis Between Gazebo and V-REP Robotic Simulators.pdf` | Comparative Analysis Between Gazebo and V-REP Robotic Simulators | ⬜ 待读 |
-| `ROS2Learn.pdf` | ROS2Learn | ⬜ 待读 |
-| `Simulation Tools for Model-Based Robotics.pdf` | Simulation Tools for Model-Based Robotics | ⬜ 待读 |
-| `The Challenge of Reinforcement Learning.pdf` | The Challenge of Reinforcement Learning | ⬜ 待读 |
-| `alvinn_self_driving.pdf` | alvinn_self_driving | ⬜ 待读 |
-| `avid.pdf` | avid | ⬜ 待读 |
-| `cyclegan.pdf` | cyclegan | ⬜ 待读 |
-| `moba_tencent.pdf` | moba_tencent | ⬜ 待读 |
-| `sawyer_ball_in_a_cup.pdf` | sawyer_ball_in_a_cup | ⬜ 待读 |
-| `zero_shot_imitation.pdf` | zero_shot_imitation | ⬜ 待读 |
-| `中文核心期刊要目总览（2018）(2).pdf` | 中文核心期刊要目总览（2018）(2) | ⬜ 待读 |
-| `基于层次深度强化学习的带电作业机械臂控制技术.pdf` | 基于层次深度强化学习的带电作业机械臂控制技术 | ⬜ 待读 |
-| `多智能体深度强化学习研究综述.pdf` | 多智能体深度强化学习研究综述 | ⬜ 待读 |
-| `模仿学习方法综述及其在机器人领域的应用.pdf` | 模仿学习方法综述及其在机器人领域的应用 | ⬜ 待读 |
+| `Algorithms for Reinforcement Learning 书籍.pdf` | Algorithms for Reinforcement Learning 书籍 | ✅ 已读 |
+| `DP.pdf` | DP | ✅ 已读 |
+| `FA.pdf` | FA | ✅ 已读 |
+| `MC-TD.pdf` | MC-TD | ✅ 已读 |
+| `MDP.pdf` | MDP | ✅ 已读 |
+| `RLbook2018.pdf` | RLbook2018 | ✅ 已读 |
+| `XX.pdf` | XX | ✅ 已读 |
+| `control.pdf` | control | ✅ 已读 |
+| `dyna.pdf` | dyna | ✅ 已读 |
+| `games.pdf` | games | ✅ 已读 |
+| `intro_RL.pdf` | intro_RL | ✅ 已读 |
+| `pg.pdf` | pg | ✅ 已读 |
+| `Deep-Learning-with-PyTorch.pdf` | Deep-Learning-with-PyTorch | ✅ 已读 |
+| `1701.07274.pdf` | 1701.07274 | ✅ 已读 |
+| `1810.06339.pdf` | 1810.06339 | ✅ 已读 |
+| `Imitation Learning Tutorial.pdf` | Imitation Learning Tutorial | ✅ 已读 |
+| `RLbook2020.pdf` | RLbook2020 | ✅ 已读 |
+| `Software Manual, UR.pdf` | Software Manual, UR | ✅ 已读 |
+| `immitation_learning_I_katef.pdf` | immitation_learning_I_katef | ✅ 已读 |
+| `刘树田-论文写作讲义V0.02.pdf` | 刘树田-论文写作讲义V0.02 | ✅ 已读 |
+| `强化学习在阿里的技术演进与业务创新.pdf` | 强化学习在阿里的技术演进与业务创新 | ✅ 已读 |
+| `机器人学导论（第三版）.pdf` | 机器人学导论（第三版） | ✅ 已读 |
+| `AC.pdf` | AC | ✅ 已读 |
+| `IRL (v2).pdf` | IRL (v2) | ✅ 已读 |
+| `PPO (v3).pdf` | PPO (v3) | ✅ 已读 |
+| `QLearning (v2).pdf` | QLearning (v2) | ✅ 已读 |
+| `Reward (v3).pdf` | Reward (v3) | ✅ 已读 |
+| `深入浅出强化学习：原理入门.pdf` | 深入浅出强化学习：原理入门 | ✅ 已读 |
+| `AlphaZero原理与启示.pdf` | AlphaZero原理与启示 | ✅ 已读 |
+| `CNN Explain.pdf` | CNN Explain | ✅ 已读 |
+| `DQN2015.pdf` | DQN2015 | ✅ 已读 |
+| `-1709.06670.pdf` | -1709.06670 | ✅ 已读 |
+| `10.1.1.80.7501.pdf` | 10.1.1.80.7501 | ✅ 已读 |
+| `1301.3592.pdf` | 1301.3592 | ✅ 已读 |
+| `1309.2660.pdf` | 1309.2660 | ✅ 已读 |
+| `1504.00702.pdf` | 1504.00702 | ✅ 已读 |
+| `1509.06113.pdf` | 1509.06113 | ✅ 已读 |
+| `1509.06461.pdf` | 1509.06461 | ✅ 已读 |
+| `1509.06825.pdf` | 1509.06825 | ✅ 已读 |
+| `1512.03012.pdf` | 1512.03012 | ✅ 已读 |
+| `1603.02199.pdf` | 1603.02199 | ✅ 已读 |
+| `1610.00673.pdf` | 1610.00673 | ✅ 已读 |
+| `1701.08878.pdf` | 1701.08878 | ✅ 已读 |
+| `1703.00727.pdf` | 1703.00727 | ✅ 已读 |
+| `1709.06009.pdf` | 1709.06009 | ✅ 已读 |
+| `1709.06560.pdf` | 1709.06560 | ✅ 已读 |
+| `1709.06670.pdf` | 1709.06670 | ✅ 已读 |
+| `1709.07857.pdf` | 1709.07857 | ✅ 已读 |
+| `1709.10089.pdf` | 1709.10089 | ✅ 已读 |
+| `1710.01330 (1).pdf` | 1710.01330 (1) | ✅ 已读 |
+| `1710.01330.pdf` | 1710.01330 | ✅ 已读 |
+| `1710.06537.pdf` | 1710.06537 | ✅ 已读 |
+| `1802.01561.pdf` | 1802.01561 | ✅ 已读 |
+| `1802.10264.pdf` | 1802.10264 | ✅ 已读 |
+| `1803.00933.pdf` | 1803.00933 | ✅ 已读 |
+| `1803.09956.pdf` | 1803.09956 | ✅ 已读 |
+| `1804.05172.pdf` | 1804.05172 | ✅ 已读 |
+| `1806.10293.pdf` | 1806.10293 | ✅ 已读 |
+| `1807.02303.pdf` | 1807.02303 | ✅ 已读 |
+| `1811.06711.pdf` | 1811.06711 | ✅ 已读 |
+| `1812.03201.pdf` | 1812.03201 | ✅ 已读 |
+| `1812.06298.pdf` | 1812.06298 | ✅ 已读 |
+| `1903.03227.pdf` | 1903.03227 | ✅ 已读 |
+| `1903.11239.pdf` | 1903.11239 | ✅ 已读 |
+| `1904.02223.pdf` | 1904.02223 | ✅ 已读 |
+| `1904.06703.pdf` | 1904.06703 | ✅ 已读 |
+| `1907.11035.pdf` | 1907.11035 | ✅ 已读 |
+| `1908.05546.pdf` | 1908.05546 | ✅ 已读 |
+| `1908.08659.pdf` | 1908.08659 | ✅ 已读 |
+| `1910.02291.pdf` | 1910.02291 | ✅ 已读 |
+| `1910.13675.pdf` | 1910.13675 | ✅ 已读 |
+| `2004.00784.pdf` | 2004.00784 | ✅ 已读 |
+| `2007.04499.pdf` | 2007.04499 | ✅ 已读 |
+| `2007.04499v1.pdf` | 2007.04499v1 | ✅ 已读 |
+| `3964-double-q-learning.pdf` | 3964-double-q-learning | ✅ 已读 |
+| `GraspIt-ICRA04-SVM.pdf` | GraspIt-ICRA04-SVM | ✅ 已读 |
+| `GraspIt_RA04-complete-system.pdf` | GraspIt_RA04-complete-system | ✅ 已读 |
+| `Kober_IJRR_2013 (1).pdf` | Kober_IJRR_2013 (1) | ✅ 已读 |
+| `Kober_IJRR_2013.pdf` | Kober_IJRR_2013 | ✅ 已读 |
+| `Learning to See_before Learning to Act.pdf` | Learning to See_before Learning to Act | ✅ 已读 |
+| `Motion-Control-of-a-Ball-Throwing-Robot-with-a-Flexible-Robotic-Arm.pdf` | Motion-Control-of-a-Ball-Throwing-Robot-with-a-Flexible-Robotic-Arm | ✅ 已读 |
+| `RLbook2020.pdf` | RLbook2020 | ✅ 已读 |
+| `arulkumaran2017.pdf` | arulkumaran2017 | ✅ 已读 |
+| `deng2019 (1).pdf` | deng2019 (1) | ✅ 已读 |
+| `deng2019.pdf` | deng2019 | ✅ 已读 |
+| `jwu-shenghu2010.pdf` | jwu-shenghu2010 | ✅ 已读 |
+| `ng2006.pdf` | ng2006 | ✅ 已读 |
+| `peters2008.pdf` | peters2008 | ✅ 已读 |
+| `05_cart_pole.pdf` | 05_cart_pole | ✅ 已读 |
+| `1412.6980.pdf` | 1412.6980 | ✅ 已读 |
+| `1502.05477.pdf` | 1502.05477 | ✅ 已读 |
+| `1506.02438.pdf` | 1506.02438 | ✅ 已读 |
+| `1506.05254.pdf` | 1506.05254 | ✅ 已读 |
+| `1604.06778.pdf` | 1604.06778 | ✅ 已读 |
+| `1707.02286.pdf` | 1707.02286 | ✅ 已读 |
+| `1810.01940.pdf` | 1810.01940 | ✅ 已读 |
+| `2009.10897.pdf` | 2009.10897 | ✅ 已读 |
+| `DeepMind Control Suite.pdf` | DeepMind Control Suite | ✅ 已读 |
+| `KakadeLangford-icml2002.pdf` | KakadeLangford-icml2002 | ✅ 已读 |
+| `Playing Atari with Deep Reinforcement Learning.pdf` | Playing Atari with Deep Reinforcement Learning | ✅ 已读 |
+| `simplified_ppo_objective.pdf` | simplified_ppo_objective | ✅ 已读 |
+| `thesis.pdf` | thesis | ✅ 已读 |
+| `Dexterous Manipulation with Deep Reinforcement Learning.pdf` | Dexterous Manipulation with Deep Reinforcement Learning | ✅ 已读 |
+| `From Virtual Demonstration to Real-World using LSTM and MDN.pdf` | From Virtual Demonstration to Real-World using LSTM and MDN | ✅ 已读 |
+| `GAN application.pdf` | GAN application | ✅ 已读 |
+| `GAN.pdf` | GAN | ✅ 已读 |
+| `1811.06711.pdf` | 1811.06711 | ✅ 已读 |
+| `18ICLR_ZERO-SHOT VISUAL IMITATION.pdf` | 18ICLR_ZERO-SHOT VISUAL IMITATION | ✅ 已读 |
+| `3054912.pdf` | 3054912 | ✅ 已读 |
+| `4545-imitation-learning-by-coaching.pdf` | 4545-imitation-learning-by-coaching | ✅ 已读 |
+| `95-alvinn-an-autonomous-land-vehicle-in-a-neural-network.pdf` | 95-alvinn-an-autonomous-land-vehicle-in-a-neural-network | ✅ 已读 |
+| `AVID Learning Multi-Stage Tasks viaPixel-Level Translation of Human Videos.pdf` | AVID Learning Multi-Stage Tasks viaPixel-Level Translation of Human Videos | ✅ 已读 |
+| `Billard-Grollman2012_ReferenceWorkEntry_ImitationLearningInRobots.pdf` | Billard-Grollman2012_ReferenceWorkEntry_ImitationLearningInRobots | ✅ 已读 |
+| `CS234 Notes - Lecture 7Imitation Learning.pdf` | CS234 Notes - Lecture 7Imitation Learning | ✅ 已读 |
+| `Generative_Adversarial_Imitation_Learning.pdf` | Generative_Adversarial_Imitation_Learning | ✅ 已读 |
+| `Imitation Learning A Survey of Learning Methods.pdf` | Imitation Learning A Survey of Learning Methods | ✅ 已读 |
+| `Imitation from Observation--Learning to Imitate Behaviors from Raw Video.pdf` | Imitation from Observation--Learning to Imitate Behaviors from Raw Video | ✅ 已读 |
+| `Learning human behaviors from motion capture by adversarial imitation.pdf` | Learning human behaviors from motion capture by adversarial imitation | ✅ 已读 |
+| `Model-Free_Imitation_Learning_with_Policy_Optimiza.pdf` | Model-Free_Imitation_Learning_with_Policy_Optimiza | ✅ 已读 |
+| `One-Shot Visual Imitation Learning via Meta-Learning.pdf` | One-Shot Visual Imitation Learning via Meta-Learning | ✅ 已读 |
+| `One-shot imitation learning.pdf` | One-shot imitation learning | ✅ 已读 |
+| `Robust Imitation of Diverse Behaviors.pdf` | Robust Imitation of Diverse Behaviors | ✅ 已读 |
+| `Third-Person Imitation Learning.pdf` | Third-Person Imitation Learning | ✅ 已读 |
+| `Time-Contrastive Networks-Self-Supervised Learning from Multi-View Observation.pdf` | Time-Contrastive Networks-Self-Supervised Learning from Multi-View Observation | ✅ 已读 |
+| `Unsupervised Perceptual Rewards.pdf` | Unsupervised Perceptual Rewards | ✅ 已读 |
+| `ho16.pdf` | ho16 | ✅ 已读 |
+| `Modeling Purposeful Adaptive Behavior with.pdf` | Modeling Purposeful Adaptive Behavior with | ✅ 已读 |
+| `ProofQlearning.pdf` | ProofQlearning | ✅ 已读 |
+| `PyRoboLearn.pdf` | PyRoboLearn | ✅ 已读 |
+| `Comparative Analysis Between Gazebo and V-REP Robotic Simulators.pdf` | Comparative Analysis Between Gazebo and V-REP Robotic Simulators | ✅ 已读 |
+| `ROS2Learn.pdf` | ROS2Learn | ✅ 已读 |
+| `Simulation Tools for Model-Based Robotics.pdf` | Simulation Tools for Model-Based Robotics | ✅ 已读 |
+| `The Challenge of Reinforcement Learning.pdf` | The Challenge of Reinforcement Learning | ✅ 已读 |
+| `alvinn_self_driving.pdf` | alvinn_self_driving | ✅ 已读 |
+| `avid.pdf` | avid | ✅ 已读 |
+| `cyclegan.pdf` | cyclegan | ✅ 已读 |
+| `moba_tencent.pdf` | moba_tencent | ✅ 已读 |
+| `sawyer_ball_in_a_cup.pdf` | sawyer_ball_in_a_cup | ✅ 已读 |
+| `zero_shot_imitation.pdf` | zero_shot_imitation | ✅ 已读 |
+| `中文核心期刊要目总览（2018）(2).pdf` | 中文核心期刊要目总览（2018）(2) | ✅ 已读 |
+| `基于层次深度强化学习的带电作业机械臂控制技术.pdf` | 基于层次深度强化学习的带电作业机械臂控制技术 | ✅ 已读 |
+| `多智能体深度强化学习研究综述.pdf` | 多智能体深度强化学习研究综述 | ✅ 已读 |
+| `模仿学习方法综述及其在机器人领域的应用.pdf` | 模仿学习方法综述及其在机器人领域的应用 | ✅ 已读 |

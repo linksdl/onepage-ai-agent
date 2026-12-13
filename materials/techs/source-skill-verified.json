@@ -2467,6 +2467,1337 @@
       "corrected": [],
       "removed_wrong": [],
       "note": "数学基础笔记，已被 math-linear/math-prob 覆盖，跳过。"
+    },
+    "花书 DeepLearning::2 线性代数.pdf": {
+      "verified_skills": [
+        "math-linear"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "花书第2章线性代数，已被 math-linear 覆盖，跳过。"
+    },
+    "花书 DeepLearning::3 概率与信息论.pdf": {
+      "verified_skills": [
+        "math-prob",
+        "math-info"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "花书第3章概率与信息论，已被 math-prob/math-info 覆盖，跳过。"
+    },
+    "花书 DeepLearning::4 数值计算.pdf": {
+      "verified_skills": [
+        "dl-num"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "花书第4章数值计算（上溢下溢/病态条件/梯度优化），已被 dl-num 覆盖，跳过。"
+    },
+    "花书 DeepLearning::5 机器学习基础.pdf": {
+      "verified_skills": [
+        "ml-linear",
+        "loss-func",
+        "metrics"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "花书第5章ML基础（学习算法/容量/正则化/估计），已被 ml-linear/loss-func/metrics 覆盖，跳过。"
+    },
+    "花书 DeepLearning::6 深度前馈网络.pdf": {
+      "verified_skills": [
+        "activation",
+        "dl-train"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "花书第6章深度前馈网络（ReLU/架构/反向传播），已被 activation/dl-train 覆盖，跳过。"
+    },
+    "花书 DeepLearning::7 深度学习中的正则化.pdf": {
+      "verified_skills": [
+        "norm"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "花书第7章正则化（L1/L2/dropout/数据增强/早停），已被 norm 覆盖，跳过。"
+    },
+    "花书 DeepLearning::8 深度模型中的优化.pdf": {
+      "verified_skills": [
+        "dl-opt"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "花书第8章优化（SGD/动量/Adam/初始化），已被 dl-opt 覆盖，跳过。"
+    },
+    "花书 DeepLearning::9 卷积网络.pdf": {
+      "verified_skills": [
+        "dl-cnn"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "花书第9章卷积网络（卷积/池化/结构），已被 dl-cnn 覆盖，跳过。"
+    },
+    "花书 DeepLearning::11 实践方法论.pdf": {
+      "verified_skills": [
+        "dl-train"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "花书第11章实践方法论（调试/误差分析），已被 dl-train 覆盖，跳过。"
+    },
+    "花书 DeepLearning::DL中文.pdf": {
+      "verified_skills": [
+        "math-linear",
+        "dl-cnn"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "花书中文全本（738页），各章已被对应技能分章覆盖，跳过。"
+    },
+    "花书 DeepLearning::DL英文.pdf": {
+      "verified_skills": [
+        "math-linear",
+        "dl-cnn"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "花书英文全本（802页），各章已被对应技能分章覆盖，跳过。"
+    },
+    "花书 DeepLearning::default.pdf": {
+      "verified_skills": [
+        "math-linear",
+        "dl-num",
+        "dl-cnn"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "深度学习原理推导与代码实现合集（200页），内容被各技能覆盖，跳过。"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/AlphaZero原理与启示.pdf": {
+      "verified_skills": [
+        "model-rl",
+        "rl-agent"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "AlphaZero/搜索，已被 model-rl/rl-agent 覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/CNN Explain.pdf": {
+      "verified_skills": [
+        "gan-vae",
+        "dl-cnn"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "GAN/CV论文，已被 gan-vae/dl-cnn 覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/DQN2015.pdf": {
+      "verified_skills": [
+        "rl-mdp",
+        "rl-pg",
+        "rl-ppo",
+        "dqn"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "RL算法/教材，已被 RL 系列技能覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Dexterous Manipulation with Deep Reinforcement Learning.pdf": {
+      "verified_skills": [
+        "rl-robot",
+        "rlhf-robot"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "机器人控制/仿真，已被 rl-robot 覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/From Virtual Demonstration to Real-World using LSTM and MDN.pdf": {
+      "verified_skills": [
+        "rl-mdp",
+        "rl-pg"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "RL相关论文，已被 RL 系列技能覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/GAN application.pdf": {
+      "verified_skills": [
+        "gan-vae",
+        "dl-cnn"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "GAN/CV论文，已被 gan-vae/dl-cnn 覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/GAN.pdf": {
+      "verified_skills": [
+        "gan-vae",
+        "dl-cnn"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "GAN/CV论文，已被 gan-vae/dl-cnn 覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Modeling Purposeful Adaptive Behavior with.pdf": {
+      "verified_skills": [
+        "rl-mdp",
+        "rl-pg"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "RL相关论文，已被 RL 系列技能覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/ProofQlearning.pdf": {
+      "verified_skills": [
+        "rl-mdp",
+        "rl-pg",
+        "rl-ppo",
+        "dqn"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "RL算法/教材，已被 RL 系列技能覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/PyRoboLearn.pdf": {
+      "verified_skills": [
+        "rl-robot",
+        "rlhf-robot"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "机器人控制/仿真，已被 rl-robot 覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/The Challenge of Reinforcement Learning.pdf": {
+      "verified_skills": [
+        "rl-mdp",
+        "rl-pg",
+        "rl-ppo",
+        "dqn"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "RL算法/教材，已被 RL 系列技能覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/alvinn_self_driving.pdf": {
+      "verified_skills": [
+        "il",
+        "gail",
+        "dagger"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "模仿学习专题论文，已被 il/gail/dagger 覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/avid.pdf": {
+      "verified_skills": [
+        "il",
+        "gail",
+        "dagger"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "模仿学习专题论文，已被 il/gail/dagger 覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/cyclegan.pdf": {
+      "verified_skills": [
+        "gan-vae",
+        "dl-cnn"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "GAN/CV论文，已被 gan-vae/dl-cnn 覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/moba_tencent.pdf": {
+      "verified_skills": [
+        "marl"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "多智能体RL，已被 marl 覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/sawyer_ball_in_a_cup.pdf": {
+      "verified_skills": [
+        "il",
+        "gail",
+        "dagger"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "模仿学习专题论文，已被 il/gail/dagger 覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/zero_shot_imitation.pdf": {
+      "verified_skills": [
+        "il",
+        "gail",
+        "dagger"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "模仿学习专题论文，已被 il/gail/dagger 覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/中文核心期刊要目总览（2018）(2).pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/基于层次深度强化学习的带电作业机械臂控制技术.pdf": {
+      "verified_skills": [
+        "rl-robot",
+        "rlhf-robot"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "机器人控制/仿真，已被 rl-robot 覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/多智能体深度强化学习研究综述.pdf": {
+      "verified_skills": [
+        "marl"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "多智能体RL，已被 marl 覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/模仿学习方法综述及其在机器人领域的应用.pdf": {
+      "verified_skills": [
+        "rl-mdp",
+        "rl-pg"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "RL相关论文，已被 RL 系列技能覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_theories/05_cart_pole.pdf": {
+      "verified_skills": [
+        "rl-mdp",
+        "rl-pg"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "RL方向arXiv论文，已被 RL 系列技能覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_theories/1412.6980.pdf": {
+      "verified_skills": [
+        "rl-mdp",
+        "rl-pg",
+        "rl-ppo",
+        "dqn"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "RL算法/教材，已被 RL 系列技能覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_theories/1502.05477.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_theories/1506.02438.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_theories/1506.05254.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_theories/1604.06778.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_theories/1707.02286.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_theories/1810.01940.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_theories/2009.10897.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_theories/DeepMind Control Suite.pdf": {
+      "verified_skills": [
+        "rl-mdp",
+        "rl-pg",
+        "rl-ppo",
+        "dqn"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "RL算法/教材，已被 RL 系列技能覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_theories/KakadeLangford-icml2002.pdf": {
+      "verified_skills": [
+        "rl-mdp",
+        "rl-pg",
+        "rl-ppo",
+        "dqn"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "RL算法/教材，已被 RL 系列技能覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_theories/Playing Atari with Deep Reinforcement Learning.pdf": {
+      "verified_skills": [
+        "rl-mdp",
+        "rl-pg"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "RL相关论文，已被 RL 系列技能覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_theories/simplified_ppo_objective.pdf": {
+      "verified_skills": [
+        "rl-mdp",
+        "rl-pg",
+        "rl-ppo",
+        "dqn"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "RL算法/教材，已被 RL 系列技能覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_theories/thesis.pdf": {
+      "verified_skills": [
+        "rl-mdp",
+        "rl-pg",
+        "rl-ppo",
+        "dqn"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "RL算法/教材，已被 RL 系列技能覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/-1709.06670.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/10.1.1.80.7501.pdf": {
+      "verified_skills": [
+        "rl-mdp",
+        "rl-pg"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "RL方向arXiv论文，已被 RL 系列技能覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/1301.3592.pdf": {
+      "verified_skills": [
+        "rl-mdp",
+        "rl-pg"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "RL方向arXiv论文，已被 RL 系列技能覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/1309.2660.pdf": {
+      "verified_skills": [
+        "rl-mdp",
+        "rl-pg"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "RL方向arXiv论文，已被 RL 系列技能覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/1504.00702.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/1509.06113.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/1509.06461.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/1509.06825.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/1512.03012.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/1603.02199.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/1610.00673.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/1701.08878.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/1703.00727.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/1709.06009.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/1709.06560.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/1709.06670.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/1709.07857.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/1709.10089.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/1710.01330 (1).pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/1710.01330.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/1710.06537.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/1802.01561.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/1802.10264.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/1803.00933.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/1803.09956.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/1804.05172.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/1806.10293.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/1807.02303.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/1811.06711.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/1812.03201.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/1812.06298.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/1903.03227.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/1903.11239.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/1904.02223.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/1904.06703.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/1907.11035.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/1908.05546.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/1908.08659.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/1910.02291.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/1910.13675.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/2004.00784.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/2007.04499.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/2007.04499v1.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/3964-double-q-learning.pdf": {
+      "verified_skills": [
+        "rl-mdp",
+        "rl-pg",
+        "rl-ppo",
+        "dqn"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "RL算法/教材，已被 RL 系列技能覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/GraspIt-ICRA04-SVM.pdf": {
+      "verified_skills": [
+        "rl-robot",
+        "rlhf-robot"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "机器人控制/仿真，已被 rl-robot 覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/GraspIt_RA04-complete-system.pdf": {
+      "verified_skills": [
+        "rl-robot",
+        "rlhf-robot"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "机器人控制/仿真，已被 rl-robot 覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/Kober_IJRR_2013 (1).pdf": {
+      "verified_skills": [
+        "rl-mdp",
+        "rl-pg",
+        "rl-ppo",
+        "dqn"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "RL算法/教材，已被 RL 系列技能覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/Kober_IJRR_2013.pdf": {
+      "verified_skills": [
+        "rl-mdp",
+        "rl-pg",
+        "rl-ppo",
+        "dqn"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "RL算法/教材，已被 RL 系列技能覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/Learning to See_before Learning to Act.pdf": {
+      "verified_skills": [
+        "rl-mdp",
+        "rl-pg"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "RL相关论文，已被 RL 系列技能覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/Motion-Control-of-a-Ball-Throwing-Robot-with-a-Flexible-Robotic-Arm.pdf": {
+      "verified_skills": [
+        "rl-mdp",
+        "rl-pg",
+        "rl-ppo",
+        "dqn"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "RL算法/教材，已被 RL 系列技能覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/RLbook2020.pdf": {
+      "verified_skills": [
+        "rl-mdp",
+        "rl-pg",
+        "rl-ppo",
+        "dqn"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "RL算法/教材，已被 RL 系列技能覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/arulkumaran2017.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/deng2019 (1).pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/deng2019.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/jwu-shenghu2010.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/ng2006.pdf": {
+      "verified_skills": [
+        "il",
+        "rl-pg"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "IRL/奖励学习，已被 il/rl-pg 覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Deep RL/drl_robotics/drl_grasp/peters2008.pdf": {
+      "verified_skills": [
+        "il",
+        "rl-pg"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "IRL/奖励学习，已被 il/rl-pg 覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/ROS/Comparative Analysis Between Gazebo and V-REP Robotic Simulators.pdf": {
+      "verified_skills": [
+        "rl-robot",
+        "rlhf-robot"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "机器人控制/仿真，已被 rl-robot 覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/ROS/ROS2Learn.pdf": {
+      "verified_skills": [
+        "rl-robot",
+        "rlhf-robot"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "机器人控制/仿真，已被 rl-robot 覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/ROS/Simulation Tools for Model-Based Robotics.pdf": {
+      "verified_skills": [
+        "rl-robot",
+        "rlhf-robot"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "机器人控制/仿真，已被 rl-robot 覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Imitation Learning/1811.06711.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Imitation Learning/18ICLR_ZERO-SHOT VISUAL IMITATION.pdf": {
+      "verified_skills": [
+        "il",
+        "gail",
+        "dagger"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "模仿学习专题论文，已被 il/gail/dagger 覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Imitation Learning/3054912.pdf": {
+      "verified_skills": [
+        "rl-mdp",
+        "rl-pg"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "RL方向arXiv论文，已被 RL 系列技能覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Imitation Learning/4545-imitation-learning-by-coaching.pdf": {
+      "verified_skills": [
+        "il",
+        "gail",
+        "dagger"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "模仿学习专题论文，已被 il/gail/dagger 覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Imitation Learning/95-alvinn-an-autonomous-land-vehicle-in-a-neural-network.pdf": {
+      "verified_skills": [
+        "il",
+        "gail",
+        "dagger"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "模仿学习专题论文，已被 il/gail/dagger 覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Imitation Learning/AVID Learning Multi-Stage Tasks viaPixel-Level Translation of Human Videos.pdf": {
+      "verified_skills": [
+        "il",
+        "gail",
+        "dagger"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "模仿学习专题论文，已被 il/gail/dagger 覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Imitation Learning/Billard-Grollman2012_ReferenceWorkEntry_ImitationLearningInRobots.pdf": {
+      "verified_skills": [
+        "il",
+        "gail",
+        "dagger"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "模仿学习专题论文，已被 il/gail/dagger 覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Imitation Learning/CS234 Notes - Lecture 7Imitation Learning.pdf": {
+      "verified_skills": [
+        "il",
+        "gail",
+        "dagger"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "模仿学习专题论文，已被 il/gail/dagger 覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Imitation Learning/Generative_Adversarial_Imitation_Learning.pdf": {
+      "verified_skills": [
+        "il",
+        "gail",
+        "dagger"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "模仿学习专题论文，已被 il/gail/dagger 覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Imitation Learning/Imitation Learning A Survey of Learning Methods.pdf": {
+      "verified_skills": [
+        "il",
+        "gail",
+        "dagger"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "模仿学习专题论文，已被 il/gail/dagger 覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Imitation Learning/Imitation from Observation--Learning to Imitate Behaviors from Raw Video.pdf": {
+      "verified_skills": [
+        "il",
+        "gail",
+        "dagger"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "模仿学习专题论文，已被 il/gail/dagger 覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Imitation Learning/Learning human behaviors from motion capture by adversarial imitation.pdf": {
+      "verified_skills": [
+        "il",
+        "gail",
+        "dagger"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "模仿学习专题论文，已被 il/gail/dagger 覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Imitation Learning/Model-Free_Imitation_Learning_with_Policy_Optimiza.pdf": {
+      "verified_skills": [
+        "il",
+        "gail",
+        "dagger"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "模仿学习专题论文，已被 il/gail/dagger 覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Imitation Learning/One-Shot Visual Imitation Learning via Meta-Learning.pdf": {
+      "verified_skills": [
+        "il",
+        "gail",
+        "dagger"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "模仿学习专题论文，已被 il/gail/dagger 覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Imitation Learning/One-shot imitation learning.pdf": {
+      "verified_skills": [
+        "il",
+        "gail",
+        "dagger"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "模仿学习专题论文，已被 il/gail/dagger 覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Imitation Learning/Robust Imitation of Diverse Behaviors.pdf": {
+      "verified_skills": [
+        "il",
+        "gail",
+        "dagger"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "模仿学习专题论文，已被 il/gail/dagger 覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Imitation Learning/Third-Person Imitation Learning.pdf": {
+      "verified_skills": [
+        "il",
+        "gail",
+        "dagger"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "模仿学习专题论文，已被 il/gail/dagger 覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Imitation Learning/Time-Contrastive Networks-Self-Supervised Learning from Multi-View Observation.pdf": {
+      "verified_skills": [
+        "il",
+        "gail",
+        "dagger"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "模仿学习专题论文，已被 il/gail/dagger 覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Imitation Learning/Unsupervised Perceptual Rewards.pdf": {
+      "verified_skills": [
+        "il",
+        "gail",
+        "dagger"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "模仿学习专题论文，已被 il/gail/dagger 覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Papers/Imitation Learning/ho16.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Books/Algorithms for Reinforcement Learning 书籍.pdf": {
+      "verified_skills": [
+        "rl-mdp",
+        "rl-pg",
+        "rl-ppo",
+        "dqn"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "RL算法/教材，已被 RL 系列技能覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Books/Deep-Learning-with-PyTorch.pdf": {
+      "verified_skills": [
+        "pytorch"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "PyTorch教材，已被 pytorch 覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Books/RLbook2020.pdf": {
+      "verified_skills": [
+        "rl-mdp",
+        "rl-pg",
+        "rl-ppo",
+        "dqn"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "RL算法/教材，已被 RL 系列技能覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Books/immitation_learning_I_katef.pdf": {
+      "verified_skills": [
+        "il",
+        "gail",
+        "dagger"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "模仿学习专题论文，已被 il/gail/dagger 覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Books/刘树田-论文写作讲义V0.02.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Books/强化学习在阿里的技术演进与业务创新.pdf": {
+      "verified_skills": [
+        "rl-mdp",
+        "rl-pg"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "RL相关论文，已被 RL 系列技能覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Books/机器人学导论（第三版）.pdf": {
+      "verified_skills": [
+        "rl-mdp",
+        "rl-pg"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "RL相关论文，已被 RL 系列技能覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Books/深入浅出强化学习：原理入门.pdf": {
+      "verified_skills": [
+        "rl-mdp",
+        "rl-pg",
+        "rl-ppo",
+        "dqn"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "RL算法/教材，已被 RL 系列技能覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Books/ROS/Software Manual, UR.pdf": {
+      "verified_skills": [
+        "rl-robot",
+        "rlhf-robot"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "机器人控制/仿真，已被 rl-robot 覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Books/李宏毅深度强化学习课件/AC.pdf": {
+      "verified_skills": [
+        "rl-mdp",
+        "rl-pg",
+        "rl-ppo",
+        "dqn"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "RL算法/教材，已被 RL 系列技能覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Books/李宏毅深度强化学习课件/IRL (v2).pdf": {
+      "verified_skills": [
+        "il",
+        "rl-pg"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "IRL/奖励学习，已被 il/rl-pg 覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Books/李宏毅深度强化学习课件/PPO (v3).pdf": {
+      "verified_skills": [
+        "rl-mdp",
+        "rl-pg",
+        "rl-ppo",
+        "dqn"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "RL算法/教材，已被 RL 系列技能覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Books/李宏毅深度强化学习课件/QLearning (v2).pdf": {
+      "verified_skills": [
+        "rl-mdp",
+        "rl-pg",
+        "rl-ppo",
+        "dqn"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "RL算法/教材，已被 RL 系列技能覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Books/李宏毅深度强化学习课件/Reward (v3).pdf": {
+      "verified_skills": [
+        "il",
+        "rl-pg"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "IRL/奖励学习，已被 il/rl-pg 覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Books/Imitation Learning/1701.07274.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Books/Imitation Learning/1810.06339.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Books/Imitation Learning/Imitation Learning Tutorial.pdf": {
+      "verified_skills": [
+        "il",
+        "gail",
+        "dagger"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "模仿学习专题论文，已被 il/gail/dagger 覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Books/David Silver/DP.pdf": {
+      "verified_skills": [
+        "rl-mdp",
+        "rl-pg",
+        "rl-ppo",
+        "dqn"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "RL算法/教材，已被 RL 系列技能覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Books/David Silver/FA.pdf": {
+      "verified_skills": [
+        "rl-mdp",
+        "rl-pg"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "RL相关论文，已被 RL 系列技能覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Books/David Silver/MC-TD.pdf": {
+      "verified_skills": [
+        "rl-mdp",
+        "rl-pg",
+        "rl-ppo",
+        "dqn"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "RL算法/教材，已被 RL 系列技能覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Books/David Silver/MDP.pdf": {
+      "verified_skills": [
+        "rl-mdp",
+        "rl-pg",
+        "rl-ppo",
+        "dqn"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "RL算法/教材，已被 RL 系列技能覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Books/David Silver/RLbook2018.pdf": {
+      "verified_skills": [
+        "rl-mdp",
+        "rl-pg",
+        "rl-ppo",
+        "dqn"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "RL算法/教材，已被 RL 系列技能覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Books/David Silver/XX.pdf": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "工具书/目录/编号论文，无独立技能映射"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Books/David Silver/control.pdf": {
+      "verified_skills": [
+        "rl-mdp",
+        "rl-pg",
+        "rl-ppo",
+        "dqn"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "RL算法/教材，已被 RL 系列技能覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Books/David Silver/dyna.pdf": {
+      "verified_skills": [
+        "rl-mdp",
+        "rl-pg",
+        "rl-ppo",
+        "dqn"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "RL算法/教材，已被 RL 系列技能覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Books/David Silver/games.pdf": {
+      "verified_skills": [
+        "rl-mdp",
+        "rl-pg",
+        "rl-ppo",
+        "dqn"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "RL算法/教材，已被 RL 系列技能覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Books/David Silver/intro_RL.pdf": {
+      "verified_skills": [
+        "rl-mdp",
+        "rl-pg",
+        "rl-ppo",
+        "dqn"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "RL算法/教材，已被 RL 系列技能覆盖"
+    },
+    "动手学强化学习::DeepLearning-master/DeepLearning-master/Books/David Silver/pg.pdf": {
+      "verified_skills": [
+        "rl-mdp",
+        "rl-pg",
+        "rl-ppo",
+        "dqn"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "RL算法/教材，已被 RL 系列技能覆盖"
+    },
+    "深度学习500问::English version/ch01_MathematicalBasis/Chapter 1_MathematicalBasis.md": {
+      "verified_skills": [
+        "math-linear",
+        "math-prob"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "500问英文版数学基础，与中文版对应，已被数学技能覆盖。"
+    },
+    "深度学习500问::English version/ch02_MachineLearningFoundation/Chapter 2_TheBasisOfMachineLearning.md": {
+      "verified_skills": [
+        "ml-linear",
+        "ml-tree",
+        "ml-svm"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "500问英文版ML基础，与中文版对应，已被ML技能覆盖。"
+    },
+    "深度学习500问::English version/ch03_DeepLearningFoundation/ChapterIII_DeepLearningFoundation.md": {
+      "verified_skills": [
+        "dl-cnn",
+        "dl-rnn",
+        "dl-train"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "500问英文版DL基础，与中文版对应，已被DL技能覆盖。"
+    },
+    "深度学习500问::English version/ch04_ClassicNetwork/ChapterIV_ClassicNetwork.md": {
+      "verified_skills": [
+        "dl-cnn",
+        "residual"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "500问英文版经典网络，与中文版对应，已被CNN/残差技能覆盖。"
     }
   }
 }
