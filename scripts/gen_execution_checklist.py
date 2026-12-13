@@ -75,7 +75,6 @@ def main():
           "动手学强化学习": ["hrl", "hrl-code"], "动手学计算机视觉": ["hcv"], "动手学自然语言处理": ["hnlp"],
           "动手学深度学习": ["wu-dl"], "动手学数据结构与算法": ["hods-code"]}
     pending_courses = [
-        ("深蓝学院 /具身课程讲义", "PhyAI-shenlan 与 PhyAIs/*", "未处理"),
     ]
     iv = interview_stats()
     n_skills = len(glob.glob(os.path.join(SKILLS, "*.md")))
@@ -152,6 +151,11 @@ def main():
     ad_st = "已完成" if ad_total and ad_done >= ad_total else "进行中"
     ad_note = f"讲义正文块 {ad_done} 个（{ad_done}/{ad_total} 份去重后 ≥20 页的讲义，逐页抽取文本）；重跑只校验落点 |" if ad_total and ad_done >= ad_total else f"讲义正文块 {ad_done}/{ad_total} |"
     L.append(f"| 自动驾驶课程库（深蓝学院 / 自动驾驶之心） | {ad_total} | {ad_st} | {ad_note}")
+    # 深蓝学院 / 自动驾驶之心具身课程讲义（PhyAI-shenlan、PhyAIs）
+    pa_total, pa_done = inv.get("phyai_decks_total", 0), mk.get("phyai", 0)
+    pa_st = "已完成" if pa_total and pa_done >= pa_total else "进行中"
+    pa_note = f"讲义正文块 {pa_done} 个（{pa_done}/{pa_total} 份去重后 ≥20 页的讲义）；其余 {pa_total - pa_done} 份为扫描版无文本层（含整门「人形机器人运动控制」），需 OCR 后再迁；重跑只校验落点 |" if pa_total else "讲义正文块 0 |"
+    L.append(f"| 具身课程讲义（深蓝学院 / 自动驾驶之心） | {pa_total} | {pa_st} | {pa_note}")
     for name, path, note in pending_courses:
         L.append(f"| {name} | — | 未完成 | {note}（`{path}`） |")
     L += ["", "## B · 面试题 → 面试导航", "", "| 题库 | 题数 | 已挂技能点 | 状态 |", "|---|---|---|---|"]

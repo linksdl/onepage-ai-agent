@@ -1,6 +1,6 @@
 +++
 description = "ONNX 导出转换与 TensorRT/TensorRT-LLM 引擎、OpenVINO、INT8 量化与部署优化，含转换流程、对比表、代码与面试追问链。"
-version = 8
+version = 11
 updated = "2026-12-14"
 math = false
 +++
@@ -5444,6 +5444,613 @@ AI
 领域大咖交流
 +
 职位内推! 23
+
+<!-- course-full-migration:phyai:21-CUDA入门与深度神经网络加速-72292ac4 -->
+## 深蓝学院 / 自动驾驶之心课程讲义 · 21-CUDA入门与深度神经网络加速 · ：【】TensorRT介绍
+
+TensorRT 介绍
+
+课程目标
+理论部分
+TensorRT 基本概念
+TensorRT 基础使用教程
+TensorRT demo代码讲解
+TensorRT 模型转换工具
+
+课程大纲
+基础
+1. TensorRT是什么
+2. TensorRT工作流程介绍
+3. TensorRT优化策略介绍
+4. TensorRT的组成
+5. TensorRT基本使用流程
+6.  TensorRT demo 代码-SampleMNIST
+进阶
+7. Dynamic Shape模式介绍
+8. TensorRT模型转换
+9. TensorRT版本选择
+
+TensorRT是什么
+
+1. 高性能深度学习推理 优化器和加速库;
+2. 低延迟和高吞吐量;
+3. 部署到超大规模数据中心、嵌入式或汽车产品。
+TensorRT是什么
+
+TRT执行引擎
+TRT模型文件
+32位模型
+保存好的TRT模型文件可以从磁盘重新加载到TRT执行引擎中,不需要再次执行优化步骤。
+TensorRT工作流程介绍
+TRT转换优化引擎
+
+TRT转换优化引擎
+• 模型转换
+• Kernel自动调优
+• 算子融合
+• 低精度
+TRT执行引擎
+• 多流运行
+• 显存优化
+TRT模型文件
+• 不同NVIDIA显卡
+架构间不兼容
+32位模型
+保存好的TRT模型文件可以从磁盘重新加载到TRT执行引擎中,不需要再次执行优化步骤。
+TensorRT工作流程介绍
+
+1. 低精度优化
+2. Kernel 自动调优
+3. 算子融合
+4. 多流运行
+5. 显存优化
+TensorRT优化策略介绍
+
+3. 算子融合
+4. 多流运行
+GoogleNet的初始结构
+TensorRT使用的优化策略介绍
+
+TensorRT使用的优化策略介绍
+优化后的结构3. 算子融合
+4. 多流运行
+CBR:conv, bias and ReLU
+
+官方提供的库
+闭源,是TRT的核心部分
+TensorRT的组成
+
+官方提供的库
+闭源,是TRT的核心部分
+Github开源代码
+• 模型解析器(caffe, onnx)
+• 代码样例
+• Plugin样例
+TensorRT的组成
+
+1. 创建Builder
+2. 创建Network
+3. 使用API  or Parser 构建network
+4. 优化网络
+5. 序列化和反序列化模型
+6. 传输计算数据(host->device)
+7. 执行计算
+8. 传输计算结果(device->host)
+TensorRT基本使用流程
+TRT转换优化引擎
+TRT执行引擎
+
+TensorRT基本使用流程
+
+TensorRT demo 代码-SampleMNIST
+MNIST是一个手写数字识别模型,输入一张手写
+数字的图像,然后识别图像中手写的是哪个数字。
+网
+络
+结
+构
+
+TensorRT demo 代码-SampleMNIST
+
+TensorRT demo 代码-SampleMNIST
+Caffe Parser方式构建
+
+TensorRT demo 代码-SampleMNIST
+API方式构建
+
+TensorRT demo 代码-SampleMNIST
+
+TRT 6.0 版本之前,只支持固定大小输入。
+implicit(隐式) batch
+Build 阶段设置:
+IBuilder:: createNetwork();
+IBuilder:: setMaxBatchSize(maxBatchSize);
+Infer阶段:
+enqueue(batchSize, data, stream, nullptr);
+进阶:Dynamic Shape模式介绍
+
+TRT6.0 后,支持动态大小输入。
+explicit(显式) batch
+Build 阶段设置:
+IBuilder::createNetworkV2(1U <<
+static_cast<int>(NetworkDefinitionCreationFlag::kEXPLICIT_BATCH))
+builder->setMaxBatchSize(maxBatchSize);
+IOptimizationProfile* profile = builder.createOptimizationProfile();
+profile->setDimensions(“foo”, OptProfileSelector::kMIN, Dims3(3,100,200);
+profile->setDimensions(“foo”, OptProfileSelector::kOPT, Dims3(3,150,250);
+profile->setDimensions(“foo”, OptProfileSelector::kMAX, Dims3(3,200,300);
+config.addOptimizationProfile(profile)
+context.setOptimizationProfile(0)
+进阶:Dynamic Shape模式介绍
+
+TRT6.0 后,支持动态大小输入。
+Infer阶段:
+context->setBindingDimensions(i, input_dim);
+context->allInputDimensionsSpecified();
+context->enqueueV2(data, stream, nullptr);
+进阶:Dynamic Shape模式介绍
+
+ONNX :https://github.com/NVIDIA/TensorRT/tree/main/parsers
+Pytorch:https://github.com/NVIDIA-AI-IOT/torch2trt
+TensorFlow:
+https://github.com/tensorflow/tensorflow/tree/1cca70b80504474402215d2a4e55bc44621
+b691d/tensorflow/compiler/tf2tensorrt
+Tencent Forward:https://github.com/Tencent/Forward
+进阶: TensorRT模型转换
+
+进阶: TensorRT版本选择
+• 5.1 不建议使用
+• Tesla P4 6.0
+• Tesla T4 7.2
+• NVIDIA A10 8.2
+
+感谢聆听
+Thanks for Listening
+
+<!-- course-full-migration:phyai:21-CUDA入门与深度神经网络加速-1400f7ae -->
+## 深蓝学院 / 自动驾驶之心课程讲义 · 21-CUDA入门与深度神经网络加速 · ：【】TensorRT plugin用法
+
+TensorRT Plugin 介绍
+
+课程目标
+理论部分
+TensorRT Plugin 基本概念
+TensorRT Plugin工作流程
+TensorRT Plugin API 介绍
+TensorRT Plugin Demo 代码讲解
+
+课程大纲
+基础
+1. TensorRT Plugin 介绍
+2. TensorRT Plugin 的工作流程
+3. Static Shape Plugin API
+4. EmbLayerNormPlugin Static Shape Demo
+5.  Dynamic Shape Plugin API
+6.  EmbLayerNormPlugin Dynamic Shape Demo
+7.  PluginCreator 注册
+进阶 8.  TensorRT 如何 debug – Debug Plugin
+
+Plugin 存在的意义:
+1. TRT支持的算子有限,实现不支持的算子;
+2. 进行深度优化-合并算子。
+TensorRT Plugin介绍
+
+TensorRT Plugin介绍
+支持的算子
+不支持的算子:groupnorm,gelu,split等
+
+对于复杂的网络,合并算子是非常有意义的。比如,可以将下方的代码合并为一个plugin,也就是
+一个kernel,可以有效提高性能。
+DPRNN Segmentation模块流程图
+TensorRT Plugin介绍
+
+官方github给出了很多plugin demo,大都跟计算机视觉和BERT模型相关。
+TensorRT version 8.2
+TensorRT Plugin介绍
+https://github.com/NVIDIA/TensorRT/tree/release/8.2/plugin
+
+TensorRT Plugin的工作流程
+
+注意:
+• 编写plugin,需要继承TRT的base class(不同的base class特性如上表);
+• Static Shape,用IPluginV2IOExt;Dynamic Shape,则使用IPluginV2DynamicExt。
+IPluginV2IOExt / IPluginV2DynamicExt:插件类,用于写插件的具体实现;
+IPluginCreator:插件工厂类,用于根据需求创建该插件。
+Static Shape Plugin API
+Dynamic Shape:输入维度是动态的;
+Static Shape:输入维度是定死的。
+
+MyCustomPlugin(int in_channel, nvinfer1::Weights const& weight, nvinfer1::Weights const& bias);
+MyCustomPlugin(void const* serialData, size_t serialLength);
+int getNbOutputs() const;
+nvinfer1::Dims getOutputDimensions(int index, const nvinfer1::Dims* inputs, int nbInputDims);
+nvinfer1::DataType getOutputDataType(int index, const nvinfer1::DataType* inputTypes, int nbInputs) const;
+size_t getSerializationSize() const;
+void serialize(void* buffer) const;
+const char* getPluginType() const;
+const char* getPluginVersion() const;
+int initialize();
+void terminate();
+void destroy();
+void configurePlugin(const nvinfer1::PluginTensorDesc* in, int nbInput, const
+nvinfer1::PluginTensorDesc* out, int nbOutput);
+bool supportsFormatCombination(int pos, const nvinfer1::PluginTensorDesc* inOut, int nbInputs, int
+nbOutputs) const;
+size_t getWorkspaceSize(int maxBatchSize) const;
+int enqueue(int batchSize, const void* const* inputs, void** outputs, void* workspace, cudaStream_t
+stream);
+Static Shape Plugin API
+
+构造函数和析构函数
+构造函数
+1. 用于network definition阶段,PluginCreator创建该插件时调用的构造函数,需要传递权重信息以及参数。
+也可用于clone阶段,或者再写一个clone构造函数。
+MyCustomPlugin(int in_channel, nvinfer1::Weights const& weight, nvinfer1::Weights const&
+bias);
+2. 用于在deserialize阶段,用于将序列化好的权重和参数传入该plugin并创建。
+MyCustomPlugin(void const* serialData, size_t serialLength);
+3. 注意需要把默认构造函数删掉:
+MyCustomPlugin() = delete;
+析构函数
+析构函数则需要执行terminate,terminate函数就是释放这个op之前开辟的一些显存空间:
+MyCustomPlugin::~MyCustomPlugin() {
+terminate();
+}
+Static Shape Plugin API
+
+输出相关函数
+1. 获得layer的输出个数
+int getNbOutputs() const;
+2. 根据输入个数和输入维度,获得第index个输出的维度
+nvinfer1::Dims getOutputDimensions(int index, const nvinfer1::Dims* inputs, int
+nbInputDims);
+3. 根据输入个数和输入类型,获得第index个输出的类型
+nvinfer1::DataType getOutputDataType(int index, const nvinfer1::DataType* inputTypes, int
+nbInputs) const;
+Static Shape Plugin API
+
+序列化和反序列化相关函数
+1. 返回序列化时需要写多少字节到buffer中
+size_t getSerializationSize() const;
+2. 序列化函数,将plugin的参数权值写入到buffer中
+void serialize(void* buffer) const;
+3. 获得plugin的type和version,用于反序列化使用
+const char* getPluginType() const;
+const char* getPluginVersion() const;
+Static Shape Plugin API
+
+初始化、配置、销毁函数
+初始化函数,在这个插件准备开始run之前执行。一般申请权值显存空间并copy权值
+int initialize();
+terminate函数就是释放initialize开辟的一些显存空间
+void terminate();
+释放整个plugin占用的资源
+void destroy();
+配置这个插件op,判断输入和输出类型数量是否正确
+void configurePlugin(const nvinfer1::PluginTensorDesc* in, int nbInput, const
+nvinfer1::PluginTensorDesc* out, int nbOutput);
+判断pos索引的输入/输出是否支持inOut[pos].format和inOut[pos].type指定的格式/数据类型
+bool supportsFormatCombination(int pos, const nvinfer1::PluginTensorDesc* inOut, int
+nbInputs, int nbOutputs) const;
+Static Shape Plugin API
+
+运行相关函数
+1. 获得plugin所需要的显存大小。最好不要在plugin enqueue中使用cudaMalloc申请显存。
+size_t getWorkspaceSize(int maxBatchSize) const;
+2. inference函数
+int enqueue(int batchSize, const void* const* inputs, void** outputs, void* workspace,
+cudaStream_t stream);
+Static Shape Plugin API
+
+IPluginCreator 相关函数
+获得pluginname和version,用于辨识creator
+const char* getPluginName() const;
+const char* getPluginVersion() const;
+通过PluginFieldCollection去创建plugin
+将op需要的权重和参数一个一个取出来,然后调用上文提到的第一个构造函数:
+const nvinfer1::PluginFieldCollection* getFieldNames();
+nvinfer1::IPluginV2* createPlugin(const char* name, const nvinfer1::PluginFieldCollection*
+fc);
+反序列化,调用反序列化那个构造函数,生成plugin
+nvinfer1::IPluginV2* deserializePlugin(const char* name, const void* serialData, size_t
+serialLength);
+Static Shape Plugin API
+
+BERT 的 EmbLayerNormPlugin 层,主要有以下5个参数:
+1. 三个 Embedding 参数矩阵,分别是词语的 Embedding,
+位置的 Embedding, token type 的 Embedding。
+2. Embedding 操作除上面3个 embedding 做对应位置的
+求和,同时还要过一个 LayerNorm 操作,即对
+Embedding 方向的维度做一个归一化,所以还需要
+LayerNorm 的 beta 和 gamma 参数。
+EmbLayerNormPlugin Static Shape Demo
+EmbLayerNormPlugin 是 BERT 模型Embedding + Layernorm的合并
+
+https://github.com/NVIDIA/TensorRT/blob/release/5.1/demo/BERT/plugins/embLayerNormPlugin.h
+https://github.com/NVIDIA/TensorRT/blob/release/5.1/demo/BERT/plugins/embLayerNormPlugin.cu
+TensorRT 5.0 BERT 官方demo
+EmbLayerNormPlugin Static Shape Demo
+
+跟 static shape 相比有差异的函数
+static implicit(隐式) batch  VS  dynamic explicit(显式) batch
+1. 根据输入个数和动态输入维度,获得第index个输出的动态维度
+static
+nvinfer1::Dims getOutputDimensions(int index, const nvinfer1::Dims* inputs, int
+nbInputDims);
+dynamic
+nvinfer1::DimsExprs getOutputDimensions(int outputIndex, const nvinfer1::DimsExprs* inputs,
+int nbInputs, nvinfer1::IExprBuilder& exprBuilder);
+2. enqueue和getWorkspaceSize多了输入输出的信息、维度类型等
+static
+int enqueue(int batchSize, const void* const* inputs, void** outputs, void* workspace,
+cudaStream_t stream);
+dynamic
+int enqueue(const nvinfer1::PluginTensorDesc* inputDesc, const nvinfer1::PluginTensorDesc*
+outputDesc,const void* const* inputs, void* const* outputs, void* workspace, cudaStream_t
+stream);
+Dynamic Shape Plugin API
+
+https://github.com/NVIDIA/TensorRT/blob/release/6.0/demo/BERT/plugins/embLayerNormPlugin.h
+https://github.com/NVIDIA/TensorRT/blob/release/6.0/demo/BERT/plugins/embLayerNormPlugin.cu
+TensorRT 6.0 BERT 官方demo
+EmbLayerNormPlugin Dynamic Shape Demo
+
+PluginCreator 注册
+
+在加载NvInferRuntimeCommon.h头文件时,会得到一个getPluginRegistry,这里类中包含了所有已经
+注册了的IPluginCreator,在使用的时候通过getPluginCreator函数得到相应的IPluginCreator。
+两种注册方式,本质上一样
+1. 调用API进行注册
+extern "C" TENSORRTAPI nvinfer1::IPluginRegistry* getPluginRegistry();
+getPluginRegistry()->registerCreator(*pluginCreator, libNamespace);
+2. 直接通过REGISTER_TENSORRT_PLUGIN来注册:
+class PluginRegistrar {
+public:
+PluginRegistrar() { getPluginRegistry()->registerCreator(instance, ""); }
+private:
+T instance{};
+};
+#define REGISTER_TENSORRT_PLUGIN(name) \
+static nvinfer1::PluginRegistrar<name> pluginRegistrar##name {}
+PluginCreator 注册
+
+class IPluginRegistry {
+public:
+virtual bool registerCreator(IPluginCreator& creator, const char* pluginNamespace)
+noexcept = 0;
+//!
+//! \brief Return all the registered plugin creators and the number of
+//! registered plugin creators. Returns nullptr if none found.
+//!
+virtual IPluginCreator* const* getPluginCreatorList(int* numCreators) const
+noexcept = 0;
+virtual IPluginCreator* getPluginCreator(const char* pluginType, const char*
+pluginVersion, const char* pluginNamespace = "") noexcept = 0;
+如何使用注册好的PluginCreator
+PluginCreator 注册
+
+TRT是闭源软件,API相对比较复杂。
+1. 无论是使用API还是parser构建网络,模型转换完后,结果误差很大,怎么办?
+2. 增加了自定义plugin 实现算子合并,结果对不上,怎么办?
+3. 使用FP16 or INT8优化策略后,算法精确度掉了很多,怎么办?
+TensorRT 如何 debug – debug plugin
+
+推荐几种debug方法
+1. 使用parser转换网络,使用dump API接口,查看网络结构是否对的上;
+2. 使用了plugin,要写单元测试;
+3. 通用办法,打印输出
+(1)官方建议:将可疑层的输出设置为network output(比较累);
+(2)我的方法:增加一个debug plugin。
+TensorRT_Tutorial:https://github.com/LitLeo/TensorRT_Tutorial
+master/视频版资料/打造自己的plugin库示例-debug_plugin
+TensorRT 如何 debug – debug plugin
+
+感谢聆听
+Thanks for Listening
+
+<!-- course-full-migration:phyai:21-CUDA入门与深度神经网络加速-63c8a3c3 -->
+## 深蓝学院 / 自动驾驶之心课程讲义 · 21-CUDA入门与深度神经网络加速 · ：【】TensorRT INT8量化加速
+
+TensorRT INT8加速
+
+课程目标
+理论部分:
+TensorRT FP16优化加速
+INT8 量化原理
+TensorRT INT8优化加速
+TensorRT INT8 Demo 代码讲解
+
+课程大纲
+基础
+1. TensorRT FP16优化
+2. 什么是INT8量化?
+3. 为什么INT8量化会快?
+4.  为什么INT8量化不会大幅损失精度?
+5. INT8量化算法介绍
+6.  怎么用TensorRT INT8 量化?
+进阶
+7. INT8 一定快么?
+8. 如何使用TensorRT进行大规模上线
+
+TensorRT FP16优化-FP16是什么
+
+TensorRT FP16优化
+config->setFlag(BuilderFlag::kFP16);
+builder->platformHasFastFp16()          builder->platformHasFastInt8()
+
+什么是INT8量化?
+(a)为正常神经网络的流程
+将基于浮点的模型转换成低精度的int8数值进行运算,以加快推理速度
+(b)为量化神经网络的流程
+
+为什么INT8量化会快?
+(1)对于计算能力大于等于SM_61的显卡,如Tesla P4/P40 GPU,NVIDIA提供了新的INT8点乘运算
+的指令支持-DP4A。该计算过程可以获得理论上最大4倍的性能提升。
+(2)Volta架构中引入了Tensor Core也能加速INT8运算。
+资料: https://zhuanlan.zhihu.com/p/75753718
+延伸
+ X86 AVX AVX2 AVX512指令
+资料:https://zhuanlan.zhihu.com/p/136099964
+ ARM NEON指令
+资料:https://aijishu.com/a/1060000000193827
+FP16 和 INT8能加速的本质:
+通过指令 或者 硬件技术,在单位时钟周期内,
+FP16 和 INT8 类型的运算次数 大于 FP32 类型的运算次数。
+DP4A指令
+
+为什么INT8量化不会大幅损失精度?
+神经网络的特性:具有一定的鲁棒性。
+原因:训练数据一般都是有噪声的,神经网络的训练过程就是从噪声中识别出有效的信息。
+思路:可以将低精度计算造成的损失理解为另一种噪声。
+(1)为原图,使用8bits存储;(2) (3) (4)为将原图量化为4bits、2bits、1bit后进行反量化的结果
+
+神经网络权值,大部分是正态分布,值域小且对称
+为什么INT8量化不会大幅损失精度?
+
+INT8量化算法
+动态对称量化算法 使用于:
+(1)PyTorch dynamic quantization
+(2)ONNX quantization
+动态非对称量化算法 使用于
+(1)Google Gemmlowp
+静态对称量化算法 使用于
+(1)PyTorch static quantization
+(2)TensorRT
+(3)NCNN
+
+INT8量化算法-动态对称量化算法
+其中,
+rrrrrrrr_vvrrrrvvrr为真实值,即float类型;
+qqvvrrqqqqqqqqrrqq_vvrrrrvvrr为INT8量化的结果,即char类型;
+mmrrmm 为输入的模最大值,由 mmrrmm 可求出ssssrrrrrr 。
+优点:算法简单,量化步骤耗时时间短;
+缺点:会造成位宽浪费,影响精度。
+ssssrrrrrr = mmrrmm ∗ 2 256
+rrrrrrrr_vvrrrrvvrr = ssssrrrrrr ∗ qqvvrrqqqqqqqqrrqq_vvrrrrvvrr
+动态对称量化
+-
+
+动态不对称量化
+优点:不会造成bit位宽浪费,精度有保证;
+缺点:算法较复杂,量化步骤耗时时间长。
+INT8量化算法-动态非对称量化算法
+其中,
+rrrrrrrr_vvrrrrvvrr为真实值,即float类型;
+qqvvrrqqqqqqqqrrqq_vvrrrrvvrr为INT8量化的结果,即char类型;
+mmrrmm为输入的模最大值,mmqqqq为最小值;
+qqrrrrzz_ppzzqqqqqq为零点值;
+由mmrrmm和mmqqqq可求出倍数 ssssrrrrrr 。
+ssssrrrrrr = mmrrmm − mmqqqq 256
+rrrrrrrr_vvrrrrvvrr = ssssrrrrrr ∗ (qqvvrrqqqqqqqqrrqq_vvrrrrvvrr − qqrrrrzz_ppzzqqqqqq)
+
+INT8量化算法-静态对称量化算法
+ 动态量化,推理时实时统计数值|max|
+动态对称量化 静态对称量化
+ 静态量化,推理时使用预先统计的缩放阈值,截断部分阈值外的数据
+-
+
+Nvidia: 8-bit Inference with TensorRT
+怎样选择截断缩放
+阈值?
+优点:算法最简单,量化耗时时间最短,精度也有所保证;
+缺点:构建量化网络比较麻烦。
+INT8量化算法-静态对称量化算法
+
+怎么用TensorRT INT8 量化?
+if (dataType == DataType::kINT8)
+config->setFlag(BuilderFlag::kINT8);
+builder->setMaxBatchSize(mParams.batchSize);
+if (dataType == DataType::kINT8) {
+MNISTBatchStream calibrationStream(mParams.calBatchSize,
+mParams.nbCalBatches,
+"train-images-idx3-ubyte",
+"train-labels-idx1-ubyte",
+mParams.dataDirs);
+calibrator.reset(new Int8EntropyCalibrator2<MNISTBatchStream>(
+calibrationStream, 0,
+mParams.networkName.c_str(),
+mParams.inputTensorNames[0].c_str()));
+config->setInt8Calibrator(calibrator.get());
+// void IBuilderConfig::setInt8Calibrator(IInt8Calibrator* calibrator)
+}
+TensorRT-7.2.3.4\samples\sampleINT8\sampleINT8.cpp
+
+TensorRT-7.2.3.4\include\NvInfer.h
+class IInt8Calibrator {
+public:
+virtual int32_t getBatchSize() const = 0;
+//! \brief Get a batch of input for calibration.
+virtual bool getBatch(void* bindings[], const char* names[], int32_t nbBindings) = 0;
+//! \brief Load a calibration cache.
+virtual const void* readCalibrationCache(std::size_t& length) = 0;
+//! \brief Save a calibration cache.
+virtual void writeCalibrationCache(const void* ptr, std::size_t length) = 0;
+//! \brief Get the algorithm used by this calibrator.
+virtual CalibrationAlgoType getAlgorithm() TRTNOEXCEPT = 0;
+};
+怎么用TensorRT INT8 量化?
+
+//!
+//! \brief Get a batch of input for calibration.
+//!
+//! The batch size of the input must match the batch size returned by getBatchSize().
+//!
+//! \param bindings An array of pointers to device memory that must be updated to point
+to device memory
+//! containing each network input data.
+//! \param names The names of the network input for each pointer in the binding array.
+//! \param nbBindings The number of pointers in the bindings array.
+//! \return False if there are no more batches for calibration.
+//!
+//! \see getBatchSize()
+//!
+virtual bool getBatch(void* bindings[], const char* names[], int32_t nbBindings)
+TRTNOEXCEPT = 0;
+怎么用TensorRT INT8 量化?
+TensorRT-7.2.3.4\include\NvInfer.h
+
+ TensorRT-7.2.3.4\samples\common\BatchStream.h
+ TensorRT-7.2.3.4\samples\common\EntropyCalibrator.h
+ TensorRT-7.2.3.4\samples\sampleINT8\sampleINT8.cpp
+怎么用TensorRT INT8 量化?
+
+进阶:INT8 一定快么?
+ Float 运算时间 Tfloat
+ 低精度运算时间Tint8
+ 输入量化运算时间 Tquant
+ 输出反量化时间 Tdequant
+INT8 性能收益 = Tfloat – Tint8 – Tquant – Tdequant
+经验:
+权值越大,输入越小,加速比越大。
+输入越大,收益越小,甚至负收益。
+
+线性调度算法流程
+进阶:如何使用TensorRT进行大规模上线
+批量调度算法流程
+
+进阶:如何使用TensorRT进行大规模上线
+多Engine定制
+京东小哥哭诉 京东小哥哭诉
+那个月入8万的京东小哥
+京东小哥哭诉
+那个月入8万的京东小哥
+最近京东小哥都在干嘛
+你适合什么样的古典音乐
+
+(1)对于深度神经网络的推理,TRT可以充分发挥GPU计算潜力,以及节省GPU存储单元空间。
+(2)对于初学者,建议先从Sample入手,尝试替换掉已有模型,再深入利用网络定义API尝试搭建
+网络。
+(3)如果需要使用自定义组件,建议至少先了解CUDA基本架构以及常用属性。
+(4)推荐使用FP16/INT8计算模式
+• FP16只需定义很少变量,明显能提高速度,精度影响不大;
+• Int8有更多的潜力,但是可能会导致精度下降。
+(5)如果不是非常了解TRT,也可以尝试使用集成了TRT的框架,但是如果不支持的网络层太多,
+会导致速度下降明显。
+(6)在不同架构的GPU或者不同的软件版本的设备上,引擎不能通用,要重新生成一个。
+总结与建议
+
+感谢聆听
+Thanks for Listening
 
 ## 推荐学习资源
 

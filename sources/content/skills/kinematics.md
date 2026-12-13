@@ -1,7 +1,7 @@
 +++
 description = "机器人运动学：正/逆运动学、坐标变换、URDF 建模、雅可比矩阵、奇异性与数值 IK。"
-version = 3
-updated = "2026-12-13"
+version = 8
+updated = "2026-12-14"
 math = false
 +++
 
@@ -134,6 +134,700 @@ IK 求 `q` 使末端位姿接近目标 `T*`。方法：
 
 5. **Q**：冗余机械臂 IK 怎么选解？
    **A**：在满足末端目标的基础上用零空间优化次要目标，如避碰、避关节限位、最小能量或保持姿态自然。
+
+<!-- course-full-migration:phyai:15-工业机器人控制课程-725d090e -->
+## 深蓝学院 / 自动驾驶之心课程讲义 · 15-工业机器人控制课程 · 第三讲_机械臂运动学 (1)
+
+工业机器人控制
+宾夕法尼亚大学博士
+刘 超 主讲人
+——第二讲: 机械臂运动学(上)
+
+1. 刚体在空间中运动
+任务:抓娃娃
+控制手爪:
+初始状态
+抓娃娃状态
+如何描述手爪的状态?
+
+1. 刚体在空间中运动
+ 手爪是刚体
+ 在正交坐标系里描述刚体的运动
+
+1. 刚体在空间中运动
+• 刚体
+• 理想刚体(rigid body)是一种有限尺寸,可以忽略形变的固体。
+[维基百科]
+
+1. 刚体在空间中的运动 – 参考系
+x
+y
+z a1
+a2
+a3
+b3
+b2
+b1
+参考系:为了确定物体的位置和描述物体运动而被选作参考的物体或物体系。
+任何位置和姿态都是基于某个参考系 v
+每一个参考系都可以找到三个线性不相关的基向量,参考系中的
+任意向量都可以写成这三个基向量的线性组合
+
+1. 刚体在空间中的运动
+x
+y
+z a1
+a2
+a3
+b3
+b2
+b1
+a2
+a1 a3
+刚体变换或者刚体位移
+
+1. 刚体在空间中的运动 – 刚体位移
+g :刚体位移(变换)
+g
+p
+q g(q)
+g(p)
+v
+g∗(v)
+g∗        作用在向量上
+g的充要条件是什么?
+
+1. 刚体在空间中的运动 – 刚体位移
+长度不变
+g
+p
+q g(q)
+g(p)
+v
+g∗(v)
+
+1. 刚体在空间中的运动 – 刚体位移
+g
+p
+q g(q)
+g(p)
+v
+g∗(v) w
+g∗(w)
+r
+g(r)
+向量叉乘不变
+向量点乘?
+
+1. 刚体在空间中的运动 – 刚体位移
+g :刚体位移(变换)
+g
+p
+q g(q)
+g(p)
+v
+g∗(v)
+g∗        作用在向量上
+刚体上的任意两个点之间不能有相对运动?
+
+2. 旋转矩阵
+x
+y
+z
+a1
+a2
+a3
+a1
+a2
+a3
+如何计算这个点的
+新的位置?
+旋转矩阵
+
+2. 旋转矩阵
+旋转矩阵三大用处:
+1. 计算某个点在不同坐标系下的位置
+2. 一个坐标系相对另一个坐标系的姿态
+3. 计算在一个坐标系下旋转一个向量后得到的新向量
+
+2. 旋转矩阵
+a1
+a2
+a3 b3
+b2
+b1
+p
+?
+
+2. 旋转矩阵
+
+2. 旋转矩阵
+a1
+a2
+a3
+b3
+b2
+b1
+θ
+x
+y
+z
+坐标系B相对坐标系A
+绕x轴的旋转θ
+
+2. 旋转矩阵
+x
+y
+z
+z′
+x′
+x
+y
+z
+y′
+x′
+θ
+θ
+
+2. 旋转矩阵
+x
+y
+z
+v
+绕x轴将向量v旋转θ
+v′
+
+2. 旋转矩阵 – 性质
+所有的旋转矩阵组成一个群
+任意两个旋转矩阵的乘积仍然是一个旋转矩阵
+任意一个旋转矩阵的逆仍然是一个旋转矩阵
+
+2. 旋转矩阵 – 连续旋转
+绕动态自身坐标系旋转,右乘
+
+2. 旋转矩阵 – 连续旋转
+绕静态世界坐标系旋转,左乘
+
+3. 刚体位移
+a1
+a2
+a3
+b3
+b2
+b1
+
+3. 刚体位移 – 齐次变换
+
+3. 刚体位移 – 连续齐次变换
+规则同旋转矩阵
+两种解释:
+1. 从左到右,先平动再转动
+2. 从右向左,先转动再平动
+注意:相对不同的坐标系
+
+3. 刚体位移 – 齐次变换的逆
+依旧拆成平动加转动
+
+4. 总结
+Reference Motion Transformation
+
+结语
+感谢各位聆听
+Thanks for Listening
+
+<!-- course-full-migration:phyai:15-工业机器人控制课程-033ee331 -->
+## 深蓝学院 / 自动驾驶之心课程讲义 · 15-工业机器人控制课程 · 第三讲_机械臂运动学和D-H参数_V (1)
+
+工业机器人控制
+宾夕法尼亚大学博士生
+刘 超主讲人
+——第三讲: 机械臂运动学和D-H参数
+
+1. 机械臂运动学模型
+关节
+手腕
+底座
+手爪
+连杆
+
+1. 机械臂运动学模型
+关节
+转动关节 (Revolute) 平动关节 (Prismatic)
+
+1. 机械臂运动学模型
+• 运动链 (Kinematic Chain)
+两个以上的连杆通过关节联接而成的系统称为运动链。
+• 闭式运动链
+• 开式运动链
+
+1. 机械臂运动学模型
+• 构型空间
+• 机器人的构型(configuration)是一个机器人所有点的位置。
+• 机器人的所有可能构型称为机器人的构型空间(configuration space)。
+
+1. 机械臂运动学模型
+• 自由度 (Degree of Freedom)
+机器人的自由度是描述机器人构型的最小实数坐标的个数。
+
+1. 机械臂运动学模型
+• 工作空间 (Workspace)
+机器人的工作空间是指机器人末端执行器运动描述参考点所能
+达到的空间点的集合 。
+
+1. 机械臂运动学模型
+• 关节坐标(Joint Coordinate)与任务坐标(Task Coordinate)
+Task CoordinateJoint Coordinate
+Forward Kinematics (FK)
+Inverse Kinematics (IK)
+运动学正解(FK)
+运动学反解(IK)
+
+1. 机械臂运动学模型
+Articulated (RRR)
+
+1. 机械臂运动学模型
+SCARA (RRP)
+
+2. Devanit-Hartenberg (D-H)
+• Denavit 和Hartenberg在1955年提出一种通用的方法
+• 描述任意运动链 (kinematic chain)
+• 每个连杆上固定一个坐标系
+• 定义四个参数
+[J. Devavit, and R. S. Hartenberg, “A kinmatic notation for lower-pair mechanisms based on matrices,”
+Journal of Applied Mechanics, pp. 215-221, June 1995]
+
+2. Devanit-Hartenberg (D-H)
+• 固定坐标系
+• 第 个关节的关节变量是沿着或围绕着 的方向
+• 与 垂直并且相交
+• 规则:
+平行于 由 指出
+与 相交 垂直于由 和 构成的平面
+与 不共面 与 正交
+
+2. Devanit-Hartenberg (D-H)
+• 四个参数
+
+2. Devanit-Hartenberg (D-H)
+• D-H 变换 (从坐标系 到坐标系 )
+从底座(连杆0)到任意一个固定在连杆上坐标系的变换都可以计算
+
+2. Devanit-Hartenberg (D-H)
+• 例子
+
+3. 机械臂逆运动学
+Task CoordinateJoint Coordinate
+Forward Kinematics (FK)
+Inverse Kinematics (IK)
+姿态
+(Orientation)
+位置
+(Position)
+
+3. 机械臂逆运动学
+太复杂
+未必有解
+未必是唯一解
+
+3. 机械臂逆运动学
+• 6DoF工业机器人一般有手腕
+• 手腕一般包含三个关节,这三个关节
+的轴相交于一点
+• 运动学拆解(Kinematic decoupling)
+• Inverse position
+• Inverse orientation
+(Orientation) (Position)
+
+3. 机械臂逆运动学
+期望的位置 期望的姿态
+Position
+
+3. 机械臂逆运动学
+期望的姿态
+Orientation
+
+3. 机械臂逆运动学
+Inverse Position
+
+3. 机械臂逆运动学
+Inverse Position
+求解关节变量qi,把机械臂投影到由xi−1和 yi−1构成的平面上
+
+3. 机械臂逆运动学
+Inverse Orientation
+绕动态自身坐标系旋转三次
+欧拉角
+
+3. 机械臂逆运动学
+Inverse Orientation
+欧拉角
+
+3. 总结
+Kinematics DH Parameter
+
+结语
+感谢各位聆听
+Thanks for Listening
+
+<!-- course-full-migration:phyai:15-工业机器人控制课程-e5c291ca -->
+## 深蓝学院 / 自动驾驶之心课程讲义 · 15-工业机器人控制课程 · 第四讲_More机械臂运动学 (1)
+
+工业机器人控制
+宾夕法尼亚大学博士生
+刘 超主讲人
+——第四讲:More 刚体运动
+
+1. 刚体运动 – 复习
+长度不变
+g
+p
+q g(q)
+g(p)
+v
+g∗(v)
+
+1. 刚体运动 – 复习
+向量叉乘
+不变
+g
+p
+q g(q)
+g(p)
+v
+g∗(v)w
+g∗(w)
+r
+g(r)
+
+1. 刚体运动 – 复习
+g
+
+1. 刚体运动 – 复习
+所有的旋转矩阵组成一个群
+Special Orthogonal
+
+1. 刚体运动 – 群 (Group)
+G is a set, ∘ is a binary operation
+1. Closure (封闭性): ∀g1, g2 ∈ G, g1 ∘ g2 ∈ G
+2. Identity (单位元): There exists an identity element, e, such that g ∘ e =
+g ∀g ∈ G
+3. Inverse (逆元): For each g ∈ G, these exists a (unique) inverse, g−1 ∈ G,
+such that g ∘ g−1 = g−1 ∘ g = e
+4. Associativity (结合律): ∀g1, g2, g3 ∈ G, (g1∘ g2) ∘ g3 = g1 ∘ (g2∘ g3)
+SO 3 rotation group of R3
+
+恒定单位角速度旋转
+把t看成θ个单位时间
+skew-symmetric
+1. 刚体运动 – Exponential Coordinate for Rotation
+
+skew-symmetric
+Rodrigues’Formula (罗德里格公式)
+1. 刚体运动 – Exponential Coordinate for Rotation
+
+绕单位向量ω旋转θ旋转矩阵
+1. 刚体运动 – Exponential Coordinate for Rotation
+
+Axis/Angle Representation
+1. 刚体运动 – Exponential Coordinate for Rotation
+
+a1
+a2
+a3
+b3
+b2
+b1
+Special Euclidean Group
+1. 刚体运动 – 刚体位移
+“×” product, e.g.
+
+Point Vector
+1. 刚体运动 – 刚体位移
+
+1. 刚体运动 – Exponential Coordinate for Rigid Motion
+
+1. 刚体运动 – Exponential Coordinate for Rigid Motion
+
+twist
+twist coordinate
+1. 刚体运动 – Exponential Coordinate for Rigid Motion
+
+1. 刚体运动 – Exponential Coordinate for Rigid Motion
+Exponential map from se(3) to SE(3)
+
+2. 刚体运动 – 机械臂运动学
+
+2. 刚体运动 – 机械臂运动学
+转动关节 平动关节
+ωi unit vector in the direction of the twist axis
+qi any point on the axis
+vi unit vector pointing in the direction
+of translation
+
+2. 刚体运动 – 机械臂运动学
+Joint space
+
+2. 刚体运动 – 机械臂运动学
+
+3. 总结
+Kinematics
+Motion Transformation
+
+感谢聆听
+Thanks for Listening
+
+<!-- course-full-migration:phyai:15-工业机器人控制课程-95bf260b -->
+## 深蓝学院 / 自动驾驶之心课程讲义 · 15-工业机器人控制课程 · 第五讲 速度运动学(上) (1)
+
+工业机器人控制
+宾夕法尼亚大学博士生
+刘 超主讲人
+——第五讲:速度运动学(上)
+
+1.广义坐标和广义速度 (Generalized Coordinates and Speeds)
+p1
+p2
+p3
+l12
+l13
+l23
+自由度:6
+广义坐标是用来描述系统位形所需要的独
+立参数,或者最少参数。
+3个平动 3个转动
+
+1. 广义坐标和广义速度 (Generalized Coordinates and Speeds)
+广义坐标是用来描述系统位形所需要的独
+立参数,或者最少参数。
+广义坐标的个数是3
+广义坐标的选择是不唯一的
+
+1. 广义坐标和广义速度 (Generalized Coordinates and Speeds)
+广义坐标
+广义速度可以是广义坐标的一阶导数
+或者
+广义坐标的一阶导数的线性变换
+非奇异
+
+1. 广义坐标和广义速度 (Generalized Coordinates and Speeds)
+广义速度
+广义坐标
+
+1. 广义坐标和广义速度 (Generalized Coordinates and Speeds)
+Task CoordinateJoint Coordinate
+Forward Kinematics (FK)
+Inverse Kinematics (IK)
+关节的速度如何影响手爪的速度?
+
+2. 雅各比矩阵 (Jacobian)
+雅各比矩阵 (Jacobian):
+• 规划光滑轨迹
+• 奇异形位
+• 力和力矩转换
+• ......
+关节的速度如何影响手爪的速度?
+Jacobian
+
+2. 雅各比矩阵 (Jacobian)
+关节的变化如何影响末端执行器的速度
+一个机械臂可以有若干个关节,但是末端执行器的速度至多只能是6维的
+雅各比矩阵:
+位置 姿态
+
+2. 雅各比矩阵 (Jacobian) – Position Jacobian
+
+2. 雅各比矩阵 (Jacobian) – Position Jacobian
+正运动学
+
+2. 雅各比矩阵 (Jacobian) – Position Jacobian
+平动关节
+
+2. 雅各比矩阵 (Jacobian) – Position Jacobian
+转动关节
+
+2. 雅各比矩阵 (Jacobian) – Position Jacobian
+平动关节 转动关节
+Position Jacobian
+
+2. 雅各比矩阵 (Jacobian) – Orientation Jacobian
+ωi,j k angular velocity of frame j with respect
+to frame i expressed in frame k
+
+2. 雅各比矩阵 (Jacobian) – Orientation Jacobian
+
+2. 雅各比矩阵 (Jacobian)
+
+3. 奇异形位 (Singularity)
+Singularity Configuration:
+• Certain directions of motion may be unattainable
+• Bounded end-effector velocities may correspond to unbounded joint velocities
+• Bounded end-effector forces and torques may correspond to unbounded joint torques
+• Usually boundary of the workspace
+• No solution or infinite number of solutions to inverse kinematics
+
+3. 奇异形位 (Singularity)
+For a 6 DOF manipulator with a spherical wrist, we can decouple singularity
+
+3. 奇异形位 (Singularity)
+For a 6 DOF manipulator with a spherical wrist, we can decouple singularity
+o3 = o4 = o5 手腕的轴相交于一点
+
+3. 奇异形位 (Singularity)
+For a 6 DOF manipulator with a spherical wrist, we can decouple singularity
+arm wrist
+
+3. 奇异形位 (Singularity) – Wrist Singularity
+任意两根轴平行导致奇异形位
+z3与z5重合
+θ5 = 0, π
+
+3. 奇异形位 (Singularity) – Arm Singularity
+手腕中心是否在singularity状态
+
+4. 总结
+Kinematics
+
+感谢聆听
+Thanks for Listening
+
+<!-- course-full-migration:phyai:15-工业机器人控制课程-53e3dc1b -->
+## 深蓝学院 / 自动驾驶之心课程讲义 · 15-工业机器人控制课程 · 第六讲_速度运动学(下) (1)
+
+工业机器人控制
+宾夕法尼亚大学博士生
+刘 超主讲人
+——第六讲:速度运动学(下)
+
+1. 复习 – 雅各比矩阵
+
+1. 复习 – 奇异形位
+Singularity Configuration:
+• Certain directions of motion may be unattainable
+• Bounded end-effector velocities may correspond to unbounded joint velocities
+• Bounded end-effector forces and torques may correspond to unbounded joint torques
+• Usually boundary of the workspace
+• No solution or infinite number of solutions to inverse kinematics
+
+2. 雅各比矩阵的逆
+
+2. 雅各比矩阵的逆
+ξ 在 J 列空间 (range)
+右逆
+right pseudoinverse
+
+2. 雅各比矩阵的逆
+J ∈ Rm×n, if m < n and rank J = m, then (JJT)−1 exists.
+Bounded end-effector velocities
+may correspond to unbounded
+joint velocities
+
+2. 雅各比矩阵的逆
+无穷组解模长最小
+
+3. 可操作性 (Manipulability)
+椭球
+x
+y
+
+3. 可操作性 (Manipulability) – Manipulability Measure by Yoshikawa
+Singular Value Decomposition
+
+3. 可操作性 (Manipulability) – Manipulability Measure by Yoshikawa
+Singular Value Decomposition (SVD)
+正交矩阵
+• σi singular value
+• σ1 ≥ σ2 ≥ ⋯ ≥ σm
+• σi = λi λi是 JJT 对应的特征值
+
+3. 可操作性 (Manipulability) – Manipulability Measure by Yoshikawa
+m = n
+主轴长度 σi
+主轴方向 ui
+
+3. 可操作性 (Manipulability) – Manipulability Measure by Yoshikawa
+
+3. 可操作性 (Manipulability) – Manipulability Measure by Yoshikawa
+
+4. 虚功原理 – 虚位移 (Virtual Displacement)
+在虚拟的无限短的时间内发生的位移
+
+4. 虚功原理 – 虚功 (Virtual Work)
+实功
+虚位移
+实位移
+虚功
+
+4. 虚功原理 – 达朗贝尔原理
+Static equilibrium
+
+4. 虚功原理 – 达朗贝尔原理
+F
+τ1
+τ2
+
+4. 虚功原理
+Bounded end-effector forces and torques may
+correspond to unbounded joint torques
+
+4. 虚功原理 – 达朗贝尔原理
+F
+τ1
+τ2
+
+4. 虚功原理 – 可操作性
+Velocity Ellipsoid
+Force Ellipsoid
+
+4. 虚功原理 – 可操作性
+Force Ellipsoid
+Velocity Ellipsoid
+• (JJT)−1和(JJT)有相同的特征向量
+• 特征值是倒数关系 λi f = 1/λi v
+• Velocity ellipsoid 的最短主轴是 force
+ellipsoid 的最长主轴
+• Velocity ellipsoid 的最长主轴是 force
+ellipsoid 的最短主轴
+
+4. 虚功原理 – 可操作性
+Force/Velocity Duality
+• 沿速度最小的方向上可以施加最大的力
+• 沿可以施加力最小的方向上可以达到最
+大的速度
+Force Ellipsoid
+Velocity Ellipsoid
+
+5. 一阶运动学轨迹规划
+微分方程
+对于给定的末端执行器的位置轨迹,不通过
+运动学逆解来计算关节变量的轨迹,而是通
+过求解一阶运动学方程来计算每时刻对应的
+关节变量从而计算出关节变量的轨迹。
+
+5. 一阶运动学轨迹规划
+
+5. 一阶运动学轨迹规划
+• 已知 y(x, t) 和 x(0)
+• 求 x t 使得 y 沿着轨迹 y(x, t)
+• y = f x → x = f−1(y) → x(t)
+• ሶy = g ሶx → ሶx = g−1( ሶy) → x(t)
+
+5. 一阶运动学轨迹规划
+• 运动学逆解很复杂
+• 保证关节连续变化
+• 数值解方法很方便
+• Matlab ode45
+• Python SciPy
+• C++ ODEINT
+• 奇异形位
+
+6. 总结
+Jacobian
+Manipulability
+Virtual Work
+Trajectory
+
+感谢聆听
+Thanks for Listening
 
 ## 推荐学习资源
 

@@ -1,7 +1,7 @@
 +++
 description = "Euler-Lagrange 推导、M/C/g 标准动力学、牛顿-欧拉递推与接触互补问题。"
-version = 6
-updated = "2026-12-13"
+version = 8
+updated = "2026-12-14"
 math = true
 +++
 
@@ -459,4 +459,130 @@ Domain randomization 的作用是覆盖现实中合理的参数变化，而不�
 9. [SuperMimic](https://arxiv.org/abs/2610.28480)：学习动力学代理模型的研究案例。
 
 ---
+
+<!-- course-full-migration:phyai:15-工业机器人控制课程-ed697235 -->
+## 深蓝学院 / 自动驾驶之心课程讲义 · 15-工业机器人控制课程 · 工业机器人-第八章_动力学基础（上） (1)
+
+工业机器人控制
+宾夕法尼亚大学博士生
+刘 超 主讲人
+——第八讲:动力学(上)
+
+1. 复习 – 牛顿第二定律
+牛顿第二定律:
+动能
+势能
+
+1. 复习 – 虚位移 (Virtual Displacement)
+在虚拟的无限短的时间内发生的位移
+
+1. 复习 – 虚功 (Virtual Work)
+实功
+虚位移
+实位移
+虚功
+
+1. 复习 – 虚功原理
+Static equilibrium
+Applied force Constraint force
+
+2. 虚功原理 – Applied Force and Constraint Force
+Constraint forces不做虚功
+
+2. 虚功原理 – Applied Force and Constraint Force
+约束力(Constraint Force):不做虚功的力
+施加力(Applied Force):做虚功的力
+约束力不是内力
+
+2. 虚功原理 – Applied Force and Constraint Force
+zero
+牛顿第二定律
+...
+静止状态下
+
+2. 虚功原理 – Applied Force and Constraint Force
+Σ Σ Σ
+Σ Σ
+...
+静止状态下
+
+2. 虚功原理 – 广义力 (Generalized Forces)
+...
+静止状态下
+
+2. 虚功原理 – 广义力 (Generalized Forces)
+自由度
+...
+静止状态下
+
+2. 虚功原理 – 偏速度 (Partial Velocity)
+Partial velocity of particle Pi
+Associate with qj
+
+2. 虚功原理 – 偏速度 (Partial Velocity)
+
+2. 虚功原理
+=0
+
+2. 虚功原理 – 广义力 (Generalized Forces)
+...
+
+2. 虚功原理
+F
+τ1
+τ2
+
+2. 虚功原理
+F
+τ1
+τ2
+
+2. 虚功原理
+F
+τ1
+τ2
+0
+
+3. 达朗贝尔原理
+系统在运动 惯性力
+作用在particle i
+Equations of Motion
+
+3. 达朗贝尔原理 – 广义惯性力
+
+3. 达朗贝尔原理
+
+4. 拉格朗日运动学方程
+包含加速度
+
+4. 拉格朗日运动学方程
+动能
+
+4. 拉格朗日运动学方程
+
+4. 拉格朗日运动学方程
+
+4. 拉格朗日运动学方程
+拉格朗日运动学方程
+
+4. 拉格朗日运动学方程
+conservative nonconservative
+
+4. 拉格朗日运动学方程
+
+4. 拉格朗日运动学方程
+拉格朗日运动学方程
+
+4. 拉格朗日运动学方程
+
+4. 拉格朗日运动学方程
+
+4. 拉格朗日运动学方程
+
+5. 总结
+Virtual Work
+D’Alembert Lagrange
+
+感谢聆听
+Thanks for Listening
 

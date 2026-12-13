@@ -1,6 +1,6 @@
 +++
 description = "机器人控制：计算力矩法、阻抗/导纳控制、LQR、自适应控制与 Lyapunov 稳定性。"
-version = 9
+version = 11
 updated = "2026-12-14"
 math = true
 +++
@@ -869,4 +869,186 @@ analysis[D]. Carnegie Mellon University, 2017.
 自动驾驶之心
 
 Thanks
+
+<!-- course-full-migration:phyai:15-工业机器人控制课程-276473d8 -->
+## 深蓝学院 / 自动驾驶之心课程讲义 · 15-工业机器人控制课程 · 第十二讲_非线性系统控制-6.7 (1)
+
+工业机器人控制
+宾夕法尼亚大学博士生
+刘 超主讲人
+——第十二讲:非线性系统控制
+
+1. 回顾
+线性系统控制
+• 几种稳定
+• 基于模型的控制
+• 非线性→线性
+• 动力学模型 mm ̈xx tt + bb ̇xx tt + kkxx(tt) = uu
+• 轨迹跟踪 xxdes(tt)
+• uu = mm ̈xxdes tt + KKppee tt + KKdd ̇ee tt + bb ̇xx tt + kkxx(tt)
+• ̈ee + KKdd ̇ee + KKppee = 0
+
+2. 机械臂位置控制
+• 动力学模型 MM qq ̈qq + CC qq, ̇qq ̇qq + NN qq = ττ
+• 控制
+• 系统输入 ττ
+• 轨迹跟踪 qqdes(tt)
+• 误差 ee tt = qqdes tt − qq(tt)
+• ττ = MM(qq) ̈qqdes tt + KKppee tt + KKdd ̇ee tt + CC(qq, ̇qq) ̇qq tt + NN qq MM qq 正定
+• ττ = MM(qq) ̈qqdes tt + KKppee tt + KKdd ̇ee tt + KKii ∫0
+tt
+ee ττ ddττ + CC(qq, ̇qq) ̇qq tt + NN qq
+• 使qqdes tt = qqdes,那么 ̈qqdes tt = ̇qqdes tt = 0
+ττ = KKppee tt + KKdd (− ̇qq) + NN qq 定点位置伺服控制
+Computed Torque Control
+NN(qq, ̇qq) 考虑关节处所受外力
+
+直流有刷电机
+2. 机械臂位置控制
++
+−
+VV+
+VV−
+VVcommand
+
+线性时不变自治系统 (LTI Autonomous System)
+• ̇xx = AAxx, xx ∈ Rnn AA ∈ Rnn×nn
+• 局部稳定也是全局稳定
+• 渐进稳定 ⟺ AA特征值的实部均为负数
+非线性系统
+• ̇xx = ff(xx), xx ∈ Rnn ff: Rnn → Rnn
+• 对平衡点 xx∗ = 0 进行线性化
+• ̇xx = �∂∂∂∂ ∂∂∂∂ ∂∂=0 xx = AAxx
+• AA特征值都在左半复平面, xx∗ = 0是局部渐进稳定
+• AA某个特征值在右半复平面, xx∗ = 0不稳定
+3. 李雅普诺夫稳定性原理
+
+• Locally positive definite functions (lpdf)
+• VV: Rnn → R
+• If for some εε > 0 and some continuous, strictly increasing function αα: R+ → R,
+VV 0, tt = 0 and VV(xx, tt) ≥ αα( xx ) ∀xx ∈ BBεε ∀tt ≥ 0
+• BBεε = xx ∈ Rnn| xx < εε a ball of size εε around the origin
+• VV 连续可微
+1. VV 0 = 0
+2. VV xx > 0 ∀xx ∈ BBεε and xx ≠ 0 e.g. VV xx = 1 − cos(xx)
+• If VV xx ≥ 0, positive semi-definite function (psdf)
+• Positive definite functions (pdf)
+• VV: Rnn × R+ → R is a lpdf
+• αα(pp) → ∞ aaaa pp → ∞
+• e.g. VV xx = 1 2 xx2
+• (Locally) Negative (semi-)definite functions ( (l)n(s)df )
+3. 李雅普诺夫稳定性原理
+
+李雅普诺夫定理
+• ̇xx = ff(xx) xx ∈ Rnn ff: Rnn → Rnn ff 0 = 0 平衡点
+• DD ⊂ Rnn domain containing the equilibrium point
+• pdf VV: DD → R such that ̇VV is nsdf in DD
+then equilibrium point is stable (Lyapunov) 李雅普诺夫稳定
+• ̇VV is ndf ( ̇−VV is pdf)
+then equilibrium point is asymptotically stable in DD 局部渐进稳定
+3. 李雅普诺夫稳定性原理
+DD = Rnn
+Globally asymptotically stable 全局渐进稳定
+构造Lyapunov is hard! Very hard!
+
+李雅普诺夫定理
+3. 李雅普诺夫稳定性原理
+xx = 0 全局渐进稳定 xx = 0 渐进稳定
+
+3. 李雅普诺夫稳定性原理
+拉萨尔不变性原理 (LaSalle’s Invariance Principle)
+• ̇xx = ff(xx) xx ∈ Rnn ff: Rnn → Rnn ff 0 = 0
+• VV: DD ⊂ Rnn → R
+• VV 0 = 0
+• VV > 0 ∀xx ∈ DD\ 0
+• ̇VV ≤ 0 ∀xx ∈ DD
+• SS ⊆ DD ∀xx ∈ EE, ̇VV = 0
+then Every solution in DD will converge to SS --- the largest invariant set
+• If SS = 0 , 那么 xx∗ = 0 渐进稳定
+pdf 正定函数
+
+3. 李雅普诺夫稳定性原理
+AA
+线性系统
+渐进稳定,也是指数稳定
+
+3. 李雅普诺夫稳定性原理
+不是lndf
+Large invariant set SS 只包括了平衡点 xx = 0 渐进稳定
+
+3. 李雅普诺夫稳定性原理
+Computed torque
+• ττ = MM(qq) ̈qqdes tt + KKppee tt + KKdd ̇ee tt + CC(qq, ̇qq) ̇qq tt + NN qq
+• Convert a nonlinear system into a linear system ̈ee + KKdd ̇ee + KKppee = 0
+PD control
+• Design a linear controller based on the system linearization
+• Locally stable
+• Could be proved to be global stability by constructing a Lyapunov function
+• ττ = KKppee tt + KKdd ̇ee tt
+
+3. 李雅普诺夫稳定性原理
+PD control
+• Design a linear controller based on the system linearization
+• Locally stable
+• Could be proved to be global stability by constructing a Lyapunov function
+• ττ = KKppee tt + KKdd ̇ee tt
+• If ̇qqdes ≡ 0, MM qq ̈qq + CC qq, ̇qq ̇qq + KKdd ̇qq + KKpp qq − qqdes = 0
+Skew symmetric
+0Lyapunov + LaSalle’s
+nsdf
+pdf
+qq = 0 稳定 渐进稳定关心原点处
+
+3. 李雅普诺夫稳定性原理
+PD control
+• Design a linear controller based on the system linearization
+• Locally stable
+• Could be proved to be global stability by constructing a Lyapunov function
+• ττ = KKppee tt + KKdd ̇ee tt
+• If ̇qqdes ≡ 0, MM qq ̈qq + CC qq, ̇qq ̇qq + KKdd ̇qq + KKpp qq − qqdes = 0
+then qq = qqdes 全局渐进稳定
+• Trajectory tracking – augmented PD control law
+ττ = MM qq ̈qqdes + CC qq, ̇qq ̇qqdes + NN qq, ̇qq + KKppee tt + KKdd ̇ee tt
+在某个状态附近线性化,但是轨迹未必在这个点附近,因此KKpp和KKdd未必始终合适
+
+4. 工作空间控制
+Trajectory tracking control
+• Computed torque
+ττ = MM(qq) ̈qqdes tt + KKppee tt + KKdd ̇ee tt + CC(qq, ̇qq) ̇qq tt + NN qq
+• Augmented PD control law
+ττ = MM qq ̈qqdes + CC qq, ̇qq ̇qqdes + NN qq, ̇qq + KKppee tt + KKdd ̇ee tt
+• Track 关节变量
+• 比如控制机械臂的每个关节变量
+• 直接以工作空间的视角来控制
+• 比如直接控制手爪在空间中的位置
+
+4. 工作空间控制
+动力学方程
+• MM qq ̈qq + CC qq, ̇qq ̇qq + NN qq, ̇qq = ττ
+• ̇xx = JJ(qq) ̇qq 雅各比矩阵
+• ̇qq = JJ−1 ̇xx ̈qq = JJ−1 ̈xx + dd ddtt (JJ−1) ̇xx
+• MM qq JJ−1 ̈xx + MM qq dd ddtt JJ−1 + CC(qq, ̇qq)JJ−1 ̇xx + NN qq, ̇qq = ττ
+• (JJT)−1MM qq JJ−1 ̈xx + (JJT)−1 MM qq dd ddtt JJ−1 + CC(qq, ̇qq)JJ−1 ̇xx + (JJT)−1NN qq, ̇qq = (JJT)−1ττ
+�MM ̃CC �NN FF
+�MM qq ̈xx + ̃CC qq, ̇qq ̇xx + �NN qq, ̇qq = FF
+
+4. 工作空间控制
+�MM qq ̈xx + ̃CC qq, ̇qq ̇xx + �NN qq, ̇qq = FF
+• �MM(qq) symmetric and positive definite
+• ̇�MM − 2 ̃CC ∈ Rnn×nn is a skew-symmetric matrix
+Computed torque
+Augmented PD control
+
+4. 工作空间控制
+�MM qq ̈xx + ̃CC qq, ̇qq ̇xx + �NN qq, ̇qq = FF
+• �MM(qq) symmetric and positive definite
+• ̇�MM − 2 ̃CC ∈ Rnn×nn is a skew-symmetric matrix
+Computed torque
+Augmented PD control
+
+6. 总结
+Lyapunov Control
+
+感谢聆听
+Thanks for Listening
 
