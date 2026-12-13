@@ -25,7 +25,7 @@
 | 说明 | 一句话：这是什么 + 为什么值得长期跟踪 |
 | 关联技能点 | 技能点 id（分号分隔）；留 — = 暂无贴切技能（sync 提示补充） |
 
-当前共 **44** 条（15 条种子开源项目/文档/学术源 + 26 条研究系列专栏 +
+当前共 **43** 条（15 条种子开源项目/文档/学术源 + 26 条研究系列专栏 +
 2 条课程平台；博客 / 公号 / 视频 / 社区 类**待用户投喂实际参考清单**后扩充）。
 
 ## 资源清单
@@ -102,7 +102,6 @@
 | mit-sdcs | MIT 6.S094 | 课程 | https://selfdrivingcars.mit.edu | Lex Fridman 深度学习与自动驾驶公开课 | ad-overview |
 
 | feai-course | 具身智能基础（Foundation of Embodied AI） | 课程 | https://github.com/zengxiong111/Foundation_of_Embodied_AI | 南科大 zengxiong 具身智能系统课程：24主题/理论-工程-Agent三部分，本站技能库按教材视图的骨架来源 | vla;rl-ppo;sac;model-rl;agent-framework |
-| wu-ml-course | 吴恩达机器学习（Coursera ML Andrew Ng Notes） | 课程 | https://github.com/fengdu78/Coursera-ML-AndrewNg-Notes | 斯坦福吴恩达机器学习公开课中文笔记：10周19讲+CS229数学复习+8个编程作业；本站按原文小节1:1建技能点，含markdown/ppt/srt/docx/pdf多格式讲义 | wu-1-05;wu-1-08;wu-3-05;wu-9-02;wu-ex1 |
 | hf-trl | TRL | 开源项目 | https://github.com/huggingface/trl | HF 强化学习库：SFT/GRPO/DPO 等后训练算法官方实现 | sft;grpo;rlhf-robot |
 | hf-peft | PEFT | 开源项目 | https://github.com/huggingface/peft | HF 参数高效微调库：LoRA/QLoRA 等官方实现 | lora;sft |
 | hf-smolagents | smolagents | 开源项目 | https://github.com/huggingface/smolagents | HF 轻量 Agent 框架：代码智能体官方实现 | agent-framework;harness |
