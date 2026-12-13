@@ -4,10 +4,10 @@ title = "具身评测基准"
 skill_id = "bench-embodied"
 level = "进阶"
 status = "planned"
-date = "2026-12-12"
-updated = "2026-12-12"
-version = 1
-description = "LIBERO/CALVIN/RoboCasa 与真机长程任务"
+date = "2026-12-13"
+updated = "2026-12-13"
+version = 2
+description = "具身评测基准：LIBERO/CALVIN/RoboCasa 与真机长程任务、仿真与真机评测的差异与指标，含对比表与面试追问链。"
 math = false
 +++
 
@@ -17,23 +17,78 @@ math = false
 
 ## 技能概述
 
-LIBERO/CALVIN/RoboCasa 与真机长程任务
+具身智能的进展需要**标准化、可复现的评测基准**来横向比较方法。仿真基准（LIBERO、CALVIN、RoboCasa 等）提供大规模、可控、低成本的机械臂操作任务，真机评测则验证 sim2real 与真实长程可靠性。核心问题是：不同基准的任务长度、语言条件、泛化要求差异大，**单一分数不能代表综合能力**；而且仿真高分未必迁移真机。理解各基准特性与评测协议，是设计实验与解读论文结果的基础（见 `eval-protocol`、`simd`）。
 
-## 关键要点（联网核实）
+主线：**仿真基准（LIBERO/CALVIN/RoboCasa）→ 任务与指标 → 真机长程评测 → sim2real gap**。
 
-具身操作主流评测基准：LIBERO（ lifelong 多任务操作套件，含空间/物体/目标/4 类）、CALVIN（长程语言条件操作，4 个任务串联）、RoboCasa（基于 ManiSkill3 的大规模家庭场景操作基准）；真机侧强调长程任务成功率与跨本体泛化。
+```mermaid
+flowchart TD
+    A[具身模型/策略] --> B[仿真基准]
+    B --> B1[LIBERO 多任务操作]
+    B --> B2[CALVIN 长程语言条件]
+    B --> B3[RoboCasa 家庭场景]
+    A --> C[真机评测<br/>长程成功率/泛化]
+    B --> D[成功率/序列完成率]
+    C --> D
+    D --> E[sim2real gap 分析]
+```
 
-## 知识点拆解
+## 主流基准对比
 
-- **LIBERO/CALVIN/RoboCasa 与真机长程任务**
+| 基准 | 场景 | 特点 | 指标 |
+| --- | --- | --- | --- |
+| LIBERO | 桌面多任务 | 分空间/物体/目标/4 类套件，测 lifelong 多任务与泛化 | 任务成功率 |
+| CALVIN | 桌面长程 | 语言条件，4 个任务串联连续执行 | 序列完成率（连续完成数） |
+| RoboCasa | 家庭场景（基于 ManiSkill3/OmniGibson） | 大规模、多样化家庭操作任务 | 成功率 |
+| BEHAVIOR / Ravens | 家庭/桌面 | 长程活动、铰接物体 | 子目标完成率 |
+| Open X-Embodiment | 跨本体数据 | 多机器人数据集与评测 | 跨本体泛化 |
 
-## 资料说明
+**LIBERO** 强调多任务与知识迁移（含四个逐步加难的 suite）；**CALVIN** 强调长程语言条件序列（连续完成多个子任务，指标是平均连续完成步数）；**RoboCasa** 提供大规模家庭场景与日常任务，测泛化。
 
-## 自测
+## 评测指标
 
-- 能否说清「LIBERO/CALVIN/RoboCasa 与真机长程任务」的原理与适用场景？
+- **任务成功率**：完成单个任务的比例（最常见）；
+- **序列完成率 / 长度**：连续完成多个子任务的数量（CALVIN 的核心指标，更能反映长程可靠性）；
+- **泛化维度**：见过的物体/新物体、新场景、新指令、跨本体（不同机器人）；
+- **效率**：完成任务的时间/步数、是否依赖大量重试；
+- **真机**：长程任务成功率、跨本体泛化、鲁棒性（光照/摆放变化）。
+
+## 仿真 vs 真机
+
+| 维度 | 仿真 | 真机 |
+| --- | --- | --- |
+| 规模/成本 | 大规模、便宜、可并行 | 昂贵、慢 |
+| 可控性 | 高（可复现、可随机化） | 低（环境多变） |
+| 保真度 | 有 gap（接触/摩擦/视觉） | 真实 |
+| 适用 | 快速迭代、预训练、域随机化 | 最终验证 sim2real |
+
+**sim2real gap**：仿真中接触动力学、摩擦、传感器噪声、光照纹理与真实有差异，仿真高分不保证真机可用。用域随机化（见 `domain-rand`）、高保真仿真（`simd`）、真机数据微调缓解。
+
+## 评测陷阱
+
+- **过拟合基准**：针对特定基准调参，泛化到新任务差；
+- **协议不统一**：不同的初始分布、语言模板、成功判定导致分数不可比（见 `eval-protocol`）；
+- **长程 vs 单步**：单步成功率高不代表长程序列可靠（误差累积，见 `agent-eval` 的过程指标）；
+- **成功率之外的质量**：是否柔顺、是否安全、是否依赖不现实的复位。
+
+## 面试追问链
+
+1. **Q**：为什么具身评测既需要仿真又需要真机？
+   **A**：仿真大规模、可控、便宜，适合快速迭代与预训练；真机验证 sim2real 与真实长程可靠性。二者互补——仿真提供规模，真机提供可信度。
+2. **Q**：CALVIN 的"序列完成率"为什么比单任务成功率更能反映能力？
+   **A**：单任务成功率高不代表能连续完成多个任务（误差会累积）。序列完成率要求连续执行多个语言条件子任务，更贴近真实长程操作可靠性。
+3. **Q**：什么是 sim2real gap，如何缓解？
+   **A**：仿真与真实在接触动力学、摩擦、视觉纹理、传感噪声上的差异导致仿真策略迁移下降。缓解：域随机化、高保真仿真、真机数据微调、在线适配。
+4. **Q**：解读具身论文分数时要注意什么？
+   **A**：看评测协议是否一致（初始分布、语言模板、成功判定）、泛化维度（新物体/场景/本体）、是单步还是长程、是否只过拟合基准；单一分数不能代表综合能力。
 
 ## 推荐学习资源
 
-- [Hugging Face Evaluate 文档](https://huggingface.co/docs/evaluate/)
-- [Open LLM Leaderboard](https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard)
+- [LIBERO 基准](https://libero-project.github.io/)
+- [CALVIN 基准](https://github.com/mees/calvin)
+- [RoboCasa 项目](https://robocasa.ai/)
+- [Open X-Embodiment (arXiv:2310.08864)](https://arxiv.org/abs/2310.08864)
+
+## 关联技能点
+
+`simd`（仿真）、`domain-rand`（域随机化）、`eval-protocol`（评测协议）、`agent-eval`（Agent 评测）、`il`（模仿学习）、`diffusion-policy`（扩散策略）、`artic-obj`（铰接物体操作）、`closed-loop-eval`（闭环评估）。
