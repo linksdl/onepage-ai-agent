@@ -50,13 +50,17 @@ clf = pipeline("sentiment-analysis", model="distilbert-base-uncased-finetuned-ss
 print(clf("This is great!"))   # [{'label': 'POSITIVE', 'score': ...}]
 ```
 
+`pipeline` 可按任务直接切能力：情感/文本分类、`fill-mask`（BERT 完形填空，"The capital of China is [MASK]" → 取 `[MASK]` 位置的 top-k 分布）、`text-generation`、`question-answering`、`summarization` 等——指定 `task` 时会自动分配该任务的默认模型。这是快速验证预训练模型能力的最短路径。
+
 ## datasets
 
 `datasets` 基于 Arrow，支持内存映射、惰性加载、流式大数据（`streaming=True`），`load_dataset` 一行从 Hub 或本地文件加载，`map`/`filter`/`shuffle` 做清洗，自动缓存处理结果。`tokenizer` 批处理要设 `truncation`/`padding`/`max_length`。
 
 ## 训练：Trainer 与 accelerate
 
-`Trainer` 封装训练循环（配合 `TrainingArguments` 设 lr/epoch/batch/日志/保存），快速上手。`accelerate` 是更底层的抽象：写一份单卡代码，`accelerator.prepare(model, loader, optimizer)` 后自动适配多卡/多机/混合精度/DeepSeed，不用改分布式细节（见 `dist-train`）。`Trainer` 内部就是用 accelerate。
+`Trainer` 封装训练循环（配合 `TrainingArguments` 设 lr/epoch/batch/日志/保存、`evaluation_strategy='epoch'` 每轮评测），快速上手；`TrainingArguments` + `Trainer` 把数据整理、评测、保存都包好。若要细控，可绕过 `Trainer` 自写循环：用 `DataLoader` + `DataCollator` 把样本整理成 `input_ids/token_type_ids/attention_mask/labels` 张量，再手动 `optimizer.step()` + `scheduler.step()`。
+
+微调不同目标要选对模型头：`AutoModelForSequenceClassification(num_labels=3)` 做分类，`AutoModelForCausalLM` 做 GPT-2 式因果语言模型训练（注意任务目标是 CLM 而非 MLM，可在测试集算困惑度评估）。`accelerate` 是更底层的抽象：写一份单卡代码，`accelerator.prepare(model, loader, optimizer)` 后自动适配多卡/多机/混合精度/DeepSpeed，不用改分布式细节（见 `dist-train`）。`Trainer` 内部就是用 accelerate。
 
 ## peft 与 trl
 
