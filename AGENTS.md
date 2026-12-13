@@ -168,8 +168,15 @@ v{version} + updated + 修订规则一句（partials/doc_meta.html）。
 
 ## 网络与工具约束（重要）
 
-- 开发机在内网：**无法访问 github.com / gitee / gh 代理，无法 push**
-- 只能本地构建、本地预览验证；推送到 GitHub 由用户在外网完成
+- **推送（2026-12-13 实测更新）**：`git@github.com` SSH 已验证可达
+  （`git ls-remote origin` 成功）。推送命令
+  `GIT_SSH_COMMAND='ssh -o BatchMode=yes -o ConnectTimeout=20' git push origin main`。
+  旧记录「内网无法 push」已过时。
+- **推送节奏（用户 2026-12-13 定）**：每累计约 10 篇技能正文统一
+  commit+push 一次，不要一次性批量提太多；未到一批先攒着。批次内只 add
+  实际改动的 sources/content/skills/<id>.md + site/content/skills/<id>/index.md
+  + 对应 sources/history/ 快照；.workbuddy/ 绝不 add。
+  坑：zsh 下 `for id in $str` 不按空格拆分，须用数组 `ids=(a b c)` 遍历。
 - Hugo 二进制：`~/.go/bin/hugo`（软链 `~/.local/bin/hugo`，已在 PATH）
 - 若 hugo 丢失，重装方式：`mirrors.aliyun.com/golang` 下载 Go →
   `GOPROXY=https://goproxy.cn,direct go install github.com/gohugoio/hugo@latest`
