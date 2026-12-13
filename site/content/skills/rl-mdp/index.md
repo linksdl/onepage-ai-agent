@@ -6,8 +6,8 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 20:51"
-version = 5
+updated_at = "2026-12-13 20:54"
+version = 8
 description = "多臂老虎机（ε-greedy/UCB/汤普森采样/累积懊悔）、马尔可夫决策过程、Bellman 方程、值函数与动作值函数、策略迭代与值迭代。以动手学强化学习多臂老虎机与 MDP 章节为主体。"
 math = true
 +++
@@ -358,6 +358,213 @@ plot_results([thompson_sampling_solver], ["ThompsonSampling"])
 
 <!-- course-full-migration:hrl:lesson2:end -->
 
+<!-- course-full-migration:hrl-code:lesson2:start -->
+
+## 动手学强化学习 · 第2章 多臂老虎机问题 · 代码
+
+```python
+# 导入需要使用的库,其中numpy是支持数组和矩阵运算的科学计算库,而matplotlib是绘图库
+import numpy as np
+import matplotlib.pyplot as plt
+
+class BernoulliBandit:
+    """ 伯努利多臂老虎机,输入K表示拉杆个数 """
+    def __init__(self, K):
+        self.probs = np.random.uniform(size=K)  # 随机生成K个0～1的数,作为拉动每根拉杆的获奖
+        # 概率
+        self.best_idx = np.argmax(self.probs)  # 获奖概率最大的拉杆
+        self.best_prob = self.probs[self.best_idx]  # 最大的获奖概率
+        self.K = K
+
+    def step(self, k):
+        # 当玩家选择了k号拉杆后,根据拉动该老虎机的k号拉杆获得奖励的概率返回1（获奖）或0（未
+        # 获奖）
+        if np.random.rand() < self.probs[k]:
+            return 1
+        else:
+            return 0
+
+np.random.seed(1)  # 设定随机种子,使实验具有可重复性
+K = 10
+bandit_10_arm = BernoulliBandit(K)
+print("随机生成了一个%d臂伯努利老虎机" % K)
+print("获奖概率最大的拉杆为%d号,其获奖概率为%.4f" %
+      (bandit_10_arm.best_idx, bandit_10_arm.best_prob))
+
+# 随机生成了一个10臂伯努利老虎机
+# 获奖概率最大的拉杆为1号,其获奖概率为0.7203
+```
+
+```python
+class Solver:
+    """ 多臂老虎机算法基本框架 """
+    def __init__(self, bandit):
+        self.bandit = bandit
+        self.counts = np.zeros(self.bandit.K)  # 每根拉杆的尝试次数
+        self.regret = 0.  # 当前步的累积懊悔
+        self.actions = []  # 维护一个列表,记录每一步的动作
+        self.regrets = []  # 维护一个列表,记录每一步的累积懊悔
+
+    def update_regret(self, k):
+        # 计算累积懊悔并保存,k为本次动作选择的拉杆的编号
+        self.regret += self.bandit.best_prob - self.bandit.probs[k]
+        self.regrets.append(self.regret)
+
+    def run_one_step(self):
+        # 返回当前动作选择哪一根拉杆,由每个具体的策略实现
+        raise NotImplementedError
+
+    def run(self, num_steps):
+        # 运行一定次数,num_steps为总运行次数
+        for _ in range(num_steps):
+            k = self.run_one_step()
+            self.counts[k] += 1
+            self.actions.append(k)
+            self.update_regret(k)
+```
+
+```python
+class EpsilonGreedy(Solver):
+    """ epsilon贪婪算法,继承Solver类 """
+    def __init__(self, bandit, epsilon=0.01, init_prob=1.0):
+        super(EpsilonGreedy, self).__init__(bandit)
+        self.epsilon = epsilon
+        #初始化拉动所有拉杆的期望奖励估值
+        self.estimates = np.array([init_prob] * self.bandit.K)
+
+    def run_one_step(self):
+        if np.random.random() < self.epsilon:
+            k = np.random.randint(0, self.bandit.K)  # 随机选择一根拉杆
+        else:
+            k = np.argmax(self.estimates)  # 选择期望奖励估值最大的拉杆
+        r = self.bandit.step(k)  # 得到本次动作的奖励
+        self.estimates[k] += 1. / (self.counts[k] + 1) * (r -
+                                                          self.estimates[k])
+        return k
+```
+
+```python
+def plot_results(solvers, solver_names):
+    """生成累积懊悔随时间变化的图像。输入solvers是一个列表,列表中的每个元素是一种特定的策略。
+    而solver_names也是一个列表,存储每个策略的名称"""
+    for idx, solver in enumerate(solvers):
+        time_list = range(len(solver.regrets))
+        plt.plot(time_list, solver.regrets, label=solver_names[idx])
+    plt.xlabel('Time steps')
+    plt.ylabel('Cumulative regrets')
+    plt.title('%d-armed bandit' % solvers[0].bandit.K)
+    plt.legend()
+    plt.show()
+
+np.random.seed(1)
+epsilon_greedy_solver = EpsilonGreedy(bandit_10_arm, epsilon=0.01)
+epsilon_greedy_solver.run(5000)
+print('epsilon-贪婪算法的累积懊悔为：', epsilon_greedy_solver.regret)
+plot_results([epsilon_greedy_solver], ["EpsilonGreedy"])
+
+# epsilon-贪婪算法的累积懊悔为：25.526630933945313
+```
+
+```python
+np.random.seed(0)
+epsilons = [1e-4, 0.01, 0.1, 0.25, 0.5]
+epsilon_greedy_solver_list = [
+    EpsilonGreedy(bandit_10_arm, epsilon=e) for e in epsilons
+]
+epsilon_greedy_solver_names = ["epsilon={}".format(e) for e in epsilons]
+for solver in epsilon_greedy_solver_list:
+    solver.run(5000)
+
+plot_results(epsilon_greedy_solver_list, epsilon_greedy_solver_names)
+```
+
+```python
+class DecayingEpsilonGreedy(Solver):
+    """ epsilon值随时间衰减的epsilon-贪婪算法,继承Solver类 """
+    def __init__(self, bandit, init_prob=1.0):
+        super(DecayingEpsilonGreedy, self).__init__(bandit)
+        self.estimates = np.array([init_prob] * self.bandit.K)
+        self.total_count = 0
+
+    def run_one_step(self):
+        self.total_count += 1
+        if np.random.random() < 1 / self.total_count:  # epsilon值随时间衰减
+            k = np.random.randint(0, self.bandit.K)
+        else:
+            k = np.argmax(self.estimates)
+
+        r = self.bandit.step(k)
+        self.estimates[k] += 1. / (self.counts[k] + 1) * (r -
+                                                          self.estimates[k])
+
+        return k
+
+np.random.seed(1)
+decaying_epsilon_greedy_solver = DecayingEpsilonGreedy(bandit_10_arm)
+decaying_epsilon_greedy_solver.run(5000)
+print('epsilon值衰减的贪婪算法的累积懊悔为：', decaying_epsilon_greedy_solver.regret)
+plot_results([decaying_epsilon_greedy_solver], ["DecayingEpsilonGreedy"])
+
+# epsilon值衰减的贪婪算法的累积懊悔为：10.114334931260183
+```
+
+```python
+class UCB(Solver):
+    """ UCB算法,继承Solver类 """
+    def __init__(self, bandit, coef, init_prob=1.0):
+        super(UCB, self).__init__(bandit)
+        self.total_count = 0
+        self.estimates = np.array([init_prob] * self.bandit.K)
+        self.coef = coef
+
+    def run_one_step(self):
+        self.total_count += 1
+        ucb = self.estimates + self.coef * np.sqrt(
+            np.log(self.total_count) / (2 * (self.counts + 1)))  # 计算上置信界
+        k = np.argmax(ucb)  # 选出上置信界最大的拉杆
+        r = self.bandit.step(k)
+        self.estimates[k] += 1. / (self.counts[k] + 1) * (r -
+                                                          self.estimates[k])
+        return k
+
+np.random.seed(1)
+coef = 1  # 控制不确定性比重的系数
+UCB_solver = UCB(bandit_10_arm, coef)
+UCB_solver.run(5000)
+print('上置信界算法的累积懊悔为：', UCB_solver.regret)
+plot_results([UCB_solver], ["UCB"])
+
+# 上置信界算法的累积懊悔为： 70.45281214197854
+```
+
+```python
+class ThompsonSampling(Solver):
+    """ 汤普森采样算法,继承Solver类 """
+    def __init__(self, bandit):
+        super(ThompsonSampling, self).__init__(bandit)
+        self._a = np.ones(self.bandit.K)  # 列表,表示每根拉杆奖励为1的次数
+        self._b = np.ones(self.bandit.K)  # 列表,表示每根拉杆奖励为0的次数
+
+    def run_one_step(self):
+        samples = np.random.beta(self._a, self._b)  # 按照Beta分布采样一组奖励样本
+        k = np.argmax(samples)  # 选出采样奖励最大的拉杆
+        r = self.bandit.step(k)
+
+        self._a[k] += r  # 更新Beta分布的第一个参数
+        self._b[k] += (1 - r)  # 更新Beta分布的第二个参数
+        return k
+
+np.random.seed(1)
+thompson_sampling_solver = ThompsonSampling(bandit_10_arm)
+thompson_sampling_solver.run(5000)
+print('汤普森采样算法的累积懊悔为：', thompson_sampling_solver.regret)
+plot_results([thompson_sampling_solver], ["ThompsonSampling"])
+
+# 汤普森采样算法的累积懊悔为：57.19161964443925
+```
+
+<!-- course-full-migration:hrl-code:lesson2:end -->
+
 <!-- course-full-migration:hrl:lesson3:start -->
 
 ## 动手学强化学习 · 第3章 马尔可夫决策过程
@@ -584,6 +791,247 @@ print(rho_1, rho_2)
 ```
 
 <!-- course-full-migration:hrl:lesson3:end -->
+
+<!-- course-full-migration:hrl-code:lesson3:start -->
+
+## 动手学强化学习 · 第3章 马尔可夫决策过程 · 代码
+
+```python
+import numpy as np
+np.random.seed(0)
+# 定义状态转移概率矩阵P
+P = [
+    [0.9, 0.1, 0.0, 0.0, 0.0, 0.0],
+    [0.5, 0.0, 0.5, 0.0, 0.0, 0.0],
+    [0.0, 0.0, 0.0, 0.6, 0.0, 0.4],
+    [0.0, 0.0, 0.0, 0.0, 0.3, 0.7],
+    [0.0, 0.2, 0.3, 0.5, 0.0, 0.0],
+    [0.0, 0.0, 0.0, 0.0, 0.0, 1.0],
+]
+P = np.array(P)
+
+rewards = [-1, -2, -2, 10, 1, 0]  # 定义奖励函数
+gamma = 0.5  # 定义折扣因子
+
+# 给定一条序列,计算从某个索引（起始状态）开始到序列最后（终止状态）得到的回报
+def compute_return(start_index, chain, gamma):
+    G = 0
+    for i in reversed(range(start_index, len(chain))):
+        G = gamma * G + rewards[chain[i] - 1]
+    return G
+
+# 一个状态序列,s1-s2-s3-s6
+chain = [1, 2, 3, 6]
+start_index = 0
+G = compute_return(start_index, chain, gamma)
+print("根据本序列计算得到回报为：%s。" % G)
+
+# 根据本序列计算得到回报为：-2.5。
+```
+
+```python
+def compute(P, rewards, gamma, states_num):
+    ''' 利用贝尔曼方程的矩阵形式计算解析解,states_num是MRP的状态数 '''
+    rewards = np.array(rewards).reshape((-1, 1))  #将rewards写成列向量形式
+    value = np.dot(np.linalg.inv(np.eye(states_num, states_num) - gamma * P),
+                   rewards)
+    return value
+
+V = compute(P, rewards, gamma, 6)
+print("MRP中每个状态价值分别为\n", V)
+
+# MRP中每个状态价值分别为
+#  [[-2.01950168]
+#  [-2.21451846]
+#  [ 1.16142785]
+#  [10.53809283]
+#  [ 3.58728554]
+#  [ 0.        ]]
+```
+
+```python
+S = ["s1", "s2", "s3", "s4", "s5"]  # 状态集合
+A = ["保持s1", "前往s1", "前往s2", "前往s3", "前往s4", "前往s5", "概率前往"]  # 动作集合
+# 状态转移函数
+P = {
+    "s1-保持s1-s1": 1.0,
+    "s1-前往s2-s2": 1.0,
+    "s2-前往s1-s1": 1.0,
+    "s2-前往s3-s3": 1.0,
+    "s3-前往s4-s4": 1.0,
+    "s3-前往s5-s5": 1.0,
+    "s4-前往s5-s5": 1.0,
+    "s4-概率前往-s2": 0.2,
+    "s4-概率前往-s3": 0.4,
+    "s4-概率前往-s4": 0.4,
+}
+# 奖励函数
+R = {
+    "s1-保持s1": -1,
+    "s1-前往s2": 0,
+    "s2-前往s1": -1,
+    "s2-前往s3": -2,
+    "s3-前往s4": -2,
+    "s3-前往s5": 0,
+    "s4-前往s5": 10,
+    "s4-概率前往": 1,
+}
+gamma = 0.5  # 折扣因子
+MDP = (S, A, P, R, gamma)
+
+# 策略1,随机策略
+Pi_1 = {
+    "s1-保持s1": 0.5,
+    "s1-前往s2": 0.5,
+    "s2-前往s1": 0.5,
+    "s2-前往s3": 0.5,
+    "s3-前往s4": 0.5,
+    "s3-前往s5": 0.5,
+    "s4-前往s5": 0.5,
+    "s4-概率前往": 0.5,
+}
+# 策略2
+Pi_2 = {
+    "s1-保持s1": 0.6,
+    "s1-前往s2": 0.4,
+    "s2-前往s1": 0.3,
+    "s2-前往s3": 0.7,
+    "s3-前往s4": 0.5,
+    "s3-前往s5": 0.5,
+    "s4-前往s5": 0.1,
+    "s4-概率前往": 0.9,
+}
+
+# 把输入的两个字符串通过“-”连接,便于使用上述定义的P、R变量
+def join(str1, str2):
+    return str1 + '-' + str2
+```
+
+```python
+gamma = 0.5
+# 转化后的MRP的状态转移矩阵
+P_from_mdp_to_mrp = [
+    [0.5, 0.5, 0.0, 0.0, 0.0],
+    [0.5, 0.0, 0.5, 0.0, 0.0],
+    [0.0, 0.0, 0.0, 0.5, 0.5],
+    [0.0, 0.1, 0.2, 0.2, 0.5],
+    [0.0, 0.0, 0.0, 0.0, 1.0],
+]
+P_from_mdp_to_mrp = np.array(P_from_mdp_to_mrp)
+R_from_mdp_to_mrp = [-0.5, -1.5, -1.0, 5.5, 0]
+
+V = compute(P_from_mdp_to_mrp, R_from_mdp_to_mrp, gamma, 5)
+print("MDP中每个状态价值分别为\n", V)
+
+# MDP中每个状态价值分别为
+#  [[-1.22555411]
+#  [-1.67666232]
+#  [ 0.51890482]
+#  [ 6.0756193 ]
+#  [ 0.        ]]
+```
+
+```python
+def sample(MDP, Pi, timestep_max, number):
+    ''' 采样函数,策略Pi,限制最长时间步timestep_max,总共采样序列数number '''
+    S, A, P, R, gamma = MDP
+    episodes = []
+    for _ in range(number):
+        episode = []
+        timestep = 0
+        s = S[np.random.randint(4)]  # 随机选择一个除s5以外的状态s作为起点
+        # 当前状态为终止状态或者时间步太长时,一次采样结束
+        while s != "s5" and timestep <= timestep_max:
+            timestep += 1
+            rand, temp = np.random.rand(), 0
+            # 在状态s下根据策略选择动作
+            for a_opt in A:
+                temp += Pi.get(join(s, a_opt), 0)
+                if temp > rand:
+                    a = a_opt
+                    r = R.get(join(s, a), 0)
+                    break
+            rand, temp = np.random.rand(), 0
+            # 根据状态转移概率得到下一个状态s_next
+            for s_opt in S:
+                temp += P.get(join(join(s, a), s_opt), 0)
+                if temp > rand:
+                    s_next = s_opt
+                    break
+            episode.append((s, a, r, s_next))  # 把（s,a,r,s_next）元组放入序列中
+            s = s_next  # s_next变成当前状态,开始接下来的循环
+        episodes.append(episode)
+    return episodes
+
+# 采样5次,每个序列最长不超过1000步
+episodes = sample(MDP, Pi_1, 20, 5)
+print('第一条序列\n', episodes[0])
+print('第二条序列\n', episodes[1])
+print('第五条序列\n', episodes[4])
+
+# 第一条序列
+#  [('s1', '前往s2', 0, 's2'), ('s2', '前往s3', -2, 's3'), ('s3', '前往s5', 0, 's5')]
+# 第二条序列
+#  [('s4', '概率前往', 1, 's4'), ('s4', '前往s5', 10, 's5')]
+# 第五条序列
+#  [('s2', '前往s3', -2, 's3'), ('s3', '前往s4', -2, 's4'), ('s4', '前往s5', 10, 's5')]
+```
+
+```python
+# 对所有采样序列计算所有状态的价值
+def MC(episodes, V, N, gamma):
+    for episode in episodes:
+        G = 0
+        for i in range(len(episode) - 1, -1, -1):  #一个序列从后往前计算
+            (s, a, r, s_next) = episode[i]
+            G = r + gamma * G
+            N[s] = N[s] + 1
+            V[s] = V[s] + (G - V[s]) / N[s]
+
+timestep_max = 20
+# 采样1000次,可以自行修改
+episodes = sample(MDP, Pi_1, timestep_max, 1000)
+gamma = 0.5
+V = {"s1": 0, "s2": 0, "s3": 0, "s4": 0, "s5": 0}
+N = {"s1": 0, "s2": 0, "s3": 0, "s4": 0, "s5": 0}
+MC(episodes, V, N, gamma)
+print("使用蒙特卡洛方法计算MDP的状态价值为\n", V)
+
+# 使用蒙特卡洛方法计算MDP的状态价值为
+#  {'s1': -1.228923788722258, 's2': -1.6955696284402704, 's3': 0.4823809701532294,
+# 's4': 5.967514743019431, 's5': 0}
+```
+
+```python
+def occupancy(episodes, s, a, timestep_max, gamma):
+    ''' 计算状态动作对（s,a）出现的频率,以此来估算策略的占用度量 '''
+    rho = 0
+    total_times = np.zeros(timestep_max)  # 记录每个时间步t各被经历过几次
+    occur_times = np.zeros(timestep_max)  # 记录(s_t,a_t)=(s,a)的次数
+    for episode in episodes:
+        for i in range(len(episode)):
+            (s_opt, a_opt, r, s_next) = episode[i]
+            total_times[i] += 1
+            if s == s_opt and a == a_opt:
+                occur_times[i] += 1
+    for i in reversed(range(timestep_max)):
+        if total_times[i]:
+            rho += gamma**i * occur_times[i] / total_times[i]
+    return (1 - gamma) * rho
+
+gamma = 0.5
+timestep_max = 1000
+
+episodes_1 = sample(MDP, Pi_1, timestep_max, 1000)
+episodes_2 = sample(MDP, Pi_2, timestep_max, 1000)
+rho_1 = occupancy(episodes_1, "s4", "概率前往", timestep_max, gamma)
+rho_2 = occupancy(episodes_2, "s4", "概率前往", timestep_max, gamma)
+print(rho_1, rho_2)
+
+# 0.112567796310472 0.23199480615618912
+```
+
+<!-- course-full-migration:hrl-code:lesson3:end -->
 
 <!-- course-full-migration:hrl:lesson4:start -->
 
@@ -840,6 +1288,318 @@ print_agent(agent, action_meaning, [5, 7, 11, 12], [15])
 ```
 
 <!-- course-full-migration:hrl:lesson4:end -->
+
+<!-- course-full-migration:hrl-code:lesson4:start -->
+
+## 动手学强化学习 · 第4章 动态规划算法 · 代码
+
+```python
+import copy
+
+class CliffWalkingEnv:
+    """ 悬崖漫步环境"""
+    def __init__(self, ncol=12, nrow=4):
+        self.ncol = ncol  # 定义网格世界的列
+        self.nrow = nrow  # 定义网格世界的行
+        # 转移矩阵P[state][action] = [(p, next_state, reward, done)]包含下一个状态和奖励
+        self.P = self.createP()
+
+    def createP(self):
+        # 初始化
+        P = [[[] for j in range(4)] for i in range(self.nrow * self.ncol)]
+        # 4种动作, change[0]:上,change[1]:下, change[2]:左, change[3]:右。坐标系原点(0,0)
+        # 定义在左上角
+        change = [[0, -1], [0, 1], [-1, 0], [1, 0]]
+        for i in range(self.nrow):
+            for j in range(self.ncol):
+                for a in range(4):
+                    # 位置在悬崖或者目标状态,因为无法继续交互,任何动作奖励都为0
+                    if i == self.nrow - 1 and j > 0:
+                        P[i * self.ncol + j][a] = [(1, i * self.ncol + j, 0,
+                                                    True)]
+                        continue
+                    # 其他位置
+                    next_x = min(self.ncol - 1, max(0, j + change[a][0]))
+                    next_y = min(self.nrow - 1, max(0, i + change[a][1]))
+                    next_state = next_y * self.ncol + next_x
+                    reward = -1
+                    done = False
+                    # 下一个位置在悬崖或者终点
+                    if next_y == self.nrow - 1 and next_x > 0:
+                        done = True
+                        if next_x != self.ncol - 1:  # 下一个位置在悬崖
+                            reward = -100
+                    P[i * self.ncol + j][a] = [(1, next_state, reward, done)]
+        return P
+```
+
+```python
+class PolicyIteration:
+    """ 策略迭代算法 """
+    def __init__(self, env, theta, gamma):
+        self.env = env
+        self.v = [0] * self.env.ncol * self.env.nrow  # 初始化价值为0
+        self.pi = [[0.25, 0.25, 0.25, 0.25]
+                   for i in range(self.env.ncol * self.env.nrow)]  # 初始化为均匀随机策略
+        self.theta = theta  # 策略评估收敛阈值
+        self.gamma = gamma  # 折扣因子
+
+    def policy_evaluation(self):  # 策略评估
+        cnt = 1  # 计数器
+        while 1:
+            max_diff = 0
+            new_v = [0] * self.env.ncol * self.env.nrow
+            for s in range(self.env.ncol * self.env.nrow):
+                qsa_list = []  # 开始计算状态s下的所有Q(s,a)价值
+                for a in range(4):
+                    qsa = 0
+                    for res in self.env.P[s][a]:
+                        p, next_state, r, done = res
+                        qsa += p * (r + self.gamma * self.v[next_state] *
+                                    (1 - done))
+                        # 本章环境比较特殊,奖励和下一个状态有关,所以需要和状态转移概率相乘
+                    qsa_list.append(self.pi[s][a] * qsa)
+                new_v[s] = sum(qsa_list)  # 状态价值函数和动作价值函数之间的关系
+                max_diff = max(max_diff, abs(new_v[s] - self.v[s]))
+            self.v = new_v
+            if max_diff < self.theta: break  # 满足收敛条件,退出评估迭代
+            cnt += 1
+        print("策略评估进行%d轮后完成" % cnt)
+
+    def policy_improvement(self):  # 策略提升
+        for s in range(self.env.nrow * self.env.ncol):
+            qsa_list = []
+            for a in range(4):
+                qsa = 0
+                for res in self.env.P[s][a]:
+                    p, next_state, r, done = res
+                    qsa += p * (r + self.gamma * self.v[next_state] *
+                                (1 - done))
+                qsa_list.append(qsa)
+            maxq = max(qsa_list)
+            cntq = qsa_list.count(maxq)  # 计算有几个动作得到了最大的Q值
+            # 让这些动作均分概率
+            self.pi[s] = [1 / cntq if q == maxq else 0 for q in qsa_list]
+        print("策略提升完成")
+        return self.pi
+
+    def policy_iteration(self):  # 策略迭代
+        while 1:
+            self.policy_evaluation()
+            old_pi = copy.deepcopy(self.pi)  # 将列表进行深拷贝,方便接下来进行比较
+            new_pi = self.policy_improvement()
+            if old_pi == new_pi: break
+```
+
+```python
+def print_agent(agent, action_meaning, disaster=[], end=[]):
+    print("状态价值：")
+    for i in range(agent.env.nrow):
+        for j in range(agent.env.ncol):
+            # 为了输出美观,保持输出6个字符
+            print('%6.6s' % ('%.3f' % agent.v[i * agent.env.ncol + j]),
+                  end=' ')
+        print()
+
+    print("策略：")
+    for i in range(agent.env.nrow):
+        for j in range(agent.env.ncol):
+            # 一些特殊的状态,例如悬崖漫步中的悬崖
+            if (i * agent.env.ncol + j) in disaster:
+                print('****', end=' ')
+            elif (i * agent.env.ncol + j) in end:  # 目标状态
+                print('EEEE', end=' ')
+            else:
+                a = agent.pi[i * agent.env.ncol + j]
+                pi_str = ''
+                for k in range(len(action_meaning)):
+                    pi_str += action_meaning[k] if a[k] > 0 else 'o'
+                print(pi_str, end=' ')
+        print()
+
+env = CliffWalkingEnv()
+action_meaning = ['^', 'v', '<', '>']
+theta = 0.001
+gamma = 0.9
+agent = PolicyIteration(env, theta, gamma)
+agent.policy_iteration()
+print_agent(agent, action_meaning, list(range(37, 47)), [47])
+
+# 策略评估进行60轮后完成
+# 策略提升完成
+# 策略评估进行72轮后完成
+# 策略提升完成
+# 策略评估进行44轮后完成
+# 策略提升完成
+# 策略评估进行12轮后完成
+# 策略提升完成
+# 策略评估进行1轮后完成
+# 策略提升完成
+# 状态价值：
+# -7.712 -7.458 -7.176 -6.862 -6.513 -6.126 -5.695 -5.217 -4.686 -4.095 -3.439 -2.710
+# -7.458 -7.176 -6.862 -6.513 -6.126 -5.695 -5.217 -4.686 -4.095 -3.439 -2.710 -1.900
+# -7.176 -6.862 -6.513 -6.126 -5.695 -5.217 -4.686 -4.095 -3.439 -2.710 -1.900 -1.000
+# -7.458  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000
+# 策略：
+# ovo> ovo> ovo> ovo> ovo> ovo> ovo> ovo> ovo> ovo> ovo> ovoo
+# ovo> ovo> ovo> ovo> ovo> ovo> ovo> ovo> ovo> ovo> ovo> ovoo
+# ooo> ooo> ooo> ooo> ooo> ooo> ooo> ooo> ooo> ooo> ooo> ovoo
+# ^ooo **** **** **** **** **** **** **** **** **** **** EEEE
+```
+
+```python
+class ValueIteration:
+    """ 价值迭代算法 """
+    def __init__(self, env, theta, gamma):
+        self.env = env
+        self.v = [0] * self.env.ncol * self.env.nrow  # 初始化价值为0
+        self.theta = theta  # 价值收敛阈值
+        self.gamma = gamma
+        # 价值迭代结束后得到的策略
+        self.pi = [None for i in range(self.env.ncol * self.env.nrow)]
+
+    def value_iteration(self):
+        cnt = 0
+        while 1:
+            max_diff = 0
+            new_v = [0] * self.env.ncol * self.env.nrow
+            for s in range(self.env.ncol * self.env.nrow):
+                qsa_list = []  # 开始计算状态s下的所有Q(s,a)价值
+                for a in range(4):
+                    qsa = 0
+                    for res in self.env.P[s][a]:
+                        p, next_state, r, done = res
+                        qsa += p * (r + self.gamma * self.v[next_state] *
+                                    (1 - done))
+                    qsa_list.append(qsa)  # 这一行和下一行代码是价值迭代和策略迭代的主要区别
+                new_v[s] = max(qsa_list)
+                max_diff = max(max_diff, abs(new_v[s] - self.v[s]))
+            self.v = new_v
+            if max_diff < self.theta: break  # 满足收敛条件,退出评估迭代
+            cnt += 1
+        print("价值迭代一共进行%d轮" % cnt)
+        self.get_policy()
+
+    def get_policy(self):  # 根据价值函数导出一个贪婪策略
+        for s in range(self.env.nrow * self.env.ncol):
+            qsa_list = []
+            for a in range(4):
+                qsa = 0
+                for res in self.env.P[s][a]:
+                    p, next_state, r, done = res
+                    qsa += p * (r + self.gamma * self.v[next_state] * (1 - done))
+                qsa_list.append(qsa)
+            maxq = max(qsa_list)
+            cntq = qsa_list.count(maxq)  # 计算有几个动作得到了最大的Q值
+            # 让这些动作均分概率
+            self.pi[s] = [1 / cntq if q == maxq else 0 for q in qsa_list]
+
+# env = CliffWalkingEnv()
+# action_meaning = ['^', 'v', '<', '>']
+# theta = 0.001
+# gamma = 0.9
+# agent = ValueIteration(env, theta, gamma)
+# agent.value_iteration()
+# print_agent(agent, action_meaning, list(range(37, 47)), [47])
+
+# 价值迭代一共进行14轮
+# 状态价值：
+# -7.712 -7.458 -7.176 -6.862 -6.513 -6.126 -5.695 -5.217 -4.686 -4.095 -3.439 -2.710
+# -7.458 -7.176 -6.862 -6.513 -6.126 -5.695 -5.217 -4.686 -4.095 -3.439 -2.710 -1.900
+# -7.176 -6.862 -6.513 -6.126 -5.695 -5.217 -4.686 -4.095 -3.439 -2.710 -1.900 -1.000
+# -7.458  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000  0.000
+# 策略：
+# ovo> ovo> ovo> ovo> ovo> ovo> ovo> ovo> ovo> ovo> ovo> ovoo
+# ovo> ovo> ovo> ovo> ovo> ovo> ovo> ovo> ovo> ovo> ovo> ovoo
+# ooo> ooo> ooo> ooo> ooo> ooo> ooo> ooo> ooo> ooo> ooo> ovoo
+# ^ooo **** **** **** **** **** **** **** **** **** **** EEEE
+```
+
+```python
+import gym
+env = gym.make("FrozenLake-v0")  # 创建环境
+env = env.unwrapped  # 解封装才能访问状态转移矩阵P
+env.render()  # 环境渲染,通常是弹窗显示或打印出可视化的环境
+
+holes = set()
+ends = set()
+for s in env.P:
+    for a in env.P[s]:
+        for s_ in env.P[s][a]:
+            if s_[2] == 1.0:  # 获得奖励为1,代表是目标
+                ends.add(s_[1])
+            if s_[3] == True:
+                holes.add(s_[1])
+holes = holes - ends
+print("冰洞的索引:", holes)
+print("目标的索引:", ends)
+
+for a in env.P[14]:  # 查看目标左边一格的状态转移信息
+    print(env.P[14][a])
+
+# SFFF
+# FHFH
+# FFFH
+# HFFG
+# 冰洞的索引: {11, 12, 5, 7}
+# 目标的索引: {15}
+# [(0.3333333333333333, 10, 0.0, False), (0.3333333333333333, 13, 0.0, False),
+#  (0.3333333333333333, 14, 0.0, False)]
+# [(0.3333333333333333, 13, 0.0, False), (0.3333333333333333, 14, 0.0, False),
+#  (0.3333333333333333, 15, 1.0, True)]
+# [(0.3333333333333333, 14, 0.0, False), (0.3333333333333333, 15, 1.0, True),
+#  (0.3333333333333333, 10, 0.0, False)]
+# [(0.3333333333333333, 15, 1.0, True), (0.3333333333333333, 10, 0.0, False),
+#  (0.3333333333333333, 13, 0.0, False)]
+```
+
+```python
+# 这个动作意义是Gym库针对冰湖环境事先规定好的
+action_meaning = ['<', 'v', '>', '^']
+theta = 1e-5
+gamma = 0.9
+agent = PolicyIteration(env, theta, gamma)
+agent.policy_iteration()
+print_agent(agent, action_meaning, [5, 7, 11, 12], [15])
+
+# 策略评估进行25轮后完成
+# 策略提升完成
+# 策略评估进行58轮后完成
+# 策略提升完成
+# 状态价值：
+#  0.069  0.061  0.074  0.056
+#  0.092  0.000  0.112  0.000
+#  0.145  0.247  0.300  0.000
+#  0.000  0.380  0.639  0.000
+# 策略：
+# <ooo ooo^ <ooo ooo^
+# <ooo **** <o>o ****
+# ooo^ ovoo <ooo ****
+# **** oo>o ovoo EEEE
+```
+
+```python
+action_meaning = ['<', 'v', '>', '^']
+theta = 1e-5
+gamma = 0.9
+agent = ValueIteration(env, theta, gamma)
+agent.value_iteration()
+print_agent(agent, action_meaning, [5, 7, 11, 12], [15])
+
+# 价值迭代一共进行60轮
+# 状态价值：
+#  0.069  0.061  0.074  0.056
+#  0.092  0.000  0.112  0.000
+#  0.145  0.247  0.300  0.000
+#  0.000  0.380  0.639  0.000
+# 策略：
+# <ooo ooo^ <ooo ooo^
+# <ooo **** <o>o ****
+# ooo^ ovoo <ooo ****
+# **** oo>o ovoo EEEE
+```
+
+<!-- course-full-migration:hrl-code:lesson4:end -->
 
 ## 推荐学习资源
 
