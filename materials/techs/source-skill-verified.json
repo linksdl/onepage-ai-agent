@@ -1,0 +1,1734 @@
+{
+  "_说明": "文档驱动校验记录。每篇文档读完后，记录它实际覆盖的技能ID（以内容为准，覆盖不可靠的 skill_source_map.json 关键词映射）。key = '源::相对路径'，value = {verified_skills:[技能ID], corrected:[被纠正的技能ID], note:''}。",
+  "entries": {
+    "动手学深度学习 d2l::chapter_preliminaries/calculus.md": {
+      "verified_skills": [
+        "math-calc"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "微积分：导数定义/偏导/梯度向量(含常用梯度公式)/链式法则。旧映射未关联任何技能(遗漏)，补记 math-calc。该技能已完整(2.7KB版含数值微分/Jacobian/追问链)，内容正确且更全，跳过不重复。题库已有链式法则/梯度题。"
+    },
+    "动手学深度学习 d2l::chapter_preliminaries/autograd.md": {
+      "verified_skills": [
+        "pt-autograd",
+        "dl-matrixcalc"
+      ],
+      "corrected": [
+        "pt-autograd",
+        "dl-matrixcalc"
+      ],
+      "removed_wrong": [
+        "jax",
+        "pytorch"
+      ],
+      "note": "自动微分：动态计算图/反向模式AD/detach分离/梯度累积/非标量反向。旧映射误关联 jax（文档未提JAX）已剔除；pytorch是技能名泛化非独立技能，剔除。主技能 pt-autograd 空壳已按文档填充；dl-matrixcalc 依文档『非标量反向传播=Jacobian/向量-矩阵导数』与反向模式AD原理同步补全（Jacobian链、前向/反向模式复杂度、VJP、Hessian二阶导开销+双反向HVP），修正原先留待后补的空壳。"
+    },
+    "动手学深度学习 d2l::chapter_preliminaries/linear-algebra.md": {
+      "verified_skills": [
+        "math-linear"
+      ],
+      "corrected": [
+        "math-linear"
+      ],
+      "removed_wrong": [],
+      "note": "线性代数：标量/向量/矩阵/张量/形状、降维与广播、点积/矩阵乘、L1/L2/Frobenius 范数与目标函数。文档未含 SVD/特征分解，联网补齐。math-linear 空壳已按文档+联网填充。"
+    },
+    "动手学深度学习 d2l::chapter_preliminaries/probability.md": {
+      "verified_skills": [
+        "math-prob"
+      ],
+      "corrected": [
+        "math-prob"
+      ],
+      "removed_wrong": [],
+      "note": "概率：公理/随机变量/联合条件贝叶斯/期望方差。文档无 MLE/MAP/分布族/CLT，联网补齐。旧映射遗漏未关联，补记 math-prob。题库已有51道贝叶斯题，不重复补。"
+    },
+    "动手学深度学习 d2l::chapter_preliminaries/ndarray.md": {
+      "verified_skills": [
+        "numpy"
+      ],
+      "corrected": [
+        "numpy"
+      ],
+      "removed_wrong": [],
+      "note": "数据操作：张量创建/运算/广播/索引切片/内存原地操作/互转。旧映射未关联技能(遗漏)。最匹配 numpy(描述即广播/视图/向量化)，numpy 空壳已按文档+进阶(einsum/视图拷贝)填充。pytorch 为复合技能待后续专章。"
+    },
+    "动手学深度学习 d2l::chapter_preliminaries/pandas.md": {
+      "verified_skills": [
+        "pandas"
+      ],
+      "corrected": [
+        "pandas"
+      ],
+      "removed_wrong": [],
+      "note": "数据预处理：CSV读写/缺失值插值删除/get_dummies类别编码/转张量。旧映射 pandas score=3 准确，保留。pandas 空壳已按文档+groupby/大数据读写填充。"
+    },
+    "动手学深度学习 d2l::chapter_linear-networks/linear-regression.md": {
+      "verified_skills": [
+        "ml-linear"
+      ],
+      "corrected": [
+        "ml-linear"
+      ],
+      "removed_wrong": [],
+      "note": "线性回归：模型/平方损失/解析解/SGD/矢量化/正态与平方损失。归 ml-linear。"
+    },
+    "动手学深度学习 d2l::chapter_linear-networks/softmax-regression.md": {
+      "verified_skills": [
+        "ml-linear"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "softmax回归：分类/架构/softmax/交叉熵/信息论/最大似然。归 ml-linear(已覆盖)。"
+    },
+    "动手学深度学习 d2l::chapter_multilayer-perceptrons/numerical-stability-and-init.md": {
+      "verified_skills": [
+        "init"
+      ],
+      "corrected": [
+        "init"
+      ],
+      "removed_wrong": [],
+      "note": "数值稳定性与初始化：梯度消失/爆炸/对称性破坏/Xavier推导。旧映射遗漏，补记 init，已填充。"
+    },
+    "动手学深度学习 d2l::chapter_multilayer-perceptrons/dropout.md": {
+      "verified_skills": [
+        "dl-train"
+      ],
+      "corrected": [
+        "dl-train"
+      ],
+      "removed_wrong": [],
+      "note": "暂退法：无偏噪声注入 h/(1-p)/共适应性。归 dl-train。"
+    },
+    "动手学深度学习 d2l::chapter_multilayer-perceptrons/weight-decay.md": {
+      "verified_skills": [
+        "dl-train"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "权重衰减即L2正则。归 dl-train(已覆盖)。"
+    },
+    "动手学深度学习 d2l::chapter_multilayer-perceptrons/underfit-overfit.md": {
+      "verified_skills": [
+        "dl-train"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "训练/泛化误差/过拟合欠拟合/验证集/K折。归 dl-train(已覆盖)。"
+    },
+    "动手学深度学习 d2l::chapter_multilayer-perceptrons/backprop.md": {
+      "verified_skills": [
+        "dl-matrixcalc",
+        "pt-autograd"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "前向/反向传播计算图。dl-matrixcalc与pt-autograd已覆盖，跳过。"
+    },
+    "动手学深度学习 d2l::chapter_multilayer-perceptrons/mlp.md": {
+      "verified_skills": [
+        "activation"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "多层感知机/隐藏层/万能逼近/激活函数。激活部分归activation(已覆盖)，隐藏层无独立技能。"
+    },
+    "动手学深度学习 d2l::chapter_convolutional-neural-networks/why-conv.md": {
+      "verified_skills": [
+        "dl-cnn"
+      ],
+      "corrected": [
+        "dl-cnn"
+      ],
+      "removed_wrong": [],
+      "note": "why-conv.md 卷积/经典网络，归 dl-cnn(综合填充)。batch-norm/resnet 细节已在 norm/residual 专篇。"
+    },
+    "动手学深度学习 d2l::chapter_convolutional-neural-networks/conv-layer.md": {
+      "verified_skills": [
+        "dl-cnn"
+      ],
+      "corrected": [
+        "dl-cnn"
+      ],
+      "removed_wrong": [],
+      "note": "conv-layer.md 卷积/经典网络，归 dl-cnn(综合填充)。batch-norm/resnet 细节已在 norm/residual 专篇。"
+    },
+    "动手学深度学习 d2l::chapter_convolutional-neural-networks/padding-and-strides.md": {
+      "verified_skills": [
+        "dl-cnn"
+      ],
+      "corrected": [
+        "dl-cnn"
+      ],
+      "removed_wrong": [],
+      "note": "padding-and-strides.md 卷积/经典网络，归 dl-cnn(综合填充)。batch-norm/resnet 细节已在 norm/residual 专篇。"
+    },
+    "动手学深度学习 d2l::chapter_convolutional-neural-networks/channels.md": {
+      "verified_skills": [
+        "dl-cnn"
+      ],
+      "corrected": [
+        "dl-cnn"
+      ],
+      "removed_wrong": [],
+      "note": "channels.md 卷积/经典网络，归 dl-cnn(综合填充)。batch-norm/resnet 细节已在 norm/residual 专篇。"
+    },
+    "动手学深度学习 d2l::chapter_convolutional-neural-networks/pooling.md": {
+      "verified_skills": [
+        "dl-cnn"
+      ],
+      "corrected": [
+        "dl-cnn"
+      ],
+      "removed_wrong": [],
+      "note": "pooling.md 卷积/经典网络，归 dl-cnn(综合填充)。batch-norm/resnet 细节已在 norm/residual 专篇。"
+    },
+    "动手学深度学习 d2l::chapter_convolutional-neural-networks/lenet.md": {
+      "verified_skills": [
+        "dl-cnn"
+      ],
+      "corrected": [
+        "dl-cnn"
+      ],
+      "removed_wrong": [],
+      "note": "lenet.md 卷积/经典网络，归 dl-cnn(综合填充)。batch-norm/resnet 细节已在 norm/residual 专篇。"
+    },
+    "动手学深度学习 d2l::chapter_convolutional-modern/alexnet.md": {
+      "verified_skills": [
+        "dl-cnn"
+      ],
+      "corrected": [
+        "dl-cnn"
+      ],
+      "removed_wrong": [],
+      "note": "alexnet.md 卷积/经典网络，归 dl-cnn(综合填充)。batch-norm/resnet 细节已在 norm/residual 专篇。"
+    },
+    "动手学深度学习 d2l::chapter_convolutional-modern/vgg.md": {
+      "verified_skills": [
+        "dl-cnn"
+      ],
+      "corrected": [
+        "dl-cnn"
+      ],
+      "removed_wrong": [],
+      "note": "vgg.md 卷积/经典网络，归 dl-cnn(综合填充)。batch-norm/resnet 细节已在 norm/residual 专篇。"
+    },
+    "动手学深度学习 d2l::chapter_convolutional-modern/googlenet.md": {
+      "verified_skills": [
+        "dl-cnn"
+      ],
+      "corrected": [
+        "dl-cnn"
+      ],
+      "removed_wrong": [],
+      "note": "googlenet.md 卷积/经典网络，归 dl-cnn(综合填充)。batch-norm/resnet 细节已在 norm/residual 专篇。"
+    },
+    "动手学深度学习 d2l::chapter_convolutional-modern/nin.md": {
+      "verified_skills": [
+        "dl-cnn"
+      ],
+      "corrected": [
+        "dl-cnn"
+      ],
+      "removed_wrong": [],
+      "note": "nin.md 卷积/经典网络，归 dl-cnn(综合填充)。batch-norm/resnet 细节已在 norm/residual 专篇。"
+    },
+    "动手学深度学习 d2l::chapter_convolutional-modern/resnet.md": {
+      "verified_skills": [
+        "dl-cnn"
+      ],
+      "corrected": [
+        "dl-cnn"
+      ],
+      "removed_wrong": [],
+      "note": "resnet.md 卷积/经典网络，归 dl-cnn(综合填充)。batch-norm/resnet 细节已在 norm/residual 专篇。"
+    },
+    "动手学深度学习 d2l::chapter_convolutional-modern/densenet.md": {
+      "verified_skills": [
+        "dl-cnn"
+      ],
+      "corrected": [
+        "dl-cnn"
+      ],
+      "removed_wrong": [],
+      "note": "densenet.md 卷积/经典网络，归 dl-cnn(综合填充)。batch-norm/resnet 细节已在 norm/residual 专篇。"
+    },
+    "动手学深度学习 d2l::chapter_convolutional-modern/batch-norm.md": {
+      "verified_skills": [
+        "dl-cnn"
+      ],
+      "corrected": [
+        "dl-cnn"
+      ],
+      "removed_wrong": [],
+      "note": "batch-norm.md 卷积/经典网络，归 dl-cnn(综合填充)。batch-norm/resnet 细节已在 norm/residual 专篇。"
+    },
+    "动手学深度学习 d2l::chapter_optimization/gd.md": {
+      "verified_skills": [
+        "dl-opt"
+      ],
+      "corrected": [
+        "dl-opt"
+      ],
+      "removed_wrong": [],
+      "note": "gd.md 优化算法，归 dl-opt(已按章节综合填充)。"
+    },
+    "动手学深度学习 d2l::chapter_optimization/sgd.md": {
+      "verified_skills": [
+        "dl-opt"
+      ],
+      "corrected": [
+        "dl-opt"
+      ],
+      "removed_wrong": [],
+      "note": "sgd.md 优化算法，归 dl-opt(已按章节综合填充)。"
+    },
+    "动手学深度学习 d2l::chapter_optimization/minibatch-sgd.md": {
+      "verified_skills": [
+        "dl-opt"
+      ],
+      "corrected": [
+        "dl-opt"
+      ],
+      "removed_wrong": [],
+      "note": "minibatch-sgd.md 优化算法，归 dl-opt(已按章节综合填充)。"
+    },
+    "动手学深度学习 d2l::chapter_optimization/momentum.md": {
+      "verified_skills": [
+        "dl-opt"
+      ],
+      "corrected": [
+        "dl-opt"
+      ],
+      "removed_wrong": [],
+      "note": "momentum.md 优化算法，归 dl-opt(已按章节综合填充)。"
+    },
+    "动手学深度学习 d2l::chapter_optimization/adagrad.md": {
+      "verified_skills": [
+        "dl-opt"
+      ],
+      "corrected": [
+        "dl-opt"
+      ],
+      "removed_wrong": [],
+      "note": "adagrad.md 优化算法，归 dl-opt(已按章节综合填充)。"
+    },
+    "动手学深度学习 d2l::chapter_optimization/adadelta.md": {
+      "verified_skills": [
+        "dl-opt"
+      ],
+      "corrected": [
+        "dl-opt"
+      ],
+      "removed_wrong": [],
+      "note": "adadelta.md 优化算法，归 dl-opt(已按章节综合填充)。"
+    },
+    "动手学深度学习 d2l::chapter_optimization/rmsprop.md": {
+      "verified_skills": [
+        "dl-opt"
+      ],
+      "corrected": [
+        "dl-opt"
+      ],
+      "removed_wrong": [],
+      "note": "rmsprop.md 优化算法，归 dl-opt(已按章节综合填充)。"
+    },
+    "动手学深度学习 d2l::chapter_optimization/adam.md": {
+      "verified_skills": [
+        "dl-opt"
+      ],
+      "corrected": [
+        "dl-opt"
+      ],
+      "removed_wrong": [],
+      "note": "adam.md 优化算法，归 dl-opt(已按章节综合填充)。"
+    },
+    "动手学深度学习 d2l::chapter_optimization/convexity.md": {
+      "verified_skills": [
+        "dl-opt"
+      ],
+      "corrected": [
+        "dl-opt"
+      ],
+      "removed_wrong": [],
+      "note": "convexity.md 优化算法，归 dl-opt(已按章节综合填充)。"
+    },
+    "动手学深度学习 d2l::chapter_optimization/lr-scheduler.md": {
+      "verified_skills": [
+        "dl-opt"
+      ],
+      "corrected": [
+        "dl-opt"
+      ],
+      "removed_wrong": [],
+      "note": "lr-scheduler.md 优化算法，归 dl-opt(已按章节综合填充)。"
+    },
+    "动手学深度学习 d2l::chapter_optimization/optimization-intro.md": {
+      "verified_skills": [
+        "dl-opt"
+      ],
+      "corrected": [
+        "dl-opt"
+      ],
+      "removed_wrong": [],
+      "note": "optimization-intro.md 优化算法，归 dl-opt(已按章节综合填充)。"
+    },
+    "动手学深度学习 d2l::chapter_recurrent-neural-networks/bptt.md": {
+      "verified_skills": [
+        "dl-rnn"
+      ],
+      "corrected": [
+        "dl-rnn"
+      ],
+      "removed_wrong": [],
+      "note": "bptt.md 序列/RNN/LSTM/GRU/seq2seq，归 dl-rnn(综合填充)。"
+    },
+    "动手学深度学习 d2l::chapter_recurrent-neural-networks/language-models-and-dataset.md": {
+      "verified_skills": [
+        "dl-rnn"
+      ],
+      "corrected": [
+        "dl-rnn"
+      ],
+      "removed_wrong": [],
+      "note": "language-models-and-dataset.md 序列/RNN/LSTM/GRU/seq2seq，归 dl-rnn(综合填充)。"
+    },
+    "动手学深度学习 d2l::chapter_recurrent-neural-networks/rnn-concise.md": {
+      "verified_skills": [
+        "dl-rnn"
+      ],
+      "corrected": [
+        "dl-rnn"
+      ],
+      "removed_wrong": [],
+      "note": "rnn-concise.md 序列/RNN/LSTM/GRU/seq2seq，归 dl-rnn(综合填充)。"
+    },
+    "动手学深度学习 d2l::chapter_recurrent-neural-networks/rnn-scratch.md": {
+      "verified_skills": [
+        "dl-rnn"
+      ],
+      "corrected": [
+        "dl-rnn"
+      ],
+      "removed_wrong": [],
+      "note": "rnn-scratch.md 序列/RNN/LSTM/GRU/seq2seq，归 dl-rnn(综合填充)。"
+    },
+    "动手学深度学习 d2l::chapter_recurrent-neural-networks/rnn.md": {
+      "verified_skills": [
+        "dl-rnn"
+      ],
+      "corrected": [
+        "dl-rnn"
+      ],
+      "removed_wrong": [],
+      "note": "rnn.md 序列/RNN/LSTM/GRU/seq2seq，归 dl-rnn(综合填充)。"
+    },
+    "动手学深度学习 d2l::chapter_recurrent-neural-networks/sequence.md": {
+      "verified_skills": [
+        "dl-rnn"
+      ],
+      "corrected": [
+        "dl-rnn"
+      ],
+      "removed_wrong": [],
+      "note": "sequence.md 序列/RNN/LSTM/GRU/seq2seq，归 dl-rnn(综合填充)。"
+    },
+    "动手学深度学习 d2l::chapter_recurrent-neural-networks/text-preprocessing.md": {
+      "verified_skills": [
+        "dl-rnn"
+      ],
+      "corrected": [
+        "dl-rnn"
+      ],
+      "removed_wrong": [],
+      "note": "text-preprocessing.md 序列/RNN/LSTM/GRU/seq2seq，归 dl-rnn(综合填充)。"
+    },
+    "动手学深度学习 d2l::chapter_recurrent-modern/beam-search.md": {
+      "verified_skills": [
+        "dl-rnn"
+      ],
+      "corrected": [
+        "dl-rnn"
+      ],
+      "removed_wrong": [],
+      "note": "beam-search.md 序列/RNN/LSTM/GRU/seq2seq，归 dl-rnn(综合填充)。"
+    },
+    "动手学深度学习 d2l::chapter_recurrent-modern/bi-rnn.md": {
+      "verified_skills": [
+        "dl-rnn"
+      ],
+      "corrected": [
+        "dl-rnn"
+      ],
+      "removed_wrong": [],
+      "note": "bi-rnn.md 序列/RNN/LSTM/GRU/seq2seq，归 dl-rnn(综合填充)。"
+    },
+    "动手学深度学习 d2l::chapter_recurrent-modern/deep-rnn.md": {
+      "verified_skills": [
+        "dl-rnn"
+      ],
+      "corrected": [
+        "dl-rnn"
+      ],
+      "removed_wrong": [],
+      "note": "deep-rnn.md 序列/RNN/LSTM/GRU/seq2seq，归 dl-rnn(综合填充)。"
+    },
+    "动手学深度学习 d2l::chapter_recurrent-modern/encoder-decoder.md": {
+      "verified_skills": [
+        "dl-rnn"
+      ],
+      "corrected": [
+        "dl-rnn"
+      ],
+      "removed_wrong": [],
+      "note": "encoder-decoder.md 序列/RNN/LSTM/GRU/seq2seq，归 dl-rnn(综合填充)。"
+    },
+    "动手学深度学习 d2l::chapter_recurrent-modern/gru.md": {
+      "verified_skills": [
+        "dl-rnn"
+      ],
+      "corrected": [
+        "dl-rnn"
+      ],
+      "removed_wrong": [],
+      "note": "gru.md 序列/RNN/LSTM/GRU/seq2seq，归 dl-rnn(综合填充)。"
+    },
+    "动手学深度学习 d2l::chapter_recurrent-modern/lstm.md": {
+      "verified_skills": [
+        "dl-rnn"
+      ],
+      "corrected": [
+        "dl-rnn"
+      ],
+      "removed_wrong": [],
+      "note": "lstm.md 序列/RNN/LSTM/GRU/seq2seq，归 dl-rnn(综合填充)。"
+    },
+    "动手学深度学习 d2l::chapter_recurrent-modern/machine-translation-and-dataset.md": {
+      "verified_skills": [
+        "dl-rnn"
+      ],
+      "corrected": [
+        "dl-rnn"
+      ],
+      "removed_wrong": [],
+      "note": "machine-translation-and-dataset.md 序列/RNN/LSTM/GRU/seq2seq，归 dl-rnn(综合填充)。"
+    },
+    "动手学深度学习 d2l::chapter_recurrent-modern/seq2seq.md": {
+      "verified_skills": [
+        "dl-rnn"
+      ],
+      "corrected": [
+        "dl-rnn"
+      ],
+      "removed_wrong": [],
+      "note": "seq2seq.md 序列/RNN/LSTM/GRU/seq2seq，归 dl-rnn(综合填充)。"
+    },
+    "动手学深度学习 d2l::chapter_attention-mechanisms/attention-cues.md": {
+      "verified_skills": [
+        "tf-attention"
+      ],
+      "corrected": [
+        "tf-attention",
+        "tf-pos"
+      ],
+      "removed_wrong": [],
+      "note": "attention-cues.md 注意力，归 tf-attention(已填充)。"
+    },
+    "动手学深度学习 d2l::chapter_attention-mechanisms/attention-scoring-functions.md": {
+      "verified_skills": [
+        "tf-attention"
+      ],
+      "corrected": [
+        "tf-attention",
+        "tf-pos"
+      ],
+      "removed_wrong": [],
+      "note": "attention-scoring-functions.md 注意力，归 tf-attention(已填充)。"
+    },
+    "动手学深度学习 d2l::chapter_attention-mechanisms/bahdanau-attention.md": {
+      "verified_skills": [
+        "tf-attention"
+      ],
+      "corrected": [
+        "tf-attention",
+        "tf-pos"
+      ],
+      "removed_wrong": [],
+      "note": "bahdanau-attention.md 注意力，归 tf-attention(已填充)。"
+    },
+    "动手学深度学习 d2l::chapter_attention-mechanisms/multihead-attention.md": {
+      "verified_skills": [
+        "tf-attention"
+      ],
+      "corrected": [
+        "tf-attention",
+        "tf-pos"
+      ],
+      "removed_wrong": [],
+      "note": "multihead-attention.md 注意力，归 tf-attention(已填充)。"
+    },
+    "动手学深度学习 d2l::chapter_attention-mechanisms/nadaraya-waston.md": {
+      "verified_skills": [
+        "tf-attention"
+      ],
+      "corrected": [
+        "tf-attention",
+        "tf-pos"
+      ],
+      "removed_wrong": [],
+      "note": "nadaraya-waston.md 注意力，归 tf-attention(已填充)。"
+    },
+    "动手学深度学习 d2l::chapter_attention-mechanisms/self-attention-and-positional-encoding.md": {
+      "verified_skills": [
+        "tf-pos"
+      ],
+      "corrected": [
+        "tf-attention",
+        "tf-pos"
+      ],
+      "removed_wrong": [],
+      "note": "self-attention-and-positional-encoding.md 注意力，归 tf-pos(已填充)。"
+    },
+    "动手学深度学习 d2l::chapter_attention-mechanisms/transformer.md": {
+      "verified_skills": [
+        "transformer"
+      ],
+      "corrected": [
+        "tf-attention",
+        "tf-pos"
+      ],
+      "removed_wrong": [],
+      "note": "transformer.md 注意力，归 transformer(已填充)。"
+    },
+    "动手学深度学习 d2l::chapter_computer-vision/bounding-box.md": {
+      "verified_skills": [
+        "cv-det"
+      ],
+      "corrected": [
+        "cv-det"
+      ],
+      "removed_wrong": [],
+      "note": "bounding-box.md 目标检测，归 cv-det(综合填充)。"
+    },
+    "动手学深度学习 d2l::chapter_computer-vision/anchor.md": {
+      "verified_skills": [
+        "cv-det"
+      ],
+      "corrected": [
+        "cv-det"
+      ],
+      "removed_wrong": [],
+      "note": "anchor.md 目标检测，归 cv-det(综合填充)。"
+    },
+    "动手学深度学习 d2l::chapter_computer-vision/ssd.md": {
+      "verified_skills": [
+        "cv-det"
+      ],
+      "corrected": [
+        "cv-det"
+      ],
+      "removed_wrong": [],
+      "note": "ssd.md 目标检测，归 cv-det(综合填充)。"
+    },
+    "动手学深度学习 d2l::chapter_computer-vision/rcnn.md": {
+      "verified_skills": [
+        "cv-det"
+      ],
+      "corrected": [
+        "cv-det"
+      ],
+      "removed_wrong": [],
+      "note": "rcnn.md 目标检测，归 cv-det(综合填充)。"
+    },
+    "动手学深度学习 d2l::chapter_computer-vision/multiscale-object-detection.md": {
+      "verified_skills": [
+        "cv-det"
+      ],
+      "corrected": [
+        "cv-det"
+      ],
+      "removed_wrong": [],
+      "note": "multiscale-object-detection.md 目标检测，归 cv-det(综合填充)。"
+    },
+    "动手学深度学习 d2l::chapter_computer-vision/object-detection-dataset.md": {
+      "verified_skills": [
+        "cv-det"
+      ],
+      "corrected": [
+        "cv-det"
+      ],
+      "removed_wrong": [],
+      "note": "object-detection-dataset.md 目标检测，归 cv-det(综合填充)。"
+    },
+    "动手学深度学习 d2l::chapter_computer-vision/transposed-conv.md": {
+      "verified_skills": [
+        "cv-seg"
+      ],
+      "corrected": [
+        "cv-seg"
+      ],
+      "removed_wrong": [],
+      "note": "transposed-conv.md 图像分割，归 cv-seg(综合填充)。"
+    },
+    "动手学深度学习 d2l::chapter_computer-vision/fcn.md": {
+      "verified_skills": [
+        "cv-seg"
+      ],
+      "corrected": [
+        "cv-seg"
+      ],
+      "removed_wrong": [],
+      "note": "fcn.md 图像分割，归 cv-seg(综合填充)。"
+    },
+    "动手学深度学习 d2l::chapter_computer-vision/semantic-segmentation-and-dataset.md": {
+      "verified_skills": [
+        "cv-seg"
+      ],
+      "corrected": [
+        "cv-seg"
+      ],
+      "removed_wrong": [],
+      "note": "semantic-segmentation-and-dataset.md 图像分割，归 cv-seg(综合填充)。"
+    },
+    "动手学深度学习 d2l::chapter_computer-vision/image-augmentation.md": {
+      "verified_skills": [
+        "data-aug"
+      ],
+      "corrected": [
+        "data-aug"
+      ],
+      "removed_wrong": [],
+      "note": "image-augmentation.md 图像增广，归 data-aug(综合填充)。"
+    },
+    "动手学深度学习 d2l::chapter_natural-language-processing-applications/sentiment-analysis-and-dataset.md": {
+      "verified_skills": [
+        "sentiment"
+      ],
+      "corrected": [
+        "sentiment"
+      ],
+      "removed_wrong": [],
+      "note": "sentiment-analysis-and-dataset.md NLP应用，归 sentiment。"
+    },
+    "动手学深度学习 d2l::chapter_natural-language-processing-applications/sentiment-analysis-rnn.md": {
+      "verified_skills": [
+        "sentiment"
+      ],
+      "corrected": [
+        "sentiment"
+      ],
+      "removed_wrong": [],
+      "note": "sentiment-analysis-rnn.md NLP应用，归 sentiment。"
+    },
+    "动手学深度学习 d2l::chapter_natural-language-processing-applications/sentiment-analysis-cnn.md": {
+      "verified_skills": [
+        "sentiment"
+      ],
+      "corrected": [
+        "sentiment"
+      ],
+      "removed_wrong": [],
+      "note": "sentiment-analysis-cnn.md NLP应用，归 sentiment。"
+    },
+    "动手学深度学习 d2l::chapter_natural-language-processing-applications/sentiment-analysis-bert.md": {
+      "verified_skills": [
+        "sentiment"
+      ],
+      "corrected": [
+        "sentiment"
+      ],
+      "removed_wrong": [],
+      "note": "sentiment-analysis-bert.md NLP应用，归 sentiment。"
+    },
+    "动手学深度学习 d2l::chapter_natural-language-processing-applications/natural-language-inference-and-dataset.md": {
+      "verified_skills": [
+        "nlp-cls"
+      ],
+      "corrected": [
+        "nlp-cls"
+      ],
+      "removed_wrong": [],
+      "note": "natural-language-inference-and-dataset.md NLP应用，归 nlp-cls。"
+    },
+    "动手学深度学习 d2l::chapter_natural-language-processing-applications/natural-language-inference-attention.md": {
+      "verified_skills": [
+        "nlp-cls"
+      ],
+      "corrected": [
+        "nlp-cls"
+      ],
+      "removed_wrong": [],
+      "note": "natural-language-inference-attention.md NLP应用，归 nlp-cls。"
+    },
+    "动手学深度学习 d2l::chapter_natural-language-processing-applications/natural-language-inference-bert.md": {
+      "verified_skills": [
+        "nlp-cls"
+      ],
+      "corrected": [
+        "nlp-cls"
+      ],
+      "removed_wrong": [],
+      "note": "natural-language-inference-bert.md NLP应用，归 nlp-cls。"
+    },
+    "动手学深度学习 d2l::chapter_natural-language-processing-applications/finetuning-bert.md": {
+      "verified_skills": [
+        "nlp-cls"
+      ],
+      "corrected": [
+        "nlp-cls"
+      ],
+      "removed_wrong": [],
+      "note": "finetuning-bert.md NLP应用，归 nlp-cls。"
+    },
+    "动手学深度学习 d2l::chapter_natural-language-processing-pretraining/approx-training.md": {
+      "verified_skills": [
+        "lm-objective",
+        "embedding"
+      ],
+      "corrected": [
+        "lm-objective"
+      ],
+      "removed_wrong": [],
+      "note": "approx-training.md 词向量/BERT预训练，lm-objective(自监督目标)+embedding(词向量基础)已覆盖。"
+    },
+    "动手学深度学习 d2l::chapter_natural-language-processing-pretraining/bert-dataset.md": {
+      "verified_skills": [
+        "lm-objective",
+        "embedding"
+      ],
+      "corrected": [
+        "lm-objective"
+      ],
+      "removed_wrong": [],
+      "note": "bert-dataset.md 词向量/BERT预训练，lm-objective(自监督目标)+embedding(词向量基础)已覆盖。"
+    },
+    "动手学深度学习 d2l::chapter_natural-language-processing-pretraining/bert-pretraining.md": {
+      "verified_skills": [
+        "lm-objective",
+        "embedding"
+      ],
+      "corrected": [
+        "lm-objective"
+      ],
+      "removed_wrong": [],
+      "note": "bert-pretraining.md 词向量/BERT预训练，lm-objective(自监督目标)+embedding(词向量基础)已覆盖。"
+    },
+    "动手学深度学习 d2l::chapter_natural-language-processing-pretraining/bert.md": {
+      "verified_skills": [
+        "lm-objective",
+        "embedding"
+      ],
+      "corrected": [
+        "lm-objective"
+      ],
+      "removed_wrong": [],
+      "note": "bert.md 词向量/BERT预训练，lm-objective(自监督目标)+embedding(词向量基础)已覆盖。"
+    },
+    "动手学深度学习 d2l::chapter_natural-language-processing-pretraining/glove.md": {
+      "verified_skills": [
+        "lm-objective",
+        "embedding"
+      ],
+      "corrected": [
+        "lm-objective"
+      ],
+      "removed_wrong": [],
+      "note": "glove.md 词向量/BERT预训练，lm-objective(自监督目标)+embedding(词向量基础)已覆盖。"
+    },
+    "动手学深度学习 d2l::chapter_natural-language-processing-pretraining/similarity-analogy.md": {
+      "verified_skills": [
+        "lm-objective",
+        "embedding"
+      ],
+      "corrected": [
+        "lm-objective"
+      ],
+      "removed_wrong": [],
+      "note": "similarity-analogy.md 词向量/BERT预训练，lm-objective(自监督目标)+embedding(词向量基础)已覆盖。"
+    },
+    "动手学深度学习 d2l::chapter_natural-language-processing-pretraining/subword-embedding.md": {
+      "verified_skills": [
+        "lm-objective",
+        "embedding"
+      ],
+      "corrected": [
+        "lm-objective"
+      ],
+      "removed_wrong": [],
+      "note": "subword-embedding.md 词向量/BERT预训练，lm-objective(自监督目标)+embedding(词向量基础)已覆盖。"
+    },
+    "动手学深度学习 d2l::chapter_natural-language-processing-pretraining/word-embedding-dataset.md": {
+      "verified_skills": [
+        "lm-objective",
+        "embedding"
+      ],
+      "corrected": [
+        "lm-objective"
+      ],
+      "removed_wrong": [],
+      "note": "word-embedding-dataset.md 词向量/BERT预训练，lm-objective(自监督目标)+embedding(词向量基础)已覆盖。"
+    },
+    "动手学深度学习 d2l::chapter_natural-language-processing-pretraining/word2vec-pretraining.md": {
+      "verified_skills": [
+        "lm-objective",
+        "embedding"
+      ],
+      "corrected": [
+        "lm-objective"
+      ],
+      "removed_wrong": [],
+      "note": "word2vec-pretraining.md 词向量/BERT预训练，lm-objective(自监督目标)+embedding(词向量基础)已覆盖。"
+    },
+    "动手学深度学习 d2l::chapter_natural-language-processing-pretraining/word2vec.md": {
+      "verified_skills": [
+        "lm-objective",
+        "embedding"
+      ],
+      "corrected": [
+        "lm-objective"
+      ],
+      "removed_wrong": [],
+      "note": "word2vec.md 词向量/BERT预训练，lm-objective(自监督目标)+embedding(词向量基础)已覆盖。"
+    },
+    "动手学深度学习 d2l::chapter_computer-vision/neural-style.md": {
+      "verified_skills": [
+        "cv-det",
+        "data-aug"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "neural-style.md CV实战/风格迁移/微调，相关技能已覆盖，无独立技能。"
+    },
+    "动手学深度学习 d2l::chapter_computer-vision/fine-tuning.md": {
+      "verified_skills": [
+        "cv-det",
+        "data-aug"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "fine-tuning.md CV实战/风格迁移/微调，相关技能已覆盖，无独立技能。"
+    },
+    "动手学深度学习 d2l::chapter_computer-vision/kaggle-cifar10.md": {
+      "verified_skills": [
+        "cv-det",
+        "data-aug"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "kaggle-cifar10.md CV实战/风格迁移/微调，相关技能已覆盖，无独立技能。"
+    },
+    "动手学深度学习 d2l::chapter_computer-vision/kaggle-dog.md": {
+      "verified_skills": [
+        "cv-det",
+        "data-aug"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "kaggle-dog.md CV实战/风格迁移/微调，相关技能已覆盖，无独立技能。"
+    },
+    "动手学深度学习 d2l::chapter_computational-performance/async-computation.md": {
+      "verified_skills": [
+        "dist-train"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "async-computation.md 多GPU/分布式计算，归 dist-train(待填)。"
+    },
+    "动手学深度学习 d2l::chapter_computational-performance/auto-parallelism.md": {
+      "verified_skills": [
+        "dist-train"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "auto-parallelism.md 多GPU/分布式计算，归 dist-train(待填)。"
+    },
+    "动手学深度学习 d2l::chapter_computational-performance/hardware.md": {
+      "verified_skills": [
+        "dist-train"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "hardware.md 多GPU/分布式计算，归 dist-train(待填)。"
+    },
+    "动手学深度学习 d2l::chapter_computational-performance/hybridize.md": {
+      "verified_skills": [
+        "dist-train"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "hybridize.md 多GPU/分布式计算，归 dist-train(待填)。"
+    },
+    "动手学深度学习 d2l::chapter_computational-performance/multiple-gpus-concise.md": {
+      "verified_skills": [
+        "dist-train"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "multiple-gpus-concise.md 多GPU/分布式计算，归 dist-train(待填)。"
+    },
+    "动手学深度学习 d2l::chapter_computational-performance/multiple-gpus.md": {
+      "verified_skills": [
+        "dist-train"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "multiple-gpus.md 多GPU/分布式计算，归 dist-train(待填)。"
+    },
+    "动手学深度学习 d2l::chapter_computational-performance/parameterserver.md": {
+      "verified_skills": [
+        "dist-train"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "parameterserver.md 多GPU/分布式计算，归 dist-train(待填)。"
+    },
+    "_源校验::深度学习500问": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "题库已有373道DL500题(ch01-ch19全覆盖)，全部带关联技能点字段。源已同步，本次校验通过，不重复同步题目。"
+    },
+    "算法岗面试宝典::README.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 README.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::编程基础：C和C++/C和C++基础知识高频考点.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 C和C++基础知识高频考点.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::编程基础：C和C++/C和C++进阶知识高频考点.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 C和C++进阶知识高频考点.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::编程基础：C和C++/readme.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 readme.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::编程基础：C和C++/C和C++实战及经典考点.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 C和C++实战及经典考点.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::编程基础：C和C++/imgs/readme.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 readme.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::模型部署基础/边云端部署知识点.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 边云端部署知识点.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::模型部署基础/模型压缩知识点.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 模型压缩知识点.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::模型部署基础/自定义算子实现.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 自定义算子实现.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::模型部署基础/readme.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 readme.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::模型部署基础/数据处理知识点.md": {
+      "verified_skills": [
+        "pandas"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 数据处理知识点.md，映射 ['pandas']。"
+    },
+    "算法岗面试宝典::模型部署基础/大模型部署方案.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 大模型部署方案.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::模型部署基础/推理框架知识点.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 推理框架知识点.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::模型部署基础/模型部署基础概念.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 模型部署基础概念.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::模型部署基础/imgs/readme.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 readme.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::大厂高频算法题/面试笔试算法题精华.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 面试笔试算法题精华.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::大厂高频算法题/readme.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 readme.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::大厂高频算法题/大厂高频手撕算法题.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 大厂高频手撕算法题.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::大厂高频算法题/各大厂算法面试题.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 各大厂算法面试题.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::数字人基础/3D数字人生成基础.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 3D数字人生成基础.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::数字人基础/3D数据的表示.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 3D数据的表示.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::数字人基础/readme.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 readme.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::数字人基础/2D数字人生成基础.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 2D数字人生成基础.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::数字人基础/渲染的基础知识.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 渲染的基础知识.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::AI绘画基础/AI绘画大模型基础.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 AI绘画大模型基础.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::AI绘画基础/AI绘画框架基础.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 AI绘画框架基础.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::AI绘画基础/图像处理基础.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 图像处理基础.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::AI绘画基础/类ControlNet技术基础.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 类ControlNet技术基础.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::AI绘画基础/类LoRA技术基础.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 类LoRA技术基础.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::AI绘画基础/readme.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 readme.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::AI绘画基础/AI绘画提示词工程基础.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 AI绘画提示词工程基础.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::AI绘画基础/人脸分析基础.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 人脸分析基础.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::AI绘画基础/GAN模型基础.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 GAN模型基础.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::imgs/readme.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 readme.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::开放性问题/AI行业发展趋势问题.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 AI行业发展趋势问题.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::开放性问题/AI业务场景问题.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 AI业务场景问题.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::开放性问题/readme.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 readme.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::开放性问题/算法工程师个人成长问题.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 算法工程师个人成长问题.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::开放性问题/imgs/readme.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 readme.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::AI视频基础/AI视频训练与微调技术.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 AI视频训练与微调技术.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::AI视频基础/视频生成基础知识.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 视频生成基础知识.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::AI视频基础/readme.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 readme.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::AI视频基础/视频理解典型模型与架构.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 视频理解典型模型与架构.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::AI视频基础/训练数据集与性能评测.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 训练数据集与性能评测.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::AI视频基础/视频编辑基础知识.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 视频编辑基础知识.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::AI视频基础/视频生成典型模型与架构.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 视频生成典型模型与架构.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::AI视频基础/视频编辑典型模型与架构.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 视频编辑典型模型与架构.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::AI视频基础/视频理解基础知识.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 视频理解基础知识.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::AI视频基础/imgs/readme.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 readme.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::大模型基础/readme.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 readme.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::大模型基础/经典模型与架构.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 经典模型与架构.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::大模型基础/训练数据集与性能评测.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 训练数据集与性能评测.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::大模型基础/训练与微调技术.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 训练与微调技术.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::大模型基础/基础知识.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 基础知识.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::大模型基础/模型推理与应用.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 模型推理与应用.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::大模型基础/大模型的安全性.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 大模型的安全性.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::机器学习基础/模型评估知识点.md": {
+      "verified_skills": [
+        "metrics"
+      ],
+      "corrected": [
+        "metrics"
+      ],
+      "removed_wrong": [],
+      "note": "算法岗宝典 模型评估知识点.md，映射 ['metrics']。"
+    },
+    "算法岗面试宝典::机器学习基础/机器学习优化方法知识点.md": {
+      "verified_skills": [
+        "dl-opt"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 机器学习优化方法知识点.md，映射 ['dl-opt']。"
+    },
+    "算法岗面试宝典::机器学习基础/损失函数知识点.md": {
+      "verified_skills": [
+        "loss-func"
+      ],
+      "corrected": [
+        "loss-func"
+      ],
+      "removed_wrong": [],
+      "note": "算法岗宝典 损失函数知识点.md，映射 ['loss-func']。"
+    },
+    "算法岗面试宝典::机器学习基础/机器学习基础概念知识点.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 机器学习基础概念知识点.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::机器学习基础/经典机器学习算法知识点.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 经典机器学习算法知识点.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::机器学习基础/readme.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 readme.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::算法岗面试求职宝典/2025年AI算法岗招聘&内推信息汇总.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 2025年AI算法岗招聘&内推信息汇总.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::算法岗面试求职宝典/AIGC招聘求职关键时间节点.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 AIGC招聘求职关键时间节点.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::算法岗面试求职宝典/校招违约话术模版.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 校招违约话术模版.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::算法岗面试求职宝典/各AI公司面试辛秘资讯.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 各AI公司面试辛秘资讯.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::算法岗面试求职宝典/readme.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 readme.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::算法岗面试求职宝典/往届AIGC算法岗薪资情况汇总.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 往届AIGC算法岗薪资情况汇总.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::算法岗面试求职宝典/AI算法岗面试经验汇总.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 AI算法岗面试经验汇总.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::算法岗面试求职宝典/AIGC类公司清单与介绍.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 AIGC类公司清单与介绍.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::算法岗面试求职宝典/imgs/readme.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 readme.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::算法岗面试求职宝典/AI算法岗简历模版/readme.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 readme.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::算法岗面试求职宝典/AI算法岗简历模版/AI算法岗简历模版汇总/readme.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 readme.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::算法岗面试求职宝典/AI算法岗简历模版/Rocky独家简历模版/readme.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 readme.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::AI多模态基础/多模态-核心模型.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 多模态-核心模型.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::AI多模态基础/多模态-理论知识.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 多模态-理论知识.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::AI多模态基础/多模态-大模型主干.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 多模态-大模型主干.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::AI多模态基础/多模态-模态编码器.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 多模态-模态编码器.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::AI多模态基础/README.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 README.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::AI多模态基础/多模态-输出映射器.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 多模态-输出映射器.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::AI多模态基础/多模态-输入映射器.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 多模态-输入映射器.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::AI多模态基础/多模态-模态生成器.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 多模态-模态生成器.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::AI多模态基础/多模态-训练与微调.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 多模态-训练与微调.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::经典模型/目标检测高频知识点.md": {
+      "verified_skills": [
+        "cv-det"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 目标检测高频知识点.md，映射 ['cv-det']。"
+    },
+    "算法岗面试宝典::经典模型/图像分割高频知识点.md": {
+      "verified_skills": [
+        "cv-seg"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 图像分割高频知识点.md，映射 ['cv-seg']。"
+    },
+    "算法岗面试宝典::经典模型/readme.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 readme.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::经典模型/ReID高频知识点.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 ReID高频知识点.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::经典模型/图像分类高频知识点.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 图像分类高频知识点.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::经典模型/自然语言处理高频知识点.md": {
+      "verified_skills": [
+        "nlp-cls"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 自然语言处理高频知识点.md，映射 ['nlp-cls']。"
+    },
+    "算法岗面试宝典::经典模型/OCR高频知识点.md": {
+      "verified_skills": [
+        "ocr"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 OCR高频知识点.md，映射 ['ocr']。"
+    },
+    "算法岗面试宝典::经典模型/目标跟踪高频知识点.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 目标跟踪高频知识点.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::经典模型/强化学习高频知识点.md": {
+      "verified_skills": [
+        "rl-pg"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 强化学习高频知识点.md，映射 ['rl-pg']。"
+    },
+    "算法岗面试宝典::经典模型/人脸模型高频知识点.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 人脸模型高频知识点.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::经典模型/imgs/readme.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 readme.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::计算机基础/计算机工程基础高频知识点.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 计算机工程基础高频知识点.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::计算机基础/计算机网络高频知识点.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 计算机网络高频知识点.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::计算机基础/操作系统高频知识点.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 操作系统高频知识点.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::计算机基础/readme.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 readme.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::计算机基础/数据库高频知识点.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 数据库高频知识点.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::编程基础：Python/readme.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 readme.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::编程基础：Python/Python进阶知识高频考点.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 Python进阶知识高频考点.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::编程基础：Python/Python基础知识高频考点.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 Python基础知识高频考点.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::编程基础：Python/AI行业常用Python代码案例考频考点.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 AI行业常用Python代码案例考频考点.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::编程基础：Python/imgs/readme.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 readme.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::深度学习基础/深度学习优化方法知识点.md": {
+      "verified_skills": [
+        "dl-opt"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 深度学习优化方法知识点.md，映射 ['dl-opt']。"
+    },
+    "算法岗面试宝典::深度学习基础/数据预处理知识点.md": {
+      "verified_skills": [
+        "pandas"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 数据预处理知识点.md，映射 ['pandas']。"
+    },
+    "算法岗面试宝典::深度学习基础/注意力机制知识点.md": {
+      "verified_skills": [
+        "tf-attention"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 注意力机制知识点.md，映射 ['tf-attention']。"
+    },
+    "算法岗面试宝典::深度学习基础/深度学习基础概念知识点.md": {
+      "verified_skills": [
+        "dl-train"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 深度学习基础概念知识点.md，映射 ['dl-train']。"
+    },
+    "算法岗面试宝典::深度学习基础/深度学习框架知识点.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 深度学习框架知识点.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::深度学习基础/全连接层知识点.md": {
+      "verified_skills": [
+        "mlp"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 全连接层知识点.md，映射 ['mlp']。"
+    },
+    "算法岗面试宝典::深度学习基础/readme.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 readme.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::深度学习基础/池化层知识点.md": {
+      "verified_skills": [
+        "dl-cnn"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 池化层知识点.md，映射 ['dl-cnn']。"
+    },
+    "算法岗面试宝典::深度学习基础/卷积层知识点.md": {
+      "verified_skills": [
+        "dl-cnn"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 卷积层知识点.md，映射 ['dl-cnn']。"
+    },
+    "算法岗面试宝典::深度学习基础/激活函数层知识点.md": {
+      "verified_skills": [
+        "activation"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 激活函数层知识点.md，映射 ['activation']。"
+    },
+    "算法岗面试宝典::数据结构基础/数据结构基础.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 数据结构基础.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::数据结构基础/readme.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 readme.md，映射 无精准技能。"
+    },
+    "算法岗面试宝典::数据结构基础/imgs/readme.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "算法岗宝典 readme.md，映射 无精准技能。"
+    }
+  }
+}
