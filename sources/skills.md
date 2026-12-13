@@ -125,7 +125,7 @@
 | `data-aug` | 数据增强 | Mixup/CutMix/RandAugment/AutoAugment、语义保持约束 | 待攻克 | — | — | 机器学习 | DL 综述 2026-11-25 |
 | `distribution-shift` | 分布偏移与域适应 | 协变量/标签/概念偏移、经验风险 vs 真实风险、重要性加权、在线学习与反馈循环 | 待攻克 | — | — | 机器学习 | 动手学深度学习·环境分布偏移 2026-12-13 |
 
-## 进阶（153）
+## 进阶（154）
 
 | id | 技能 | 学习要点 | 状态 | 父节点 | 子节点 | 所属子领域 | 来源 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -281,6 +281,7 @@
 | `pbr` | 基于物理的渲染 | PBR 材质与光照模型、仿真保真度与实时渲染权衡 | 待攻克 | — | — | 数字孪生与仿真 | 物理 AI 标签体系 2026-11-25 |
 | `sensor-sim` | 传感器仿真 | 相机-LiDAR 联合生成、多视角同步与传感器噪声建模 | 待攻克 | — | — | 数字孪生与仿真 | 物理 AI 标签体系 2026-11-25 |
 | `video-curation` | 视频数据策展管线 | 动态密度+画质过滤、物理信息丰富度过滤（Cosmos 20M 小时→亿级片段） | 待攻克 | — | — | 物理AI 数据工厂 | 物理 AI 标签体系 2026-11-25 |
+| `rec-system` | 推荐系统 | MF(user/item偏置)、FM(二阶交叉线性复杂度)、AutoRec、CTR预估 | 待攻克 | — | — | 机器学习 | 动手学深度学习 2026-12-13 |
 
 ## 高阶（130）
 
@@ -448,7 +449,7 @@
 | L1-机器人学入门核心 | 概述 → 运动学 → 动力学 → 控制 → 规划 → 感知 → SLAM → 操作 → 移动机器人 → RL → ROS | robot-overview → kinematics → ro-dyn → ro-control → path-planning → sensors → slam → manipulation → mobile-robots → il → rl-robot → ros2 |
 | L1-自动驾驶入门核心 | 概述 → 传感器硬件 → 感知 → 定位地图 → 预测 → 规划决策 → 控制 → 数据集 → 端到端 → V2X → 功能安全 | ad-overview → ad-hw → sensors → cv-det → bev → det-3d → mot → occupancy → ad-localization → hd-map → traj-pred → decision → path-planning → ad-control → ad-datasets → e2e-ad → v2x → ad-safety |
 | 学习路线·AI①数学与工具地基 | 线性代数 → 概率统计 → 微积分 → 信息论 → 优化理论；配套 Python/NumPy/Pandas/PyTorch | math-linear → math-prob → math-calc → math-info → math-opt → python → numpy → pandas → pytorch |
-| 学习路线·AI②机器学习基础 | 线性回归(损失/评估) → 特征工程 → KNN/朴素贝叶斯/HMM → 树模型/SVM/聚类 → 数据增强 → 不平衡 → 分布偏移 → 半监督 | ml-linear → loss-func → metrics → feat-eng → knn → naive-bayes → hmm → ml-tree → ml-svm → ml-cluster → data-aug → imbalanced → distribution-shift → semi-sup |
+| 学习路线·AI②机器学习基础 | 线性回归(损失/评估) → 特征工程 → KNN/朴素贝叶斯/HMM → 树模型/SVM/聚类 → 推荐系统 → 数据增强 → 不平衡 → 分布偏移 → 半监督 | ml-linear → loss-func → metrics → feat-eng → knn → naive-bayes → hmm → ml-tree → ml-svm → ml-cluster → rec-system → data-aug → imbalanced → distribution-shift → semi-sup |
 | 学习路线·AI③神经网络核心 | 张量/矩阵微分 → 激活函数 → 归一化 → 初始化 → 训练范式 → 优化器 → 残差连接 → CNN → RNN | dl-tensor → dl-matrixcalc → activation → norm → init → dl-train → dl-opt → residual → dl-cnn → dl-rnn |
 | 学习路线·AI④注意力与 Transformer | 注意力机制 → 位置编码 → Transformer → 词嵌入/对比学习 → 掩码重建 | tf-attention → tf-pos → transformer → embedding → contrastive → mask-recon |
 | 学习路线·AI⑤自然语言处理 | 文本分类 → 情感分析 → 命名实体识别 → 信息抽取 → 机器翻译 → 文本摘要 | nlp-cls → sentiment → ner → ie → mt → summ |

@@ -2720,6 +2720,14 @@ questions = [
 ]
 
 [[link]]
+id = "rec-system"
+neighbors = ["ml-linear", "metrics", "ml-tree", "ml-svm", "ml-cluster", "knn", "naive-bayes", "hmm"]
+positions = [
+]
+questions = [
+]
+
+[[link]]
 id = "nodejs"
 neighbors = ["python", "cpp", "go-lang", "java", "js-ts", "rust"]
 positions = [

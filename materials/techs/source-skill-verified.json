@@ -1822,6 +1822,167 @@
       "corrected": [],
       "removed_wrong": [],
       "note": "自定义层：继承 nn.Module 实现无参数层(CenteredLayer)与带参数层(MyLinear)、nn.Parameter、参数管理序列化。属框架工程实现，dl-train 已覆盖训练范式，无独立理论技能，跳过。"
+    },
+    "动手学深度学习 d2l::chapter_deep-learning-computation/deferred-init.md": {
+      "verified_skills": [
+        "init",
+        "dl-train"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "延后初始化：数据首次前向传播时框架动态推断各层参数形状，MXNet用-1表示未知维度。属框架工程机制，init/dl-train 已覆盖参数初始化范式，无独立理论技能，跳过。"
+    },
+    "动手学深度学习 d2l::chapter_deep-learning-computation/model-construction.md": {
+      "verified_skills": [
+        "dl-train",
+        "pt-autograd"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "层和块：Block/Module 抽象、Sequential 顺序块、自定义块、在前向传播中嵌控制流/常量参数、参数绑定。属框架工程实现，dl-train 训练范式+pt-autograd 已覆盖，权重共享概念在 dl-cnn/dl-rnn 已讲，跳过。"
+    },
+    "动手学深度学习 d2l::chapter_deep-learning-computation/parameters.md": {
+      "verified_skills": [
+        "init",
+        "dl-train"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "参数管理：参数访问(weight/bias/grad)、一次性收集、嵌套块参数、内置/自定义初始化、参数绑定(权重共享)。均属 init(初始化)+dl-train(参数管理)已覆盖内容，工程 API 细节，跳过。"
+    },
+    "动手学深度学习 d2l::chapter_deep-learning-computation/read-write.md": {
+      "verified_skills": [
+        "dl-train"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "读写文件：张量 load/save、模型参数 save_parameters/load_parameters。属框架序列化工程细节，无独立理论技能，dl-train 已覆盖模型持久化范式，跳过。"
+    },
+    "动手学深度学习 d2l::chapter_deep-learning-computation/use-gpu.md": {
+      "verified_skills": [
+        "cuda",
+        "dl-train"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "计算设备与GPU：CPU/GPU张量存储、复制开销、神经网络与GPU。属框架设备工程，cuda 技能已覆盖 GPU 计算，dl-train 已覆盖训练设备选择，跳过。"
+    },
+    "动手学深度学习 d2l::chapter_appendix-tools-for-deep-learning/aws.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "使用Amazon EC2实例：云上GPU环境搭建工具说明，无算法技能映射，跳过。"
+    },
+    "动手学深度学习 d2l::chapter_appendix-tools-for-deep-learning/contributing.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "为本书做贡献：项目协作流程说明，无算法技能映射，跳过。"
+    },
+    "动手学深度学习 d2l::chapter_appendix-tools-for-deep-learning/d2l.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "d2l API文档：框架工具接口说明，无算法技能映射，跳过。"
+    },
+    "动手学深度学习 d2l::chapter_appendix-tools-for-deep-learning/jupyter.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "使用Jupyter Notebook：开发工具使用说明，无算法技能映射，跳过。"
+    },
+    "动手学深度学习 d2l::chapter_appendix-tools-for-deep-learning/sagemaker.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "使用Amazon SageMaker：云训练平台工具说明，无算法技能映射，跳过。"
+    },
+    "动手学深度学习 d2l::chapter_appendix-tools-for-deep-learning/selecting-servers-gpus.md": {
+      "verified_skills": [
+        "cuda"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "选择服务器和GPU：硬件选型与GPU采购建议，cuda 技能已覆盖GPU计算，属工具选购指南，跳过。"
+    },
+    "动手学深度学习 d2l::contrib/chapter_recommender-systems/mf.md": {
+      "verified_skills": [
+        "rec-system",
+        "embedding"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "矩阵分解MF：用户/物品低秩分解、偏置项、正则化MSE、稀疏观测损失。无现有推荐技能——新建 rec-system.md 完整落文档，embedding 覆盖向量表示。"
+    },
+    "动手学深度学习 d2l::contrib/chapter_recommender-systems/fm.md": {
+      "verified_skills": [
+        "rec-system",
+        "ml-linear"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "因子分解机FM：二阶特征交叉、O(kd)高效重组推导、稀疏线性复杂度、MSE/CE/BPR损失。落入 rec-system.md，线性回归基础在 ml-linear。"
+    },
+    "动手学深度学习 d2l::contrib/chapter_recommender-systems/autorec.md": {
+      "verified_skills": [
+        "rec-system"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "AutoRec：自编码器非线性协同过滤、重构评分矩阵、仅已知评分计算损失、item/user两种变体。落入 rec-system.md。"
+    },
+    "动手学深度学习 d2l::contrib/chapter_recommender-systems/ctr.md": {
+      "verified_skills": [
+        "rec-system",
+        "feat-eng"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "CTR预估：点击率二分类范式、Criteo 34字段数据集、类别特征独热。落入 rec-system.md 的CTR章节，特征处理在 feat-eng。"
+    },
+    "动手学深度学习 d2l::contrib/chapter_recommender-systems/movielens.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "MovieLens数据集：推荐系统基准数据集说明与加载，纯数据资源介绍，无独立技能映射，跳过。"
+    },
+    "动手学深度学习 d2l::contrib/to-rm-mx-contrib-text/chapter_natural-language-processing/machine-translation.md": {
+      "verified_skills": [
+        "mt",
+        "tf-attention",
+        "seq2seq"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "机器翻译：注意力编码器-解码器、beam search预测不定长序列、BLEU评价。核心已被 mt/transformer注意力/seq2seq 覆盖，代码实战跳过。"
+    },
+    "动手学深度学习 d2l::contrib/to-rm-mx-contrib-text/chapter_natural-language-processing/sentiment-analysis-cnn.md": {
+      "verified_skills": [
+        "sentiment",
+        "dl-cnn",
+        "embedding"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "textCNN文本情感分类：一维卷积层、时序最大池化、预训练词向量。已被 sentiment/dl-cnn/embedding 覆盖，代码实战跳过。"
+    },
+    "动手学深度学习 d2l::contrib/to-rm-mx-contrib-text/chapter_natural-language-processing/sentiment-analysis-rnn.md": {
+      "verified_skills": [
+        "sentiment",
+        "dl-rnn",
+        "embedding"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "RNN文本情感分类：循环神经网络+词向量做情感二分类。已被 sentiment/dl-rnn/embedding 覆盖，代码实战跳过。"
+    },
+    "动手学深度学习 d2l::contrib/to-rm-mx-contrib-text/chapter_natural-language-processing/similarity-analogy.md": {
+      "verified_skills": [
+        "embedding"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "求近义词和类比词：词向量余弦相似度、词类比(word2vec king-queen)。已被 embedding 覆盖，代码实战跳过。"
     }
   }
 }

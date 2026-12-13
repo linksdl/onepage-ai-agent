@@ -1904,6 +1904,14 @@ status = "planned"
 subdomains = ["物理AI 数据工厂"]
 
 [[skill]]
+id = "rec-system"
+name = "推荐系统"
+note = "MF(user/item偏置)、FM(二阶交叉线性复杂度)、AutoRec、CTR预估"
+level = "进阶"
+status = "planned"
+subdomains = ["机器学习"]
+
+[[skill]]
 id = "nodejs"
 name = "NodeJs"
 note = "事件循环与异步 I/O、npm 生态、Node 服务端工程"
@@ -3096,8 +3104,8 @@ skills = ["math-linear", "math-prob", "math-calc", "math-info", "math-opt", "pyt
 
 [[module]]
 name = "学习路线·AI②机器学习基础"
-note = "线性回归(损失/评估) → 特征工程 → KNN/朴素贝叶斯/HMM → 树模型/SVM/聚类 → 数据增强 → 不平衡 → 分布偏移 → 半监督"
-skills = ["ml-linear", "loss-func", "metrics", "feat-eng", "knn", "naive-bayes", "hmm", "ml-tree", "ml-svm", "ml-cluster", "data-aug", "imbalanced", "distribution-shift", "semi-sup"]
+note = "线性回归(损失/评估) → 特征工程 → KNN/朴素贝叶斯/HMM → 树模型/SVM/聚类 → 推荐系统 → 数据增强 → 不平衡 → 分布偏移 → 半监督"
+skills = ["ml-linear", "loss-func", "metrics", "feat-eng", "knn", "naive-bayes", "hmm", "ml-tree", "ml-svm", "ml-cluster", "rec-system", "data-aug", "imbalanced", "distribution-shift", "semi-sup"]
 
 [[module]]
 name = "学习路线·AI③神经网络核心"
@@ -3398,7 +3406,7 @@ name = "人工智能"
 prefix = "算法"
 note = "算法工程师的地基：经典机器学习方法与深度学习训练工程。"
 color = "#38bdf8"
-skills = ["ml-linear", "metrics", "norm", "activation", "pt-autograd", "pt-data", "ml-tree", "ml-svm", "ml-cluster", "knn", "naive-bayes", "hmm", "dl-cnn", "dl-rnn", "transformer", "dl-train", "cv-det", "cv-seg", "cv-track", "cv-feature", "tf-attention", "tf-pos", "vit", "nlp-cls", "sentiment", "loss-func", "residual", "init", "data-aug", "distribution-shift", "rl-mdp", "rl-pg", "rl-ppo", "embedding", "vlm", "nerf", "gs", "pointcloud", "video-underst", "dqn", "sac", "a2c", "dialog-mgmt", "pose-6d", "depth-est", "mm-fusion", "feat-eng", "imbalanced", "gan-vae", "diffusion", "gnn", "t2i", "asr", "tts", "ocr", "img-edit", "ner", "mt", "summ", "ie", "eval-ml", "rl-lib", "semi-sup", "sparse-reward", "3d-gen", "3d-llm", "contrastive", "mask-recon", "moe", "rl-robot", "model-rl", "offline-rl", "marl", "flow-match", "kg", "safety-align", "automl", "meta-learn", "fed-learn", "t2v", "audio-lm", "omni", "open-vocab", "mlops", "model-monitor", "mamba", "ff-3d", "data-system", "data-loop"]
+skills = ["ml-linear", "metrics", "norm", "activation", "pt-autograd", "pt-data", "ml-tree", "ml-svm", "ml-cluster", "knn", "naive-bayes", "hmm", "dl-cnn", "dl-rnn", "transformer", "dl-train", "cv-det", "cv-seg", "cv-track", "cv-feature", "tf-attention", "tf-pos", "vit", "nlp-cls", "sentiment", "loss-func", "residual", "init", "data-aug", "distribution-shift", "rl-mdp", "rl-pg", "rl-ppo", "embedding", "vlm", "nerf", "gs", "pointcloud", "video-underst", "dqn", "sac", "a2c", "dialog-mgmt", "pose-6d", "depth-est", "mm-fusion", "feat-eng", "imbalanced", "gan-vae", "diffusion", "gnn", "t2i", "asr", "tts", "ocr", "img-edit", "ner", "mt", "summ", "ie", "eval-ml", "rl-lib", "semi-sup", "sparse-reward", "3d-gen", "3d-llm", "rec-system", "contrastive", "mask-recon", "moe", "rl-robot", "model-rl", "offline-rl", "marl", "flow-match", "kg", "safety-align", "automl", "meta-learn", "fed-learn", "t2v", "audio-lm", "omni", "open-vocab", "mlops", "model-monitor", "mamba", "ff-3d", "data-system", "data-loop"]
 
 [[domain]]
 name = "大小模型"

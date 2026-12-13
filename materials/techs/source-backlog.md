@@ -15,10 +15,10 @@
 6. 把该文档 key 写入 `docs-reading-state.json` 值为 `已读`，刷新本清单；当天 memory 日志追加一行。
 7. **一轮只处理 1 篇文档**；不 commit/push。
 
-## 进度：220/451 篇文档已读
+## 进度：240/451 篇文档已读
 
 
-## 动手学深度学习 d2l（109/129）
+## 动手学深度学习 d2l（129/129）
 
 
 ### chapter_preliminaries
@@ -65,11 +65,11 @@
 | 文档 | 标题/主题 | 状态 |
 |---|---|---|
 | `custom-layer.md` | 自定义层 | ✅ 已读 |
-| `deferred-init.md` | 延后初始化 | ⬜ 待读 |
-| `model-construction.md` | 层和块 | ⬜ 待读 |
-| `parameters.md` | 参数管理 | ⬜ 待读 |
-| `read-write.md` | 读写文件 | ⬜ 待读 |
-| `use-gpu.md` | GPU | ⬜ 待读 |
+| `deferred-init.md` | 延后初始化 | ✅ 已读 |
+| `model-construction.md` | 层和块 | ✅ 已读 |
+| `parameters.md` | 参数管理 | ✅ 已读 |
+| `read-write.md` | 读写文件 | ✅ 已读 |
+| `use-gpu.md` | GPU | ✅ 已读 |
 
 ### chapter_convolutional-neural-networks
 
@@ -209,26 +209,26 @@
 
 | 文档 | 标题/主题 | 状态 |
 |---|---|---|
-| `aws.md` | 使用Amazon EC2实例 | ⬜ 待读 |
-| `contributing.md` | 为本书做贡献 | ⬜ 待读 |
-| `d2l.md` | `d2l` API 文档 | ⬜ 待读 |
-| `jupyter.md` | 使用Jupyter Notebook | ⬜ 待读 |
-| `sagemaker.md` | 使用Amazon SageMaker | ⬜ 待读 |
-| `selecting-servers-gpus.md` | 选择服务器和GPU | ⬜ 待读 |
+| `aws.md` | 使用Amazon EC2实例 | ✅ 已读 |
+| `contributing.md` | 为本书做贡献 | ✅ 已读 |
+| `d2l.md` | `d2l` API 文档 | ✅ 已读 |
+| `jupyter.md` | 使用Jupyter Notebook | ✅ 已读 |
+| `sagemaker.md` | 使用Amazon SageMaker | ✅ 已读 |
+| `selecting-servers-gpus.md` | 选择服务器和GPU | ✅ 已读 |
 
 ### contrib
 
 | 文档 | 标题/主题 | 状态 |
 |---|---|---|
-| `autorec.md` | AutoRec：使用自动编码器预测评分 | ⬜ 待读 |
-| `ctr.md` | 特征丰富的推荐系统 | ⬜ 待读 |
-| `fm.md` | 因子分解机 | ⬜ 待读 |
-| `mf.md` | 矩阵分解 | ⬜ 待读 |
-| `movielens.md` | MovieLens数据集 | ⬜ 待读 |
-| `machine-translation.md` | 机器翻译 | ⬜ 待读 |
-| `sentiment-analysis-cnn.md` | 文本情感分类：使用卷积神经网络（textCNN） | ⬜ 待读 |
-| `sentiment-analysis-rnn.md` | 文本情感分类：使用循环神经网络 | ⬜ 待读 |
-| `similarity-analogy.md` | 求近义词和类比词 | ⬜ 待读 |
+| `autorec.md` | AutoRec：使用自动编码器预测评分 | ✅ 已读 |
+| `ctr.md` | 特征丰富的推荐系统 | ✅ 已读 |
+| `fm.md` | 因子分解机 | ✅ 已读 |
+| `mf.md` | 矩阵分解 | ✅ 已读 |
+| `movielens.md` | MovieLens数据集 | ✅ 已读 |
+| `machine-translation.md` | 机器翻译 | ✅ 已读 |
+| `sentiment-analysis-cnn.md` | 文本情感分类：使用卷积神经网络（textCNN） | ✅ 已读 |
+| `sentiment-analysis-rnn.md` | 文本情感分类：使用循环神经网络 | ✅ 已读 |
+| `similarity-analogy.md` | 求近义词和类比词 | ✅ 已读 |
 
 ## 深度学习500问（23/27）
 

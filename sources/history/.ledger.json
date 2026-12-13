@@ -2273,7 +2273,7 @@
  "site/content/series/_index.md": "4ff8cdc807091f1144c3ccb836199bb0831057dcf7e25ef73b757ada973a8af4",
  "site/content/skills/3d-gen/index.md": "1336854ad513f612eef40f52e295deaedfc7ace8053251827a8ba261d1987d8a",
  "site/content/skills/3d-llm/index.md": "9d559f706927443a6ccb4f06a58ac54a05c34dce6458a7096bda86bb0e188ff2",
- "site/content/skills/_index.md": "40b4bb2b313f223d72f45479e4c7c64b5d11b5124db7ac828ef88b8486261472",
+ "site/content/skills/_index.md": "14a01394761e50d0ea9a9e10de74af818825cf00f518c3821b3d50b8486baad3",
  "site/content/skills/a2a/index.md": "2244e3c5fae446763b92109d3b141b3c4fe020b2d7ff2210c6819ef5de272e5c",
  "site/content/skills/a2c/index.md": "a2d6391be3fa5373a9baf00c45dc934c16d7b978f01bb62ca9205ebc73891e6a",
  "site/content/skills/act/index.md": "41bc962f5439b8e372cad5e8093060ba02bb611e1738958aec4aad07bb574059",
@@ -2548,6 +2548,7 @@
  "site/content/skills/rag/index.md": "5f4274a5e2c3668a717191019e973bfe59d732727edac597d6cf44c1d7451eef",
  "site/content/skills/react/index.md": "994b3a51fbb95f47508f23af16ee22f98ea19d5c01fa16b545bb56fb4d017bab",
  "site/content/skills/reasoning-train/index.md": "741c13c64558facaf037c4f86dfb92f116e13f2b3daec50d91078da16ca62770",
+ "site/content/skills/rec-system/index.md": "1ca10bb3b459a2064e2ee8d95767ed8e913e7f98ec8cdb580db43df3f4c8a326",
  "site/content/skills/reflection/index.md": "5bfb6755c217cc0280a64fa3a517bdeedf4e6c8975da7706b543ca656d054fb5",
  "site/content/skills/reflexion/index.md": "fca96c7447dd3bb5f1a8f7f33c1f2a0011e4b13c8a729d6d6cde55857a374480",
  "site/content/skills/rerank/index.md": "139a7091751f3bf7d9e69bde75754364906d287be34a27a59ca708ccd45689d7",
@@ -5183,6 +5184,7 @@
  "sources/content/skills/rag.md": "224214cea73bba0027fd03c6a9c092b540209ae1175b54cca69d8bf000e8ffca",
  "sources/content/skills/react.md": "da8c5e4661b4bb20630d1b731f8004f0601b21e34187894a7a9cbe7eda607859",
  "sources/content/skills/reasoning-train.md": "8ef626ce0e32e3b469ae923991595e19770ef34ecfb6d5536fbc947210c6ea1c",
+ "sources/content/skills/rec-system.md": "75341cc7533812f57a71c7fe6760cdc7fd8b183f81d09fd54fa4d5e5e6afee93",
  "sources/content/skills/reflection.md": "d946bc59ecd8fbf9a010cb6eb5c66ace2a149e1f3d76f7feb9cf583a8f0a5c5f",
  "sources/content/skills/reflexion.md": "6772145ef38fa0d9270180d6eae6fcece33190d6cecebd47c2f79ff9ad1f4992",
  "sources/content/skills/rerank.md": "b145290a4d65a2f241c3200ced97aa886577dcf5fabfce59b60f0a40eba007d2",
@@ -5291,6 +5293,6 @@
  "sources/positions.md": "a7484828d2f2e6df159590879c11af1184130c138cb773bf68362278846d12bd",
  "sources/research.md": "47e5ca681625fcb2c3f6a03cd380d1a1c612ac88ce0e9e5d36dc40cc993e90bd",
  "sources/resources.md": "4e658ae4147d81bade3c754c5df9f47288a0bf98c06d75fc9ef575741371ab43",
- "sources/skills.md": "95e138e1f403946b1198996a361bd706940d56e19b1c91bf6694fa704fa785d9",
+ "sources/skills.md": "4fc758d25e8798ca5f0587b51f81313dac86e487227b17bb0bb085377a308f81",
  "sources/techs.md": "fef143942cb1cb158bf0afcdb483c8f0c4521f54d0946ecfd2ff376b602d060c"
 }
