@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 22:31"
+updated_at = "2026-12-13 22:32"
 version = 2
 description = "深度研究 Agent：任务分解与反思、多轮检索-阅读-综合、证据溯源与引文、长报告生成、BrowseComp/DeepResearch 复现，含架构、对比表、代码与面试追问链。"
 +++
