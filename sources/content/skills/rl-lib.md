@@ -1,7 +1,7 @@
 +++
 description = "RL 训练框架库：Stable-Baselines3/CleanRL、rl_games/RSL-RL（GPU 并行）、Ray RLlib（分布式），含对比表、代码与面试追问链。"
-version = 2
-updated = "2026-12-13"
+version = 3
+updated = "2026-12-14"
 math = false
 +++
 
@@ -69,6 +69,10 @@ model.save("ppo_model")
 **Ray RLlib** 把环境采样与训练分布到多机多卡，算法覆盖广、支持自定义，适合工业级大规模；但配置复杂、上手成本高。
 
 选型建议：入门/单环境算法验证用 **SB3**；要透明 research 代码用 **CleanRL**；机器人 GPU 并行用 **RSL-RL/rl_games**；多机分布式/生产用 **RLlib**；大模型对齐用 **TRL/veRL**（见 `ft-tools`）。评估要看回报曲线、样本效率、稳定性，注意随机种子。
+
+### 大模型 RL 的 rollout 服务层
+
+大模型强化学习每轮迭代都要生成 rollout、打分、更新权重、再把权重发回推理 worker。rollout 生成的三个约束是：最慢的一条 rollout 拖住下一步、多次尝试共享相同前缀造成重复计算、worker 需按算法要求拿到足够新的权重。NVIDIA Dynamo 作为 rollout 编排与推理引擎之间的服务层，分别用 **KV 感知路由**（在 KV 缓存复用与 worker 负载之间平衡）、**ModelExpress**（从其他 GPU 复用权重 + 只传压缩增量）、**故障恢复**（worker 失效后重路由，替换 worker 用检查点 + 增量追平）应对，并通过开源集成接入 verl、NeMo RL、Slime、prime-rl（[NVIDIA 技术博客，2026-11](https://developer.nvidia.com/blog/reducing-rollout-bottlenecks-in-reinforcement-learning-with-nvidia-dynamo/)）。选型时可据此区分两类框架职责：RL 框架管优化、奖励、样本验收，服务层管路由、worker 管理与权重分发。
 
 ## 面试追问链
 

@@ -890,3 +890,47 @@ skills = ["norm"]
 no = "7.6"
 title = "残差网络（ResNet）"
 skills = ["residual"]
+
+[[course]]
+name = "Happy-LLM：从零开始构建大语言模型（Datawhale）"
+chapter_count = 8
+
+[[course.chapters]]
+no = 1
+title = "NLP 基础概念"
+skills = ["embedding", "tokenization"]
+
+[[course.chapters]]
+no = 2
+title = "Transformer 架构"
+skills = ["tf-attention", "transformer", "tf-pos"]
+
+[[course.chapters]]
+no = 3
+title = "预训练语言模型"
+skills = ["lm-objective", "transformer", "embedding"]
+
+[[course.chapters]]
+no = 4
+title = "大语言模型"
+skills = ["llm", "scaling-law", "lm-objective"]
+
+[[course.chapters]]
+no = 5
+title = "动手搭建大模型"
+skills = ["llm", "tokenization", "tf-pos", "transformer"]
+
+[[course.chapters]]
+no = 6
+title = "大模型训练流程实践"
+skills = ["dist-train", "sft", "lora", "rlhf", "dpo"]
+
+[[course.chapters]]
+no = 7
+title = "大模型应用"
+skills = ["llm-eval", "rag", "vecdb", "agent-framework", "func-call"]
+
+[[course.chapters]]
+no = 8
+title = "大模型强化学习"
+skills = ["grpo", "distill", "rlvr", "rl-agent", "rlhf"]

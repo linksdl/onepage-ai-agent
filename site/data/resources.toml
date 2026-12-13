@@ -120,6 +120,118 @@ color = "#facc15"
 
 
 [[resource]]
+id = "nvidia-halos-safe-av-eval"
+name = "How to Evaluate Autonomous Vehicle Behavior and Safety Performance with NVIDIA Halos SAFE（NVIDIA 技术博客）"
+type = "博客"
+link = "https://developer.nvidia.com/blog/how-to-evaluate-autonomous-vehicle-behavior-and-safety-performance-with-nvidia-halos-safe/"
+note = "Halos SAFE 用仿真做自动驾驶安全评估的三个组件：Scenario Transfer 把行车记录里的危险交互迁入重建场景做压力测试，Safety Reasoner 用视觉语言模型给仿真事件分诊，Data Science 用控制变量法（Sim2Val / X4Val）收紧策略性能估计"
+[[resource.skill]]
+id = "e2e-ad"
+name = "端到端自动驾驶"
+level = "高阶"
+domain = "自动驾驶"
+color = "#ff9f43"
+
+[[resource.skill]]
+id = "ad-safety"
+name = "功能安全与法规"
+level = "高阶"
+domain = "自动驾驶"
+color = "#ff9f43"
+
+[[resource.skill]]
+id = "closed-loop-eval"
+name = "闭环评估"
+level = "高阶"
+domain = "自动驾驶"
+color = "#ff9f43"
+
+[[resource.skill]]
+id = "cosmos"
+name = "NVIDIA Cosmos"
+level = "高阶"
+domain = "物理 AI"
+color = "#c084fc"
+
+[[resource.skill]]
+id = "vlm"
+name = "VLM"
+level = "进阶"
+domain = "大小模型"
+color = "#a78bfa"
+
+
+[[resource]]
+id = "nvidia-nccl-runtime-diagnostics"
+name = "Solve NCCL Communication Issues Faster with Runtime Diagnostics（NVIDIA 技术博客）"
+type = "博客"
+link = "https://developer.nvidia.com/blog/solve-nccl-communication-issues-faster-with-runtime-diagnostics/"
+note = "NCCL 2.32 的运行时诊断：初始化阶段同步运行的主动诊断（含 ib_write_bw 带宽验证）与异步的 RAS 诊断（PCIe / 驱动 / NVLink 一致性、传输路径检测），附网卡被占用与单节点配置漂移两个排查实例"
+[[resource.skill]]
+id = "dist-train"
+name = "分布式训练与框架"
+level = "高阶"
+domain = "大小模型"
+color = "#a78bfa"
+
+[[resource.skill]]
+id = "rl-lib"
+name = "RL 训练框架库"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "llm-system"
+name = "大模型系统架构"
+level = "资深"
+domain = "大小模型"
+color = "#a78bfa"
+
+
+[[resource]]
+id = "nvidia-dynamo-rl-rollout"
+name = "Reducing Rollout Bottlenecks in Reinforcement Learning with NVIDIA Dynamo（NVIDIA 技术博客）"
+type = "博客"
+link = "https://developer.nvidia.com/blog/reducing-rollout-bottlenecks-in-reinforcement-learning-with-nvidia-dynamo/"
+note = "强化学习后训练中 rollout 生成的三个约束（最慢样本、重复前缀、权重新鲜度），以及 Dynamo 用 KV 感知路由、ModelExpress 增量权重分发和故障恢复分别应对的方式，含与 verl / NeMo RL / Slime / prime-rl 的集成"
+[[resource.skill]]
+id = "rl-lib"
+name = "RL 训练框架库"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "rlhf"
+name = "RLHF"
+level = "进阶"
+domain = "大小模型"
+color = "#a78bfa"
+
+[[resource.skill]]
+id = "grpo"
+name = "GRPO"
+level = "进阶"
+domain = "大小模型"
+color = "#a78bfa"
+
+[[resource.skill]]
+id = "infer-kv"
+name = "KV Cache 优化"
+level = "高阶"
+domain = "大小模型"
+color = "#a78bfa"
+
+[[resource.skill]]
+id = "dist-train"
+name = "分布式训练与框架"
+level = "高阶"
+domain = "大小模型"
+color = "#a78bfa"
+
+
+[[resource]]
 id = "pytorch-docs"
 name = "PyTorch 官方文档"
 type = "文档"
@@ -768,6 +880,118 @@ name = "篇章与语义分析"
 level = "进阶"
 domain = "人工智能"
 color = "#38bdf8"
+
+
+[[resource]]
+id = "happy-llm"
+name = "Happy-LLM：从零开始构建大语言模型"
+type = "课程"
+link = "https://github.com/datawhalechina/happy-llm"
+note = "Datawhale 开源教程：NLP 基础 → Transformer → 预训练语言模型 → 动手实现 LLaMA2 并预训练 → 训练流程实践 → 评测 / RAG / Agent → GRPO / On-Policy Distillation / Search-R1 / ReTool"
+[[resource.skill]]
+id = "embedding"
+name = "词向量与文本表示"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "transformer"
+name = "Transformer"
+level = "基础"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "lm-objective"
+name = "语言模型训练目标"
+level = "基础"
+domain = "大小模型"
+color = "#a78bfa"
+
+[[resource.skill]]
+id = "llm"
+name = "LLM"
+level = "进阶"
+domain = "大小模型"
+color = "#a78bfa"
+
+[[resource.skill]]
+id = "dist-train"
+name = "分布式训练与框架"
+level = "高阶"
+domain = "大小模型"
+color = "#a78bfa"
+
+[[resource.skill]]
+id = "sft"
+name = "SFT"
+level = "进阶"
+domain = "大小模型"
+color = "#a78bfa"
+
+[[resource.skill]]
+id = "lora"
+name = "LoRA / QLoRA"
+level = "进阶"
+domain = "大小模型"
+color = "#a78bfa"
+
+[[resource.skill]]
+id = "rlhf"
+name = "RLHF"
+level = "进阶"
+domain = "大小模型"
+color = "#a78bfa"
+
+[[resource.skill]]
+id = "llm-eval"
+name = "大模型评测"
+level = "进阶"
+domain = "大小模型"
+color = "#a78bfa"
+
+[[resource.skill]]
+id = "rag"
+name = "RAG"
+level = "进阶"
+domain = "大小模型"
+color = "#a78bfa"
+
+[[resource.skill]]
+id = "agent-framework"
+name = "Agent 框架工程"
+level = "进阶"
+domain = "AI Agent"
+color = "#f472b6"
+
+[[resource.skill]]
+id = "grpo"
+name = "GRPO"
+level = "进阶"
+domain = "大小模型"
+color = "#a78bfa"
+
+[[resource.skill]]
+id = "distill"
+name = "知识蒸馏"
+level = "高阶"
+domain = "大小模型"
+color = "#a78bfa"
+
+[[resource.skill]]
+id = "rlvr"
+name = "可验证奖励 RL"
+level = "高阶"
+domain = "大小模型"
+color = "#a78bfa"
+
+[[resource.skill]]
+id = "rl-agent"
+name = "RL for Agent"
+level = "高阶"
+domain = "AI Agent"
+color = "#f472b6"
 
 
 [[resource]]
@@ -3137,12 +3361,23 @@ type = "课程"
 link = "https://selfdrivingcars.mit.edu"
 
 [[skill_resource]]
+id = "ad-safety"
+[[skill_resource.res]]
+name = "How to Evaluate Autonomous Vehicle Behavior and Safety Performance with NVIDIA Halos SAFE（NVIDIA 技术博客）"
+type = "博客"
+link = "https://developer.nvidia.com/blog/how-to-evaluate-autonomous-vehicle-behavior-and-safety-performance-with-nvidia-halos-safe/"
+
+[[skill_resource]]
 id = "agent-eval"
 paper = ["arxiv:2612.13448"]
 
 [[skill_resource]]
 id = "agent-framework"
 paper = ["arxiv:2612.16385"]
+[[skill_resource.res]]
+name = "Happy-LLM：从零开始构建大语言模型"
+type = "课程"
+link = "https://github.com/datawhalechina/happy-llm"
 [[skill_resource.res]]
 name = "AI Agent综述"
 type = "专栏"
@@ -3245,6 +3480,10 @@ link = "https://carla.org"
 [[skill_resource]]
 id = "closed-loop-eval"
 paper = ["arxiv:2612.16385"]
+[[skill_resource.res]]
+name = "How to Evaluate Autonomous Vehicle Behavior and Safety Performance with NVIDIA Halos SAFE（NVIDIA 技术博客）"
+type = "博客"
+link = "https://developer.nvidia.com/blog/how-to-evaluate-autonomous-vehicle-behavior-and-safety-performance-with-nvidia-halos-safe/"
 
 [[skill_resource]]
 id = "code-as-action"
@@ -3282,6 +3521,10 @@ id = "cosmos"
 name = "Beyond VLAs: How World Action Models Reshape Robot Manipulation（NVIDIA 技术博客）"
 type = "博客"
 link = "https://developer.nvidia.com/blog/beyond-vlas-how-world-action-models-reshape-robot-manipulation/"
+[[skill_resource.res]]
+name = "How to Evaluate Autonomous Vehicle Behavior and Safety Performance with NVIDIA Halos SAFE（NVIDIA 技术博客）"
+type = "博客"
+link = "https://developer.nvidia.com/blog/how-to-evaluate-autonomous-vehicle-behavior-and-safety-performance-with-nvidia-halos-safe/"
 [[skill_resource.res]]
 name = "NVIDIA Cosmos"
 type = "开源项目"
@@ -3363,8 +3606,27 @@ type = "专栏"
 link = "https://tingdeliu.github.io/Reinforcement-Learning-Survey/"
 
 [[skill_resource]]
+id = "dist-train"
+[[skill_resource.res]]
+name = "Solve NCCL Communication Issues Faster with Runtime Diagnostics（NVIDIA 技术博客）"
+type = "博客"
+link = "https://developer.nvidia.com/blog/solve-nccl-communication-issues-faster-with-runtime-diagnostics/"
+[[skill_resource.res]]
+name = "Reducing Rollout Bottlenecks in Reinforcement Learning with NVIDIA Dynamo（NVIDIA 技术博客）"
+type = "博客"
+link = "https://developer.nvidia.com/blog/reducing-rollout-bottlenecks-in-reinforcement-learning-with-nvidia-dynamo/"
+[[skill_resource.res]]
+name = "Happy-LLM：从零开始构建大语言模型"
+type = "课程"
+link = "https://github.com/datawhalechina/happy-llm"
+
+[[skill_resource]]
 id = "distill"
 paper = ["arxiv:2612.06316", "OmniBrain-0", "arxiv:1503.02531"]
+[[skill_resource.res]]
+name = "Happy-LLM：从零开始构建大语言模型"
+type = "课程"
+link = "https://github.com/datawhalechina/happy-llm"
 
 [[skill_resource]]
 id = "dl-cnn"
@@ -3455,11 +3717,15 @@ link = "https://developer.nvidia.com/blog/running-av-reasoning-models-within-onb
 
 [[skill_resource]]
 id = "e2e-ad"
-paper = ["arxiv:2612.16385", "arxiv:2612.06316"]
+paper = ["arxiv:2612.16385", "arxiv:2612.15210", "arxiv:2612.06316"]
 [[skill_resource.res]]
 name = "Running AV Reasoning Models Within Onboard Compute and Latency Limits（NVIDIA 技术博客）"
 type = "博客"
 link = "https://developer.nvidia.com/blog/running-av-reasoning-models-within-onboard-compute-and-latency-limits/"
+[[skill_resource.res]]
+name = "How to Evaluate Autonomous Vehicle Behavior and Safety Performance with NVIDIA Halos SAFE（NVIDIA 技术博客）"
+type = "博客"
+link = "https://developer.nvidia.com/blog/how-to-evaluate-autonomous-vehicle-behavior-and-safety-performance-with-nvidia-halos-safe/"
 [[skill_resource.res]]
 name = "Apollo"
 type = "文档"
@@ -3472,6 +3738,10 @@ link = "https://github.com/commaai/openpilot"
 name = "CARLA"
 type = "开源项目"
 link = "https://carla.org"
+
+[[skill_resource]]
+id = "e2e-vla"
+paper = ["arxiv:2612.15210"]
 
 [[skill_resource]]
 id = "edge-detection"
@@ -3494,12 +3764,20 @@ id = "embedding"
 name = "动手学自然语言处理"
 type = "课程"
 link = "https://github.com/boyu-ai/Hands-on-NLP"
+[[skill_resource.res]]
+name = "Happy-LLM：从零开始构建大语言模型"
+type = "课程"
+link = "https://github.com/datawhalechina/happy-llm"
 
 [[skill_resource]]
 id = "embodied-data"
 [[skill_resource.res]]
 name = "具身智能数据集"
 type = "专栏"
+
+[[skill_resource]]
+id = "embodied-world-model"
+paper = ["arxiv:2612.15199"]
 
 [[skill_resource]]
 id = "ethercat"
@@ -3556,6 +3834,7 @@ link = "https://tingdeliu.github.io/Spatial-Intelligence-Papers/"
 
 [[skill_resource]]
 id = "flow-match"
+paper = ["arxiv:2612.17024"]
 [[skill_resource.res]]
 name = "OpenPI (π0/π0.5)"
 type = "开源项目"
@@ -3607,6 +3886,15 @@ link = "https://git-scm.com/book/zh/v2"
 
 [[skill_resource]]
 id = "grpo"
+paper = ["arxiv:2612.12533"]
+[[skill_resource.res]]
+name = "Reducing Rollout Bottlenecks in Reinforcement Learning with NVIDIA Dynamo（NVIDIA 技术博客）"
+type = "博客"
+link = "https://developer.nvidia.com/blog/reducing-rollout-bottlenecks-in-reinforcement-learning-with-nvidia-dynamo/"
+[[skill_resource.res]]
+name = "Happy-LLM：从零开始构建大语言模型"
+type = "课程"
+link = "https://github.com/datawhalechina/happy-llm"
 [[skill_resource.res]]
 name = "TRL"
 type = "开源项目"
@@ -3761,6 +4049,13 @@ type = "课程"
 link = "https://github.com/boyu-ai/Hands-on-CV"
 
 [[skill_resource]]
+id = "infer-kv"
+[[skill_resource.res]]
+name = "Reducing Rollout Bottlenecks in Reinforcement Learning with NVIDIA Dynamo（NVIDIA 技术博客）"
+type = "博客"
+link = "https://developer.nvidia.com/blog/reducing-rollout-bottlenecks-in-reinforcement-learning-with-nvidia-dynamo/"
+
+[[skill_resource]]
 id = "instance-seg"
 paper = ["arxiv:1703.06870"]
 [[skill_resource.res]]
@@ -3849,6 +4144,10 @@ link = "https://github.com/huggingface/lerobot"
 [[skill_resource]]
 id = "llm"
 [[skill_resource.res]]
+name = "Happy-LLM：从零开始构建大语言模型"
+type = "课程"
+link = "https://github.com/datawhalechina/happy-llm"
+[[skill_resource.res]]
 name = "LLM综述"
 type = "专栏"
 link = "https://tingdeliu.github.io/LLM-Training-Survey/"
@@ -3862,6 +4161,20 @@ type = "文档"
 link = "https://docs.vllm.ai/"
 
 [[skill_resource]]
+id = "llm-eval"
+[[skill_resource.res]]
+name = "Happy-LLM：从零开始构建大语言模型"
+type = "课程"
+link = "https://github.com/datawhalechina/happy-llm"
+
+[[skill_resource]]
+id = "llm-system"
+[[skill_resource.res]]
+name = "Solve NCCL Communication Issues Faster with Runtime Diagnostics（NVIDIA 技术博客）"
+type = "博客"
+link = "https://developer.nvidia.com/blog/solve-nccl-communication-issues-faster-with-runtime-diagnostics/"
+
+[[skill_resource]]
 id = "lm-objective"
 [[skill_resource.res]]
 name = "Understanding Positional Embeddings in Modern LLMs（Ahead of AI）"
@@ -3872,12 +4185,20 @@ name = "动手学自然语言处理"
 type = "课程"
 link = "https://github.com/boyu-ai/Hands-on-NLP"
 [[skill_resource.res]]
+name = "Happy-LLM：从零开始构建大语言模型"
+type = "课程"
+link = "https://github.com/datawhalechina/happy-llm"
+[[skill_resource.res]]
 name = "The Illustrated GPT-2"
 type = "博客"
 link = "https://jalammar.github.io/illustrated-gpt2/"
 
 [[skill_resource]]
 id = "lora"
+[[skill_resource.res]]
+name = "Happy-LLM：从零开始构建大语言模型"
+type = "课程"
+link = "https://github.com/datawhalechina/happy-llm"
 [[skill_resource.res]]
 name = "PEFT"
 type = "开源项目"
@@ -4246,6 +4567,13 @@ type = "开源项目"
 link = "https://github.com/ggerganov/llama.cpp"
 
 [[skill_resource]]
+id = "rag"
+[[skill_resource.res]]
+name = "Happy-LLM：从零开始构建大语言模型"
+type = "课程"
+link = "https://github.com/datawhalechina/happy-llm"
+
+[[skill_resource]]
 id = "react"
 paper = ["ReAct"]
 [[skill_resource.res]]
@@ -4277,7 +4605,22 @@ link = "https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm"
 
 [[skill_resource]]
 id = "rl-agent"
-paper = ["arxiv:2612.13448"]
+paper = ["arxiv:2612.13448", "arxiv:2612.12533"]
+[[skill_resource.res]]
+name = "Happy-LLM：从零开始构建大语言模型"
+type = "课程"
+link = "https://github.com/datawhalechina/happy-llm"
+
+[[skill_resource]]
+id = "rl-lib"
+[[skill_resource.res]]
+name = "Solve NCCL Communication Issues Faster with Runtime Diagnostics（NVIDIA 技术博客）"
+type = "博客"
+link = "https://developer.nvidia.com/blog/solve-nccl-communication-issues-faster-with-runtime-diagnostics/"
+[[skill_resource.res]]
+name = "Reducing Rollout Bottlenecks in Reinforcement Learning with NVIDIA Dynamo（NVIDIA 技术博客）"
+type = "博客"
+link = "https://developer.nvidia.com/blog/reducing-rollout-bottlenecks-in-reinforcement-learning-with-nvidia-dynamo/"
 
 [[skill_resource]]
 id = "rl-mdp"
@@ -4343,6 +4686,17 @@ type = "开源项目"
 link = "https://github.com/leggedrobotics/rsl_rl"
 
 [[skill_resource]]
+id = "rlhf"
+[[skill_resource.res]]
+name = "Reducing Rollout Bottlenecks in Reinforcement Learning with NVIDIA Dynamo（NVIDIA 技术博客）"
+type = "博客"
+link = "https://developer.nvidia.com/blog/reducing-rollout-bottlenecks-in-reinforcement-learning-with-nvidia-dynamo/"
+[[skill_resource.res]]
+name = "Happy-LLM：从零开始构建大语言模型"
+type = "课程"
+link = "https://github.com/datawhalechina/happy-llm"
+
+[[skill_resource]]
 id = "rlhf-robot"
 [[skill_resource.res]]
 name = "TRL"
@@ -4356,6 +4710,10 @@ link = "https://github.com/roboterax/Fast-RUA"
 [[skill_resource]]
 id = "rlvr"
 paper = ["arxiv:2612.13448"]
+[[skill_resource.res]]
+name = "Happy-LLM：从零开始构建大语言模型"
+type = "课程"
+link = "https://github.com/datawhalechina/happy-llm"
 
 [[skill_resource]]
 id = "ro-control"
@@ -4490,6 +4848,7 @@ link = "https://rail.eecs.berkeley.edu/deeprlcourse/"
 
 [[skill_resource]]
 id = "safety-layer"
+paper = ["arxiv:2612.17024"]
 [[skill_resource.res]]
 name = "基于控制屏障函数二次规划的安全关键系统控制"
 type = "学术"
@@ -4519,6 +4878,10 @@ link = "https://github.com/boyu-ai/Hands-on-CV"
 
 [[skill_resource]]
 id = "sft"
+[[skill_resource.res]]
+name = "Happy-LLM：从零开始构建大语言模型"
+type = "课程"
+link = "https://github.com/datawhalechina/happy-llm"
 [[skill_resource.res]]
 name = "TRL"
 type = "开源项目"
@@ -4649,6 +5012,10 @@ type = "开源项目"
 link = "https://github.com/karpathy/minbpe"
 
 [[skill_resource]]
+id = "tool-routing"
+paper = ["arxiv:2612.12533"]
+
+[[skill_resource]]
 id = "transfer-learning"
 paper = ["arxiv:1911.02685"]
 [[skill_resource.res]]
@@ -4666,6 +5033,10 @@ link = "https://magazine.sebastianraschka.com/p/understanding-positional-embeddi
 name = "动手学自然语言处理"
 type = "课程"
 link = "https://github.com/boyu-ai/Hands-on-NLP"
+[[skill_resource.res]]
+name = "Happy-LLM：从零开始构建大语言模型"
+type = "课程"
+link = "https://github.com/datawhalechina/happy-llm"
 [[skill_resource.res]]
 name = "动手学深度学习"
 type = "课程"
@@ -4730,7 +5101,7 @@ link = "https://github.com/facebookresearch/sam2"
 
 [[skill_resource]]
 id = "vla"
-paper = ["arxiv:2612.17132", "arxiv:2612.06021", "OmniBrain-0", "arxiv:2610.28480", "arxiv:2610.15625", "arxiv:2608.04404", "arxiv:2608.02365", "arxiv:2607.24008", "arxiv:2606.17906", "arxiv:2606.08015", "arxiv:2605.03065", "arxiv:2604.23073", "arxiv:2603.16666", "arxiv:2602.15922", "arxiv:2602.07837", "arxiv:2512.05964", "arxiv:2512.01031", "arxiv:2511.07820", "arxiv:2508.08241", "arxiv:2506.15799", "arxiv:2506.07339", "arxiv:2504.16054", "arxiv:2503.14734", "arxiv:2503.02881", "arxiv:2410.24164", "arxiv:2410.21229", "arxiv:2409.00588", "arxiv:2408.00714", "arxiv:2406.09246", "arxiv:2312.08344", "arxiv:2307.15818", "arxiv:2307.08691", "arxiv:2304.13705", "arxiv:2212.06817", "arxiv:2210.02747", "arxiv:2205.14135", "arxiv:2204.07137", "arxiv:2107.04034", "arxiv:2106.09685", "arxiv:2104.02180", "arxiv:2010.11929", "arxiv:1912.01603", "arxiv:1906.08253", "arxiv:1810.02890", "arxiv:1805.12114", "arxiv:1804.02717", "arxiv:1801.01290", "arxiv:1711.05101", "arxiv:1707.06347", "arxiv:1706.03762", "arxiv:1512.03385", "arxiv:1412.6980", "arxiv:1011.0686"]
+paper = ["arxiv:2612.17132", "arxiv:2612.17206", "arxiv:2612.17024", "arxiv:2612.15210", "arxiv:2612.06021", "OmniBrain-0", "arxiv:2610.28480", "arxiv:2610.15625", "arxiv:2608.04404", "arxiv:2608.02365", "arxiv:2607.24008", "arxiv:2606.17906", "arxiv:2606.08015", "arxiv:2605.03065", "arxiv:2604.23073", "arxiv:2603.16666", "arxiv:2602.15922", "arxiv:2602.07837", "arxiv:2512.05964", "arxiv:2512.01031", "arxiv:2511.07820", "arxiv:2508.08241", "arxiv:2506.15799", "arxiv:2506.07339", "arxiv:2504.16054", "arxiv:2503.14734", "arxiv:2503.02881", "arxiv:2410.24164", "arxiv:2410.21229", "arxiv:2409.00588", "arxiv:2408.00714", "arxiv:2406.09246", "arxiv:2312.08344", "arxiv:2307.15818", "arxiv:2307.08691", "arxiv:2304.13705", "arxiv:2212.06817", "arxiv:2210.02747", "arxiv:2205.14135", "arxiv:2204.07137", "arxiv:2107.04034", "arxiv:2106.09685", "arxiv:2104.02180", "arxiv:2010.11929", "arxiv:1912.01603", "arxiv:1906.08253", "arxiv:1810.02890", "arxiv:1805.12114", "arxiv:1804.02717", "arxiv:1801.01290", "arxiv:1711.05101", "arxiv:1707.06347", "arxiv:1706.03762", "arxiv:1512.03385", "arxiv:1412.6980", "arxiv:1011.0686"]
 [[skill_resource.res]]
 name = "Beyond VLAs: How World Action Models Reshape Robot Manipulation（NVIDIA 技术博客）"
 type = "博客"
@@ -4769,6 +5140,10 @@ type = "开源项目"
 link = "https://www.pi.website/research/real_time_chunking"
 
 [[skill_resource]]
+id = "vla-frontier"
+paper = ["arxiv:2612.17206"]
+
+[[skill_resource]]
 id = "vla-rl"
 [[skill_resource.res]]
 name = "强化学习综述"
@@ -4794,13 +5169,17 @@ link = "https://github.com/vllm-project/vllm"
 id = "vlm"
 paper = ["arxiv:2303.03378", "CLIP"]
 [[skill_resource.res]]
+name = "How to Evaluate Autonomous Vehicle Behavior and Safety Performance with NVIDIA Halos SAFE（NVIDIA 技术博客）"
+type = "博客"
+link = "https://developer.nvidia.com/blog/how-to-evaluate-autonomous-vehicle-behavior-and-safety-performance-with-nvidia-halos-safe/"
+[[skill_resource.res]]
 name = "VLM综述"
 type = "专栏"
 link = "https://tingdeliu.github.io/VLM-Survey/"
 
 [[skill_resource]]
 id = "vln"
-paper = ["OmniBrain-0"]
+paper = ["arxiv:2612.17206", "OmniBrain-0"]
 [[skill_resource.res]]
 name = "VLN综述"
 type = "专栏"
@@ -4836,7 +5215,7 @@ paper = ["WAM-Brain"]
 
 [[skill_resource]]
 id = "world-model"
-paper = ["arxiv:2612.17132"]
+paper = ["arxiv:2612.17132", "arxiv:2612.15199"]
 [[skill_resource.res]]
 name = "Beyond VLAs: How World Action Models Reshape Robot Manipulation（NVIDIA 技术博客）"
 type = "博客"

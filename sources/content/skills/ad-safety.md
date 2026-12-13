@@ -1,7 +1,7 @@
 +++
 description = "功能安全与法规：ISO 26262/ASIL 分级、SOTIF、冗余设计、L3+ 责任划分与各国法规，含对比表与面试追问链。"
-version = 2
-updated = "2026-12-13"
+version = 3
+updated = "2026-12-14"
 math = false
 +++
 
@@ -63,6 +63,18 @@ L3+（有条件自动驾驶）要求系统在部分故障下仍能维持安全�
 ## 安全论证
 
 把"足够安全"变成可审查的证据链：危害分析 → 安全需求 → 设计实现 → 验证（仿真+封闭场地+道路）→ 确认 → 残差风险评估。用场景覆盖度、失效率指标、形式化验证结果支撑（见 `ad-datasets`、`bench-embodied`）。
+
+### 用仿真支撑安全论证：场景、分诊、统计三步
+
+基于仿真的安全验证要同时满足三个条件：高危场景足够真实、能从海量仿真里找出需要复核的事件、仿真结果到风险估计有统计依据。NVIDIA Halos SAFE 给出一种工程组合（[NVIDIA 技术博客，2026-12](https://developer.nvidia.com/blog/how-to-evaluate-autonomous-vehicle-behavior-and-safety-performance-with-nvidia-halos-safe/)，代码见 [NVIDIA/halos-safe](https://github.com/NVIDIA/halos-safe)）：
+
+| 环节 | 组件 | 做法 |
+|---|---|---|
+| 高危场景构造 | Halos Scenario Transfer | 用基于 Cosmos 3 的视频扩散模型 + 智能体工作流，把行车记录仪拍到的危险交互（如切入）迁入神经重建场景；成对比较原始场景与变体场景下的策略行为 |
+| 事件分诊 | Halos Safety Reasoner | 视觉语言模型分析仿真视频与日志，输出推理轨迹并标记可能不安全的事件；可发现碰撞指标为零但驶入对向车道这类危险行为，也会产生幻觉，结论用于排人工复核优先级 |
+| 性能估计 | Halos Data Science | 控制变量法：Sim2Val 用不成对的开环数据 + 少量成对数据估计开环与闭环之差；X4Val 复用历史验证结果；辅助指标与真实指标相关性越高，置信区间越紧 |
+
+要点：规则型碰撞指标会漏掉专家能看出的危险，也会把仿真器局限（他车不反应）误报为碰撞；视觉语言模型评论员适合做召回，不适合做裁决；目标策略测试预算固定时，统计方法决定仿真数据能否用于安全论证。
 
 ## 面试追问链
 

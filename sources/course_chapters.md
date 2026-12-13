@@ -188,3 +188,11 @@
 | 动手学深度学习（李沐版） | 4.5 | 读写文件 | `pytorch` |
 | 动手学深度学习（李沐版） | 7.5 | 批量规范化 | `norm` |
 | 动手学深度学习（李沐版） | 7.6 | 残差网络（ResNet） | `residual` |
+| Happy-LLM：从零开始构建大语言模型（Datawhale） | 1 | NLP 基础概念 | `embedding`;`tokenization` |
+| Happy-LLM：从零开始构建大语言模型（Datawhale） | 2 | Transformer 架构 | `tf-attention`;`transformer`;`tf-pos` |
+| Happy-LLM：从零开始构建大语言模型（Datawhale） | 3 | 预训练语言模型 | `lm-objective`;`transformer`;`embedding` |
+| Happy-LLM：从零开始构建大语言模型（Datawhale） | 4 | 大语言模型 | `llm`;`scaling-law`;`lm-objective` |
+| Happy-LLM：从零开始构建大语言模型（Datawhale） | 5 | 动手搭建大模型 | `llm`;`tokenization`;`tf-pos`;`transformer` |
+| Happy-LLM：从零开始构建大语言模型（Datawhale） | 6 | 大模型训练流程实践 | `dist-train`;`sft`;`lora`;`rlhf`;`dpo` |
+| Happy-LLM：从零开始构建大语言模型（Datawhale） | 7 | 大模型应用 | `llm-eval`;`rag`;`vecdb`;`agent-framework`;`func-call` |
+| Happy-LLM：从零开始构建大语言模型（Datawhale） | 8 | 大模型强化学习 | `grpo`;`distill`;`rlvr`;`rl-agent`;`rlhf` |

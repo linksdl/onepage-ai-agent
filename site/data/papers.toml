@@ -31,6 +31,55 @@ summary = "驾驶策略在特定场景失败后，常规做法是用专家示教
 tags = ["e2e-ad", "agent-framework", "model-merge", "closed-loop-eval"]
 
 [[paper]]
+abbr = "arxiv:2612.17206"
+title = "Warp Your View, Rethink Your Action: Geometry-Predictive VLA for Fine-Grained UAV Navigation"
+title_zh = "WarpGeo-VLA：面向精细无人机导航的几何预测 VLA"
+date = "2026-12-10"
+source = "arXiv"
+authors = "Liu, Le、Yang, Yuhang、Gao, Xuan 等"
+org = "—"
+link = "https://arxiv.org/abs/2612.17206"
+summary = "语言引导的无人机导航要把指令映射到三维运动及其视觉后果，而现有 VLA / 世界动作模型把空间结构隐含在网络里，几何基础模型又缺少面向任务的视觉-指令先验。WarpGeo-VLA 用当前深度和 VLA 给出的运动提议把当前 RGB 图像扭曲（warp）成候选未来视角，再由共享几何骨干同时估计深度并处理该未来视图与指令条件化的动作 token，未来分支联合预测深度并更新 token，输出精炼后的动作块；训练时用动作与深度联合监督把指令控制与未来几何推理连起来。在 UAV-Flow-Sim 上总体成功率 83.88%、平均成功率 82.34%，比 WorldVLN 分别高 5.86 和 8.96 个百分点；在 IndoorUAV-VLA 上成功率 61.13%、NDTW 21.28%，分别高 19.37 和 7.80 个百分点。"
+tags = ["vla", "vln", "vla-frontier"]
+
+[[paper]]
+abbr = "arxiv:2612.17024"
+title = "DoS-VLA: Distilling Optimized Safety Policies into Vision-Language-Action Models"
+title_zh = "DoS-VLA：把优化后的安全策略蒸馏进视觉-语言-动作模型"
+date = "2026-12-10"
+source = "arXiv"
+authors = "Hou, Diyuan、Tang, Yifan、Li, Zhicheng 等"
+org = "—"
+link = "https://arxiv.org/abs/2612.17024"
+summary = "VLA 在操作任务上表现强，但保证安全的同时推进任务仍然困难：现有运行时安全滤波器多以最小化与名义动作的偏差来满足几何约束，动作被阻挡时缺少继续推进任务的指引。DoS-VLA 分两阶段：先用带阶段相关几何目标的控制屏障函数二次规划（CBF-QP）构造安全教师，并由一个强化学习策略自适应调节引导强度，在「贴近名义动作」与「朝目标推进」之间取舍；再用事件感知的流匹配蒸馏，把教师成功且无碰撞轨迹中实际执行的动作蒸馏给 VLA 学生，使学生只需观测和语言指令即可直接出动作，不依赖特权几何信息或在线安全优化。在 SafeLIBERO 的 32 个任务级配置上，自适应教师的安全成功率（SSR）为 64.25%；事件感知采样使学生 SSR 达到 66.94%（均匀采样为 64.50%），任务成功率为 81.00%。"
+tags = ["vla", "safety-layer", "flow-match"]
+
+[[paper]]
+abbr = "arxiv:2612.15210"
+title = "GeoAuto: Output-Level Geometry Supervision for Driving VLAs"
+title_zh = "GeoAuto：在输出层做几何监督的驾驶 VLA"
+date = "2026-12-09"
+source = "arXiv"
+authors = "Qiao, Feng、Liu, Wei、Liu, Mingdian 等"
+org = "—"
+link = "https://arxiv.org/abs/2612.15210"
+summary = "驾驶 VLA 把视觉语言模型的世界知识带入端到端自动驾驶，但其预训练只对齐二维图文，几乎不编码度量三维结构；现有做法在输入层（LiDAR、估计深度）或特征层（冻结三维基础模型的特征）向 VLM 注入几何，问题是 VLM 只是「接收」几何而非学会它，且外部几何源留在推理回路里。GeoAuto 改为输出层监督：VLM 从自身视觉 token 预测度量点图，占用专家预测类别无关的占据及其场景流，监督目标由 LiDAR 与三维框离线构建，训练结束后移除全部几何头，推理仍是纯相机 VLA，输入与延迟和基座模型一致。消融显示输出层监督在不增加推理成本的前提下改善规划，而输入层/特征层注入增加 37–62% 延迟、内存近乎翻倍仍未改善规划；监督目标须类别无关且梯度要能传到完整训练的视觉编码器。在 nuScenes（不用自车状态）取得对比方法中最佳规划结果，在 Bench2Drive 取得最高驾驶分数，在 NAVSIM 取得最高 PDMS。"
+tags = ["e2e-vla", "e2e-ad", "vla"]
+
+[[paper]]
+abbr = "arxiv:2612.15199"
+title = "DejaWorld: Scaling Action-Conditioned World Models through In-Context Dynamics Grounding"
+title_zh = "DejaWorld：以上下文动力学对齐扩展动作条件世界模型"
+date = "2026-12-09"
+source = "arXiv"
+authors = "Cao, Zheng、Yang, Yuncong、Chen, Jiaben 等"
+org = "—"
+link = "https://arxiv.org/abs/2612.15199"
+project = "https://dejaworld.github.io"
+summary = "同一数值动作在不同本体、相机配置和控制约定下会产生不同的视觉后果，这让动作条件世界模型难以跨机器人、跨环境扩展。DejaWorld 用「上下文动力学对齐」训练与适配动作条件视频世界模型：训练时为每个查询选取其所属设置下的相关视频-动作样例作为上下文再预测，使一个共享模型能从异构机器人数据中学习；推理时用同一机制对未见设置做上下文适应，不需要更新参数或专门标定。实验显示随着部署中经验积累预测质量持续提升；在策略实验中，DejaWorld 让基于 GPT 的视觉语言策略能在决定执行哪个动作之前预览候选动作的视觉后果，从而提高任务成功率。"
+tags = ["embodied-world-model", "world-model"]
+
+[[paper]]
 abbr = "arxiv:2612.13510"
 title = "Contact-Informed Visuomotor Interface: Learning Force-Vision Fusion in Image Space for Contact-Rich Manipulation"
 title_zh = "接触感知视觉运动接口：在图像空间学习力–视觉融合"
@@ -54,6 +103,18 @@ link = "https://arxiv.org/abs/2612.13448"
 github = "https://github.com/baidu-frontier-research/OfficeRL"
 summary = "用强化学习训练能在 Word、Excel、PowerPoint 中执行精确编辑的智能体，难点在于把各种操作「预期效果」转成可在保存文件上可靠校验的条件。OfficeRL 把三类应用的编辑效果统一编码为作用在 Office Open XML 文件上的 675 条可执行规则，用规则组合出多目标编辑任务，并由确定性打分器做规则匹配与整文件完整性检查；以组相对强化学习训练 Qwen3.5-9B 得到 OfficeRL-9B。OfficeRL-9B 在 SpreadsheetBench Verified、PPT-Eval、WordEval、OmegaUse-OfficeVal 四个外部基准上超过基座模型，PPT-Eval 成功率提升 20.0 个百分点、SpreadsheetBench Verified 通过率提升 18.8 个百分点。"
 tags = ["rl-agent", "rlvr", "sft-data", "agent-eval"]
+
+[[paper]]
+abbr = "arxiv:2612.12533"
+title = "AnyTool-Agent: API-Guided Tool Use for Data-Scarce Ecosystems via Execution-Grounded Policy Optimization"
+title_zh = "AnyTool-Agent：面向数据稀缺 API 生态的执行落地策略优化"
+date = "2026-12-08"
+source = "arXiv"
+authors = "Gao, Haowen、Guo, Shasha、Pang, Liang 等"
+org = "—"
+link = "https://arxiv.org/abs/2612.12533"
+summary = "让工具调用 Agent 适配新 API 生态有两个难点：陌生 API 的示范稀少，且在二元结果奖励下，一组 rollout 全失败时 GRPO 的优势全为零；标准 GRPO 还把轨迹级优势平均分给所有 token，忽略了必要、冗余与错误 API 调用的差别。AnyTool-Agent 先用「API 引导的组合式合成」自底向上构造任务：由目标 API 组合与环境实体生成任务，通过语义验证的专家轨迹作为 SFT 示范，其核心 API 序列在新沙箱回放成功后作为强化学习的已验证参考；再提出执行落地的策略优化 EGPO，用参考匹配、确定性执行反馈和组内参考 API 的稀缺度加权给动作打分（RL 过程不额外调用模型），中心化后的动作分数以乘法方式重加权结果优势，并保持轨迹内动作级优势之和不变。在 AppWorld 上合成方法覆盖的不同 API 数是随机探索的 2.4 倍；相对 APIGen-MT 的 AppWorld 适配版，每记录 token 产出的已验证示范多 2.16 倍，同等示范数与 SFT 预算下 SFT avg@4 高 10.26 个百分点；在 AppWorld 三个骨干与 BFCL multi-turn 两个骨干上，EGPO 比标准 GRPO 的 avg@4 分别高 2.53–6.60 和 3.81–7.38 个百分点。"
+tags = ["tool-routing", "rl-agent", "grpo"]
 
 [[paper]]
 abbr = "arxiv:2612.06316"
@@ -1767,8 +1828,8 @@ skill = "VLA"
 level = "进阶"
 domain = "具身智能"
 color = "#00ff9d"
-count = 53
-papers = ["arxiv:2612.17132", "arxiv:2612.06021", "OmniBrain-0", "arxiv:2610.28480", "arxiv:2610.15625", "arxiv:2608.04404", "arxiv:2608.02365", "arxiv:2607.24008", "arxiv:2606.17906", "arxiv:2606.08015", "arxiv:2605.03065", "arxiv:2604.23073", "arxiv:2603.16666", "arxiv:2602.15922", "arxiv:2602.07837", "arxiv:2512.05964", "arxiv:2512.01031", "arxiv:2511.07820", "arxiv:2508.08241", "arxiv:2506.15799", "arxiv:2506.07339", "arxiv:2504.16054", "arxiv:2503.14734", "arxiv:2503.02881", "arxiv:2410.24164", "arxiv:2410.21229", "arxiv:2409.00588", "arxiv:2408.00714", "arxiv:2406.09246", "arxiv:2312.08344", "arxiv:2307.15818", "arxiv:2307.08691", "arxiv:2304.13705", "arxiv:2212.06817", "arxiv:2210.02747", "arxiv:2205.14135", "arxiv:2204.07137", "arxiv:2107.04034", "arxiv:2106.09685", "arxiv:2104.02180", "arxiv:2010.11929", "arxiv:1912.01603", "arxiv:1906.08253", "arxiv:1810.02890", "arxiv:1805.12114", "arxiv:1804.02717", "arxiv:1801.01290", "arxiv:1711.05101", "arxiv:1707.06347", "arxiv:1706.03762", "arxiv:1512.03385", "arxiv:1412.6980", "arxiv:1011.0686"]
+count = 56
+papers = ["arxiv:2612.17132", "arxiv:2612.17206", "arxiv:2612.17024", "arxiv:2612.15210", "arxiv:2612.06021", "OmniBrain-0", "arxiv:2610.28480", "arxiv:2610.15625", "arxiv:2608.04404", "arxiv:2608.02365", "arxiv:2607.24008", "arxiv:2606.17906", "arxiv:2606.08015", "arxiv:2605.03065", "arxiv:2604.23073", "arxiv:2603.16666", "arxiv:2602.15922", "arxiv:2602.07837", "arxiv:2512.05964", "arxiv:2512.01031", "arxiv:2511.07820", "arxiv:2508.08241", "arxiv:2506.15799", "arxiv:2506.07339", "arxiv:2504.16054", "arxiv:2503.14734", "arxiv:2503.02881", "arxiv:2410.24164", "arxiv:2410.21229", "arxiv:2409.00588", "arxiv:2408.00714", "arxiv:2406.09246", "arxiv:2312.08344", "arxiv:2307.15818", "arxiv:2307.08691", "arxiv:2304.13705", "arxiv:2212.06817", "arxiv:2210.02747", "arxiv:2205.14135", "arxiv:2204.07137", "arxiv:2107.04034", "arxiv:2106.09685", "arxiv:2104.02180", "arxiv:2010.11929", "arxiv:1912.01603", "arxiv:1906.08253", "arxiv:1810.02890", "arxiv:1805.12114", "arxiv:1804.02717", "arxiv:1801.01290", "arxiv:1711.05101", "arxiv:1707.06347", "arxiv:1706.03762", "arxiv:1512.03385", "arxiv:1412.6980", "arxiv:1011.0686"]
 
 [[tag]]
 id = "dqn"
@@ -1879,6 +1940,15 @@ count = 3
 papers = ["arxiv:2612.13510", "Diffusion Policy", "arxiv:2303.04137"]
 
 [[tag]]
+id = "e2e-ad"
+skill = "端到端自动驾驶"
+level = "高阶"
+domain = "自动驾驶"
+color = "#ff9f43"
+count = 3
+papers = ["arxiv:2612.16385", "arxiv:2612.15210", "arxiv:2612.06316"]
+
+[[tag]]
 id = "il"
 skill = "模仿学习"
 level = "进阶"
@@ -1922,15 +1992,6 @@ domain = "具身智能"
 color = "#00ff9d"
 count = 2
 papers = ["VGGT", "arxiv:1609.03677"]
-
-[[tag]]
-id = "e2e-ad"
-skill = "端到端自动驾驶"
-level = "高阶"
-domain = "自动驾驶"
-color = "#ff9f43"
-count = 2
-papers = ["arxiv:2612.16385", "arxiv:2612.06316"]
 
 [[tag]]
 id = "face-recog"
@@ -2014,6 +2075,15 @@ count = 2
 papers = ["VGGT", "arxiv:1706.02413"]
 
 [[tag]]
+id = "rl-agent"
+skill = "RL for Agent"
+level = "高阶"
+domain = "AI Agent"
+color = "#f472b6"
+count = 2
+papers = ["arxiv:2612.13448", "arxiv:2612.12533"]
+
+[[tag]]
 id = "rl-pg"
 skill = "策略梯度"
 level = "进阶"
@@ -2039,6 +2109,24 @@ domain = "大小模型"
 color = "#a78bfa"
 count = 2
 papers = ["arxiv:2303.03378", "CLIP"]
+
+[[tag]]
+id = "vln"
+skill = "VLN"
+level = "高阶"
+domain = "具身智能"
+color = "#00ff9d"
+count = 2
+papers = ["arxiv:2612.17206", "OmniBrain-0"]
+
+[[tag]]
+id = "world-model"
+skill = "世界模型"
+level = "高阶"
+domain = "自动驾驶"
+color = "#ff9f43"
+count = 2
+papers = ["arxiv:2612.17132", "arxiv:2612.15199"]
 
 [[tag]]
 id = "agent-eval"
@@ -2140,6 +2228,15 @@ count = 1
 papers = ["arxiv:2612.06316"]
 
 [[tag]]
+id = "e2e-vla"
+skill = "端到端 VLA 自驾"
+level = "进阶"
+domain = "自动驾驶"
+color = "#ff9f43"
+count = 1
+papers = ["arxiv:2612.15210"]
+
+[[tag]]
 id = "edge-infer"
 skill = "端侧推理框架"
 level = "进阶"
@@ -2147,6 +2244,15 @@ domain = "大小模型"
 color = "#a78bfa"
 count = 1
 papers = ["arxiv:1801.04381"]
+
+[[tag]]
+id = "embodied-world-model"
+skill = "具身世界模型"
+level = "进阶"
+domain = "具身智能"
+color = "#00ff9d"
+count = 1
+papers = ["arxiv:2612.15199"]
 
 [[tag]]
 id = "fed-learn"
@@ -2158,6 +2264,15 @@ count = 1
 papers = ["arxiv:1602.05629"]
 
 [[tag]]
+id = "flow-match"
+skill = "Flow Matching"
+level = "高阶"
+domain = "人工智能"
+color = "#38bdf8"
+count = 1
+papers = ["arxiv:2612.17024"]
+
+[[tag]]
 id = "forgetting"
 skill = "灾难性遗忘与防遗忘"
 level = "进阶"
@@ -2165,6 +2280,15 @@ domain = "大小模型"
 color = "#a78bfa"
 count = 1
 papers = ["arxiv:1612.00796"]
+
+[[tag]]
+id = "grpo"
+skill = "GRPO"
+level = "进阶"
+domain = "大小模型"
+color = "#a78bfa"
+count = 1
+papers = ["arxiv:2612.12533"]
 
 [[tag]]
 id = "hier-policy"
@@ -2275,15 +2399,6 @@ count = 1
 papers = ["ReAct"]
 
 [[tag]]
-id = "rl-agent"
-skill = "RL for Agent"
-level = "高阶"
-domain = "AI Agent"
-color = "#f472b6"
-count = 1
-papers = ["arxiv:2612.13448"]
-
-[[tag]]
 id = "rl-robot"
 skill = "机器人强化学习"
 level = "高阶"
@@ -2309,6 +2424,15 @@ domain = "具身智能"
 color = "#00ff9d"
 count = 1
 papers = ["arxiv:2612.17132"]
+
+[[tag]]
+id = "safety-layer"
+skill = "安全层与动作护栏"
+level = "高阶"
+domain = "具身智能"
+color = "#00ff9d"
+count = 1
+papers = ["arxiv:2612.17024"]
 
 [[tag]]
 id = "semantic-seg"
@@ -2347,6 +2471,15 @@ count = 1
 papers = ["arxiv:2612.13510"]
 
 [[tag]]
+id = "tool-routing"
+skill = "工具选择与路由"
+level = "进阶"
+domain = "AI Agent"
+color = "#f472b6"
+count = 1
+papers = ["arxiv:2612.12533"]
+
+[[tag]]
 id = "transfer-learning"
 skill = "迁移学习"
 level = "基础"
@@ -2365,13 +2498,13 @@ count = 1
 papers = ["arxiv:2612.17132"]
 
 [[tag]]
-id = "vln"
-skill = "VLN"
-level = "高阶"
+id = "vla-frontier"
+skill = "前沿 VLA 变体"
+level = "进阶"
 domain = "具身智能"
 color = "#00ff9d"
 count = 1
-papers = ["OmniBrain-0"]
+papers = ["arxiv:2612.17206"]
 
 [[tag]]
 id = "wam"
@@ -2390,12 +2523,3 @@ domain = "物理 AI"
 color = "#c084fc"
 count = 1
 papers = ["WAM-Brain"]
-
-[[tag]]
-id = "world-model"
-skill = "世界模型"
-level = "高阶"
-domain = "自动驾驶"
-color = "#ff9f43"
-count = 1
-papers = ["arxiv:2612.17132"]

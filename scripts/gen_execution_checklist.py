@@ -73,7 +73,7 @@ def main():
     cm = {"具身智能基础（Foundation of Embodied AI）": ["foundation-of-embodied-ai"], "动手学机器学习": ["hands-on-ml"],
           "机器学习（西瓜书）": ["ml-books"], "吴恩达机器学习": ["ml-books"], "吴恩达深度学习": ["wu-dl"],
           "动手学强化学习": ["hrl", "hrl-code"], "动手学计算机视觉": ["hcv"], "动手学自然语言处理": ["hnlp"],
-          "动手学深度学习": ["wu-dl"], "动手学数据结构与算法": ["hods-code"]}
+          "动手学深度学习": ["wu-dl"], "Happy-LLM：从零开始构建大语言模型（Datawhale）": ["happy-llm"], "动手学数据结构与算法": ["hods-code"]}
     pending_courses = [
     ]
     iv = interview_stats()
