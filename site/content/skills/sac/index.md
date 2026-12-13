@@ -6,8 +6,8 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 17:53"
-version = 6
+updated_at = "2026-12-13 20:51"
+version = 8
 description = "DDPG/TD3/SAC、最大熵框架、温度自动调节与大规模并行异策略强化学习。"
 math = true
 +++
@@ -885,3 +885,609 @@ $$
 
 *教学使用与许可：原创表述按课程仓库的 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可使用；课程讲义及论文的第三方材料继续受其各自许可约束。本文仅作教学概述，不提供训练性能保证，也不包含实验或可执行代码。*
 
+
+<!-- course-full-migration:hrl:lesson13:start -->
+
+## 动手学强化学习 · 第13章 DDPG 算法
+
+教程链接：[DDPG 算法](https://github.com/boyu-ai/Hands-on-RL/blob/main/第13章-DDPG算法.ipynb)
+
+```python
+import random
+import gym
+import numpy as np
+from tqdm import tqdm
+import torch
+from torch import nn
+import torch.nn.functional as F
+import matplotlib.pyplot as plt
+import rl_utils
+```
+
+```python
+class PolicyNet(nn.Module):
+    """
+    策略网络，也是Actor网络。目的是选出使得Q值最大的动作。
+    """
+    def __init__(self, 
+            state_dim:int, hidden_dim:int, action_dim:int, action_bound:float
+        ):
+        super().__init__()
+        self.fc1 = nn.Linear(state_dim, hidden_dim)
+        self.fc2 = nn.Linear(hidden_dim, action_dim)
+        self.action_bound = action_bound  # action_bound是环境可以接受的动作最大值
+
+    def forward(self, x:torch.Tensor) -> torch.Tensor:
+        x = F.relu(self.fc1(x))
+        return torch.tanh(self.fc2(x)) * self.action_bound
+```
+
+```python
+class QValueNet(nn.Module):
+    def __init__(self, state_dim:int, hidden_dim:int, action_dim:int):
+        super().__init__()
+        self.fc1 = nn.Linear(state_dim + action_dim, hidden_dim)
+        self.fc2 = nn.Linear(hidden_dim, hidden_dim)
+        self.fc_out = nn.Linear(hidden_dim, 1)
+
+    def forward(self, x:torch.Tensor, a:torch.Tensor) -> torch.Tensor:
+        cat = torch.cat([x, a], dim=1) # 拼接状态和动作
+        x = F.relu(self.fc1(cat))
+        x = F.relu(self.fc2(x))
+        return self.fc_out(x)
+```
+
+```python
+class DDPG(rl_utils.BasePolicy):
+    ''' DDPG算法 '''
+    def __init__(self, 
+            state_dim:int, hidden_dim:int, action_dim:int, action_bound:float, 
+            sigma:float, actor_lr:float, critic_lr:float, 
+            tau:float, gamma:float, device:float
+        ):
+        self.actor = PolicyNet(state_dim, hidden_dim, action_dim, action_bound).to(device)
+        self.critic = QValueNet(state_dim, hidden_dim, action_dim).to(device)
+        self.target_actor = PolicyNet(state_dim, hidden_dim, action_dim, action_bound).to(device)
+        self.target_critic = QValueNet(state_dim, hidden_dim, action_dim).to(device)
+        # 初始化目标价值网络并设置和价值网络相同的参数
+        self.target_critic.load_state_dict(self.critic.state_dict())
+        # 初始化目标策略网络并设置和策略相同的参数
+        self.target_actor.load_state_dict(self.actor.state_dict())
+        self.actor_optimizer = torch.optim.Adam(self.actor.parameters(), lr=actor_lr)
+        self.critic_optimizer = torch.optim.Adam(self.critic.parameters(), lr=critic_lr)
+        self.gamma = gamma
+        self.sigma = sigma  # 高斯噪声的标准差,均值直接设为0
+        self.tau = tau  # 目标网络软更新参数
+        self.action_dim = action_dim
+        self.device = device
+
+    def take_action(self, state:np.ndarray) -> np.ndarray:
+        """
+        选出动作，采用确定性策略，直接由策略网络输出动作。
+        """
+        state = torch.tensor(np.array([state]), dtype=torch.float).to(self.device)
+        action = self.actor(state).item()
+        # 给动作添加噪声，增加探索
+        action = action + self.sigma * np.random.randn(self.action_dim)
+        return action
+
+    def soft_update(self, net:nn.Module, target_net:nn.Module):
+        for param_target, param in zip(target_net.parameters(), net.parameters()):
+            param_target.data.copy_(param_target.data * (1.0 - self.tau) + param.data * self.tau)
+
+    def update(self, transition_dict:dict):
+        states = torch.tensor(transition_dict['states'], dtype=torch.float).to(self.device)
+        actions = torch.tensor(transition_dict['actions'], dtype=torch.float).view(-1, 1).to(self.device)
+        rewards = torch.tensor(transition_dict['rewards'], dtype=torch.float).view(-1, 1).to(self.device)
+        next_states = torch.tensor(transition_dict['next_states'], dtype=torch.float).to(self.device)
+        dones = torch.tensor(transition_dict['dones'], dtype=torch.float).view(-1, 1).to(self.device)
+
+        next_q_values = self.target_critic(next_states, self.target_actor(next_states))
+        q_targets = rewards + self.gamma * next_q_values * (1 - dones)
+        critic_loss = torch.mean(F.mse_loss(self.critic(states, actions), q_targets))
+        self.critic_optimizer.zero_grad()
+        critic_loss.backward()
+        self.critic_optimizer.step()
+
+        # 训练目标：得到使Q值最大的动作
+        actor_loss = -torch.mean(self.critic(states, self.actor(states)))
+        self.actor_optimizer.zero_grad()
+        actor_loss.backward()
+        self.actor_optimizer.step()
+
+        self.soft_update(self.actor, self.target_actor)  # 软更新策略网络
+        self.soft_update(self.critic, self.target_critic)  # 软更新价值网络
+```
+
+```python
+actor_lr = 3e-4
+critic_lr = 3e-3
+num_episodes = 500
+hidden_dim = 64
+gamma = 0.98
+tau = 0.005  # 软更新参数
+buffer_size = 10000
+minimal_size = 1000
+batch_size = 64
+sigma = 0.01  # 高斯噪声标准差
+device = torch.device("cuda") if torch.cuda.is_available() else torch.device("cpu")
+
+env_name = 'Pendulum-v1'
+env = gym.make(env_name)
+random.seed(0)
+np.random.seed(0)
+env.seed(0)
+torch.manual_seed(0)
+replay_buffer = rl_utils.ReplayBuffer(buffer_size)
+state_dim = env.observation_space.shape[0]
+action_dim = env.action_space.shape[0]
+action_bound = env.action_space.high[0]  # 动作最大值
+agent = DDPG(state_dim, hidden_dim, action_dim, action_bound, sigma, actor_lr, critic_lr, tau, gamma, device)
+
+return_list = rl_utils.train_off_policy_agent(env, agent, num_episodes, replay_buffer, minimal_size, batch_size)
+```
+
+```python
+episodes_list = list(range(len(return_list)))
+plt.plot(episodes_list, return_list)
+plt.xlabel('Episodes')
+plt.ylabel('Returns')
+plt.title('DDPG on {}'.format(env_name))
+plt.show()
+
+mv_return = rl_utils.moving_average(return_list, 9)
+plt.plot(episodes_list, mv_return)
+plt.xlabel('Episodes')
+plt.ylabel('Returns')
+plt.title('DDPG on {}'.format(env_name))
+plt.show()
+```
+
+<!-- course-full-migration:hrl:lesson13:end -->
+
+
+<!-- course-full-migration:hrl:lesson14:start -->
+
+## 动手学强化学习 · 第14章 SAC 算法
+
+教程链接：[SAC 算法](https://github.com/boyu-ai/Hands-on-RL/blob/main/第14章-SAC算法.ipynb)
+
+虽然 DDPG 是离线策略算法，但是它的训练非常不稳定，收敛性较差，对超参数比较敏感，也难以适应不同的复杂环境。2018 年，一个更加稳定的离线策略算法 Soft Actor-Critic（SAC）被提出。SAC 的前身是 Soft Q-learning，它们都属于最大熵强化学习的范畴。Soft Q-learning 不存在一个显式的策略函数，而是使用一个函数的波尔兹曼分布，在连续空间下求解非常麻烦。于是 SAC 提出使用一个 Actor 表示策略函数，从而解决这个问题。目前，在无模型的强化学习算法中，SAC 是一个非常高效的算法，它学习一个随机性策略，在不少标准环境中取得了领先的成绩。
+
+- **最大熵强化学习**（maximum entropy RL）的思想就是除了要最大化累积奖励，还要使得策略更加随机。在强化学习的目标中加入一项熵的正则项，熵正则化增加了强化学习算法的探索程度，减少策略陷入较差的局部最优的可能性。
+
+- 在 SAC 算法中，我们为两个动作价值函数和一个策略函数建模。基于 Double DQN 的思想，SAC 使用两个网络，但每次用网络时会挑选一个值小的网络，从而缓解值过高估计的问题。
+
+- 对连续动作空间的环境，SAC 算法的策略输出高斯分布的均值和标准差，但是根据高斯分布来采样动作的过程是不可导的。因此，我们需要用到**重参数化技巧**（reparameterization trick）。重参数化的做法是先从一个单位高斯分布采样，再把采样值乘以标准差后加上均值。这样就可以认为是从策略高斯分布采样，并且这样对于策略函数是可导的。
+
+- 在 SAC 算法中，如何选择熵正则项的系数非常重要。在不同的状态下需要不同大小的熵：在最优动作不确定的某个状态下，熵的取值应该大一点；而在某个最优动作比较确定的状态下，熵的取值可以小一点。
+
+```python
+import random
+import gym
+import numpy as np
+from tqdm import tqdm
+import torch
+from torch import nn
+import torch.nn.functional as F
+from torch.distributions import Normal, Categorical
+import matplotlib.pyplot as plt
+import rl_utils
+from typing import Tuple
+```
+
+### 1. 连续动作环境
+
+```python
+class PolicyNetContinuous(nn.Module):
+    def __init__(self, 
+            state_dim:int, hidden_dim:int, action_dim:int, action_bound:float
+        ):
+        super().__init__()
+        self.fc1 = nn.Linear(state_dim, hidden_dim)
+        self.fc_mu = nn.Linear(hidden_dim, action_dim)
+        self.fc_std = nn.Linear(hidden_dim, action_dim)
+        self.action_bound = action_bound
+
+    def forward(self, x:torch.Tensor) -> Tuple[torch.Tensor, torch.Tensor]:
+        x = F.relu(self.fc1(x))
+        mu = self.fc_mu(x)
+        std = F.softplus(self.fc_std(x))
+        dist = Normal(mu, std)
+        normal_sample = dist.rsample()  # rsample()是重参数化采样
+        log_prob = dist.log_prob(normal_sample)
+        action = torch.tanh(normal_sample)
+        # 计算tanh_normal分布的对数概率密度
+        log_prob = log_prob - torch.log(1 - torch.tanh(action).pow(2) + 1e-7)
+        action = action * self.action_bound
+        return action, log_prob
+```
+
+```python
+class QValueNetContinuous(nn.Module):
+    def __init__(self, state_dim:int, hidden_dim:int, action_dim:int):
+        super().__init__()
+        self.fc1 = nn.Linear(state_dim + action_dim, hidden_dim)
+        self.fc2 = nn.Linear(hidden_dim, hidden_dim)
+        self.fc_out = nn.Linear(hidden_dim, 1)
+
+    def forward(self, x:torch.Tensor, a:torch.Tensor) -> torch.Tensor:
+        cat = torch.cat([x, a], dim=1)
+        x = F.relu(self.fc1(cat))
+        x = F.relu(self.fc2(x))
+        return self.fc_out(x)
+```
+
+```python
+class SACContinuous(rl_utils.BasePolicy):
+    ''' 处理连续动作的SAC算法 '''
+    def __init__(self, 
+            state_dim:int, hidden_dim:int, action_dim:int, action_bound:float,
+            actor_lr:float, critic_lr:float, alpha_lr:float, 
+            target_entropy:float, tau:float, gamma:float, device:torch.device
+        ):
+        # 5个网络：1个策略网络，2个价值网络，2个目标价值网络
+        self.actor = PolicyNetContinuous(state_dim, hidden_dim, action_dim, action_bound
+                        ).to(device)  # 策略网络
+        self.critic_1 = QValueNetContinuous(state_dim, hidden_dim, action_dim
+                        ).to(device)  # 第一个Q网络
+        self.critic_2 = QValueNetContinuous(state_dim, hidden_dim, action_dim
+                        ).to(device)  # 第二个Q网络
+        self.target_critic_1 = QValueNetContinuous(state_dim, hidden_dim, action_dim
+                        ).to(device)  # 第一个目标Q网络
+        self.target_critic_2 = QValueNetContinuous(state_dim, hidden_dim, action_dim
+                        ).to(device)  # 第二个目标Q网络
+        # 令目标Q网络的初始参数和Q网络一样
+        self.target_critic_1.load_state_dict(self.critic_1.state_dict())
+        self.target_critic_2.load_state_dict(self.critic_2.state_dict())
+        self.actor_optimizer = torch.optim.Adam(self.actor.parameters(),
+                                            lr=actor_lr)
+        self.critic_1_optimizer = torch.optim.Adam(self.critic_1.parameters(),
+                                            lr=critic_lr)
+        self.critic_2_optimizer = torch.optim.Adam(self.critic_2.parameters(),
+                                            lr=critic_lr)
+        # 使用alpha的log值,可以使训练结果比较稳定
+        self.log_alpha = torch.tensor(np.log(0.01), dtype=torch.float)
+        self.log_alpha.requires_grad = True  # 可以对alpha求梯度
+        self.log_alpha_optimizer = torch.optim.Adam([self.log_alpha], 
+                                            lr=alpha_lr)
+        self.target_entropy = target_entropy  # 目标熵的大小
+        self.gamma = gamma
+        self.tau = tau
+        self.device = device
+
+    def take_action(self, state:torch.Tensor) -> list[int]:
+        state = torch.tensor(np.array([state]), dtype=torch.float).to(self.device)
+        action = self.actor(state)[0]
+        return [action.item()]
+
+    def calc_target(self, 
+            rewards:torch.Tensor, next_states:torch.Tensor, dones:torch.Tensor
+        ) -> torch.Tensor:
+        """计算目标Q值"""
+        next_actions, log_prob = self.actor(next_states)
+        entropy = -log_prob
+        q1_value = self.target_critic_1(next_states, next_actions)
+        q2_value = self.target_critic_2(next_states, next_actions)
+        next_value = torch.min(q1_value, q2_value) + self.log_alpha.exp() * entropy
+        td_target = rewards + self.gamma * next_value * (1 - dones)
+        return td_target
+
+    def soft_update(self, net:nn.Module, target_net:nn.Module):
+        for param_target, param in zip(target_net.parameters(), net.parameters()):
+            param_target.data.copy_(
+                param_target.data * (1.0 - self.tau) + param.data * self.tau
+            )
+
+    def update(self, transition_dict:dict):
+        states = torch.tensor(transition_dict['states'],
+                            dtype=torch.float).to(self.device)
+        actions = torch.tensor(transition_dict['actions'],
+                            dtype=torch.float).view(-1, 1).to(self.device)
+        rewards = torch.tensor(transition_dict['rewards'],
+                            dtype=torch.float).view(-1, 1).to(self.device)
+        next_states = torch.tensor(transition_dict['next_states'],
+                            dtype=torch.float).to(self.device)
+        dones = torch.tensor(transition_dict['dones'],
+                            dtype=torch.float).view(-1, 1).to(self.device)
+        # 和之前章节一样,对倒立摆环境的奖励进行重塑以便训练
+        rewards = (rewards + 8.0) / 8.0
+
+        # 更新两个Q网络
+        td_target = self.calc_target(rewards, next_states, dones)
+        critic_1_loss = torch.mean(
+                            F.mse_loss(self.critic_1(states, actions), td_target.detach())
+                        )
+        critic_2_loss = torch.mean(
+                            F.mse_loss(self.critic_2(states, actions), td_target.detach())
+                        )
+        self.critic_1_optimizer.zero_grad()
+        critic_1_loss.backward()
+        self.critic_1_optimizer.step()
+        self.critic_2_optimizer.zero_grad()
+        critic_2_loss.backward()
+        self.critic_2_optimizer.step()
+
+        # 更新策略网络
+        new_actions, log_prob = self.actor(states)
+        entropy = -log_prob
+        q1_value = self.critic_1(states, new_actions)
+        q2_value = self.critic_2(states, new_actions)
+        actor_loss = torch.mean(
+                        -self.log_alpha.exp() * entropy - torch.min(q1_value, q2_value)
+                    )
+        self.actor_optimizer.zero_grad()
+        actor_loss.backward()
+        self.actor_optimizer.step()
+
+        # 更新alpha值
+        alpha_loss = torch.mean(
+                        (entropy - self.target_entropy).detach() * self.log_alpha.exp()
+                    )
+        self.log_alpha_optimizer.zero_grad()
+        alpha_loss.backward()
+        self.log_alpha_optimizer.step()
+
+        self.soft_update(self.critic_1, self.target_critic_1)
+        self.soft_update(self.critic_2, self.target_critic_2)
+```
+
+```python
+env_name = 'Pendulum-v1'
+env = gym.make(env_name)
+state_dim = env.observation_space.shape[0]
+action_dim = env.action_space.shape[0]
+action_bound = env.action_space.high[0]  # 动作最大值
+random.seed(0)
+np.random.seed(0)
+env.seed(0)
+torch.manual_seed(0)
+
+actor_lr = 3e-4
+critic_lr = 3e-3
+alpha_lr = 3e-4
+num_episodes = 100
+hidden_dim = 128
+gamma = 0.99
+tau = 0.005  # 软更新参数
+buffer_size = 100000
+minimal_size = 1000
+batch_size = 64
+target_entropy = -env.action_space.shape[0]
+device = torch.device("cuda") if torch.cuda.is_available() else torch.device("cpu")
+
+replay_buffer = rl_utils.ReplayBuffer(buffer_size)
+agent = SACContinuous(
+            state_dim, hidden_dim, action_dim, action_bound,
+            actor_lr, critic_lr, alpha_lr, target_entropy, tau, gamma, device
+        )
+
+return_list = rl_utils.train_off_policy_agent(
+                env, agent, num_episodes, replay_buffer, minimal_size, batch_size
+            )
+```
+
+```python
+episodes_list = list(range(len(return_list)))
+plt.plot(episodes_list, return_list)
+plt.xlabel('Episodes')
+plt.ylabel('Returns')
+plt.title('SAC on {}'.format(env_name))
+plt.show()
+
+mv_return = rl_utils.moving_average(return_list, 9)
+plt.plot(episodes_list, mv_return)
+plt.xlabel('Episodes')
+plt.ylabel('Returns')
+plt.title('SAC on {}'.format(env_name))
+plt.show()
+```
+
+### 2. 离散动作环境
+
+为了使SAC能处理离散动作环境，首先要调整策略网络和价值网络的结构：
+- 策略网络的输出修改为在离散动作空间上的 softmax 分布；
+- 价值网络直接接收状态和离散动作空间的分布作为输入。
+
+```python
+class PolicyNet(nn.Module):
+    def __init__(self, state_dim:int, hidden_dim:int, action_dim:int):
+        super().__init__()
+        self.fc1 = nn.Linear(state_dim, hidden_dim)
+        self.fc2 = nn.Linear(hidden_dim, action_dim)
+
+    def forward(self, x:torch.Tensor) -> torch.Tensor:
+        x = F.relu(self.fc1(x))
+        return F.softmax(self.fc2(x), dim=1)
+```
+
+```python
+class QValueNet(nn.Module):
+    ''' 只有一层隐藏层的Q网络 '''
+    def __init__(self, state_dim:int, hidden_dim:int, action_dim:int):
+        super().__init__()
+        self.fc1 = nn.Linear(state_dim, hidden_dim)
+        self.fc2 = nn.Linear(hidden_dim, action_dim)
+
+    def forward(self, x:torch.Tensor)  -> torch.Tensor:
+        x = F.relu(self.fc1(x))
+        return self.fc2(x)
+```
+
+该策略网络输出一个离散的动作分布，所以在价值网络的学习过程中，不需要再对下一个动作$a_{t+1}$进行采样，而是直接通过概率计算来得到下一个状态的价值。同理，在$\alpha$的损失函数计算中，也不需要再对动作进行采样。
+
+```python
+class SAC(rl_utils.BasePolicy):
+    ''' 处理离散动作的SAC算法 '''
+    def __init__(self, 
+            state_dim:int, hidden_dim:int, action_dim:int, 
+            actor_lr:float, critic_lr:float, alpha_lr:float, 
+            target_entropy:float, tau:float, gamma:float, device:torch.device
+        ):
+        # 策略网络
+        self.actor = PolicyNet(state_dim, hidden_dim, action_dim).to(device)
+        # 第一个Q网络
+        self.critic_1 = QValueNet(state_dim, hidden_dim, action_dim).to(device)
+        # 第二个Q网络
+        self.critic_2 = QValueNet(state_dim, hidden_dim, action_dim).to(device)
+        # 第一个目标Q网络
+        self.target_critic_1 = QValueNet(state_dim, hidden_dim, action_dim).to(device)
+        # 第二个目标Q网络  
+        self.target_critic_2 = QValueNet(state_dim, hidden_dim, action_dim).to(device)  
+        # 令目标Q网络的初始参数和Q网络一样
+        self.target_critic_1.load_state_dict(self.critic_1.state_dict())
+        self.target_critic_2.load_state_dict(self.critic_2.state_dict())
+        self.actor_optimizer = torch.optim.Adam(self.actor.parameters(),
+                                            lr=actor_lr)
+        self.critic_1_optimizer = torch.optim.Adam(self.critic_1.parameters(),
+                                            lr=critic_lr)
+        self.critic_2_optimizer = torch.optim.Adam(self.critic_2.parameters(),
+                                            lr=critic_lr)
+        # 使用alpha的log值,可以使训练结果比较稳定
+        self.log_alpha = torch.tensor(np.log(0.01), dtype=torch.float)
+        self.log_alpha.requires_grad = True  # 可以对alpha求梯度
+        self.log_alpha_optimizer = torch.optim.Adam([self.log_alpha],
+                                            lr=alpha_lr)
+        self.target_entropy = target_entropy  # 目标熵的大小
+        self.gamma = gamma
+        self.tau = tau
+        self.device = device
+
+    def take_action(self, state:torch.Tensor) -> int:
+        state = torch.tensor(np.array([state]), dtype=torch.float).to(self.device)
+        probs = self.actor(state)
+        action_dist = Categorical(probs)
+        action = action_dist.sample()
+        return action.item()
+
+    def calc_target(self, 
+            rewards:torch.Tensor, next_states:torch.Tensor, dones:torch.Tensor
+        ) -> torch.Tensor:
+        """
+        计算目标Q值,直接用策略网络的输出概率进行期望计算
+        """
+        next_probs = self.actor(next_states)
+        next_log_probs = torch.log(next_probs + 1e-8)
+        entropy = -torch.sum(next_probs * next_log_probs, dim=1, keepdim=True)
+        q1_value = self.target_critic_1(next_states)
+        q2_value = self.target_critic_2(next_states)
+        min_qvalue = torch.sum(
+                        next_probs * torch.min(q1_value, q2_value),
+                        dim=1, keepdim=True
+                    )
+        next_value = min_qvalue + self.log_alpha.exp() * entropy
+        td_target = rewards + self.gamma * next_value * (1 - dones)
+        return td_target
+
+    def soft_update(self, net:nn.Module, target_net:nn.Module):
+        for param_target, param in zip(target_net.parameters(), net.parameters()):
+            param_target.data.copy_(
+                param_target.data * (1.0 - self.tau) + param.data * self.tau
+            )
+
+    def update(self, transition_dict:dict):
+        states = torch.tensor(transition_dict['states'],
+                            dtype=torch.float).to(self.device)
+        actions = torch.tensor(transition_dict['actions']
+                            ).view(-1, 1).to(self.device)  # 动作不再是float类型
+        rewards = torch.tensor(transition_dict['rewards'],
+                            dtype=torch.float).view(-1, 1).to(self.device)
+        next_states = torch.tensor(transition_dict['next_states'],
+                            dtype=torch.float).to(self.device)
+        dones = torch.tensor(transition_dict['dones'],
+                            dtype=torch.float).view(-1, 1).to(self.device)
+
+        # 更新两个Q网络
+        td_target = self.calc_target(rewards, next_states, dones)
+        critic_1_q_values = self.critic_1(states).gather(1, actions)
+        critic_1_loss = torch.mean(
+                            F.mse_loss(critic_1_q_values, td_target.detach())
+                        )
+        critic_2_q_values = self.critic_2(states).gather(1, actions)
+        critic_2_loss = torch.mean(
+                            F.mse_loss(critic_2_q_values, td_target.detach())
+                        )
+        self.critic_1_optimizer.zero_grad()
+        critic_1_loss.backward()
+        self.critic_1_optimizer.step()
+        self.critic_2_optimizer.zero_grad()
+        critic_2_loss.backward()
+        self.critic_2_optimizer.step()
+
+        # 更新策略网络
+        probs = self.actor(states)
+        log_probs = torch.log(probs + 1e-8)
+        # 直接根据概率计算熵
+        entropy = -torch.sum(probs * log_probs, dim=1, keepdim=True)
+        q1_value = self.critic_1(states)
+        q2_value = self.critic_2(states)
+        # 直接根据概率计算期望
+        min_qvalue = torch.sum(
+                        probs * torch.min(q1_value, q2_value),
+                        dim=1, keepdim=True
+                    )  
+        actor_loss = torch.mean(-self.log_alpha.exp() * entropy - min_qvalue)
+        self.actor_optimizer.zero_grad()
+        actor_loss.backward()
+        self.actor_optimizer.step()
+
+        # 更新alpha值
+        alpha_loss = torch.mean(
+                        (entropy - target_entropy).detach() * self.log_alpha.exp()
+                    )
+        self.log_alpha_optimizer.zero_grad()
+        alpha_loss.backward()
+        self.log_alpha_optimizer.step()
+
+        self.soft_update(self.critic_1, self.target_critic_1)
+        self.soft_update(self.critic_2, self.target_critic_2)
+```
+
+```python
+actor_lr = 1e-3
+critic_lr = 1e-2
+alpha_lr = 1e-2
+num_episodes = 200
+hidden_dim = 128
+gamma = 0.98
+tau = 0.005  # 软更新参数
+buffer_size = 10000
+minimal_size = 500
+batch_size = 64
+target_entropy = -1
+device = torch.device("cuda") if torch.cuda.is_available() else torch.device("cpu")
+
+env_name = 'CartPole-v0'
+env = gym.make(env_name)
+random.seed(0)
+np.random.seed(0)
+env.seed(0)
+torch.manual_seed(0)
+replay_buffer = rl_utils.ReplayBuffer(buffer_size)
+state_dim = env.observation_space.shape[0]
+action_dim = env.action_space.n
+agent = SAC(state_dim, hidden_dim, action_dim, actor_lr, critic_lr, alpha_lr,
+            target_entropy, tau, gamma, device)
+
+return_list = rl_utils.train_off_policy_agent(
+                env, agent, num_episodes, replay_buffer, minimal_size, batch_size
+            )
+```
+
+```python
+episodes_list = list(range(len(return_list)))
+plt.plot(episodes_list, return_list)
+plt.xlabel('Episodes')
+plt.ylabel('Returns')
+plt.title('SAC on {}'.format(env_name))
+plt.show()
+
+mv_return = rl_utils.moving_average(return_list, 9)
+plt.plot(episodes_list, mv_return)
+plt.xlabel('Episodes')
+plt.ylabel('Returns')
+plt.title('SAC on {}'.format(env_name))
+plt.show()
+```
+
+<!-- course-full-migration:hrl:lesson14:end -->

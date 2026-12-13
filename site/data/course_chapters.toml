@@ -246,12 +246,12 @@ chapter_count = 20
 [[course.chapters]]
 no = 2
 title = "多臂老虎机问题"
-skills = ["rl-mdp"]
+skills = ["rl-mdp", "rl-pg"]
 
 [[course.chapters]]
 no = 3
 title = "马尔可夫决策过程"
-skills = ["rl-mdp"]
+skills = ["rl-mdp", "mc-td"]
 
 [[course.chapters]]
 no = 4
@@ -311,12 +311,12 @@ skills = ["sac"]
 [[course.chapters]]
 no = 15
 title = "模仿学习"
-skills = ["il"]
+skills = ["il", "gail"]
 
 [[course.chapters]]
 no = 16
 title = "模型预测控制"
-skills = ["mpc"]
+skills = ["mpc", "model-rl"]
 
 [[course.chapters]]
 no = 17

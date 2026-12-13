@@ -25,8 +25,8 @@
 | 说明 | 一句话：这是什么 + 为什么值得长期跟踪 |
 | 关联技能点 | 技能点 id（分号分隔）；留 — = 暂无贴切技能（sync 提示补充） |
 
-当前共 **43** 条（15 条种子开源项目/文档/学术源 + 26 条研究系列专栏 +
-2 条课程平台；博客 / 公号 / 视频 / 社区 类**待用户投喂实际参考清单**后扩充）。
+当前共 **44** 条（15 条种子开源项目/文档/学术源 + 26 条研究系列专栏 +
+3 条课程平台；博客 / 公号 / 视频 / 社区 类**待用户投喂实际参考清单**后扩充）。
 
 ## 资源清单
 
@@ -52,6 +52,7 @@
 | ml-survey | 机器学习综述 | 专栏 | https://tingdeliu.github.io/Machine-Learning-Survey/ | 研究系列 · 人工智能：机器学习基础体系综述 | knn;naive-bayes;hmm |
 | dl-survey | 深度学习综述 | 专栏 | https://tingdeliu.github.io/Deep-Learning-Survey/ | 研究系列 · 人工智能：深度学习体系综述 | activation;loss-func;dl-opt |
 | rl-survey | 强化学习综述 | 专栏 | https://tingdeliu.github.io/Reinforcement-Learning-Survey/ | 研究系列 · 人工智能：强化学习综述 | sparse-reward;diffusion-rl;vla-rl |
+| hrl | 动手学强化学习 | 课程 | https://github.com/boyu-ai/Hands-on-RL | 伯禹《动手学强化学习》官方教程：从多臂老虎机到多智能体的完整中文强化学习教材 | rl-mdp;mc-td;dqn;rl-pg;a2c;rl-ppo;sac;il;mpc;model-rl;offline-rl;sparse-reward;marl;gail |
 | llm-survey | LLM综述 | 专栏 | https://tingdeliu.github.io/LLM-Training-Survey/ | 研究系列 · 大小模型：LLM 训练综述 | llm |
 | vlm-survey | VLM综述 | 专栏 | https://tingdeliu.github.io/VLM-Survey/ | 研究系列 · 大小模型：VLM 综述 | vlm |
 | vla-survey | VLA综述 | 专栏 | https://tingdeliu.github.io/VLA-Survey/ | 研究系列 · 具身大脑：VLA 综述 | vla |

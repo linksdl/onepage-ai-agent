@@ -302,6 +302,111 @@ color = "#00ff9d"
 
 
 [[resource]]
+id = "hrl"
+name = "动手学强化学习"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-RL"
+note = "伯禹《动手学强化学习》官方教程：从多臂老虎机到多智能体的完整中文强化学习教材"
+[[resource.skill]]
+id = "rl-mdp"
+name = "MDP 与值函数"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "mc-td"
+name = "蒙特卡洛与时序差分"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "dqn"
+name = "值函数强化学习"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "rl-pg"
+name = "策略梯度"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "a2c"
+name = "Actor-Critic"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "rl-ppo"
+name = "PPO 与 TRPO"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "sac"
+name = "连续控制强化学习"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "il"
+name = "模仿学习"
+level = "进阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+[[resource.skill]]
+id = "mpc"
+name = "MPC"
+level = "进阶"
+domain = "自动驾驶"
+color = "#ff9f43"
+
+[[resource.skill]]
+id = "model-rl"
+name = "模型基强化学习"
+level = "高阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "offline-rl"
+name = "离线强化学习"
+level = "高阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "sparse-reward"
+name = "稀疏奖励与内在激励"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "marl"
+name = "多智能体强化学习"
+level = "高阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "gail"
+name = "GAIL"
+level = "高阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+
+[[resource]]
 id = "llm-survey"
 name = "LLM综述"
 type = "专栏"
@@ -1937,6 +2042,10 @@ link = "https://tingdeliu.github.io/Spatial-Intelligence-Papers/"
 id = "a2c"
 paper = ["arxiv:1506.02438", "arxiv:1502.05477"]
 [[skill_resource.res]]
+name = "动手学强化学习"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-RL"
+[[skill_resource.res]]
 name = "Stanford CS224R"
 type = "课程"
 link = "https://cs224r.stanford.edu/"
@@ -2110,6 +2219,10 @@ paper = ["Diffusion Policy"]
 id = "dqn"
 paper = ["arxiv:2410.19113", "arxiv:2302.02948", "arxiv:1812.05905", "arxiv:1802.09477", "arxiv:1509.06461", "arxiv:1509.02971"]
 [[skill_resource.res]]
+name = "动手学强化学习"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-RL"
+[[skill_resource.res]]
 name = "Berkeley Deep RL Course"
 type = "课程"
 link = "https://rail.eecs.berkeley.edu/deeprlcourse/"
@@ -2185,6 +2298,13 @@ id = "func-call"
 name = "HF Agents Course"
 type = "课程"
 link = "https://huggingface.co/learn/agents-course"
+
+[[skill_resource]]
+id = "gail"
+[[skill_resource.res]]
+name = "动手学强化学习"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-RL"
 
 [[skill_resource]]
 id = "genesis"
@@ -2292,6 +2412,13 @@ type = "开源项目"
 link = "https://github.com/NVlabs/GR00T-WholeBodyControl"
 
 [[skill_resource]]
+id = "il"
+[[skill_resource.res]]
+name = "动手学强化学习"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-RL"
+
+[[skill_resource]]
 id = "ipc"
 [[skill_resource.res]]
 name = "Embodied Agent综述"
@@ -2370,7 +2497,25 @@ type = "开源项目"
 link = "https://github.com/state-spaces/mamba"
 
 [[skill_resource]]
+id = "marl"
+[[skill_resource.res]]
+name = "动手学强化学习"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-RL"
+
+[[skill_resource]]
+id = "mc-td"
+[[skill_resource.res]]
+name = "动手学强化学习"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-RL"
+
+[[skill_resource]]
 id = "model-rl"
+[[skill_resource.res]]
+name = "动手学强化学习"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-RL"
 [[skill_resource.res]]
 name = "具身智能基础（Foundation of Embodied AI）"
 type = "课程"
@@ -2389,6 +2534,13 @@ id = "moveit"
 name = "MoveIt 2"
 type = "开源项目"
 link = "https://moveit.picknik.ai/"
+
+[[skill_resource]]
+id = "mpc"
+[[skill_resource.res]]
+name = "动手学强化学习"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-RL"
 
 [[skill_resource]]
 id = "mujoco"
@@ -2418,6 +2570,13 @@ id = "naive-bayes"
 name = "机器学习综述"
 type = "专栏"
 link = "https://tingdeliu.github.io/Machine-Learning-Survey/"
+
+[[skill_resource]]
+id = "offline-rl"
+[[skill_resource.res]]
+name = "动手学强化学习"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-RL"
 
 [[skill_resource]]
 id = "open-vocab"
@@ -2516,8 +2675,19 @@ type = "课程"
 link = "https://huggingface.co/learn/agents-course"
 
 [[skill_resource]]
+id = "rl-mdp"
+[[skill_resource.res]]
+name = "动手学强化学习"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-RL"
+
+[[skill_resource]]
 id = "rl-pg"
 paper = ["arxiv:1506.02438", "arxiv:1502.05477"]
+[[skill_resource.res]]
+name = "动手学强化学习"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-RL"
 [[skill_resource.res]]
 name = "OpenAI Spinning Up"
 type = "课程"
@@ -2526,6 +2696,10 @@ link = "https://spinningup.openai.com/"
 [[skill_resource]]
 id = "rl-ppo"
 paper = ["arxiv:2410.19113", "arxiv:2302.02948", "arxiv:1812.05905", "arxiv:1802.09477", "arxiv:1509.06461", "arxiv:1509.02971", "arxiv:1506.02438", "arxiv:1502.05477"]
+[[skill_resource.res]]
+name = "动手学强化学习"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-RL"
 [[skill_resource.res]]
 name = "具身智能基础（Foundation of Embodied AI）"
 type = "课程"
@@ -2659,6 +2833,10 @@ link = "https://www.ethercat.org/en/technology.html"
 id = "sac"
 paper = ["arxiv:2410.19113", "arxiv:2302.02948", "arxiv:1812.05905", "arxiv:1802.09477", "arxiv:1509.06461", "arxiv:1509.02971"]
 [[skill_resource.res]]
+name = "动手学强化学习"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-RL"
+[[skill_resource.res]]
 name = "具身智能基础（Foundation of Embodied AI）"
 type = "课程"
 link = "https://github.com/zengxiong111/Foundation_of_Embodied_AI"
@@ -2706,6 +2884,10 @@ id = "sparse-reward"
 name = "强化学习综述"
 type = "专栏"
 link = "https://tingdeliu.github.io/Reinforcement-Learning-Survey/"
+[[skill_resource.res]]
+name = "动手学强化学习"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-RL"
 
 [[skill_resource]]
 id = "spatial-reason"
