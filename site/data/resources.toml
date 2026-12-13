@@ -1138,6 +1138,48 @@ color = "#f472b6"
 
 
 [[resource]]
+id = "wu-ml-course"
+name = "吴恩达机器学习（Coursera ML Andrew Ng Notes）"
+type = "课程"
+link = "https://github.com/fengdu78/Coursera-ML-AndrewNg-Notes"
+note = "斯坦福吴恩达机器学习公开课中文笔记：10周19讲+CS229数学复习+8个编程作业；本站按原文小节1:1建技能点，含markdown/ppt/srt/docx/pdf多格式讲义"
+[[resource.skill]]
+id = "wu-1-05"
+name = "吴恩达·代价函数"
+level = "入门"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "wu-1-08"
+name = "吴恩达·梯度下降"
+level = "入门"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "wu-3-05"
+name = "吴恩达·简化的成本函数和梯度下降"
+level = "入门"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "wu-9-02"
+name = "吴恩达·高斯分布"
+level = "入门"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "wu-ex1"
+name = "编程作业1 线性回归"
+level = "入门"
+domain = "人工智能"
+color = "#38bdf8"
+
+
+[[resource]]
 id = "hf-trl"
 name = "TRL"
 type = "开源项目"
@@ -2903,3 +2945,38 @@ id = "world-model"
 name = "世界模型"
 type = "专栏"
 link = "https://tingdeliu.github.io/World-Models-Survey/"
+
+[[skill_resource]]
+id = "wu-1-05"
+[[skill_resource.res]]
+name = "吴恩达机器学习（Coursera ML Andrew Ng Notes）"
+type = "课程"
+link = "https://github.com/fengdu78/Coursera-ML-AndrewNg-Notes"
+
+[[skill_resource]]
+id = "wu-1-08"
+[[skill_resource.res]]
+name = "吴恩达机器学习（Coursera ML Andrew Ng Notes）"
+type = "课程"
+link = "https://github.com/fengdu78/Coursera-ML-AndrewNg-Notes"
+
+[[skill_resource]]
+id = "wu-3-05"
+[[skill_resource.res]]
+name = "吴恩达机器学习（Coursera ML Andrew Ng Notes）"
+type = "课程"
+link = "https://github.com/fengdu78/Coursera-ML-AndrewNg-Notes"
+
+[[skill_resource]]
+id = "wu-9-02"
+[[skill_resource.res]]
+name = "吴恩达机器学习（Coursera ML Andrew Ng Notes）"
+type = "课程"
+link = "https://github.com/fengdu78/Coursera-ML-AndrewNg-Notes"
+
+[[skill_resource]]
+id = "wu-ex1"
+[[skill_resource.res]]
+name = "吴恩达机器学习（Coursera ML Andrew Ng Notes）"
+type = "课程"
+link = "https://github.com/fengdu78/Coursera-ML-AndrewNg-Notes"

@@ -690,65 +690,65 @@ chapter_count = 13
 
 [[course.chapters]]
 no = 1
-title = "单变量线性回归"
-skills = ["ml-linear"]
+title = "第1周 单变量线性回归"
+skills = ["wu-1-01", "wu-1-02", "wu-1-03", "wu-1-04", "wu-1-05", "wu-1-06", "wu-1-07", "wu-1-08", "wu-1-09", "wu-1-10", "wu-1-11", "wu-1-12", "wu-1-13", "wu-1-14", "wu-1-15", "wu-1-16", "wu-ex1"]
 
 [[course.chapters]]
 no = 2
-title = "多变量线性回归与 Octave"
-skills = ["ml-linear"]
+title = "第2周 多变量线性回归与 Octave"
+skills = ["wu-2-01", "wu-2-02", "wu-2-03", "wu-2-04", "wu-2-05", "wu-2-06", "wu-2-07", "wu-2-08", "wu-2-09", "wu-2-10", "wu-2-11", "wu-2-12", "wu-2-13"]
 
 [[course.chapters]]
 no = 3
-title = "逻辑回归与正则化"
-skills = ["loss-func"]
+title = "第3周 逻辑回归与正则化"
+skills = ["wu-3-01", "wu-3-02", "wu-3-03", "wu-3-04", "wu-3-05", "wu-3-06", "wu-3-07", "wu-3-08", "wu-3-09", "wu-3-10", "wu-3-11", "wu-ex2"]
 
 [[course.chapters]]
 no = 4
-title = "神经网络：表述"
-skills = ["dl-tensor"]
+title = "第4周 神经网络：表述"
+skills = ["wu-4-01", "wu-4-02", "wu-4-03", "wu-4-04", "wu-4-05", "wu-4-06", "wu-4-07", "wu-ex3"]
 
 [[course.chapters]]
 no = 5
-title = "神经网络的学习"
-skills = ["dl-train"]
+title = "第5周 神经网络的学习"
+skills = ["wu-5-01", "wu-5-02", "wu-5-03", "wu-5-04", "wu-5-05", "wu-5-06", "wu-5-07", "wu-5-08", "wu-ex4"]
 
 [[course.chapters]]
 no = 6
-title = "应用机器学习的建议"
-skills = ["eval-ml"]
+title = "第6周 应用机器学习的建议"
+skills = ["wu-6-01", "wu-6-02", "wu-6-03", "wu-6-04", "wu-6-05", "wu-6-06", "wu-6-07", "wu-6-08", "wu-6-09", "wu-6-10", "wu-6-11", "wu-6-12", "wu-ex5"]
 
 [[course.chapters]]
 no = 7
-title = "支持向量机"
-skills = ["ml-svm"]
+title = "第7周 支持向量机"
+skills = ["wu-7-01", "wu-7-02", "wu-7-03", "wu-7-04", "wu-7-05", "wu-7-06", "wu-ex6"]
 
 [[course.chapters]]
 no = 8
-title = "聚类与降维"
-skills = ["ml-cluster"]
+title = "第8周 聚类与降维"
+skills = ["wu-8-01", "wu-8-02", "wu-8-03", "wu-8-04", "wu-8-05", "wu-8-06", "wu-8-07", "wu-8-08", "wu-8-09", "wu-8-10", "wu-8-11", "wu-8-12", "wu-ex7"]
 
 [[course.chapters]]
 no = 9
-title = "异常检测与推荐系统"
-skills = ["anomaly-det"]
+title = "第9周 异常检测与推荐系统"
+skills = ["wu-9-01", "wu-9-02", "wu-9-03", "wu-9-04", "wu-9-05", "wu-9-06", "wu-9-07", "wu-9-08", "wu-9-09", "wu-9-10", "wu-9-11", "wu-9-12", "wu-9-13", "wu-9-14", "wu-ex8"]
 
 [[course.chapters]]
 no = 10
-title = "大规模机器学习"
-skills = ["slm"]
+title = "第10周 大规模机器学习"
+skills = ["wu-10-01", "wu-10-02", "wu-10-03", "wu-10-04", "wu-10-05", "wu-10-06", "wu-10-07", "wu-10-08", "wu-10-09", "wu-10-10"]
 
 [[course.chapters]]
 no = 11
-title = "CS229 线性代数复习"
-skills = ["math-linear"]
+title = "第11周 CS229 线性代数复习"
+skills = ["wu-11-01", "wu-11-02", "wu-11-03", "wu-11-04", "wu-11-05", "wu-11-06", "wu-11-07", "wu-11-08", "wu-11-09", "wu-11-10", "wu-11-11", "wu-11-12", "wu-11-13", "wu-11-14", "wu-11-15", "wu-11-16", "wu-11-17", "wu-11-18", "wu-11-19", "wu-11-20", "wu-11-21", "wu-11-22", "wu-11-23", "wu-11-24", "wu-11-25"]
 
 [[course.chapters]]
 no = 12
-title = "CS229 概率论复习"
-skills = ["math-prob"]
+title = "第12周 CS229 概率论复习"
+skills = ["wu-12-01", "wu-12-02", "wu-12-03", "wu-12-04", "wu-12-05", "wu-12-06", "wu-12-07", "wu-12-08", "wu-12-09", "wu-12-10", "wu-12-11", "wu-12-12", "wu-12-13", "wu-12-14", "wu-12-15", "wu-12-16", "wu-12-17", "wu-12-18", "wu-12-19", "wu-12-20", "wu-12-21"]
 
 [[course.chapters]]
 no = 13
-title = "机器学习数学基础"
-skills = ["math-opt"]
+title = "第13周 机器学习数学基础"
+skills = ["wu-13-01", "wu-13-02", "wu-13-03", "wu-13-04", "wu-13-05", "wu-13-06", "wu-13-07", "wu-13-08", "wu-13-09", "wu-13-10", "wu-13-11", "wu-13-12", "wu-13-13", "wu-13-14", "wu-13-15", "wu-13-16", "wu-13-17", "wu-13-18", "wu-13-19", "wu-13-20", "wu-13-21", "wu-13-22", "wu-13-23", "wu-13-24", "wu-13-25", "wu-13-26", "wu-13-27", "wu-13-28"]
