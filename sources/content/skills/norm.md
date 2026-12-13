@@ -31,11 +31,15 @@ $$
 \mathrm{BN}(\mathbf{x}) = \boldsymbol{\gamma} \odot \frac{\mathbf{x} - \hat{\boldsymbol{\mu}}_\mathcal{B}}{\hat{\boldsymbol{\sigma}}_\mathcal{B}} + \boldsymbol{\beta}
 $$
 
+**BN 插在哪**：放在仿射变换与激活函数**之间**——$\mathbf{h}=\phi(\mathrm{BN}(\mathbf{W}\mathbf{x}+\mathbf{b}))$。两种层的统计粒度不同：
+
+- **全连接层**：在小批量的同一特征维上算均值方差。
+- **卷积层**：对每个输出通道**单独**算，在 $m$ 个样本 × $p\times q$ 个空间位置（共 $m\cdot p\cdot q$ 个元素）上聚合，每通道有自己的标量 $\gamma,\beta$。
+
 BN 有几个关键特性：
 
 - **依赖足够大的 batch**：batch=1 时减完均值全变成 0，学不到东西；中等 batch（约 50–100）效果最好。
-- **训练与推理不一致**：训练时用当前 batch 统计量，推理时用移动平均累积的 running stats——这也是它的一大隐患。
-- **在 CNN 里按通道统计**：对卷积的每个输出通道，在该通道的所有空间位置 × 样本上一起算均值方差。
+- **训练与推理不一致**：训练时用当前 batch 统计量（含噪声），推理时用移动平均累积的 running stats 以求确定输出——这也是它的一大隐患。和 dropout 一样，BN 在训练/预测两种模式下计算不同。
 - **有正则化副作用**：batch 统计的噪声反而带来轻微正则，减少对 dropout 的依赖。
 
 BN 论文把它有效的原理归结为减少"内部协变量偏移"（internal covariate shift），但这个解释后来广受争议——该现象与严格定义的协变量偏移不同，且并未真正解释 BN 为何有效。这个"炼金术 vs 科学"的公案是面试加分素材。
@@ -133,6 +137,8 @@ class RMSNorm(nn.Module):
 - **一句话区分**：BN 跨样本、LN 跨特征、RMSNorm 跨特征但不减均值；Pre/Post 决定 Norm 在残差的哪一侧，与"怎么归一化"是正交的两个问题。
 - **why LLM no BN**：序列变长、小 batch 不稳、训推不一致。
 - **追问链**：归一化解决什么（稳定激活尺度）→ BN 原理与缺陷 → LN 为何适合 Transformer → RMSNorm 快在哪（去均值、少参数、易融合）→ Pre-Norm 梯度为何稳（残差恒等路径）。
+- **Q：BN 插在网络什么位置？CNN 里怎么统计？** → 放在仿射/卷积之后、激活之前（$h=\phi(BN(Wx+b))$）；卷积里按输出通道各自统计，聚合 batch×高×宽（$m\cdot p\cdot q$）个元素，每通道独立的 $\gamma,\beta$。
+- **Q：BN 训练和推理为何不同？** → 训练用当前 batch 均值方差（带噪声，也带来正则），推理用移动平均的 running stats，保证单样本预测输出确定。
 - **概念辨析**：RMSNorm 不一定在所有任务都优于 LN；Pre-RMSNorm 只是"经过充分验证的默认起点"，不能替代合理的初始化、学习率、warmup 和数值精度控制。
 - **代码追问**：`var(unbiased=False)` 才能对齐 PyTorch 官方 LN；`mean` 要指定 `dim=-1`。
 
