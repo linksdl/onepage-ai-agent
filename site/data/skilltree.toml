@@ -3238,8 +3238,8 @@ skills = ["gan-vae", "diffusion", "t2i", "asr", "tts", "video-underst", "t2v", "
 
 [[module]]
 name = "学习路线·AI⑧强化学习"
-note = "MDP → 策略梯度 → PPO/A2C → DQN → SAC → 稀疏奖励 → 模型型 → 离线 → 多智能体"
-skills = ["rl-mdp", "rl-pg", "rl-ppo", "a2c", "dqn", "sac", "sparse-reward", "model-rl", "offline-rl", "marl"]
+note = "多臂老虎机/MDP → 动态规划 → MC/TD/Dyna-Q → DQN → 策略梯度/AC → TRPO/PPO → DDPG/SAC → 模仿学习 → 模型预测控制 → 离线RL → 目标导向 → 多智能体"
+skills = ["rl-mdp", "mc-td", "dqn", "rl-pg", "a2c", "rl-ppo", "sac", "il", "mpc", "offline-rl", "sparse-reward", "marl"]
 
 [[module]]
 name = "学习路线·AI⑨深度学习数学进阶"

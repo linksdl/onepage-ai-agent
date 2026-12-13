@@ -468,7 +468,7 @@
 | 学习路线·AI⑤自然语言处理 | 分词与词表 → 词向量表示 → 文本分类 → 文本聚类 → 语言模型 → 序列标注 → 句法分析 → 篇章语义 → 信息抽取 → 机器翻译 → 文本摘要 | tokenization → embedding → nlp-cls → ml-cluster → dl-rnn → hmm → syn-parse → coref → ie → mt → summ |
 | 学习路线·AI⑥计算机视觉 | 图像处理基础 → 视觉词袋分类 → 视觉 Transformer → OCR → 图像编辑 → 开放词汇 → 目标检测 → 图像分割 | cv-feature → bovw → vit → ocr → img-edit → open-vocab → cv-det → cv-seg |
 | 学习路线·AI⑦生成模型与多模态 | GAN/VAE → 扩散模型 → 文生图 → 语音识别/合成 → 视频理解/生成 → 音频语言模型 → 全模态 | gan-vae → diffusion → t2i → asr → tts → video-underst → t2v → audio-lm → omni |
-| 学习路线·AI⑧强化学习 | MDP → 策略梯度 → PPO/A2C → DQN → SAC → 稀疏奖励 → 模型型 → 离线 → 多智能体 | rl-mdp → rl-pg → rl-ppo → a2c → dqn → sac → sparse-reward → model-rl → offline-rl → marl |
+| 学习路线·AI⑧强化学习 | 多臂老虎机/MDP → 动态规划 → MC/TD/Dyna-Q → DQN → 策略梯度/AC → TRPO/PPO → DDPG/SAC → 模仿学习 → 模型预测控制 → 离线RL → 目标导向 → 多智能体 | rl-mdp → mc-td → dqn → rl-pg → a2c → rl-ppo → sac → il → mpc → offline-rl → sparse-reward → marl |
 | 学习路线·AI⑨深度学习数学进阶 | 数值方法 → 生成模型数学 → 图神经网络 | dl-num → dl-gen → gnn |
 
 ## 子领域（subdomain，技能归属在技能点表「所属子领域」列维护）
