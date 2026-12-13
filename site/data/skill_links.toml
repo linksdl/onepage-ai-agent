@@ -2414,6 +2414,14 @@ questions = [
 ]
 
 [[link]]
+id = "bovw"
+neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "nerf", "gs", "pointcloud"]
+positions = [
+]
+questions = [
+]
+
+[[link]]
 id = "ner"
 neighbors = ["ml-cluster", "hmm", "dl-rnn", "tokenization", "nlp-cls", "sentiment", "embedding", "dialog-mgmt"]
 positions = [

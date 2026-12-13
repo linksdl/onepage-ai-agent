@@ -1655,6 +1655,14 @@ status = "planned"
 subdomains = ["计算机视觉"]
 
 [[skill]]
+id = "bovw"
+name = "视觉词袋图像分类"
+note = "SIFT/BoVW、KMeans 词典、TF-IDF、空间金字塔 SPM、SVM 分类"
+level = "进阶"
+status = "planned"
+subdomains = ["计算机视觉"]
+
+[[skill]]
 id = "ner"
 name = "命名实体识别"
 note = "序列标注、嵌套实体与少样本抽取"
@@ -3220,8 +3228,8 @@ skills = ["tokenization", "embedding", "nlp-cls", "ml-cluster", "dl-rnn", "hmm",
 
 [[module]]
 name = "学习路线·AI⑥计算机视觉"
-note = "视觉 Transformer → OCR → 图像编辑 → 开放词汇 → 目标检测 → 图像分割"
-skills = ["vit", "ocr", "img-edit", "open-vocab", "cv-det", "cv-seg"]
+note = "图像处理基础 → 视觉词袋分类 → 视觉 Transformer → OCR → 图像编辑 → 开放词汇 → 目标检测 → 图像分割"
+skills = ["cv-feature", "bovw", "vit", "ocr", "img-edit", "open-vocab", "cv-det", "cv-seg"]
 
 [[module]]
 name = "学习路线·AI⑦生成模型与多模态"
@@ -3502,7 +3510,7 @@ name = "人工智能"
 prefix = "算法"
 note = "算法工程师的地基：经典机器学习方法与深度学习训练工程。"
 color = "#38bdf8"
-skills = ["ml-linear", "metrics", "norm", "activation", "pt-autograd", "pt-data", "ml-tree", "ml-svm", "ml-cluster", "knn", "naive-bayes", "hmm", "dl-cnn", "dl-rnn", "transformer", "dl-train", "cv-det", "cv-seg", "cv-track", "cv-feature", "tf-attention", "tf-pos", "tokenization", "vit", "nlp-cls", "sentiment", "loss-func", "residual", "init", "data-aug", "distribution-shift", "rl-mdp", "rl-pg", "rl-ppo", "embedding", "vlm", "nerf", "gs", "pointcloud", "video-underst", "dqn", "sac", "a2c", "dialog-mgmt", "pose-6d", "depth-est", "mm-fusion", "feat-eng", "imbalanced", "gan-vae", "diffusion", "gnn", "t2i", "asr", "tts", "ocr", "img-edit", "ner", "mt", "summ", "ie", "syn-parse", "coref", "eval-ml", "hf-stack", "rl-lib", "semi-sup", "sparse-reward", "3d-gen", "3d-llm", "rec-system", "quadruped-rl", "mc-td", "contrastive", "mask-recon", "moe", "rl-robot", "model-rl", "offline-rl", "marl", "flow-match", "kg", "safety-align", "automl", "meta-learn", "fed-learn", "t2v", "audio-lm", "omni", "open-vocab", "mlops", "model-monitor", "mamba", "ff-3d", "data-system", "data-loop"]
+skills = ["ml-linear", "metrics", "norm", "activation", "pt-autograd", "pt-data", "ml-tree", "ml-svm", "ml-cluster", "knn", "naive-bayes", "hmm", "dl-cnn", "dl-rnn", "transformer", "dl-train", "cv-det", "cv-seg", "cv-track", "cv-feature", "tf-attention", "tf-pos", "tokenization", "vit", "nlp-cls", "sentiment", "loss-func", "residual", "init", "data-aug", "distribution-shift", "rl-mdp", "rl-pg", "rl-ppo", "embedding", "vlm", "nerf", "gs", "pointcloud", "video-underst", "dqn", "sac", "a2c", "dialog-mgmt", "pose-6d", "depth-est", "mm-fusion", "feat-eng", "imbalanced", "gan-vae", "diffusion", "gnn", "t2i", "asr", "tts", "ocr", "img-edit", "bovw", "ner", "mt", "summ", "ie", "syn-parse", "coref", "eval-ml", "hf-stack", "rl-lib", "semi-sup", "sparse-reward", "3d-gen", "3d-llm", "rec-system", "quadruped-rl", "mc-td", "contrastive", "mask-recon", "moe", "rl-robot", "model-rl", "offline-rl", "marl", "flow-match", "kg", "safety-align", "automl", "meta-learn", "fed-learn", "t2v", "audio-lm", "omni", "open-vocab", "mlops", "model-monitor", "mamba", "ff-3d", "data-system", "data-loop"]
 
 [[domain]]
 name = "大小模型"

@@ -29,7 +29,7 @@
 - **调归属/子领域/领域**：技能点归属改「所属子领域」列；子领域定义与跨领域
   归属改文末「子领域」表；领域本身改「领域」表（领域技能成员自动聚合，无需手填）
 
-当前共 **392** 个技能点（已点亮 16 / 学习中 38 / 待攻克 338）。
+当前共 **393** 个技能点（已点亮 16 / 学习中 38 / 待攻克 339）。
 
 ## 入门（19）
 
@@ -250,6 +250,7 @@
 | `tts` | 语音合成 | TTS、声音克隆与情感控制 | 待攻克 | — | — | 多模态 | 人工智能 L0 2026-11-24 |
 | `ocr` | OCR | 检测识别、版面分析与多语言 | 待攻克 | — | — | 计算机视觉 | 人工智能 L0 2026-11-24 |
 | `img-edit` | 图像编辑 | inpainting、指令式编辑与身份保持 | 待攻克 | — | — | 计算机视觉 | 人工智能 L0 2026-11-24 |
+| `bovw` | 视觉词袋图像分类 | SIFT/BoVW、KMeans 词典、TF-IDF、空间金字塔 SPM、SVM 分类 | 待攻克 | — | — | 计算机视觉 | 动手学计算机视觉 2026-12-13 |
 | `ner` | 命名实体识别 | 序列标注、嵌套实体与少样本抽取 | 待攻克 | — | — | 自然语言处理 | 人工智能 L0 2026-11-24 |
 | `mt` | 机器翻译 | NMT、多语言翻译与译后编辑 | 待攻克 | — | — | 自然语言处理 | 人工智能 L0 2026-11-24 |
 | `summ` | 文本摘要 | 抽取式/生成式、长文档摘要 | 待攻克 | — | — | 自然语言处理 | 人工智能 L0 2026-11-24 |
@@ -465,7 +466,7 @@
 | 学习路线·AI③神经网络核心 | 张量/矩阵微分 → 激活函数 → 归一化 → 初始化 → 训练范式 → 优化器 → 残差连接 → CNN → RNN | dl-tensor → dl-matrixcalc → activation → norm → init → dl-train → dl-opt → residual → dl-cnn → dl-rnn |
 | 学习路线·AI④注意力与 Transformer | 注意力机制 → 位置编码 → Transformer → 词嵌入/对比学习 → 掩码重建 | tf-attention → tf-pos → transformer → embedding → contrastive → mask-recon |
 | 学习路线·AI⑤自然语言处理 | 分词与词表 → 词向量表示 → 文本分类 → 文本聚类 → 语言模型 → 序列标注 → 句法分析 → 篇章语义 → 信息抽取 → 机器翻译 → 文本摘要 | tokenization → embedding → nlp-cls → ml-cluster → dl-rnn → hmm → syn-parse → coref → ie → mt → summ |
-| 学习路线·AI⑥计算机视觉 | 视觉 Transformer → OCR → 图像编辑 → 开放词汇 → 目标检测 → 图像分割 | vit → ocr → img-edit → open-vocab → cv-det → cv-seg |
+| 学习路线·AI⑥计算机视觉 | 图像处理基础 → 视觉词袋分类 → 视觉 Transformer → OCR → 图像编辑 → 开放词汇 → 目标检测 → 图像分割 | cv-feature → bovw → vit → ocr → img-edit → open-vocab → cv-det → cv-seg |
 | 学习路线·AI⑦生成模型与多模态 | GAN/VAE → 扩散模型 → 文生图 → 语音识别/合成 → 视频理解/生成 → 音频语言模型 → 全模态 | gan-vae → diffusion → t2i → asr → tts → video-underst → t2v → audio-lm → omni |
 | 学习路线·AI⑧强化学习 | MDP → 策略梯度 → PPO/A2C → DQN → SAC → 稀疏奖励 → 模型型 → 离线 → 多智能体 | rl-mdp → rl-pg → rl-ppo → a2c → dqn → sac → sparse-reward → model-rl → offline-rl → marl |
 | 学习路线·AI⑨深度学习数学进阶 | 数值方法 → 生成模型数学 → 图神经网络 | dl-num → dl-gen → gnn |
