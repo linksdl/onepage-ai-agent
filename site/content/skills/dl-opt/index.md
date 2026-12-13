@@ -26,6 +26,7 @@ flowchart TD
     A[SGD<br/>x -= ηg] --> B[Momentum<br/>v=βv+g<br/>惯性加速/减震荡]
     B --> C[AdaGrad<br/>按累计平方梯度缩放<br/>学习率单调衰减]
     C --> D[RMSProp<br/>指数平均平方梯度<br/>解决AdaGrad衰减过快]
+    D --> D2[Adadelta<br/>无需预设学习率<br/>用参数变化率定步长]
     B --> E[Adam<br/>一阶动量v + 二阶矩s<br/>+偏差校正]
     D --> E
     E --> F[AdamW<br/>权重衰减与自适应解耦]
@@ -54,6 +55,8 @@ $\beta$ 常取 0.9。直觉：梯度方向一致的维度动量累积、加速�
 
 $$\mathbf{s}_t\leftarrow\gamma\,\mathbf{s}_{t-1}+(1-\gamma)\mathbf{g}_t^2,\qquad \mathbf{x}_t\leftarrow\mathbf{x}_{t-1}-\frac{\eta\,\mathbf{g}_t}{\sqrt{\mathbf{s}_t}+\epsilon}$$
 
+**Adadelta** 更进一步，**完全去掉学习率超参**：维护梯度平方的泄漏平均 $\mathbf{s}_t$ 和参数变化量平方的泄漏平均 $\Delta\mathbf{x}_t^2$，用两者之比自适应缩放步长——$\mathbf{x}_t\leftarrow\mathbf{x}_{t-1}-\frac{\sqrt{\Delta\mathbf{x}_{t-1}^2+\epsilon}}{\sqrt{\mathbf{s}_t+\epsilon}}\mathbf{g}_t$。它靠"参数自身的变化率"定步长，无需预设 $\eta$，但实现更复杂，现已较少使用。
+
 ## Adam：动量 + 自适应（文档核心）
 
 Adam 同时维护一阶矩（动量）$\mathbf{v}_t$ 和二阶矩 $\mathbf{s}_t$：
@@ -72,9 +75,14 @@ Adam 兼具动量的加速和 RMSProp 的自适应，对学习率鲁棒、收敛
 
 ## 学习率调度与稳定性
 
-- **Warmup**：训练初期学习率从 0 线性升到峰值，避免早期大梯度把模型带偏（Transformer 必备）。
-- **Cosine 衰减**：峰值后按余弦曲线平滑降到接近 0，收敛更稳。
-- **阶梯衰减 / 指数衰减**：到一定 epoch 按因子下调。
+训练中逐步降低学习率能提升精度、减少过拟合；原则是要衰减，但比 $\mathcal{O}(t^{-1/2})$ 慢些更利于收敛。
+
+- **Warmup**：训练初期学习率从 0 线性升到峰值，避免早期大梯度把模型带偏、防止发散（Transformer 必备）。
+- **Cosine 衰减**：峰值后按余弦曲线平滑降到 $\eta_T$，收敛更稳。公式为
+$$\eta_t=\eta_T+\frac{\eta_0-\eta_T}{2}\big(1+\cos(\pi t/T)\big),$$
+  $t$ 是当前步、$T$ 是总步数，在 CV 任务里很流行。
+- **阶梯衰减 / 指数衰减**：到一定 epoch 按因子下调；另有 $\eta=\eta_0(t+1)^{-1/2}$ 的平方根衰减。
+- **调度时机**：每当验证进展趋稳就降学习率很有效——能让参数收敛到更小方差的解。
 - **梯度裁剪**：梯度范数超过阈值就缩放（$\mathbf{g}\leftarrow\frac{\tau}{\|\mathbf{g}\|}\mathbf{g}$），防梯度爆炸，RNN/大模型常用。
 - **归一化**（BN/LN，见 `norm`）平滑损失曲面，也改善优化。
 
@@ -109,6 +117,7 @@ def adam_step(x, g, v, s, t, lr=1e-3, b1=0.9, b2=0.999, eps=1e-8):
 
 - **Q：Momentum 解决了什么？** → 条件数不佳时的震荡；动量累积一致方向、抵消震荡方向，加速收敛。
 - **Q：AdaGrad 的缺陷？** → 累计平方梯度单调增，学习率衰减到 0，后期停滞；RMSProp 用指数平均修复。
+- **Q：Adadelta 有什么特别？** → 不需要预设学习率，用参数自身变化量平方与梯度平方之比自适应定步长，代价是多维护两个状态变量。
 - **Q：Adam 为什么做偏差校正？** → $\mathbf{v}_0=\mathbf{s}_0=0$ 使初期估计偏小，除以 $1-\beta^t$ 修正。
 - **Q：AdamW 和 Adam 区别？** → AdamW 解耦权重衰减，正则效果更正确，LLM 标配。
 - **Q：为什么需要 warmup？** → 初期梯度大且不稳定，小学习率预热避免模型被带偏、训练崩溃。
