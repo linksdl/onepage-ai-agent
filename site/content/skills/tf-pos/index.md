@@ -31,13 +31,33 @@ flowchart TD
     I[ALiBi<br/>注意力分数加线性偏置] -.-> D
 ```
 
+## 自注意力：Q = K = V = X
+
+自注意力就是让同一组词元**同时充当查询、键和值**：每个 Query 都 attend 到所有键值对。给定输入序列 $\mathbf{x}_1,\ldots,\mathbf{x}_n$（$\mathbf{x}_i\in\mathbb{R}^d$），输出等长序列：
+
+$$\mathbf{y}_i=f\big(\mathbf{x}_i,(\mathbf{x}_1,\mathbf{x}_1),\ldots,(\mathbf{x}_n,\mathbf{x}_n)\big)\in\mathbb{R}^d.$$
+
+因为 Q、K、V 来自同一组输入，叫**自注意力**（self-attention，又称内部注意力）；若 Q 来自一处、K/V 来自另一处（如编码器-解码器），则是**交叉注意力**。
+
+## CNN / RNN / 自注意力对比
+
+三者都把 $n$ 个 $d$ 维词元映射为等长序列。关键差异在**计算复杂度、顺序操作、最大路径长度**（路径越短越易学远距离依赖）：
+
+| 架构 | 计算复杂度 | 顺序操作 | 最大路径长度 |
+|---|---|---|---|
+| **CNN**（核宽 $k$） | $\mathcal{O}(knd^2)$ | $\mathcal{O}(1)$ | $\mathcal{O}(n/k)$ |
+| **RNN** | $\mathcal{O}(nd^2)$ | $\mathcal{O}(n)$（无法并行） | $\mathcal{O}(n)$ |
+| **自注意力** | $\mathcal{O}(n^2d)$ | $\mathcal{O}(1)$（可并行） | $\mathcal{O}(1)$ |
+
+CNN 和自注意力都能并行，且自注意力最大路径长度最短（任意两位置直接相连）；但它的复杂度对序列长度是**二次**的，长序列会非常慢——这正是 FlashAttention、稀疏/线性注意力的动机（见 `tf-attention`）。
+
 ## 为什么需要位置编码
 
 - **CNN**：靠局部窗口隐含位置，但需堆叠才扩大感受野。
 - **RNN**：顺序处理，天然带位置（隐状态按时序传递）。
-- **自注意力**：并行处理所有 token，无顺序概念——必须外加位置编码。
+- **自注意力**：并行处理所有 token、置换不变，无顺序概念——必须外加位置编码。
 
-把位置编码加到 token 嵌入上（$\mathbf{X}+\mathbf{P}$），让注意力能利用顺序信息。
+把位置编码加到 token 嵌入上（$\mathbf{X}+\mathbf{P}$），让注意力能利用顺序信息。编码矩阵里**行是位置、列是维度**，低序号列频率高、高序号列频率低。
 
 ## 绝对位置编码
 
@@ -45,7 +65,11 @@ flowchart TD
 
 $$PE_{(pos,2i)}=\sin\!\left(\frac{pos}{10000^{2i/d}}\right),\qquad PE_{(pos,2i+1)}=\cos\!\left(\frac{pos}{10000^{2i/d}}\right)$$
 
-不同频率对应不同"波长"，让模型学到相对位置关系（$PE_{pos+k}$ 可表示为 $PE_{pos}$ 的线性组合），且能外推到训练未见的长度。
+不同频率对应不同"波长"，让模型学到相对位置关系，且能外推到训练未见的长度。为什么能表达**相对位置**：令 $\omega_j=1/10000^{2j/d}$，对任意偏移 $\delta$，位置 $i+\delta$ 的编码可由位置 $i$ 的编码经一个二维旋转线性投影得到——
+
+$$\begin{pmatrix}p_{i+\delta,2j}\\ p_{i+\delta,2j+1}\end{pmatrix}=\begin{pmatrix}\cos\delta\omega_j&\sin\delta\omega_j\\ -\sin\delta\omega_j&\cos\delta\omega_j\end{pmatrix}\begin{pmatrix}p_{i,2j}\\ p_{i,2j+1}\end{pmatrix}$$
+
+这个 $2\times2$ 旋转矩阵**与位置 $i$ 无关**（只依赖偏移 $\delta$），所以线性层能学到相对位置关系。这也解释了为什么用连续三角函数而非二进制：更省空间、可微分、可外推。
 
 **可学习位置编码**：直接用一张可训练的 $(max\_len, d)$ 表，简单、常表现更好，但无法外推超过预设长度。
 
@@ -89,8 +113,11 @@ def apply_rope(q, k, cos, sin):
 
 ## 面试追问链
 
+- **Q：什么是自注意力？和交叉注意力区别？** → Q=K=V 来自同一序列即自注意力；Q 来自一处、K/V 来自另一处是交叉注意力。
+- **Q：CNN / RNN / 自注意力对比？** → 复杂度 $\mathcal{O}(knd^2)/\mathcal{O}(nd^2)/\mathcal{O}(n^2d)$；顺序操作 $\mathcal{O}(1)/\mathcal{O}(n)/\mathcal{O}(1)$；最大路径 $\mathcal{O}(n/k)/\mathcal{O}(n)/\mathcal{O}(1)$。自注意力最并行、路径最短，但长序列二次复杂度最慢。
 - **Q：为什么自注意力需要位置编码？** → 自注意力并行处理、置换不变，不含顺序信息。
-- **Q：正弦编码为什么能表达相对位置？** → $PE_{pos+k}$ 是 $PE_{pos}$ 的线性组合，不同频率编码不同尺度距离。
+- **Q：正弦编码为什么能表达相对位置？** → $PE_{i+\delta}$ 可由 $PE_i$ 经一个只依赖 $\delta$、与 $i$ 无关的 $2\times2$ 旋转线性投影得到，不同频率编码不同尺度距离。
+- **Q（练习）：堆叠纯自注意力层表示序列有什么问题？** → 没有位置信息时序列顺序无法区分；且无递归/卷积的归纳偏置，需要大量数据，二次复杂度也难堆叠很深的长序列。
 - **Q：可学习 vs 正弦位置编码？** → 可学习更灵活但无法外推超长；正弦可外推但表达固定。
 - **Q：RoPE 好在哪？** → 旋转 Q/K 后内积只依赖相对距离，兼具绝对形式与相对表达，长度外推好，成 LLM 主流。
 - **Q：RoPE 为什么能外推？** → 基于三角函数的连续旋转，对未见位置也能计算，配合 NTK/缩放等技巧可扩展上下文。
@@ -106,4 +133,4 @@ def apply_rope(q, k, cos, sin):
 
 ## 关联技能点
 
-→ `dl-cnn`、`dl-rnn`、`transformer`、`pt-autograd`、`norm`
+→ `tf-attention`、`dl-cnn`、`dl-rnn`、`transformer`、`pt-autograd`、`norm`
