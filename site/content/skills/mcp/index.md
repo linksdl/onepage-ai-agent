@@ -6,7 +6,7 @@ level = "基础"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "MCP：工具、资源、提示三大原语，服务器开发、客户端集成，以及 WebMCP/MHS 等扩展方向。"
 math = false
@@ -123,5 +123,5 @@ Tools 的 schema 是安全边界：模型只能按参数结构发起调用，服
 
 ## 关联技能点
 
-→ `agent-framework`、`agent-skills`、`policy-iface`、`idempotency`、`guardrails`、`injection-defense`
+→ `agent-framework`、`agent-skills`、`rt-loop`、`idempotency`、`guardrails`、`injection-defense`
 

@@ -53,7 +53,7 @@ flowchart TD
 - **插入**：对元素算 k 个哈希，把对应位设为 1；
 - **查询**：若 k 个位全为 1 → "**可能存在**"；若任一位为 0 → "**一定不存在**"；
 - **特点**：空间极省、查询 $O(k)$，但有**假阳性**（可能误报存在），**无假阴性**（不会漏报不存在），且**不支持删除**（计数布隆过滤器可支持）。
-- **应用**：缓存穿透防护、数据库/爬虫去重、大规模成员粗判（见 `cpp-perf` 的空间权衡、`data-quality`）。
+- **应用**：缓存穿透防护、数据库/爬虫去重、大规模成员粗判（见 `cpp-perf` 的空间权衡、`embodied-data`）。
 
 误判率与 m（位数）、k（哈希数）、n（元素数）有关，位数越多误判越低；k 有最优值 $\approx (m/n)\ln 2$。
 
@@ -77,5 +77,5 @@ flowchart TD
 
 ## 关联技能点
 
-→ `algo-adv`、`algo-array`、`algo-complexity`、`cpp-perf`、`data-quality`、`algo-tree`
+→ `algo-adv`、`algo-array`、`algo-complexity`、`cpp-perf`、`embodied-data`、`algo-tree`
 

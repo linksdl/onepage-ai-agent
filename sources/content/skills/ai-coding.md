@@ -93,5 +93,5 @@ flowchart TD
 
 ## 关联技能点
 
-→ `prompt-eng`、`agent-skills`、`agent-framework`、`tracing`、`algo-complexity`、`mlops`
+→ `prompt-eng`、`agent-skills`、`agent-framework`、`observability`、`algo-complexity`、`mlops`
 

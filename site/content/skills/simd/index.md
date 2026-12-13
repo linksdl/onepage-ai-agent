@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "SIMD 向量化：SSE/AVX/NEON 单指令多数据、手动向量化与自动向量化、内存对齐与 CPU 推理加速，含代码与面试追问链。"
 math = false
@@ -102,5 +102,5 @@ void add_avx(const float* a, const float* b, float* c, int n) {
 
 ## 关联技能点
 
-→ `jetson`、`cuda`、`quant`、`dl-opt`、`ad-control`
+→ `jetson`、`cuda`、`quant`、`dl-opt`、`ro-control`
 

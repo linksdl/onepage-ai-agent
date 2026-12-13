@@ -113,5 +113,5 @@ def trajectory_risk(ego_traj, predicted_modes, severe_weight):
 
 ## 关联技能点
 
-→ `ad-safety`、`hri-safety`、`safety-layer`、`traj-pred`、`pred-plan-joint`、`ad-guardrail`
+→ `ad-safety`、`hri-safety`、`safety-layer`、`traj-pred`、`pred-plan-joint`、`safety-layer`
 

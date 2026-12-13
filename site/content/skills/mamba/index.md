@@ -6,7 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "Mamba 与状态空间模型：S4、选择性 SSM、SSD、线性注意力、RWKV/RetNet 与混合架构。"
 math = false
@@ -120,5 +120,5 @@ Mamba 不直接“优于”Transformer。对于需要精确回溯、复杂推理
 
 ## 关联技能点
 
-→ `llm`、`long-ctx`、`infer-kv`、`fast-token`、`dl-tensor`、`simd`
+→ `llm`、`long-ctx`、`infer-kv`、`unified-action`、`dl-tensor`、`simd`
 

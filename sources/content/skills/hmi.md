@@ -76,7 +76,7 @@ flowchart TD
 - **避免告警疲劳**：非关键提示过多会让真正关键的 TOR 被忽视。
 - **个性化与隐私**：驾驶员状态模型可调，但原始数据最小化存储并明确授权。
 - **仿真+实车闭环**：仿真覆盖长尾触发，实车验证人因反应；两者缺一不可。
-- **与决策层联动**：HMI 不是事后弹窗，应参与风险预测与降级决策（见 `ad-safety`、`ad-control`）。
+- **与决策层联动**：HMI 不是事后弹窗，应参与风险预测与降级决策（见 `ad-safety`、`ro-control`）。
 
 ## 面试追问链
 
@@ -105,5 +105,5 @@ flowchart TD
 
 ## 关联技能点
 
-→ `ad-control`、`ad-safety`、`ad-guardrail`、`hitl`、`hri-safety`、`behavior-pred`
+→ `ro-control`、`ad-safety`、`safety-layer`、`hitl`、`hri-safety`、`behavior-pred`
 

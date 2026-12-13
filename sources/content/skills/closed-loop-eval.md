@@ -60,7 +60,7 @@ flowchart TD
 - **效率**：行驶时间、平均速度、通行效率；
 - **鲁棒性**：跨场景/天气/密度的稳定性。
 
-闭环评估要让指标与真实安全目标对齐，并控制随机性（多次运行取分布，见 `eval-protocol`）。
+闭环评估要让指标与真实安全目标对齐，并控制随机性（多次运行取分布，见 `bench-embodied`）。
 
 ## 面试追问链
 
@@ -82,5 +82,5 @@ flowchart TD
 
 ## 关联技能点
 
-→ `ad-datasets`、`simd`、`domain-rand`、`behavior-pred`、`distribution-shift`、`eval-protocol`
+→ `ad-datasets`、`simd`、`domain-rand`、`behavior-pred`、`distribution-shift`、`bench-embodied`
 

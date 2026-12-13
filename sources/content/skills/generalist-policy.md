@@ -67,7 +67,7 @@ flowchart TD
 - **安全检查**：通用策略输出动作后仍需硬件限位、速度/力矩约束、碰撞检测与人工接管；语义泛化不等于物理安全。
 - **新本体适配**：先在仿真或受控环境验证坐标映射与动作范围，再逐步上真机；可用域随机化减少 sim-to-real 差距（见 `domain-rand`）。
 - **指令粒度**：用户指令过粗会导致策略不确定，系统层要把任务拆成可执行子目标或提供示例（见 `agent-handoff`）。
-- **评测协议**：必须分别测已见任务、未见指令、未见物体、新本体与扰动恢复，不能只报训练集成功率（见 `eval-protocol`）。
+- **评测协议**：必须分别测已见任务、未见指令、未见物体、新本体与扰动恢复，不能只报训练集成功率（见 `bench-embodied`）。
 
 ## 与相邻概念区分
 
@@ -106,5 +106,5 @@ flowchart TD
 
 ## 关联技能点
 
-→ `cross-embod`、`embodied-roadmap`、`embodied-scaling`、`vlm`、`flow-match`、`il`
+→ `cross-embod`、`algo-arch`、`embodied-scaling`、`vlm`、`flow-match`、`il`
 

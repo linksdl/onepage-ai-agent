@@ -120,5 +120,5 @@ def score_clip(frames):
 
 ## 关联技能点
 
-→ `data-pipeline`、`data-quality`、`synthetic-data`、`t2v`、`embodied-data`、`ego-data`
+→ `data-pipeline`、`embodied-data`、`synthetic-data`、`t2v`、`embodied-data`、`embodied-data`
 

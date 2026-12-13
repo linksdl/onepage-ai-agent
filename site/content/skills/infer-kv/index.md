@@ -6,7 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "KV Cache 优化：显存与吞吐瓶颈、PagedAttention、KV 量化、前缀缓存、GQA/MQA、分块预填充与缓存感知路由。"
 math = false
@@ -147,5 +147,5 @@ KV Cache 大小可近似写成：
 
 ## 关联技能点
 
-→ `fast-token`、`long-ctx`、`latency-tuning`、`dist-train`、`triton`、`simd`
+→ `unified-action`、`long-ctx`、`latency-tuning`、`dist-train`、`triton`、`simd`
 

@@ -134,5 +134,5 @@ SMOTE 在少数类近邻之间插值生成样本，但必须只在训练集内�
 
 ## 关联技能点
 
-→ `anomaly-det`、`ml-tree`、`ml-svm`、`data-quality`、`eval-ml`、`eval-protocol`
+→ `anomaly-det`、`ml-tree`、`ml-svm`、`embodied-data`、`eval-ml`、`bench-embodied`
 

@@ -1550,11 +1550,11 @@ domain = "自动驾驶"
 color = "#ff9f43"
 
 [[resource.skill]]
-id = "ad-control"
-name = "控制理论（车辆）"
-level = "基础"
-domain = "自动驾驶"
-color = "#ff9f43"
+id = "ro-control"
+name = "控制理论"
+level = "进阶"
+domain = "具身智能"
+color = "#00ff9d"
 
 
 [[resource]]
@@ -2139,7 +2139,7 @@ color = "#00ff9d"
 
 [[resource.skill]]
 id = "ro-control"
-name = "控制论（机器人）"
+name = "控制理论"
 level = "进阶"
 domain = "具身智能"
 color = "#00ff9d"
@@ -2160,7 +2160,7 @@ color = "#00ff9d"
 
 [[resource.skill]]
 id = "robot-numopt"
-name = "机器人数值优化"
+name = "概率与数值优化"
 level = "进阶"
 domain = "具身智能"
 color = "#00ff9d"
@@ -2609,13 +2609,6 @@ id = "activation"
 name = "深度学习综述"
 type = "专栏"
 link = "https://tingdeliu.github.io/Deep-Learning-Survey/"
-
-[[skill_resource]]
-id = "ad-control"
-[[skill_resource.res]]
-name = "Apollo"
-type = "文档"
-link = "https://apollo.baidu.com"
 
 [[skill_resource]]
 id = "ad-overview"
@@ -3647,6 +3640,10 @@ paper = ["arxiv:2612.13448"]
 
 [[skill_resource]]
 id = "ro-control"
+[[skill_resource.res]]
+name = "Apollo"
+type = "文档"
+link = "https://apollo.baidu.com"
 [[skill_resource.res]]
 name = "Modern Robotics"
 type = "课程"

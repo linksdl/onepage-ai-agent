@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 20:30"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "传感器仿真：相机-LiDAR 联合生成、多视角同步、噪声模型与时间偏移建模。"
 math = true
@@ -124,5 +124,5 @@ def simulate_lidar(scene, lidar_pose, rays):
 
 ## 关联技能点
 
-→ `sensors`、`sim2real`、`domain-rand`、`synthetic-data`、`s2r-gap`、`cv-feature`
+→ `sensors`、`sim2real`、`domain-rand`、`synthetic-data`、`sim2real`、`cv-feature`
 

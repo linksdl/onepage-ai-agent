@@ -6,7 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "决策规划：行为决策、POMDP 建模、时空联合规划，自动驾驶从预测到轨迹的桥梁，含对比表与面试追问链。"
 math = false
@@ -38,7 +38,7 @@ POMDP $\langle S,A,O,T,Z,R,\gamma\rangle$：状态、动作、观测、转移、
 
 - **适用性**：自动驾驶天然部分可观测——他车真实意图、感知噪声、遮挡都未知，用信念状态比点估计更鲁棒；
 - **求解**：精确 POMDP 求解昂贵（连续空间），工程上用近似——基于采样（POMCP）、MCTS、或把信念简化为概率分布/场景集；
-- **奖励设计**：安全（碰撞惩罚，见 `ad-guardrail`）+ 效率（速度/进度）+ 舒适（加速度/jerk）+ 合规，多目标加权；
+- **奖励设计**：安全（碰撞惩罚，见 `safety-layer`）+ 效率（速度/进度）+ 舒适（加速度/jerk）+ 合规，多目标加权；
 - **价值**：提供在不确定性下做鲁棒决策的原则框架（见 `ad-proc`、`rl-agent`）。
 
 ## 行为决策方法
@@ -51,7 +51,7 @@ POMDP $\langle S,A,O,T,Z,R,\gamma\rangle$：状态、动作、观测、转移、
 | 学习式 | 模仿/RL 学决策（见 `rl-agent`） | 处理复杂场景，可解释性差 |
 | POMDP | 信念空间规划 | 鲁棒但复杂 |
 
-工程上常**混合**：规则兜底 + 学习/优化在 ODD 内做细粒度决策（见 `ad-safety`、`ad-guardrail`）。
+工程上常**混合**：规则兜底 + 学习/优化在 ODD 内做细粒度决策（见 `ad-safety`、`safety-layer`）。
 
 ## 时空联合规划
 
@@ -60,7 +60,7 @@ POMDP $\langle S,A,O,T,Z,R,\gamma\rangle$：状态、动作、观测、转移、
 ## 工程要点
 
 - **可解释与可审计**：决策要能追溯"为何选此行为"（见 `ad-interpret`）；
-- **安全兜底**：决策结果经安全层校验，违规则修正/降级（见 `ad-guardrail`）；
+- **安全兜底**：决策结果经安全层校验，违规则修正/降级（见 `safety-layer`）；
 - **交互博弈**：决策要考虑他车对自身行为的反应（见 `behavior-pred`、`closed-loop-eval`）；
 - **实时性**：决策周期有限，复杂方法要在预算内（见 `deploy-codesign`）。
 
@@ -73,7 +73,7 @@ POMDP $\langle S,A,O,T,Z,R,\gamma\rangle$：状态、动作、观测、转移、
 3. **Q**：时空联合规划相比分层规划好在哪？
    **A**：分层把横向（走哪条路）和纵向（多快）分开，可能次优（换道时机与速度强耦合）。联合优化在一个问题里同时决定时空轨迹，处理动态障碍与交互更优，但维度和实时性挑战大。
 4. **Q**：为什么决策层还要规则兜底？
-   **A**：学习/优化方法在长尾场景可能给出不安全或违规决策。规则层提供与模型无关的硬约束（交规、安全距离），确保决策不越界（见 `ad-guardrail`、`ad-safety`）。
+   **A**：学习/优化方法在长尾场景可能给出不安全或违规决策。规则层提供与模型无关的硬约束（交规、安全距离），确保决策不越界（见 `safety-layer`、`ad-safety`）。
 
 ## 推荐学习资源
 
@@ -84,5 +84,5 @@ POMDP $\langle S,A,O,T,Z,R,\gamma\rangle$：状态、动作、观测、转移、
 
 ## 关联技能点
 
-→ `ad-trajopt`、`behavior-pred`、`ad-proc`、`ad-guardrail`、`ad-interpret`、`rl-agent`
+→ `ad-trajopt`、`behavior-pred`、`ad-proc`、`safety-layer`、`ad-interpret`、`rl-agent`
 

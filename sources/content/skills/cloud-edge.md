@@ -49,7 +49,7 @@ flowchart TD
 
 - **端侧自治**：网络断开时端侧小模型/控制器仍能维持基本功能（安全停车、继续执行已知计划），不能"断网即宕机"；
 - **状态同步**：重连后增量同步错过的状态，处理版本冲突（见 `agent-handoff` 的版本失效、`blackboard` 一致性）；
-- **优雅退化**：从"云+端"退化到"仅端"，能力下降但安全不降（见 `ad-guardrail` 的降级思想、`agent-product` 的可靠性）。
+- **优雅退化**：从"云+端"退化到"仅端"，能力下降但安全不降（见 `safety-layer` 的降级思想、`agent-product` 的可靠性）。
 
 ## 隐私与资源
 
@@ -83,5 +83,5 @@ flowchart TD
 
 ## 关联技能点
 
-→ `cascade`、`edge-infer`、`cost-ctrl`、`agent-handoff`、`ad-guardrail`、`llm-system`
+→ `cascade`、`edge-infer`、`cost-ctrl`、`agent-handoff`、`safety-layer`、`llm-system`
 

@@ -98,5 +98,5 @@ $$
 
 ## 关联技能点
 
-→ `cv-feature`、`ad-localization`、`ro-probopt`、`ad-filter`、`behavior-pred`
+→ `cv-feature`、`ad-localization`、`robot-numopt`、`ad-filter`、`behavior-pred`
 

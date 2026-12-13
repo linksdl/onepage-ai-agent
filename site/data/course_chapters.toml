@@ -493,12 +493,12 @@ skills = ["vit", "cv-feature", "cv-seg", "depth-est", "3d-gen", "pose-6d"]
 [[course.chapters]]
 no = 3
 title = "机器人动力学"
-skills = ["ro-dyn", "kinematics", "ro-kin", "mujoco", "isaac"]
+skills = ["ro-dyn", "kinematics", "kinematics", "mujoco", "isaac"]
 
 [[course.chapters]]
 no = 4
 title = "底层控制"
-skills = ["ro-control", "motion-control", "robot-numopt", "policy-iface"]
+skills = ["ro-control", "motion-control", "robot-numopt", "rt-loop"]
 
 [[course.chapters]]
 no = 5
@@ -538,7 +538,7 @@ skills = ["embodied-world-model", "world-model", "cross-embod", "vla"]
 [[course.chapters]]
 no = 12
 title = "VLA 和 WAM 的后训练"
-skills = ["vla-rl", "wfm-posttrain", "rlhf-robot", "sft", "grpo"]
+skills = ["vla-rl", "wfm", "rlhf-robot", "sft", "grpo"]
 
 [[course.chapters]]
 no = 13
@@ -573,7 +573,7 @@ skills = ["vla-efficient", "vllm", "infer-kv", "spec-decode", "edge-infer", "lat
 [[course.chapters]]
 no = 19
 title = "通信与实时系统"
-skills = ["ethercat", "ros2", "rt-loop", "ipc", "rt-pipeline", "fault-recovery"]
+skills = ["ethercat", "ros2", "rt-loop", "ipc", "rt-pipeline", "fault-tolerance"]
 
 [[course.chapters]]
 no = 20

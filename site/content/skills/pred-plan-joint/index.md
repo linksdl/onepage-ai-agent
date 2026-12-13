@@ -6,7 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 20:30"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "预测-规划联合优化：交互建模、博弈论决策、多模态预测与规划的端到端联合，含框架、对比表与面试追问链。"
 math = true
@@ -70,5 +70,5 @@ def joint_objective(ego_traj, pred_trajs, pred_probs, w):
 
 ## 关联技能点
 
-→ `traj-pred`、`mpc`、`ad-control`、`e2e-ad`、`ad-trajopt`、`metrics`
+→ `traj-pred`、`mpc`、`ro-control`、`e2e-ad`、`ad-trajopt`、`metrics`
 

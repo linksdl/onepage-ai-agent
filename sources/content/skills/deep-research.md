@@ -82,5 +82,5 @@ def deep_research(question, max_rounds=8):
 
 ## 关联技能点
 
-→ `planning`、`reflection`、`rag`、`multi-agent`、`ctx-window`、`tracing`
+→ `planning`、`reflection`、`rag`、`multi-agent`、`memory`、`observability`
 

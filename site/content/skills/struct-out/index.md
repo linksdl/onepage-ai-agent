@@ -6,7 +6,7 @@ level = "基础"
 status = "learning"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "结构化输出：JSON Schema 约束、函数式调用、校验修复与契约演进。"
 math = false
@@ -129,5 +129,5 @@ result = ExtractResult.model_validate_json(model_response)
 
 ## 关联技能点
 
-→ `prompt-eng`、`llm`、`agent-framework`、`tool-routing`、`llm-eval`、`data-quality`
+→ `prompt-eng`、`llm`、`agent-framework`、`tool-routing`、`llm-eval`、`embodied-data`
 

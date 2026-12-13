@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "Java 与 JVM 生态：字节码与 JIT、GC 与内存模型、并发、Spring 企业开发及大数据栈。"
 math = false
@@ -86,7 +86,7 @@ Java 并发能力强大也更易误用：
 | 微服务 | Spring Cloud / gRPC | 注册、配置、网关、调用 |
 | 构建 | Maven / Gradle | 依赖管理与构建生命周期 |
 | 测试 | JUnit / Mockito | 单元与集成测试 |
-| 可观测 | Micrometer / Actuator |  metrics、 health、 tracing |
+| 可观测 | Micrometer / Actuator |  metrics、 health、 observability |
 
 ## 大数据生态
 
@@ -139,5 +139,5 @@ Java/JVM 在大数据基础设施中仍占重要位置：
 
 ## 关联技能点
 
-→ `docker`、`k8s`、`linux`、`git`、`tracing`、`data-pipeline`
+→ `docker`、`k8s`、`linux`、`git`、`observability`、`data-pipeline`
 

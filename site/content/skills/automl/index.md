@@ -6,7 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "AutoML：超参数优化（贝叶斯优化）、神经架构搜索（NAS）、早停与多保真度，含对比表与面试追问链。"
 math = false
@@ -48,7 +48,7 @@ flowchart TD
 
 - **代理模型**（surrogate）：用已评估点拟合"超参 → 性能"的概率模型（高斯过程 GP 或 TPE），给出均值与不确定性；
 - **采集函数**（acquisition，如 EI 期望改进、UCB）：权衡**利用**（在已知好点附近）与**探索**（不确定性高处），选下一个要试的超参；
-- 每试一个点，更新模型，迭代。适合评估昂贵、维度不太高的场景（见 `ad-proc` 的高斯过程、`eval-protocol` 的评测）。
+- 每试一个点，更新模型，迭代。适合评估昂贵、维度不太高的场景（见 `ad-proc` 的高斯过程、`bench-embodied` 的评测）。
 
 ## 神经架构搜索（NAS）
 
@@ -71,8 +71,8 @@ flowchart TD
 ## 工程要点
 
 - **搜索空间设计**：范围/分布设定是先验，空间太大浪费、太小错过好配置；log 尺度采样学习率等；
-- **验证协议**：用固定的验证集与公平的比较（见 `eval-protocol`），防止过拟合验证集；
-- **可复现**：记录随机种子、搜索轨迹、最终配置（见 `mlops`、`tracing`）；
+- **验证协议**：用固定的验证集与公平的比较（见 `bench-embodied`），防止过拟合验证集；
+- **可复现**：记录随机种子、搜索轨迹、最终配置（见 `mlops`、`observability`）；
 - **收益递减**：AutoML 常能逼近或超过专家调参，但边际收益递减，要权衡搜索成本。
 
 ## 面试追问链
@@ -95,5 +95,5 @@ flowchart TD
 
 ## 关联技能点
 
-→ `ad-proc`、`eval-protocol`、`mlops`、`scaling-law`、`tracing`、`data-quality`
+→ `ad-proc`、`bench-embodied`、`mlops`、`scaling-law`、`observability`、`embodied-data`
 

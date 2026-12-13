@@ -52,7 +52,7 @@ flowchart TD
 - **审批门**：敏感操作（付款、删除、对外发送）前中断等待确认；
 - **澄清**：低置信度或信息不足时向人提问，而非猜测；
 - **接管**：超出能力时移交人类（见 `agent-handoff` 的状态迁移）；
-- **可解释**：把决策依据写进 State/trace 供人 review（见 `ad-interpret`、`tracing`）。
+- **可解释**：把决策依据写进 State/trace 供人 review（见 `ad-interpret`、`observability`）。
 
 ## 与其它范式对比
 

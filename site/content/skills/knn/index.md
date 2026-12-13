@@ -6,7 +6,7 @@ level = "基础"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 18:38"
+updated_at = "2026-12-13 22:31"
 version = 3
 description = "K 近邻：距离度量、K 值与投票权重、决策边界、维度灾难、索引加速与样本不平衡处理。"
 math = false
@@ -420,5 +420,5 @@ Predicting...
 
 ## 关联技能点
 
-→ `algo-search`、`geo-compute`、`imbalanced`、`eval-ml`、`rec-system`、`data-quality`
+→ `algo-search`、`geo-compute`、`imbalanced`、`eval-ml`、`rec-system`、`embodied-data`
 

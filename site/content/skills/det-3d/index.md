@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "3D 目标检测：DETR3D/PETR 多视角相机路线、时序融合、LiDAR 体素路线（VoxelNet/SECOND/PointPillars），含对比表与面试追问链。"
 math = false
@@ -57,7 +57,7 @@ flowchart TD
 
 ## 评测与工程
 
-- **指标**：3D mAP、BEV mAP、nuScenes NDS（见 `ad-percep-lib`、`eval-protocol`）；
+- **指标**：3D mAP、BEV mAP、nuScenes NDS（见 `ad-percep-lib`、`bench-embodied`）；
 - **坐标系**：框的 yaw 定义、尺寸顺序、坐标系转换是高频 bug 来源（见 `ad-percep-lib`、`coord`）；
 - **实时性**：车规部署要控制延迟，稀疏卷积/量化/共设计（见 `deploy-codesign`、`edge-infer`）；
 - **数据**：nuScenes/KITTI/Waymo（见 `ad-datasets`）。

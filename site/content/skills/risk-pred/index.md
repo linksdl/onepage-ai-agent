@@ -6,7 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "轨迹风险评估：碰撞概率、TTC、可达集、不确定性传播与风险敏感决策。"
 math = true
@@ -120,5 +120,5 @@ def trajectory_risk(ego_traj, predicted_modes, severe_weight):
 
 ## 关联技能点
 
-→ `ad-safety`、`hri-safety`、`safety-layer`、`traj-pred`、`pred-plan-joint`、`ad-guardrail`
+→ `ad-safety`、`hri-safety`、`safety-layer`、`traj-pred`、`pred-plan-joint`、`safety-layer`
 

@@ -6,7 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "Kubernetes：容器编排核心概念、GPU 调度、推理服务部署与弹性伸缩，含 YAML 示例与面试追问链。"
 math = false
@@ -78,7 +78,7 @@ spec:
 - **HPA（Horizontal Pod Autoscaler）**：按 CPU/GPU/自定义指标（QPS）自动增减副本；
 - **VPA**：垂直调整资源；**Cluster Autoscaler**：增减节点；
 - **滚动更新/回滚**：`kubectl rollout`，失败快速回退；
-- **可观测**：日志（ELK/Loki）、指标（Prometheus/Grafana）、链路（见 `tracing`）；
+- **可观测**：日志（ELK/Loki）、指标（Prometheus/Grafana）、链路（见 `observability`）；
 - **成本**：GPU 节点贵，用抢占式实例、错峰缩容、bin packing 提升利用率。
 
 ## 面试追问链
@@ -100,5 +100,5 @@ spec:
 
 ## 关联技能点
 
-→ `llm-system`、`mlops`、`dist-train`、`cuda`、`tracing`、`cost-ctrl`
+→ `llm-system`、`mlops`、`dist-train`、`cuda`、`observability`、`cost-ctrl`
 

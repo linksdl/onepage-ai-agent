@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "Diffusion Policy：扩散策略动作去噪、多模态动作分布建模、动作分块与滚动时域控制，含对比表与面试追问链。"
 math = false
@@ -65,7 +65,7 @@ flowchart TD
 
 - **去噪步数**：步数多质量高但慢，DDIM/一致性蒸馏可减少步数（见 `distill`、`latency-tuning`）；
 - **实时性**：控制周期有限，扩散采样开销需控制（见 `deploy-codesign`、`edge-infer`）；
-- **观测历史**：常输入多帧历史提升时序理解（见 `ctx-window` 的时序思想）；
+- **观测历史**：常输入多帧历史提升时序理解（见 `memory` 的时序思想）；
 - **RL 微调**：扩散策略可用 DPPO/ReinFlow 等做奖励微调（见 `diffusion-rl`）；
 - **评测**：LIBERO/CALVIN 等基准的成功率（见 `bench-embodied`）。
 

@@ -124,5 +124,5 @@ UNKNOWN 是最重要也最容易被忽略的状态：
 
 ## 关联技能点
 
-→ `harness`、`fault-tolerance`、`fault-recovery`、`hitl`、`agentops`、`k8s`
+→ `harness`、`fault-tolerance`、`fault-tolerance`、`hitl`、`agentops`、`k8s`
 

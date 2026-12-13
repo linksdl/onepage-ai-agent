@@ -6,7 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "AI Coding：AI 编程助手深度使用、项目规则注入、上下文裁剪与任务拆解、测试/CI 自动验证闭环、研发流程规范与效能度量，含对比表与面试追问链。"
 math = false
@@ -100,5 +100,5 @@ flowchart TD
 
 ## 关联技能点
 
-→ `prompt-eng`、`agent-skills`、`agent-framework`、`tracing`、`algo-complexity`、`mlops`
+→ `prompt-eng`、`agent-skills`、`agent-framework`、`observability`、`algo-complexity`、`mlops`
 

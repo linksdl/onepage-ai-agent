@@ -25,7 +25,7 @@ flowchart TD
     B1 --> B3[连续批处理<br/>Continuous Batching]
     B --> C[加速<br/>量化/投机解码/蒸馏]
     B --> D[服务化<br/>负载均衡/限流/降级/缓存]
-    D --> E[可观测<br/>见 tracing]
+    D --> E[可观测<br/>见 observability]
     C --> F[成本与延迟优化]
 ```
 
@@ -52,7 +52,7 @@ flowchart TD
 - **限流 / 排队 / 降级**：过载保护，防雪崩；
 - **缓存**：相同 prompt 的前缀缓存（prefix caching）、结果缓存降成本；
 - **高可用**：多副本、健康检查、故障转移、超时重试；
-- **可观测**：span 级调用链、耗时归因（见 `tracing`）、指标监控。
+- **可观测**：span 级调用链、耗时归因（见 `observability`）、指标监控。
 
 ## 成本模型
 
@@ -84,5 +84,5 @@ flowchart TD
 
 ## 关联技能点
 
-→ `dist-train`、`quant`、`tracing`、`slm`、`tf-attention`、`mlops`
+→ `dist-train`、`quant`、`observability`、`slm`、`tf-attention`、`mlops`
 

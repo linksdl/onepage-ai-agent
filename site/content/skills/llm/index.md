@@ -6,7 +6,7 @@ level = "进阶"
 status = "learning"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "大模型全流程：预训练、微调、对齐、推理与评测，以及作为 VLA/VLN 语言底座的能力迁移。"
 math = false
@@ -61,7 +61,7 @@ flowchart TD
 
 - KV Cache 与 PagedAttention 决定吞吐（见 `infer-kv`）；
 - 量化降低显存但影响精度；
-- 投机解码/并行解码降低延迟（见 `fast-token`）；
+- 投机解码/并行解码降低延迟（见 `unified-action`）；
 - 长上下文需要 RoPE 外推与注意力优化（见 `long-ctx`）；
 - 服务层关注 continuous batching、缓存路由、超时与降级；
 - 输出结构化、工具 schema 和安全护栏是应用落地关键。

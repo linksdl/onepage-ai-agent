@@ -48,7 +48,7 @@ $$bel(x_t)=\eta\ p(z_t\mid x_t)\int p(x_t\mid x_{t-1},u_t)\,bel(x_{t-1})\,dx_{t-
 
 - **马尔可夫链 / 过程**：离散/连续时间的状态转移，转移核 $p(x_{t+1}\mid x_t)$；
 - **高斯过程（GP）**：函数的分布，用于回归与不确定性估计；
-- **SDE（随机微分方程）**：$dx_t=f(x_t)dt+g(x_t)dW_t$，$dW_t$ 是布朗运动。描述带连续随机扰动的动态，是扩散模型、连续时间滤波、随机控制的语言（见 `diffusion-policy`、`ad-control`）；
+- **SDE（随机微分方程）**：$dx_t=f(x_t)dt+g(x_t)dW_t$，$dW_t$ 是布朗运动。描述带连续随机扰动的动态，是扩散模型、连续时间滤波、随机控制的语言（见 `diffusion-policy`、`ro-control`）；
 - **平稳性/遍历性**：决定是否可用时间平均替代统计平均。
 
 ## GMM 与粒子滤波
@@ -86,5 +86,5 @@ $$bel(x_t)=\eta\ p(z_t\mid x_t)\int p(x_t\mid x_{t-1},u_t)\,bel(x_{t-1})\,dx_{t-
 
 ## 关联技能点
 
-→ `ad-filter`、`slam`、`ad-control`、`traj-pred`、`distribution-shift`
+→ `ad-filter`、`slam`、`ro-control`、`traj-pred`、`distribution-shift`
 

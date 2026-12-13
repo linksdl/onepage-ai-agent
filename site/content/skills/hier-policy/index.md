@@ -6,7 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 20:30"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "分层策略：高层规划与低层控制、子目标分解、options/技能库、任务与运动规划、跨层接口与失败恢复。"
 math = false
@@ -114,5 +114,5 @@ flowchart TD
 
 ## 关联技能点
 
-→ `generalist-policy`、`blackboard`、`code-as-action`、`decision`、`rl-agent`、`policy-iface`
+→ `generalist-policy`、`blackboard`、`code-as-action`、`decision`、`rl-agent`、`rt-loop`
 

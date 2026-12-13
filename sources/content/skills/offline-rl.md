@@ -54,7 +54,7 @@ $$L=L_{\text{TD}}+\alpha\big(\mathbb{E}_{s\sim D,a\sim\mu}[Q(s,a)]-\mathbb{E}_{(
 
 ## 应用与实践
 
-离线 RL 适合**交互昂贵/危险**的场景：机器人（用示范数据集）、医疗、自动驾驶（日志数据）、推荐。实践中常：离线预训练 → 有限在线微调（offline-to-online），或结合模仿学习（见 `il`）。数据质量与覆盖度决定上限（见 `data-quality`）。
+离线 RL 适合**交互昂贵/危险**的场景：机器人（用示范数据集）、医疗、自动驾驶（日志数据）、推荐。实践中常：离线预训练 → 有限在线微调（offline-to-online），或结合模仿学习（见 `il`）。数据质量与覆盖度决定上限（见 `embodied-data`）。
 
 ## 代码：TD3+BC 的 BC 正则概念
 
@@ -76,7 +76,7 @@ def td3_bc_actor_loss(actor, q_net, s, a_data, lam=2.5):
 - **Q：BCQ/TD3+BC 的思想？** → 约束策略输出接近数据集动作，不偏离分布。
 - **Q：IQL 为什么隐式？** → 用期望回归避免显式查询 OOD 动作，不触发外推误差。
 - **Q：Decision Transformer 的思路？** → 把 RL 转成条件序列生成，用 return-to-go  conditioning 预测动作，无需 Q 值。
-- **Q：离线 RL 数据质量重要吗？** → 极其重要，数据覆盖与质量决定性能上限（见 `data-quality`）。
+- **Q：离线 RL 数据质量重要吗？** → 极其重要，数据覆盖与质量决定性能上限（见 `embodied-data`）。
 - **Q：offline-to-online 是什么？** → 离线预训练策略，再用少量在线交互安全微调，兼顾两者。
 
 <!-- course-full-migration:hrl:lesson18:start -->
@@ -988,5 +988,5 @@ plt.show()
 
 ## 关联技能点
 
-→ `dqn`、`sac`、`il`、`rl-robot`、`data-quality`、`rl-mdp`
+→ `dqn`、`sac`、`il`、`rl-robot`、`embodied-data`、`rl-mdp`
 

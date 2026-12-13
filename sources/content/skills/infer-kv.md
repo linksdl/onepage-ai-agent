@@ -140,5 +140,5 @@ KV Cache 大小可近似写成：
 
 ## 关联技能点
 
-→ `fast-token`、`long-ctx`、`latency-tuning`、`dist-train`、`triton`、`simd`
+→ `unified-action`、`long-ctx`、`latency-tuning`、`dist-train`、`triton`、`simd`
 

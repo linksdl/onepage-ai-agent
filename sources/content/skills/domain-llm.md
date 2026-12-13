@@ -43,17 +43,17 @@ flowchart TD
 ## 完整落地路径
 
 1. **场景定义**：明确用户、任务、边界、成功标准、合规要求；
-2. **数据准备**：领域语料/指令/偏好数据，清洗去重、质量把控（见 `data-pipeline`、`data-quality`）；
+2. **数据准备**：领域语料/指令/偏好数据，清洗去重、质量把控（见 `data-pipeline`、`embodied-data`）；
 3. **底座选型**：开源/闭源、参数规模、许可证、能力匹配（见 `slm`、`algo-arch`）；
-4. **适配训练**：按选型做 RAG/CPT/SFT/对齐，记录版本与配置（见 `mlops`、`tracing`）；
-5. **对齐与安全**：领域安全规则、幻觉抑制、权限控制、审计（见 `agent-safety`、`eval-protocol`）；
-6. **领域评测**：建**领域专属评测集**（典型+边界+合规），不能只看通用 benchmark（见 `eval-protocol`、`agent-eval`）；
+4. **适配训练**：按选型做 RAG/CPT/SFT/对齐，记录版本与配置（见 `mlops`、`observability`）；
+5. **对齐与安全**：领域安全规则、幻觉抑制、权限控制、审计（见 `agent-safety`、`bench-embodied`）；
+6. **领域评测**：建**领域专属评测集**（典型+边界+合规），不能只看通用 benchmark（见 `bench-embodied`、`agent-eval`）；
 7. **部署迭代**：灰度上线、监控、失败案例回流、持续迭代（见 `agentops`、`data-loop`、`agent-product`）。
 
 ## 常见陷阱
 
 - **技术驱动而非场景驱动**：为微调而微调，没想清解决什么；
-- **评测错位**：用通用榜单证明领域能力，或评测集被训练数据污染（见 `eval-protocol`）；
+- **评测错位**：用通用榜单证明领域能力，或评测集被训练数据污染（见 `bench-embodied`）；
 - **忽视合规**：医疗/金融/法律有强监管，需可解释、可溯源、人工兜底（见 `ad-interpret`、`ad-safety`）；
 - **一次性交付**：部署后不监控不迭代，领域漂移导致效果下降（见 `distribution-shift`、`data-loop`）；
 - **幻觉与越权**：领域模型"自信地编"或越权给建议，需 RAG grounding + 边界约束 + 人工审核。
@@ -78,5 +78,5 @@ flowchart TD
 
 ## 关联技能点
 
-→ `data-system`、`algo-arch`、`cpt`、`ft-tools`、`llm-system`、`eval-protocol`
+→ `data-system`、`algo-arch`、`cpt`、`ft-tools`、`llm-system`、`bench-embodied`
 

@@ -6,7 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "驾驶场景合成、危险场景构造、世界图条件化重生成与回放验证。"
 math = false
@@ -125,5 +125,5 @@ def evaluate_scenes(scenes, simulator, planner):
 
 ## 关联技能点
 
-→ `synthetic-data`、`data-loop`、`corner-case`、`ego-data`、`carla`、`sim2real`
+→ `synthetic-data`、`data-loop`、`corner-case`、`embodied-data`、`carla`、`sim2real`
 

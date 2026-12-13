@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "深度研究 Agent：任务分解与反思、多轮检索-阅读-综合、证据溯源与引文、长报告生成、BrowseComp/DeepResearch 复现，含架构、对比表、代码与面试追问链。"
 +++
@@ -89,5 +89,5 @@ def deep_research(question, max_rounds=8):
 
 ## 关联技能点
 
-→ `planning`、`reflection`、`rag`、`multi-agent`、`ctx-window`、`tracing`
+→ `planning`、`reflection`、`rag`、`multi-agent`、`memory`、`observability`
 

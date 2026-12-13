@@ -65,4 +65,4 @@ features = store.get_historical_features(
 
 ## 关联技能点
 
-→ `mlops`、`data-loop`、`data-quality`、`eval-ml`
+→ `mlops`、`data-loop`、`embodied-data`、`eval-ml`

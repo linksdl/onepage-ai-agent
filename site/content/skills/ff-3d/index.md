@@ -6,7 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "前馈几何基础模型：DUSt3R/VGGT 点图前馈、MapAnything 任意先验与度量尺度、流式长序列与寄存器注意力扩展，含对比表与面试追问链。"
 math = false
@@ -52,7 +52,7 @@ flowchart TD
 
 ## 扩展：长序列与注意力
 
-- **流式长序列**：视频/大场景帧数多，需流式处理（逐帧增量更新点图/位姿），避免一次性塞入所有帧（见 `ctx-window` 的窗口管理思想）；
+- **流式长序列**：视频/大场景帧数多，需流式处理（逐帧增量更新点图/位姿），避免一次性塞入所有帧（见 `memory` 的窗口管理思想）；
 - **寄存器注意力（register tokens）**：Transformer 中引入少量"寄存器"token 作为信息瓶颈/全局聚合点，提升长序列效率与稳定性（类似 ViT 的 register，见 `vit`）；
 - **大场景**：分块 + 全局对齐（见 `slam` 的图优化）。
 

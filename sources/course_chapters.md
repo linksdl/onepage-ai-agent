@@ -110,8 +110,8 @@
 | 动手学数据结构与算法 | 11 | 递归与回溯 | `algo-backtrack`; `algo-dp` |
 | 具身智能基础（Foundation of Embodied AI） | 1 | 深度学习基础 | `dl-tensor`; `activation`; `pt-autograd`; `dl-train`; `vit`; `tf-attention`; `transformer`; `vla` |
 | 具身智能基础（Foundation of Embodied AI） | 2 | 视觉基础模型 | `vit`; `cv-feature`; `cv-seg`; `depth-est`; `3d-gen`; `pose-6d` |
-| 具身智能基础（Foundation of Embodied AI） | 3 | 机器人动力学 | `ro-dyn`; `kinematics`; `ro-kin`; `mujoco`; `isaac` |
-| 具身智能基础（Foundation of Embodied AI） | 4 | 底层控制 | `ro-control`; `motion-control`; `robot-numopt`; `policy-iface` |
+| 具身智能基础（Foundation of Embodied AI） | 3 | 机器人动力学 | `ro-dyn`; `kinematics`; `kinematics`; `mujoco`; `isaac` |
+| 具身智能基础（Foundation of Embodied AI） | 4 | 底层控制 | `ro-control`; `motion-control`; `robot-numopt`; `rt-loop` |
 | 具身智能基础（Foundation of Embodied AI） | 5 | PPO / 行动者–评论家 | `rl-ppo`; `rl-pg`; `a2c`; `rl-mdp`; `sparse-reward` |
 | 具身智能基础（Foundation of Embodied AI） | 6 | Q 学习 / SAC | `dqn`; `sac`; `mc-td`; `rlhf-robot`; `vla-rl` |
 | 具身智能基础（Foundation of Embodied AI） | 7 | 基于模型的强化学习 | `model-rl`; `world-model`; `embodied-world-model`; `diffusion-rl` |
@@ -119,14 +119,14 @@
 | 具身智能基础（Foundation of Embodied AI） | 9 | 流匹配 | `flow-match`; `diffusion-rl` |
 | 具身智能基础（Foundation of Embodied AI） | 10 | GR00T 与 SONIC | `humanoid-wholebody`; `vla`; `motion-control`; `humanoid` |
 | 具身智能基础（Foundation of Embodied AI） | 11 | 世界动作模型 | `embodied-world-model`; `world-model`; `cross-embod`; `vla` |
-| 具身智能基础（Foundation of Embodied AI） | 12 | VLA 和 WAM 的后训练 | `vla-rl`; `wfm-posttrain`; `rlhf-robot`; `sft`; `grpo` |
+| 具身智能基础（Foundation of Embodied AI） | 12 | VLA 和 WAM 的后训练 | `vla-rl`; `wfm`; `rlhf-robot`; `sft`; `grpo` |
 | 具身智能基础（Foundation of Embodied AI） | 13 | Git 基础 | `git` |
 | 具身智能基础（Foundation of Embodied AI） | 14 | ROS 2 基础 | `ros2`; `ipc`; `moveit`; `robot-sdk` |
 | 具身智能基础（Foundation of Embodied AI） | 15 | 相机标定 | `hand-eye-calib`; `multisensor-calib`; `sensors`; `coord` |
 | 具身智能基础（Foundation of Embodied AI） | 16 | 仿真与强化学习 | `isaac`; `mujoco`; `genesis`; `sim2real`; `domain-rand`; `rl-lib` |
 | 具身智能基础（Foundation of Embodied AI） | 17 | 运动控制强化学习 | `quadruped-rl`; `rl-robot`; `humanoid-wholebody`; `sim2real`; `motion-control` |
 | 具身智能基础（Foundation of Embodied AI） | 18 | 高效训练与实时推理 | `vla-efficient`; `vllm`; `infer-kv`; `spec-decode`; `edge-infer`; `latency-tuning` |
-| 具身智能基础（Foundation of Embodied AI） | 19 | 通信与实时系统 | `ethercat`; `ros2`; `rt-loop`; `ipc`; `rt-pipeline`; `fault-recovery` |
+| 具身智能基础（Foundation of Embodied AI） | 19 | 通信与实时系统 | `ethercat`; `ros2`; `rt-loop`; `ipc`; `rt-pipeline`; `fault-tolerance` |
 | 具身智能基础（Foundation of Embodied AI） | 20 | 通用 Agent：原理与实现 | `agent-framework`; `harness`; `func-call`; `cot`; `react`; `agent-skills` |
 | 具身智能基础（Foundation of Embodied AI） | 21 | 通用 Agent：训练原理与系统 | `sft`; `lora`; `distill`; `grpo`; `agent-framework`; `multi-agent` |
 | 具身智能基础（Foundation of Embodied AI） | 22 | 具身 Agent：统一机器人架构 | `robot-overview`; `agent-framework`; `planning`; `multi-agent`; `cross-embod` |

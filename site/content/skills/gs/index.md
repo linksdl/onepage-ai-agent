@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "3D Gaussian Splatting：各向异性高斯表示、可微光栅化、重建与编辑、动态 4DGS、语义嵌入查询与实时渲染工程。"
 math = false
@@ -128,5 +128,5 @@ flowchart TD
 
 ## 关联技能点
 
-→ `ner`、`depth-est`、`bev`、`slam`、`occ-flow`、`3d-gen`
+→ `ner`、`depth-est`、`bev`、`slam`、`occupancy`、`3d-gen`
 

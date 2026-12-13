@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 20:30"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "幂等重试设计：副作用分类、幂等键、去重账本、UNKNOWN 对账、重试退避与分布式系统恰好一次语义。 "
 math = false
@@ -131,5 +131,5 @@ UNKNOWN 是最重要也最容易被忽略的状态：
 
 ## 关联技能点
 
-→ `harness`、`fault-tolerance`、`fault-recovery`、`hitl`、`agentops`、`k8s`
+→ `harness`、`fault-tolerance`、`fault-tolerance`、`hitl`、`agentops`、`k8s`
 

@@ -67,14 +67,14 @@ flowchart TD
 - **ReAct**：交替"推理 + 调用工具 + 观察结果"，是 Agent 的基础模式；
 - **提示链（Prompt Chaining）**：把复杂任务拆成多步，每步输出作为下一步输入，便于调试与中间校验；
 - **输出约束**：用 JSON mode / function calling / grammar 约束（如 Outlines、Guidance）保证结构化输出可解析；
-- **防注入**：系统提示与用户输入分离，对工具调用做权限控制，警惕 prompt injection（见 `eval-protocol` 的安全讨论）。
+- **防注入**：系统提示与用户输入分离，对工具调用做权限控制，警惕 prompt injection（见 `bench-embodied` 的安全讨论）。
 
 ## 上下文工程与局限
 
 - **上下文窗口有限**：长文档要分块检索（RAG），把最相关片段放进提示，而非全塞进去；
 - **lost in the middle**：模型对上下文中间部分Attention 较弱，重要信息放开头/结尾；
 - **不要迷信提示词**：事实性错误靠 RAG/工具解决，能力边界靠微调/训练解决；提示词主要解决"表达与格式"；
-- **评估驱动**：提示词改动要做 A/B 评测（见 `eval-protocol`），用固定测试集验证是否真的变好，避免"感觉变好了"。
+- **评估驱动**：提示词改动要做 A/B 评测（见 `bench-embodied`），用固定测试集验证是否真的变好，避免"感觉变好了"。
 
 ## 面试追问链
 
@@ -98,5 +98,5 @@ flowchart TD
 
 ## 关联技能点
 
-→ `rl-agent`、`agent-lowcode`、`llm-system`、`eval-protocol`、`vlm`
+→ `rl-agent`、`agent-lowcode`、`llm-system`、`bench-embodied`、`vlm`
 

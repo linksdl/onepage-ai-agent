@@ -83,5 +83,5 @@ DPO 适合离线偏好数据充足的场景；需要在线探索/可验证奖励
 
 ## 关联技能点
 
-→ `rl-agent`、`a2c`、`ft-tools`、`cpt`、`decode-strategy`、`eval-protocol`
+→ `rl-agent`、`a2c`、`ft-tools`、`cpt`、`decode-strategy`、`bench-embodied`
 

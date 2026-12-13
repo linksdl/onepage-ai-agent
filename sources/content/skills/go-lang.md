@@ -75,7 +75,7 @@ case <-ctx.Done():
 - **超时与熔断**：`context` 超时 + 断路器（如 `sony/gobreaker`），下游慢时不拖垮整体；
 - **流式响应**：SSE / WebSocket 逐 token 转发（对应 LLM 的 decode 阶段），channel 天然适合串联；
 - **部署**：静态编译单二进制 + Docker 多阶段构建，配合 K8s HPA 按 QPS 扩缩容（见 `k8s`）；
-- **可观测性**：`pprof` 做 CPU/内存/goroutine 剖析，`net/http/pprof` 一行接入，配合 Prometheus 指标（见 `tracing`）。
+- **可观测性**：`pprof` 做 CPU/内存/goroutine 剖析，`net/http/pprof` 一行接入，配合 Prometheus 指标（见 `observability`）。
 
 ## 面试追问链
 
@@ -99,5 +99,5 @@ case <-ctx.Done():
 
 ## 关联技能点
 
-→ `k8s`、`llm-system`、`latency-tuning`、`tracing`、`cpp-perf`、`agent-lowcode`
+→ `k8s`、`llm-system`、`latency-tuning`、`observability`、`cpp-perf`、`agent-lowcode`
 

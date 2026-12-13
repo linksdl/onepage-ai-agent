@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 20:03"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "思维树：分支搜索、价值评估与回溯，IO/CoT/ToT 对比及 RAP 式 MCTS 推理。"
 math = true
@@ -121,5 +121,5 @@ def tot_search(problem, breadth=3, depth=5, beam=3):
 
 ## 关联技能点
 
-→ `prompt-eng`、`reflection`、`reasoning-train`、`llm-eval`、`agent-eval`、`think-budget`
+→ `prompt-eng`、`reflection`、`reasoning-train`、`llm-eval`、`agent-eval`、`cost-ctrl`
 

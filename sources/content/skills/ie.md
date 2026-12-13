@@ -133,5 +133,5 @@ flowchart TD
 
 ## 关联技能点
 
-→ `data-quality`、`prompt-eng`、`ft-tools`、`domain-llm`、`eval-ml`、`data-pipeline`
+→ `embodied-data`、`prompt-eng`、`ft-tools`、`domain-llm`、`eval-ml`、`data-pipeline`
 

@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "本体感知融合：关节编码器/IMU/力矩/视觉的时空对齐、卡尔曼与 complementary filter、状态估计与漂移抑制，含公式与面试追问链。"
 math = true
@@ -92,7 +92,7 @@ def complementary(gyro, acc, dt, alpha=0.98, prev=None):
 - **Q：外参标定不准的影响？** → 坐标系错配，融合结果系统性偏差，SLAM/抓取精度下降。
 - **Q：怎么看 IMU 漂移？** → 静置时姿态缓慢变化、积分位置发散，靠视觉/绝对观测校正。
 - **Q：力矩反馈在控制里怎么用？** → 力控/阻抗控制、碰撞检测、外力估计，实现柔顺交互（见 `robot-sdk`）。
-- **Q：状态估计和控制的关系？** → 控制需要准确状态反馈，估计误差直接变成控制误差（见 `ad-control`/`kalman`）。
+- **Q：状态估计和控制的关系？** → 控制需要准确状态反馈，估计误差直接变成控制误差（见 `ro-control`/`kalman`）。
 
 ## 推荐学习资源
 

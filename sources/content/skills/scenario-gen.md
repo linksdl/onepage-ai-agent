@@ -118,5 +118,5 @@ def evaluate_scenes(scenes, simulator, planner):
 
 ## 关联技能点
 
-→ `synthetic-data`、`data-loop`、`corner-case`、`ego-data`、`carla`、`sim2real`
+→ `synthetic-data`、`data-loop`、`corner-case`、`embodied-data`、`carla`、`sim2real`
 

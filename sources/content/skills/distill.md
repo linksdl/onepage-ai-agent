@@ -57,7 +57,7 @@ $$L=\alpha\,T^2\,\mathrm{KL}(p_{teacher}\|p_{student})+(1-\alpha)\,\mathrm{CE}(y
 - **容量差距**：学生太小可能学不动（capacity gap），需合适的学生规模/架构；
 - **温度与权重**：T 和 α 是关键超参，需调；
 - **领域数据**：用目标领域数据蒸馏效果更好（见 `data-pipeline`、`cpt`）；
-- **评测**：学生在目标任务上的表现 + 与教师差距 + 推理速度提升（见 `eval-protocol`、`latency-tuning`）；
+- **评测**：学生在目标任务上的表现 + 与教师差距 + 推理速度提升（见 `bench-embodied`、`latency-tuning`）；
 - **隐私/版权**：蒸馏可能继承教师的偏见或受使用条款限制（见 `agent-safety`、`ad-safety`）。
 
 ## 面试追问链

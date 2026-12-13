@@ -541,5 +541,5 @@ $$
 
 ## 关联技能点
 
-→ `data-quality`、`data-aug`、`metrics`、`eval-ml`、`tuning`、`pt-data`
+→ `embodied-data`、`data-aug`、`metrics`、`eval-ml`、`tuning`、`pt-data`
 

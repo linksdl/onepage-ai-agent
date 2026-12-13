@@ -79,5 +79,5 @@ if psi(baseline, current) > 0.25:
 
 ## 关联技能点
 
-→ `distribution-shift`、`mlops`、`data-quality`、`observability`、`eval-ml`、`model-routing`
+→ `distribution-shift`、`mlops`、`embodied-data`、`observability`、`eval-ml`、`cascade`
 

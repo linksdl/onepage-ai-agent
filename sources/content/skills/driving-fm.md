@@ -38,14 +38,14 @@ flowchart TD
 - **数据来源**：多城市真实日志 + 仿真合成数据（见 `ad-datasets`、`cosmos`），覆盖不同道路规则、交通习惯、气候；
 - **数据配比**：平衡城市/场景/任务分布，避免某些城市主导（见 `data-pipeline`、`cross-embod` 的配比思想）；
 - **统一表示**：多源传感器（多相机/LiDAR）对齐到统一 BEV/occupancy 表征（见 `bev`、`det-3d`）；
-- **预训练任务**：检测、跟踪、预测、occupancy、规划等多任务联合（见 `e2e-ad`、`occ-flow`）；
+- **预训练任务**：检测、跟踪、预测、occupancy、规划等多任务联合（见 `e2e-ad`、`occupancy`）；
 - **算力挑战**：大规模训练需分布式框架（见 `dist-train`、`dist-train`）。
 
 ## 适配与泛化
 
 - **地域适配**：新城市的道路规则/驾驶习惯差异（如让行习惯、车道宽度），用少量本地数据微调（见 `cpt`）；
 - **长尾覆盖**：rare case 用仿真/生成数据补充（见 `corner-case`、`cosmos`）；
-- **可解释与安全**：基础模型更黑盒，需中间监督与可解释（见 `ad-interpret`、`ad-guardrail`）；
+- **可解释与安全**：基础模型更黑盒，需中间监督与可解释（见 `ad-interpret`、`safety-layer`）；
 - **闭环验证**：在多城仿真中闭环评估，确保泛化不是纸面分数（见 `closed-loop-eval`、`simd`）。
 
 ## 与其它范式对比

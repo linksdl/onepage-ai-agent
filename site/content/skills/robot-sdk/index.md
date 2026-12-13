@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 20:30"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "机器人本体 SDK：ROS2 通信（节点/话题/服务/动作）、ros2_control、unitree_sdk2 与 libfranka 机械臂控制，含代码与面试追问链。"
 math = false
@@ -102,5 +102,5 @@ rclpy.init(); rclpy.spin(CmdNode())
 
 ## 关联技能点
 
-→ `jetson`、`isaac`、`slam`、`proprio-fusion`、`ad-control`、`rlhf-robot`
+→ `jetson`、`isaac`、`slam`、`proprio-fusion`、`ro-control`、`rlhf-robot`
 

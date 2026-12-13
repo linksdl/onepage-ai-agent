@@ -37,7 +37,7 @@ flowchart TD
 | nuPlan | 规划/闭环仿真 | 真实驾驶日志 | 大规模规划基准，闭环评估 |
 | ONCE | 3D 检测 | LiDAR+相机 | 中国场景，大规模 |
 
-理解每个数据集的**坐标系、类别定义、评估范围、时距**对正确复现与公平比较至关重要（见 `eval-protocol`）。
+理解每个数据集的**坐标系、类别定义、评估范围、时距**对正确复现与公平比较至关重要（见 `bench-embodied`）。
 
 ## 标注与评估协议
 
@@ -54,7 +54,7 @@ flowchart TD
 
 ## 工程要点
 
-- **数据闭环**：采集 → 标注 → 训练 → 仿真评估 → 挖掘 corner case → 回灌，是数据驱动迭代的核心（见 `data-quality`、`auto-labeling`、`mlops`）；
+- **数据闭环**：采集 → 标注 → 训练 → 仿真评估 → 挖掘 corner case → 回灌，是数据驱动迭代的核心（见 `embodied-data`、`auto-labeling`、`mlops`）；
 - **格式统一**：不同数据集转统一中间格式（如 nuScenes 格式）便于多数据集训练；
 - **仿真保真度**：仿真与现实的 gap（传感器噪声、交通参与者行为）影响 sim2real 效果。
 
@@ -80,5 +80,5 @@ flowchart TD
 
 ## 关联技能点
 
-→ `ad-percep-lib`、`ad-filter`、`ad-control`、`ad-hw`、`simd`、`domain-rand`
+→ `ad-percep-lib`、`ad-filter`、`ro-control`、`ad-hw`、`simd`、`domain-rand`
 

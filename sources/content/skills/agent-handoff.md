@@ -53,7 +53,7 @@ flowchart TD
 
 - **摘要 + 关键证据**：对历史做分层摘要，保留关键决策原文/引用，避免"传话失真"；
 - **结构化记忆**：把状态存进字段而非散落在对话里（见 `agent-framework` 的 State）；
-- **检索式续接**：不把所有历史塞进交接包，而是存起来，接手方按需检索（见 `mcp` 的 Resource、`tracing`）；
+- **检索式续接**：不把所有历史塞进交接包，而是存起来，接手方按需检索（见 `mcp` 的 Resource、`observability`）；
 - **警惕信息损失**：压缩可能丢掉细节，关键约束和未决项要显式列出并校验。
 
 ## 交接场景对比
@@ -85,5 +85,5 @@ flowchart TD
 
 ## 关联技能点
 
-→ `agent-framework`、`a2a`、`agent-eval`、`agent-product`、`tracing`、`mcp`
+→ `agent-framework`、`a2a`、`agent-eval`、`agent-product`、`observability`、`mcp`
 

@@ -101,7 +101,7 @@
 | transformerlens | TransformerLens | 开源项目 | https://github.com/TransformerLensOrg/TransformerLens | Transformer 机械化可解释性分析框架 | tf-attention |
 | xformers | xformers | 开源项目 | https://github.com/facebookresearch/xformers | Meta 高效注意力组件库（FlashAttention 集成） | tf-attention;triton |
 | llama-cpp | llama.cpp | 开源项目 | https://github.com/ggerganov/llama.cpp | CPU/边缘友好 LLM 推理，GGUF 多精度量化 | quant;edge-infer |
-| apollo | Apollo | 文档 | https://apollo.baidu.com | 百度全栈自动驾驶开源平台官方教程（安装到模块开发） | e2e-ad;path-planning;ad-control |
+| apollo | Apollo | 文档 | https://apollo.baidu.com | 百度全栈自动驾驶开源平台官方教程（安装到模块开发） | e2e-ad;path-planning;ro-control |
 | autoware | Autoware | 文档 | https://autoware.org | Tier IV 主导开源自动驾驶框架，ROS2 生态学术友好 | ad-overview;ros2 |
 | openpilot | openpilot | 开源项目 | https://github.com/commaai/openpilot | Comma.ai 开源 L2 驾驶辅助，端到端工程实现参考 | e2e-ad |
 | carla-res | CARLA | 开源项目 | https://carla.org | 开源自动驾驶仿真平台（Unreal Engine，CARLA Leaderboard 评估） | carla;e2e-ad |

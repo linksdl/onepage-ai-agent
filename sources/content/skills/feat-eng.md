@@ -406,5 +406,5 @@ $$
 
 ## 关联技能点
 
-→ `data-system`、`data-pipeline`、`eval-ml`、`data-quality`、`rec-system`、`mlops`
+→ `data-system`、`data-pipeline`、`eval-ml`、`embodied-data`、`rec-system`、`mlops`
 

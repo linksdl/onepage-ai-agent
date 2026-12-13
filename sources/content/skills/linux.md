@@ -147,5 +147,5 @@ ping host
 
 ## 关联技能点
 
-→ `docker`、`k8s`、`git`、`ipc`、`java`、`tracing`
+→ `docker`、`k8s`、`git`、`ipc`、`java`、`observability`
 

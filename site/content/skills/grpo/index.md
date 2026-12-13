@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "GRPO 组相对策略优化：无 critic 的组基线优势、PPO 式裁剪更新、可验证奖励与推理强化，以及 DAPO/Dr.GRPO/GSPO/VAPO/CISPO 等改进方向。"
 math = false
@@ -124,5 +124,5 @@ GRPO 对每个组内样本计算相对优势 `A_i`，用 `min(ratio * A, clip(ra
 
 ## 关联技能点
 
-→ `rl-agent`、`dpo`、`algo-adv`、`distill`、`eval-protocol`、`fast-token`
+→ `rl-agent`、`dpo`、`algo-adv`、`distill`、`bench-embodied`、`unified-action`
 

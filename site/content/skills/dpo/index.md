@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 17:48"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "DPO：直接偏好优化、无奖励模型的推导与应用、IPO/KTO/ORPO/SimPO 变体，含对比表与面试追问链。"
 math = true
@@ -90,5 +90,5 @@ DPO 适合离线偏好数据充足的场景；需要在线探索/可验证奖励
 
 ## 关联技能点
 
-→ `rl-agent`、`a2c`、`ft-tools`、`cpt`、`decode-strategy`、`eval-protocol`
+→ `rl-agent`、`a2c`、`ft-tools`、`cpt`、`decode-strategy`、`bench-embodied`
 

@@ -107,5 +107,5 @@ flowchart TD
 
 ## 关联技能点
 
-→ `generalist-policy`、`blackboard`、`code-as-action`、`decision`、`rl-agent`、`policy-iface`
+→ `generalist-policy`、`blackboard`、`code-as-action`、`decision`、`rl-agent`、`rt-loop`
 

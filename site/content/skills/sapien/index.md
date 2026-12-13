@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 20:30"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "SAPIEN 仿真平台、PartNet-Mobility 铰链物体与接触丰富的物理交互仿真。"
 math = false
@@ -106,5 +106,5 @@ def run_episode(env, policy):
 
 ## 关联技能点
 
-→ `artic-obj`、`contact-mech`、`grasp-6dof`、`dexterous`、`sim2real`、`physics-eval`
+→ `artic-obj`、`contact-mech`、`grasp-6dof`、`dexterous`、`sim2real`、`bench-embodied`
 

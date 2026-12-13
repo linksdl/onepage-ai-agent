@@ -6,7 +6,7 @@ level = "基础"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 20:30"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "隐马尔可夫模型：马尔可夫链与发射概率、前向-后向算法、维特比解码、Baum-Welch/EM 参数估计与数值稳定实现。"
 math = false
@@ -157,5 +157,5 @@ EM 保证似然单调不降，但只保证局部最优；初始化、平滑项�
 
 ## 关联技能点
 
-→ `algo-dp`、`decision`、`eval-ml`、`data-quality`、`data-pipeline`、`traj-pred`
+→ `algo-dp`、`decision`、`eval-ml`、`embodied-data`、`data-pipeline`、`traj-pred`
 

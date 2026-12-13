@@ -121,5 +121,5 @@ flowchart TD
 
 ## 关联技能点
 
-→ `ner`、`depth-est`、`bev`、`slam`、`occ-flow`、`3d-gen`
+→ `ner`、`depth-est`、`bev`、`slam`、`occupancy`、`3d-gen`
 

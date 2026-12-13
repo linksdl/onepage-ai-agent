@@ -41,7 +41,7 @@ flowchart LR
 
 ## 关联技能点
 
-→ `video-underst`、`depth-est`、`cv-track`、`occ-flow`
+→ `video-underst`、`depth-est`、`cv-track`、`occupancy`
 
 
 <!-- course-full-migration:hcv:lesson17:start -->

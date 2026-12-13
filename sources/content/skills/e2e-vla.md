@@ -71,5 +71,5 @@ loss = traj_l2(pred, expert) + collision_penalty + comfort_reg
 
 ## 关联技能点
 
-→ `e2e-ad`、`driving-fm`、`vla`、`world-model`、`traj-pred`、`ad-control`
+→ `e2e-ad`、`driving-fm`、`vla`、`world-model`、`traj-pred`、`ro-control`
 

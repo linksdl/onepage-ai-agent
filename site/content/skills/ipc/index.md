@@ -6,7 +6,7 @@ level = "基础"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "进程间通信：控制面/状态面/数据面分层、ZeroMQ 通信模式、共享内存零拷贝、帧描述符与套接字所有权。"
 math = false
@@ -137,5 +137,5 @@ ZeroMQ socket **不是线程安全的**。常见规则：
 
 ## 关联技能点
 
-→ `linux`、`simd`、`latency-tuning`、`edge-infer`、`policy-iface`、`robot-sdk`
+→ `linux`、`simd`、`latency-tuning`、`edge-infer`、`rt-loop`、`robot-sdk`
 

@@ -117,5 +117,5 @@ GRPO 对每个组内样本计算相对优势 `A_i`，用 `min(ratio * A, clip(ra
 
 ## 关联技能点
 
-→ `rl-agent`、`dpo`、`algo-adv`、`distill`、`eval-protocol`、`fast-token`
+→ `rl-agent`、`dpo`、`algo-adv`、`distill`、`bench-embodied`、`unified-action`
 

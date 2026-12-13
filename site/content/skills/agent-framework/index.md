@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 17:53"
+updated_at = "2026-12-13 22:31"
 version = 6
 description = "Agent 框架工程：状态机式编排（LangGraph）、断点恢复、人机协同、显式状态图、行为树、重试预算与无进展检测，含对比表与面试追问链。"
 math = true
@@ -59,7 +59,7 @@ flowchart TD
 - **审批门**：敏感操作（付款、删除、对外发送）前中断等待确认；
 - **澄清**：低置信度或信息不足时向人提问，而非猜测；
 - **接管**：超出能力时移交人类（见 `agent-handoff` 的状态迁移）；
-- **可解释**：把决策依据写进 State/trace 供人 review（见 `ad-interpret`、`tracing`）。
+- **可解释**：把决策依据写进 State/trace 供人 review（见 `ad-interpret`、`observability`）。
 
 ## 与其它范式对比
 

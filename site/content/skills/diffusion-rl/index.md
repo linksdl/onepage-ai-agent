@@ -6,7 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "扩散策略 RL 微调：DPPO（去噪链 MDP 化+链内 PPO-Clip）、ReinFlow（注入噪声算精确似然、BC→RL）、FPO/FQL 免似然路线，含对比表与面试追问链。"
 math = false
@@ -56,7 +56,7 @@ PPO 等策略梯度需要策略的**可计算对数概率** $\log \pi_\theta(a|s
 - **奖励来源**：任务成功率、可验证奖励（见 `rl-agent`），或学习式奖励模型；
 - **采样成本**：扩散策略每步要多次去噪，rollout 慢，RL 采样昂贵；
 - **稳定性**：RL 微调可能破坏 BC 学到的行为，需 KL 约束/保守更新（见 `rl-agent` 的策略漂移）；
-- **评测**：任务成功率 + 与 BC 基线对比，确认微调真的带来提升（见 `eval-protocol`）。
+- **评测**：任务成功率 + 与 BC 基线对比，确认微调真的带来提升（见 `bench-embodied`）。
 
 ## 面试追问链
 
@@ -78,5 +78,5 @@ PPO 等策略梯度需要策略的**可计算对数概率** $\log \pi_\theta(a|s
 
 ## 关联技能点
 
-→ `dp`、`rl-agent`、`a2c`、`offline-rl`、`il`、`eval-protocol`
+→ `dp`、`rl-agent`、`a2c`、`offline-rl`、`il`、`bench-embodied`
 

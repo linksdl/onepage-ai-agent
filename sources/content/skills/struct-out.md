@@ -122,5 +122,5 @@ result = ExtractResult.model_validate_json(model_response)
 
 ## 关联技能点
 
-→ `prompt-eng`、`llm`、`agent-framework`、`tool-routing`、`llm-eval`、`data-quality`
+→ `prompt-eng`、`llm`、`agent-framework`、`tool-routing`、`llm-eval`、`embodied-data`
 

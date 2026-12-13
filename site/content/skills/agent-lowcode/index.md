@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "低代码 Agent 平台：Dify/Coze/n8n 可视化编排、工作流与工具调用、RAG 知识库接入、多 Agent 协作与发布集成，含对比表与面试追问链。"
 math = false
@@ -61,7 +61,7 @@ flowchart TD
 
 ## 发布与集成
 
-搭好的应用通常可发布为：**API 服务**（供业务系统调用）、**Web App**（分享链接）、**IM 机器人**（飞书/钉钉/微信）。工程关注点：鉴权（API Key）、并发与限流、日志与可观测（见 `tracing`）、版本管理与回滚（LLMOps）。私有化部署（Dify/n8n 自托管）要保证数据不出域，适合合规场景。
+搭好的应用通常可发布为：**API 服务**（供业务系统调用）、**Web App**（分享链接）、**IM 机器人**（飞书/钉钉/微信）。工程关注点：鉴权（API Key）、并发与限流、日志与可观测（见 `observability`）、版本管理与回滚（LLMOps）。私有化部署（Dify/n8n 自托管）要保证数据不出域，适合合规场景。
 
 ## 面试追问链
 
@@ -83,5 +83,5 @@ flowchart TD
 
 ## 关联技能点
 
-→ `func-call`、`rag`、`multi-agent`、`tracing`、`prompt-eng`、`mcp`
+→ `func-call`、`rag`、`multi-agent`、`observability`、`prompt-eng`、`mcp`
 

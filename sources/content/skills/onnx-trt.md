@@ -28,7 +28,7 @@ flowchart TD
 
 ## ONNX 导出要点
 
-- **追踪 vs 脚本**：`torch.onnx.export` 用 tracing，控制流会被固定；动态结构用 scripting 或动态轴。
+- **追踪 vs 脚本**：`torch.onnx.export` 用 observability，控制流会被固定；动态结构用 scripting 或动态轴。
 - **dynamic_axes**：batch/序列长度设动态轴，避免多份引擎。
 - **算子支持**：自定义算子需注册 symbolic；导出后用 onnx.checker 校验、onnxsim 简化。
 

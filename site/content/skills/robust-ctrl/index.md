@@ -6,7 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 20:30"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "LQG/H∞、滑模控制、自适应控制的鲁棒性设计与不确定性建模。"
 math = true
@@ -123,5 +123,5 @@ def sliding_mode_control(e, de, model, k=2.0, phi=0.1):
 
 ## 关联技能点
 
-→ `ro-control`、`ro-probopt`、`math-opt`、`ad-control`、`rl-robot`、`quadruped-rl`
+→ `ro-control`、`robot-numopt`、`math-opt`、`ro-control`、`rl-robot`、`quadruped-rl`
 

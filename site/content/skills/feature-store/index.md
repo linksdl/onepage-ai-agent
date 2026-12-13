@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 20:03"
+updated_at = "2026-12-13 22:31"
 version = 1
 description = "特征存储与数据版本基建：Feast 在线/离线特征一致性、DVC/Delta 数据版本、MLflow/W&B 实验追踪。"
 math = false
@@ -72,4 +72,4 @@ features = store.get_historical_features(
 
 ## 关联技能点
 
-→ `mlops`、`data-loop`、`data-quality`、`eval-ml`
+→ `mlops`、`data-loop`、`embodied-data`、`eval-ml`

@@ -6,7 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "幻觉抑制：事实来源约束、RAG 证据对齐、引用校验、不确定性表达、拒答策略与事实一致性评测。"
 math = false
@@ -98,7 +98,7 @@ flowchart TD
 - **冲突证据处理**：多个来源矛盾时要显式列出分歧，不要取平均或挑最顺口的一条。
 - **缓存与时间戳**：对时效问题必须记录检索时间和来源发布日期。
 - **高风险场景强校验**：医疗、法律、金融、自动驾驶等场景应强制引用、工具验证或人工确认（见 `hitl`）。
-- **评测独立**：不要让同一个模型既生成又当唯一裁判；结合规则、检索证据与人工抽检（见 `eval-protocol`）。
+- **评测独立**：不要让同一个模型既生成又当唯一裁判；结合规则、检索证据与人工抽检（见 `bench-embodied`）。
 
 ## 评测指标
 
@@ -136,5 +136,5 @@ flowchart TD
 
 ## 关联技能点
 
-→ `guardrails`、`prompt-eng`、`eval-protocol`、`agent-eval`、`hitl`、`data-quality`
+→ `guardrails`、`prompt-eng`、`bench-embodied`、`agent-eval`、`hitl`、`embodied-data`
 

@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "指令数据合成：Self-Instruct、Evol-Instruct、Magpie、多智能体协同与质量过滤。"
 math = false
@@ -136,5 +136,5 @@ def synthesize_sft(seed_tasks, generator, reflector, judge, filters):
 
 ## 关联技能点
 
-→ `sft`、`llm`、`data-quality`、`data-pipeline`、`prompt-eng`、`distill`
+→ `sft`、`llm`、`embodied-data`、`data-pipeline`、`prompt-eng`、`distill`
 

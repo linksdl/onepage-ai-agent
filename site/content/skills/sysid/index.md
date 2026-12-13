@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "系统辨识：参数估计、激励轨迹设计、灰箱建模与 Real2Sim 校准。"
 math = true
@@ -121,5 +121,5 @@ def residual_diagnostic(phi, y, p):
 
 ## 关联技能点
 
-→ `ro-dyn`、`ro-control`、`sim2real`、`s2r-gap`、`physics-eval`、`math-opt`
+→ `ro-dyn`、`ro-control`、`sim2real`、`sim2real`、`bench-embodied`、`math-opt`
 

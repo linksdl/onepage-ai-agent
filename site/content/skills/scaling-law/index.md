@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "缩放定律：Kaplan/Chinchilla 尺度律、数据-参数-算力配比、过训练与最优计算分配、涌现能力，含公式与面试追问链。"
 math = true
@@ -61,7 +61,7 @@ Chinchilla 最优是"给定算力算出来的"，但实际应用（尤其推理�
 
 ## 局限与实践
 
-- 幂律外推依赖数据质量，低质数据会破坏规律（见 `data-quality`）；
+- 幂律外推依赖数据质量，低质数据会破坏规律（见 `embodied-data`）；
 - 高质量数据可能枯竭，"数据墙"推动合成数据（见 `data-synth`）与更优配比；
 - 推理算子、架构（MoE）、训练技巧也影响有效算力；
 - 实际训练用 scaled 实验做 loss 预测，但要结合下游验证。
@@ -87,7 +87,7 @@ print(f"参数约 {N:.2e}, token 约 {D:.2e}")
 - **Q：算力 C≈6ND 怎么理解？** → 训练每参数每 token 约 6 次浮点运算（前反向），估算训练成本。
 - **Q：为什么要过训练？** → 降低推理成本：小模型多训 token，固定推理预算下更划算。
 - **Q：什么是涌现能力？** → 规模过阈值后突然出现的能力（few-shot/CoT），小模型没有。
-- **Q：数据质量对 scaling 的影响？** → 幂律依赖高质量数据，低质数据使规律失效，需清洗/配比（见 `data-quality`）。
+- **Q：数据质量对 scaling 的影响？** → 幂律依赖高质量数据，低质数据使规律失效，需清洗/配比（见 `embodied-data`）。
 - **Q：数据墙是什么？** → 高质量文本接近耗尽，推动合成数据/更好数据利用。
 - **Q：MoE 如何改变 scaling？** → 用更少激活参数换更大总容量，改变"参数-算力"关系（见 `llm-system`）。
 
@@ -99,5 +99,5 @@ print(f"参数约 {N:.2e}, token 约 {D:.2e}")
 
 ## 关联技能点
 
-→ `dist-train`、`data-quality`、`synthetic-data`、`slm`、`llm-system`、`pt-data`
+→ `dist-train`、`embodied-data`、`synthetic-data`、`slm`、`llm-system`、`pt-data`
 

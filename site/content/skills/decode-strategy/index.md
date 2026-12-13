@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "自回归解码策略：Greedy/Beam Search、Temperature/Top-k/Top-p 采样、Repetition Penalty，确定性与多样性权衡调参，含对比表与面试追问链。"
 math = false
@@ -62,7 +62,7 @@ flowchart TD
 | 创意写作/头脑风暴 | 高 Temperature、Top-p 0.9 |
 | 对话 | 中等 Temperature + Top-p + 重复惩罚 |
 
-**注意**：采样不提升模型的"知识正确性"，只改变从已有分布中怎么取——幻觉问题要靠 RAG/工具/训练解决（见 `prompt-eng`、`eval-protocol`）。重复/退化往往是模型或解码参数问题（Beam 更易重复，可加 penalty）。
+**注意**：采样不提升模型的"知识正确性"，只改变从已有分布中怎么取——幻觉问题要靠 RAG/工具/训练解决（见 `prompt-eng`、`bench-embodied`）。重复/退化往往是模型或解码参数问题（Beam 更易重复，可加 penalty）。
 
 ## 采样与推理效率
 
@@ -79,7 +79,7 @@ flowchart TD
 3. **Q**：Beam Search 为什么可能产生无聊/重复文本？
    **A**：它总选高概率路径，而高概率往往是安全通用的表达（"非常好""众所周知"），导致输出缺乏创造性、重复套话。创意任务更适合采样。
 4. **Q**：采样参数能解决幻觉吗？
-   **A**：不能根本解决。采样只决定"从模型已有概率分布里怎么取"，不增加知识正确性。幻觉需靠 RAG 注入事实、工具验证、训练数据质量等手段（见 `prompt-eng`、`eval-protocol`）。
+   **A**：不能根本解决。采样只决定"从模型已有概率分布里怎么取"，不增加知识正确性。幻觉需靠 RAG 注入事实、工具验证、训练数据质量等手段（见 `prompt-eng`、`bench-embodied`）。
 
 ## 推荐学习资源
 
@@ -90,5 +90,5 @@ flowchart TD
 
 ## 关联技能点
 
-→ `llm-system`、`prompt-eng`、`latency-tuning`、`eval-protocol`、`cost-ctrl`、`triton`
+→ `llm-system`、`prompt-eng`、`latency-tuning`、`bench-embodied`、`cost-ctrl`、`triton`
 

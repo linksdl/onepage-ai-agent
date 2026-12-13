@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "灵巧手操作：多指手（Allegro/Shadow/LEAP）建模、抓取与手内操作、触觉反馈、模仿学习与强化学习训练，含对比表与面试追问链。"
 math = false
@@ -44,7 +44,7 @@ flowchart TD
 - **Shadow Hand**：接近人手 20+ DoF、触觉丰富，昂贵；
 - **LEAP Hand**：低成本开源 16 DoF 设计。
 
-控制自由度多，常用**动作降维**（e.g. 抓取姿态库、协同基座）或学习策略直接输出各关节目标（见 `policy-iface`）。接触动力学复杂，力控与柔顺很重要（见 `robot-sdk`/`proprio-fusion`）。
+控制自由度多，常用**动作降维**（e.g. 抓取姿态库、协同基座）或学习策略直接输出各关节目标（见 `rt-loop`）。接触动力学复杂，力控与柔顺很重要（见 `robot-sdk`/`proprio-fusion`）。
 
 ## 抓取与手内操作
 
@@ -79,7 +79,7 @@ def adjust_grasp(force, tactile, slip_threshold=0.3):
         force *= 1.15                   # 滑移→加力
     else:
         force *= 0.98                   # 稳定→适度放松防捏坏
-    return min(force, force_max)        # 硬限幅（见 policy-iface）
+    return min(force, force_max)        # 硬限幅（见 rt-loop）
 ```
 
 ## 面试追问链
@@ -101,5 +101,5 @@ def adjust_grasp(force, tactile, slip_threshold=0.3):
 
 ## 关联技能点
 
-→ `il`、`isaac`、`lerobot`、`pose-6d`、`mm-fusion`、`policy-iface`
+→ `il`、`isaac`、`lerobot`、`pose-6d`、`mm-fusion`、`rt-loop`
 

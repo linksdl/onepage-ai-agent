@@ -108,7 +108,7 @@ RULES = [
     (r"Transformer|BERT|GPT|LLaMA|Llama|Qwen|Baichuan|ChatGLM|T5\b|XLNet|ALBERT|Albert|ELECTRA|预训练语言模型|语言模型|LLM|大模型", ["transformer"]),
     # ---- Prompt / Agent ----
     (r"ReAct|ReAct|工具调用|Function Call|函数调用|Tool|工具.*路由|Toolformer|Agent.*工具", ["tool-routing"]),
-    (r"并行.*调用|Parallel Function", ["parallel-call"]),
+    (r"并行.*调用|Parallel Function", ["func-call"]),
     (r"结构化输出|JSON.*输出|输出解析|Output Parser|Pydantic", ["struct-out"]),
     (r"CoT|思维链|Chain-?of-?Thought|Tree-?of-?Thought|ToT\b|思维树|自我一致性|Self-?Consistency|Least-?to-?Most|GoT\b|思维图|Program-?aided|程序辅助|PAL\b|Self-?Ask", ["cot"]),
     (r"ReAct|Reason.*Act|推理.*行动|协同推理", ["react"]),
@@ -129,8 +129,8 @@ RULES = [
     (r"Moderation|护栏|Guardrail|注入|Injection|越狱|Jailbreak|安全性|安全对齐|有害|毒性", ["agent-safety"]),
     (r"MCP|Model Context Protocol|A2A|协议", ["mcp"]),
     (r"上下文.*压缩|Context.*Compress|压缩.*上下文|摘要.*上下文", ["ctx-compress"]),
-    (r"上下文窗口|Context Window|长文本", ["ctx-window"]),
-    (r"W&B|Weights and Biases|追踪|Tracing|可观测", ["tracing"]),
+    (r"上下文窗口|Context Window|长文本", ["memory"]),
+    (r"W&B|Weights and Biases|追踪|Tracing|可观测", ["observability"]),
     # ---- 生成模型 ----
     (r"Stable Diffusion|扩散模型|Diffusion|DDPM|DDIM|去噪|Score.*匹配|Flow Matching|Rectified Flow", ["diffusion"]),
     (r"ControlNet|可控.*生成|条件控制|Control", ["controlnet"]),

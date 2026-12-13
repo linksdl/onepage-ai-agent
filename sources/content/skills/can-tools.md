@@ -96,5 +96,5 @@ for msg in bus:
 
 ## 关联技能点
 
-→ `robot-sdk`、`sensors`、`v2x`、`ad-control`、`ad-safety`
+→ `robot-sdk`、`sensors`、`v2x`、`ro-control`、`ad-safety`
 

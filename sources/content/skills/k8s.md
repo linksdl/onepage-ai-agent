@@ -71,7 +71,7 @@ spec:
 - **HPA（Horizontal Pod Autoscaler）**：按 CPU/GPU/自定义指标（QPS）自动增减副本；
 - **VPA**：垂直调整资源；**Cluster Autoscaler**：增减节点；
 - **滚动更新/回滚**：`kubectl rollout`，失败快速回退；
-- **可观测**：日志（ELK/Loki）、指标（Prometheus/Grafana）、链路（见 `tracing`）；
+- **可观测**：日志（ELK/Loki）、指标（Prometheus/Grafana）、链路（见 `observability`）；
 - **成本**：GPU 节点贵，用抢占式实例、错峰缩容、bin packing 提升利用率。
 
 ## 面试追问链
@@ -93,5 +93,5 @@ spec:
 
 ## 关联技能点
 
-→ `llm-system`、`mlops`、`dist-train`、`cuda`、`tracing`、`cost-ctrl`
+→ `llm-system`、`mlops`、`dist-train`、`cuda`、`observability`、`cost-ctrl`
 

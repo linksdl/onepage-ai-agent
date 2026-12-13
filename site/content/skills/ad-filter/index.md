@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 17:48"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "贝叶斯滤波与状态估计：KF/EKF/UKF/ESKF、因子图优化、IMU 预积分、多传感器融合，含对比表与面试追问链。"
 math = true
@@ -99,5 +99,5 @@ $$\min_{\mathbf{x}}\sum_i \|\mathbf{r}_i(\mathbf{x})\|^2_{\Sigma_i}$$
 
 ## 关联技能点
 
-→ `slam`、`ad-control`、`coord`、`proprio-fusion`、`radar`、`ad-percep-lib`
+→ `slam`、`ro-control`、`coord`、`proprio-fusion`、`radar`、`ad-percep-lib`
 

@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "任务规划：子目标拆解、依赖排序、执行计划生成、ReWOO 计划先行（Planner/Worker/Solver 分离、证据占位符）、外层粗规划+内层 ReAct，含对比表与面试追问链。"
 math = false
@@ -76,5 +76,5 @@ def rewoo(task, planner, worker, solver):
 
 ## 关联技能点
 
-→ `react`、`tot`、`reflection`、`agent-framework`、`orchestrator`、`subagent-dispatch`
+→ `react`、`tot`、`reflection`、`agent-framework`、`multi-agent`、`multi-agent`
 

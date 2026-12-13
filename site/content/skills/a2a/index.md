@@ -6,7 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 20:30"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "A2A 协议：Agent Card 发现与签名、跨 Agent 委托、Task 生命周期（中断等待/主动拒绝）、Message/Artifact 分离、与 MCP 分工，含对比表与面试追问链。"
 math = false
@@ -98,5 +98,5 @@ A2A Task 状态覆盖从创建到终结的完整流程：
 
 ## 关联技能点
 
-→ `mcp`、`agent-lowcode`、`prompt-eng`、`rl-agent`、`tracing`、`eval-protocol`
+→ `mcp`、`agent-lowcode`、`prompt-eng`、`rl-agent`、`observability`、`bench-embodied`
 

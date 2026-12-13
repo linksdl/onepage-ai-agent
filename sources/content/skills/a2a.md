@@ -91,5 +91,5 @@ A2A Task 状态覆盖从创建到终结的完整流程：
 
 ## 关联技能点
 
-→ `mcp`、`agent-lowcode`、`prompt-eng`、`rl-agent`、`tracing`、`eval-protocol`
+→ `mcp`、`agent-lowcode`、`prompt-eng`、`rl-agent`、`observability`、`bench-embodied`
 

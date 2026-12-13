@@ -6,7 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "Agent 安全与可控性：权限最小化、提示注入防护、审计日志、Agent 劫持防御、签名验证与沙箱隔离，含对比表与面试追问链。"
 math = false
@@ -53,7 +53,7 @@ flowchart TD
 | 身份验证 | 验证 Agent Card 签名、工具来源、调用方身份 |
 | 人类审批 | 敏感/不可逆操作（支付、删除、外发）设审批门 |
 | 沙箱隔离 | 代码执行、文件系统、网络访问在隔离环境，限制 blast radius |
-| 审计日志 | 全量记录决策与动作，可追溯、可告警（见 `ad-interpret`、`tracing`） |
+| 审计日志 | 全量记录决策与动作，可追溯、可告警（见 `ad-interpret`、`observability`） |
 
 ## 工程实践
 
@@ -62,7 +62,7 @@ flowchart TD
 - **结构化输出**：Agent 间传递用带 schema 的结构化数据（见 `agent-handoff`），降低"夹带指令"风险；
 - **最小可逆**：优先选择可回滚的操作，配合幂等键；
 - **纵深防御**：单层防护必然有漏，输入过滤 + 权限 + 审批 + 沙箱 + 审计多层叠加；
-- **红队测试**：主动构造注入样例做回归评测（见 `agent-eval`、`eval-protocol`）。
+- **红队测试**：主动构造注入样例做回归评测（见 `agent-eval`、`bench-embodied`）。
 
 ## 面试追问链
 

@@ -6,7 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 17:48"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "知识蒸馏：软标签、特征蒸馏、大模型蒸馏、推理轨迹蒸馏（R1）、在线策略蒸馏（GKD），含对比表与面试追问链。"
 math = true
@@ -64,7 +64,7 @@ $$L=\alpha\,T^2\,\mathrm{KL}(p_{teacher}\|p_{student})+(1-\alpha)\,\mathrm{CE}(y
 - **容量差距**：学生太小可能学不动（capacity gap），需合适的学生规模/架构；
 - **温度与权重**：T 和 α 是关键超参，需调；
 - **领域数据**：用目标领域数据蒸馏效果更好（见 `data-pipeline`、`cpt`）；
-- **评测**：学生在目标任务上的表现 + 与教师差距 + 推理速度提升（见 `eval-protocol`、`latency-tuning`）；
+- **评测**：学生在目标任务上的表现 + 与教师差距 + 推理速度提升（见 `bench-embodied`、`latency-tuning`）；
 - **隐私/版权**：蒸馏可能继承教师的偏见或受使用条款限制（见 `agent-safety`、`ad-safety`）。
 
 ## 面试追问链

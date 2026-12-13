@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "灾难性遗忘与防遗忘：遗忘机理、经验回放（~5%）、伪经验回放（Magpie 自问自答）、Self-Output/Paraphrase、RL 天然抗遗忘，含对比表与面试追问链。"
 math = false
@@ -38,7 +38,7 @@ flowchart TD
 - **参数覆盖**：新任务梯度更新覆盖了旧任务依赖的参数（权重共享导致冲突）；
 - **分布窄化**：用窄分布数据微调，模型只优化该分布，其它分布的能力退化（见 `distribution-shift`）；
 - **数据不平衡**：新数据量远大于回放量时旧能力被淹没；
-- **评测**：需同时看新任务提升与旧能力保持（见 `cpt`、`eval-protocol` 的双维度评测）。
+- **评测**：需同时看新任务提升与旧能力保持（见 `cpt`、`bench-embodied` 的双维度评测）。
 
 ## 防遗忘策略
 
@@ -62,7 +62,7 @@ flowchart TD
 
 - **回放数据选择**：要覆盖旧能力的多样性（不是随便抽样），可用回放缓冲区策略（见 `cpt`）；
 - **比例调节**：回放太少无效、太多阻碍学新任务，~5% 是经验起点需调；
-- **评测体系**：新任务 + 通用 benchmark 双维度，防止"顾此失彼"（见 `eval-protocol`）；
+- **评测体系**：新任务 + 通用 benchmark 双维度，防止"顾此失彼"（见 `bench-embodied`）；
 - **与参数高效微调结合**：LoRA/Adapter 冻结主体，抗遗忘且省成本（见 `ft-tools`、`dl-tensor`）。
 
 ## 面试追问链
@@ -85,5 +85,5 @@ flowchart TD
 
 ## 关联技能点
 
-→ `cpt`、`distill`、`rl-agent`、`dpo`、`ft-tools`、`eval-protocol`
+→ `cpt`、`distill`、`rl-agent`、`dpo`、`ft-tools`、`bench-embodied`
 

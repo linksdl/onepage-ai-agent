@@ -73,5 +73,5 @@ def serve_with_fallback(request):
 
 ## 关联技能点
 
-→ `model-monitor`、`observability`、`model-routing`、`safety-layer`、`fault-tolerance`、`cost-ctrl`
+→ `model-monitor`、`observability`、`cascade`、`safety-layer`、`fault-tolerance`、`cost-ctrl`
 

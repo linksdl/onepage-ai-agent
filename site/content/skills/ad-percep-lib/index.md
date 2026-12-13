@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "3D 感知开源框架：MMDetection3D、OpenPCDet、detectron2、BEVFusion 的定位、数据格式、配置化训练与多模态融合，含对比表与面试追问链。"
 math = false
@@ -84,7 +84,7 @@ OpenPCDet 同样用 yaml 配置（`cfgs/`），detectron2 用 `CfgNode` + `@conf
 
 - **3D mAP**：在 BEV / 3D / 2D 上按 IoU 阈值计算平均精度；nuScenes 用 **NDS**（NuScenes Detection Score）综合 mAP 与平移/尺度/朝向/速度误差；
 - **难度分档**：KITTI 分 easy/moderate/hard；
-- **注意点**：不同数据集的类别、距离阈值、评估范围不同，**跨论文比较必须对齐协议**（见 `eval-protocol`）。
+- **注意点**：不同数据集的类别、距离阈值、评估范围不同，**跨论文比较必须对齐协议**（见 `bench-embodied`）。
 
 ## 面试追问链
 
@@ -108,5 +108,5 @@ OpenPCDet 同样用 yaml 配置（`cfgs/`），detectron2 用 `CfgNode` + `@conf
 
 ## 关联技能点
 
-→ `bev`、`lane-det`、`hd-map`、`radar`、`occ-flow`、`eval-protocol`
+→ `bev`、`lane-det`、`hd-map`、`radar`、`occupancy`、`bench-embodied`
 

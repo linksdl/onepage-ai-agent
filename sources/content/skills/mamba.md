@@ -113,5 +113,5 @@ Mamba 不直接“优于”Transformer。对于需要精确回溯、复杂推理
 
 ## 关联技能点
 
-→ `llm`、`long-ctx`、`infer-kv`、`fast-token`、`dl-tensor`、`simd`
+→ `llm`、`long-ctx`、`infer-kv`、`unified-action`、`dl-tensor`、`simd`
 

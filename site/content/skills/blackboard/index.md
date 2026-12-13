@@ -6,7 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "共享黑板协作：Blackboard 模式、共享状态与并发读写、冲突控制与版本一致性，含对比表与面试追问链。"
 math = false
@@ -55,7 +55,7 @@ flowchart TD
 | 脏读（读到中间态） | 事务 / 提交后才可见 |
 | 版本失效（读后状态已变） | 版本号校验 + 重试（见 `agent-handoff`） |
 | 死锁 | 锁顺序 / 超时 |
-| 结论冲突（多专家矛盾） | 置信度加权 / 共识机制（见 `consensus`） |
+| 结论冲突（多专家矛盾） | 置信度加权 / 共识机制（见 `multi-agent`） |
 
 工程上可用**事件溯源**（记录每次写入的增量事件）与**不可变快照**简化一致性；关键写入加乐观锁（version check）。
 
@@ -68,13 +68,13 @@ flowchart TD
 | 适用 | 多专家增量求解、黑盒问题 | 明确任务分解与交接 |
 | 典型 | 语音理解、诊断 | A2A 委托、`agent-handoff` |
 
-（A2A 委托见 `a2a`，显式的任务交接见 `agent-handoff`，共识裁决见 `consensus`。）
+（A2A 委托见 `a2a`，显式的任务交接见 `agent-handoff`，共识裁决见 `multi-agent`。）
 
 ## 工程要点
 
 - **状态最小化**：只共享必要的，避免黑板膨胀成垃圾场；
 - **明确 schema**：共享状态要有结构约定，写入要校验（见 `mcp` 的资源定义）；
-- **可观测**：记录谁在何时写了什么，供调试与审计（见 `tracing`）；
+- **可观测**：记录谁在何时写了什么，供调试与审计（见 `observability`）；
 - **终止条件清晰**：否则可能无限循环地"再改进一点"；
 - **与状态图结合**：黑板可作为 `agent-framework` 中共享 State 的一种实现。
 
@@ -98,5 +98,5 @@ flowchart TD
 
 ## 关联技能点
 
-→ `consensus`、`agent-framework`、`agent-handoff`、`a2a`、`tracing`、`agent-safety`
+→ `multi-agent`、`agent-framework`、`agent-handoff`、`a2a`、`observability`、`agent-safety`
 

@@ -114,5 +114,5 @@ def residual_diagnostic(phi, y, p):
 
 ## 关联技能点
 
-→ `ro-dyn`、`ro-control`、`sim2real`、`s2r-gap`、`physics-eval`、`math-opt`
+→ `ro-dyn`、`ro-control`、`sim2real`、`sim2real`、`bench-embodied`、`math-opt`
 

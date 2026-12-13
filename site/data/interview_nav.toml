@@ -102,7 +102,7 @@ count = 160
     num = "1.2.10"
     title = "请说明 VLA 模型中“模态缺失”问题的定义，列举 2 种解决模态缺"
     slug = "2026-12-08-vla-1-2-10"
-    tags = ["vla", "robust-ctrl", "sensors", "manipulation", "fault-recovery", "closed-loop-eval"]
+    tags = ["vla", "robust-ctrl", "sensors", "manipulation", "fault-tolerance", "closed-loop-eval"]
 
   [[position.chapter]]
   name = "VLA 模型性能评估"
@@ -258,7 +258,7 @@ count = 160
     num = "2.2.4"
     title = "如何利用强化学习优化 VLA 模型的动作鲁棒性"
     slug = "2026-12-08-vla-2-2-4"
-    tags = ["vla", "vla-rl", "robust-ctrl", "fault-recovery", "fault-tolerance", "closed-loop-eval"]
+    tags = ["vla", "vla-rl", "robust-ctrl", "fault-tolerance", "closed-loop-eval"]
 
     [[position.chapter.question]]
     num = "2.2.5"
@@ -328,13 +328,13 @@ count = 160
     num = "2.3.5"
     title = "强化学习在 VLA 模型落地中的容错机制设计"
     slug = "2026-12-08-vla-2-3-5"
-    tags = ["vla", "vla-rl", "ro-control", "sensors", "fault-recovery", "fault-tolerance"]
+    tags = ["vla", "vla-rl", "ro-control", "sensors", "fault-tolerance"]
 
     [[position.chapter.question]]
     num = "2.3.6"
     title = "强化学习在 VLA 模型多设备协同落地中的应用"
     slug = "2026-12-08-vla-2-3-6"
-    tags = ["vla", "vla-rl", "decision", "fault-recovery", "fault-tolerance"]
+    tags = ["vla", "vla-rl", "decision", "fault-tolerance"]
 
     [[position.chapter.question]]
     num = "2.3.7"
@@ -438,7 +438,7 @@ count = 160
     num = "3.2.2"
     title = "VLA 模型动作生成的鲁棒性优化方法"
     slug = "2026-12-08-vla-3-2-2"
-    tags = ["vla", "vla-rl", "ro-control", "robust-ctrl", "decision", "fault-recovery"]
+    tags = ["vla", "vla-rl", "ro-control", "robust-ctrl", "decision", "fault-tolerance"]
 
     [[position.chapter.question]]
     num = "3.2.3"
@@ -550,7 +550,7 @@ count = 160
     num = "4.1.18"
     title = "VLA 模型容器化部署的实现方法及优势"
     slug = "2026-12-08-vla-4-1-18"
-    tags = ["vla", "ro-control", "manipulation", "fault-recovery", "agent-safety"]
+    tags = ["vla", "ro-control", "manipulation", "fault-tolerance", "agent-safety"]
 
     [[position.chapter.question]]
     num = "4.1.19"
@@ -574,7 +574,7 @@ count = 160
     num = "4.1.22"
     title = "VLA 模型部署的自动化部署流程设计"
     slug = "2026-12-08-vla-4-1-22"
-    tags = ["vla", "manipulation", "fault-recovery", "rt-loop"]
+    tags = ["vla", "manipulation", "fault-tolerance", "rt-loop"]
 
     [[position.chapter.question]]
     num = "4.1.23"
@@ -592,7 +592,7 @@ count = 160
     num = "4.1.25"
     title = "VLA 模型部署中的权限管理与安全审计方案"
     slug = "2026-12-08-vla-4-1-25"
-    tags = ["vla", "manipulation", "fault-recovery", "agent-safety"]
+    tags = ["vla", "manipulation", "fault-tolerance", "agent-safety"]
 
     [[position.chapter.question]]
     num = "4.1.26"
@@ -710,7 +710,7 @@ count = 160
     num = "4.2.16"
     title = "VLA 模型多节点分布式训练的优化策略"
     slug = "2026-12-08-vla-4-2-16"
-    tags = ["vla", "vla-efficient", "ro-control", "dist-train", "fault-recovery", "fault-tolerance"]
+    tags = ["vla", "vla-efficient", "ro-control", "dist-train", "fault-tolerance"]
 
     [[position.chapter.question]]
     num = "4.2.17"
@@ -780,13 +780,13 @@ count = 160
     num = "4.3.2"
     title = "VLA 模型不同部署方式（单机/集群/边缘）的对比及选型建议"
     slug = "2026-12-08-vla-4-3-2"
-    tags = ["vla", "vla-efficient", "ro-control", "edge-infer", "quant", "fault-recovery"]
+    tags = ["vla", "vla-efficient", "ro-control", "edge-infer", "quant", "fault-tolerance"]
 
     [[position.chapter.question]]
     num = "4.3.3"
     title = "VLA 模型部署中，三模态数据的传输与同步优化方法"
     slug = "2026-12-08-vla-4-3-3"
-    tags = ["vla", "vla-efficient", "ro-control", "quant", "fault-recovery", "fault-tolerance"]
+    tags = ["vla", "vla-efficient", "ro-control", "quant", "fault-tolerance"]
 
     [[position.chapter.question]]
     num = "4.3.4"
@@ -828,7 +828,7 @@ count = 160
     num = "4.3.10"
     title = "VLA 模型集群部署的负载均衡策略"
     slug = "2026-12-08-vla-4-3-10"
-    tags = ["vla", "vla-efficient", "ro-control", "decision", "fault-recovery", "fault-tolerance"]
+    tags = ["vla", "vla-efficient", "ro-control", "decision", "fault-tolerance"]
 
     [[position.chapter.question]]
     num = "4.3.11"
@@ -858,7 +858,7 @@ count = 160
     num = "4.3.15"
     title = "VLA 模型部署中，推理结果异常的排查与解决方法"
     slug = "2026-12-08-vla-4-3-15"
-    tags = ["vla", "cv-feature", "fault-recovery", "cpt"]
+    tags = ["vla", "cv-feature", "fault-tolerance", "cpt"]
 
     [[position.chapter.question]]
     num = "4.3.16"
@@ -870,7 +870,7 @@ count = 160
     num = "4.3.17"
     title = "VLA 模型云边端协同部署的实现方法"
     slug = "2026-12-08-vla-4-3-17"
-    tags = ["vla", "vla-efficient", "quant", "distill", "decision", "fault-recovery"]
+    tags = ["vla", "vla-efficient", "quant", "distill", "decision", "fault-tolerance"]
 
     [[position.chapter.question]]
     num = "4.3.18"
@@ -930,7 +930,7 @@ count = 160
     num = "4.3.27"
     title = "VLA 模型部署中，日志管理与分析方法"
     slug = "2026-12-08-vla-4-3-27"
-    tags = ["vla", "decision", "manipulation", "fault-recovery", "agent-safety", "latency-tuning"]
+    tags = ["vla", "decision", "manipulation", "fault-tolerance", "agent-safety", "latency-tuning"]
 
     [[position.chapter.question]]
     num = "4.3.28"
@@ -1050,25 +1050,25 @@ count = 450
     num = "1.1.5"
     title = "本题考察候选人对PID参数整定的实际工程能力，要求不仅理解PID控制"
     slug = "2026-12-08-embodied-1-1-5"
-    tags = ["motion-control", "ro-control", "kinematics", "ro-kin", "mpc", "grasp-6dof"]
+    tags = ["motion-control", "ro-control", "kinematics", "mpc", "grasp-6dof"]
 
     [[position.chapter.question]]
     num = "1.2.1"
     title = "本题旨在考察候选人对PID控制核心组成部分的理解程度，重点测试其对*"
     slug = "2026-12-08-embodied-1-2-1"
-    tags = ["vla-rl", "motion-control", "robust-ctrl", "kinematics", "ro-kin", "path-planning"]
+    tags = ["vla-rl", "motion-control", "robust-ctrl", "kinematics", "path-planning"]
 
     [[position.chapter.question]]
     num = "1.2.2"
     title = "该题目考察候选人对六自由度工业机器人逆运动学（IK）求解的优化能力，"
     slug = "2026-12-08-embodied-1-2-2"
-    tags = ["vla-rl", "ro-control", "robust-ctrl", "kinematics", "ro-kin", "path-planning"]
+    tags = ["vla-rl", "ro-control", "robust-ctrl", "kinematics", "path-planning"]
 
     [[position.chapter.question]]
     num = "1.2.3"
     title = "本题考察候选人对逆运动学求解方法的深入理解，要求从解析法和数值法两类"
     slug = "2026-12-08-embodied-1-2-3"
-    tags = ["robust-ctrl", "kinematics", "ro-kin", "path-planning", "decision", "planning"]
+    tags = ["robust-ctrl", "kinematics", "path-planning", "decision", "planning"]
 
     [[position.chapter.question]]
     num = "1.2.4"
@@ -1080,7 +1080,7 @@ count = 450
     num = "1.2.5"
     title = "本题考察候选人对正运动学基础概念的理解和计算能力。题目设定了一个典型"
     slug = "2026-12-08-embodied-1-2-5"
-    tags = ["motion-control", "kinematics", "ro-kin", "path-planning", "dist-train", "marl"]
+    tags = ["motion-control", "kinematics", "path-planning", "dist-train", "marl"]
 
     [[position.chapter.question]]
     num = "1.3.1"
@@ -1460,7 +1460,7 @@ count = 450
     num = "11.3.2"
     title = "该题目考察候选人在具身智能领域对多模态记忆和迁移学习的综合应用能力。"
     slug = "2026-12-08-embodied-11-3-2"
-    tags = ["sensors", "distill", "memory", "lt-memory", "decision", "hier-policy"]
+    tags = ["sensors", "distill", "memory", "decision", "hier-policy"]
 
     [[position.chapter.question]]
     num = "11.3.3"
@@ -1478,7 +1478,7 @@ count = 450
     num = "11.3.5"
     title = "该题目考察候选人在多模态记忆与学习场景下，如何处理数据质量不一致的实"
     slug = "2026-12-08-embodied-11-3-5"
-    tags = ["robust-ctrl", "sensors", "mm-fusion", "memory", "lt-memory", "model-rl"]
+    tags = ["robust-ctrl", "sensors", "mm-fusion", "memory", "model-rl"]
 
     [[position.chapter.question]]
     num = "11.4.1"
@@ -1538,7 +1538,7 @@ count = 450
     num = "11.5.5"
     title = "该题目考察候选人对迁移学习在机器人任务适应中的实际应用能力。核心在于"
     slug = "2026-12-08-embodied-11-5-5"
-    tags = ["motion-control", "ro-dyn", "cv-feature", "meta-learn", "memory", "lt-memory"]
+    tags = ["motion-control", "ro-dyn", "cv-feature", "meta-learn", "memory"]
 
     [[position.chapter.question]]
     num = "11.6.1"
@@ -1550,7 +1550,7 @@ count = 450
     num = "11.6.2"
     title = "该题目考察候选人在具身智能领域对长期记忆机制的设计能力，聚焦于家庭服"
     slug = "2026-12-08-embodied-11-6-2"
-    tags = ["ro-control", "edge-infer", "prune", "memory", "lt-memory", "decision"]
+    tags = ["ro-control", "edge-infer", "prune", "memory", "decision"]
 
     [[position.chapter.question]]
     num = "11.6.3"
@@ -1698,7 +1698,7 @@ count = 450
     num = "12.5.1"
     title = "本题旨在考察候选人对情感生成算法两大主流技术路线的理解深度，重点对比"
     slug = "2026-12-08-embodied-12-5-1"
-    tags = ["robust-ctrl", "mm-fusion", "decision", "sentiment", "fault-recovery", "fault-tolerance"]
+    tags = ["robust-ctrl", "mm-fusion", "decision", "sentiment", "fault-tolerance"]
 
     [[position.chapter.question]]
     num = "12.5.2"
@@ -1822,7 +1822,7 @@ count = 450
     num = "13.3.1"
     title = "本题考察候选人对多机器人系统通信协议的深入理解，要求对比ROS（Ro"
     slug = "2026-12-08-embodied-13-3-1"
-    tags = ["robust-ctrl", "dist-train", "marl", "decision", "hier-policy", "fault-recovery"]
+    tags = ["robust-ctrl", "dist-train", "marl", "decision", "hier-policy", "fault-tolerance"]
 
     [[position.chapter.question]]
     num = "13.3.2"
@@ -1864,7 +1864,7 @@ count = 450
     num = "13.4.3"
     title = "本题考察候选人对群体路径规划核心算法之一势场法的掌握程度，重点评估其"
     slug = "2026-12-08-embodied-13-4-3"
-    tags = ["vla-rl", "rl-ppo", "dqn", "kinematics", "ro-kin", "path-planning"]
+    tags = ["vla-rl", "rl-ppo", "dqn", "kinematics", "path-planning"]
 
     [[position.chapter.question]]
     num = "13.4.4"
@@ -1970,7 +1970,7 @@ count = 450
     num = "14.1.5"
     title = "该题目考察候选人对具身智能算法中伦理与安全矛盾的解决能力，核心在于理"
     slug = "2026-12-08-embodied-14-1-5"
-    tags = ["quant", "decision", "manipulation", "fault-recovery", "fault-tolerance", "agent-safety"]
+    tags = ["quant", "decision", "manipulation", "fault-tolerance", "agent-safety"]
 
     [[position.chapter.question]]
     num = "14.2.1"
@@ -2244,7 +2244,7 @@ count = 450
     num = "15.4.5"
     title = "本题考察候选人在极端环境下对故障预测与健康管理（PHM）系统的算法设"
     slug = "2026-12-08-embodied-15-4-5"
-    tags = ["sensors", "mm-fusion", "cv-feature", "edge-infer", "quant", "fault-recovery"]
+    tags = ["sensors", "mm-fusion", "cv-feature", "edge-infer", "quant", "fault-tolerance"]
 
     [[position.chapter.question]]
     num = "15.5.1"
@@ -2534,7 +2534,7 @@ count = 450
     num = "3.3.2"
     title = "该题目旨在考察候选人对卡尔曼滤波这一经典传感器融合算法的核心原理及其"
     slug = "2026-12-08-embodied-3-3-2"
-    tags = ["robust-ctrl", "kinematics", "ro-kin", "ro-dyn", "slam", "pointcloud"]
+    tags = ["robust-ctrl", "kinematics", "ro-dyn", "slam", "pointcloud"]
 
     [[position.chapter.question]]
     num = "3.3.3"
@@ -2552,7 +2552,7 @@ count = 450
     num = "3.3.5"
     title = "本题考察候选人在非线性强、噪声分布复杂的实际场景中，对传统传感器融合"
     slug = "2026-12-08-embodied-3-3-5"
-    tags = ["robust-ctrl", "kinematics", "ro-kin", "pointcloud", "sensors", "mm-fusion"]
+    tags = ["robust-ctrl", "kinematics", "pointcloud", "sensors", "mm-fusion"]
 
     [[position.chapter.question]]
     num = "3.4.1"
@@ -2914,7 +2914,7 @@ count = 450
     num = "5.3.4"
     title = "该题目考察候选人在复杂多人交互场景下设计手势识别算法的能力，核心挑战"
     slug = "2026-12-08-embodied-5-3-4"
-    tags = ["vla-efficient", "robust-ctrl", "kinematics", "ro-kin", "ro-dyn", "pointcloud"]
+    tags = ["vla-efficient", "robust-ctrl", "kinematics", "ro-dyn", "pointcloud"]
 
     [[position.chapter.question]]
     num = "5.3.5"
@@ -3010,7 +3010,7 @@ count = 450
     num = "5.6.5"
     title = "本题旨在考察候选人对具身智能人机交互领域的前沿认知和问题解决能力。题"
     slug = "2026-12-08-embodied-5-6-5"
-    tags = ["motion-control", "ro-control", "kinematics", "ro-kin", "path-planning", "sensors"]
+    tags = ["motion-control", "ro-control", "kinematics", "path-planning", "sensors"]
 
   [[position.chapter]]
   name = "高级运动控制"
@@ -3020,31 +3020,31 @@ count = 450
     num = "6.1.1"
     title = "本题旨在考察候选人对脑机接口（BCI）技术在具身智能领域的综合性理解"
     slug = "2026-12-08-embodied-6-1-1"
-    tags = ["motion-control", "kinematics", "ro-kin", "ro-dyn", "il", "manipulation"]
+    tags = ["motion-control", "kinematics", "ro-dyn", "il", "manipulation"]
 
     [[position.chapter.question]]
     num = "6.1.2"
     title = "该题目旨在考察候选人对雅可比矩阵这一机器人运动学核心概念的掌握程度，"
     slug = "2026-12-08-embodied-6-1-2"
-    tags = ["motion-control", "robust-ctrl", "kinematics", "ro-kin", "ro-dyn", "ad-trajopt"]
+    tags = ["motion-control", "robust-ctrl", "kinematics", "ro-dyn", "ad-trajopt"]
 
     [[position.chapter.question]]
     num = "6.1.3"
     title = "该题目旨在考察候选人对机器人正运动学的基础概念及其在运动控制中实际应"
     slug = "2026-12-08-embodied-6-1-3"
-    tags = ["motion-control", "ro-control", "robust-ctrl", "kinematics", "ro-kin", "ro-dyn"]
+    tags = ["motion-control", "ro-control", "robust-ctrl", "kinematics", "ro-dyn"]
 
     [[position.chapter.question]]
     num = "6.1.4"
     title = "该题目旨在考察候选人对逆运动学这一机器人运动学核心概念的掌握程度，以"
     slug = "2026-12-08-embodied-6-1-4"
-    tags = ["vla-rl", "rl-ppo", "motion-control", "ro-control", "kinematics", "ro-kin"]
+    tags = ["vla-rl", "rl-ppo", "motion-control", "ro-control", "kinematics"]
 
     [[position.chapter.question]]
     num = "6.1.5"
     title = "该题目考察候选人在复杂地形运动控制场景下，如何将机器人运动学基础理论"
     slug = "2026-12-08-embodied-6-1-5"
-    tags = ["vla-rl", "motion-control", "ro-control", "kinematics", "ro-kin", "ro-dyn"]
+    tags = ["vla-rl", "motion-control", "ro-control", "kinematics", "ro-dyn"]
 
     [[position.chapter.question]]
     num = "6.2.1"
@@ -3614,7 +3614,7 @@ count = 450
     num = "9.2.3"
     title = "本题旨在考察候选人对物理引擎在机器人仿真中的核心作用的理解，以及对其"
     slug = "2026-12-08-embodied-9-2-3"
-    tags = ["ro-control", "kinematics", "ro-kin", "ro-dyn", "sensors", "digital-twin"]
+    tags = ["ro-control", "kinematics", "ro-dyn", "sensors", "digital-twin"]
 
     [[position.chapter.question]]
     num = "9.2.4"
@@ -3728,7 +3728,7 @@ count = 450
     num = "9.6.2"
     title = "该题目考察候选人在大规模机器人仿真系统设计中的分布式架构能力，核心聚"
     slug = "2026-12-08-embodied-9-6-2"
-    tags = ["slam", "dist-train", "marl", "digital-twin", "manipulation", "fault-recovery"]
+    tags = ["slam", "dist-train", "marl", "digital-twin", "manipulation", "fault-tolerance"]
 
     [[position.chapter.question]]
     num = "9.6.3"

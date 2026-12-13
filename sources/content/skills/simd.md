@@ -95,5 +95,5 @@ void add_avx(const float* a, const float* b, float* c, int n) {
 
 ## 关联技能点
 
-→ `jetson`、`cuda`、`quant`、`dl-opt`、`ad-control`
+→ `jetson`、`cuda`、`quant`、`dl-opt`、`ro-control`
 

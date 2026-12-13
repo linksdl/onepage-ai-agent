@@ -116,5 +116,5 @@ Tools 的 schema 是安全边界：模型只能按参数结构发起调用，服
 
 ## 关联技能点
 
-→ `agent-framework`、`agent-skills`、`policy-iface`、`idempotency`、`guardrails`、`injection-defense`
+→ `agent-framework`、`agent-skills`、`rt-loop`、`idempotency`、`guardrails`、`injection-defense`
 

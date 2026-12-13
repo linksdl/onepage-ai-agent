@@ -48,7 +48,7 @@ $M$ 是质量矩阵，$\mathbf{c}$ 是科氏/离心力，$\mathbf{g}$ 是重力�
 $$\min_{\mathbf{x}_t,\mathbf{u}_t}\sum_t L(\mathbf{x}_t,\mathbf{u}_t)\ \text{s.t.}\ \mathbf{x}_{t+1}=f(\mathbf{x}_t,\mathbf{u}_t),\ \text{约束}$$
 - **直接法**：把轨迹离散成决策变量，用非线性规划（SNOPT/IPOPT）求解；
 - **配点法（collocation）**：在采样点约束动力学；
-- **MPC**：滚动时域在线重规划（见 `ad-control`）。
+- **MPC**：滚动时域在线重规划（见 `ro-control`）。
 
 接触约束（脚与地面）是难点，需互补条件或简化假设。
 
@@ -89,5 +89,5 @@ print(tau)
 
 ## 关联技能点
 
-→ `ad-geo`、`robot-sdk`、`isaac`、`gazebo`、`ad-control`、`rl-robot`
+→ `ad-geo`、`robot-sdk`、`isaac`、`gazebo`、`ro-control`、`rl-robot`
 

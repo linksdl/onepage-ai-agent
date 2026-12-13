@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 20:30"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "遥操作与真机数据产线：ALOHA/UMI 采集方案、质量与多样性控制。"
 math = false
@@ -130,5 +130,5 @@ def validate_episode(ep):
 
 ## 关联技能点
 
-→ `lerobot`、`embodied-data`、`data-pipeline`、`data-quality`、`retarget`、`tactile`
+→ `lerobot`、`embodied-data`、`data-pipeline`、`embodied-data`、`retarget`、`tactile`
 

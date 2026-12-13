@@ -150,5 +150,5 @@ EM 保证似然单调不降，但只保证局部最优；初始化、平滑项�
 
 ## 关联技能点
 
-→ `algo-dp`、`decision`、`eval-ml`、`data-quality`、`data-pipeline`、`traj-pred`
+→ `algo-dp`、`decision`、`eval-ml`、`embodied-data`、`data-pipeline`、`traj-pred`
 

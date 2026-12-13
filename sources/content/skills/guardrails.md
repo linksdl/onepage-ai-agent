@@ -93,7 +93,7 @@ flowchart TD
 - **日志最小化**：记录决策依据、策略版本、工具参数摘要和结果状态，避免记录敏感原文。
 - **版本化**：护栏规则、模型和提示都需版本化，否则事故无法复现。
 - **回归评测**：每次改规则都跑红队集和正常集，避免安全率上升但误拒率也飙升。
-- **与 Agent 系统集成**：护栏应作为 middleware，而非散落在每个工具函数里（见 `agent-framework`、`tracing`）。
+- **与 Agent 系统集成**：护栏应作为 middleware，而非散落在每个工具函数里（见 `agent-framework`、`observability`）。
 
 ## 面试追问链
 
@@ -122,5 +122,5 @@ flowchart TD
 
 ## 关联技能点
 
-→ `agent-safety`、`hitl`、`harness`、`hallucination`、`tracing`、`eval-protocol`
+→ `agent-safety`、`hitl`、`harness`、`hallucination`、`observability`、`bench-embodied`
 

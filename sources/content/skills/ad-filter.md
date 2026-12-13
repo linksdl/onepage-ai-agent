@@ -92,5 +92,5 @@ $$\min_{\mathbf{x}}\sum_i \|\mathbf{r}_i(\mathbf{x})\|^2_{\Sigma_i}$$
 
 ## 关联技能点
 
-→ `slam`、`ad-control`、`coord`、`proprio-fusion`、`radar`、`ad-percep-lib`
+→ `slam`、`ro-control`、`coord`、`proprio-fusion`、`radar`、`ad-percep-lib`
 

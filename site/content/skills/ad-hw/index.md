@@ -6,7 +6,7 @@ level = "基础"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 20:30"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "自动驾驶硬件与计算平台：线控底盘、Orin/Thor/DriveOS、华为 MDC/地平线 J6 算力格局，含对比表与面试追问链。"
 math = false
@@ -39,7 +39,7 @@ flowchart TD
 - **线控转向（SBW）**、**线控制动（EMB/EHB）**、**线控驱动（油门）**；
 - 优点：响应快、控制精度高、便于软件定义与冗余设计；
 - 要求：失效安全（fail-safe）与失效可运行（fail-operational），需**双电源、双通信、双控制器**冗余；
-- 与控制算法接口：控制层输出目标转角/加速度，线控系统执行并回传状态（见 `ad-control`、`ad-filter`）。
+- 与控制算法接口：控制层输出目标转角/加速度，线控系统执行并回传状态（见 `ro-control`、`ad-filter`）。
 
 ## 主流计算平台对比
 
@@ -79,5 +79,5 @@ flowchart TD
 
 ## 关联技能点
 
-→ `jetson`、`edge-infer`、`latency-tuning`、`can-tools`、`ad-control`、`ad-guardrail`
+→ `jetson`、`edge-infer`、`latency-tuning`、`can-tools`、`ro-control`、`safety-layer`
 

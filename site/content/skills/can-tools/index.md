@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "CAN 车载总线：CAN 协议基础、CANoe/CANalyzer 调试、DBC 数据库、报文录制回放与车载以太网，含对比表与面试追问链。"
 math = false
@@ -103,5 +103,5 @@ for msg in bus:
 
 ## 关联技能点
 
-→ `robot-sdk`、`sensors`、`v2x`、`ad-control`、`ad-safety`
+→ `robot-sdk`、`sensors`、`v2x`、`ro-control`、`ad-safety`
 

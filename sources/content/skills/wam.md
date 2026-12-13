@@ -103,5 +103,5 @@ def wam_forward(obs, instruction, noisy_video, noisy_action, t):
 
 ## 关联技能点
 
-→ `world-model`、`embodied-world-model`、`vla`、`e2e-vla`、`unified-ugp`、`video-tokenizer`
+→ `world-model`、`embodied-world-model`、`vla`、`e2e-vla`、`wfm`、`video-tokenizer`
 

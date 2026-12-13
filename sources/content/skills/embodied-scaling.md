@@ -35,7 +35,7 @@ flowchart TD
 
 - **数据瓶颈**：机器人交互数据无法像文本那样海量爬取，采集昂贵（真机）或需模拟（gap）（见 `embodied-data`）；
 - **异构性**：不同本体/任务/场景差异大，数据"多样性"比"数量"更关键（见 `cross-embod`）；
-- **评估复杂**：真实任务成功率、安全、跨本体泛化，而非单一 loss（见 `bench-embodied`、`eval-protocol`）；
+- **评估复杂**：真实任务成功率、安全、跨本体泛化，而非单一 loss（见 `bench-embodied`、`bench-embodied`）；
 - **物理约束**：实时性、安全、试错成本（见 `deploy-codesign`、`ad-safety`）。
 
 ## 三轴缩放
@@ -52,8 +52,8 @@ flowchart TD
 
 - **仿真规模化**：可控、可并行生成海量交互（见 `simd`、`domain-rand`）；
 - **世界模型生成**：用生成模型造逼真训练数据（见 `cosmos`、`3d-gen`）；
-- **互联网视频**：海量人类操作先验（见 `ego-data`、`lam`）；
-- **数据质量与配比**：多样性/质量比单纯数量更重要（见 `data-system`、`data-quality`）；
+- **互联网视频**：海量人类操作先验（见 `embodied-data`、`lam`）；
+- **数据质量与配比**：多样性/质量比单纯数量更重要（见 `data-system`、`embodied-data`）；
 - **数据闭环**：部署回流持续扩充（见 `data-loop`）。
 
 ## 实践与开放问题
@@ -61,7 +61,7 @@ flowchart TD
 - **最优配比**：数据/参数/算力的最优分配尚无语言模型那样清晰的 Chinchilla 式规律；
 - **评估标准**：缺统一的具身 scaling 评测（成功率/泛化/效率的标准化，见 `bench-embodied`）；
 - **涌现阈值**：是否存在"数据量到一定程度突然泛化"的阈值仍开放；
-- **成本收益**：scaling 的边际收益与工程可行性（见 `algo-arch`、`embodied-roadmap`）。
+- **成本收益**：scaling 的边际收益与工程可行性（见 `algo-arch`、`algo-arch`）。
 
 ## 面试追问链
 
@@ -70,9 +70,9 @@ flowchart TD
 2. **Q**：为什么跨本体泛化是具身 scaling 的核心检验？
    **A**：扩大规模的目标是得到"通用"操作能力——在未见过的本体/任务/场景上也能成功。若只能在训练本体上 work，说明没学到可迁移的通用能力，规模化的价值有限（见 `cross-embod`）。
 3. **Q**：具身数据瓶颈怎么破解？
-   **A**：仿真规模化 + 域随机化、世界模型生成逼真数据、互联网/第一人称视频提供先验、数据闭环回流，并注重数据多样性与质量而非纯数量（见 `cosmos`、`ego-data`、`data-loop`）。
+   **A**：仿真规模化 + 域随机化、世界模型生成逼真数据、互联网/第一人称视频提供先验、数据闭环回流，并注重数据多样性与质量而非纯数量（见 `cosmos`、`embodied-data`、`data-loop`）。
 4. **Q**：具身 scaling 面临什么开放问题？
-   **A**：最优数据/参数/算力配比无清晰规律、缺统一评测标准、是否存在涌现阈值未知、成本收益与工程可行性待验证（见 `bench-embodied`、`embodied-roadmap`）。
+   **A**：最优数据/参数/算力配比无清晰规律、缺统一评测标准、是否存在涌现阈值未知、成本收益与工程可行性待验证（见 `bench-embodied`、`algo-arch`）。
 
 ## 推荐学习资源
 
@@ -83,5 +83,5 @@ flowchart TD
 
 ## 关联技能点
 
-→ `scaling-law`、`embodied-data`、`cross-embod`、`cosmos`、`bench-embodied`、`embodied-roadmap`
+→ `scaling-law`、`embodied-data`、`cross-embod`、`cosmos`、`bench-embodied`、`algo-arch`
 

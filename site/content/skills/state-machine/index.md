@@ -6,7 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 20:30"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "Agent 任务状态机：显式状态、转换守卫、断点恢复、循环控制与幂等执行。"
 math = false
@@ -134,5 +134,5 @@ def advance(state, event, ctx):
 
 ## 关联技能点
 
-→ `agent-framework`、`agentops`、`subagent-dispatch`、`agent-handoff`、`pipeline-orch`、`orchestrator`
+→ `agent-framework`、`agentops`、`multi-agent`、`agent-handoff`、`multi-agent`、`multi-agent`
 

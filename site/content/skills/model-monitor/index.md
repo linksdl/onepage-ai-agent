@@ -6,7 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "模型监控：数据漂移与概念漂移检测、性能衰减追踪、告警设计与根因定位、MLOps 监控体系，含漂移指标、对比表、代码与面试追问链。"
 math = true
@@ -86,5 +86,5 @@ if psi(baseline, current) > 0.25:
 
 ## 关联技能点
 
-→ `distribution-shift`、`mlops`、`data-quality`、`observability`、`eval-ml`、`model-routing`
+→ `distribution-shift`、`mlops`、`embodied-data`、`observability`、`eval-ml`、`cascade`
 

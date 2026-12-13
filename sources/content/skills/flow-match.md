@@ -46,7 +46,7 @@ flowchart TD
 
 - **π0 / GR00T 路线**：用流匹配生成连续动作——给定观测（图像+语言），学从噪声到动作序列的向量场，采样得到多模态动作（见 `dp`、`vlm`、`cross-embod`）；
 - **优势**：比扩散策略采样快（少步）、表达多模态、训练稳定，适合高频机器人控制（见 `deploy-codesign` 的实时性）；
-- **动作表示**：可直接生成连续动作块，也配合 token 压缩（见 `fast-token`）；
+- **动作表示**：可直接生成连续动作块，也配合 token 压缩（见 `unified-action`）；
 - **RL 微调**：连续流似然可算，为 RL 微调提供可能（见 `diffusion-rl` 的 FPO/FQL 免似然路线）。
 
 ## 工程要点
@@ -54,7 +54,7 @@ flowchart TD
 - **路径设计**：直线（OT）路径高效，也可设计更贴合数据的路径；
 - **求解器**：ODE 积分用欧拉/RK，步数权衡速度与精度（见 `dl-num` 的数值方法）；
 - **条件注入**：观测经编码后条件化向量场（见 `dp` 的条件扩散）；
-- **评测**：生成质量 + 采样速度 + 下游任务成功率（见 `bench-embodied`、`eval-protocol`）。
+- **评测**：生成质量 + 采样速度 + 下游任务成功率（见 `bench-embodied`、`bench-embodied`）。
 
 <!-- course-full-migration:foundation-of-embodied-ai -->
 ## Flow Matching：从数学原理到完整推导

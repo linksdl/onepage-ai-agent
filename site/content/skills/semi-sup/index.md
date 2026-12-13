@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 20:30"
+updated_at = "2026-12-13 22:31"
 version = 3
 description = "半监督学习：伪标签、FixMatch 强弱增强一致性、Mean Teacher 与确认偏差控制。"
 math = true
@@ -548,5 +548,5 @@ $$
 
 ## 关联技能点
 
-→ `data-quality`、`data-aug`、`metrics`、`eval-ml`、`tuning`、`pt-data`
+→ `embodied-data`、`data-aug`、`metrics`、`eval-ml`、`tuning`、`pt-data`
 

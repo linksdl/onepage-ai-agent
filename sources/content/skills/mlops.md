@@ -22,7 +22,7 @@ flowchart TD
     C --> D[模型注册中心<br/>版本/staging/prod]
     D --> E[CI/CD 流水线<br/>测试/构建/验证]
     E --> F[部署<br/>Docker/K8s/端点]
-    F --> G[监控<br/>漂移/性能/见 tracing]
+    F --> G[监控<br/>漂移/性能/见 observability]
     G -->|触发| A
 ```
 
@@ -46,7 +46,7 @@ flowchart TD
 
 ## 监控与再训练
 
-上线后监控：**数据/概念漂移**（见 `distribution-shift`）、模型性能衰减、延迟/错误率/成本（见 `tracing`/`anomaly-det`）。设阈值告警，触发再训练流水线。形成"数据→训练→部署→监控→再训练"闭环。
+上线后监控：**数据/概念漂移**（见 `distribution-shift`）、模型性能衰减、延迟/错误率/成本（见 `observability`/`anomaly-det`）。设阈值告警，触发再训练流水线。形成"数据→训练→部署→监控→再训练"闭环。
 
 | 工具 | 职责 |
 | --- | --- |
@@ -83,7 +83,7 @@ with mlflow.start_run(run_name="gbdt-v2"):
 - **Q：模型注册中心的作用？** → 管理版本与阶段流转、记录来源与 schema、支持灰度与回滚。
 - **Q：CI/CD 在 ML 里特殊在哪？** → 除代码还要验证数据/模型，训练耗时，需冒烟测试与产物管理。
 - **Q：上线后为什么要监控漂移？** → 数据分布变化会让模型性能衰减，需检测并触发再训练（见 `distribution-shift`）。
-- **Q：MLOps 和 MLOps for LLM（LLMOps）区别？** → 传统关注结构化模型与特征；LLMOps 更关注 prompt 版本、token 成本、轨迹追踪（见 `tracing`/`hf-stack`）。
+- **Q：MLOps 和 MLOps for LLM（LLMOps）区别？** → 传统关注结构化模型与特征；LLMOps 更关注 prompt 版本、token 成本、轨迹追踪（见 `observability`/`hf-stack`）。
 
 ## 推荐学习资源
 
@@ -94,5 +94,5 @@ with mlflow.start_run(run_name="gbdt-v2"):
 
 ## 关联技能点
 
-→ `dist-train`、`tracing`、`llm-system`、`distribution-shift`、`hf-stack`
+→ `dist-train`、`observability`、`llm-system`、`distribution-shift`、`hf-stack`
 

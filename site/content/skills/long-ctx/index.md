@@ -6,7 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "长上下文：RoPE 外推、位置插值与 NTK/YaRN、Ring Attention、LongLoRA、StreamingLLM 与上下文压缩。"
 math = false
@@ -78,7 +78,7 @@ RoPE 通过旋转编码相对位置，但训练长度之外的位置会出现分
 | 递归摘要 | 分层压缩历史 | 会话状态沉淀 |
 | 检索增强 | 只取相关片段 | 知识密集任务 |
 
-压缩会丢信息，必须设计“何时保留原文、何时只保留摘要、何时丢弃”的策略（见 `memory`、`lt-memory`）。
+压缩会丢信息，必须设计“何时保留原文、何时只保留摘要、何时丢弃”的策略（见 `memory`、`memory`）。
 
 ## 评测
 
@@ -127,5 +127,5 @@ RoPE 通过旋转编码相对位置，但训练长度之外的位置会出现分
 
 ## 关联技能点
 
-→ `infer-kv`、`llm`、`memory`、`lt-memory`、`dist-train`、`llm-eval`
+→ `infer-kv`、`llm`、`memory`、`memory`、`dist-train`、`llm-eval`
 

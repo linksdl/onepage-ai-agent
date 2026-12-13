@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "RL 训练框架库：Stable-Baselines3/CleanRL、rl_games/RSL-RL（GPU 并行）、Ray RLlib（分布式），含对比表、代码与面试追问链。"
 math = false
@@ -86,7 +86,7 @@ model.save("ppo_model")
 - **Q：on-policy 和 off-policy 算法框架支持差异？** → PPO（on-policy）需每次用新采样；SAC/DQN（off-policy）用经验回放，框架实现机制不同。
 - **Q：为什么要向量化环境（VecEnv）？** → 并行多个环境同时采样，提高吞吐、稳定 batch 统计。
 - **Q：RL 训练为什么难复现？** → 随机种子、环境不确定性、超参敏感，需固定种子、多次运行取均值方差。
-- **Q：仿真 RL 如何迁移真机？** → 域随机化 + 真机微调 + 安全接口（见 `isaac`/`policy-iface`）。
+- **Q：仿真 RL 如何迁移真机？** → 域随机化 + 真机微调 + 安全接口（见 `isaac`/`rt-loop`）。
 
 ## 推荐学习资源
 

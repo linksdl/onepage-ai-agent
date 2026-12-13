@@ -71,5 +71,5 @@ else:
 
 ## 关联技能点
 
-→ `path-planning`、`geo-compute`、`ro-kin`、`motion-control`、`manipulation`、`ros2`
+→ `path-planning`、`geo-compute`、`kinematics`、`motion-control`、`manipulation`、`ros2`
 

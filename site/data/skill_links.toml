@@ -166,7 +166,7 @@ questions = [
 
 [[link]]
 id = "kinematics"
-neighbors = ["ad-geo", "ro-kin", "ro-diffgeo", "ro-dyn", "ro-control", "geo-compute", "robot-numopt", "ro-probopt"]
+neighbors = ["ad-geo", "ro-dyn", "ro-control", "geo-compute", "robot-numopt", "dyn-lib"]
 positions = [
   { name = "具身智能算法工程师", domain = "具身智能", salary = "80-128", note = "Embodied VLM/VLA/VLN/世界模型 · 训练微调部署" },
   { name = "机器人运动控制算法工程师", domain = "具身智能", salary = "60-96", note = "RL 策略 × MPC · 动力学仿真/Sim2Real 校准（50-80K/月，薪数未标按 12 薪折算）" },
@@ -654,20 +654,20 @@ questions = [
 
 [[link]]
 id = "func-call"
-neighbors = ["mcp", "openapi", "agent-skills", "tool-routing", "parallel-call", "idempotency", "a2a", "sandbox"]
+neighbors = ["mcp", "openapi", "agent-skills", "tool-routing", "idempotency", "a2a", "sandbox", "skill-eco"]
 positions = [
   { name = "NLP 算法工程师", domain = "人工智能", salary = "35-56", note = "自然语言理解/语义检索 · 大模型微调与 Function Calling · 端侧部署（猎聘 JD 25-40K·14" },
   { name = "大模型后训练工程师", domain = "大小模型", salary = "56-88", note = "SFT/RLHF/DPO/GRPO · 推理与偏好迁移到中小模型（猎聘 JD 35-55K·16薪）" },
   { name = "大模型应用工程师", domain = "大小模型", salary = "30-45", note = "RAG/Agent 应用与工具调用 · Prompt/记忆/评测 · Token 成本治理（猎聘 JD 20-30K·1" },
   { name = "Agent 应用开发工程师", domain = "AI Agent", salary = "30-105", note = "基于大模型的 Agent/Skill 架构与开发 · 任务规划/Function Calling/记忆机制 · Prom" },
-  { name = "工具协议工程师", domain = "AI Agent", salary = "40-75", note = "MCP/A2A/Function Calling 接口集成 · MCP Server 开发 · OpenAPI/JSON" },
+  { name = "Agent 平台工程师", domain = "AI Agent", salary = "50-90", note = "多智能体平台与基建 · 主从编排/共享黑板/子Agent派发 · 工具路由与并行调用 · Agent Harness 与" },
 ]
 questions = [
 ]
 
 [[link]]
 id = "mcp"
-neighbors = ["func-call", "openapi", "agent-skills", "tool-routing", "parallel-call", "idempotency", "a2a", "sandbox"]
+neighbors = ["func-call", "openapi", "agent-skills", "tool-routing", "idempotency", "a2a", "sandbox", "skill-eco"]
 positions = [
   { name = "AI 工程化工程师", domain = "人工智能", salary = "14-35", note = "推理框架选型与调优 · MCP 网关/沙箱 · CI/CD 与可观测（猎聘 JD 10-25K·14薪）" },
   { name = "大模型应用工程师", domain = "大小模型", salary = "30-45", note = "RAG/Agent 应用与工具调用 · Prompt/记忆/评测 · Token 成本治理（猎聘 JD 20-30K·1" },
@@ -681,7 +681,7 @@ questions = [
 
 [[link]]
 id = "ad-proc"
-neighbors = ["ad-geo", "ad-control", "ad-filter", "ad-projgeo", "mpc", "ad-trajopt", "ilqr", "robust-ctrl"]
+neighbors = ["ad-geo", "ad-filter", "ad-projgeo", "ro-control", "mpc", "ad-trajopt", "ilqr", "robust-ctrl"]
 positions = [
 ]
 questions = [
@@ -689,18 +689,8 @@ questions = [
 
 [[link]]
 id = "ad-geo"
-neighbors = ["ad-proc", "ad-control", "ad-filter", "ad-projgeo", "mpc", "ad-trajopt", "ilqr", "robust-ctrl"]
+neighbors = ["ad-proc", "ad-filter", "ad-projgeo", "ro-control", "mpc", "ad-trajopt", "ilqr", "robust-ctrl"]
 positions = [
-]
-questions = [
-]
-
-[[link]]
-id = "ad-control"
-neighbors = ["ad-proc", "ad-geo", "ad-filter", "ad-projgeo", "mpc", "ad-trajopt", "ilqr", "robust-ctrl"]
-positions = [
-  { name = "规划控制算法工程师", domain = "自动驾驶", salary = "60-100", note = "横纵向规划与控制 · 凸优化轨迹规划 · MPC/控制理论 · 端到端规控与安全兜底（JD 50-80K·15薪档）" },
-  { name = "一段式端到端算法工程师", domain = "自动驾驶", salary = "60-105", note = "One Model 统一多任务端到端 · 数据驱动迭代 · 车端嵌入式部署（40-70K/月 ×15薪）" },
 ]
 questions = [
 ]
@@ -768,7 +758,7 @@ questions = [
 
 [[link]]
 id = "path-planning"
-neighbors = ["ad-control", "mpc", "ad-trajopt", "ilqr", "robust-ctrl", "pred-plan-joint", "ro-control", "manipulation"]
+neighbors = ["ro-control", "mpc", "ad-trajopt", "ilqr", "robust-ctrl", "pred-plan-joint", "manipulation", "mobile-robots"]
 positions = [
   { name = "规划控制算法工程师", domain = "自动驾驶", salary = "60-100", note = "横纵向规划与控制 · 凸优化轨迹规划 · MPC/控制理论 · 端到端规控与安全兜底（JD 50-80K·15薪档）" },
   { name = "一段式端到端算法工程师", domain = "自动驾驶", salary = "60-105", note = "One Model 统一多任务端到端 · 数据驱动迭代 · 车端嵌入式部署（40-70K/月 ×15薪）" },
@@ -785,24 +775,8 @@ questions = [
 ]
 
 [[link]]
-id = "ro-kin"
-neighbors = ["kinematics", "ad-geo", "ro-diffgeo", "ro-dyn", "ro-control", "geo-compute", "robot-numopt", "ro-probopt"]
-positions = [
-  { name = "具身智能算法工程师", domain = "具身智能", salary = "80-128", note = "Embodied VLM/VLA/VLN/世界模型 · 训练微调部署" },
-  { name = "运动控制算法工程师（灵巧手）", domain = "具身智能", salary = "75-75", note = "灵巧手正逆运动学 · 力位混合控制 · 传感状态估计" },
-  { name = "运动控制算法工程师（规控）", domain = "具身智能", salary = "28-56", note = "机械臂/四足整机规控 · 轨迹规划与伺服控制全链路" },
-]
-questions = [
-  { title = "本题考察候选人对PID参数整定的实际工程能力，要求不仅理解PID控制", slug = "2026-12-08-embodied-1-1-5", position = "具身智能算法工程师" },
-  { title = "本题旨在考察候选人对PID控制核心组成部分的理解程度，重点测试其对*", slug = "2026-12-08-embodied-1-2-1", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人对六自由度工业机器人逆运动学（IK）求解的优化能力，", slug = "2026-12-08-embodied-1-2-2", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对逆运动学求解方法的深入理解，要求从解析法和数值法两类", slug = "2026-12-08-embodied-1-2-3", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对正运动学基础概念的理解和计算能力。题目设定了一个典型", slug = "2026-12-08-embodied-1-2-5", position = "具身智能算法工程师" },
-]
-
-[[link]]
 id = "robot-overview"
-neighbors = ["ros2", "ipc", "ethercat", "fault-recovery", "robot-sdk", "jetson", "fault-tolerance", "vla-efficient"]
+neighbors = ["ros2", "ipc", "ethercat", "robot-sdk", "jetson", "fault-tolerance", "vla-efficient", "rt-loop"]
 positions = [
 ]
 questions = [
@@ -810,7 +784,7 @@ questions = [
 
 [[link]]
 id = "ros2"
-neighbors = ["robot-overview", "ipc", "ethercat", "fault-recovery", "robot-sdk", "jetson", "fault-tolerance", "vla-efficient"]
+neighbors = ["robot-overview", "ipc", "ethercat", "robot-sdk", "jetson", "fault-tolerance", "vla-efficient", "rt-loop"]
 positions = [
   { name = "机器人运动控制算法工程师", domain = "具身智能", salary = "60-96", note = "RL 策略 × MPC · 动力学仿真/Sim2Real 校准（50-80K/月，薪数未标按 12 薪折算）" },
   { name = "运动控制算法工程师（规控）", domain = "具身智能", salary = "28-56", note = "机械臂/四足整机规控 · 轨迹规划与伺服控制全链路" },
@@ -822,7 +796,7 @@ questions = [
 
 [[link]]
 id = "ipc"
-neighbors = ["robot-overview", "ros2", "ethercat", "fault-recovery", "robot-sdk", "jetson", "fault-tolerance", "vla-efficient"]
+neighbors = ["robot-overview", "ros2", "ethercat", "robot-sdk", "jetson", "fault-tolerance", "vla-efficient", "rt-loop"]
 positions = [
   { name = "机器人系统工程师", domain = "具身智能", salary = "45-80", note = "ROS2 实时部署与系统集成 · 策略-控制接口 · 实时控制回路 ·  EtherCAT 总线与端侧推理（具身系统 J" },
 ]
@@ -902,9 +876,8 @@ questions = [
 
 [[link]]
 id = "openapi"
-neighbors = ["func-call", "mcp", "agent-skills", "tool-routing", "parallel-call", "idempotency", "a2a", "sandbox"]
+neighbors = ["func-call", "mcp", "agent-skills", "tool-routing", "idempotency", "a2a", "sandbox", "skill-eco"]
 positions = [
-  { name = "工具协议工程师", domain = "AI Agent", salary = "40-75", note = "MCP/A2A/Function Calling 接口集成 · MCP Server 开发 · OpenAPI/JSON" },
   { name = "工具协议工程师", domain = "AI Agent", salary = "40-75", note = "MCP/A2A/Function Calling 接口集成 · MCP Server 开发 · OpenAPI/JSON" },
 ]
 questions = [
@@ -1462,7 +1435,7 @@ questions = [
 
 [[link]]
 id = "agent-framework"
-neighbors = ["multi-agent", "deep-research", "orchestrator", "pipeline-orch", "blackboard", "subagent-dispatch", "agent-handoff", "state-machine"]
+neighbors = ["multi-agent", "deep-research", "blackboard", "agent-handoff", "state-machine", "sft", "rlhf", "dpo"]
 positions = [
   { name = "大模型应用工程师", domain = "大小模型", salary = "30-45", note = "RAG/Agent 应用与工具调用 · Prompt/记忆/评测 · Token 成本治理（猎聘 JD 20-30K·1" },
   { name = "Agent 应用开发工程师", domain = "AI Agent", salary = "30-105", note = "基于大模型的 Agent/Skill 架构与开发 · 任务规划/Function Calling/记忆机制 · Prom" },
@@ -1479,7 +1452,7 @@ questions = [
 
 [[link]]
 id = "memory"
-neighbors = ["vecdb", "rag", "ctx-window", "lt-memory", "infer-kv", "ctx-compress", "kg"]
+neighbors = ["vecdb", "rag", "infer-kv", "ctx-compress", "kg"]
 positions = [
   { name = "大模型后训练工程师", domain = "大小模型", salary = "56-88", note = "SFT/RLHF/DPO/GRPO · 推理与偏好迁移到中小模型（猎聘 JD 35-55K·16薪）" },
   { name = "具身智能算法工程师", domain = "具身智能", salary = "80-128", note = "Embodied VLM/VLA/VLN/世界模型 · 训练微调部署" },
@@ -1497,8 +1470,9 @@ questions = [
 
 [[link]]
 id = "multi-agent"
-neighbors = ["agent-framework", "deep-research", "orchestrator", "pipeline-orch", "blackboard", "subagent-dispatch", "agent-handoff", "state-machine"]
+neighbors = ["agent-framework", "deep-research", "blackboard", "agent-handoff", "state-machine"]
 positions = [
+  { name = "AI 工程化工程师", domain = "人工智能", salary = "14-35", note = "推理框架选型与调优 · MCP 网关/沙箱 · CI/CD 与可观测（猎聘 JD 10-25K·14薪）" },
   { name = "大模型应用工程师", domain = "大小模型", salary = "30-45", note = "RAG/Agent 应用与工具调用 · Prompt/记忆/评测 · Token 成本治理（猎聘 JD 20-30K·1" },
   { name = "Agent 应用开发工程师", domain = "AI Agent", salary = "30-105", note = "基于大模型的 Agent/Skill 架构与开发 · 任务规划/Function Calling/记忆机制 · Prom" },
   { name = "Agent 平台工程师", domain = "AI Agent", salary = "50-90", note = "多智能体平台与基建 · 主从编排/共享黑板/子Agent派发 · 工具路由与并行调用 · Agent Harness 与" },
@@ -1509,7 +1483,7 @@ questions = [
 
 [[link]]
 id = "ad-filter"
-neighbors = ["ad-proc", "ad-geo", "ad-control", "ad-projgeo", "mpc", "ad-trajopt", "ilqr", "robust-ctrl"]
+neighbors = ["ad-proc", "ad-geo", "ad-projgeo", "ro-control", "mpc", "ad-trajopt", "ilqr", "robust-ctrl"]
 positions = [
   { name = "运动控制算法工程师（灵巧手）", domain = "具身智能", salary = "75-75", note = "灵巧手正逆运动学 · 力位混合控制 · 传感状态估计" },
   { name = "运动控制算法工程师（规控）", domain = "具身智能", salary = "28-56", note = "机械臂/四足整机规控 · 轨迹规划与伺服控制全链路" },
@@ -1519,7 +1493,7 @@ questions = [
 
 [[link]]
 id = "ad-projgeo"
-neighbors = ["ad-proc", "ad-geo", "ad-control", "ad-filter", "mpc", "ad-trajopt", "ilqr", "robust-ctrl"]
+neighbors = ["ad-proc", "ad-geo", "ad-filter", "ro-control", "mpc", "ad-trajopt", "ilqr", "robust-ctrl"]
 positions = [
 ]
 questions = [
@@ -1574,7 +1548,7 @@ questions = [
 
 [[link]]
 id = "traj-pred"
-neighbors = ["decision", "risk-pred", "occ-flow", "behavior-pred", "pred-plan-joint"]
+neighbors = ["occupancy", "decision", "risk-pred", "behavior-pred", "pred-plan-joint"]
 positions = [
   { name = "预测决策算法工程师", domain = "自动驾驶", salary = "60-105", note = "轨迹/行为预测与决策规划 · 占用流预测 · 预测-规划联合建模 · 长尾场景与安全护栏（JD 60-90K·14薪档）" },
   { name = "端到端自动驾驶算法工程师", domain = "自动驾驶", salary = "56-98", note = "One-Model 端到端 · 世界模型/驾驶基础模型 · 多模态感知-预测-规划一体化 · 车端准实时部署（理想/行业" },
@@ -1583,16 +1557,8 @@ questions = [
 ]
 
 [[link]]
-id = "ro-diffgeo"
-neighbors = ["kinematics", "ad-geo", "ro-kin", "ro-dyn", "ro-control", "geo-compute", "robot-numopt", "ro-probopt"]
-positions = [
-]
-questions = [
-]
-
-[[link]]
 id = "ro-dyn"
-neighbors = ["kinematics", "ad-geo", "ro-kin", "ro-diffgeo", "ro-control", "geo-compute", "robot-numopt", "ro-probopt"]
+neighbors = ["kinematics", "ad-geo", "ro-control", "geo-compute", "robot-numopt", "dyn-lib"]
 positions = [
   { name = "具身智能算法工程师", domain = "具身智能", salary = "80-128", note = "Embodied VLM/VLA/VLN/世界模型 · 训练微调部署" },
   { name = "机器人运动控制算法工程师", domain = "具身智能", salary = "60-96", note = "RL 策略 × MPC · 动力学仿真/Sim2Real 校准（50-80K/月，薪数未标按 12 薪折算）" },
@@ -1610,13 +1576,13 @@ questions = [
 
 [[link]]
 id = "ro-control"
-neighbors = ["kinematics", "ad-geo", "ro-kin", "ro-diffgeo", "ro-dyn", "geo-compute", "robot-numopt", "ro-probopt"]
+neighbors = ["kinematics", "ad-geo", "ro-dyn", "geo-compute", "robot-numopt", "dyn-lib", "path-planning", "manipulation"]
 positions = [
+  { name = "规划控制算法工程师", domain = "自动驾驶", salary = "60-100", note = "横纵向规划与控制 · 凸优化轨迹规划 · MPC/控制理论 · 端到端规控与安全兜底（JD 50-80K·15薪档）" },
+  { name = "一段式端到端算法工程师", domain = "自动驾驶", salary = "60-105", note = "One Model 统一多任务端到端 · 数据驱动迭代 · 车端嵌入式部署（40-70K/月 ×15薪）" },
   { name = "具身智能算法工程师", domain = "具身智能", salary = "80-128", note = "Embodied VLM/VLA/VLN/世界模型 · 训练微调部署" },
   { name = "具身智能大模型算法专家", domain = "具身智能", salary = "75-120", note = "VLA/世界模型体系设计 · Sim2Real/具身 RL · 从 0 到 1 搭建" },
   { name = "具身算法工程师（VLA）", domain = "具身智能", salary = "52-91", note = "端到端 VLA 训练/推理框架 · 机械臂压缩部署" },
-  { name = "VLA 算法工程师", domain = "具身智能", salary = "60-97.5", note = "视触觉融合 VLA 基座 · 柔性操作/长时序任务 · Sim2Real 真机落地（40-65K/月 ×15薪）" },
-  { name = "机器人运动控制算法工程师", domain = "具身智能", salary = "60-96", note = "RL 策略 × MPC · 动力学仿真/Sim2Real 校准（50-80K/月，薪数未标按 12 薪折算）" },
 ]
 questions = [
   { title = "对于需要快速响应且对超调敏感的机器人运动控制场景，你会如何设计一个改", slug = "2026-12-08-embodied-1-1-1", position = "具身智能算法工程师" },
@@ -1712,7 +1678,7 @@ questions = [
 
 [[link]]
 id = "teleop"
-neighbors = ["domain-rand", "sysid", "digital-twin", "synthetic-data", "demo-aug", "sim2real", "ego-data", "cross-embod"]
+neighbors = ["domain-rand", "sysid", "digital-twin", "synthetic-data", "demo-aug", "sim2real", "cross-embod", "human-video-pretrain"]
 positions = [
   { name = "VLA 算法工程师", domain = "具身智能", salary = "60-97.5", note = "视触觉融合 VLA 基座 · 柔性操作/长时序任务 · Sim2Real 真机落地（40-65K/月 ×15薪）" },
   { name = "机器人操作算法工程师", domain = "具身智能", salary = "75-120", note = "机械臂+灵巧手灵巧操作 · 模仿/强化学习 skill 训练 · 仿真强化学习与蒸馏压缩 · sim2real 真机部署" },
@@ -1758,7 +1724,7 @@ questions = [
 
 [[link]]
 id = "geo-compute"
-neighbors = ["kinematics", "ad-geo", "ro-kin", "ro-diffgeo", "ro-dyn", "ro-control", "robot-numopt", "ro-probopt"]
+neighbors = ["kinematics", "ad-geo", "ro-dyn", "ro-control", "robot-numopt", "dyn-lib"]
 positions = [
 ]
 questions = [
@@ -1822,7 +1788,7 @@ questions = [
 
 [[link]]
 id = "mpc"
-neighbors = ["ad-proc", "ad-geo", "ad-control", "ad-filter", "ad-projgeo", "ad-trajopt", "ilqr", "robust-ctrl"]
+neighbors = ["ad-proc", "ad-geo", "ad-filter", "ad-projgeo", "ro-control", "ad-trajopt", "ilqr", "robust-ctrl"]
 positions = [
   { name = "规划控制算法工程师", domain = "自动驾驶", salary = "60-100", note = "横纵向规划与控制 · 凸优化轨迹规划 · MPC/控制理论 · 端到端规控与安全兜底（JD 50-80K·15薪档）" },
   { name = "具身智能算法工程师", domain = "具身智能", salary = "80-128", note = "Embodied VLM/VLA/VLN/世界模型 · 训练微调部署" },
@@ -1980,7 +1946,7 @@ questions = [
 
 [[link]]
 id = "domain-rand"
-neighbors = ["teleop", "sysid", "digital-twin", "synthetic-data", "demo-aug", "sim2real", "ego-data", "cross-embod"]
+neighbors = ["teleop", "sysid", "digital-twin", "synthetic-data", "demo-aug", "sim2real", "cross-embod", "human-video-pretrain"]
 positions = [
   { name = "机器人操作算法工程师", domain = "具身智能", salary = "75-120", note = "机械臂+灵巧手灵巧操作 · 模仿/强化学习 skill 训练 · 仿真强化学习与蒸馏压缩 · sim2real 真机部署" },
   { name = "机器人运动控制算法工程师", domain = "具身智能", salary = "60-96", note = "RL 策略 × MPC · 动力学仿真/Sim2Real 校准（50-80K/月，薪数未标按 12 薪折算）" },
@@ -1990,7 +1956,7 @@ questions = [
 
 [[link]]
 id = "sysid"
-neighbors = ["teleop", "domain-rand", "digital-twin", "synthetic-data", "demo-aug", "sim2real", "ego-data", "cross-embod"]
+neighbors = ["teleop", "domain-rand", "digital-twin", "synthetic-data", "demo-aug", "sim2real", "cross-embod", "human-video-pretrain"]
 positions = [
   { name = "机器人操作算法工程师", domain = "具身智能", salary = "75-120", note = "机械臂+灵巧手灵巧操作 · 模仿/强化学习 skill 训练 · 仿真强化学习与蒸馏压缩 · sim2real 真机部署" },
   { name = "运动控制算法工程师（规控）", domain = "具身智能", salary = "28-56", note = "机械臂/四足整机规控 · 轨迹规划与伺服控制全链路" },
@@ -2000,7 +1966,7 @@ questions = [
 
 [[link]]
 id = "digital-twin"
-neighbors = ["teleop", "domain-rand", "sysid", "synthetic-data", "demo-aug", "sim2real", "ego-data", "cross-embod"]
+neighbors = ["teleop", "domain-rand", "sysid", "synthetic-data", "demo-aug", "sim2real", "cross-embod", "human-video-pretrain"]
 positions = [
   { name = "具身智能算法工程师", domain = "具身智能", salary = "80-128", note = "Embodied VLM/VLA/VLN/世界模型 · 训练微调部署" },
   { name = "仿真平台开发工程师", domain = "工具平台", salary = "52.5-97.5", note = "多物理引擎仿真内核 · 传感器仿真/GPU 并行训练 · USD 资产（猎聘 JD 35-65K·15薪）" },
@@ -2062,7 +2028,7 @@ questions = [
 
 [[link]]
 id = "ethercat"
-neighbors = ["robot-overview", "ros2", "ipc", "fault-recovery", "robot-sdk", "jetson", "fault-tolerance", "vla-efficient"]
+neighbors = ["robot-overview", "ros2", "ipc", "robot-sdk", "jetson", "fault-tolerance", "vla-efficient", "rt-loop"]
 positions = [
   { name = "运动控制算法工程师（规控）", domain = "具身智能", salary = "28-56", note = "机械臂/四足整机规控 · 轨迹规划与伺服控制全链路" },
   { name = "机器人系统工程师", domain = "具身智能", salary = "45-80", note = "ROS2 实时部署与系统集成 · 策略-控制接口 · 实时控制回路 ·  EtherCAT 总线与端侧推理（具身系统 J" },
@@ -2117,7 +2083,7 @@ questions = [
 
 [[link]]
 id = "agent-skills"
-neighbors = ["func-call", "mcp", "openapi", "tool-routing", "parallel-call", "idempotency", "a2a", "sandbox"]
+neighbors = ["func-call", "mcp", "openapi", "tool-routing", "idempotency", "a2a", "sandbox", "skill-eco"]
 positions = [
   { name = "Agent 应用开发工程师", domain = "AI Agent", salary = "30-105", note = "基于大模型的 Agent/Skill 架构与开发 · 任务规划/Function Calling/记忆机制 · Prom" },
   { name = "工具协议工程师", domain = "AI Agent", salary = "40-75", note = "MCP/A2A/Function Calling 接口集成 · MCP Server 开发 · OpenAPI/JSON" },
@@ -2128,7 +2094,7 @@ questions = [
 
 [[link]]
 id = "tool-routing"
-neighbors = ["func-call", "mcp", "openapi", "agent-skills", "parallel-call", "idempotency", "a2a", "sandbox"]
+neighbors = ["func-call", "mcp", "openapi", "agent-skills", "idempotency", "a2a", "sandbox", "skill-eco"]
 positions = [
   { name = "Agent 平台工程师", domain = "AI Agent", salary = "50-90", note = "多智能体平台与基建 · 主从编排/共享黑板/子Agent派发 · 工具路由与并行调用 · Agent Harness 与" },
   { name = "工具协议工程师", domain = "AI Agent", salary = "40-75", note = "MCP/A2A/Function Calling 接口集成 · MCP Server 开发 · OpenAPI/JSON" },
@@ -2140,17 +2106,8 @@ questions = [
 ]
 
 [[link]]
-id = "parallel-call"
-neighbors = ["func-call", "mcp", "openapi", "agent-skills", "tool-routing", "idempotency", "a2a", "sandbox"]
-positions = [
-  { name = "Agent 平台工程师", domain = "AI Agent", salary = "50-90", note = "多智能体平台与基建 · 主从编排/共享黑板/子Agent派发 · 工具路由与并行调用 · Agent Harness 与" },
-]
-questions = [
-]
-
-[[link]]
 id = "idempotency"
-neighbors = ["func-call", "mcp", "openapi", "agent-skills", "tool-routing", "parallel-call", "a2a", "sandbox"]
+neighbors = ["func-call", "mcp", "openapi", "agent-skills", "tool-routing", "a2a", "sandbox", "skill-eco"]
 positions = [
   { name = "Agent 平台工程师", domain = "AI Agent", salary = "50-90", note = "多智能体平台与基建 · 主从编排/共享黑板/子Agent派发 · 工具路由与并行调用 · Agent Harness 与" },
   { name = "工具协议工程师", domain = "AI Agent", salary = "40-75", note = "MCP/A2A/Function Calling 接口集成 · MCP Server 开发 · OpenAPI/JSON" },
@@ -2177,41 +2134,8 @@ questions = [
 ]
 
 [[link]]
-id = "ctx-window"
-neighbors = ["vecdb", "memory", "rag", "lt-memory", "infer-kv", "ctx-compress", "kg"]
-positions = [
-  { name = "Agent 应用开发工程师", domain = "AI Agent", salary = "30-105", note = "基于大模型的 Agent/Skill 架构与开发 · 任务规划/Function Calling/记忆机制 · Prom" },
-  { name = "AI Agent 研发工程师", domain = "AI Agent", salary = "72-96", note = "业务问题定义与归因 · Agent 架构设计与核心闭环工程 · 评测与观测体系 · 性能成本与稳定性治理（45-60K/" },
-]
-questions = [
-]
-
-[[link]]
-id = "lt-memory"
-neighbors = ["vecdb", "memory", "rag", "ctx-window", "infer-kv", "ctx-compress", "kg"]
-positions = [
-  { name = "具身智能算法工程师", domain = "具身智能", salary = "80-128", note = "Embodied VLM/VLA/VLN/世界模型 · 训练微调部署" },
-]
-questions = [
-  { title = "该题目考察候选人在具身智能领域对多模态记忆和迁移学习的综合应用能力。", slug = "2026-12-08-embodied-11-3-2", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人在多模态记忆与学习场景下，如何处理数据质量不一致的实", slug = "2026-12-08-embodied-11-3-5", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人对迁移学习在机器人任务适应中的实际应用能力。核心在于", slug = "2026-12-08-embodied-11-5-5", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人在具身智能领域对长期记忆机制的设计能力，聚焦于家庭服", slug = "2026-12-08-embodied-11-6-2", position = "具身智能算法工程师" },
-]
-
-[[link]]
-id = "tracing"
-neighbors = ["hitl", "perm-tiers", "agent-eval", "agent-safety", "guardrails", "hallucination", "injection-defense", "responsible-ai"]
-positions = [
-  { name = "Agent 平台工程师", domain = "AI Agent", salary = "50-90", note = "多智能体平台与基建 · 主从编排/共享黑板/子Agent派发 · 工具路由与并行调用 · Agent Harness 与" },
-  { name = "Agent 评测工程师", domain = "AI Agent", salary = "40-75", note = "评测集/可观测/安全护栏 · Bad Case 分析与 Agent 效果评估 · LLM 全链路追踪 · 提示注入防御与" },
-]
-questions = [
-]
-
-[[link]]
 id = "hitl"
-neighbors = ["tracing", "perm-tiers", "agent-eval", "agent-safety", "guardrails", "hallucination", "injection-defense", "responsible-ai"]
+neighbors = ["perm-tiers", "agent-eval", "agent-safety", "guardrails", "hallucination", "injection-defense", "observability", "responsible-ai"]
 positions = [
   { name = "Agent 评测工程师", domain = "AI Agent", salary = "40-75", note = "评测集/可观测/安全护栏 · Bad Case 分析与 Agent 效果评估 · LLM 全链路追踪 · 提示注入防御与" },
 ]
@@ -2220,7 +2144,7 @@ questions = [
 
 [[link]]
 id = "perm-tiers"
-neighbors = ["tracing", "hitl", "agent-eval", "agent-safety", "guardrails", "hallucination", "injection-defense", "responsible-ai"]
+neighbors = ["hitl", "agent-eval", "agent-safety", "guardrails", "hallucination", "injection-defense", "observability", "responsible-ai"]
 positions = [
   { name = "工具协议工程师", domain = "AI Agent", salary = "40-75", note = "MCP/A2A/Function Calling 接口集成 · MCP Server 开发 · OpenAPI/JSON" },
 ]
@@ -2280,7 +2204,7 @@ questions = [
 
 [[link]]
 id = "synthetic-data"
-neighbors = ["teleop", "domain-rand", "sysid", "digital-twin", "demo-aug", "sim2real", "ego-data", "cross-embod"]
+neighbors = ["teleop", "domain-rand", "sysid", "digital-twin", "demo-aug", "sim2real", "cross-embod", "human-video-pretrain"]
 positions = [
   { name = "数据闭环工程师", domain = "自动驾驶", salary = "40-70", note = "数据采集/标注/场景生成/回灌闭环 · 影子数据归因 · 自动标注与数据质量评估（理想 JD 数据团队协同）" },
   { name = "具身智能算法工程师", domain = "具身智能", salary = "80-128", note = "Embodied VLM/VLA/VLN/世界模型 · 训练微调部署" },
@@ -2296,7 +2220,7 @@ questions = [
 
 [[link]]
 id = "demo-aug"
-neighbors = ["teleop", "domain-rand", "sysid", "digital-twin", "synthetic-data", "sim2real", "ego-data", "cross-embod"]
+neighbors = ["teleop", "domain-rand", "sysid", "digital-twin", "synthetic-data", "sim2real", "cross-embod", "human-video-pretrain"]
 positions = [
   { name = "数据闭环工程师", domain = "自动驾驶", salary = "40-70", note = "数据采集/标注/场景生成/回灌闭环 · 影子数据归因 · 自动标注与数据质量评估（理想 JD 数据团队协同）" },
   { name = "机器人数据工程师", domain = "具身智能", salary = "40-70", note = "遥操作采集与数据管线 · 演示数据增广 · 仿真合成数据 · 具身数据质量评估与跨本体混训（具身数据 JD）" },
@@ -2305,25 +2229,10 @@ questions = [
 ]
 
 [[link]]
-id = "fault-recovery"
-neighbors = ["robot-overview", "ros2", "ipc", "ethercat", "robot-sdk", "jetson", "fault-tolerance", "vla-efficient"]
-positions = [
-  { name = "具身智能算法工程师", domain = "具身智能", salary = "80-128", note = "Embodied VLM/VLA/VLN/世界模型 · 训练微调部署" },
-  { name = "具身算法工程师（VLA）", domain = "具身智能", salary = "52-91", note = "端到端 VLA 训练/推理框架 · 机械臂压缩部署" },
-  { name = "VLA 算法工程师", domain = "具身智能", salary = "60-97.5", note = "视触觉融合 VLA 基座 · 柔性操作/长时序任务 · Sim2Real 真机落地（40-65K/月 ×15薪）" },
-]
-questions = [
-  { title = "本题旨在考察候选人对情感生成算法两大主流技术路线的理解深度，重点对比", slug = "2026-12-08-embodied-12-5-1", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对多机器人系统通信协议的深入理解，要求对比ROS（Ro", slug = "2026-12-08-embodied-13-3-1", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人对具身智能算法中伦理与安全矛盾的解决能力，核心在于理", slug = "2026-12-08-embodied-14-1-5", position = "具身智能算法工程师" },
-  { title = "本题考察候选人在极端环境下对故障预测与健康管理（PHM）系统的算法设", slug = "2026-12-08-embodied-15-4-5", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人在大规模机器人仿真系统设计中的分布式架构能力，核心聚", slug = "2026-12-08-embodied-9-6-2", position = "具身智能算法工程师" },
-]
-
-[[link]]
 id = "bench-embodied"
-neighbors = ["ad-datasets", "anomaly-det", "ad-safety", "safety-layer", "eval-protocol", "s2r-gap", "risk-pred", "hri-safety"]
+neighbors = ["ad-datasets", "anomaly-det", "ad-safety", "sim2real", "safety-layer", "risk-pred", "hri-safety", "corner-case"]
 positions = [
+  { name = "多模态算法工程师", domain = "人工智能", salary = "52.5-97.5", note = "CV+LLM 融合 · 多模态大模型/Agent · 数据闭环与场景泛化（猎聘 JD 35-65K·15薪）" },
   { name = "Agent 评测工程师", domain = "AI Agent", salary = "40-75", note = "评测集/可观测/安全护栏 · Bad Case 分析与 Agent 效果评估 · LLM 全链路追踪 · 提示注入防御与" },
 ]
 questions = [
@@ -2331,7 +2240,7 @@ questions = [
 
 [[link]]
 id = "anomaly-det"
-neighbors = ["ad-datasets", "bench-embodied", "ad-safety", "safety-layer", "eval-protocol", "s2r-gap", "risk-pred", "hri-safety"]
+neighbors = ["ad-datasets", "bench-embodied", "ad-safety", "sim2real", "safety-layer", "risk-pred", "hri-safety", "corner-case"]
 positions = [
   { name = "具身智能算法工程师", domain = "具身智能", salary = "80-128", note = "Embodied VLM/VLA/VLN/世界模型 · 训练微调部署" },
   { name = "具身算法工程师（VLA）", domain = "具身智能", salary = "52-91", note = "端到端 VLA 训练/推理框架 · 机械臂压缩部署" },
@@ -2437,7 +2346,7 @@ questions = [
 
 [[link]]
 id = "semantic-cache"
-neighbors = ["model-routing", "cascade", "cloud-edge"]
+neighbors = ["cascade", "cloud-edge"]
 positions = [
 ]
 questions = [
@@ -2707,7 +2616,7 @@ questions = [
 
 [[link]]
 id = "agent-lowcode"
-neighbors = ["mcp", "openapi", "vecdb", "agent-framework", "tracing", "a2a", "observability"]
+neighbors = ["mcp", "openapi", "vecdb", "agent-framework", "a2a", "observability"]
 positions = [
   { name = "Agent 应用开发工程师", domain = "AI Agent", salary = "30-105", note = "基于大模型的 Agent/Skill 架构与开发 · 任务规划/Function Calling/记忆机制 · Prom" },
 ]
@@ -2793,7 +2702,7 @@ questions = [
 
 [[link]]
 id = "fault-tolerance"
-neighbors = ["robot-overview", "ros2", "ipc", "ethercat", "fault-recovery", "robot-sdk", "jetson", "vla-efficient"]
+neighbors = ["robot-overview", "ros2", "ipc", "ethercat", "robot-sdk", "jetson", "vla-efficient", "rt-loop"]
 positions = [
   { name = "具身智能算法工程师", domain = "具身智能", salary = "80-128", note = "Embodied VLM/VLA/VLN/世界模型 · 训练微调部署" },
   { name = "具身算法工程师（VLA）", domain = "具身智能", salary = "52-91", note = "端到端 VLA 训练/推理框架 · 机械臂压缩部署" },
@@ -2802,10 +2711,10 @@ positions = [
 ]
 questions = [
   { title = "本题旨在考察候选人对情感生成算法两大主流技术路线的理解深度，重点对比", slug = "2026-12-08-embodied-12-5-1", position = "具身智能算法工程师" },
+  { title = "本题考察候选人对多机器人系统通信协议的深入理解，要求对比ROS（Ro", slug = "2026-12-08-embodied-13-3-1", position = "具身智能算法工程师" },
   { title = "该题目考察候选人对具身智能算法中伦理与安全矛盾的解决能力，核心在于理", slug = "2026-12-08-embodied-14-1-5", position = "具身智能算法工程师" },
-  { title = "如何利用强化学习优化 VLA 模型的动作鲁棒性", slug = "2026-12-08-vla-2-2-4", position = "VLA 算法工程师" },
-  { title = "强化学习在 VLA 模型落地中的容错机制设计", slug = "2026-12-08-vla-2-3-5", position = "VLA 算法工程师" },
-  { title = "强化学习在 VLA 模型多设备协同落地中的应用", slug = "2026-12-08-vla-2-3-6", position = "VLA 算法工程师" },
+  { title = "本题考察候选人在极端环境下对故障预测与健康管理（PHM）系统的算法设", slug = "2026-12-08-embodied-15-4-5", position = "具身智能算法工程师" },
+  { title = "该题目考察候选人在大规模机器人仿真系统设计中的分布式架构能力，核心聚", slug = "2026-12-08-embodied-9-6-2", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -2844,15 +2753,7 @@ questions = [
 
 [[link]]
 id = "video-tokenizer"
-neighbors = ["physics-eval", "embodied-world-model", "wam", "world-model", "mamba", "wfm", "cosmos", "unified-ugp"]
-positions = [
-]
-questions = [
-]
-
-[[link]]
-id = "physics-eval"
-neighbors = ["video-tokenizer", "embodied-world-model", "wam", "world-model", "mamba", "wfm", "cosmos", "unified-ugp"]
+neighbors = ["bench-embodied", "embodied-world-model", "wam", "world-model", "mamba", "wfm", "cosmos"]
 positions = [
 ]
 questions = [
@@ -2860,7 +2761,7 @@ questions = [
 
 [[link]]
 id = "pbr"
-neighbors = ["nerf", "gs", "domain-rand", "digital-twin", "genesis", "sensor-sim", "sim2real", "closed-loop-eval"]
+neighbors = ["nerf", "gs", "domain-rand", "digital-twin", "genesis", "sensor-sim", "world-model", "sim2real"]
 positions = [
 ]
 questions = [
@@ -2868,7 +2769,7 @@ questions = [
 
 [[link]]
 id = "sensor-sim"
-neighbors = ["nerf", "gs", "domain-rand", "digital-twin", "genesis", "pbr", "sim2real", "closed-loop-eval"]
+neighbors = ["nerf", "gs", "domain-rand", "digital-twin", "genesis", "pbr", "world-model", "sim2real"]
 positions = [
   { name = "仿真测试工程师", domain = "自动驾驶", salary = "40-70", note = "闭环仿真与评测 · 传感器仿真/场景生成 · 世界模型在环 · 实车-仿真差异定位（JD 40-70K·14薪档）" },
   { name = "具身智能算法工程师", domain = "具身智能", salary = "80-128", note = "Embodied VLM/VLA/VLN/世界模型 · 训练微调部署" },
@@ -2928,7 +2829,7 @@ questions = [
 
 [[link]]
 id = "robot-numopt"
-neighbors = ["kinematics", "ad-geo", "ro-kin", "ro-diffgeo", "ro-dyn", "ro-control", "geo-compute", "ro-probopt"]
+neighbors = ["kinematics", "ad-geo", "ro-dyn", "ro-control", "geo-compute", "dyn-lib"]
 positions = [
 ]
 questions = [
@@ -3349,7 +3250,7 @@ questions = [
 
 [[link]]
 id = "agent-eval"
-neighbors = ["tracing", "hitl", "perm-tiers", "agent-safety", "guardrails", "hallucination", "injection-defense", "responsible-ai"]
+neighbors = ["hitl", "perm-tiers", "agent-safety", "guardrails", "hallucination", "injection-defense", "observability", "responsible-ai"]
 positions = [
   { name = "大模型应用工程师", domain = "大小模型", salary = "30-45", note = "RAG/Agent 应用与工具调用 · Prompt/记忆/评测 · Token 成本治理（猎聘 JD 20-30K·1" },
   { name = "Agent 应用开发工程师", domain = "AI Agent", salary = "30-105", note = "基于大模型的 Agent/Skill 架构与开发 · 任务规划/Function Calling/记忆机制 · Prom" },
@@ -3369,7 +3270,7 @@ questions = [
 
 [[link]]
 id = "agent-safety"
-neighbors = ["tracing", "hitl", "perm-tiers", "agent-eval", "guardrails", "hallucination", "injection-defense", "responsible-ai"]
+neighbors = ["hitl", "perm-tiers", "agent-eval", "guardrails", "hallucination", "injection-defense", "observability", "responsible-ai"]
 positions = [
   { name = "具身智能算法工程师", domain = "具身智能", salary = "80-128", note = "Embodied VLM/VLA/VLN/世界模型 · 训练微调部署" },
   { name = "具身算法工程师（VLA）", domain = "具身智能", salary = "52-91", note = "端到端 VLA 训练/推理框架 · 机械臂压缩部署" },
@@ -3387,7 +3288,7 @@ questions = [
 
 [[link]]
 id = "ad-trajopt"
-neighbors = ["ad-proc", "ad-geo", "ad-control", "ad-filter", "ad-projgeo", "mpc", "ilqr", "robust-ctrl"]
+neighbors = ["ad-proc", "ad-geo", "ad-filter", "ad-projgeo", "ro-control", "mpc", "ilqr", "robust-ctrl"]
 positions = [
   { name = "预测决策算法工程师", domain = "自动驾驶", salary = "60-105", note = "轨迹/行为预测与决策规划 · 占用流预测 · 预测-规划联合建模 · 长尾场景与安全护栏（JD 60-90K·14薪档）" },
   { name = "规划控制算法工程师", domain = "自动驾驶", salary = "60-100", note = "横纵向规划与控制 · 凸优化轨迹规划 · MPC/控制理论 · 端到端规控与安全兜底（JD 50-80K·15薪档）" },
@@ -3441,7 +3342,7 @@ questions = [
 
 [[link]]
 id = "decision"
-neighbors = ["traj-pred", "risk-pred", "occ-flow", "behavior-pred", "pred-plan-joint"]
+neighbors = ["occupancy", "traj-pred", "risk-pred", "behavior-pred", "pred-plan-joint"]
 positions = [
   { name = "预测决策算法工程师", domain = "自动驾驶", salary = "60-105", note = "轨迹/行为预测与决策规划 · 占用流预测 · 预测-规划联合建模 · 长尾场景与安全护栏（JD 60-90K·14薪档）" },
   { name = "规划控制算法工程师", domain = "自动驾驶", salary = "60-100", note = "横纵向规划与控制 · 凸优化轨迹规划 · MPC/控制理论 · 端到端规控与安全兜底（JD 50-80K·15薪档）" },
@@ -3455,14 +3356,6 @@ questions = [
   { title = "本题旨在评估候选人对强化学习两大核心方法（策略梯度与值函数方法）的深", slug = "2026-12-08-embodied-10-3-2", position = "具身智能算法工程师" },
   { title = "该题目考察候选人在具身智能领域如何将多任务学习应用于机器人自主探索系", slug = "2026-12-08-embodied-10-5-2", position = "具身智能算法工程师" },
   { title = "本题考察候选人对大语言模型（LLM）与具身智能系统融合的前沿技术理解", slug = "2026-12-08-embodied-10-6-5", position = "具身智能算法工程师" },
-]
-
-[[link]]
-id = "ro-probopt"
-neighbors = ["kinematics", "ad-geo", "ro-kin", "ro-diffgeo", "ro-dyn", "ro-control", "geo-compute", "robot-numopt"]
-positions = [
-]
-questions = [
 ]
 
 [[link]]
@@ -3530,7 +3423,7 @@ questions = [
 
 [[link]]
 id = "ilqr"
-neighbors = ["ad-proc", "ad-geo", "ad-control", "ad-filter", "ad-projgeo", "mpc", "ad-trajopt", "robust-ctrl"]
+neighbors = ["ad-proc", "ad-geo", "ad-filter", "ad-projgeo", "ro-control", "mpc", "ad-trajopt", "robust-ctrl"]
 positions = [
   { name = "规划控制算法工程师", domain = "自动驾驶", salary = "60-100", note = "横纵向规划与控制 · 凸优化轨迹规划 · MPC/控制理论 · 端到端规控与安全兜底（JD 50-80K·15薪档）" },
 ]
@@ -3539,7 +3432,7 @@ questions = [
 
 [[link]]
 id = "robust-ctrl"
-neighbors = ["ad-proc", "ad-geo", "ad-control", "ad-filter", "ad-projgeo", "mpc", "ad-trajopt", "ilqr"]
+neighbors = ["ad-proc", "ad-geo", "ad-filter", "ad-projgeo", "ro-control", "mpc", "ad-trajopt", "ilqr"]
 positions = [
   { name = "具身智能算法工程师", domain = "具身智能", salary = "80-128", note = "Embodied VLM/VLA/VLN/世界模型 · 训练微调部署" },
   { name = "具身算法工程师（VLA）", domain = "具身智能", salary = "52-91", note = "端到端 VLA 训练/推理框架 · 机械臂压缩部署" },
@@ -3666,7 +3559,7 @@ questions = [
 
 [[link]]
 id = "sim2real"
-neighbors = ["teleop", "domain-rand", "sysid", "digital-twin", "synthetic-data", "demo-aug", "ego-data", "cross-embod"]
+neighbors = ["teleop", "domain-rand", "sysid", "digital-twin", "synthetic-data", "demo-aug", "cross-embod", "human-video-pretrain"]
 positions = [
   { name = "仿真测试工程师", domain = "自动驾驶", salary = "40-70", note = "闭环仿真与评测 · 传感器仿真/场景生成 · 世界模型在环 · 实车-仿真差异定位（JD 40-70K·14薪档）" },
   { name = "具身智能算法工程师", domain = "具身智能", salary = "80-128", note = "Embodied VLM/VLA/VLN/世界模型 · 训练微调部署" },
@@ -3683,16 +3576,8 @@ questions = [
 ]
 
 [[link]]
-id = "think-budget"
-neighbors = ["cot", "react", "struct-out", "prompt-eng", "decode-strategy", "reflection", "tot", "planning"]
-positions = [
-]
-questions = [
-]
-
-[[link]]
 id = "a2a"
-neighbors = ["func-call", "mcp", "openapi", "agent-skills", "tool-routing", "parallel-call", "idempotency", "sandbox"]
+neighbors = ["func-call", "mcp", "openapi", "agent-skills", "tool-routing", "idempotency", "sandbox", "skill-eco"]
 positions = [
   { name = "工具协议工程师", domain = "AI Agent", salary = "40-75", note = "MCP/A2A/Function Calling 接口集成 · MCP Server 开发 · OpenAPI/JSON" },
 ]
@@ -3701,7 +3586,7 @@ questions = [
 
 [[link]]
 id = "sandbox"
-neighbors = ["func-call", "mcp", "openapi", "agent-skills", "tool-routing", "parallel-call", "idempotency", "a2a"]
+neighbors = ["func-call", "mcp", "openapi", "agent-skills", "tool-routing", "idempotency", "a2a", "skill-eco"]
 positions = [
   { name = "工具协议工程师", domain = "AI Agent", salary = "40-75", note = "MCP/A2A/Function Calling 接口集成 · MCP Server 开发 · OpenAPI/JSON" },
 ]
@@ -3710,7 +3595,7 @@ questions = [
 
 [[link]]
 id = "ctx-compress"
-neighbors = ["vecdb", "memory", "rag", "ctx-window", "lt-memory", "infer-kv", "kg"]
+neighbors = ["vecdb", "memory", "rag", "infer-kv", "kg"]
 positions = [
 ]
 questions = [
@@ -3718,44 +3603,15 @@ questions = [
 
 [[link]]
 id = "kg"
-neighbors = ["vecdb", "memory", "rag", "ctx-window", "lt-memory", "infer-kv", "ctx-compress"]
+neighbors = ["vecdb", "memory", "rag", "infer-kv", "ctx-compress"]
 positions = [
-]
-questions = [
-]
-
-[[link]]
-id = "orchestrator"
-neighbors = ["agent-framework", "multi-agent", "deep-research", "pipeline-orch", "blackboard", "subagent-dispatch", "agent-handoff", "state-machine"]
-positions = [
-  { name = "Agent 平台工程师", domain = "AI Agent", salary = "50-90", note = "多智能体平台与基建 · 主从编排/共享黑板/子Agent派发 · 工具路由与并行调用 · Agent Harness 与" },
-]
-questions = [
-]
-
-[[link]]
-id = "pipeline-orch"
-neighbors = ["agent-framework", "multi-agent", "deep-research", "orchestrator", "blackboard", "subagent-dispatch", "agent-handoff", "state-machine"]
-positions = [
-  { name = "AI 工程化工程师", domain = "人工智能", salary = "14-35", note = "推理框架选型与调优 · MCP 网关/沙箱 · CI/CD 与可观测（猎聘 JD 10-25K·14薪）" },
-  { name = "工具链开发工程师", domain = "工具平台", salary = "37.5-52.5", note = "大模型工具链设计/调试/监控 · 分布式训练与显存优化（猎聘 JD 25-35K·15薪）" },
-  { name = "平台基建工程师", domain = "工具平台", salary = "56-88", note = "CI/CD 与 PaaS · K8s 集群 · Metrics/Trace/Log/Profile 可观测（猎聘 JD " },
 ]
 questions = [
 ]
 
 [[link]]
 id = "blackboard"
-neighbors = ["agent-framework", "multi-agent", "deep-research", "orchestrator", "pipeline-orch", "subagent-dispatch", "agent-handoff", "state-machine"]
-positions = [
-  { name = "Agent 平台工程师", domain = "AI Agent", salary = "50-90", note = "多智能体平台与基建 · 主从编排/共享黑板/子Agent派发 · 工具路由与并行调用 · Agent Harness 与" },
-]
-questions = [
-]
-
-[[link]]
-id = "subagent-dispatch"
-neighbors = ["agent-framework", "multi-agent", "deep-research", "orchestrator", "pipeline-orch", "blackboard", "agent-handoff", "state-machine"]
+neighbors = ["agent-framework", "multi-agent", "deep-research", "agent-handoff", "state-machine"]
 positions = [
   { name = "Agent 平台工程师", domain = "AI Agent", salary = "50-90", note = "多智能体平台与基建 · 主从编排/共享黑板/子Agent派发 · 工具路由与并行调用 · Agent Harness 与" },
 ]
@@ -3764,7 +3620,7 @@ questions = [
 
 [[link]]
 id = "agent-handoff"
-neighbors = ["agent-framework", "multi-agent", "deep-research", "orchestrator", "pipeline-orch", "blackboard", "subagent-dispatch", "state-machine"]
+neighbors = ["agent-framework", "multi-agent", "deep-research", "blackboard", "state-machine"]
 positions = [
   { name = "Agent 平台工程师", domain = "AI Agent", salary = "50-90", note = "多智能体平台与基建 · 主从编排/共享黑板/子Agent派发 · 工具路由与并行调用 · Agent Harness 与" },
 ]
@@ -3773,16 +3629,7 @@ questions = [
 
 [[link]]
 id = "state-machine"
-neighbors = ["agent-framework", "multi-agent", "deep-research", "orchestrator", "pipeline-orch", "blackboard", "subagent-dispatch", "agent-handoff"]
-positions = [
-  { name = "Agent 平台工程师", domain = "AI Agent", salary = "50-90", note = "多智能体平台与基建 · 主从编排/共享黑板/子Agent派发 · 工具路由与并行调用 · Agent Harness 与" },
-]
-questions = [
-]
-
-[[link]]
-id = "consensus"
-neighbors = ["agent-framework", "multi-agent", "deep-research", "orchestrator", "pipeline-orch", "blackboard", "subagent-dispatch", "agent-handoff"]
+neighbors = ["agent-framework", "multi-agent", "deep-research", "blackboard", "agent-handoff"]
 positions = [
   { name = "Agent 平台工程师", domain = "AI Agent", salary = "50-90", note = "多智能体平台与基建 · 主从编排/共享黑板/子Agent派发 · 工具路由与并行调用 · Agent Harness 与" },
 ]
@@ -3791,7 +3638,7 @@ questions = [
 
 [[link]]
 id = "guardrails"
-neighbors = ["tracing", "hitl", "perm-tiers", "agent-eval", "agent-safety", "hallucination", "injection-defense", "responsible-ai"]
+neighbors = ["hitl", "perm-tiers", "agent-eval", "agent-safety", "hallucination", "injection-defense", "observability", "responsible-ai"]
 positions = [
   { name = "Agent 评测工程师", domain = "AI Agent", salary = "40-75", note = "评测集/可观测/安全护栏 · Bad Case 分析与 Agent 效果评估 · LLM 全链路追踪 · 提示注入防御与" },
 ]
@@ -3800,7 +3647,7 @@ questions = [
 
 [[link]]
 id = "hallucination"
-neighbors = ["tracing", "hitl", "perm-tiers", "agent-eval", "agent-safety", "guardrails", "injection-defense", "responsible-ai"]
+neighbors = ["hitl", "perm-tiers", "agent-eval", "agent-safety", "guardrails", "injection-defense", "observability", "responsible-ai"]
 positions = [
   { name = "大模型应用工程师", domain = "大小模型", salary = "30-45", note = "RAG/Agent 应用与工具调用 · Prompt/记忆/评测 · Token 成本治理（猎聘 JD 20-30K·1" },
   { name = "Agent 评测工程师", domain = "AI Agent", salary = "40-75", note = "评测集/可观测/安全护栏 · Bad Case 分析与 Agent 效果评估 · LLM 全链路追踪 · 提示注入防御与" },
@@ -3816,7 +3663,7 @@ questions = [
 
 [[link]]
 id = "injection-defense"
-neighbors = ["tracing", "hitl", "perm-tiers", "agent-eval", "agent-safety", "guardrails", "hallucination", "responsible-ai"]
+neighbors = ["hitl", "perm-tiers", "agent-eval", "agent-safety", "guardrails", "hallucination", "observability", "responsible-ai"]
 positions = [
   { name = "Agent 评测工程师", domain = "AI Agent", salary = "40-75", note = "评测集/可观测/安全护栏 · Bad Case 分析与 Agent 效果评估 · LLM 全链路追踪 · 提示注入防御与" },
 ]
@@ -3830,16 +3677,6 @@ positions = [
 ]
 questions = [
   { title = "什么是投机解码（Speculative Decoding），为什么无", slug = "2026-12-13-llm-supp-5-2-1", position = "大模型算法工程师" },
-]
-
-[[link]]
-id = "model-routing"
-neighbors = ["sft", "rlhf", "dpo", "agent-framework", "fault-tolerance", "harness", "quant", "vllm"]
-positions = [
-  { name = "推理优化工程师", domain = "大小模型", salary = "80-112", note = "KV Cache/量化/稀疏化 · 算子与分布式推理 · 软硬协同调优（猎聘 JD 50-70K·16薪）" },
-  { name = "大模型应用工程师", domain = "大小模型", salary = "30-45", note = "RAG/Agent 应用与工具调用 · Prompt/记忆/评测 · Token 成本治理（猎聘 JD 20-30K·1" },
-]
-questions = [
 ]
 
 [[link]]
@@ -3929,23 +3766,7 @@ questions = [
 ]
 
 [[link]]
-id = "ttc-action"
-neighbors = ["llm", "vlm", "vla", "il", "dp", "act", "dagger", "vla-frontier"]
-positions = [
-]
-questions = [
-]
-
-[[link]]
 id = "unified-action"
-neighbors = ["path-planning", "ro-control", "manipulation", "mobile-robots", "contact-mech", "mpc", "visual-servo", "zmp"]
-positions = [
-]
-questions = [
-]
-
-[[link]]
-id = "fast-token"
 neighbors = ["path-planning", "ro-control", "manipulation", "mobile-robots", "contact-mech", "mpc", "visual-servo", "zmp"]
 positions = [
 ]
@@ -3979,29 +3800,9 @@ questions = [
 ]
 
 [[link]]
-id = "ego-data"
-neighbors = ["teleop", "domain-rand", "sysid", "digital-twin", "synthetic-data", "demo-aug", "sim2real", "cross-embod"]
-positions = [
-  { name = "数据闭环工程师", domain = "自动驾驶", salary = "40-70", note = "数据采集/标注/场景生成/回灌闭环 · 影子数据归因 · 自动标注与数据质量评估（理想 JD 数据团队协同）" },
-  { name = "机器人数据工程师", domain = "具身智能", salary = "40-70", note = "遥操作采集与数据管线 · 演示数据增广 · 仿真合成数据 · 具身数据质量评估与跨本体混训（具身数据 JD）" },
-]
-questions = [
-]
-
-[[link]]
 id = "cross-embod"
-neighbors = ["teleop", "domain-rand", "sysid", "digital-twin", "synthetic-data", "demo-aug", "sim2real", "ego-data"]
+neighbors = ["teleop", "domain-rand", "sysid", "digital-twin", "synthetic-data", "demo-aug", "sim2real", "human-video-pretrain"]
 positions = [
-  { name = "机器人数据工程师", domain = "具身智能", salary = "40-70", note = "遥操作采集与数据管线 · 演示数据增广 · 仿真合成数据 · 具身数据质量评估与跨本体混训（具身数据 JD）" },
-]
-questions = [
-]
-
-[[link]]
-id = "data-quality"
-neighbors = ["teleop", "domain-rand", "sysid", "digital-twin", "synthetic-data", "demo-aug", "sim2real", "ego-data"]
-positions = [
-  { name = "数据闭环工程师", domain = "自动驾驶", salary = "40-70", note = "数据采集/标注/场景生成/回灌闭环 · 影子数据归因 · 自动标注与数据质量评估（理想 JD 数据团队协同）" },
   { name = "机器人数据工程师", domain = "具身智能", salary = "40-70", note = "遥操作采集与数据管线 · 演示数据增广 · 仿真合成数据 · 具身数据质量评估与跨本体混训（具身数据 JD）" },
 ]
 questions = [
@@ -4009,7 +3810,7 @@ questions = [
 
 [[link]]
 id = "human-video-pretrain"
-neighbors = ["teleop", "domain-rand", "sysid", "digital-twin", "synthetic-data", "demo-aug", "sim2real", "ego-data"]
+neighbors = ["teleop", "domain-rand", "sysid", "digital-twin", "synthetic-data", "demo-aug", "sim2real", "cross-embod"]
 positions = [
   { name = "机器人数据工程师", domain = "具身智能", salary = "40-70", note = "遥操作采集与数据管线 · 演示数据增广 · 仿真合成数据 · 具身数据质量评估与跨本体混训（具身数据 JD）" },
 ]
@@ -4018,7 +3819,7 @@ questions = [
 
 [[link]]
 id = "rt-loop"
-neighbors = ["robot-overview", "ros2", "ipc", "ethercat", "fault-recovery", "robot-sdk", "jetson", "fault-tolerance"]
+neighbors = ["robot-overview", "ros2", "ipc", "ethercat", "robot-sdk", "jetson", "fault-tolerance", "vla-efficient"]
 positions = [
   { name = "具身智能算法工程师", domain = "具身智能", salary = "80-128", note = "Embodied VLM/VLA/VLN/世界模型 · 训练微调部署" },
   { name = "具身算法工程师（VLA）", domain = "具身智能", salary = "52-91", note = "端到端 VLA 训练/推理框架 · 机械臂压缩部署" },
@@ -4035,43 +3836,19 @@ questions = [
 ]
 
 [[link]]
-id = "policy-iface"
-neighbors = ["robot-overview", "ros2", "ipc", "ethercat", "fault-recovery", "robot-sdk", "jetson", "fault-tolerance"]
-positions = [
-  { name = "机器人系统工程师", domain = "具身智能", salary = "45-80", note = "ROS2 实时部署与系统集成 · 策略-控制接口 · 实时控制回路 ·  EtherCAT 总线与端侧推理（具身系统 J" },
-]
-questions = [
-]
-
-[[link]]
 id = "safety-layer"
-neighbors = ["robot-overview", "ros2", "ipc", "ethercat", "fault-recovery", "robot-sdk", "jetson", "fault-tolerance"]
+neighbors = ["robot-overview", "ros2", "ipc", "ethercat", "robot-sdk", "jetson", "fault-tolerance", "vla-efficient"]
 positions = [
+  { name = "规划控制算法工程师", domain = "自动驾驶", salary = "60-100", note = "横纵向规划与控制 · 凸优化轨迹规划 · MPC/控制理论 · 端到端规控与安全兜底（JD 50-80K·15薪档）" },
+  { name = "端到端自动驾驶算法工程师", domain = "自动驾驶", salary = "56-98", note = "One-Model 端到端 · 世界模型/驾驶基础模型 · 多模态感知-预测-规划一体化 · 车端准实时部署（理想/行业" },
   { name = "机器人系统工程师", domain = "具身智能", salary = "45-80", note = "ROS2 实时部署与系统集成 · 策略-控制接口 · 实时控制回路 ·  EtherCAT 总线与端侧推理（具身系统 J" },
-]
-questions = [
-]
-
-[[link]]
-id = "eval-protocol"
-neighbors = ["ad-datasets", "bench-embodied", "anomaly-det", "ad-safety", "safety-layer", "s2r-gap", "risk-pred", "hri-safety"]
-positions = [
-  { name = "多模态算法工程师", domain = "人工智能", salary = "52.5-97.5", note = "CV+LLM 融合 · 多模态大模型/Agent · 数据闭环与场景泛化（猎聘 JD 35-65K·15薪）" },
-]
-questions = [
-]
-
-[[link]]
-id = "s2r-gap"
-neighbors = ["ad-datasets", "bench-embodied", "anomaly-det", "ad-safety", "safety-layer", "eval-protocol", "risk-pred", "hri-safety"]
-positions = [
 ]
 questions = [
 ]
 
 [[link]]
 id = "risk-pred"
-neighbors = ["ad-datasets", "bench-embodied", "anomaly-det", "ad-safety", "safety-layer", "eval-protocol", "s2r-gap", "hri-safety"]
+neighbors = ["ad-datasets", "bench-embodied", "anomaly-det", "ad-safety", "sim2real", "safety-layer", "hri-safety", "corner-case"]
 positions = [
 ]
 questions = [
@@ -4079,7 +3856,7 @@ questions = [
 
 [[link]]
 id = "hri-safety"
-neighbors = ["ad-datasets", "bench-embodied", "anomaly-det", "ad-safety", "safety-layer", "eval-protocol", "s2r-gap", "risk-pred"]
+neighbors = ["ad-datasets", "bench-embodied", "anomaly-det", "ad-safety", "sim2real", "safety-layer", "risk-pred", "corner-case"]
 positions = [
   { name = "具身智能算法工程师", domain = "具身智能", salary = "80-128", note = "Embodied VLM/VLA/VLN/世界模型 · 训练微调部署" },
 ]
@@ -4101,17 +3878,8 @@ questions = [
 ]
 
 [[link]]
-id = "occ-flow"
-neighbors = ["traj-pred", "decision", "risk-pred", "behavior-pred", "pred-plan-joint"]
-positions = [
-  { name = "预测决策算法工程师", domain = "自动驾驶", salary = "60-105", note = "轨迹/行为预测与决策规划 · 占用流预测 · 预测-规划联合建模 · 长尾场景与安全护栏（JD 60-90K·14薪档）" },
-]
-questions = [
-]
-
-[[link]]
 id = "behavior-pred"
-neighbors = ["traj-pred", "decision", "risk-pred", "occ-flow", "pred-plan-joint"]
+neighbors = ["occupancy", "traj-pred", "decision", "risk-pred", "pred-plan-joint"]
 positions = [
   { name = "预测决策算法工程师", domain = "自动驾驶", salary = "60-105", note = "轨迹/行为预测与决策规划 · 占用流预测 · 预测-规划联合建模 · 长尾场景与安全护栏（JD 60-90K·14薪档）" },
 ]
@@ -4120,7 +3888,7 @@ questions = [
 
 [[link]]
 id = "pred-plan-joint"
-neighbors = ["traj-pred", "decision", "risk-pred", "occ-flow", "behavior-pred", "ad-control", "path-planning", "mpc"]
+neighbors = ["occupancy", "traj-pred", "decision", "risk-pred", "behavior-pred", "path-planning", "ro-control", "mpc"]
 positions = [
   { name = "预测决策算法工程师", domain = "自动驾驶", salary = "60-105", note = "轨迹/行为预测与决策规划 · 占用流预测 · 预测-规划联合建模 · 长尾场景与安全护栏（JD 60-90K·14薪档）" },
   { name = "规划控制算法工程师", domain = "自动驾驶", salary = "60-100", note = "横纵向规划与控制 · 凸优化轨迹规划 · MPC/控制理论 · 端到端规控与安全兜底（JD 50-80K·15薪档）" },
@@ -4192,18 +3960,8 @@ questions = [
 ]
 
 [[link]]
-id = "ad-guardrail"
-neighbors = ["ad-datasets", "bench-embodied", "anomaly-det", "ad-safety", "safety-layer", "eval-protocol", "s2r-gap", "risk-pred"]
-positions = [
-  { name = "规划控制算法工程师", domain = "自动驾驶", salary = "60-100", note = "横纵向规划与控制 · 凸优化轨迹规划 · MPC/控制理论 · 端到端规控与安全兜底（JD 50-80K·15薪档）" },
-  { name = "端到端自动驾驶算法工程师", domain = "自动驾驶", salary = "56-98", note = "One-Model 端到端 · 世界模型/驾驶基础模型 · 多模态感知-预测-规划一体化 · 车端准实时部署（理想/行业" },
-]
-questions = [
-]
-
-[[link]]
 id = "ad-interpret"
-neighbors = ["ad-datasets", "bench-embodied", "anomaly-det", "ad-safety", "safety-layer", "eval-protocol", "s2r-gap", "risk-pred"]
+neighbors = ["ad-datasets", "bench-embodied", "anomaly-det", "ad-safety", "sim2real", "safety-layer", "risk-pred", "hri-safety"]
 positions = [
   { name = "仿真测试工程师", domain = "自动驾驶", salary = "40-70", note = "闭环仿真与评测 · 传感器仿真/场景生成 · 世界模型在环 · 实车-仿真差异定位（JD 40-70K·14薪档）" },
 ]
@@ -4212,7 +3970,7 @@ questions = [
 
 [[link]]
 id = "hmi"
-neighbors = ["ad-datasets", "bench-embodied", "anomaly-det", "ad-safety", "safety-layer", "eval-protocol", "s2r-gap", "risk-pred"]
+neighbors = ["ad-datasets", "bench-embodied", "anomaly-det", "ad-safety", "sim2real", "safety-layer", "risk-pred", "hri-safety"]
 positions = [
 ]
 questions = [
@@ -4278,15 +4036,17 @@ questions = [
 
 [[link]]
 id = "cascade"
-neighbors = ["semantic-cache", "model-routing", "cloud-edge"]
+neighbors = ["semantic-cache", "cloud-edge", "sft", "rlhf", "dpo", "agent-framework", "fault-tolerance", "harness"]
 positions = [
+  { name = "推理优化工程师", domain = "大小模型", salary = "80-112", note = "KV Cache/量化/稀疏化 · 算子与分布式推理 · 软硬协同调优（猎聘 JD 50-70K·16薪）" },
+  { name = "大模型应用工程师", domain = "大小模型", salary = "30-45", note = "RAG/Agent 应用与工具调用 · Prompt/记忆/评测 · Token 成本治理（猎聘 JD 20-30K·1" },
 ]
 questions = [
 ]
 
 [[link]]
 id = "cloud-edge"
-neighbors = ["semantic-cache", "model-routing", "cascade", "quant", "vllm", "infer-kv", "triton", "spec-decode"]
+neighbors = ["semantic-cache", "cascade", "quant", "vllm", "infer-kv", "triton", "spec-decode", "rt-loop"]
 positions = [
   { name = "边缘模型部署工程师", domain = "大小模型", salary = "42-70", note = "端侧 LLM/VLM 部署 · 转换/量化/裁剪/推理加速 · 云边协同（猎聘 JD 30-50K·14薪）" },
   { name = "具身算法工程师（VLA）", domain = "具身智能", salary = "52-91", note = "端到端 VLA 训练/推理框架 · 机械臂压缩部署" },
@@ -4493,7 +4253,7 @@ questions = [
 
 [[link]]
 id = "responsible-ai"
-neighbors = ["tracing", "hitl", "perm-tiers", "agent-eval", "agent-safety", "guardrails", "hallucination", "injection-defense"]
+neighbors = ["hitl", "perm-tiers", "agent-eval", "agent-safety", "guardrails", "hallucination", "injection-defense", "observability"]
 positions = [
 ]
 questions = [
@@ -4501,24 +4261,7 @@ questions = [
 
 [[link]]
 id = "wfm"
-neighbors = ["video-tokenizer", "physics-eval", "embodied-world-model", "wam", "world-model", "mamba", "cosmos", "unified-ugp"]
-positions = [
-  { name = "端到端自动驾驶算法工程师", domain = "自动驾驶", salary = "56-98", note = "One-Model 端到端 · 世界模型/驾驶基础模型 · 多模态感知-预测-规划一体化 · 车端准实时部署（理想/行业" },
-]
-questions = [
-]
-
-[[link]]
-id = "cosmos"
-neighbors = ["video-tokenizer", "physics-eval", "embodied-world-model", "wam", "world-model", "mamba", "wfm", "unified-ugp"]
-positions = [
-]
-questions = [
-]
-
-[[link]]
-id = "unified-ugp"
-neighbors = ["video-tokenizer", "physics-eval", "embodied-world-model", "wam", "world-model", "mamba", "wfm", "cosmos"]
+neighbors = ["bench-embodied", "video-tokenizer", "embodied-world-model", "wam", "world-model", "mamba", "cosmos"]
 positions = [
   { name = "端到端自动驾驶算法工程师", domain = "自动驾驶", salary = "56-98", note = "One-Model 端到端 · 世界模型/驾驶基础模型 · 多模态感知-预测-规划一体化 · 车端准实时部署（理想/行业" },
   { name = "一段式端到端算法工程师", domain = "自动驾驶", salary = "60-105", note = "One Model 统一多任务端到端 · 数据驱动迭代 · 车端嵌入式部署（40-70K/月 ×15薪）" },
@@ -4527,41 +4270,8 @@ questions = [
 ]
 
 [[link]]
-id = "wfm-native-pretrain"
-neighbors = ["video-tokenizer", "physics-eval", "embodied-world-model", "wam", "world-model", "mamba", "wfm", "cosmos"]
-positions = [
-]
-questions = [
-]
-
-[[link]]
-id = "long-horizon-state"
-neighbors = ["video-tokenizer", "physics-eval", "embodied-world-model", "wam", "world-model", "mamba", "wfm", "cosmos"]
-positions = [
-  { name = "具身智能大模型算法专家", domain = "具身智能", salary = "75-120", note = "VLA/世界模型体系设计 · Sim2Real/具身 RL · 从 0 到 1 搭建" },
-]
-questions = [
-]
-
-[[link]]
-id = "wm-rollout-drift"
-neighbors = ["video-tokenizer", "physics-eval", "embodied-world-model", "wam", "world-model", "mamba", "wfm", "cosmos"]
-positions = [
-]
-questions = [
-]
-
-[[link]]
-id = "interactive-sim"
-neighbors = ["video-tokenizer", "physics-eval", "embodied-world-model", "wam", "world-model", "mamba", "wfm", "cosmos"]
-positions = [
-]
-questions = [
-]
-
-[[link]]
-id = "wfm-posttrain"
-neighbors = ["video-tokenizer", "physics-eval", "embodied-world-model", "wam", "world-model", "mamba", "wfm", "cosmos"]
+id = "cosmos"
+neighbors = ["bench-embodied", "video-tokenizer", "embodied-world-model", "wam", "world-model", "mamba", "wfm"]
 positions = [
 ]
 questions = [
@@ -4610,7 +4320,7 @@ questions = [
 
 [[link]]
 id = "skill-eco"
-neighbors = ["func-call", "mcp", "openapi", "agent-skills", "tool-routing", "parallel-call", "idempotency", "a2a"]
+neighbors = ["func-call", "mcp", "openapi", "agent-skills", "tool-routing", "idempotency", "a2a", "sandbox"]
 positions = [
 ]
 questions = [
@@ -4639,19 +4349,12 @@ questions = [
 
 [[link]]
 id = "embodied-data"
-neighbors = ["teleop", "domain-rand", "sysid", "digital-twin", "synthetic-data", "demo-aug", "sim2real", "ego-data"]
+neighbors = ["teleop", "domain-rand", "sysid", "digital-twin", "synthetic-data", "demo-aug", "sim2real", "cross-embod"]
 positions = [
+  { name = "数据闭环工程师", domain = "自动驾驶", salary = "40-70", note = "数据采集/标注/场景生成/回灌闭环 · 影子数据归因 · 自动标注与数据质量评估（理想 JD 数据团队协同）" },
   { name = "具身智能大模型算法专家", domain = "具身智能", salary = "75-120", note = "VLA/世界模型体系设计 · Sim2Real/具身 RL · 从 0 到 1 搭建" },
   { name = "VLA 算法工程师", domain = "具身智能", salary = "60-97.5", note = "视触觉融合 VLA 基座 · 柔性操作/长时序任务 · Sim2Real 真机落地（40-65K/月 ×15薪）" },
   { name = "机器人数据工程师", domain = "具身智能", salary = "40-70", note = "遥操作采集与数据管线 · 演示数据增广 · 仿真合成数据 · 具身数据质量评估与跨本体混训（具身数据 JD）" },
-]
-questions = [
-]
-
-[[link]]
-id = "embodied-roadmap"
-neighbors = ["ad-datasets", "bench-embodied", "anomaly-det", "ad-safety", "safety-layer", "eval-protocol", "s2r-gap", "risk-pred"]
-positions = [
 ]
 questions = [
 ]

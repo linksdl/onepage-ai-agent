@@ -154,5 +154,5 @@ flowchart TD
 
 ## 关联技能点
 
-→ `eval-ml`、`eval-protocol`、`agent-eval`、`hallucination`、`llm-system`、`data-quality`
+→ `eval-ml`、`bench-embodied`、`agent-eval`、`hallucination`、`llm-system`、`embodied-data`
 

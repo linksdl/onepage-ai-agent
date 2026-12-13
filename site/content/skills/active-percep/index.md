@@ -6,7 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "主动感知：视点规划、信息增益驱动的数据采集、探索式重建与 next-best-view，含对比表与面试追问链。"
 math = false
@@ -52,14 +52,14 @@ flowchart TD
 | 基于信息论 | 最大化熵减 / 互信息 | 概率占据地图探索 |
 | 前沿探索（Frontier） | 走向"已知与未知边界" | 机器人自主导航（见 `slam`） |
 | 强化学习 | 学一个选视点策略，最大化长期信息 | 复杂任务，训练成本高 |
-| 主动数据采集 | 挑模型不确定/高价值的真实场景采集 | 数据闭环（见 `data-quality`） |
+| 主动数据采集 | 挑模型不确定/高价值的真实场景采集 | 数据闭环（见 `embodied-data`） |
 
 ## 探索式数据采集
 
 除了"看哪里"，主动感知还指导**采集什么数据**：
 
 - **不确定性采样**：采集模型预测不确定/易错的场景（corner case），高效提升性能；
-- **覆盖多样性**：避免采一堆相似样本，最大化场景/行为覆盖（见 `data-quality`、`auto-labeling`）；
+- **覆盖多样性**：避免采一堆相似样本，最大化场景/行为覆盖（见 `embodied-data`、`auto-labeling`）；
 - **仿真中的主动探索**：在 CARLA 等仿真里主动制造/寻找稀有场景（见 `simd`、`domain-rand`）；
 - **闭环迭代**：采集 → 标注 → 训练 → 找薄弱点 → 再采集，形成数据飞轮（见 `mlops`）。
 
@@ -68,7 +68,7 @@ flowchart TD
 - **候选视点生成**：在可通行空间采样位姿，过滤碰撞与不可达（见 `grasp-6dof` 中的可达性、`slam`）；
 - **可见性预测**：用当前地图/深度估计预判视点能看到什么，避免"到了才发现没信息"；
 - **实时性**：NBV 规划要与移动控制闭环，计算不能太慢；
-- **安全约束**：探索不能进入危险区域，需与 `ad-guardrail` 式约束结合。
+- **安全约束**：探索不能进入危险区域，需与 `safety-layer` 式约束结合。
 
 ## 面试追问链
 
@@ -90,5 +90,5 @@ flowchart TD
 
 ## 关联技能点
 
-→ `slam`、`3d-gen`、`ad-datasets`、`data-quality`、`auto-labeling`、`domain-rand`
+→ `slam`、`3d-gen`、`ad-datasets`、`embodied-data`、`auto-labeling`、`domain-rand`
 

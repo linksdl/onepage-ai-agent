@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "视频数据策展：动态密度、画质与物理信息丰富度过滤，构建高质量训练片段集。"
 math = false
@@ -127,5 +127,5 @@ def score_clip(frames):
 
 ## 关联技能点
 
-→ `data-pipeline`、`data-quality`、`synthetic-data`、`t2v`、`embodied-data`、`ego-data`
+→ `data-pipeline`、`embodied-data`、`synthetic-data`、`t2v`、`embodied-data`、`embodied-data`
 

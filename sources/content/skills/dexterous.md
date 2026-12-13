@@ -37,7 +37,7 @@ flowchart TD
 - **Shadow Hand**：接近人手 20+ DoF、触觉丰富，昂贵；
 - **LEAP Hand**：低成本开源 16 DoF 设计。
 
-控制自由度多，常用**动作降维**（e.g. 抓取姿态库、协同基座）或学习策略直接输出各关节目标（见 `policy-iface`）。接触动力学复杂，力控与柔顺很重要（见 `robot-sdk`/`proprio-fusion`）。
+控制自由度多，常用**动作降维**（e.g. 抓取姿态库、协同基座）或学习策略直接输出各关节目标（见 `rt-loop`）。接触动力学复杂，力控与柔顺很重要（见 `robot-sdk`/`proprio-fusion`）。
 
 ## 抓取与手内操作
 
@@ -72,7 +72,7 @@ def adjust_grasp(force, tactile, slip_threshold=0.3):
         force *= 1.15                   # 滑移→加力
     else:
         force *= 0.98                   # 稳定→适度放松防捏坏
-    return min(force, force_max)        # 硬限幅（见 policy-iface）
+    return min(force, force_max)        # 硬限幅（见 rt-loop）
 ```
 
 ## 面试追问链
@@ -94,5 +94,5 @@ def adjust_grasp(force, tactile, slip_threshold=0.3):
 
 ## 关联技能点
 
-→ `il`、`isaac`、`lerobot`、`pose-6d`、`mm-fusion`、`policy-iface`
+→ `il`、`isaac`、`lerobot`、`pose-6d`、`mm-fusion`、`rt-loop`
 

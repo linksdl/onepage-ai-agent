@@ -88,5 +88,5 @@ flowchart TD
 
 ## 关联技能点
 
-→ `contrastive`、`dl-gen`、`interactive-sim`、`vlm`、`generalist-policy`、`eval-ml`
+→ `contrastive`、`dl-gen`、`world-model`、`vlm`、`generalist-policy`、`eval-ml`
 

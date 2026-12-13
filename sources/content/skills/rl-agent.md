@@ -33,7 +33,7 @@ flowchart TD
 - **奖励模型（RM）**：从人类偏好数据学一个打分器（Bradley-Terry 模型），再用它提供密集奖励（RLHF 主流，见 `rl-lib`）；
 - **过程奖励（PRM） vs 结果奖励（ORM）**：PRM 给每一步推理打分，credit assignment 更细但标注贵；ORM 只看最终答案，稀疏但易规模化；
 - **形状奖励**：格式正确、工具调用合法、步骤数合理等辅助项，缓解稀疏奖励；但要防 reward hacking（模型钻奖励漏洞）；
-- **RLAIF**：用更强模型做评判，降低成本，但有偏见传递风险（见 `eval-protocol`）。
+- **RLAIF**：用更强模型做评判，降低成本，但有偏见传递风险（见 `bench-embodied`）。
 
 ## 策略优化算法
 
@@ -59,7 +59,7 @@ flowchart TD
 - 先 SFT 预热，再 RL（直接从 base 模型 RL 往往不稳）；
 - 控制 KL  penalty 防止策略偏离参考模型太远、输出退化；
 - 用可验证任务（数学/代码）作为 RLVR 主力，配合通用 SFT 数据防遗忘；
-- 严格评测：固定测试集 + 多次采样（pass@k），区分"真学会"与"记住答案"（见 `eval-protocol`）。
+- 严格评测：固定测试集 + 多次采样（pass@k），区分"真学会"与"记住答案"（见 `bench-embodied`）。
 
 ## 面试追问链
 
@@ -84,5 +84,5 @@ flowchart TD
 
 ## 关联技能点
 
-→ `prompt-eng`、`offline-rl`、`a2c`、`dqn`、`agent-lowcode`、`eval-protocol`
+→ `prompt-eng`、`offline-rl`、`a2c`、`dqn`、`agent-lowcode`、`bench-embodied`
 

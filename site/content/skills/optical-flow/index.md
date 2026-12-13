@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 21:02"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "光流估计：亮度恒定假设与光流约束方程、Lucas-Kanade 局部法与 Horn-Schunck 全局平滑法、图像金字塔处理大位移，估计像素级运动场。"
 math = true
@@ -48,7 +48,7 @@ flowchart LR
 
 ## 关联技能点
 
-→ `video-underst`、`depth-est`、`cv-track`、`occ-flow`
+→ `video-underst`、`depth-est`、`cv-track`、`occupancy`
 
 
 <!-- course-full-migration:hcv:lesson17:start -->

@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 20:30"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "DAgger：数据集聚合、模仿学习的分布偏移修正、专家在线回标，含理论保证、变体与面试追问链。"
 math = false
@@ -79,7 +79,7 @@ DAgger 与 ACT 从不同角度缓解 BC 问题，可结合。
 
 - **专家回标质量**：标注要与策略实际状态分布一致，延迟/不一致会污染数据；
 - **轮数与收益**：通常 2-3 轮收益最大，之后边际递减；
-- **安全探索**：策略 rollout 可能在危险状态，需安全约束/人类接管（见 `ad-guardrail`、`agent-safety`）；
+- **安全探索**：策略 rollout 可能在危险状态，需安全约束/人类接管（见 `safety-layer`、`agent-safety`）；
 - **仿真加速**：仿真里专家可程序化标注，大规模迭代（见 `domain-rand`）。
 
 ## 面试追问链

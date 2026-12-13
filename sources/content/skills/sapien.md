@@ -99,5 +99,5 @@ def run_episode(env, policy):
 
 ## 关联技能点
 
-→ `artic-obj`、`contact-mech`、`grasp-6dof`、`dexterous`、`sim2real`、`physics-eval`
+→ `artic-obj`、`contact-mech`、`grasp-6dof`、`dexterous`、`sim2real`、`bench-embodied`
 

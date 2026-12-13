@@ -95,5 +95,5 @@ rclpy.init(); rclpy.spin(CmdNode())
 
 ## 关联技能点
 
-→ `jetson`、`isaac`、`slam`、`proprio-fusion`、`ad-control`、`rlhf-robot`
+→ `jetson`、`isaac`、`slam`、`proprio-fusion`、`ro-control`、`rlhf-robot`
 

@@ -6,7 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "世界动作模型：联合建模环境动态与动作生成，级联式与 Video DiT + Action DiT 多流耦合。"
 math = false
@@ -110,5 +110,5 @@ def wam_forward(obs, instruction, noisy_video, noisy_action, t):
 
 ## 关联技能点
 
-→ `world-model`、`embodied-world-model`、`vla`、`e2e-vla`、`unified-ugp`、`video-tokenizer`
+→ `world-model`、`embodied-world-model`、`vla`、`e2e-vla`、`wfm`、`video-tokenizer`
 

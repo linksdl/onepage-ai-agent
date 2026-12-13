@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 22:31"
 version = 2
 description = "ONNX 导出转换与 TensorRT/TensorRT-LLM 引擎、OpenVINO、INT8 量化与部署优化，含转换流程、对比表、代码与面试追问链。"
 math = false
@@ -35,7 +35,7 @@ flowchart TD
 
 ## ONNX 导出要点
 
-- **追踪 vs 脚本**：`torch.onnx.export` 用 tracing，控制流会被固定；动态结构用 scripting 或动态轴。
+- **追踪 vs 脚本**：`torch.onnx.export` 用 observability，控制流会被固定；动态结构用 scripting 或动态轴。
 - **dynamic_axes**：batch/序列长度设动态轴，避免多份引擎。
 - **算子支持**：自定义算子需注册 symbolic；导出后用 onnx.checker 校验、onnxsim 简化。
 

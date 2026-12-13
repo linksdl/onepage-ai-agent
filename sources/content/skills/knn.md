@@ -413,5 +413,5 @@ Predicting...
 
 ## 关联技能点
 
-→ `algo-search`、`geo-compute`、`imbalanced`、`eval-ml`、`rec-system`、`data-quality`
+→ `algo-search`、`geo-compute`、`imbalanced`、`eval-ml`、`rec-system`、`embodied-data`
 
