@@ -1,7 +1,7 @@
 +++
 description = "Python 技能讲解：从零基础到实战的系统路径——环境搭建、语法基础、数据结构、面向对象、模块与包、文件 I/O、异常处理、标准库，再到生成器/装饰器/typing/asyncio 核心特性与 uv/ruff 工程化工具链；每章附代码示例与自测。"
-version = 1
-updated = "2026-11-25"
+version = 2
+updated = "2026-12-13"
 math = false
 +++
 
@@ -362,7 +362,7 @@ freq = Counter(words).most_common(2)          # 词频 Top2
 （有真实 IO 并发需求再深入）→ 第 13 章工程化收口（uv 建项目 +
 ruff + pytest + pre-commit，从"会写"到"能交付"）**。
 
-之后沿「课程·编程与数学地基」线无缝衔接：`cpp`（底层与性能）→ pytorch
+之后沿「路线·编程与数学地基」线无缝衔接：`cpp`（底层与性能）→ pytorch
 四件套（`pt-autograd` → `pt-data` → `pt-amp` → `pt-ckpt`）——那四件
 套的所有工程载体都是本文的 Python 惯用法。
 
