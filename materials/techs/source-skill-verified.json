@@ -1983,6 +1983,166 @@
       "corrected": [],
       "removed_wrong": [],
       "note": "求近义词和类比词：词向量余弦相似度、词类比(word2vec king-queen)。已被 embedding 覆盖，代码实战跳过。"
+    },
+    "深度学习面试宝典::SLAM.md": {
+      "verified_skills": [
+        "slam",
+        "cv-feature"
+      ],
+      "corrected": [
+        "slam"
+      ],
+      "removed_wrong": [],
+      "note": "SLAM面试30题（回环检测/图优化/GN与LM/Ceres/卡尔曼粒子滤波/紧耦合松耦合/室内vs车载/地图点/鲁棒核）。slam.md原为空壳609B——用文档题目+领域知识填充为完整正文。"
+    },
+    "深度学习面试宝典::传统图像处理.md": {
+      "verified_skills": [
+        "cv-feature"
+      ],
+      "corrected": [
+        "cv-feature"
+      ],
+      "removed_wrong": [],
+      "note": "传统图像处理知识点大纲（颜色空间/高斯滤波/形态学/插值/几何变换/Sobel/Canny/Hough/HOG/SIFT/SURF/ORB/LBP/相机标定/BA）。cv-feature.md原空壳732B——填充为系统正文。"
+    },
+    "深度学习面试宝典::其它.md": {
+      "verified_skills": [
+        "linux"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "计算机网络/OS/Linux基础面试题（TCP/UDP/三次握手/进程线程/虚拟内存/epoll/死锁）。属通用CS基础，非AI技能栈主线，linux.md已占坑，跳过不新建。"
+    },
+    "深度学习面试宝典::学习资料.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "学习资源GitHub链接列表，无知识点，跳过。"
+    },
+    "深度学习面试宝典::强化学习.md": {
+      "verified_skills": [
+        "rl-mdp",
+        "dqn",
+        "ppo",
+        "a2c",
+        "sac"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "RL面试30题（贝尔曼方程/MC/TD/Q-Learning/DQN tricks/PPO/TRPO/DDPG/A3C/Sarsa/value vs policy based）。均已被现有RL技能覆盖，跳过。"
+    },
+    "深度学习面试宝典::推荐算法.md": {
+      "verified_skills": [
+        "rec-system"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "推荐算法面试题，本批已新建 rec-system.md（MF/FM/AutoRec/CTR），覆盖，跳过。"
+    },
+    "深度学习面试宝典::数学.md": {
+      "verified_skills": [
+        "math-linear",
+        "math-prob",
+        "math-calc"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "数学基础（线性代数等）面试题，已被 math-linear/math-prob/math-calc 覆盖，跳过。"
+    },
+    "深度学习面试宝典::数据结构与算法.md": {
+      "verified_skills": [
+        "algo-dp",
+        "algo-greedy",
+        "algo-divide"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "数据结构与算法面试63题（链表/树/排序/DP/贪心等），已被算法技能覆盖，跳过。"
+    },
+    "深度学习面试宝典::机器学习.md": {
+      "verified_skills": [
+        "ml-linear",
+        "ml-tree",
+        "ml-svm",
+        "ml-cluster",
+        "metrics",
+        "loss-func"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "机器学习面试142题（回归/树模型/SVM/聚类/评估/正则化等），已被机器学习各技能覆盖，跳过。"
+    },
+    "深度学习面试宝典::深度学习.md": {
+      "verified_skills": [
+        "dl-cnn",
+        "dl-rnn",
+        "transformer",
+        "dl-opt",
+        "norm",
+        "activation"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "深度学习面试134题（CNN/RNN/注意力/优化器/归一化/激活等），已被深度学习各技能覆盖，跳过。"
+    },
+    "深度学习面试宝典::深度学习框架.md": {
+      "verified_skills": [
+        "pytorch"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "框架使用面试题，已被 pytorch 技能覆盖，跳过。"
+    },
+    "深度学习面试宝典::编程语言.md": {
+      "verified_skills": [
+        "python",
+        "cpp-perf"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "编程语言（Python/C++）面试83题，已被 python/cpp-perf 覆盖，跳过。"
+    },
+    "深度学习面试宝典::自我介绍.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "自我介绍模板，非技能内容，跳过。"
+    },
+    "深度学习面试宝典::自然语言处理.md": {
+      "verified_skills": [
+        "nlp-cls",
+        "embedding",
+        "sentiment",
+        "ner",
+        "mt"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "NLP面试48题（词向量/分类/序列标注/翻译等），已被NLP各技能覆盖，跳过。"
+    },
+    "深度学习面试宝典::计算机视觉.md": {
+      "verified_skills": [
+        "cv-det",
+        "cv-seg",
+        "cv-track",
+        "cv-feature",
+        "vit"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "CV面试59题（检测/分割/跟踪/特征/ViT等），已被CV各技能覆盖，跳过。"
+    },
+    "深度学习面试宝典::面试技巧.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "空文件（34B），无内容，跳过。"
+    },
+    "深度学习面试宝典::面试经验.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "面试经验/面经叙述，非技能知识点，跳过。"
     }
   }
 }
