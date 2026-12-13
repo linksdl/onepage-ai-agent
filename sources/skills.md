@@ -29,7 +29,7 @@
 - **调归属/子领域/领域**：技能点归属改「所属子领域」列；子领域定义与跨领域
   归属改文末「子领域」表；领域本身改「领域」表（领域技能成员自动聚合，无需手填）
 
-当前共 **390** 个技能点（已点亮 16 / 学习中 38 / 待攻克 336）。
+当前共 **392** 个技能点（已点亮 16 / 学习中 38 / 待攻克 338）。
 
 ## 入门（19）
 
@@ -254,6 +254,8 @@
 | `mt` | 机器翻译 | NMT、多语言翻译与译后编辑 | 待攻克 | — | — | 自然语言处理 | 人工智能 L0 2026-11-24 |
 | `summ` | 文本摘要 | 抽取式/生成式、长文档摘要 | 待攻克 | — | — | 自然语言处理 | 人工智能 L0 2026-11-24 |
 | `ie` | 信息抽取 | 事件抽取、关系抽取与结构化输出 | 待攻克 | — | — | 自然语言处理 | 人工智能 L0 2026-11-24 |
+| `syn-parse` | 句法分析 | 成分句法(CKY/内向算法)、依存句法(Eisner/MST)、双仿射打分、转移系统 | 待攻克 | — | — | 自然语言处理 | 动手学自然语言处理 2026-12-13 |
+| `coref` | 篇章与语义分析 | 共指消解(提及聚类/双仿射/下三角掩码)、WordNet 词义资源 | 待攻克 | — | — | 自然语言处理 | 动手学自然语言处理 2026-12-13 |
 | `eval-ml` | 模型评测与 A/B | 离线指标、在线 A/B 与实验设计、数据划分（训练/验证/测试）与防泄漏、基线对照 | 待攻克 | — | — | AI 工程化 | 人工智能 L0 2026-11-24 |
 | `go-lang` | Go | 云原生推理服务、goroutine/channel 并发模型 | 待攻克 | — | — | 编程语言 | 工具平台体系 2026-11-24 |
 | `java` | Java | JVM 生态、企业级平台与大数据侧 | 待攻克 | — | — | 编程语言 | 工具平台体系 2026-11-24 |
@@ -462,7 +464,7 @@
 | 学习路线·AI②机器学习基础 | 线性回归(损失/评估) → 特征工程 → KNN/朴素贝叶斯/HMM → 树模型/SVM/聚类 → 推荐系统 → 数据增强 → 不平衡 → 分布偏移 → 半监督 | ml-linear → loss-func → metrics → feat-eng → knn → naive-bayes → hmm → ml-tree → ml-svm → ml-cluster → rec-system → data-aug → imbalanced → distribution-shift → semi-sup |
 | 学习路线·AI③神经网络核心 | 张量/矩阵微分 → 激活函数 → 归一化 → 初始化 → 训练范式 → 优化器 → 残差连接 → CNN → RNN | dl-tensor → dl-matrixcalc → activation → norm → init → dl-train → dl-opt → residual → dl-cnn → dl-rnn |
 | 学习路线·AI④注意力与 Transformer | 注意力机制 → 位置编码 → Transformer → 词嵌入/对比学习 → 掩码重建 | tf-attention → tf-pos → transformer → embedding → contrastive → mask-recon |
-| 学习路线·AI⑤自然语言处理 | 文本分类 → 情感分析 → 命名实体识别 → 信息抽取 → 机器翻译 → 文本摘要 | nlp-cls → sentiment → ner → ie → mt → summ |
+| 学习路线·AI⑤自然语言处理 | 文本分类 → 情感分析 → 命名实体识别 → 信息抽取 → 句法分析 → 篇章语义 → 机器翻译 → 文本摘要 | nlp-cls → sentiment → ner → ie → syn-parse → coref → mt → summ |
 | 学习路线·AI⑥计算机视觉 | 视觉 Transformer → OCR → 图像编辑 → 开放词汇 → 目标检测 → 图像分割 | vit → ocr → img-edit → open-vocab → cv-det → cv-seg |
 | 学习路线·AI⑦生成模型与多模态 | GAN/VAE → 扩散模型 → 文生图 → 语音识别/合成 → 视频理解/生成 → 音频语言模型 → 全模态 | gan-vae → diffusion → t2i → asr → tts → video-underst → t2v → audio-lm → omni |
 | 学习路线·AI⑧强化学习 | MDP → 策略梯度 → PPO/A2C → DQN → SAC → 稀疏奖励 → 模型型 → 离线 → 多智能体 | rl-mdp → rl-pg → rl-ppo → a2c → dqn → sac → sparse-reward → model-rl → offline-rl → marl |

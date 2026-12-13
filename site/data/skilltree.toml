@@ -1687,6 +1687,22 @@ status = "planned"
 subdomains = ["自然语言处理"]
 
 [[skill]]
+id = "syn-parse"
+name = "句法分析"
+note = "成分句法(CKY/内向算法)、依存句法(Eisner/MST)、双仿射打分、转移系统"
+level = "进阶"
+status = "planned"
+subdomains = ["自然语言处理"]
+
+[[skill]]
+id = "coref"
+name = "篇章与语义分析"
+note = "共指消解(提及聚类/双仿射/下三角掩码)、WordNet 词义资源"
+level = "进阶"
+status = "planned"
+subdomains = ["自然语言处理"]
+
+[[skill]]
 id = "eval-ml"
 name = "模型评测与 A/B"
 note = "离线指标、在线 A/B 与实验设计、数据划分（训练/验证/测试）与防泄漏、基线对照"
@@ -3199,8 +3215,8 @@ skills = ["tf-attention", "tf-pos", "transformer", "embedding", "contrastive", "
 
 [[module]]
 name = "学习路线·AI⑤自然语言处理"
-note = "文本分类 → 情感分析 → 命名实体识别 → 信息抽取 → 机器翻译 → 文本摘要"
-skills = ["nlp-cls", "sentiment", "ner", "ie", "mt", "summ"]
+note = "文本分类 → 情感分析 → 命名实体识别 → 信息抽取 → 句法分析 → 篇章语义 → 机器翻译 → 文本摘要"
+skills = ["nlp-cls", "sentiment", "ner", "ie", "syn-parse", "coref", "mt", "summ"]
 
 [[module]]
 name = "学习路线·AI⑥计算机视觉"
@@ -3486,7 +3502,7 @@ name = "人工智能"
 prefix = "算法"
 note = "算法工程师的地基：经典机器学习方法与深度学习训练工程。"
 color = "#38bdf8"
-skills = ["ml-linear", "metrics", "norm", "activation", "pt-autograd", "pt-data", "ml-tree", "ml-svm", "ml-cluster", "knn", "naive-bayes", "hmm", "dl-cnn", "dl-rnn", "transformer", "dl-train", "cv-det", "cv-seg", "cv-track", "cv-feature", "tf-attention", "tf-pos", "vit", "nlp-cls", "sentiment", "loss-func", "residual", "init", "data-aug", "distribution-shift", "rl-mdp", "rl-pg", "rl-ppo", "embedding", "vlm", "nerf", "gs", "pointcloud", "video-underst", "dqn", "sac", "a2c", "dialog-mgmt", "pose-6d", "depth-est", "mm-fusion", "feat-eng", "imbalanced", "gan-vae", "diffusion", "gnn", "t2i", "asr", "tts", "ocr", "img-edit", "ner", "mt", "summ", "ie", "eval-ml", "rl-lib", "semi-sup", "sparse-reward", "3d-gen", "3d-llm", "rec-system", "quadruped-rl", "mc-td", "contrastive", "mask-recon", "moe", "rl-robot", "model-rl", "offline-rl", "marl", "flow-match", "kg", "safety-align", "automl", "meta-learn", "fed-learn", "t2v", "audio-lm", "omni", "open-vocab", "mlops", "model-monitor", "mamba", "ff-3d", "data-system", "data-loop"]
+skills = ["ml-linear", "metrics", "norm", "activation", "pt-autograd", "pt-data", "ml-tree", "ml-svm", "ml-cluster", "knn", "naive-bayes", "hmm", "dl-cnn", "dl-rnn", "transformer", "dl-train", "cv-det", "cv-seg", "cv-track", "cv-feature", "tf-attention", "tf-pos", "vit", "nlp-cls", "sentiment", "loss-func", "residual", "init", "data-aug", "distribution-shift", "rl-mdp", "rl-pg", "rl-ppo", "embedding", "vlm", "nerf", "gs", "pointcloud", "video-underst", "dqn", "sac", "a2c", "dialog-mgmt", "pose-6d", "depth-est", "mm-fusion", "feat-eng", "imbalanced", "gan-vae", "diffusion", "gnn", "t2i", "asr", "tts", "ocr", "img-edit", "ner", "mt", "summ", "ie", "syn-parse", "coref", "eval-ml", "rl-lib", "semi-sup", "sparse-reward", "3d-gen", "3d-llm", "rec-system", "quadruped-rl", "mc-td", "contrastive", "mask-recon", "moe", "rl-robot", "model-rl", "offline-rl", "marl", "flow-match", "kg", "safety-align", "automl", "meta-learn", "fed-learn", "t2v", "audio-lm", "omni", "open-vocab", "mlops", "model-monitor", "mamba", "ff-3d", "data-system", "data-loop"]
 
 [[domain]]
 name = "大小模型"

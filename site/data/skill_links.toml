@@ -894,7 +894,7 @@ questions = [
 
 [[link]]
 id = "nlp-cls"
-neighbors = ["sentiment", "embedding", "dialog-mgmt", "ner", "mt", "summ", "ie"]
+neighbors = ["sentiment", "embedding", "dialog-mgmt", "ner", "mt", "summ", "ie", "syn-parse"]
 positions = [
   { name = "NLP 算法工程师", domain = "人工智能", salary = "35-56", note = "自然语言理解/语义检索 · 大模型微调与 Function Calling · 端侧部署（猎聘 JD 25-40K·14" },
 ]
@@ -908,7 +908,7 @@ questions = [
 
 [[link]]
 id = "sentiment"
-neighbors = ["nlp-cls", "embedding", "dialog-mgmt", "ner", "mt", "summ", "ie"]
+neighbors = ["nlp-cls", "embedding", "dialog-mgmt", "ner", "mt", "summ", "ie", "syn-parse"]
 positions = [
   { name = "NLP 算法工程师", domain = "人工智能", salary = "35-56", note = "自然语言理解/语义检索 · 大模型微调与 Function Calling · 端侧部署（猎聘 JD 25-40K·14" },
   { name = "具身智能算法工程师", domain = "具身智能", salary = "80-128", note = "Embodied VLM/VLA/VLN/世界模型 · 训练微调部署" },
@@ -2415,7 +2415,7 @@ questions = [
 
 [[link]]
 id = "ner"
-neighbors = ["nlp-cls", "sentiment", "embedding", "dialog-mgmt", "mt", "summ", "ie"]
+neighbors = ["nlp-cls", "sentiment", "embedding", "dialog-mgmt", "mt", "summ", "ie", "syn-parse"]
 positions = [
 ]
 questions = [
@@ -2428,7 +2428,7 @@ questions = [
 
 [[link]]
 id = "mt"
-neighbors = ["nlp-cls", "sentiment", "embedding", "dialog-mgmt", "ner", "summ", "ie"]
+neighbors = ["nlp-cls", "sentiment", "embedding", "dialog-mgmt", "ner", "summ", "ie", "syn-parse"]
 positions = [
 ]
 questions = [
@@ -2441,7 +2441,7 @@ questions = [
 
 [[link]]
 id = "summ"
-neighbors = ["nlp-cls", "sentiment", "embedding", "dialog-mgmt", "ner", "mt", "ie"]
+neighbors = ["nlp-cls", "sentiment", "embedding", "dialog-mgmt", "ner", "mt", "ie", "syn-parse"]
 positions = [
 ]
 questions = [
@@ -2454,11 +2454,27 @@ questions = [
 
 [[link]]
 id = "ie"
-neighbors = ["nlp-cls", "sentiment", "embedding", "dialog-mgmt", "ner", "mt", "summ"]
+neighbors = ["nlp-cls", "sentiment", "embedding", "dialog-mgmt", "ner", "mt", "summ", "syn-parse"]
 positions = [
 ]
 questions = [
   { title = "什么情况用Bert模型，什么情况用LLaMA、ChatGLM类大模型", slug = "2026-12-12-llm-3-3-1-70-318164", position = "大模型算法工程师" },
+]
+
+[[link]]
+id = "syn-parse"
+neighbors = ["nlp-cls", "sentiment", "embedding", "dialog-mgmt", "ner", "mt", "summ", "ie"]
+positions = [
+]
+questions = [
+]
+
+[[link]]
+id = "coref"
+neighbors = ["nlp-cls", "sentiment", "embedding", "dialog-mgmt", "ner", "mt", "summ", "ie"]
+positions = [
+]
+questions = [
 ]
 
 [[link]]
