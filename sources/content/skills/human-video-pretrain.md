@@ -94,7 +94,7 @@ flowchart TD
 ## 推荐学习资源
 
 - [Ego4D 数据集 (arXiv:2110.07058)](https://arxiv.org/abs/2110.07058)
-- [RT-2: Vision-Language-Action Models (arXiv:2307.15809)](https://arxiv.org/abs/2307.15809)
+- [RT-2: Vision-Language-Action Models (arXiv:2307.15818)](https://arxiv.org/abs/2307.15818)
 - [OpenVLA (arXiv:2406.09246)](https://arxiv.org/abs/2406.09246)
 - [LeRobot 官方仓库](https://github.com/huggingface/lerobot)
 - [Data-Centric AI](https://www.datacentricai.org/)

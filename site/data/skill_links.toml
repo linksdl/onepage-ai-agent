@@ -71,6 +71,9 @@ neighbors = ["algo-complexity", "algo-array", "algo-string", "algo-list", "algo-
 positions = [
 ]
 questions = [
+  { title = "请简要说明Dijkstra算法的基本原理及其在机器人路径规划中的应用", slug = "2026-12-08-embodied-1-3-3", position = "具身智能算法工程师" },
+  { title = "A*算法相比Dijkstra算法有哪些改进?请结合实际案例说明这些改", slug = "2026-12-08-embodied-1-3-5", position = "具身智能算法工程师" },
+  { title = "请简要解释A*算法在复杂地形导航中的应用及其优缺点。", slug = "2026-12-08-embodied-6-4-3", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -149,11 +152,11 @@ positions = [
   { name = "Agent 评测工程师", domain = "AI Agent", salary = "40-75", note = "评测集/可观测/安全护栏 · Bad Case 分析与 Agent 效果评估 · LLM 全链路追踪 · 提示注入防御与" },
 ]
 questions = [
-  { title = "问题7：什么是 AUC？", slug = "2026-12-12-alg-2-2-1-30-acf9bc", position = "算法工程师" },
-  { title = "完整的使用流程", slug = "2026-12-12-alg-5-5-1-19-651210", position = "算法工程师" },
-  { title = "为什么 `ProcessPoolExecutor` 受欢迎？", slug = "2026-12-12-alg-7-7-1-7-7b3796", position = "算法工程师" },
-  { title = "如何画ROC曲线", slug = "2026-12-12-dl500-2-2-1-23-40539d", position = "机器学习算法工程师" },
-  { title = "如何计算AUC", slug = "2026-12-12-dl500-2-2-1-25-9a1300", position = "机器学习算法工程师" },
+  { title = "在实际应用中,如何评估多模态情感融合模型的性能?请列举至少三个评估指", slug = "2026-12-08-embodied-12-5-4", position = "具身智能算法工程师" },
+  { title = "如何评估一个多任务强化学习算法的性能?请描述你通常会采用的评估指标和", slug = "2026-12-08-embodied-4-6-3", position = "具身智能算法工程师" },
+  { title = "请结合实际案例,说明如何评估多模态交互系统的性能,并分析影响系统性能", slug = "2026-12-08-embodied-5-4-4", position = "具身智能算法工程师" },
+  { title = "请列举 VLA 模型的核心性能评估指标，说明每种指标的定义和计算方式", slug = "2026-12-08-vla-1-3-1", position = "VLA 算法工程师" },
+  { title = "如何提升 VLA 模型评估的准确性", slug = "2026-12-08-vla-1-3-5", position = "VLA 算法工程师" },
 ]
 
 [[link]]
@@ -175,11 +178,11 @@ positions = [
   { name = "仿真平台开发工程师", domain = "工具平台", salary = "52.5-97.5", note = "多物理引擎仿真内核 · 传感器仿真/GPU 并行训练 · USD 资产（猎聘 JD 35-65K·15薪）" },
 ]
 questions = [
-  { title = "对于需要快速响应且对超调敏感的机器人运动控制场景，你会如何设计一个改", slug = "2026-12-08-embodied-1-1-1", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对PID控制算法的深入理解和实际应用能力，特别是在快速", slug = "2026-12-08-embodied-1-1-2", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对PID参数整定的实际工程能力，要求不仅理解PID控制", slug = "2026-12-08-embodied-1-1-5", position = "具身智能算法工程师" },
-  { title = "本题旨在考察候选人对PID控制核心组成部分的理解程度，重点测试其对*", slug = "2026-12-08-embodied-1-2-1", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人对六自由度工业机器人逆运动学（IK）求解的优化能力，", slug = "2026-12-08-embodied-1-2-2", position = "具身智能算法工程师" },
+  { title = "对于一个六自由度工业机器人,如何优化其逆运动学求解过程以提高实时控制", slug = "2026-12-08-embodied-1-2-1", position = "具身智能算法工程师" },
+  { title = "请比较解析法和数值法在逆运动学求解中的优缺点,并说明在实际应用中如何", slug = "2026-12-08-embodied-1-2-2", position = "具身智能算法工程师" },
+  { title = "在逆运动学求解中,可能会出现多解或无解的情况,请分析可能导致这些情况", slug = "2026-12-08-embodied-1-2-3", position = "具身智能算法工程师" },
+  { title = "对于一个简单的二自由度机械臂,已知连杆⻓度和关节⻆度,如何计算末端执", slug = "2026-12-08-embodied-1-2-4", position = "具身智能算法工程师" },
+  { title = "请解释什么是正运动学和逆运动学,并说明它们在机器人控制中的作用。", slug = "2026-12-08-embodied-1-2-5", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -223,6 +226,8 @@ neighbors = ["bandit", "rl-mdp", "rl-pg", "rl-ppo", "dqn", "sac", "a2c", "rl-lib
 positions = [
 ]
 questions = [
+  { title = "请简要解释Q-Learning算法的基本原理,并说明它与动态规划方法", slug = "2026-12-08-embodied-8-1-3", position = "具身智能算法工程师" },
+  { title = "请描述⻉尔曼方程的含义,并说明它在值函数估计中的应用。", slug = "2026-12-08-embodied-8-2-2", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -231,6 +236,11 @@ neighbors = ["dp-rl", "rl-mdp", "rl-pg", "rl-ppo", "dqn", "sac", "a2c", "rl-lib"
 positions = [
 ]
 questions = [
+  { title = "请结合实际案例,说明如何在机器人自主探索任务中设计合理的奖励函数,以", slug = "2026-12-08-embodied-10-3-2", position = "具身智能算法工程师" },
+  { title = "在实际应用中,如何平衡探索(exploration)和利用(expl", slug = "2026-12-08-embodied-4-1-3", position = "具身智能算法工程师" },
+  { title = "请结合具体代码片段,解释如何实现SARSA算法的探索-利用平衡机制,", slug = "2026-12-08-embodied-4-2-1", position = "具身智能算法工程师" },
+  { title = "当Q-Learning算法在简单环境中出现收敛速度慢的问题时,你会采", slug = "2026-12-08-embodied-4-2-3", position = "具身智能算法工程师" },
+  { title = "在强化学习训练过程中,探索与利用的平衡是一个关键问题,请列举两种常⻅", slug = "2026-12-08-embodied-4-5-4", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -268,6 +278,8 @@ positions = [
   { name = "平台基建工程师", domain = "工具平台", salary = "56-88", note = "CI/CD 与 PaaS · K8s 集群 · Metrics/Trace/Log/Profile 可观测（猎聘 JD " },
 ]
 questions = [
+  { title = "VLA 模型容器化部署的实现方法及优势", slug = "2026-12-08-vla-4-1-18", position = "VLA 算法工程师" },
+  { title = "VLA 模型在 Docker 容器中的部署步骤及优化技巧", slug = "2026-12-08-vla-4-3-4", position = "VLA 算法工程师" },
   { title = "什么是Jenkins？", slug = "2026-12-12-alg-5-5-1-17-ef14bd", position = "算法工程师" },
   { title = "Jenkins的作用", slug = "2026-12-12-alg-5-5-1-18-e52b9d", position = "算法工程师" },
   { title = "什么是Dockerfile", slug = "2026-12-12-alg-8-8-1-3-be8bae", position = "算法工程师" },
@@ -390,11 +402,11 @@ positions = [
   { name = "机器学习算法工程师", domain = "人工智能", salary = "42-70", note = "经典 ML 建模与特征工程 · NLP/扩散/GNN 与系统化实验复现（猎聘 JD 30-50K·14薪）" },
 ]
 questions = [
+  { title = "如何结合HOG特征和SVM分类器实现动态环境中的障碍物检测?请说明关", slug = "2026-12-08-embodied-2-1-4", position = "具身智能算法工程师" },
   { title = "什么是支持向量机", slug = "2026-12-12-dl500-2-2-1-32-097af2", position = "机器学习算法工程师" },
   { title = "核函数特点及其作用", slug = "2026-12-12-dl500-2-2-1-33-2eebec", position = "机器学习算法工程师" },
   { title = "如何理解SVM中的对偶问题", slug = "2026-12-12-dl500-2-2-1-34-230a79", position = "机器学习算法工程师" },
   { title = "生成模型和判别模型的区别", slug = "2026-12-12-dl500-2-2-1-4-5606ff", position = "机器学习算法工程师" },
-  { title = "Why does SVM introduce dual proble", slug = "2026-12-12-dl500-21-21-1-43-894476", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -444,11 +456,11 @@ neighbors = ["ml-cluster", "dl-rnn", "tokenization", "nlp-cls", "sentiment", "em
 positions = [
 ]
 questions = [
+  { title = "对比传统GMM-HMM模型和端到端语音识别模型,分析它们在处理带口音", slug = "2026-12-08-embodied-5-2-4", position = "具身智能算法工程师" },
   { title = "HMM、MEMM vs CRF 对比？", slug = "2026-12-12-dlbook-1-1-1-25-3662ca", position = "深度学习算法工程师" },
   { title = "HMM与CRF的区别？", slug = "2026-12-12-llm-6-6-1-216-93d340", position = "大模型算法工程师" },
   { title = "隐马尔可夫算法中的两个假设是什么？", slug = "2026-12-12-llm-6-6-1-220-b72396", position = "大模型算法工程师" },
   { title = "隐马尔可夫模型三个基本问题是什么？", slug = "2026-12-12-llm-6-6-1-221-6e317b", position = "大模型算法工程师" },
-  { title = "隐马尔可夫模型三个基本问题的联系？", slug = "2026-12-12-llm-6-6-1-222-e07c6e", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -457,11 +469,11 @@ neighbors = ["norm", "activation", "pt-autograd", "pt-data", "dl-rnn", "transfor
 positions = [
 ]
 questions = [
+  { title = "请简要说明卷积神经网络(CNN)在情感识别任务中的基本原理和优势。", slug = "2026-12-08-embodied-12-3-1", position = "具身智能算法工程师" },
+  { title = "请解释什么是图像卷积操作,并说明其在计算机视觉中的作用。", slug = "2026-12-08-embodied-7-1-2", position = "具身智能算法工程师" },
+  { title = "请解释卷积神经网络(CNN)在图像语义分割任务中的基本原理及其优势。", slug = "2026-12-08-embodied-7-2-2", position = "具身智能算法工程师" },
   { title = "问题4：介绍下深度可分离卷积和传统卷积的区别", slug = "2026-12-12-alg-2-2-1-28-e80dcb", position = "算法工程师" },
   { title = "可变形卷积的工作原理", slug = "2026-12-12-alg-6-6-1-2-17eb69", position = "算法工程师" },
-  { title = "D卷积的基本原理", slug = "2026-12-12-alg-6-6-1-3-68211d", position = "算法工程师" },
-  { title = "How to calculate the output value ", slug = "2026-12-12-dl500-22-22-1-10-39402b", position = "机器学习算法工程师" },
-  { title = "When do you use local-conv? When d", slug = "2026-12-12-dl500-22-22-1-43-4ec81a", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -470,11 +482,11 @@ neighbors = ["ml-cluster", "hmm", "tokenization", "nlp-cls", "sentiment", "embed
 positions = [
 ]
 questions = [
+  { title = "请比较分析RNN和Transformer在时序情感数据建模中的性能差", slug = "2026-12-08-embodied-12-3-2", position = "具身智能算法工程师" },
+  { title = "针对间歇性出现的电机过热问题,请设计一个结合时序特征提取和异常检测算", slug = "2026-12-08-embodied-15-2-5", position = "具身智能算法工程师" },
+  { title = "在机器人关节温度监测场景中,你会如何设计基于LSTM的异常检测模型?", slug = "2026-12-08-embodied-15-3-3", position = "具身智能算法工程师" },
+  { title = "对比传统GMM-HMM模型和端到端语音识别模型,分析它们在处理带口音", slug = "2026-12-08-embodied-5-2-4", position = "具身智能算法工程师" },
   { title = "如何提高深度学习系统的性能", slug = "2026-12-12-dl500-13-13-1-23-cbf5b1", position = "机器学习算法工程师" },
-  { title = "为什么需要RNN？", slug = "2026-12-12-dl500-6-6-1-1-5c89e7", position = "机器学习算法工程师" },
-  { title = "图解标准RNN和LSTM的区别", slug = "2026-12-12-dl500-6-6-1-11-57db94", position = "机器学习算法工程师" },
-  { title = "LSTMs与GRUs的区别", slug = "2026-12-12-dl500-6-6-1-12-3badd7", position = "机器学习算法工程师" },
-  { title = "RNNs在NLP中典型应用？", slug = "2026-12-12-dl500-6-6-1-13-66cf74", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -488,11 +500,11 @@ positions = [
   { name = "高性能计算工程师", domain = "工具平台", salary = "52.5-97.5", note = "LLM 推理引擎优化 · CUDA/Triton 算子 · 分布式与量化加速（猎聘 JD 35-65K·15薪）" },
 ]
 questions = [
-  { title = "本题考察候选人对深度学习模型部署优化的实战能力，尤其是针对嵌入式设备", slug = "2026-12-08-embodied-2-2-2", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对多智能体强化学习（MARL）中信用分配问题的解决能力", slug = "2026-12-08-embodied-8-4-3", position = "具身智能算法工程师" },
-  { title = "请说明 VLA 模型中“跨模态对齐”的核心意义，列举 3 种主流的跨", slug = "2026-12-08-vla-1-1-3", position = "VLA 算法工程师" },
-  { title = "GPT 两种模型，说明其在 VLA 语言模块中的应用差异？", slug = "2026-12-08-vla-1-2-2", position = "VLA 算法工程师" },
-  { title = "请说明 VLA 模型中动作生成模块的核心功能，列举 2 种主流的动作", slug = "2026-12-08-vla-1-2-4", position = "VLA 算法工程师" },
+  { title = "请描述一种基于Transformer的多模态记忆编码方法,并分析其在", slug = "2026-12-08-embodied-11-3-2", position = "具身智能算法工程师" },
+  { title = "请比较记忆网络(MemoryNetworks)和外部记忆模块(Ext", slug = "2026-12-08-embodied-11-6-5", position = "具身智能算法工程师" },
+  { title = "设计一个多模态情感特征融合框架,要求整合至少两种不同模态的情感数据,", slug = "2026-12-08-embodied-12-2-4", position = "具身智能算法工程师" },
+  { title = "请比较分析RNN和Transformer在时序情感数据建模中的性能差", slug = "2026-12-08-embodied-12-3-2", position = "具身智能算法工程师" },
+  { title = "设计一个多模态情感识别系统时,如何有效融合视觉、语音和文本特征?请描", slug = "2026-12-08-embodied-12-3-5", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -501,11 +513,11 @@ neighbors = ["norm", "activation", "pt-autograd", "pt-data", "dl-cnn", "dl-rnn",
 positions = [
 ]
 questions = [
+  { title = "请说明 VLA 模型中“端到端训练”的核心定义，对比端到端训练与分模", slug = "2026-12-08-vla-1-2-6", position = "VLA 算法工程师" },
+  { title = "VLA 模型中，强化学习的梯度消失/爆炸问题及解决策略", slug = "2026-12-08-vla-2-2-3", position = "VLA 算法工程师" },
+  { title = "VLA 模型训练过程中的梯度消失/爆炸问题及解决方案", slug = "2026-12-08-vla-4-2-15", position = "VLA 算法工程师" },
+  { title = "VLA 模型过拟合的成因及解决方案", slug = "2026-12-08-vla-4-2-3", position = "VLA 算法工程师" },
   { title = "问题6：Dropout的原理、在训练和测试时的区别？", slug = "2026-12-12-alg-2-2-1-23-129abf", position = "算法工程师" },
-  { title = "DataLoader的作用", slug = "2026-12-12-alg-6-6-1-22-647a50", position = "算法工程师" },
-  { title = "深度学习是否能胜任所有数据集?", slug = "2026-12-12-dl500-13-13-1-2-e72998", position = "机器学习算法工程师" },
-  { title = "如何进行离线计算？", slug = "2026-12-12-dl500-18-18-1-1-d0ecb8", position = "机器学习算法工程师" },
-  { title = "What are the disadvantages of drop", slug = "2026-12-12-dl500-22-22-1-40-346f3c", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -519,11 +531,11 @@ positions = [
   { name = "机器人感知算法工程师", domain = "具身智能", salary = "50-85", note = "6D 位姿估计与场景理解 · 点云处理 · 本体感知融合 · 深度估计与视觉伺服（具身感知 JD）" },
 ]
 questions = [
-  { title = "该题目旨在考察候选人对多模态信息融合技术的现状和未来发展的理解。题目", slug = "2026-12-08-embodied-10-1-3", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人对多模态传感器融合技术的实际应用能力，重点关注深度学", slug = "2026-12-08-embodied-10-1-4", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人在动态光照环境下如何设计鲁棒的计算机视觉算法，核心挑", slug = "2026-12-08-embodied-2-1-4", position = "具身智能算法工程师" },
-  { title = "该题目旨在考察候选人对SIFT（Scale-Invariant Fe", slug = "2026-12-08-embodied-2-2-1", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对深度学习模型部署优化的实战能力，尤其是针对嵌入式设备", slug = "2026-12-08-embodied-2-2-2", position = "具身智能算法工程师" },
+  { title = "在开发机器人自主探索系统时,如何利用多任务学习来同时优化导航、避障和", slug = "2026-12-08-embodied-10-5-1", position = "具身智能算法工程师" },
+  { title = "在实际部署中,如何针对嵌入式设备优化YOLO模型的推理速度?请列举至", slug = "2026-12-08-embodied-2-2-1", position = "具身智能算法工程师" },
+  { title = "FasterR-CNN与SSD在物体检测中的主要区别是什么?请从网络", slug = "2026-12-08-embodied-2-2-2", position = "具身智能算法工程师" },
+  { title = "FasterR-CNN与SSD在物体检测中的主要区别是什么?请从网络", slug = "2026-12-08-embodied-2-2-2", position = "具身智能算法工程师" },
+  { title = "请简要说明YOLO算法的核心思想及其在物体检测中的优势。", slug = "2026-12-08-embodied-2-2-3", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -536,11 +548,6 @@ positions = [
   { name = "机器人感知算法工程师", domain = "具身智能", salary = "50-85", note = "6D 位姿估计与场景理解 · 点云处理 · 本体感知融合 · 深度估计与视觉伺服（具身感知 JD）" },
 ]
 questions = [
-  { title = "该题目考察候选人在多智能体强化学习（MARL）框架下设计群体路径规划", slug = "2026-12-08-embodied-13-4-5", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人在多智能体协作场景下，针对动态环境的任务分解与执行优", slug = "2026-12-08-embodied-13-6-4", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人在动态环境下设计多模态传感器融合算法的能力，重点解决", slug = "2026-12-08-embodied-3-5-4", position = "具身智能算法工程师" },
-  { title = "该题目旨在考察候选人对语音识别系统的基础架构和核心模块的理解程度。题", slug = "2026-12-08-embodied-5-3-1", position = "具身智能算法工程师" },
-  { title = "该题目旨在考察候选人对图像卷积操作这一计算机视觉核心概念的理解程度，", slug = "2026-12-08-embodied-7-1-3", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -550,6 +557,11 @@ positions = [
   { name = "感知算法工程师", domain = "自动驾驶", salary = "70-126", note = "多传感器融合感知 · 2D/3D检测+分割+跟踪 · Occupancy 占用网络 · BEV 真值生成与长尾障碍检出（" },
 ]
 questions = [
+  { title = "假设你正在设计一个多机器人协同搬运系统,突然遇到环境中的动态障碍物(", slug = "2026-12-08-embodied-13-6-2", position = "具身智能算法工程师" },
+  { title = "请分析手势识别技术在服务机器人中的应用场景,并讨论如何优化手势识别的", slug = "2026-12-08-embodied-5-1-2", position = "具身智能算法工程师" },
+  { title = "在构建手势识别深度学习模型时,你会如何设计数据预处理流程以提高模型的", slug = "2026-12-08-embodied-5-3-1", position = "具身智能算法工程师" },
+  { title = "请描述一个你解决过的实际手势识别问题,包括遇到的挑战、采用的算法方案", slug = "2026-12-08-embodied-5-3-2", position = "具身智能算法工程师" },
+  { title = "在多人交互场景中,如何设计手势识别算法以区分不同用户的手势并避免误识", slug = "2026-12-08-embodied-5-3-3", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -562,11 +574,11 @@ positions = [
   { name = "VLA 算法工程师", domain = "具身智能", salary = "60-97.5", note = "视触觉融合 VLA 基座 · 柔性操作/长时序任务 · Sim2Real 真机落地（40-65K/月 ×15薪）" },
 ]
 questions = [
-  { title = "本题考察候选人对PID控制器实际应用问题的深入理解，特别是积分饱和现", slug = "2026-12-08-embodied-1-1-3", position = "具身智能算法工程师" },
-  { title = "本题考察候选人在多机器人协同工作场景下对路径规划算法的综合应用能力。", slug = "2026-12-08-embodied-1-3-2", position = "具身智能算法工程师" },
-  { title = "本题旨在考察候选人对Dijkstra算法的核心原理及其在机器人路径规", slug = "2026-12-08-embodied-1-3-4", position = "具身智能算法工程师" },
-  { title = "本题旨在考察候选人如何将数字孪生技术与具身智能结合，解决工业4.0中", slug = "2026-12-08-embodied-10-1-1", position = "具身智能算法工程师" },
-  { title = "该题目旨在考察候选人对多模态信息融合技术的现状和未来发展的理解。题目", slug = "2026-12-08-embodied-10-1-3", position = "具身智能算法工程师" },
+  { title = "在面部表情情感识别任务中,你会选择哪些特征提取方法?请说明选择依据。", slug = "2026-12-08-embodied-12-2-1", position = "具身智能算法工程师" },
+  { title = "针对具身智能的特殊需求,传统视觉算法需要做哪些改进以适应实时性、低功", slug = "2026-12-08-embodied-2-1-1", position = "具身智能算法工程师" },
+  { title = "在光照条件剧烈变化的室内环境中,你会采用哪些计算机视觉技术来保证机器", slug = "2026-12-08-embodied-2-1-3", position = "具身智能算法工程师" },
+  { title = "如何结合HOG特征和SVM分类器实现动态环境中的障碍物检测?请说明关", slug = "2026-12-08-embodied-2-1-4", position = "具身智能算法工程师" },
+  { title = "请描述SIFT特征提取算法的基本原理及其在机器人环境感知中的应用场景", slug = "2026-12-08-embodied-7-1-1", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -580,11 +592,11 @@ positions = [
   { name = "具身智能大模型算法专家", domain = "具身智能", salary = "75-120", note = "VLA/世界模型体系设计 · Sim2Real/具身 RL · 从 0 到 1 搭建" },
 ]
 questions = [
-  { title = "SimM方法", slug = "2026-12-12-alg-1-1-1-11-6b036b", position = "算法工程师" },
-  { title = "问题6：可以介绍一下 attention 机制吗？", slug = "2026-12-12-alg-2-2-1-3-1bd0c1", position = "算法工程师" },
-  { title = "问题7：关于 attention 机制，三个矩阵 Q,K,V的作用是", slug = "2026-12-12-alg-2-2-1-4-ff3c6d", position = "算法工程师" },
-  { title = "问题1：为什么 self-attention 可以堆叠多层，有什么作", slug = "2026-12-12-alg-2-2-1-6-37422d", position = "算法工程师" },
-  { title = "问题2：多头有什么作用？如果想让不同头之间有交互，可以怎么做？", slug = "2026-12-12-alg-2-2-1-7-b51e08", position = "算法工程师" },
+  { title = "针对动态环境下的多模态融合任务,如何设计一个端到端的深度学习框架,使", slug = "2026-12-08-embodied-3-4-4", position = "具身智能算法工程师" },
+  { title = "在多模态融合中,如何利用注意力机制来提升模型对不同传感器数据的利用效", slug = "2026-12-08-embodied-3-4-5", position = "具身智能算法工程师" },
+  { title = "Transformer结构在视觉-激光雷达融合任务中有哪些优势?请结", slug = "2026-12-08-embodied-3-6-2", position = "具身智能算法工程师" },
+  { title = "在多模态人机交互系统中,如何有效融合语音、视觉和触觉等不同模态的信息", slug = "2026-12-08-embodied-5-1-4", position = "具身智能算法工程师" },
+  { title = "请描述一种你熟悉的多模态融合算法,并解释其在实际应用中的优势和局限性", slug = "2026-12-08-embodied-5-4-2", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -606,11 +618,11 @@ neighbors = ["ml-cluster", "hmm", "dl-rnn", "nlp-cls", "sentiment", "embedding",
 positions = [
 ]
 questions = [
+  { title = "在语音识别技术中,如何处理多语种混合输入的场景?请结合具身智能的应用", slug = "2026-12-08-embodied-5-6-3", position = "具身智能算法工程师" },
+  { title = "请解释 VLA 模型中“动作表征”的定义和核心作用，说明构建动作表征", slug = "2026-12-08-vla-1-1-4", position = "VLA 算法工程师" },
+  { title = "VLA 动作生成中，动作表示方法及选型依据", slug = "2026-12-08-vla-3-1-4", position = "VLA 算法工程师" },
+  { title = "离散动作与连续动作在 VLA 生成中的适配场景及转换方法", slug = "2026-12-08-vla-3-1-9", position = "VLA 算法工程师" },
   { title = "Byte-Pair Encoding(BPE) 如何构建词典？", slug = "2026-12-12-llm-1-1-1-26-1fdd29", position = "大模型算法工程师" },
-  { title = "WordPiece 与 BPE 异同点是什么？", slug = "2026-12-12-llm-1-1-1-27-ebb9e7", position = "大模型算法工程师" },
-  { title = "为什么需要构建中文tokenization？", slug = "2026-12-12-llm-1-1-1-29-dc6cb0", position = "大模型算法工程师" },
-  { title = "如何构建中文的词库？", slug = "2026-12-12-llm-1-1-1-31-519a6f", position = "大模型算法工程师" },
-  { title = "如何合并英文词表和中文词表？", slug = "2026-12-12-llm-1-1-1-33-92e7e3", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -627,11 +639,11 @@ neighbors = ["react", "struct-out", "prompt-eng", "decode-strategy", "reflection
 positions = [
 ]
 questions = [
+  { title = "在具身智能系统中,如何结合大语言模型(如GPT系列)提升机器人的自主", slug = "2026-12-08-embodied-10-6-4", position = "具身智能算法工程师" },
   { title = "什么是思维链提示？", slug = "2026-12-12-llm-6-6-1-1-9826ac", position = "大模型算法工程师" },
   { title = "如果需要你对思维链提示进行改进，你觉得你会改进哪些地方？", slug = "2026-12-12-llm-6-6-1-11-f4edcf", position = "大模型算法工程师" },
   { title = "思维链提示未来研究方向？", slug = "2026-12-12-llm-6-6-1-12-fcf8ad", position = "大模型算法工程师" },
   { title = "什么是思维链 Chain-of-Thought（COT）？", slug = "2026-12-12-llm-6-6-1-13-acde16", position = "大模型算法工程师" },
-  { title = "思维链 Chain-of-Thought（COT）是思路是什么？", slug = "2026-12-12-llm-6-6-1-14-a074e9", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -676,6 +688,7 @@ positions = [
   { name = "AI Agent 研发工程师", domain = "AI Agent", salary = "72-96", note = "业务问题定义与归因 · Agent 架构设计与核心闭环工程 · 评测与观测体系 · 性能成本与稳定性治理（45-60K/" },
 ]
 questions = [
+  { title = "VLA 模型部署与业务系统的联动方法", slug = "2026-12-08-vla-4-3-26", position = "VLA 算法工程师" },
   { title = "**1. 什么是API？**", slug = "2026-12-12-alg-8-8-1-9-7dae4d", position = "算法工程师" },
 ]
 
@@ -709,6 +722,10 @@ neighbors = ["ros2", "v2x", "can-tools", "multisensor-calib", "ad-safety", "rt-p
 positions = [
 ]
 questions = [
+  { title = "在部署物体检测模型到边缘设备时,你会如何评估和选择适合的硬件加速方案", slug = "2026-12-08-embodied-2-5-4", position = "具身智能算法工程师" },
+  { title = "VLA 模型在车载场景部署的核心要点及优化", slug = "2026-12-08-vla-4-1-15", position = "VLA 算法工程师" },
+  { title = "VLA 模型在车载场景部署的核心难点及解决方案", slug = "2026-12-08-vla-4-3-6", position = "VLA 算法工程师" },
+  { title = "5.5 VLA 算法在车载智能场景中的综合应用及优化策略", slug = "2026-12-08-vla-5-5", position = "VLA 算法工程师" },
 ]
 
 [[link]]
@@ -738,11 +755,11 @@ positions = [
   { name = "VLA 算法工程师", domain = "具身智能", salary = "60-97.5", note = "视触觉融合 VLA 基座 · 柔性操作/长时序任务 · Sim2Real 真机落地（40-65K/月 ×15薪）" },
 ]
 questions = [
-  { title = "该题目考察候选人对PID控制器参数调整的实际应用能力，重点聚焦在系统", slug = "2026-12-08-embodied-1-1-4", position = "具身智能算法工程师" },
-  { title = "本题考察候选人在多机器人协同工作场景下对路径规划算法的综合应用能力。", slug = "2026-12-08-embodied-1-3-2", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人在动力学建模与控制场景下应对未知外力干扰的能力。核心", slug = "2026-12-08-embodied-1-4-2", position = "具身智能算法工程师" },
-  { title = "该题目旨在考察候选人对机器人动力学建模的基础概念及其在运动控制中实际", slug = "2026-12-08-embodied-1-4-4", position = "具身智能算法工程师" },
-  { title = "该题候选人在多机器人协同控制场景下的系统设计能力，要求从任务分配、划", slug = "2026-12-08-embodied-1-6-2", position = "具身智能算法工程师" },
+  { title = "请简要说明机器人感知系统中视觉传感器和激光雷达的工作原理及其各自的优", slug = "2026-12-08-embodied-10-1-4", position = "具身智能算法工程师" },
+  { title = "视觉SLAM和激光SLAM各有哪些优缺点?在实际应用中应如何选择?", slug = "2026-12-08-embodied-10-4-1", position = "具身智能算法工程师" },
+  { title = "在设计碰撞避免算法时,你会考虑哪些关键因素来确保机器人与人类之间的安", slug = "2026-12-08-embodied-14-5-4", position = "具身智能算法工程师" },
+  { title = "在机器人自我诊断系统中,你认为哪些传感器数据是最关键的?请说明原因。", slug = "2026-12-08-embodied-15-1-1", position = "具身智能算法工程师" },
+  { title = "在机器人自我诊断过程中,如何处理传感器噪声和不确定性对诊断结果的影响", slug = "2026-12-08-embodied-15-1-2", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -754,6 +771,11 @@ positions = [
   { name = "自动驾驶大模型/端到端算法工程师", domain = "自动驾驶", salary = "37.5-75", note = "LLM/VLM 多模态感知 · 端到端预测决策规划 · 车端准实时部署（25-50K/月 ×15薪）" },
 ]
 questions = [
+  { title = "如何利用深度学习技术实现视觉数据和激光雷达数据的融合?请描述一种你熟", slug = "2026-12-08-embodied-10-1-3", position = "具身智能算法工程师" },
+  { title = "请分析激光雷达点云数据和摄像头图像数据在特征表达上的差异,并说明这些", slug = "2026-12-08-embodied-3-1-1", position = "具身智能算法工程师" },
+  { title = "请简要解释什么是早期融合和晚期融合,并说明它们在多模态传感器融合中的", slug = "2026-12-08-embodied-3-4-1", position = "具身智能算法工程师" },
+  { title = "针对动态环境下的多模态融合任务,如何设计一个端到端的深度学习框架,使", slug = "2026-12-08-embodied-3-4-4", position = "具身智能算法工程师" },
+  { title = "在多模态融合中,如何利用注意力机制来提升模型对不同传感器数据的利用效", slug = "2026-12-08-embodied-3-4-5", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -767,11 +789,11 @@ positions = [
   { name = "VLA 算法工程师", domain = "具身智能", salary = "60-97.5", note = "视触觉融合 VLA 基座 · 柔性操作/长时序任务 · Sim2Real 真机落地（40-65K/月 ×15薪）" },
 ]
 questions = [
-  { title = "本题旨在考察候选人对PID控制核心组成部分的理解程度，重点测试其对*", slug = "2026-12-08-embodied-1-2-1", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人对六自由度工业机器人逆运动学（IK）求解的优化能力，", slug = "2026-12-08-embodied-1-2-2", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对逆运动学求解方法的深入理解，要求从解析法和数值法两类", slug = "2026-12-08-embodied-1-2-3", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对正运动学基础概念的理解和计算能力。题目设定了一个典型", slug = "2026-12-08-embodied-1-2-5", position = "具身智能算法工程师" },
-  { title = "该题目旨在考察候选人对机器人运动学基础理论的掌握程度，尤其是正运动学", slug = "2026-12-08-embodied-1-3-1", position = "具身智能算法工程师" },
+  { title = "在多机器人协同工作的场景下,如何设计路径规划算法以避免碰撞并优化整体", slug = "2026-12-08-embodied-1-3-1", position = "具身智能算法工程师" },
+  { title = "在动态环境中,RRT算法如何实现机器人的实时避障?请描述其核心思想和", slug = "2026-12-08-embodied-1-3-2", position = "具身智能算法工程师" },
+  { title = "请简要说明Dijkstra算法的基本原理及其在机器人路径规划中的应用", slug = "2026-12-08-embodied-1-3-3", position = "具身智能算法工程师" },
+  { title = "当机器人在狭窄通道中运动时,传统的路径规划算法可能会遇到什么问题?你", slug = "2026-12-08-embodied-1-3-4", position = "具身智能算法工程师" },
+  { title = "A*算法相比Dijkstra算法有哪些改进?请结合实际案例说明这些改", slug = "2026-12-08-embodied-1-3-5", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -792,6 +814,11 @@ positions = [
   { name = "仿真平台开发工程师", domain = "工具平台", salary = "52.5-97.5", note = "多物理引擎仿真内核 · 传感器仿真/GPU 并行训练 · USD 资产（猎聘 JD 35-65K·15薪）" },
 ]
 questions = [
+  { title = "在多模态学习中,如何处理不同模态数据的时间同步问题?请结合具体传感器", slug = "2026-12-08-embodied-11-3-3", position = "具身智能算法工程师" },
+  { title = "当前多智能体系统研究面临的主要挑战有哪些?针对这些挑战,你认为未来的", slug = "2026-12-08-embodied-13-1-1", position = "具身智能算法工程师" },
+  { title = "针对大规模多机器人系统(100+机器人),请提出一种分层通信架构设计", slug = "2026-12-08-embodied-13-2-1", position = "具身智能算法工程师" },
+  { title = "在多机器人协同探索未知环境时,如何设计通信协议和信息共享策略来平衡探", slug = "2026-12-08-embodied-13-2-2", position = "具身智能算法工程师" },
+  { title = "请描述一种多机器人系统中动态通信拓扑的优化方法,并分析其对系统整体性", slug = "2026-12-08-embodied-13-2-3", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -801,6 +828,7 @@ positions = [
   { name = "机器人系统工程师", domain = "具身智能", salary = "45-80", note = "ROS2 实时部署与系统集成 · 策略-控制接口 · 实时控制回路 ·  EtherCAT 总线与端侧推理（具身系统 J" },
 ]
 questions = [
+  { title = "请简要说明在多机器人系统中,ROS和MQTT这两种通信协议各自的优缺", slug = "2026-12-08-embodied-13-2-5", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -813,11 +841,11 @@ positions = [
   { name = "高性能计算工程师", domain = "工具平台", salary = "52.5-97.5", note = "LLM 推理引擎优化 · CUDA/Triton 算子 · 分布式与量化加速（猎聘 JD 35-65K·15薪）" },
 ]
 questions = [
-  { title = "什么是异构计算？", slug = "2026-12-12-dl500-15-15-1-1-0c09fc", position = "机器学习算法工程师" },
-  { title = "如何通俗理解GPU的架构？", slug = "2026-12-12-dl500-15-15-1-3-ae2f46", position = "机器学习算法工程师" },
-  { title = "CUDA 核心是什么？", slug = "2026-12-12-dl500-15-15-1-4-321752", position = "机器学习算法工程师" },
-  { title = "为什么要使用GPU？", slug = "2026-12-12-dl500-15-15-1-5-734108", position = "机器学习算法工程师" },
-  { title = "常用基础软件安装？", slug = "2026-12-12-dl500-15-15-1-7-68f6ea", position = "机器学习算法工程师" },
+  { title = "请描述一个你使用硬件加速(如GPU或TPU)优化实时感知算法的实际案", slug = "2026-12-08-embodied-7-5-2", position = "具身智能算法工程师" },
+  { title = "请简要说明在实时感知系统中,常用的算法加速技术有哪些?", slug = "2026-12-08-embodied-7-5-5", position = "具身智能算法工程师" },
+  { title = "请简要说明在实时感知系统中,常用的算法加速技术有哪些?", slug = "2026-12-08-embodied-7-5-5", position = "具身智能算法工程师" },
+  { title = "在设计机器人仿真环境时,如何优化物理引擎的计算性能以支持大规模场景的", slug = "2026-12-08-embodied-9-2-1", position = "具身智能算法工程师" },
+  { title = "设计一个多模态传感器仿真系统时,如何平衡仿真精度与计算效率之间的矛盾", slug = "2026-12-08-embodied-9-3-4", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -848,7 +876,11 @@ positions = [
   { name = "感知算法工程师", domain = "自动驾驶", salary = "70-126", note = "多传感器融合感知 · 2D/3D检测+分割+跟踪 · Occupancy 占用网络 · BEV 真值生成与长尾障碍检出（" },
 ]
 questions = [
-  { title = "What are the comparison test metho", slug = "2026-12-12-dl500-21-21-1-35-259304", position = "机器学习算法工程师" },
+  { title = "Transformer结构在视觉-激光雷达融合任务中有哪些优势?请结", slug = "2026-12-08-embodied-3-6-2", position = "具身智能算法工程师" },
+  { title = "Transformer架构在计算机视觉领域有哪些优势?请举例说明其在", slug = "2026-12-08-embodied-7-6-3", position = "具身智能算法工程师" },
+  { title = "针对动态复杂环境下的实时语义分割需求,如何设计一个兼顾精度和效率的轻", slug = "2026-12-08-embodied-7-6-5", position = "具身智能算法工程师" },
+  { title = "请详细说明 VLA 模型中视觉感知模块的核心功能，列举 2种常用的视", slug = "2026-12-08-vla-1-2-1", position = "VLA 算法工程师" },
+  { title = "请阐述 VLA 模型中跨模态融合模块的核心作用，列举 3 种主流的融", slug = "2026-12-08-vla-1-2-3", position = "VLA 算法工程师" },
 ]
 
 [[link]]
@@ -860,6 +892,9 @@ positions = [
   { name = "仿真平台开发工程师", domain = "工具平台", salary = "52.5-97.5", note = "多物理引擎仿真内核 · 传感器仿真/GPU 并行训练 · USD 资产（猎聘 JD 35-65K·15薪）" },
 ]
 questions = [
+  { title = "对比Gazebo、PyBullet和MuJoCo这三种主流机器人仿真", slug = "2026-12-08-embodied-9-1-4", position = "具身智能算法工程师" },
+  { title = "在设计机器人仿真环境时,如何优化物理引擎的计算性能以支持大规模场景的", slug = "2026-12-08-embodied-9-2-1", position = "具身智能算法工程师" },
+  { title = "请简要说明物理引擎在机器人仿真环境中的作用,并列举两个常⻅的物理引擎", slug = "2026-12-08-embodied-9-2-2", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -872,6 +907,11 @@ positions = [
   { name = "仿真平台开发工程师", domain = "工具平台", salary = "52.5-97.5", note = "多物理引擎仿真内核 · 传感器仿真/GPU 并行训练 · USD 资产（猎聘 JD 35-65K·15薪）" },
 ]
 questions = [
+  { title = "在机器人控制中,仿真到现实的迁移(Sim2Real)是一个常⻅挑战,", slug = "2026-12-08-embodied-8-6-4", position = "具身智能算法工程师" },
+  { title = "在设计一个用于机械臂抓取任务训练的仿真环境时,你需要考虑哪些关键物理", slug = "2026-12-08-embodied-9-1-2", position = "具身智能算法工程师" },
+  { title = "对比Gazebo、PyBullet和MuJoCo这三种主流机器人仿真", slug = "2026-12-08-embodied-9-1-4", position = "具身智能算法工程师" },
+  { title = "在设计机器人仿真环境时,如何优化物理引擎的计算性能以支持大规模场景的", slug = "2026-12-08-embodied-9-2-1", position = "具身智能算法工程师" },
+  { title = "请简要说明物理引擎在机器人仿真环境中的作用,并列举两个常⻅的物理引擎", slug = "2026-12-08-embodied-9-2-2", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -890,6 +930,7 @@ positions = [
   { name = "NLP 算法工程师", domain = "人工智能", salary = "35-56", note = "自然语言理解/语义检索 · 大模型微调与 Function Calling · 端侧部署（猎聘 JD 25-40K·14" },
 ]
 questions = [
+  { title = "请列举并简要描述三种常⻅的情感识别方法(如面部表情、语音情感分析等)", slug = "2026-12-08-embodied-5-5-2", position = "具身智能算法工程师" },
   { title = "文本分类的具体流程？", slug = "2026-12-12-llm-6-6-1-204-cd9be8", position = "大模型算法工程师" },
 ]
 
@@ -901,11 +942,11 @@ positions = [
   { name = "具身智能算法工程师", domain = "具身智能", salary = "80-128", note = "Embodied VLM/VLA/VLN/世界模型 · 训练微调部署" },
 ]
 questions = [
-  { title = "该题目旨在考察候选人对情感计算领域的现状和未来发展的理解。题目分为两", slug = "2026-12-08-embodied-12-1-4", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人在情感计算领域对面部表情特征提取技术的掌握程度。需要", slug = "2026-12-08-embodied-12-2-2", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对多模态情感计算的系统性设计能力，重点评估以下维度： ", slug = "2026-12-08-embodied-12-2-5", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对卷积神经网络（CNN）在情感识别任务中的应用理解。重", slug = "2026-12-08-embodied-12-3-2", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人在多模态情感交互场景下的算法设计能力，重点关注情感表", slug = "2026-12-08-embodied-12-4-3", position = "具身智能算法工程师" },
+  { title = "在设计机器人情感生成算法时,你会考虑哪些关键因素以确保生成的情感表达", slug = "2026-12-08-embodied-12-1-1", position = "具身智能算法工程师" },
+  { title = "情感识别通常涉及哪些模态的数据?请列举并说明每种模态在情感识别中的优", slug = "2026-12-08-embodied-12-1-2", position = "具身智能算法工程师" },
+  { title = "当前情感计算领域面临的主要挑战是什么?针对这些挑战,你认为未来的研究", slug = "2026-12-08-embodied-12-1-3", position = "具身智能算法工程师" },
+  { title = "请结合具体案例,说明情感计算技术如何提升服务机器人在养老院场景中的用", slug = "2026-12-08-embodied-12-1-4", position = "具身智能算法工程师" },
+  { title = "请简要解释情感计算的定义及其在机器人领域的核心作用。", slug = "2026-12-08-embodied-12-1-5", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -914,11 +955,11 @@ neighbors = ["norm", "activation", "pt-autograd", "pt-data", "dl-cnn", "dl-rnn",
 positions = [
 ]
 questions = [
+  { title = "请列举 VLA 模型中常用的损失函数，说明每种损失函数的核心作用，适", slug = "2026-12-08-vla-1-2-7", position = "VLA 算法工程师" },
   { title = "问题4：为什么不用 MSE 分类用交叉熵？", slug = "2026-12-12-alg-2-2-1-1-89e9a2", position = "算法工程师" },
   { title = "问题1：分类问题的交叉熵是什么？", slug = "2026-12-12-alg-2-2-1-18-457a87", position = "算法工程师" },
   { title = "问题2：分类问题是否可以用MSE？", slug = "2026-12-12-alg-2-2-1-19-acc995", position = "算法工程师" },
   { title = "**一、权重0初始化能否更新？**", slug = "2026-12-12-alg-6-6-1-20-3ed92f", position = "算法工程师" },
-  { title = "常见的损失函数有哪些?", slug = "2026-12-12-dl500-13-13-1-8-e6fbf2", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -952,6 +993,11 @@ positions = [
   { name = "VLA 算法工程师", domain = "具身智能", salary = "60-97.5", note = "视触觉融合 VLA 基座 · 柔性操作/长时序任务 · Sim2Real 真机落地（40-65K/月 ×15薪）" },
 ]
 questions = [
+  { title = "当将预训练模型迁移到新的机器人任务时,你会采用哪些策略来避免负迁移问", slug = "2026-12-08-embodied-10-5-4", position = "具身智能算法工程师" },
+  { title = "面对具身智能系统在跨场景任务中的泛化能力不足问题,你会采取哪些策略来", slug = "2026-12-08-embodied-10-6-1", position = "具身智能算法工程师" },
+  { title = "在实际应用中,迁移学习可能会遇到负迁移的问题。请分析导致负迁移的常⻅", slug = "2026-12-08-embodied-11-5-3", position = "具身智能算法工程师" },
+  { title = "如何处理语音情感数据中的噪声干扰问题?请描述你的技术方案。", slug = "2026-12-08-embodied-12-2-2", position = "具身智能算法工程师" },
+  { title = "在机器人情感识别系统中,如何处理不同文化背景下情感表达的差异性?请谈", slug = "2026-12-08-embodied-12-3-4", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -978,6 +1024,11 @@ neighbors = ["ml-linear", "metrics", "ml-tree", "ml-svm", "pgm-em", "ml-cluster"
 positions = [
 ]
 questions = [
+  { title = "当前多模态信息融合技术面临的主要挑战有哪些?针对这些挑战,你认为未来", slug = "2026-12-08-embodied-10-1-2", position = "具身智能算法工程师" },
+  { title = "请分析深度强化学习(如DQN、PPO等)在具身智能系统中的挑战,并提", slug = "2026-12-08-embodied-10-3-5", position = "具身智能算法工程师" },
+  { title = "当将预训练模型迁移到新的机器人任务时,你会采用哪些策略来避免负迁移问", slug = "2026-12-08-embodied-10-5-4", position = "具身智能算法工程师" },
+  { title = "面对具身智能系统在跨场景任务中的泛化能力不足问题,你会采取哪些策略来", slug = "2026-12-08-embodied-10-6-1", position = "具身智能算法工程师" },
+  { title = "在机器人快速适应新任务的过程中,可能会遇到哪些挑战?请结合元学习的原", slug = "2026-12-08-embodied-11-1-3", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -986,7 +1037,11 @@ neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "template-matc
 positions = [
 ]
 questions = [
-  { title = "简述“模型膨胀（Model Bloating）”问题，并提供解决方案", slug = "2026-12-12-llm-14-14-1-153-9f06b4", position = "大模型算法工程师" },
+  { title = "针对具身智能的特殊需求,传统视觉算法需要做哪些改进以适应实时性、低功", slug = "2026-12-08-embodied-2-1-1", position = "具身智能算法工程师" },
+  { title = "请解释图像处理中的滤波操作有哪些常⻅类型,并说明它们在机器人环境感知", slug = "2026-12-08-embodied-2-1-2", position = "具身智能算法工程师" },
+  { title = "在点云处理中,常用的滤波方法有哪些?请结合实际应用场景说明它们的作用", slug = "2026-12-08-embodied-2-4-3", position = "具身智能算法工程师" },
+  { title = "请解释什么是图像卷积操作,并说明其在计算机视觉中的作用。", slug = "2026-12-08-embodied-7-1-2", position = "具身智能算法工程师" },
+  { title = "针对光照变化剧烈的室外环境,你会如何设计一个鲁棒的视觉感知系统来确保", slug = "2026-12-08-embodied-7-1-5", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -1003,6 +1058,7 @@ neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "image-filter"
 positions = [
 ]
 questions = [
+  { title = "请解释图像处理中的滤波操作有哪些常⻅类型,并说明它们在机器人环境感知", slug = "2026-12-08-embodied-2-1-2", position = "具身智能算法工程师" },
   { title = "How to understand Internal Covaria", slug = "2026-12-12-dl500-22-22-1-42-3886cb", position = "机器学习算法工程师" },
 ]
 
@@ -1012,6 +1068,7 @@ neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "image-filter"
 positions = [
 ]
 questions = [
+  { title = "请解释ORB-SLAM中的特征提取与匹配过程,并讨论其在动态环境中的", slug = "2026-12-08-embodied-2-4-1", position = "具身智能算法工程师" },
   { title = "fasttext 的改进，特征 hash 的作用", slug = "2026-12-12-llm-14-14-1-53-4876a8", position = "大模型算法工程师" },
   { title = "fastText的分类过程？fastText的优点？", slug = "2026-12-12-llm-6-6-1-205-6fd24d", position = "大模型算法工程师" },
 ]
@@ -1022,7 +1079,11 @@ neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "image-filter"
 positions = [
 ]
 questions = [
-  { title = "传统图像处理提取的 sift 特征是什么意思？", slug = "2026-12-12-llm-14-14-1-194-b474dc", position = "大模型算法工程师" },
+  { title = "请描述SIFT特征提取算法的基本原理,并讨论其在机器人视觉定位中的优", slug = "2026-12-08-embodied-2-1-5", position = "具身智能算法工程师" },
+  { title = "请描述SIFT特征提取算法的基本原理,并讨论其在机器人视觉定位中的优", slug = "2026-12-08-embodied-2-1-5", position = "具身智能算法工程师" },
+  { title = "请解释ORB-SLAM中的特征提取与匹配过程,并讨论其在动态环境中的", slug = "2026-12-08-embodied-2-4-1", position = "具身智能算法工程师" },
+  { title = "请描述SIFT特征提取算法的基本原理及其在机器人环境感知中的应用场景", slug = "2026-12-08-embodied-7-1-1", position = "具身智能算法工程师" },
+  { title = "请简要说明点云数据的基本特点,以及在机器人环境感知中处理点云的常用方", slug = "2026-12-08-embodied-7-3-5", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -1057,11 +1118,11 @@ neighbors = ["ml-linear", "metrics", "ml-tree", "ml-svm", "pgm-em", "ml-cluster"
 positions = [
 ]
 questions = [
-  { title = "什么是迁移学习？", slug = "2026-12-12-dl500-11-11-1-1-d24ebf", position = "机器学习算法工程师" },
-  { title = "迁移学习的基本思路有哪些？", slug = "2026-12-12-dl500-11-11-1-10-a3154d", position = "机器学习算法工程师" },
-  { title = "统计特征对齐方法", slug = "2026-12-12-dl500-11-11-1-11-ede6be", position = "机器学习算法工程师" },
-  { title = "为什么需要迁移学习？", slug = "2026-12-12-dl500-11-11-1-2-d0c22f", position = "机器学习算法工程师" },
-  { title = "迁移学习的基本问题有哪些？", slug = "2026-12-12-dl500-11-11-1-3-279c92", position = "机器学习算法工程师" },
+  { title = "在开发机器人自主探索系统时,如何利用多任务学习来同时优化导航、避障和", slug = "2026-12-08-embodied-10-5-1", position = "具身智能算法工程师" },
+  { title = "请简要解释多任务学习和迁移学习的基本概念,并说明它们在机器人自主决策", slug = "2026-12-08-embodied-10-5-2", position = "具身智能算法工程师" },
+  { title = "当将预训练模型迁移到新的机器人任务时,你会采用哪些策略来避免负迁移问", slug = "2026-12-08-embodied-10-5-4", position = "具身智能算法工程师" },
+  { title = "在机器人多任务学习中,如何设计网络结构以同时优化多个任务?请结合具体", slug = "2026-12-08-embodied-10-5-5", position = "具身智能算法工程师" },
+  { title = "请简要解释什么是元学习,并说明它在机器人快速适应新任务中的作用。", slug = "2026-12-08-embodied-11-1-2", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -1092,11 +1153,11 @@ neighbors = ["os"]
 positions = [
 ]
 questions = [
-  { title = "什么是深度网络自适应？", slug = "2026-12-12-dl500-11-11-1-15-968b59", position = "机器学习算法工程师" },
-  { title = "有哪些经典的网络模型值得我们去学习的？", slug = "2026-12-12-dl500-12-12-1-14-586ce9", position = "机器学习算法工程师" },
-  { title = "极端批样本数量下，如何训练网络？", slug = "2026-12-12-dl500-14-14-1-8-0a46ab", position = "机器学习算法工程师" },
-  { title = "网络压缩未来研究方向有哪些？", slug = "2026-12-12-dl500-16-16-1-4-0216f2", position = "机器学习算法工程师" },
-  { title = "什么是神经网络", slug = "2026-12-12-dl500-2-2-1-1-83f711", position = "机器学习算法工程师" },
+  { title = "针对大规模多机器人系统(100+机器人),请提出一种分层通信架构设计", slug = "2026-12-08-embodied-13-2-1", position = "具身智能算法工程师" },
+  { title = "针对大规模多机器人系统(100+机器人),请提出一种分层通信架构设计", slug = "2026-12-08-embodied-13-2-1", position = "具身智能算法工程师" },
+  { title = "在多机器人协同探索未知环境时,如何设计通信协议和信息共享策略来平衡探", slug = "2026-12-08-embodied-13-2-2", position = "具身智能算法工程师" },
+  { title = "请描述一种多机器人系统中动态通信拓扑的优化方法,并分析其对系统整体性", slug = "2026-12-08-embodied-13-2-3", position = "具身智能算法工程师" },
+  { title = "在多机器人协作任务中,如何设计一个高效的信息共享机制来避免信息冗余和", slug = "2026-12-08-embodied-13-2-4", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -1113,11 +1174,11 @@ neighbors = ["pt-amp", "cuda", "cpp-perf", "tuning", "simd", "dist-train", "quan
 positions = [
 ]
 questions = [
+  { title = "VLA 模型部署中，模型版本管理方法", slug = "2026-12-08-vla-4-3-21", position = "VLA 算法工程师" },
   { title = "如何降低显存需求", slug = "2026-12-12-alg-3-3-1-1-b757c7", position = "算法工程师" },
   { title = "大模型推理时，显存中有那几部分数据？", slug = "2026-12-12-llm-14-14-1-231-f84bc0", position = "大模型算法工程师" },
   { title = "模型在训练和推理的时候各占用显存的多少？", slug = "2026-12-12-llm-14-14-1-234-d6e443", position = "大模型算法工程师" },
   { title = "模型显存占用的部分有哪些？", slug = "2026-12-12-llm-3-3-1-120-f5266c", position = "大模型算法工程师" },
-  { title = "模型显存占用优化策略？", slug = "2026-12-12-llm-3-3-1-121-7ae76e", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -1207,11 +1268,11 @@ neighbors = ["dp-rl", "bandit", "rl-pg", "rl-ppo", "dqn", "sac", "a2c", "rl-lib"
 positions = [
 ]
 questions = [
-  { title = "冷启动数据的作用", slug = "2026-12-12-alg-3-3-1-15-78cb56", position = "算法工程师" },
-  { title = "强化学习的主要特点？", slug = "2026-12-12-dl500-10-10-1-1-b7e1ec", position = "机器学习算法工程师" },
-  { title = "强化学习和监督式学习、非监督式学习的区别", slug = "2026-12-12-dl500-10-10-1-2-24f7f9", position = "机器学习算法工程师" },
-  { title = "强化学习和监督式学习的区别：", slug = "2026-12-12-dl500-10-10-1-3-05ecac", position = "机器学习算法工程师" },
-  { title = "强化学习和非监督式学习的区别：", slug = "2026-12-12-dl500-10-10-1-4-92ddb4", position = "机器学习算法工程师" },
+  { title = "请简要说明强化学习在机器人运动控制中的基本工作原理,并解释为什么它适", slug = "2026-12-08-embodied-1-5-3", position = "具身智能算法工程师" },
+  { title = "请比较策略梯度方法与值函数方法的优缺点,并举例说明在机器人控制任务中", slug = "2026-12-08-embodied-10-3-1", position = "具身智能算法工程师" },
+  { title = "请简要解释什么是⻢尔可夫决策过程(MDP),并说明它在强化学习中的作", slug = "2026-12-08-embodied-10-3-3", position = "具身智能算法工程师" },
+  { title = "请简要解释什么是经验回放,并说明它在机器人学习中的作用。", slug = "2026-12-08-embodied-11-4-5", position = "具身智能算法工程师" },
+  { title = "请简要解释多智能体强化学习(MARL)与单智能体强化学习的主要区别是", slug = "2026-12-08-embodied-13-5-4", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -1220,6 +1281,9 @@ neighbors = ["dp-rl", "bandit", "rl-mdp", "rl-ppo", "dqn", "sac", "a2c", "rl-lib
 positions = [
 ]
 questions = [
+  { title = "请比较策略梯度方法与值函数方法的优缺点,并举例说明在机器人控制任务中", slug = "2026-12-08-embodied-10-3-1", position = "具身智能算法工程师" },
+  { title = "请比较值函数和策略函数的异同,并说明它们在强化学习算法中的具体作用。", slug = "2026-12-08-embodied-8-2-1", position = "具身智能算法工程师" },
+  { title = "针对大规模多智能体系统中的信用分配问题,您会如何设计基于反事实基线的", slug = "2026-12-08-embodied-8-4-2", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -1233,11 +1297,11 @@ positions = [
   { name = "VLA 算法工程师", domain = "具身智能", salary = "60-97.5", note = "视触觉融合 VLA 基座 · 柔性操作/长时序任务 · Sim2Real 真机落地（40-65K/月 ×15薪）" },
 ]
 questions = [
-  { title = "对于需要快速响应且对超调敏感的机器人运动控制场景，你会如何设计一个改", slug = "2026-12-08-embodied-1-1-1", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人对机器人动力学模型验证的实际操作能力和方法论理解。重", slug = "2026-12-08-embodied-1-4-5", position = "具身智能算法工程师" },
-  { title = "该题目旨在考察候选人对机器人动力学控制算法的掌握程度，要求候选人不仅", slug = "2026-12-08-embodied-1-5-1", position = "具身智能算法工程师" },
-  { title = "本题旨在评估候选人对强化学习算法（PPO和SAC）在机器人运动控制场", slug = "2026-12-08-embodied-1-5-2", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人对强化学习在机器人运动控制中的实际应用能力，重点聚焦", slug = "2026-12-08-embodied-1-5-3", position = "具身智能算法工程师" },
+  { title = "对比PPO和SAC算法在机器人运动控制任务中的优缺点,并说明在什么场", slug = "2026-12-08-embodied-1-5-1", position = "具身智能算法工程师" },
+  { title = "在实际应用中,如何平衡探索(exploration)和利用(expl", slug = "2026-12-08-embodied-4-1-3", position = "具身智能算法工程师" },
+  { title = "在实现PPO算法时,如何设计重要性采样比率裁剪机制?请解释其数学原理", slug = "2026-12-08-embodied-4-3-5", position = "具身智能算法工程师" },
+  { title = "在强化学习训练过程中,探索与利用的平衡是一个关键问题,请列举两种常⻅", slug = "2026-12-08-embodied-4-5-4", position = "具身智能算法工程师" },
+  { title = "针对具身智能中的视觉感知任务,如何结合强化学习和深度学习来提升智能体", slug = "2026-12-08-embodied-7-2-1", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -1247,11 +1311,11 @@ positions = [
   { name = "大模型预训练工程师", domain = "大小模型", salary = "75-105", note = "数据/训练/post-training 工程链路 · 多机多卡稳定训练与训推一致性（猎聘 JD 50-70K·15薪）" },
 ]
 questions = [
+  { title = "VLA 模型精度优化的核心思路及实操方法", slug = "2026-12-08-vla-4-2-4", position = "VLA 算法工程师" },
   { title = "什么是超参数，参数和超参数的区别？", slug = "2026-12-12-dl500-14-14-1-1-d1ab8a", position = "机器学习算法工程师" },
   { title = "自动化超参数搜索方法有哪些？", slug = "2026-12-12-dl500-14-14-1-17-ff7c79", position = "机器学习算法工程师" },
   { title = "神经网络中包含哪些超参数？", slug = "2026-12-12-dl500-14-14-1-2-6c9804", position = "机器学习算法工程师" },
   { title = "为什么要进行超参数调优？", slug = "2026-12-12-dl500-14-14-1-3-51f239", position = "机器学习算法工程师" },
-  { title = "部分超参数如何影响模型性能？", slug = "2026-12-12-dl500-14-14-1-4-40d052", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -1265,11 +1329,11 @@ positions = [
   { name = "VLA 算法工程师", domain = "具身智能", salary = "60-97.5", note = "视触觉融合 VLA 基座 · 柔性操作/长时序任务 · Sim2Real 真机落地（40-65K/月 ×15薪）" },
 ]
 questions = [
+  { title = "请说明 VLA 模型的训练流程，重点阐述预训练阶段与微调阶段的核心任", slug = "2026-12-08-vla-1-1-5", position = "VLA 算法工程师" },
+  { title = "请列举 VLA 模型中常用的损失函数，说明每种损失函数的核心作用，适", slug = "2026-12-08-vla-1-2-7", position = "VLA 算法工程师" },
+  { title = "VLA 模型中，强化学习与监督学习的结合方式有哪些", slug = "2026-12-08-vla-2-1-8", position = "VLA 算法工程师" },
+  { title = "VLA 模型参数更新策略的优化方法", slug = "2026-12-08-vla-4-2-18", position = "VLA 算法工程师" },
   { title = "如何改进 SFT 过程以避免“变傻”", slug = "2026-12-12-alg-3-3-1-2-c84c9f", position = "算法工程师" },
-  { title = "Schedule-Free的核心原理", slug = "2026-12-12-alg-6-6-1-19-cab173", position = "算法工程师" },
-  { title = "什么是finetune？", slug = "2026-12-12-dl500-11-11-1-13-cb00d7", position = "机器学习算法工程师" },
-  { title = "如何解决训练样本少的问题", slug = "2026-12-12-dl500-13-13-1-1-df3048", position = "机器学习算法工程师" },
-  { title = "微调有哪些不同方法？", slug = "2026-12-12-dl500-14-14-1-10-33d791", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -1297,11 +1361,11 @@ positions = [
   { name = "AI Agent 研发工程师", domain = "AI Agent", salary = "72-96", note = "业务问题定义与归因 · Agent 架构设计与核心闭环工程 · 评测与观测体系 · 性能成本与稳定性治理（45-60K/" },
 ]
 questions = [
+  { title = "针对自动驾驶中的‘电⻋难题’类伦理困境,你会如何设计算法的价值对⻬机", slug = "2026-12-08-embodied-14-6-3", position = "具身智能算法工程师" },
   { title = "深度学习只是一种炒作，还是有真实的应用程序？", slug = "2026-12-12-llm-14-14-1-204-1e51d1", position = "大模型算法工程师" },
   { title = "RLHF 的具体工程是什么?包含了哪几个模型?", slug = "2026-12-12-llm-14-14-1-241-ee4969", position = "大模型算法工程师" },
   { title = "为什么需要偏好对齐", slug = "2026-12-12-llm-25-25-1-3-40e2be", position = "大模型算法工程师" },
   { title = "RM（奖励模型）的数据格式？", slug = "2026-12-12-llm-3-3-1-13-2b5fc2", position = "大模型算法工程师" },
-  { title = "是否可以结合其他库使用？", slug = "2026-12-12-llm-3-3-1-77-906190", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -1342,6 +1406,7 @@ positions = [
   { name = "AI Agent 研发工程师", domain = "AI Agent", salary = "72-96", note = "业务问题定义与归因 · Agent 架构设计与核心闭环工程 · 评测与观测体系 · 性能成本与稳定性治理（45-60K/" },
 ]
 questions = [
+  { title = "假设你需要为一个家庭服务机器人设计⻓期记忆机制,你会如何解决记忆容量", slug = "2026-12-08-embodied-11-6-1", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -1396,11 +1461,11 @@ positions = [
   { name = "AI Agent 研发工程师", domain = "AI Agent", salary = "72-96", note = "业务问题定义与归因 · Agent 架构设计与核心闭环工程 · 评测与观测体系 · 性能成本与稳定性治理（45-60K/" },
 ]
 questions = [
+  { title = "请结合实际案例,说明如何评估多模态交互系统的性能,并分析影响系统性能", slug = "2026-12-08-embodied-5-4-4", position = "具身智能算法工程师" },
   { title = "三者的关系与区别", slug = "2026-12-12-alg-4-4-1-1-70d65d", position = "算法工程师" },
   { title = "为什么要设置单一数字评估指标，设置指标的意义？", slug = "2026-12-12-dl500-13-13-1-14-c42b10", position = "机器学习算法工程师" },
   { title = "总体压缩效果评价指标有哪些？", slug = "2026-12-12-dl500-16-16-1-3-9e2242", position = "机器学习算法工程师" },
   { title = "如何评估人机交互系统的效果？", slug = "2026-12-12-dl500-18-18-1-10-96069d", position = "机器学习算法工程师" },
-  { title = "分类算法的评估方法", slug = "2026-12-12-dl500-2-2-1-2-00952c", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -1414,6 +1479,11 @@ positions = [
   { name = "边缘模型部署工程师", domain = "大小模型", salary = "42-70", note = "端侧 LLM/VLM 部署 · 转换/量化/裁剪/推理加速 · 云边协同（猎聘 JD 30-50K·14薪）" },
 ]
 questions = [
+  { title = "在具身智能系统中,如何结合大语言模型(如GPT系列)提升机器人的自主", slug = "2026-12-08-embodied-10-6-4", position = "具身智能算法工程师" },
+  { title = "请解释神经符号系统(Neural-SymbolicSystems)在", slug = "2026-12-08-embodied-10-6-5", position = "具身智能算法工程师" },
+  { title = "请简要说明基于规则的情感生成算法和基于机器学习的情感生成算法的主要区", slug = "2026-12-08-embodied-12-4-5", position = "具身智能算法工程师" },
+  { title = "如果让你设计一个基于大语言模型的多模态融合框架,你会如何构建系统架构", slug = "2026-12-08-embodied-3-6-1", position = "具身智能算法工程师" },
+  { title = "在语音识别技术中,如何处理多语种混合输入的场景?请结合具身智能的应用", slug = "2026-12-08-embodied-5-6-3", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -1427,10 +1497,11 @@ positions = [
   { name = "自动驾驶大模型/端到端算法工程师", domain = "自动驾驶", salary = "37.5-75", note = "LLM/VLM 多模态感知 · 端到端预测决策规划 · 车端准实时部署（25-50K/月 ×15薪）" },
 ]
 questions = [
-  { title = "请将具体案例与数据分析相结合，生成一份包含案例分析的多模态报告。", slug = "2026-12-12-llm-21-21-1-2-2ed13d", position = "大模型算法工程师" },
-  { title = "blip2的架构，优势和之前多模态模型的区别？", slug = "2026-12-12-llm-6-6-1-198-57f6a1", position = "大模型算法工程师" },
-  { title = "多模态融合后，怎样知道最终结果受哪种模态影响更大？", slug = "2026-12-12-llm-6-6-1-199-251bef", position = "大模型算法工程师" },
-  { title = "多模态中常见的SOTA模型有哪些？", slug = "2026-12-12-llm-6-6-1-200-75e750", position = "大模型算法工程师" },
+  { title = "请简要说明具身智能与传统AI的主要区别,并举例说明具身智能在实际应用", slug = "2026-12-08-embodied-10-6-2", position = "具身智能算法工程师" },
+  { title = "设计一个多模态情感特征融合框架,要求整合至少两种不同模态的情感数据,", slug = "2026-12-08-embodied-12-2-4", position = "具身智能算法工程师" },
+  { title = "请定义 VLA（Vision-Language-Action）模型，", slug = "2026-12-08-vla-1-1-1", position = "VLA 算法工程师" },
+  { title = "请区分 VLA 模型与 VLM（视觉-语言模型）、VMA（视觉动作模", slug = "2026-12-08-vla-1-1-2", position = "VLA 算法工程师" },
+  { title = "5.2 VLA 算法与传统单模态算法（视觉/语言/动作）的核心差异及", slug = "2026-12-08-vla-5-2", position = "VLA 算法工程师" },
 ]
 
 [[link]]
@@ -1443,11 +1514,11 @@ positions = [
   { name = "AI Agent 研发工程师", domain = "AI Agent", salary = "72-96", note = "业务问题定义与归因 · Agent 架构设计与核心闭环工程 · 评测与观测体系 · 性能成本与稳定性治理（45-60K/" },
 ]
 questions = [
+  { title = "请简要解释什么是⻓期记忆机制,并说明它在具身智能系统中的重要性。", slug = "2026-12-08-embodied-11-6-2", position = "具身智能算法工程师" },
+  { title = "请简要说明什么是多智能体系统,并列举两个实际应用场景。", slug = "2026-12-08-embodied-13-1-2", position = "具身智能算法工程师" },
   { title = "为什么使用 Nginx？", slug = "2026-12-12-alg-8-8-1-8-565931", position = "算法工程师" },
   { title = "如何申请非中国范围内的算法专利？", slug = "2026-12-12-dl500-19-19-1-11-432b61", position = "机器学习算法工程师" },
   { title = "申请国外的专利是否能自己进行？", slug = "2026-12-12-dl500-19-19-1-13-08e2cb", position = "机器学习算法工程师" },
-  { title = "为什么需要AgentTuning？", slug = "2026-12-12-llm-20-20-1-4-49635d", position = "大模型算法工程师" },
-  { title = "为什么Agent需要设计工作流?", slug = "2026-12-12-llm-20-20-1-7-5499e1", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -1461,11 +1532,11 @@ positions = [
   { name = "Agent 应用开发工程师", domain = "AI Agent", salary = "30-105", note = "基于大模型的 Agent/Skill 架构与开发 · 任务规划/Function Calling/记忆机制 · Prom" },
 ]
 questions = [
-  { title = "本题考察候选人对大语言模型（LLM）与具身智能系统融合的前沿技术理解", slug = "2026-12-08-embodied-10-6-5", position = "具身智能算法工程师" },
-  { title = "该题目旨在考察候选人对神经符号系统在具身智能领域的核心价值和技术原理", slug = "2026-12-08-embodied-11-1-1", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人对元学习在机器人领域实际应用的综合能力。核心在于如何", slug = "2026-12-08-embodied-11-1-2", position = "具身智能算法工程师" },
-  { title = "该题目旨在考察候选人对增量学习的核心概念及其在具身智能领域应用价值的", slug = "2026-12-08-embodied-11-2-2", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人对增量学习在具身智能场景下的综合应用能力。核心是评估", slug = "2026-12-08-embodied-11-2-4", position = "具身智能算法工程师" },
+  { title = "假设你需要为一个家庭服务机器人设计增量学习系统,你会如何结合多种方法", slug = "2026-12-08-embodied-11-2-3", position = "具身智能算法工程师" },
+  { title = "针对家庭服务机器人⻓期适应不同家庭环境的场景,请设计一个结合多模态记", slug = "2026-12-08-embodied-11-3-1", position = "具身智能算法工程师" },
+  { title = "请描述一种基于Transformer的多模态记忆编码方法,并分析其在", slug = "2026-12-08-embodied-11-3-2", position = "具身智能算法工程师" },
+  { title = "当面对多模态数据质量不一致的情况(如视觉数据清晰但触觉数据噪声大),", slug = "2026-12-08-embodied-11-3-4", position = "具身智能算法工程师" },
+  { title = "请简要说明在多模态记忆与学习中,视觉和触觉信息如何互补,并举例说明在", slug = "2026-12-08-embodied-11-3-5", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -1479,6 +1550,11 @@ positions = [
   { name = "AI Agent 研发工程师", domain = "AI Agent", salary = "72-96", note = "业务问题定义与归因 · Agent 架构设计与核心闭环工程 · 评测与观测体系 · 性能成本与稳定性治理（45-60K/" },
 ]
 questions = [
+  { title = "在多机器人协同工作的场景下,如何设计路径规划算法以避免碰撞并优化整体", slug = "2026-12-08-embodied-1-3-1", position = "具身智能算法工程师" },
+  { title = "假设你需要设计一个多机器人协同系统来完成仓库货物搬运任务,请详细描述", slug = "2026-12-08-embodied-1-6-1", position = "具身智能算法工程师" },
+  { title = "请简要说明多机器人协同控制的基本概念及其在实际应用中的主要挑战。", slug = "2026-12-08-embodied-1-6-2", position = "具身智能算法工程师" },
+  { title = "在多机器人路径规划中,如何确保机器人之间的路径协调和避碰?请结合具体", slug = "2026-12-08-embodied-1-6-3", position = "具身智能算法工程师" },
+  { title = "请分析分布式控制与集中式控制在多机器人协同系统中的适用场景,并比较它", slug = "2026-12-08-embodied-1-6-4", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -1489,6 +1565,11 @@ positions = [
   { name = "运动控制算法工程师（规控）", domain = "具身智能", salary = "28-56", note = "机械臂/四足整机规控 · 轨迹规划与伺服控制全链路" },
 ]
 questions = [
+  { title = "在多模态信息融合中,卡尔曼滤波和粒子滤波分别适用于哪些场景?请结合具", slug = "2026-12-08-embodied-10-1-5", position = "具身智能算法工程师" },
+  { title = "请简要说明SLAM技术的基本原理及其在机器人自主探索中的作用。", slug = "2026-12-08-embodied-10-4-5", position = "具身智能算法工程师" },
+  { title = "在机器人自我诊断过程中,如何处理传感器噪声和不确定性对诊断结果的影响", slug = "2026-12-08-embodied-15-1-2", position = "具身智能算法工程师" },
+  { title = "假设你需要为一个具身智能系统设计一个多传感器融合方案,以实现精确的环", slug = "2026-12-08-embodied-2-3-1", position = "具身智能算法工程师" },
+  { title = "在实际应用中,多传感器融合可能会遇到传感器数据不一致或冲突的情况,请", slug = "2026-12-08-embodied-2-3-2", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -1497,6 +1578,7 @@ neighbors = ["ad-proc", "ad-geo", "ad-filter", "ro-control", "mpc", "ad-trajopt"
 positions = [
 ]
 questions = [
+  { title = "请简要说明相机内参标定的基本原理和常用方法。", slug = "2026-12-08-embodied-3-2-3", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -1523,6 +1605,11 @@ positions = [
   { name = "自动驾驶大模型/端到端算法工程师", domain = "自动驾驶", salary = "37.5-75", note = "LLM/VLM 多模态感知 · 端到端预测决策规划 · 车端准实时部署（25-50K/月 ×15薪）" },
 ]
 questions = [
+  { title = "如何利用深度学习技术实现视觉数据和激光雷达数据的融合?请描述一种你熟", slug = "2026-12-08-embodied-10-1-3", position = "具身智能算法工程师" },
+  { title = "请简要说明机器人感知系统中视觉传感器和激光雷达的工作原理及其各自的优", slug = "2026-12-08-embodied-10-1-4", position = "具身智能算法工程师" },
+  { title = "请结合具体案例,说明你如何通过优化传感器融合算法来提升机器人在复杂环", slug = "2026-12-08-embodied-3-5-4", position = "具身智能算法工程师" },
+  { title = "请简要说明点云数据的基本特点,以及在机器人环境感知中处理点云的常用方", slug = "2026-12-08-embodied-7-3-5", position = "具身智能算法工程师" },
+  { title = "假设你正在设计一个自动驾驶系统的多传感器融合模块,你会如何评估和选择", slug = "2026-12-08-embodied-7-4-1", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -1567,11 +1654,11 @@ positions = [
   { name = "仿真平台开发工程师", domain = "工具平台", salary = "52.5-97.5", note = "多物理引擎仿真内核 · 传感器仿真/GPU 并行训练 · USD 资产（猎聘 JD 35-65K·15薪）" },
 ]
 questions = [
-  { title = "本题考察候选人对PID控制器实际应用问题的深入理解，特别是积分饱和现", slug = "2026-12-08-embodied-1-1-3", position = "具身智能算法工程师" },
-  { title = "本题旨在考察候选人对Dijkstra算法的核心原理及其在机器人路径规", slug = "2026-12-08-embodied-1-3-4", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对传统路径规划算法在复杂场景下的局限性的理解，以及针对", slug = "2026-12-08-embodied-1-3-5", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对A*算法和Dijkstra算法的核心差异及其实际应用", slug = "2026-12-08-embodied-1-4-1", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人在动力学建模与控制场景下应对未知外力干扰的能力。核心", slug = "2026-12-08-embodied-1-4-2", position = "具身智能算法工程师" },
+  { title = "假设机器人在运动过程中遇到未知外力干扰,你会如何调整控制算法以确保其", slug = "2026-12-08-embodied-1-4-1", position = "具身智能算法工程师" },
+  { title = "在机器人动力学建模中,惯性、摩擦力和外力分别如何影响机器人的运动?请", slug = "2026-12-08-embodied-1-4-2", position = "具身智能算法工程师" },
+  { title = "请简要解释什么是机器人动力学建模,并说明其在运动控制中的作用。", slug = "2026-12-08-embodied-1-4-3", position = "具身智能算法工程师" },
+  { title = "在实际应用中,如何通过实验或仿真来验证机器人动力学模型的准确性?请分", slug = "2026-12-08-embodied-1-4-4", position = "具身智能算法工程师" },
+  { title = "请描述一种常⻅的机器人动力学控制算法,并说明其优缺点及适用场景。", slug = "2026-12-08-embodied-1-4-5", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -1585,11 +1672,11 @@ positions = [
   { name = "具身算法工程师（VLA）", domain = "具身智能", salary = "52-91", note = "端到端 VLA 训练/推理框架 · 机械臂压缩部署" },
 ]
 questions = [
-  { title = "对于需要快速响应且对超调敏感的机器人运动控制场景，你会如何设计一个改", slug = "2026-12-08-embodied-1-1-1", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对PID控制算法的深入理解和实际应用能力，特别是在快速", slug = "2026-12-08-embodied-1-1-2", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对PID参数整定的实际工程能力，要求不仅理解PID控制", slug = "2026-12-08-embodied-1-1-5", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人对六自由度工业机器人逆运动学（IK）求解的优化能力，", slug = "2026-12-08-embodied-1-2-2", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对传统路径规划算法在复杂场景下的局限性的理解，以及针对", slug = "2026-12-08-embodied-1-3-5", position = "具身智能算法工程师" },
+  { title = "对于需要快速响应且对超调敏感的机器人运动控制场景,你会如何设计一个改", slug = "2026-12-08-embodied-1-1-1", position = "具身智能算法工程师" },
+  { title = "在实际应用中,为什么有时需要对PID控制器进行抗饱和处理?请结合机器", slug = "2026-12-08-embodied-1-1-2", position = "具身智能算法工程师" },
+  { title = "当机器人电机出现明显的响应延迟时,你会如何调整PID控制器来改善系统", slug = "2026-12-08-embodied-1-1-3", position = "具身智能算法工程师" },
+  { title = "在机器人运动控制中,如何通过实验方法确定PID控制器的三个参数(Kp", slug = "2026-12-08-embodied-1-1-4", position = "具身智能算法工程师" },
+  { title = "请简要解释PID控制中比例(P)、积分(I)、微分(D)三个环节各自", slug = "2026-12-08-embodied-1-1-5", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -1600,11 +1687,11 @@ positions = [
   { name = "机器人感知算法工程师", domain = "具身智能", salary = "50-85", note = "6D 位姿估计与场景理解 · 点云处理 · 本体感知融合 · 深度估计与视觉伺服（具身感知 JD）" },
 ]
 questions = [
-  { title = "本题旨在考察候选人如何将数字孪生技术与具身智能结合，解决工业4.0中", slug = "2026-12-08-embodied-10-1-1", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人对多模态传感器融合技术的实际应用能力，重点关注深度学", slug = "2026-12-08-embodied-10-1-4", position = "具身智能算法工程师" },
-  { title = "该题目旨在考察候选人对**机器人感知系统中两种核心传感器（视觉传感器", slug = "2026-12-08-embodied-10-1-5", position = "具身智能算法工程师" },
-  { title = "本题旨在考察候选人对SLAM技术两大主流分支（视觉SLAM和激光SL", slug = "2026-12-08-embodied-10-4-2", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对SLAM系统在动态环境中的鲁棒性优化能力的理解。动态", slug = "2026-12-08-embodied-10-4-3", position = "具身智能算法工程师" },
+  { title = "在机器人自主探索任务中,多模态信息融合如何提升机器人的环境理解能力?", slug = "2026-12-08-embodied-10-1-1", position = "具身智能算法工程师" },
+  { title = "在多模态信息融合中,卡尔曼滤波和粒子滤波分别适用于哪些场景?请结合具", slug = "2026-12-08-embodied-10-1-5", position = "具身智能算法工程师" },
+  { title = "视觉SLAM和激光SLAM各有哪些优缺点?在实际应用中应如何选择?", slug = "2026-12-08-embodied-10-4-1", position = "具身智能算法工程师" },
+  { title = "当SLAM系统在动态环境中出现定位漂移时,你会采取哪些方法来提高系统", slug = "2026-12-08-embodied-10-4-2", position = "具身智能算法工程师" },
+  { title = "请结合最新的研究成果,讨论多传感器融合SLAM技术的发展趋势及其在具", slug = "2026-12-08-embodied-10-4-3", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -1618,11 +1705,11 @@ positions = [
   { name = "机器人操作算法工程师", domain = "具身智能", salary = "75-120", note = "机械臂+灵巧手灵巧操作 · 模仿/强化学习 skill 训练 · 仿真强化学习与蒸馏压缩 · sim2real 真机部署" },
 ]
 questions = [
-  { title = "本题考察候选人对PID控制算法的深入理解和实际应用能力，特别是在快速", slug = "2026-12-08-embodied-1-1-2", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人对逆运动学（IK）问题的深入理解，特别是对多解性和无", slug = "2026-12-08-embodied-1-2-4", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对RRT算法在动态环境中应用的掌握程度。动态环境意味着", slug = "2026-12-08-embodied-1-3-3", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人对机器人动力学建模核心要素的理解，要求从惯性、摩擦力", slug = "2026-12-08-embodied-1-4-3", position = "具身智能算法工程师" },
-  { title = "本题旨在考察候选人对元学习核心方法的理解深度，特别是MAML和Rep", slug = "2026-12-08-embodied-11-2-1", position = "具身智能算法工程师" },
+  { title = "假设一个机器人在执行任务时突然出现机械臂故障,请设计一个基于迁移学习", slug = "2026-12-08-embodied-15-6-1", position = "具身智能算法工程师" },
+  { title = "请描述一种基于增强现实(AR)的交互技术在具身智能中的应用案例,并分", slug = "2026-12-08-embodied-5-6-2", position = "具身智能算法工程师" },
+  { title = "请描述一种将触觉反馈信息实时融入运动控制闭环的具体方法,并分析其优势", slug = "2026-12-08-embodied-6-6-2", position = "具身智能算法工程师" },
+  { title = "针对机器人抓取任务,如何结合Q-Learning和模仿学习设计一个混", slug = "2026-12-08-embodied-8-1-1", position = "具身智能算法工程师" },
+  { title = "请分析在复杂环境中,如何通过分层强化学习来提高智能体的学习效率和决策", slug = "2026-12-08-embodied-8-2-4", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -1635,9 +1722,11 @@ positions = [
   { name = "运动控制算法工程师（规控）", domain = "具身智能", salary = "28-56", note = "机械臂/四足整机规控 · 轨迹规划与伺服控制全链路" },
 ]
 questions = [
-  { title = "本题考察候选人对多模态信息融合的理解，特别是视觉与触觉的互补性在机器", slug = "2026-12-08-embodied-11-4-1", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人在多智能体系统中设计分布式任务调度框架的能力，核心矛", slug = "2026-12-08-embodied-13-3-5", position = "具身智能算法工程师" },
-  { title = "该题候选人对强化学习训练失败的根因分析能力和优化方案设计能力。场景聚", slug = "2026-12-08-embodied-4-5-3", position = "具身智能算法工程师" },
+  { title = "在多模态信息融合中,卡尔曼滤波和粒子滤波分别适用于哪些场景?请结合具", slug = "2026-12-08-embodied-10-1-5", position = "具身智能算法工程师" },
+  { title = "针对复杂地形下的轮式机器人,如何将深度学习获得的语义信息与传统运动控", slug = "2026-12-08-embodied-10-2-1", position = "具身智能算法工程师" },
+  { title = "请简要解释PID控制的基本原理及其在机器人运动控制中的应用场景。", slug = "2026-12-08-embodied-10-2-2", position = "具身智能算法工程师" },
+  { title = "在动态障碍物环境中,传统的A*算法可能面临哪些挑战?你会如何改进以适", slug = "2026-12-08-embodied-10-2-4", position = "具身智能算法工程师" },
+  { title = "请比较RRT和RRT*算法的核心区别,并说明在机器人自主探索任务中如", slug = "2026-12-08-embodied-10-2-5", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -1651,11 +1740,11 @@ positions = [
   { name = "VLA 算法工程师", domain = "具身智能", salary = "60-97.5", note = "视触觉融合 VLA 基座 · 柔性操作/长时序任务 · Sim2Real 真机落地（40-65K/月 ×15薪）" },
 ]
 questions = [
-  { title = "本题考察候选人对多任务学习（MTL）在机器人决策系统中的实际应用能力", slug = "2026-12-08-embodied-10-6-1", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对经验回放这一核心强化学习技术的深入理解，特别是两种典", slug = "2026-12-08-embodied-11-4-4", position = "具身智能算法工程师" },
-  { title = "该题候选人对大尺度场景SLAM系统设计的综合能力，要求从传感器选型、", slug = "2026-12-08-embodied-2-4-5", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人对多语种混合语音识别技术的理解及其在具身智能场景中的", slug = "2026-12-08-embodied-5-6-4", position = "具身智能算法工程师" },
-  { title = "请定义 VLA（Vision-Language-Action）模型，", slug = "2026-12-08-vla-1-1-1", position = "VLA 算法工程师" },
+  { title = "请简要说明具身智能与传统AI的主要区别,并举例说明具身智能在实际应用", slug = "2026-12-08-embodied-10-6-2", position = "具身智能算法工程师" },
+  { title = "在具身智能系统中,如何结合大语言模型(如GPT系列)提升机器人的自主", slug = "2026-12-08-embodied-10-6-4", position = "具身智能算法工程师" },
+  { title = "结合当前具身智能领域的最新进展,你认为迁移学习在未来机器人自主学习中", slug = "2026-12-08-embodied-11-5-2", position = "具身智能算法工程师" },
+  { title = "如果让你设计一个基于大语言模型的多模态融合框架,你会如何构建系统架构", slug = "2026-12-08-embodied-3-6-1", position = "具身智能算法工程师" },
+  { title = "在多模态人机交互系统中,如何有效融合语音、视觉和触觉等不同模态的信息", slug = "2026-12-08-embodied-5-1-4", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -1669,11 +1758,11 @@ positions = [
   { name = "运动控制算法工程师（规控）", domain = "具身智能", salary = "28-56", note = "机械臂/四足整机规控 · 轨迹规划与伺服控制全链路" },
 ]
 questions = [
-  { title = "本题旨在评估候选人对强化学习两大核心方法（策略梯度与值函数方法）的深", slug = "2026-12-08-embodied-10-3-2", position = "具身智能算法工程师" },
-  { title = "该题目旨在考察候选人对分布式任务分配核心概念的理解，以及能否结合实际", slug = "2026-12-08-embodied-13-4-1", position = "具身智能算法工程师" },
-  { title = "本题考察候选人在多机器人协同导航场景下的动态避障和死锁预防能力。核心", slug = "2026-12-08-embodied-13-4-4", position = "具身智能算法工程师" },
-  { title = "本题旨在考察候选人对具身智能在机器人自我维护与修复领域的核心思想的理", slug = "2026-12-08-embodied-15-6-3", position = "具身智能算法工程师" },
-  { title = "该题目要求候选人通过代码实现和理论分析两个维度展示对SARSA算法的", slug = "2026-12-08-embodied-4-2-2", position = "具身智能算法工程师" },
+  { title = "请结合具体案例,说明如何将模仿学习与深度强化学习结合来解决机器人实际", slug = "2026-12-08-embodied-4-3-1", position = "具身智能算法工程师" },
+  { title = "请描述一种将模仿学习(ImitationLearning)与强化学习", slug = "2026-12-08-embodied-4-4-1", position = "具身智能算法工程师" },
+  { title = "在复杂地形导航任务中,如何处理强化学习训练过程中的样本效率问题?请列", slug = "2026-12-08-embodied-6-5-2", position = "具身智能算法工程师" },
+  { title = "模仿学习在机器人运动控制中有什么优势?请结合实际案例说明如何将专家演", slug = "2026-12-08-embodied-6-5-3", position = "具身智能算法工程师" },
+  { title = "针对机器人抓取任务,如何结合Q-Learning和模仿学习设计一个混", slug = "2026-12-08-embodied-8-1-1", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -1685,6 +1774,11 @@ positions = [
   { name = "机器人数据工程师", domain = "具身智能", salary = "40-70", note = "遥操作采集与数据管线 · 演示数据增广 · 仿真合成数据 · 具身数据质量评估与跨本体混训（具身数据 JD）" },
 ]
 questions = [
+  { title = "请列举三种常⻅的情感数据采集方式,并简要说明其适用场景。", slug = "2026-12-08-embodied-12-2-5", position = "具身智能算法工程师" },
+  { title = "请简要说明具身智能中人机交互的核心目标是什么,并列举三种常⻅的交互方", slug = "2026-12-08-embodied-5-6-1", position = "具身智能算法工程师" },
+  { title = "请描述一种基于增强现实(AR)的交互技术在具身智能中的应用案例,并分", slug = "2026-12-08-embodied-5-6-2", position = "具身智能算法工程师" },
+  { title = "脑机接口(BCI)技术在具身智能中的潜在应用有哪些?请从技术可行性和", slug = "2026-12-08-embodied-5-6-5", position = "具身智能算法工程师" },
+  { title = "请简要解释模仿学习和逆强化学习的基本概念,并说明它们在具身智能中的应", slug = "2026-12-08-embodied-8-5-5", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -1707,11 +1801,11 @@ positions = [
   { name = "边缘模型部署工程师", domain = "大小模型", salary = "42-70", note = "端侧 LLM/VLM 部署 · 转换/量化/裁剪/推理加速 · 云边协同（猎聘 JD 30-50K·14薪）" },
 ]
 questions = [
-  { title = "哪些框架对于部署环境友好？", slug = "2026-12-12-dl500-15-15-1-8-bce6d9", position = "机器学习算法工程师" },
-  { title = "模型优化加速方法", slug = "2026-12-12-dl500-16-16-1-5-880d84", position = "机器学习算法工程师" },
-  { title = "TensorRT加速原理", slug = "2026-12-12-dl500-16-16-1-6-7f77c3", position = "机器学习算法工程师" },
-  { title = "TensorRT如何优化重构模型？", slug = "2026-12-12-dl500-16-16-1-7-f37524", position = "机器学习算法工程师" },
-  { title = "TensorRT加速效果如何？", slug = "2026-12-12-dl500-16-16-1-8-47a53b", position = "机器学习算法工程师" },
+  { title = "在资源受限的嵌入式平台上部署异常检测模型时,你会采用哪些模型压缩和加", slug = "2026-12-08-embodied-15-3-5", position = "具身智能算法工程师" },
+  { title = "在实际部署中,如何针对嵌入式设备优化YOLO模型的推理速度?请列举至", slug = "2026-12-08-embodied-2-2-1", position = "具身智能算法工程师" },
+  { title = "请描述一个你实际优化过的算法案例,说明你是如何通过模型压缩或硬件加速", slug = "2026-12-08-embodied-2-5-1", position = "具身智能算法工程师" },
+  { title = "假设你需要将一个高精度的物体检测模型部署到算力有限的机器人平台上,你", slug = "2026-12-08-embodied-2-5-3", position = "具身智能算法工程师" },
+  { title = "在部署实时感知算法到边缘设备时,你会采取哪些策略来确保算法在资源受限", slug = "2026-12-08-embodied-7-5-1", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -1740,6 +1834,10 @@ positions = [
   { name = "运动控制算法工程师（规控）", domain = "具身智能", salary = "28-56", note = "机械臂/四足整机规控 · 轨迹规划与伺服控制全链路" },
 ]
 questions = [
+  { title = "在机器人动力学建模中,惯性、摩擦力和外力分别如何影响机器人的运动?请", slug = "2026-12-08-embodied-1-4-2", position = "具身智能算法工程师" },
+  { title = "在设计一个用于机械臂抓取任务训练的仿真环境时,你需要考虑哪些关键物理", slug = "2026-12-08-embodied-9-1-2", position = "具身智能算法工程师" },
+  { title = "在刚体动力学中,如何处理多个刚体之间的碰撞检测问题?请描述一种常用的", slug = "2026-12-08-embodied-9-2-4", position = "具身智能算法工程师" },
+  { title = "请解释摩擦模型在机器人仿真中的重要性,并说明库仑摩擦模型的基本原理及", slug = "2026-12-08-embodied-9-2-5", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -1749,6 +1847,10 @@ positions = [
   { name = "机器人感知算法工程师", domain = "具身智能", salary = "50-85", note = "6D 位姿估计与场景理解 · 点云处理 · 本体感知融合 · 深度估计与视觉伺服（具身感知 JD）" },
 ]
 questions = [
+  { title = "请结合最新的研究成果,讨论多传感器融合SLAM技术的发展趋势及其在具", slug = "2026-12-08-embodied-10-4-3", position = "具身智能算法工程师" },
+  { title = "请简要说明神经辐射场(NeRF)的基本原理及其在多模态传感器融合中的", slug = "2026-12-08-embodied-3-6-4", position = "具身智能算法工程师" },
+  { title = "针对大规模室内环境的三维语义重建任务,你会如何设计一个完整的算法流程", slug = "2026-12-08-embodied-7-3-1", position = "具身智能算法工程师" },
+  { title = "请简要解释神经辐射场(NeRF)的基本原理及其在机器人环境感知中的应", slug = "2026-12-08-embodied-7-6-4", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -1771,11 +1873,11 @@ positions = [
   { name = "机器人感知算法工程师", domain = "具身智能", salary = "50-85", note = "6D 位姿估计与场景理解 · 点云处理 · 本体感知融合 · 深度估计与视觉伺服（具身感知 JD）" },
 ]
 questions = [
-  { title = "本题考察候选人对PID控制器实际应用问题的深入理解，特别是积分饱和现", slug = "2026-12-08-embodied-1-1-3", position = "具身智能算法工程师" },
-  { title = "本题考察候选人在多机器人协同工作场景下对路径规划算法的综合应用能力。", slug = "2026-12-08-embodied-1-3-2", position = "具身智能算法工程师" },
-  { title = "本题旨在考察候选人对Dijkstra算法的核心原理及其在机器人路径规", slug = "2026-12-08-embodied-1-3-4", position = "具身智能算法工程师" },
-  { title = "本题旨在考察候选人如何将数字孪生技术与具身智能结合，解决工业4.0中", slug = "2026-12-08-embodied-10-1-1", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对多模态信息融合在机器人自主探索任务中的实际应用能力。", slug = "2026-12-08-embodied-10-1-2", position = "具身智能算法工程师" },
+  { title = "如何利用深度学习技术实现视觉数据和激光雷达数据的融合?请描述一种你熟", slug = "2026-12-08-embodied-10-1-3", position = "具身智能算法工程师" },
+  { title = "在点云处理中,常用的滤波方法有哪些?请结合实际应用场景说明它们的作用", slug = "2026-12-08-embodied-2-4-3", position = "具身智能算法工程师" },
+  { title = "针对大尺度室内外场景的三维重建,你会如何设计一个鲁棒的SLAM系统?", slug = "2026-12-08-embodied-2-4-4", position = "具身智能算法工程师" },
+  { title = "请分析激光雷达点云数据和摄像头图像数据在特征表达上的差异,并说明这些", slug = "2026-12-08-embodied-3-1-1", position = "具身智能算法工程师" },
+  { title = "请简要解释什么是早期融合和晚期融合,并说明它们在多模态传感器融合中的", slug = "2026-12-08-embodied-3-4-1", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -1796,11 +1898,11 @@ positions = [
   { name = "运动控制算法工程师（规控）", domain = "具身智能", salary = "28-56", note = "机械臂/四足整机规控 · 轨迹规划与伺服控制全链路" },
 ]
 questions = [
-  { title = "本题考察候选人对PID参数整定的实际工程能力，要求不仅理解PID控制", slug = "2026-12-08-embodied-1-1-5", position = "具身智能算法工程师" },
-  { title = "本题旨在考察候选人对Dijkstra算法的核心原理及其在机器人路径规", slug = "2026-12-08-embodied-1-3-4", position = "具身智能算法工程师" },
-  { title = "该题候选人在多机器人协同控制场景下的系统设计能力，要求从任务分配、划", slug = "2026-12-08-embodied-1-6-2", position = "具身智能算法工程师" },
-  { title = "本题旨在考察候选人对经验回放机制在工程实现层面的深入理解，重点关注实", slug = "2026-12-08-embodied-11-4-2", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人在多智能体系统（MAS）中解决实时决策问题的能力，核", slug = "2026-12-08-embodied-13-6-2", position = "具身智能算法工程师" },
+  { title = "针对高维连续动作空间的机器人运动控制问题,如何结合模型预测控制(MP", slug = "2026-12-08-embodied-1-5-5", position = "具身智能算法工程师" },
+  { title = "针对复杂地形下的轮式机器人,如何将深度学习获得的语义信息与传统运动控", slug = "2026-12-08-embodied-10-2-1", position = "具身智能算法工程师" },
+  { title = "当机器人同时需要满足运动平滑性、避障实时性和能耗优化等多目标时,你会", slug = "2026-12-08-embodied-10-2-3", position = "具身智能算法工程师" },
+  { title = "请描述一种你熟悉的实时决策算法,并解释它如何应用于多机器人协同任务中", slug = "2026-12-08-embodied-13-6-4", position = "具身智能算法工程师" },
+  { title = "在机器人动态平衡控制中,如何结合运动学模型和动力学模型来实现稳定行走", slug = "2026-12-08-embodied-6-1-5", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -1810,6 +1912,9 @@ positions = [
   { name = "机器人感知算法工程师", domain = "具身智能", salary = "50-85", note = "6D 位姿估计与场景理解 · 点云处理 · 本体感知融合 · 深度估计与视觉伺服（具身感知 JD）" },
 ]
 questions = [
+  { title = "请描述一种基于增强现实(AR)的交互技术在具身智能中的应用案例,并分", slug = "2026-12-08-embodied-5-6-2", position = "具身智能算法工程师" },
+  { title = "请描述一种将触觉反馈信息实时融入运动控制闭环的具体方法,并分析其优势", slug = "2026-12-08-embodied-6-6-2", position = "具身智能算法工程师" },
+  { title = "请简要说明在多模态感知与运动控制融合中,视觉信息如何辅助机器人实现动", slug = "2026-12-08-embodied-6-6-4", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -1820,6 +1925,11 @@ positions = [
   { name = "运动控制算法工程师（规控）", domain = "具身智能", salary = "28-56", note = "机械臂/四足整机规控 · 轨迹规划与伺服控制全链路" },
 ]
 questions = [
+  { title = "在设计机器人行走任务的奖励函数时,你会考虑哪些关键因素来确保机器人能", slug = "2026-12-08-embodied-4-4-4", position = "具身智能算法工程师" },
+  { title = "请描述逆运动学的基本概念,并举例说明在机器人腿部运动规划中如何应用逆", slug = "2026-12-08-embodied-6-1-3", position = "具身智能算法工程师" },
+  { title = "当机器人在复杂地形(如楼梯或碎石路面)运动时,如何利用运动学知识优化", slug = "2026-12-08-embodied-6-1-4", position = "具身智能算法工程师" },
+  { title = "在机器人动态平衡控制中,如何结合运动学模型和动力学模型来实现稳定行走", slug = "2026-12-08-embodied-6-1-5", position = "具身智能算法工程师" },
+  { title = "在机器人动态平衡控制中,PID控制有哪些局限性?请结合实际案例说明如", slug = "2026-12-08-embodied-6-2-5", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -1833,11 +1943,11 @@ positions = [
   { name = "运动控制算法研发工程师", domain = "具身智能", salary = "30-60", note = "人形步态 RL 训练平台 · 仿真真机（25-50K/月，薪数未标按 12 薪折算）" },
 ]
 questions = [
-  { title = "该题目考察候选人对强化学习在机器人运动控制中的实际应用能力，重点聚焦", slug = "2026-12-08-embodied-1-5-3", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人对强化学习在机器人运动控制中的实际应用问题的解决能力", slug = "2026-12-08-embodied-1-5-5", position = "具身智能算法工程师" },
-  { title = "本题旨在考察候选人对多机器人协同控制领域的核心概念和实际工程挑战的理", slug = "2026-12-08-embodied-1-6-3", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对路径规划算法在动态环境中的适应性改进能力。核心在于分", slug = "2026-12-08-embodied-10-2-5", position = "具身智能算法工程师" },
-  { title = "本题旨在考察候选人对随机采样路径规划算法的深入理解，特别是**RRT", slug = "2026-12-08-embodied-10-3-1", position = "具身智能算法工程师" },
+  { title = "请比较策略梯度方法与值函数方法的优缺点,并举例说明在机器人控制任务中", slug = "2026-12-08-embodied-10-3-1", position = "具身智能算法工程师" },
+  { title = "请描述Q-learning算法的基本原理,并说明它在机器人路径规划中", slug = "2026-12-08-embodied-10-3-4", position = "具身智能算法工程师" },
+  { title = "在具身智能系统中,回放缓冲区是如何工作的?请分析它在增量学习中的优缺", slug = "2026-12-08-embodied-11-2-2", position = "具身智能算法工程师" },
+  { title = "在实现经验回放机制时,通常会遇到哪些技术挑战?请列举并简要说明。", slug = "2026-12-08-embodied-11-4-1", position = "具身智能算法工程师" },
+  { title = "在一个实际机器人导航任务中,如果发现经验回放导致学习效率下降,你会如", slug = "2026-12-08-embodied-11-4-2", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -1850,11 +1960,11 @@ positions = [
   { name = "机器人运动控制算法工程师", domain = "具身智能", salary = "60-96", note = "RL 策略 × MPC · 动力学仿真/Sim2Real 校准（50-80K/月，薪数未标按 12 薪折算）" },
 ]
 questions = [
-  { title = "该题目考察候选人对机器人动力学模型验证的实际操作能力和方法论理解。重", slug = "2026-12-08-embodied-1-4-5", position = "具身智能算法工程师" },
-  { title = "该题目旨在考察候选人对机器人动力学控制算法的掌握程度，要求候选人不仅", slug = "2026-12-08-embodied-1-5-1", position = "具身智能算法工程师" },
-  { title = "本题旨在评估候选人对强化学习算法（PPO和SAC）在机器人运动控制场", slug = "2026-12-08-embodied-1-5-2", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人对强化学习在机器人运动控制中的实际应用能力，重点聚焦", slug = "2026-12-08-embodied-1-5-3", position = "具身智能算法工程师" },
-  { title = "本题旨在考察候选人对强化学习在机器人运动控制中的核心应用逻辑的理解，", slug = "2026-12-08-embodied-1-5-4", position = "具身智能算法工程师" },
+  { title = "对比PPO和SAC算法在机器人运动控制任务中的优缺点,并说明在什么场", slug = "2026-12-08-embodied-1-5-1", position = "具身智能算法工程师" },
+  { title = "针对高维连续动作空间的机器人运动控制问题,如何结合模型预测控制(MP", slug = "2026-12-08-embodied-1-5-5", position = "具身智能算法工程师" },
+  { title = "对比SAC与DDPG算法,请分析两者在连续动作空间控制任务中的性能差", slug = "2026-12-08-embodied-4-3-3", position = "具身智能算法工程师" },
+  { title = "软 Actor-Critic（SAC）算法在 VLA 模型中的优势及", slug = "2026-12-08-vla-2-2-6", position = "VLA 算法工程师" },
+  { title = "除了RANSAC之外，还有什么鲁棒估计的方法？", slug = "2026-12-12-dlbook-1-1-1-2-b5883f", position = "深度学习算法工程师" },
 ]
 
 [[link]]
@@ -1863,6 +1973,7 @@ neighbors = ["dp-rl", "bandit", "rl-mdp", "rl-pg", "rl-ppo", "dqn", "sac", "rl-l
 positions = [
 ]
 questions = [
+  { title = "Actor-Critic 算法在 VLA 模型中的核心应用及优化方法", slug = "2026-12-08-vla-2-2-1", position = "VLA 算法工程师" },
   { title = "介绍A3C算法", slug = "2026-12-12-dlbook-1-1-1-8-5e7d2f", position = "深度学习算法工程师" },
   { title = "深度学习的一些免费学习资源有哪些？", slug = "2026-12-12-llm-14-14-1-212-0b4275", position = "大模型算法工程师" },
   { title = "深度学习的相关面试问题有哪些？", slug = "2026-12-12-llm-14-14-1-213-eddd0d", position = "大模型算法工程师" },
@@ -1889,6 +2000,11 @@ positions = [
   { name = "机器人操作算法工程师", domain = "具身智能", salary = "75-120", note = "机械臂+灵巧手灵巧操作 · 模仿/强化学习 skill 训练 · 仿真强化学习与蒸馏压缩 · sim2real 真机部署" },
 ]
 questions = [
+  { title = "请结合具体案例,说明如何将模仿学习与深度强化学习结合来解决机器人实际", slug = "2026-12-08-embodied-4-3-1", position = "具身智能算法工程师" },
+  { title = "请描述一种将模仿学习(ImitationLearning)与强化学习", slug = "2026-12-08-embodied-4-4-1", position = "具身智能算法工程师" },
+  { title = "模仿学习在机器人运动控制中有什么优势?请结合实际案例说明如何将专家演", slug = "2026-12-08-embodied-6-5-3", position = "具身智能算法工程师" },
+  { title = "针对动态非结构化环境,如何设计一个端到端的深度学习框架来实现多模态感", slug = "2026-12-08-embodied-6-6-5", position = "具身智能算法工程师" },
+  { title = "请说明 VLA 模型中动作生成模块的核心功能，列举 2 种主流的动作", slug = "2026-12-08-vla-1-2-4", position = "VLA 算法工程师" },
 ]
 
 [[link]]
@@ -1897,6 +2013,8 @@ neighbors = ["llm", "vlm", "vla", "il", "dp", "dagger", "vla-frontier", "embodie
 positions = [
 ]
 questions = [
+  { title = "请描述一种将模仿学习(ImitationLearning)与强化学习", slug = "2026-12-08-embodied-4-4-1", position = "具身智能算法工程师" },
+  { title = "模仿学习在机器人运动控制中有什么优势?请结合实际案例说明如何将专家演", slug = "2026-12-08-embodied-6-5-3", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -1905,6 +2023,8 @@ neighbors = ["llm", "vlm", "vla", "il", "dp", "act", "vla-frontier", "embodied-w
 positions = [
 ]
 questions = [
+  { title = "假设你需要为一个家庭服务机器人设计基于模仿学习的抓取策略,但专家示范", slug = "2026-12-08-embodied-8-5-1", position = "具身智能算法工程师" },
+  { title = "在模仿学习中,行为克隆(BehavioralCloning)和DAg", slug = "2026-12-08-embodied-8-5-3", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -1915,7 +2035,8 @@ positions = [
   { name = "机器人操作算法工程师", domain = "具身智能", salary = "75-120", note = "机械臂+灵巧手灵巧操作 · 模仿/强化学习 skill 训练 · 仿真强化学习与蒸馏压缩 · sim2real 真机部署" },
 ]
 questions = [
-  { title = "本题考察候选人对PID参数整定的实际工程能力，要求不仅理解PID控制", slug = "2026-12-08-embodied-1-1-5", position = "具身智能算法工程师" },
+  { title = "请简要说明在多模态记忆与学习中,视觉和触觉信息如何互补,并举例说明在", slug = "2026-12-08-embodied-11-3-5", position = "具身智能算法工程师" },
+  { title = "多模态感知融合是当前的研究热点,请分析视觉-触觉融合在机器人抓取任务", slug = "2026-12-08-embodied-7-6-2", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -1927,6 +2048,11 @@ positions = [
   { name = "运动控制算法工程师（灵巧手）", domain = "具身智能", salary = "75-75", note = "灵巧手正逆运动学 · 力位混合控制 · 传感状态估计" },
 ]
 questions = [
+  { title = "请简要说明在多模态记忆与学习中,视觉和触觉信息如何互补,并举例说明在", slug = "2026-12-08-embodied-11-3-5", position = "具身智能算法工程师" },
+  { title = "在多模态人机交互系统中,如何有效融合语音、视觉和触觉等不同模态的信息", slug = "2026-12-08-embodied-5-1-4", position = "具身智能算法工程师" },
+  { title = "请简要说明基于视觉的手势识别和基于传感器的手势识别在技术实现上的主要", slug = "2026-12-08-embodied-5-3-4", position = "具身智能算法工程师" },
+  { title = "请描述一种将触觉反馈信息实时融入运动控制闭环的具体方法,并分析其优势", slug = "2026-12-08-embodied-6-6-2", position = "具身智能算法工程师" },
+  { title = "在复杂地形导航中,力觉传感器数据如何与运动控制算法结合以提升机器人的", slug = "2026-12-08-embodied-6-6-3", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -1940,8 +2066,6 @@ positions = [
   { name = "运动控制算法工程师（灵巧手）", domain = "具身智能", salary = "75-75", note = "灵巧手正逆运动学 · 力位混合控制 · 传感状态估计" },
 ]
 questions = [
-  { title = "VLA 动作生成中，动作表示方法及选型依据", slug = "2026-12-08-vla-3-1-4", position = "VLA 算法工程师" },
-  { title = "离散动作与连续动作在 VLA 生成中的适配场景及转换方法", slug = "2026-12-08-vla-3-1-9", position = "VLA 算法工程师" },
 ]
 
 [[link]]
@@ -1952,6 +2076,11 @@ positions = [
   { name = "机器人运动控制算法工程师", domain = "具身智能", salary = "60-96", note = "RL 策略 × MPC · 动力学仿真/Sim2Real 校准（50-80K/月，薪数未标按 12 薪折算）" },
 ]
 questions = [
+  { title = "当强化学习训练的机器人运动策略在仿真环境中表现良好,但在真实世界中泛", slug = "2026-12-08-embodied-1-5-4", position = "具身智能算法工程师" },
+  { title = "假设需要将一个在仿真环境中训练的决策模型迁移到真实机器人上,你会设计", slug = "2026-12-08-embodied-10-5-3", position = "具身智能算法工程师" },
+  { title = "在机器人自主探索未知环境时,如何设计强化学习算法以提高样本效率?请分", slug = "2026-12-08-embodied-10-6-3", position = "具身智能算法工程师" },
+  { title = "在实际应用中,如何设计一个基于元学习的框架,使机器人能够快速适应新的", slug = "2026-12-08-embodied-11-1-1", position = "具身智能算法工程师" },
+  { title = "在机器人运动控制的强化学习任务中,如何处理因传感器噪声和延迟导致的状", slug = "2026-12-08-embodied-4-4-2", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -1962,6 +2091,11 @@ positions = [
   { name = "运动控制算法工程师（规控）", domain = "具身智能", salary = "28-56", note = "机械臂/四足整机规控 · 轨迹规划与伺服控制全链路" },
 ]
 questions = [
+  { title = "在机器人运动控制中,如何通过实验方法确定PID控制器的三个参数(Kp", slug = "2026-12-08-embodied-1-1-4", position = "具身智能算法工程师" },
+  { title = "在实际应用中,如何通过实验或仿真来验证机器人动力学模型的准确性?请分", slug = "2026-12-08-embodied-1-4-4", position = "具身智能算法工程师" },
+  { title = "当强化学习训练的机器人运动策略在仿真环境中表现良好,但在真实世界中泛", slug = "2026-12-08-embodied-1-5-4", position = "具身智能算法工程师" },
+  { title = "当SLAM系统在动态环境中出现定位漂移时,你会采取哪些方法来提高系统", slug = "2026-12-08-embodied-10-4-2", position = "具身智能算法工程师" },
+  { title = "当实际监测数据与PHM模型预测结果出现显著偏差时,你会如何诊断问题原", slug = "2026-12-08-embodied-15-4-2", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -1972,11 +2106,11 @@ positions = [
   { name = "仿真平台开发工程师", domain = "工具平台", salary = "52.5-97.5", note = "多物理引擎仿真内核 · 传感器仿真/GPU 并行训练 · USD 资产（猎聘 JD 35-65K·15薪）" },
 ]
 questions = [
-  { title = "该题目旨在考察候选人对机器人动力学建模的基础概念及其在运动控制中实际", slug = "2026-12-08-embodied-1-4-4", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人在具身智能领域如何将多任务学习应用于机器人自主探索系", slug = "2026-12-08-embodied-10-5-2", position = "具身智能算法工程师" },
-  { title = "该题目旨在考察候选人对元学习（Meta-Learning）的核心概念", slug = "2026-12-08-embodied-11-1-3", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对迁移学习在具身智能领域的前沿认知和前瞻性思考能力。题", slug = "2026-12-08-embodied-11-5-3", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对形式化验证在具身智能系统中保障行为安全的实际应用能力", slug = "2026-12-08-embodied-14-2-4", position = "具身智能算法工程师" },
+  { title = "如何通过仿真环境实现‘Sim-to-Real’的迁移学习?请描述具体", slug = "2026-12-08-embodied-9-1-1", position = "具身智能算法工程师" },
+  { title = "在构建机器人仿真环境时,你会采用哪些方法来减小Sim2RealGap", slug = "2026-12-08-embodied-9-5-1", position = "具身智能算法工程师" },
+  { title = "假设你需要为一个复杂的机器人抓取任务设计仿真环境,你会如何结合混合现", slug = "2026-12-08-embodied-9-5-5", position = "具身智能算法工程师" },
+  { title = "请简要说明数字孪生技术在机器人仿真环境中的核心作用及其与具身智能的关", slug = "2026-12-08-embodied-9-7-1", position = "具身智能算法工程师" },
+  { title = "当仿真环境中的机器人行为与实际物理机器人出现显著偏差时,你会通过哪些", slug = "2026-12-08-embodied-9-7-2", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -1990,6 +2124,11 @@ positions = [
   { name = "运动控制算法研发工程师", domain = "具身智能", salary = "30-60", note = "人形步态 RL 训练平台 · 仿真真机（25-50K/月，薪数未标按 12 薪折算）" },
 ]
 questions = [
+  { title = "在多智能体强化学习的实际部署中,如何解决样本效率低下和训练不稳定的问", slug = "2026-12-08-embodied-13-5-1", position = "具身智能算法工程师" },
+  { title = "请简要说明机器人仿真环境在具身智能算法开发中的主要作用,并列举至少两", slug = "2026-12-08-embodied-9-1-3", position = "具身智能算法工程师" },
+  { title = "在设计机器人仿真环境时,如何优化物理引擎的计算性能以支持大规模场景的", slug = "2026-12-08-embodied-9-2-1", position = "具身智能算法工程师" },
+  { title = "请简要说明在机器人仿真环境中,强化学习算法的训练流程通常包括哪些关键", slug = "2026-12-08-embodied-9-4-5", position = "具身智能算法工程师" },
+  { title = "假设你需要为一个包含数百个机器人的仿真环境设计分布式系统,你会如何确", slug = "2026-12-08-embodied-9-6-1", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -2034,6 +2173,7 @@ positions = [
   { name = "机器人系统工程师", domain = "具身智能", salary = "45-80", note = "ROS2 实时部署与系统集成 · 策略-控制接口 · 实时控制回路 ·  EtherCAT 总线与端侧推理（具身系统 J" },
 ]
 questions = [
+  { title = "VLA 模型与工业机器人的部署联动方法", slug = "2026-12-08-vla-4-3-16", position = "VLA 算法工程师" },
 ]
 
 [[link]]
@@ -2065,11 +2205,11 @@ positions = [
   { name = "AI Agent 研发工程师", domain = "AI Agent", salary = "72-96", note = "业务问题定义与归因 · Agent 架构设计与核心闭环工程 · 评测与观测体系 · 性能成本与稳定性治理（45-60K/" },
 ]
 questions = [
-  { title = "本题考察候选人对逆运动学求解方法的深入理解，要求从解析法和数值法两类", slug = "2026-12-08-embodied-1-2-3", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对多模态情感识别系统的设计能力，重点聚焦于跨模态特征融", slug = "2026-12-08-embodied-12-4-1", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人在多模态情感交互场景下的算法设计能力，重点关注情感表", slug = "2026-12-08-embodied-12-4-3", position = "具身智能算法工程师" },
-  { title = "该题目旨在考察候选人对情感生成与响应策略的系统性思考能力，重点关注如", slug = "2026-12-08-embodied-12-4-5", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人在多智能体系统中设计分布式任务调度框架的能力，核心矛", slug = "2026-12-08-embodied-13-3-5", position = "具身智能算法工程师" },
+  { title = "在具身智能系统中,如何结合大语言模型(如GPT系列)提升机器人的自主", slug = "2026-12-08-embodied-10-6-4", position = "具身智能算法工程师" },
+  { title = "请解释神经符号系统(Neural-SymbolicSystems)在", slug = "2026-12-08-embodied-10-6-5", position = "具身智能算法工程师" },
+  { title = "在多智能体协作中,如何设计一个有效的任务分解机制,以确保复杂任务在动", slug = "2026-12-08-embodied-13-6-3", position = "具身智能算法工程师" },
+  { title = "如果让你设计一个基于大语言模型的多模态融合框架,你会如何构建系统架构", slug = "2026-12-08-embodied-3-6-1", position = "具身智能算法工程师" },
+  { title = "介绍一下规划（planning）？", slug = "2026-12-12-llm-6-6-1-176-d85334", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -2078,6 +2218,9 @@ neighbors = ["cot", "react", "struct-out", "prompt-eng", "decode-strategy", "ref
 positions = [
 ]
 questions = [
+  { title = "假设机器人在与用户交互时检测到矛盾的情感信号(如语音愤怒但表情平静)", slug = "2026-12-08-embodied-12-4-1", position = "具身智能算法工程师" },
+  { title = "在设计机器人情感响应策略时,你会考虑哪些关键因素来确保情感表达的自然", slug = "2026-12-08-embodied-12-4-4", position = "具身智能算法工程师" },
+  { title = "请简要说明基于规则的情感生成算法和基于机器学习的情感生成算法的主要区", slug = "2026-12-08-embodied-12-4-5", position = "具身智能算法工程师" },
   { title = "什么是人机交互系统？", slug = "2026-12-12-dl500-18-18-1-2-728df1", position = "机器学习算法工程师" },
 ]
 
@@ -2100,6 +2243,7 @@ positions = [
   { name = "工具协议工程师", domain = "AI Agent", salary = "40-75", note = "MCP/A2A/Function Calling 接口集成 · MCP Server 开发 · OpenAPI/JSON" },
 ]
 questions = [
+  { title = "VLA 模型部署与业务系统的联动方法", slug = "2026-12-08-vla-4-3-26", position = "VLA 算法工程师" },
   { title = "Caffe的特点是什么？", slug = "2026-12-12-dl500-12-12-1-10-8f8fe1", position = "机器学习算法工程师" },
   { title = "LangChain 中 Agents and Toolkits 是什", slug = "2026-12-12-llm-6-6-1-162-bd200f", position = "大模型算法工程师" },
   { title = "介绍一下工具使用（tool use）？", slug = "2026-12-12-llm-6-6-1-178-7596a5", position = "大模型算法工程师" },
@@ -2126,11 +2270,11 @@ positions = [
   { name = "AI Agent 研发工程师", domain = "AI Agent", salary = "72-96", note = "业务问题定义与归因 · Agent 架构设计与核心闭环工程 · 评测与观测体系 · 性能成本与稳定性治理（45-60K/" },
 ]
 questions = [
+  { title = "请描述一种基于Transformer的多模态记忆编码方法,并分析其在", slug = "2026-12-08-embodied-11-3-2", position = "具身智能算法工程师" },
+  { title = "假设你需要为一个家庭服务机器人设计⻓期记忆机制,你会如何解决记忆容量", slug = "2026-12-08-embodied-11-6-1", position = "具身智能算法工程师" },
+  { title = "请比较记忆网络(MemoryNetworks)和外部记忆模块(Ext", slug = "2026-12-08-embodied-11-6-5", position = "具身智能算法工程师" },
   { title = "什么是HyDE", slug = "2026-12-12-alg-3-3-1-3-3fe6a7", position = "算法工程师" },
   { title = "HyDE的作用", slug = "2026-12-12-alg-3-3-1-4-066b3c", position = "算法工程师" },
-  { title = "什么是向量数据库", slug = "2026-12-12-alg-3-3-1-5-71dd05", position = "算法工程师" },
-  { title = "如何在写专利前进行适当检索？", slug = "2026-12-12-dl500-19-19-1-14-c239e8", position = "机器学习算法工程师" },
-  { title = "如何解决mode collapsing？", slug = "2026-12-12-dl500-7-7-1-7-9946ad", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -2140,6 +2284,11 @@ positions = [
   { name = "Agent 评测工程师", domain = "AI Agent", salary = "40-75", note = "评测集/可观测/安全护栏 · Bad Case 分析与 Agent 效果评估 · LLM 全链路追踪 · 提示注入防御与" },
 ]
 questions = [
+  { title = "在具身智能算法开发中,如何平衡机器人自主决策能力与安全约束之间的关系", slug = "2026-12-08-embodied-14-1-4", position = "具身智能算法工程师" },
+  { title = "假设你开发的具身智能机器人在执行任务时面临伦理冲突,例如救助一个人可", slug = "2026-12-08-embodied-14-3-3", position = "具身智能算法工程师" },
+  { title = "假设机器人在执行任务时检测到潜在的安全⻛险,但停止操作会导致重大损失", slug = "2026-12-08-embodied-14-4-5", position = "具身智能算法工程师" },
+  { title = "当具身智能系统在家庭服务场景中面临用户指令与伦理准则冲突时(如老人要", slug = "2026-12-08-embodied-14-6-2", position = "具身智能算法工程师" },
+  { title = "针对自动驾驶中的‘电⻋难题’类伦理困境,你会如何设计算法的价值对⻬机", slug = "2026-12-08-embodied-14-6-3", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -2149,6 +2298,7 @@ positions = [
   { name = "工具协议工程师", domain = "AI Agent", salary = "40-75", note = "MCP/A2A/Function Calling 接口集成 · MCP Server 开发 · OpenAPI/JSON" },
 ]
 questions = [
+  { title = "VLA 模型部署中的权限管理与安全审计方案", slug = "2026-12-08-vla-4-1-25", position = "VLA 算法工程师" },
 ]
 
 [[link]]
@@ -2158,6 +2308,7 @@ positions = [
   { name = "机器人感知算法工程师", domain = "具身智能", salary = "50-85", note = "6D 位姿估计与场景理解 · 点云处理 · 本体感知融合 · 深度估计与视觉伺服（具身感知 JD）" },
 ]
 questions = [
+  { title = "请结合具身智能的应用场景,分析当前物体检测算法在机器人环境感知中的主", slug = "2026-12-08-embodied-2-2-4", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -2167,6 +2318,11 @@ positions = [
   { name = "机器人感知算法工程师", domain = "具身智能", salary = "50-85", note = "6D 位姿估计与场景理解 · 点云处理 · 本体感知融合 · 深度估计与视觉伺服（具身感知 JD）" },
 ]
 questions = [
+  { title = "请简要说明机器人感知系统中视觉传感器和激光雷达的工作原理及其各自的优", slug = "2026-12-08-embodied-10-1-4", position = "具身智能算法工程师" },
+  { title = "在3D环境重建任务中,如何利用深度学习技术从2D图像中恢复场景的深度", slug = "2026-12-08-embodied-7-2-4", position = "具身智能算法工程师" },
+  { title = "在3D环境重建任务中,如何利用深度学习技术从2D图像中恢复场景的深度", slug = "2026-12-08-embodied-7-2-4", position = "具身智能算法工程师" },
+  { title = "在立体视觉中,如何计算视差图并进一步估计深度信息?请描述其中的关键步", slug = "2026-12-08-embodied-7-3-2", position = "具身智能算法工程师" },
+  { title = "请比较基于RGB-D相机和基于单目相机的3D重建方法,分析它们各自的", slug = "2026-12-08-embodied-7-3-4", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -2177,11 +2333,6 @@ positions = [
   { name = "机器人感知算法工程师", domain = "具身智能", salary = "50-85", note = "6D 位姿估计与场景理解 · 点云处理 · 本体感知融合 · 深度估计与视觉伺服（具身感知 JD）" },
 ]
 questions = [
-  { title = "本题考察候选人对多模态信息融合在机器人自主探索任务中的实际应用能力。", slug = "2026-12-08-embodied-10-1-2", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对迁移学习在机器人任务中实际应用的理解，重点关注负迁移", slug = "2026-12-08-embodied-10-5-5", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对迁移学习在机器人跨任务学习场景中两种典型方法（基于特", slug = "2026-12-08-embodied-11-5-2", position = "具身智能算法工程师" },
-  { title = "该题目聚焦于迁移学习中的负迁移问题，旨在考察候选人是否具备以下能力：", slug = "2026-12-08-embodied-11-5-4", position = "具身智能算法工程师" },
-  { title = "该题目旨在考察候选人对长期记忆机制的核心概念及其在具身智能系统中的实", slug = "2026-12-08-embodied-11-6-3", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -2195,11 +2346,11 @@ positions = [
   { name = "VLA 算法工程师", domain = "具身智能", salary = "60-97.5", note = "视触觉融合 VLA 基座 · 柔性操作/长时序任务 · Sim2Real 真机落地（40-65K/月 ×15薪）" },
 ]
 questions = [
-  { title = "该题目旨在考察候选人对多模态信息融合技术的现状和未来发展的理解。题目", slug = "2026-12-08-embodied-10-1-3", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人对多模态传感器融合技术的实际应用能力，重点关注深度学", slug = "2026-12-08-embodied-10-1-4", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对多模态信息融合两大核心算法（卡尔曼滤波和粒子滤波）的", slug = "2026-12-08-embodied-10-2-1", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人对元学习在机器人快速适应新任务中的应用能力。题目要求", slug = "2026-12-08-embodied-11-1-4", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人对多模态学习中时间同步问题的解决能力，这是具身智能系", slug = "2026-12-08-embodied-11-3-4", position = "具身智能算法工程师" },
+  { title = "在机器人自主探索任务中,多模态信息融合如何提升机器人的环境理解能力?", slug = "2026-12-08-embodied-10-1-1", position = "具身智能算法工程师" },
+  { title = "当前多模态信息融合技术面临的主要挑战有哪些?针对这些挑战,你认为未来", slug = "2026-12-08-embodied-10-1-2", position = "具身智能算法工程师" },
+  { title = "如何利用深度学习技术实现视觉数据和激光雷达数据的融合?请描述一种你熟", slug = "2026-12-08-embodied-10-1-3", position = "具身智能算法工程师" },
+  { title = "请简要说明机器人感知系统中视觉传感器和激光雷达的工作原理及其各自的优", slug = "2026-12-08-embodied-10-1-4", position = "具身智能算法工程师" },
+  { title = "在多模态信息融合中,卡尔曼滤波和粒子滤波分别适用于哪些场景?请结合具", slug = "2026-12-08-embodied-10-1-5", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -2213,9 +2364,8 @@ positions = [
   { name = "机器人数据工程师", domain = "具身智能", salary = "40-70", note = "遥操作采集与数据管线 · 演示数据增广 · 仿真合成数据 · 具身数据质量评估与跨本体混训（具身数据 JD）" },
 ]
 questions = [
-  { title = "该题目旨在考察候选人对增量学习的核心概念及其在具身智能领域应用价值的", slug = "2026-12-08-embodied-11-2-2", position = "具身智能算法工程师" },
-  { title = "本题考察候选人在大规模并行仿真系统中的分布式架构设计能力和性能优化思", slug = "2026-12-08-embodied-9-6-4", position = "具身智能算法工程师" },
-  { title = "VLA 模型输入数据不均衡的解决方案", slug = "2026-12-08-vla-4-2-19", position = "VLA 算法工程师" },
+  { title = "请简要说明机器人仿真环境在具身智能算法开发中的主要作用,并列举至少两", slug = "2026-12-08-embodied-9-1-3", position = "具身智能算法工程师" },
+  { title = "设计一个多模态传感器仿真系统时,如何平衡仿真精度与计算效率之间的矛盾", slug = "2026-12-08-embodied-9-3-4", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -2226,6 +2376,7 @@ positions = [
   { name = "机器人数据工程师", domain = "具身智能", salary = "40-70", note = "遥操作采集与数据管线 · 演示数据增广 · 仿真合成数据 · 具身数据质量评估与跨本体混训（具身数据 JD）" },
 ]
 questions = [
+  { title = "假设你需要为一个家庭服务机器人设计基于模仿学习的抓取策略,但专家示范", slug = "2026-12-08-embodied-8-5-1", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -2236,6 +2387,11 @@ positions = [
   { name = "Agent 评测工程师", domain = "AI Agent", salary = "40-75", note = "评测集/可观测/安全护栏 · Bad Case 分析与 Agent 效果评估 · LLM 全链路追踪 · 提示注入防御与" },
 ]
 questions = [
+  { title = "假设需要将一个在仿真环境中训练的决策模型迁移到真实机器人上,你会设计", slug = "2026-12-08-embodied-10-5-3", position = "具身智能算法工程师" },
+  { title = "请设计一个实验方案,验证元学习方法在机器人快速适应新任务中的有效性,", slug = "2026-12-08-embodied-11-1-4", position = "具身智能算法工程师" },
+  { title = "在具身智能系统中,如何评估一个⻓期记忆机制的有效性?请提出具体的评估", slug = "2026-12-08-embodied-11-6-3", position = "具身智能算法工程师" },
+  { title = "针对具身智能系统,如何构建一个全面的安全验证体系,涵盖从仿真测试到实", slug = "2026-12-08-embodied-14-2-1", position = "具身智能算法工程师" },
+  { title = "如何评估一个多任务强化学习算法的性能?请描述你通常会采用的评估指标和", slug = "2026-12-08-embodied-4-6-3", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -2247,9 +2403,11 @@ positions = [
   { name = "VLA 算法工程师", domain = "具身智能", salary = "60-97.5", note = "视触觉融合 VLA 基座 · 柔性操作/长时序任务 · Sim2Real 真机落地（40-65K/月 ×15薪）" },
 ]
 questions = [
-  { title = "本题旨在考察候选人对HAZOP风险评估框架的理解深度及其在机器人行为", slug = "2026-12-08-embodied-14-2-5", position = "具身智能算法工程师" },
-  { title = "VLA 模型部署中，数据传输的优化策略", slug = "2026-12-08-vla-4-1-24", position = "VLA 算法工程师" },
-  { title = "VLA 模型部署中，对抗攻击的应对方法", slug = "2026-12-08-vla-4-3-20", position = "VLA 算法工程师" },
+  { title = "当面对多模态数据质量不一致的情况(如视觉数据清晰但触觉数据噪声大),", slug = "2026-12-08-embodied-11-3-4", position = "具身智能算法工程师" },
+  { title = "假设机器人在与用户交互时检测到矛盾的情感信号(如语音愤怒但表情平静)", slug = "2026-12-08-embodied-12-4-1", position = "具身智能算法工程师" },
+  { title = "在多模态情感识别中,如何处理视觉、语音和文本数据之间的不一致性问题?", slug = "2026-12-08-embodied-12-5-3", position = "具身智能算法工程师" },
+  { title = "假设你正在设计一个多机器人协同搬运系统,突然遇到环境中的动态障碍物(", slug = "2026-12-08-embodied-13-6-2", position = "具身智能算法工程师" },
+  { title = "如何设计一个动态⻛险评估模型,以应对机器人在复杂环境中可能遇到的突发", slug = "2026-12-08-embodied-14-2-5", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -2286,11 +2444,11 @@ positions = [
   { name = "机器人数据工程师", domain = "具身智能", salary = "40-70", note = "遥操作采集与数据管线 · 演示数据增广 · 仿真合成数据 · 具身数据质量评估与跨本体混训（具身数据 JD）" },
 ]
 questions = [
-  { title = "问题7. **了解数据挖掘的方法嘛？**", slug = "2026-12-12-alg-2-2-1-15-7df09a", position = "算法工程师" },
-  { title = "模型和算法的作用", slug = "2026-12-12-alg-4-4-1-7-089082", position = "算法工程师" },
-  { title = "如何快速构建有效初始模型？", slug = "2026-12-12-dl500-13-13-1-18-d9c2ae", position = "机器学习算法工程师" },
-  { title = "如何通过模型重新观察数据？", slug = "2026-12-12-dl500-13-13-1-19-861ef2", position = "机器学习算法工程师" },
-  { title = "如何调试模型？", slug = "2026-12-12-dl500-14-14-1-5-744c29", position = "机器学习算法工程师" },
+  { title = "当前情感计算领域面临的主要挑战是什么?针对这些挑战,你认为未来的研究", slug = "2026-12-08-embodied-12-1-3", position = "具身智能算法工程师" },
+  { title = "请列举三种常⻅的情感数据采集方式,并简要说明其适用场景。", slug = "2026-12-08-embodied-12-2-5", position = "具身智能算法工程师" },
+  { title = "你在开发情感计算算法时,通常会使用哪些数据来源和技术手段来识别人类情", slug = "2026-12-08-embodied-12-6-5", position = "具身智能算法工程师" },
+  { title = "如何设计一个有效的机器人自我诊断算法框架?请描述其主要组成部分和工作", slug = "2026-12-08-embodied-15-1-3", position = "具身智能算法工程师" },
+  { title = "当传感器采集到的振动数据出现异常噪声时,你会采用哪些预处理方法来提高", slug = "2026-12-08-embodied-15-2-1", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -2299,6 +2457,7 @@ neighbors = ["pt-amp", "tf-pos", "tokenization", "lm-objective", "llm", "vlm", "
 positions = [
 ]
 questions = [
+  { title = "请解释 VLA模型中的“few-shot学习”和“zero-shot", slug = "2026-12-08-vla-1-2-9", position = "VLA 算法工程师" },
   { title = "涌现能力是啥原因？", slug = "2026-12-12-llm-1-1-1-4-babfb2", position = "大模型算法工程师" },
   { title = "如何定义和理解大模型中的“涌现能力”，并举例说明？", slug = "2026-12-12-llm-14-14-1-109-6283bd", position = "大模型算法工程师" },
 ]
@@ -2311,11 +2470,8 @@ positions = [
   { name = "VLA 算法工程师", domain = "具身智能", salary = "60-97.5", note = "视触觉融合 VLA 基座 · 柔性操作/长时序任务 · Sim2Real 真机落地（40-65K/月 ×15薪）" },
 ]
 questions = [
-  { title = "VLA 模型训练过程中的梯度消失/爆炸问题及解决方案", slug = "2026-12-08-vla-4-2-15", position = "VLA 算法工程师" },
-  { title = "VLA 模型参数更新策略的优化方法", slug = "2026-12-08-vla-4-2-18", position = "VLA 算法工程师" },
-  { title = "VLA 模型推理结果的实时修正方法", slug = "2026-12-08-vla-4-2-20", position = "VLA 算法工程师" },
-  { title = "VLA 模型融合层性能优化的实操方法", slug = "2026-12-08-vla-4-2-21", position = "VLA 算法工程师" },
-  { title = "VLA 模型部署中，模型参数动态调整的实现方法", slug = "2026-12-08-vla-4-3-25", position = "VLA 算法工程师" },
+  { title = "What are the properties of the act", slug = "2026-12-12-dl500-22-22-1-17-92f145", position = "机器学习算法工程师" },
+  { title = "如何查看服务器上显卡的具体型号?", slug = "2026-12-12-llm-3-3-1-174-8de8ee", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -2324,6 +2480,10 @@ neighbors = ["lora", "quant", "prune", "distill"]
 positions = [
 ]
 questions = [
+  { title = "在设计轻量化感知模型时,你会考虑哪些关键因素来平衡模型的性能和效率?", slug = "2026-12-08-embodied-7-5-4", position = "具身智能算法工程师" },
+  { title = "针对动态复杂环境下的实时语义分割需求,如何设计一个兼顾精度和效率的轻", slug = "2026-12-08-embodied-7-6-5", position = "具身智能算法工程师" },
+  { title = "VLA 模型参数量优化的关键技术及实践", slug = "2026-12-08-vla-4-2-2", position = "VLA 算法工程师" },
+  { title = "VLA 模型部署中，硬件资源不足的解决方案", slug = "2026-12-08-vla-4-3-18", position = "VLA 算法工程师" },
 ]
 
 [[link]]
@@ -2337,11 +2497,11 @@ positions = [
   { name = "端到端自动驾驶算法工程师", domain = "自动驾驶", salary = "56-98", note = "One-Model 端到端 · 世界模型/驾驶基础模型 · 多模态感知-预测-规划一体化 · 车端准实时部署（理想/行业" },
 ]
 questions = [
-  { title = "本题考察候选人对传统路径规划算法在复杂场景下的局限性的理解，以及针对", slug = "2026-12-08-embodied-1-3-5", position = "具身智能算法工程师" },
-  { title = "该题目旨在考察候选人对机器人动力学建模的基础概念及其在运动控制中实际", slug = "2026-12-08-embodied-1-4-4", position = "具身智能算法工程师" },
-  { title = "本题旨在考察候选人对多机器人协同控制领域的核心概念和实际工程挑战的理", slug = "2026-12-08-embodied-1-6-3", position = "具身智能算法工程师" },
-  { title = "本题旨在考察候选人对PID控制这一经典运动控制算法的理解深度及其在机", slug = "2026-12-08-embodied-10-2-3", position = "具身智能算法工程师" },
-  { title = "该题目旨在考察候选人对元学习在机器人领域实际应用的综合能力，要求候选", slug = "2026-12-08-embodied-11-1-5", position = "具身智能算法工程师" },
+  { title = "在开发机器人自主探索系统时,如何利用多任务学习来同时优化导航、避障和", slug = "2026-12-08-embodied-10-5-1", position = "具身智能算法工程师" },
+  { title = "在机器人多任务学习中,如何设计网络结构以同时优化多个任务?请结合具体", slug = "2026-12-08-embodied-10-5-5", position = "具身智能算法工程师" },
+  { title = "针对实时人机交互场景,如何优化现有情感特征工程流程以满足低延迟要求?", slug = "2026-12-08-embodied-12-2-3", position = "具身智能算法工程师" },
+  { title = "在部署情感识别模型到边缘计算机器人设备时,会遇到哪些挑战?请提出具体", slug = "2026-12-08-embodied-12-3-3", position = "具身智能算法工程师" },
+  { title = "假设你需要设计一个面向服务机器人的多模态情感融合系统,你会如何考虑不", slug = "2026-12-08-embodied-12-5-5", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -2358,11 +2518,11 @@ neighbors = ["ml-linear", "metrics", "ml-tree", "ml-svm", "pgm-em", "ml-cluster"
 positions = [
 ]
 questions = [
-  { title = "如何考虑特征选择", slug = "2026-12-12-dl500-13-13-1-10-e2fb92", position = "机器学习算法工程师" },
-  { title = "深度学习和机器学习有什么不同？", slug = "2026-12-12-dl500-3-3-1-6-5dfbd5", position = "机器学习算法工程师" },
-  { title = "特征工程怎么做的？", slug = "2026-12-12-llm-14-14-1-106-e4e70e", position = "大模型算法工程师" },
-  { title = "特征工程怎么做的？.........................", slug = "2026-12-12-llm-14-14-1-65-f80ea3", position = "大模型算法工程师" },
-  { title = "特征工程的常用方法", slug = "2026-12-12-llm-14-14-1-96-1edb48", position = "大模型算法工程师" },
+  { title = "在面部表情情感识别任务中,你会选择哪些特征提取方法?请说明选择依据。", slug = "2026-12-08-embodied-12-2-1", position = "具身智能算法工程师" },
+  { title = "如何处理语音情感数据中的噪声干扰问题?请描述你的技术方案。", slug = "2026-12-08-embodied-12-2-2", position = "具身智能算法工程师" },
+  { title = "针对实时人机交互场景,如何优化现有情感特征工程流程以满足低延迟要求?", slug = "2026-12-08-embodied-12-2-3", position = "具身智能算法工程师" },
+  { title = "请简要说明卷积神经网络(CNN)在情感识别任务中的基本原理和优势。", slug = "2026-12-08-embodied-12-3-1", position = "具身智能算法工程师" },
+  { title = "在机器人情感识别系统中,如何处理不同文化背景下情感表达的差异性?请谈", slug = "2026-12-08-embodied-12-3-4", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -2371,10 +2531,11 @@ neighbors = ["ml-linear", "metrics", "ml-tree", "ml-svm", "pgm-em", "ml-cluster"
 positions = [
 ]
 questions = [
+  { title = "在实际应用中,如何评估多模态情感融合模型的性能?请列举至少三个评估指", slug = "2026-12-08-embodied-12-5-4", position = "具身智能算法工程师" },
+  { title = "在处理不同文化背景用户的情感表达时,你认为情感计算算法可能面临哪些挑", slug = "2026-12-08-embodied-12-6-2", position = "具身智能算法工程师" },
+  { title = "假设你设计的情感计算系统在测试阶段对某些特定人群(如儿童或老年人)的", slug = "2026-12-08-embodied-12-6-3", position = "具身智能算法工程师" },
+  { title = "VLA 模型输入数据不均衡的解决方案", slug = "2026-12-08-vla-4-2-19", position = "VLA 算法工程师" },
   { title = "问题5. **怎么处理类别不平衡？**", slug = "2026-12-12-alg-2-2-1-13-f17f41", position = "算法工程师" },
-  { title = "问题1：如何解决类别极度不平衡的问题？", slug = "2026-12-12-alg-2-2-1-27-6990c3", position = "算法工程师" },
-  { title = "常见的类别不平衡问题解决方法", slug = "2026-12-12-dl500-2-2-1-29-5f6245", position = "机器学习算法工程师" },
-  { title = "怎么处理类别不平衡？", slug = "2026-12-12-llm-6-6-1-202-e3ec53", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -2384,11 +2545,11 @@ positions = [
   { name = "多模态算法工程师", domain = "人工智能", salary = "52.5-97.5", note = "CV+LLM 融合 · 多模态大模型/Agent · 数据闭环与场景泛化（猎聘 JD 35-65K·15薪）" },
 ]
 questions = [
+  { title = "针对机器人电机电流信号的周期性特征,比较自编码器与传统统计方法在异常", slug = "2026-12-08-embodied-15-3-4", position = "具身智能算法工程师" },
   { title = "如何改善 GAN 的性能", slug = "2026-12-12-dl500-14-14-1-15-0e6ccd", position = "机器学习算法工程师" },
   { title = "如何通俗理解GAN？", slug = "2026-12-12-dl500-7-7-1-1-de1e12", position = "机器学习算法工程师" },
   { title = "什么是VAE？", slug = "2026-12-12-dl500-7-7-1-11-95717f", position = "机器学习算法工程师" },
   { title = "如何生成指定类型的图像——条件GAN", slug = "2026-12-12-dl500-7-7-1-12-2e2453", position = "机器学习算法工程师" },
-  { title = "如何理解GAN中的输入随机噪声？", slug = "2026-12-12-dl500-7-7-1-13-c9f9fb", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -2437,11 +2598,11 @@ positions = [
   { name = "VLA 算法工程师", domain = "具身智能", salary = "60-97.5", note = "视触觉融合 VLA 基座 · 柔性操作/长时序任务 · Sim2Real 真机落地（40-65K/月 ×15薪）" },
 ]
 questions = [
-  { title = "本题考察候选人对迁移学习在强化学习场景中的应用能力，特别是源任务选择", slug = "2026-12-08-embodied-5-1-1", position = "具身智能算法工程师" },
-  { title = "本题旨在考察候选人对手势识别技术在服务机器人场景下的实际应用能力，以", slug = "2026-12-08-embodied-5-1-3", position = "具身智能算法工程师" },
-  { title = "本题考察候选人在语音交互系统设计中解决方言识别和背景噪音干扰两大核心", slug = "2026-12-08-embodied-5-1-4", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对多模态信息融合的理解和实际应用能力。题目聚焦于语音、", slug = "2026-12-08-embodied-5-1-5", position = "具身智能算法工程师" },
-  { title = "本题考察候选人在复杂语音场景下的算法设计能力和前沿技术应用能力。核心", slug = "2026-12-08-embodied-5-2-3", position = "具身智能算法工程师" },
+  { title = "情感识别通常涉及哪些模态的数据?请列举并说明每种模态在情感识别中的优", slug = "2026-12-08-embodied-12-1-2", position = "具身智能算法工程师" },
+  { title = "如何处理语音情感数据中的噪声干扰问题?请描述你的技术方案。", slug = "2026-12-08-embodied-12-2-2", position = "具身智能算法工程师" },
+  { title = "针对实时人机交互场景,如何优化现有情感特征工程流程以满足低延迟要求?", slug = "2026-12-08-embodied-12-2-3", position = "具身智能算法工程师" },
+  { title = "请比较分析RNN和Transformer在时序情感数据建模中的性能差", slug = "2026-12-08-embodied-12-3-2", position = "具身智能算法工程师" },
+  { title = "你在开发情感计算算法时,通常会使用哪些数据来源和技术手段来识别人类情", slug = "2026-12-08-embodied-12-6-5", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -2452,9 +2613,9 @@ positions = [
   { name = "具身智能算法工程师", domain = "具身智能", salary = "80-128", note = "Embodied VLM/VLA/VLN/世界模型 · 训练微调部署" },
 ]
 questions = [
-  { title = "该题目旨在考察候选人对情感计算技术在实际场景中落地的理解能力，尤其是", slug = "2026-12-08-embodied-12-1-5", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人在多模态情感交互场景下的算法设计能力，重点关注情感表", slug = "2026-12-08-embodied-12-4-3", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对多模态信息融合的理解和实际应用能力。题目聚焦于语音、", slug = "2026-12-08-embodied-5-1-5", position = "具身智能算法工程师" },
+  { title = "在设计机器人情感生成算法时,你会考虑哪些关键因素以确保生成的情感表达", slug = "2026-12-08-embodied-12-1-1", position = "具身智能算法工程师" },
+  { title = "在多模态情感交互场景中,如何协调语音、表情和肢体动作等多种情感表达方", slug = "2026-12-08-embodied-12-4-2", position = "具身智能算法工程师" },
+  { title = "请描述一个你曾经实现过的情感生成算法案例,并说明你是如何评估其效果的", slug = "2026-12-08-embodied-12-4-3", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -2630,6 +2791,11 @@ positions = [
   { name = "仿真平台开发工程师", domain = "工具平台", salary = "52.5-97.5", note = "多物理引擎仿真内核 · 传感器仿真/GPU 并行训练 · USD 资产（猎聘 JD 35-65K·15薪）" },
 ]
 questions = [
+  { title = "在具身智能系统中,回放缓冲区是如何工作的?请分析它在增量学习中的优缺", slug = "2026-12-08-embodied-11-2-2", position = "具身智能算法工程师" },
+  { title = "在实现经验回放机制时,通常会遇到哪些技术挑战?请列举并简要说明。", slug = "2026-12-08-embodied-11-4-1", position = "具身智能算法工程师" },
+  { title = "在一个实际机器人导航任务中,如果发现经验回放导致学习效率下降,你会如", slug = "2026-12-08-embodied-11-4-2", position = "具身智能算法工程师" },
+  { title = "请比较优先经验回放(PrioritizedExperienceRep", slug = "2026-12-08-embodied-11-4-3", position = "具身智能算法工程师" },
+  { title = "如何设计一个高效的经验回放缓冲区,以平衡存储效率和样本多样性?请描述", slug = "2026-12-08-embodied-11-4-4", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -2639,6 +2805,8 @@ positions = [
   { name = "机器人系统工程师", domain = "具身智能", salary = "45-80", note = "ROS2 实时部署与系统集成 · 策略-控制接口 · 实时控制回路 ·  EtherCAT 总线与端侧推理（具身系统 J" },
 ]
 questions = [
+  { title = "VLA 模型部署与 AIo T 设备的联动优化策略", slug = "2026-12-08-vla-4-1-27", position = "VLA 算法工程师" },
+  { title = "VLA 模型与工业机器人的部署联动方法", slug = "2026-12-08-vla-4-3-16", position = "VLA 算法工程师" },
 ]
 
 [[link]]
@@ -2648,6 +2816,11 @@ positions = [
   { name = "机器人系统工程师", domain = "具身智能", salary = "45-80", note = "ROS2 实时部署与系统集成 · 策略-控制接口 · 实时控制回路 ·  EtherCAT 总线与端侧推理（具身系统 J" },
 ]
 questions = [
+  { title = "在部署物体检测模型到边缘设备时,你会如何评估和选择适合的硬件加速方案", slug = "2026-12-08-embodied-2-5-4", position = "具身智能算法工程师" },
+  { title = "请描述一个你使用硬件加速(如GPU或TPU)优化实时感知算法的实际案", slug = "2026-12-08-embodied-7-5-2", position = "具身智能算法工程师" },
+  { title = "假设你需要为一个具身智能系统设计一个实时语义分割算法,要求在低功耗设", slug = "2026-12-08-embodied-7-5-3", position = "具身智能算法工程师" },
+  { title = "VLA 模型在低功耗场景部署的优化方法", slug = "2026-12-08-vla-4-1-23", position = "VLA 算法工程师" },
+  { title = "嵌入式设备上 VLA 模型的部署难点及解决方案", slug = "2026-12-08-vla-4-1-8", position = "VLA 算法工程师" },
 ]
 
 [[link]]
@@ -2681,6 +2854,11 @@ neighbors = ["sft", "lora", "rlhf", "dpo", "grpo", "model-merge", "sft-data", "p
 positions = [
 ]
 questions = [
+  { title = "请解释什么是增量学习,并说明它在具身智能中的重要性。", slug = "2026-12-08-embodied-11-2-1", position = "具身智能算法工程师" },
+  { title = "在具身智能系统中,回放缓冲区是如何工作的?请分析它在增量学习中的优缺", slug = "2026-12-08-embodied-11-2-2", position = "具身智能算法工程师" },
+  { title = "假设你需要为一个家庭服务机器人设计增量学习系统,你会如何结合多种方法", slug = "2026-12-08-embodied-11-2-3", position = "具身智能算法工程师" },
+  { title = "什么是灾难性遗忘?请举例说明它在机器人学习过程中可能带来的问题。", slug = "2026-12-08-embodied-11-2-4", position = "具身智能算法工程师" },
+  { title = "请描述弹性权重巩固(EWC)的基本原理,并说明它是如何缓解灾难性遗忘", slug = "2026-12-08-embodied-11-2-5", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -2698,6 +2876,11 @@ neighbors = ["dp-rl", "bandit", "rl-mdp", "rl-pg", "rl-ppo", "dqn", "sac", "a2c"
 positions = [
 ]
 questions = [
+  { title = "在设计基于强化学习的机器人运动控制算法时,如何根据具体任务需求(如平", slug = "2026-12-08-embodied-1-5-2", position = "具身智能算法工程师" },
+  { title = "请结合实际案例,说明如何在机器人自主探索任务中设计合理的奖励函数,以", slug = "2026-12-08-embodied-10-3-2", position = "具身智能算法工程师" },
+  { title = "请分析深度强化学习(如DQN、PPO等)在具身智能系统中的挑战,并提", slug = "2026-12-08-embodied-10-3-5", position = "具身智能算法工程师" },
+  { title = "在机器人自主探索未知环境时,如何设计强化学习算法以提高样本效率?请分", slug = "2026-12-08-embodied-10-6-3", position = "具身智能算法工程师" },
+  { title = "请描述如何利用强化学习框架来优化机器人的自我修复策略,特别是在未知故", slug = "2026-12-08-embodied-15-5-4", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -2710,11 +2893,11 @@ positions = [
   { name = "机器人系统工程师", domain = "具身智能", salary = "45-80", note = "ROS2 实时部署与系统集成 · 策略-控制接口 · 实时控制回路 ·  EtherCAT 总线与端侧推理（具身系统 J" },
 ]
 questions = [
-  { title = "本题旨在考察候选人对情感生成算法两大主流技术路线的理解深度，重点对比", slug = "2026-12-08-embodied-12-5-1", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对多机器人系统通信协议的深入理解，要求对比ROS（Ro", slug = "2026-12-08-embodied-13-3-1", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人对具身智能算法中伦理与安全矛盾的解决能力，核心在于理", slug = "2026-12-08-embodied-14-1-5", position = "具身智能算法工程师" },
-  { title = "本题考察候选人在极端环境下对故障预测与健康管理（PHM）系统的算法设", slug = "2026-12-08-embodied-15-4-5", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人在大规模机器人仿真系统设计中的分布式架构能力，核心聚", slug = "2026-12-08-embodied-9-6-2", position = "具身智能算法工程师" },
+  { title = "在多智能体系统中,动态环境适应通常需要考虑哪些关键因素?请简要说明每", slug = "2026-12-08-embodied-13-6-5", position = "具身智能算法工程师" },
+  { title = "在机器人安全设计中,什么是故障安全模式?请举例说明其在具身智能系统中", slug = "2026-12-08-embodied-14-1-2", position = "具身智能算法工程师" },
+  { title = "在设计机器人紧急制动机制时,你会考虑哪些关键因素来确保安全停止算法的", slug = "2026-12-08-embodied-14-4-2", position = "具身智能算法工程师" },
+  { title = "如何设计一个有效的机器人自我诊断算法框架?请描述其主要组成部分和工作", slug = "2026-12-08-embodied-15-1-3", position = "具身智能算法工程师" },
+  { title = "请简要说明机器人自我诊断的核心目标是什么?", slug = "2026-12-08-embodied-15-1-4", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -2765,6 +2948,8 @@ neighbors = ["nerf", "gs", "domain-rand", "digital-twin", "genesis", "sensor-sim
 positions = [
 ]
 questions = [
+  { title = "针对具身智能算法验证需求,你会如何设计一个支持多模态感知(如视觉、触", slug = "2026-12-08-embodied-9-1-5", position = "具身智能算法工程师" },
+  { title = "设计一个多模态传感器仿真系统时,如何平衡仿真精度与计算效率之间的矛盾", slug = "2026-12-08-embodied-9-3-4", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -2776,10 +2961,11 @@ positions = [
   { name = "仿真平台开发工程师", domain = "工具平台", salary = "52.5-97.5", note = "多物理引擎仿真内核 · 传感器仿真/GPU 并行训练 · USD 资产（猎聘 JD 35-65K·15薪）" },
 ]
 questions = [
-  { title = "本题考察候选人对刚体动力学中碰撞检测核心问题的理解，重点关注多刚体系", slug = "2026-12-08-embodied-9-2-5", position = "具身智能算法工程师" },
-  { title = "该题目旨在考察候选人对物理引擎中摩擦模型的深入理解，尤其是其在机器人", slug = "2026-12-08-embodied-9-3-1", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对LiDAR传感器仿真中噪声建模的理解和实践能力。题目", slug = "2026-12-08-embodied-9-3-2", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对RGB-D相机仿真技术的核心理解，重点包括：1）仿真", slug = "2026-12-08-embodied-9-3-4", position = "具身智能算法工程师" },
+  { title = "在多模态学习中,如何处理不同模态数据的时间同步问题?请结合具体传感器", slug = "2026-12-08-embodied-11-3-3", position = "具身智能算法工程师" },
+  { title = "在多传感器融合中,时间同步是一个关键问题。请描述你如何处理激光雷达和", slug = "2026-12-08-embodied-7-4-4", position = "具身智能算法工程师" },
+  { title = "多模态感知融合是当前的研究热点,请分析视觉-触觉融合在机器人抓取任务", slug = "2026-12-08-embodied-7-6-2", position = "具身智能算法工程师" },
+  { title = "在设计一个用于机械臂抓取任务训练的仿真环境时,你需要考虑哪些关键物理", slug = "2026-12-08-embodied-9-1-2", position = "具身智能算法工程师" },
+  { title = "针对具身智能算法验证需求,你会如何设计一个支持多模态感知(如视觉、触", slug = "2026-12-08-embodied-9-1-5", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -2809,6 +2995,8 @@ neighbors = ["cv-feature", "occupancy", "slam", "nerf", "gs", "pointcloud", "tac
 positions = [
 ]
 questions = [
+  { title = "请简要说明在多传感器融合系统中,传感器标定的目的是什么,并列举常⻅的", slug = "2026-12-08-embodied-2-3-3", position = "具身智能算法工程师" },
+  { title = "在动态环境中,如何设计一个自适应的传感器标定和时间同步方案,以应对传", slug = "2026-12-08-embodied-3-2-2", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -2817,6 +3005,10 @@ neighbors = ["path-planning", "ro-control", "manipulation", "mobile-robots", "co
 positions = [
 ]
 questions = [
+  { title = "在设计基于强化学习的机器人运动控制算法时,如何根据具体任务需求(如平", slug = "2026-12-08-embodied-1-5-2", position = "具身智能算法工程师" },
+  { title = "在设计机器人行走任务的奖励函数时,你会考虑哪些关键因素来确保机器人能", slug = "2026-12-08-embodied-4-4-4", position = "具身智能算法工程师" },
+  { title = "在动态平衡控制任务中,如何设计合适的奖励函数来引导机器人学习稳定的行", slug = "2026-12-08-embodied-6-5-4", position = "具身智能算法工程师" },
+  { title = "请简要说明强化学习在机器人运动控制中的基本框架,包括状态、动作和奖励", slug = "2026-12-08-embodied-6-5-5", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -2825,6 +3017,11 @@ neighbors = ["path-planning", "ro-control", "manipulation", "mobile-robots", "co
 positions = [
 ]
 questions = [
+  { title = "当机器人在复杂地形(如楼梯或碎石路面)运动时,如何利用运动学知识优化", slug = "2026-12-08-embodied-6-1-4", position = "具身智能算法工程师" },
+  { title = "在机器人动态平衡控制中,如何结合运动学模型和动力学模型来实现稳定行走", slug = "2026-12-08-embodied-6-1-5", position = "具身智能算法工程师" },
+  { title = "假设机器人在不平坦地形上行走时出现平衡失调,你会如何结合传感器数据和", slug = "2026-12-08-embodied-6-3-1", position = "具身智能算法工程师" },
+  { title = "请比较零力矩点(ZMP)控制和模型预测控制(MPC)在实现动态平衡时", slug = "2026-12-08-embodied-6-3-2", position = "具身智能算法工程师" },
+  { title = "请设计一个实验方案,用于验证新开发的动态平衡控制算法在复杂环境中的鲁", slug = "2026-12-08-embodied-6-3-3", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -2833,6 +3030,10 @@ neighbors = ["kinematics", "ad-geo", "ro-dyn", "ro-control", "geo-compute", "dyn
 positions = [
 ]
 questions = [
+  { title = "对于一个六自由度工业机器人,如何优化其逆运动学求解过程以提高实时控制", slug = "2026-12-08-embodied-1-2-1", position = "具身智能算法工程师" },
+  { title = "请比较解析法和数值法在逆运动学求解中的优缺点,并说明在实际应用中如何", slug = "2026-12-08-embodied-1-2-2", position = "具身智能算法工程师" },
+  { title = "请举例说明如何在多目标优化算法(如Pareto最优)中融入伦理权衡,", slug = "2026-12-08-embodied-14-3-1", position = "具身智能算法工程师" },
+  { title = "在刚体动力学中,如何处理多个刚体之间的碰撞检测问题?请描述一种常用的", slug = "2026-12-08-embodied-9-2-4", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -2841,6 +3042,11 @@ neighbors = ["coord", "cv-det", "cv-seg", "cv-track", "sensors", "bev", "ad-filt
 positions = [
 ]
 questions = [
+  { title = "当前多模态信息融合技术面临的主要挑战有哪些?针对这些挑战,你认为未来", slug = "2026-12-08-embodied-10-1-2", position = "具身智能算法工程师" },
+  { title = "如何利用深度学习技术实现视觉数据和激光雷达数据的融合?请描述一种你熟", slug = "2026-12-08-embodied-10-1-3", position = "具身智能算法工程师" },
+  { title = "在多模态学习中,如何处理不同模态数据的时间同步问题?请结合具体传感器", slug = "2026-12-08-embodied-11-3-3", position = "具身智能算法工程师" },
+  { title = "假设你需要为一个具身智能系统设计一个多传感器融合方案,以实现精确的环", slug = "2026-12-08-embodied-2-3-1", position = "具身智能算法工程师" },
+  { title = "请简要说明在多传感器融合系统中,传感器标定的目的是什么,并列举常⻅的", slug = "2026-12-08-embodied-2-3-3", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -2849,6 +3055,7 @@ neighbors = ["llm", "vlm", "vla", "il", "dp", "act", "dagger", "embodied-world-m
 positions = [
 ]
 questions = [
+  { title = "5.10 VLA 算法未来发展趋势及企业落地布局建议", slug = "2026-12-08-vla-5-10", position = "VLA 算法工程师" },
 ]
 
 [[link]]
@@ -2896,6 +3103,11 @@ neighbors = ["ml-linear", "metrics", "ml-tree", "ml-svm", "pgm-em", "ml-cluster"
 positions = [
 ]
 questions = [
+  { title = "请描述一种你熟悉的异常行为检测算法,并解释其在机器人安全监控中的应用", slug = "2026-12-08-embodied-14-4-1", position = "具身智能算法工程师" },
+  { title = "在机器人自我诊断过程中,如何处理传感器噪声和不确定性对诊断结果的影响", slug = "2026-12-08-embodied-15-1-2", position = "具身智能算法工程师" },
+  { title = "当传感器采集到的振动数据出现异常噪声时,你会采用哪些预处理方法来提高", slug = "2026-12-08-embodied-15-2-1", position = "具身智能算法工程师" },
+  { title = "请列举机器人自我维护中常用的3种传感器类型,并简要说明其采集的数据如", slug = "2026-12-08-embodied-15-2-2", position = "具身智能算法工程师" },
+  { title = "针对间歇性出现的电机过热问题,请设计一个结合时序特征提取和异常检测算", slug = "2026-12-08-embodied-15-2-5", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -2904,11 +3116,11 @@ neighbors = ["sft", "lora", "rlhf", "dpo", "grpo", "model-merge", "forgetting", 
 positions = [
 ]
 questions = [
-  { title = "P-tuning原理", slug = "2026-12-12-alg-3-3-1-17-7e8c4b", position = "算法工程师" },
-  { title = "为什么需要 P-tuning？", slug = "2026-12-12-llm-3-3-1-133-027dfd", position = "大模型算法工程师" },
-  { title = "P-tuning 思路是什么？", slug = "2026-12-12-llm-3-3-1-134-7d3f63", position = "大模型算法工程师" },
-  { title = "P-tuning 优点是什么？", slug = "2026-12-12-llm-3-3-1-135-bb03c0", position = "大模型算法工程师" },
-  { title = "P-tuning 缺点是什么？", slug = "2026-12-12-llm-3-3-1-136-e669ef", position = "大模型算法工程师" },
+  { title = "请简要解释多任务学习和迁移学习的基本概念,并说明它们在机器人自主决策", slug = "2026-12-08-embodied-10-5-2", position = "具身智能算法工程师" },
+  { title = "当将预训练模型迁移到新的机器人任务时,你会采用哪些策略来避免负迁移问", slug = "2026-12-08-embodied-10-5-4", position = "具身智能算法工程师" },
+  { title = "请描述弹性权重巩固(EWC)的基本原理,并说明它是如何缓解灾难性遗忘", slug = "2026-12-08-embodied-11-2-5", position = "具身智能算法工程师" },
+  { title = "针对家庭服务机器人⻓期适应不同家庭环境的场景,请设计一个结合多模态记", slug = "2026-12-08-embodied-11-3-1", position = "具身智能算法工程师" },
+  { title = "在机器人跨任务学习中,基于特征的迁移学习和基于实例的迁移学习有什么区", slug = "2026-12-08-embodied-11-5-1", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -2933,11 +3145,11 @@ neighbors = ["dp-rl", "bandit", "rl-mdp", "rl-pg", "rl-ppo", "dqn", "sac", "a2c"
 positions = [
 ]
 questions = [
-  { title = "介绍Sarsa算法", slug = "2026-12-12-dlbook-1-1-1-10-6c7a47", position = "深度学习算法工程师" },
-  { title = "Sarsa 和 Q-Learning区别", slug = "2026-12-12-dlbook-1-1-1-11-a7e0a1", position = "深度学习算法工程师" },
-  { title = "介绍Q-Learning", slug = "2026-12-12-dlbook-1-1-1-6-1e7c2e", position = "深度学习算法工程师" },
-  { title = "How Does Data Bias Influence Learn", slug = "2026-12-12-llm-8-8-1-6-7d1bcc", position = "大模型算法工程师" },
-  { title = "Does Training Order Influence Memo", slug = "2026-12-12-llm-8-8-1-7-74ddfb", position = "大模型算法工程师" },
+  { title = "请结合具体代码片段,解释如何实现SARSA算法的探索-利用平衡机制,", slug = "2026-12-08-embodied-4-2-1", position = "具身智能算法工程师" },
+  { title = "当Q-Learning算法在简单环境中出现收敛速度慢的问题时,你会采", slug = "2026-12-08-embodied-4-2-3", position = "具身智能算法工程师" },
+  { title = "请简要说明Q-Learning和SARSA算法的核心区别,并举例说明", slug = "2026-12-08-embodied-4-2-5", position = "具身智能算法工程师" },
+  { title = "SARSA算法为什么被称为on-policy方法?请结合其更新公式说", slug = "2026-12-08-embodied-8-1-5", position = "具身智能算法工程师" },
+  { title = "请描述⻉尔曼方程的含义,并说明它在值函数估计中的应用。", slug = "2026-12-08-embodied-8-2-2", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -2954,6 +3166,11 @@ neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "image-filter"
 positions = [
 ]
 questions = [
+  { title = "在面部表情情感识别任务中,你会选择哪些特征提取方法?请说明选择依据。", slug = "2026-12-08-embodied-12-2-1", position = "具身智能算法工程师" },
+  { title = "请描述一个你曾经实现的人机协作安全算法,并说明你是如何验证其有效性的", slug = "2026-12-08-embodied-14-5-1", position = "具身智能算法工程师" },
+  { title = "请简要说明在人机交互中,意图识别的基本原理及其在安全协作中的作用。", slug = "2026-12-08-embodied-14-5-2", position = "具身智能算法工程师" },
+  { title = "在动态环境中,机器人如何实时调整其行为以确保与人类的安全协作?请结合", slug = "2026-12-08-embodied-14-5-3", position = "具身智能算法工程师" },
+  { title = "请分析手势识别技术在服务机器人中的应用场景,并讨论如何优化手势识别的", slug = "2026-12-08-embodied-5-1-2", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -2962,6 +3179,10 @@ neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "image-filter"
 positions = [
 ]
 questions = [
+  { title = "请简要说明在多传感器融合系统中,传感器标定的目的是什么,并列举常⻅的", slug = "2026-12-08-embodied-2-3-3", position = "具身智能算法工程师" },
+  { title = "请简要说明相机内参标定的基本原理和常用方法。", slug = "2026-12-08-embodied-3-2-3", position = "具身智能算法工程师" },
+  { title = "请描述一个你遇到的多模态传感器数据异构性问题,并说明你是如何解决的?", slug = "2026-12-08-embodied-3-5-5", position = "具身智能算法工程师" },
+  { title = "针对光照变化剧烈的室外环境,你会如何设计一个鲁棒的视觉感知系统来确保", slug = "2026-12-08-embodied-7-1-5", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -2978,6 +3199,11 @@ neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "image-filter"
 positions = [
 ]
 questions = [
+  { title = "请简要说明神经辐射场(NeRF)的基本原理及其在多模态传感器融合中的", slug = "2026-12-08-embodied-3-6-4", position = "具身智能算法工程师" },
+  { title = "在3D环境重建任务中,如何利用深度学习技术从2D图像中恢复场景的深度", slug = "2026-12-08-embodied-7-2-4", position = "具身智能算法工程师" },
+  { title = "在立体视觉中,如何计算视差图并进一步估计深度信息?请描述其中的关键步", slug = "2026-12-08-embodied-7-3-2", position = "具身智能算法工程师" },
+  { title = "请比较基于RGB-D相机和基于单目相机的3D重建方法,分析它们各自的", slug = "2026-12-08-embodied-7-3-4", position = "具身智能算法工程师" },
+  { title = "请简要解释神经辐射场(NeRF)的基本原理及其在机器人环境感知中的应", slug = "2026-12-08-embodied-7-6-4", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -2986,6 +3212,8 @@ neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "image-filter"
 positions = [
 ]
 questions = [
+  { title = "请比较并分析U-Net和MaskR-CNN在实例分割任务中的性能差异", slug = "2026-12-08-embodied-7-2-5", position = "具身智能算法工程师" },
+  { title = "请比较并分析U-Net和MaskR-CNN在实例分割任务中的性能差异", slug = "2026-12-08-embodied-7-2-5", position = "具身智能算法工程师" },
   { title = "什么是实时流计算？", slug = "2026-12-12-dl500-17-17-1-2-30d009", position = "机器学习算法工程师" },
 ]
 
@@ -2995,11 +3223,11 @@ neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "image-filter"
 positions = [
 ]
 questions = [
-  { title = "什么是H.264", slug = "2026-12-12-alg-5-5-1-10-90c531", position = "算法工程师" },
-  { title = "Base64 编码的原理", slug = "2026-12-12-alg-5-5-1-14-65a52e", position = "算法工程师" },
-  { title = "为什么需要编码", slug = "2026-12-12-alg-8-8-1-6-1fee92", position = "算法工程师" },
-  { title = "图像分割算法分类？", slug = "2026-12-12-dl500-9-9-1-1-aa4cd0", position = "机器学习算法工程师" },
-  { title = "FCN改变了什么?", slug = "2026-12-12-dl500-9-9-1-3-194a69", position = "机器学习算法工程师" },
+  { title = "针对复杂地形下的轮式机器人,如何将深度学习获得的语义信息与传统运动控", slug = "2026-12-08-embodied-10-2-1", position = "具身智能算法工程师" },
+  { title = "当SLAM系统在动态环境中出现定位漂移时,你会采取哪些方法来提高系统", slug = "2026-12-08-embodied-10-4-2", position = "具身智能算法工程师" },
+  { title = "请结合最新的研究成果,讨论多传感器融合SLAM技术的发展趋势及其在具", slug = "2026-12-08-embodied-10-4-3", position = "具身智能算法工程师" },
+  { title = "在机器人导航场景中,如何结合语义分割和3D重建技术来实现对动态障碍物", slug = "2026-12-08-embodied-7-1-4", position = "具身智能算法工程师" },
+  { title = "请解释卷积神经网络(CNN)在图像语义分割任务中的基本原理及其优势。", slug = "2026-12-08-embodied-7-2-2", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -3008,6 +3236,10 @@ neighbors = ["dp-rl", "bandit", "rl-mdp", "rl-pg", "rl-ppo", "dqn", "sac", "a2c"
 positions = [
 ]
 questions = [
+  { title = "在多智能体系统中,为什么会出现非平稳性问题?请结合MADDPG算法的", slug = "2026-12-08-embodied-13-5-2", position = "具身智能算法工程师" },
+  { title = "对比SAC与DDPG算法,请分析两者在连续动作空间控制任务中的性能差", slug = "2026-12-08-embodied-4-3-3", position = "具身智能算法工程师" },
+  { title = "在竞争性多智能体环境中,MADDPG算法如何利用集中式Critic解", slug = "2026-12-08-embodied-8-4-4", position = "具身智能算法工程师" },
+  { title = "DDPG 算法在 VLA 连续动作生成中的应用要点", slug = "2026-12-08-vla-2-2-2", position = "VLA 算法工程师" },
 ]
 
 [[link]]
@@ -3016,11 +3248,11 @@ neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "image-filter"
 positions = [
 ]
 questions = [
+  { title = "请列举并简要描述三种常⻅的情感识别方法(如面部表情、语音情感分析等)", slug = "2026-12-08-embodied-5-5-2", position = "具身智能算法工程师" },
   { title = "目前主要有人脸检测方法分类？", slug = "2026-12-12-dl500-8-8-1-5-a98a5d", position = "机器学习算法工程师" },
   { title = "如何检测图片中不同大小的人脸？", slug = "2026-12-12-dl500-8-8-1-6-13dcc5", position = "机器学习算法工程师" },
   { title = "如何设定算法检测最小人脸尺寸?", slug = "2026-12-12-dl500-8-8-1-7-342ae6", position = "机器学习算法工程师" },
   { title = "如何定位人脸的位置？", slug = "2026-12-12-dl500-8-8-1-8-b16858", position = "机器学习算法工程师" },
-  { title = "如何通过一个人脸的多个框确定最终人脸框位置？", slug = "2026-12-12-dl500-8-8-1-9-dd352f", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -3046,6 +3278,11 @@ neighbors = ["vlm", "video-underst", "mm-fusion", "t2i", "asr", "tts", "3d-gen",
 positions = [
 ]
 questions = [
+  { title = "在设计机器人情感生成算法时,你会考虑哪些关键因素以确保生成的情感表达", slug = "2026-12-08-embodied-12-1-1", position = "具身智能算法工程师" },
+  { title = "情感识别通常涉及哪些模态的数据?请列举并说明每种模态在情感识别中的优", slug = "2026-12-08-embodied-12-1-2", position = "具身智能算法工程师" },
+  { title = "请结合具体案例,说明情感计算技术如何提升服务机器人在养老院场景中的用", slug = "2026-12-08-embodied-12-1-4", position = "具身智能算法工程师" },
+  { title = "在多模态情感交互场景中,如何协调语音、表情和肢体动作等多种情感表达方", slug = "2026-12-08-embodied-12-4-2", position = "具身智能算法工程师" },
+  { title = "请描述一个你曾经实现过的情感生成算法案例,并说明你是如何评估其效果的", slug = "2026-12-08-embodied-12-4-3", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -3089,11 +3326,11 @@ positions = [
   { name = "一段式端到端算法工程师", domain = "自动驾驶", salary = "60-105", note = "One Model 统一多任务端到端 · 数据驱动迭代 · 车端嵌入式部署（40-70K/月 ×15薪）" },
 ]
 questions = [
-  { title = "本题考察候选人对正运动学基础概念的理解和计算能力。题目设定了一个典型", slug = "2026-12-08-embodied-1-2-5", position = "具身智能算法工程师" },
-  { title = "该题目旨在考察候选人对机器人运动学基础理论的掌握程度，尤其是正运动学", slug = "2026-12-08-embodied-1-3-1", position = "具身智能算法工程师" },
-  { title = "该题候选人在多机器人协同控制场景下的系统设计能力，要求从任务分配、划", slug = "2026-12-08-embodied-1-6-2", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人对多机器人协同控制的核心挑战——路径协调和避碰的解决", slug = "2026-12-08-embodied-1-6-4", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对多机器人协同控制两大核心架构（分布式控制与集中式控制", slug = "2026-12-08-embodied-1-6-5", position = "具身智能算法工程师" },
+  { title = "VLA 模型多节点分布式训练的优化策略", slug = "2026-12-08-vla-4-2-16", position = "VLA 算法工程师" },
+  { title = "VLA 模型训练效率优化的关键方法", slug = "2026-12-08-vla-4-2-7", position = "VLA 算法工程师" },
+  { title = "问题6. **模型提速的方法有哪些？**", slug = "2026-12-12-alg-2-2-1-14-f24074", position = "算法工程师" },
+  { title = "What is the difference between the", slug = "2026-12-12-dl500-20-20-1-3-724abf", position = "机器学习算法工程师" },
+  { title = "deepspeed 用过吗? 展开讲讲。", slug = "2026-12-12-llm-14-14-1-242-20f8c1", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -3107,11 +3344,11 @@ positions = [
   { name = "边缘模型部署工程师", domain = "大小模型", salary = "42-70", note = "端侧 LLM/VLM 部署 · 转换/量化/裁剪/推理加速 · 云边协同（猎聘 JD 30-50K·14薪）" },
 ]
 questions = [
-  { title = "本题考察候选人对PID控制器实际应用问题的深入理解，特别是积分饱和现", slug = "2026-12-08-embodied-1-1-3", position = "具身智能算法工程师" },
-  { title = "该题目旨在考察候选人对机器人动力学建模的基础概念及其在运动控制中实际", slug = "2026-12-08-embodied-1-4-4", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对多机器人协同控制两大核心架构（分布式控制与集中式控制", slug = "2026-12-08-embodied-1-6-5", position = "具身智能算法工程师" },
-  { title = "本题旨在考察候选人对PID控制这一经典运动控制算法的理解深度及其在机", slug = "2026-12-08-embodied-10-2-3", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对强化学习在机器人自主探索任务中的实践能力，重点聚焦奖", slug = "2026-12-08-embodied-10-3-3", position = "具身智能算法工程师" },
+  { title = "在部署情感识别模型到边缘计算机器人设备时,会遇到哪些挑战?请提出具体", slug = "2026-12-08-embodied-12-3-3", position = "具身智能算法工程师" },
+  { title = "在资源受限的嵌入式平台上部署异常检测模型时,你会采用哪些模型压缩和加", slug = "2026-12-08-embodied-15-3-5", position = "具身智能算法工程师" },
+  { title = "设计一个基于深度学习的电池健康状态评估系统时,你会如何平衡模型复杂度", slug = "2026-12-08-embodied-15-4-3", position = "具身智能算法工程师" },
+  { title = "在实际部署中,如何针对嵌入式设备优化YOLO模型的推理速度?请列举至", slug = "2026-12-08-embodied-2-2-1", position = "具身智能算法工程师" },
+  { title = "请描述一个你实际优化过的算法案例,说明你是如何通过模型压缩或硬件加速", slug = "2026-12-08-embodied-2-5-1", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -3125,11 +3362,11 @@ positions = [
   { name = "具身算法工程师（VLA）", domain = "具身智能", salary = "52-91", note = "端到端 VLA 训练/推理框架 · 机械臂压缩部署" },
 ]
 questions = [
-  { title = "本题考察候选人在多机器人协同工作场景下对路径规划算法的综合应用能力。", slug = "2026-12-08-embodied-1-3-2", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对传统路径规划算法在复杂场景下的局限性的理解，以及针对", slug = "2026-12-08-embodied-1-3-5", position = "具身智能算法工程师" },
-  { title = "本题旨在考察候选人对PID控制这一经典运动控制算法的理解深度及其在机", slug = "2026-12-08-embodied-10-2-3", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人在具身智能领域对长期记忆机制的设计能力，聚焦于家庭服", slug = "2026-12-08-embodied-11-6-2", position = "具身智能算法工程师" },
-  { title = "该题目旨在考察候选人对情感计算领域数据采集技术的掌握程度，重点评估其", slug = "2026-12-08-embodied-12-3-1", position = "具身智能算法工程师" },
+  { title = "在部署情感识别模型到边缘计算机器人设备时,会遇到哪些挑战?请提出具体", slug = "2026-12-08-embodied-12-3-3", position = "具身智能算法工程师" },
+  { title = "在资源受限的嵌入式平台上部署异常检测模型时,你会采用哪些模型压缩和加", slug = "2026-12-08-embodied-15-3-5", position = "具身智能算法工程师" },
+  { title = "设计一个基于深度学习的电池健康状态评估系统时,你会如何平衡模型复杂度", slug = "2026-12-08-embodied-15-4-3", position = "具身智能算法工程师" },
+  { title = "在实际部署中,如何针对嵌入式设备优化YOLO模型的推理速度?请列举至", slug = "2026-12-08-embodied-2-2-1", position = "具身智能算法工程师" },
+  { title = "请描述一个你实际优化过的算法案例,说明你是如何通过模型压缩或硬件加速", slug = "2026-12-08-embodied-2-5-1", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -3143,11 +3380,11 @@ positions = [
   { name = "具身智能算法工程师", domain = "具身智能", salary = "80-128", note = "Embodied VLM/VLA/VLN/世界模型 · 训练微调部署" },
 ]
 questions = [
-  { title = "该题目旨在考察候选人对多模态信息融合技术的现状和未来发展的理解。题目", slug = "2026-12-08-embodied-10-1-3", position = "具身智能算法工程师" },
-  { title = "本题旨在考察候选人对增量学习中灾难性遗忘问题的理解，以及弹性权重巩固", slug = "2026-12-08-embodied-11-3-1", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人在具身智能领域对多模态记忆和迁移学习的综合应用能力。", slug = "2026-12-08-embodied-11-3-2", position = "具身智能算法工程师" },
-  { title = "该题目旨在评估候选人对情感生成算法的设计思路及其在人机交互场景中的落", slug = "2026-12-08-embodied-12-1-2", position = "具身智能算法工程师" },
-  { title = "本题旨在考察候选人对情感计算这一跨学科领域的核心定义及其在机器人领域", slug = "2026-12-08-embodied-12-2-1", position = "具身智能算法工程师" },
+  { title = "在部署情感识别模型到边缘计算机器人设备时,会遇到哪些挑战?请提出具体", slug = "2026-12-08-embodied-12-3-3", position = "具身智能算法工程师" },
+  { title = "在资源受限的嵌入式平台上部署异常检测模型时,你会采用哪些模型压缩和加", slug = "2026-12-08-embodied-15-3-5", position = "具身智能算法工程师" },
+  { title = "设计一个基于深度学习的电池健康状态评估系统时,你会如何平衡模型复杂度", slug = "2026-12-08-embodied-15-4-3", position = "具身智能算法工程师" },
+  { title = "请描述一个你实际优化过的算法案例,说明你是如何通过模型压缩或硬件加速", slug = "2026-12-08-embodied-2-5-1", position = "具身智能算法工程师" },
+  { title = "假设你需要将一个高精度的物体检测模型部署到算力有限的机器人平台上,你", slug = "2026-12-08-embodied-2-5-3", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -3159,11 +3396,11 @@ positions = [
   { name = "VLA 算法工程师", domain = "具身智能", salary = "60-97.5", note = "视触觉融合 VLA 基座 · 柔性操作/长时序任务 · Sim2Real 真机落地（40-65K/月 ×15薪）" },
 ]
 questions = [
-  { title = "该题目旨在考察候选人情感计算在实际机器人系统中的落地能力，重点关注三", slug = "2026-12-08-embodied-12-6-2", position = "具身智能算法工程师" },
-  { title = "请区分 VLA 模型与 VLM（视觉-语言模型）、VMA（视觉动作模", slug = "2026-12-08-vla-1-1-2", position = "VLA 算法工程师" },
+  { title = "请解释卷积神经网络(CNN)在图像语义分割任务中的基本原理及其优势。", slug = "2026-12-08-embodied-7-2-2", position = "具身智能算法工程师" },
+  { title = "在3D环境重建任务中,如何利用深度学习技术从2D图像中恢复场景的深度", slug = "2026-12-08-embodied-7-2-4", position = "具身智能算法工程师" },
+  { title = "自监督学习在机器人感知任务中相比传统监督学习有哪些优势?请结合具体算", slug = "2026-12-08-embodied-7-6-1", position = "具身智能算法工程师" },
   { title = "请说明 VLA 模型中“跨模态对齐”的核心意义，列举 3 种主流的跨", slug = "2026-12-08-vla-1-1-3", position = "VLA 算法工程师" },
-  { title = "请说明 VLA 模型的训练流程，重点阐述预训练阶段与微调阶段的核心任", slug = "2026-12-08-vla-1-1-5", position = "VLA 算法工程师" },
-  { title = "GPT 两种模型，说明其在 VLA 语言模块中的应用差异？", slug = "2026-12-08-vla-1-2-2", position = "VLA 算法工程师" },
+  { title = "问题8. **了解对比学习嘛？**", slug = "2026-12-12-alg-2-2-1-16-a84307", position = "算法工程师" },
 ]
 
 [[link]]
@@ -3172,6 +3409,7 @@ neighbors = ["norm", "activation", "pt-autograd", "pt-data", "dl-cnn", "dl-rnn",
 positions = [
 ]
 questions = [
+  { title = "自监督学习在机器人感知任务中相比传统监督学习有哪些优势?请结合具体算", slug = "2026-12-08-embodied-7-6-1", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -3185,6 +3423,9 @@ positions = [
   { name = "AI Agent 研发工程师", domain = "AI Agent", salary = "72-96", note = "业务问题定义与归因 · Agent 架构设计与核心闭环工程 · 评测与观测体系 · 性能成本与稳定性治理（45-60K/" },
 ]
 questions = [
+  { title = "VLA 模型部署中的高并发场景优化策略", slug = "2026-12-08-vla-4-1-20", position = "VLA 算法工程师" },
+  { title = "VLA 模型推理吞吐量优化的落地策略", slug = "2026-12-08-vla-4-2-6", position = "VLA 算法工程师" },
+  { title = "VLA 模型部署中，高吞吐量优化方法", slug = "2026-12-08-vla-4-3-24", position = "VLA 算法工程师" },
 ]
 
 [[link]]
@@ -3198,11 +3439,11 @@ positions = [
   { name = "AI Agent 研发工程师", domain = "AI Agent", salary = "72-96", note = "业务问题定义与归因 · Agent 架构设计与核心闭环工程 · 评测与观测体系 · 性能成本与稳定性治理（45-60K/" },
 ]
 questions = [
+  { title = "VLA 模型显存占用优化的实用方法", slug = "2026-12-08-vla-4-2-5", position = "VLA 算法工程师" },
   { title = "为什么没有Q-cache", slug = "2026-12-12-alg-3-3-1-10-8d8e38", position = "算法工程师" },
   { title = "什么是kv-cache", slug = "2026-12-12-alg-3-3-1-9-11455c", position = "算法工程师" },
   { title = "稀疏注意力机制", slug = "2026-12-12-alg-6-6-1-11-1d6a62", position = "算法工程师" },
   { title = "介绍一下 Multi-Query Attention？", slug = "2026-12-12-llm-2-2-1-4-03e0a5", position = "大模型算法工程师" },
-  { title = "对比一下 Multi-head Attention 和 Multi-", slug = "2026-12-12-llm-2-2-1-5-11abf1", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -3258,6 +3499,11 @@ positions = [
   { name = "AI Agent 研发工程师", domain = "AI Agent", salary = "72-96", note = "业务问题定义与归因 · Agent 架构设计与核心闭环工程 · 评测与观测体系 · 性能成本与稳定性治理（45-60K/" },
 ]
 questions = [
+  { title = "请设计一个实验方案,验证元学习方法在机器人快速适应新任务中的有效性,", slug = "2026-12-08-embodied-11-1-4", position = "具身智能算法工程师" },
+  { title = "在具身智能系统中,如何评估一个⻓期记忆机制的有效性?请提出具体的评估", slug = "2026-12-08-embodied-11-6-3", position = "具身智能算法工程师" },
+  { title = "请描述一个你曾经实现过的情感生成算法案例,并说明你是如何评估其效果的", slug = "2026-12-08-embodied-12-4-3", position = "具身智能算法工程师" },
+  { title = "在实际应用中,如何评估多模态情感融合模型的性能?请列举至少三个评估指", slug = "2026-12-08-embodied-12-5-4", position = "具身智能算法工程师" },
+  { title = "请分享一个你在实际项目中应用情感计算提升人机交互体验的案例,并说明你", slug = "2026-12-08-embodied-12-6-1", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -3279,11 +3525,6 @@ positions = [
   { name = "AI Agent 研发工程师", domain = "AI Agent", salary = "72-96", note = "业务问题定义与归因 · Agent 架构设计与核心闭环工程 · 评测与观测体系 · 性能成本与稳定性治理（45-60K/" },
 ]
 questions = [
-  { title = "该题目旨在考察候选人对元学习（Meta-Learning）的核心概念", slug = "2026-12-08-embodied-11-1-3", position = "具身智能算法工程师" },
-  { title = "本题旨在考察候选人对元学习核心方法的理解深度，特别是MAML和Rep", slug = "2026-12-08-embodied-11-2-1", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对回放缓冲区（Replay Buff er）在具身智能", slug = "2026-12-08-embodied-11-2-3", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人对增量学习在具身智能场景下的综合应用能力。核心是评估", slug = "2026-12-08-embodied-11-2-4", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对多模态信息融合的理解，特别是视觉与触觉的互补性在机器", slug = "2026-12-08-embodied-11-4-1", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -3295,11 +3536,6 @@ positions = [
   { name = "具身智能算法工程师", domain = "具身智能", salary = "80-128", note = "Embodied VLM/VLA/VLN/世界模型 · 训练微调部署" },
 ]
 questions = [
-  { title = "该题目考察候选人对逆运动学（IK）问题的深入理解，特别是对多解性和无", slug = "2026-12-08-embodied-1-2-4", position = "具身智能算法工程师" },
-  { title = "本题考察候选人在多机器人协同工作场景下对路径规划算法的综合应用能力。", slug = "2026-12-08-embodied-1-3-2", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对RRT算法在动态环境中应用的掌握程度。动态环境意味着", slug = "2026-12-08-embodied-1-3-3", position = "具身智能算法工程师" },
-  { title = "该题目旨在考察候选人在人机交互安全与协作领域的实际经验和技术深度。重", slug = "2026-12-08-embodied-14-5-2", position = "具身智能算法工程师" },
-  { title = "该题目旨在考察候选人对强化学习在具身智能领域的前沿动态的掌握程度，以", slug = "2026-12-08-embodied-4-1-5", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -3311,8 +3547,6 @@ positions = [
   { name = "具身智能算法工程师", domain = "具身智能", salary = "80-128", note = "Embodied VLM/VLA/VLN/世界模型 · 训练微调部署" },
 ]
 questions = [
-  { title = "本题考察候选人对回放缓冲区（Replay Buff er）在具身智能", slug = "2026-12-08-embodied-11-2-3", position = "具身智能算法工程师" },
-  { title = "本题旨在考察候选人对故障安全模式这一核心安全设计原则的理解程度及其在", slug = "2026-12-08-embodied-14-1-3", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -3338,6 +3572,8 @@ positions = [
   { name = "具身智能大模型算法专家", domain = "具身智能", salary = "75-120", note = "VLA/世界模型体系设计 · Sim2Real/具身 RL · 从 0 到 1 搭建" },
 ]
 questions = [
+  { title = "请结合最新的研究成果,讨论多传感器融合SLAM技术的发展趋势及其在具", slug = "2026-12-08-embodied-10-4-3", position = "具身智能算法工程师" },
+  { title = "请简要解释神经辐射场(NeRF)的基本原理及其在机器人环境感知中的应", slug = "2026-12-08-embodied-7-6-4", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -3351,11 +3587,11 @@ positions = [
   { name = "具身算法工程师（VLA）", domain = "具身智能", salary = "52-91", note = "端到端 VLA 训练/推理框架 · 机械臂压缩部署" },
 ]
 questions = [
-  { title = "本题考察候选人对逆运动学求解方法的深入理解，要求从解析法和数值法两类", slug = "2026-12-08-embodied-1-2-3", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对多机器人协同控制两大核心架构（分布式控制与集中式控制", slug = "2026-12-08-embodied-1-6-5", position = "具身智能算法工程师" },
-  { title = "本题旨在评估候选人对强化学习两大核心方法（策略梯度与值函数方法）的深", slug = "2026-12-08-embodied-10-3-2", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人在具身智能领域如何将多任务学习应用于机器人自主探索系", slug = "2026-12-08-embodied-10-5-2", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对大语言模型（LLM）与具身智能系统融合的前沿技术理解", slug = "2026-12-08-embodied-10-6-5", position = "具身智能算法工程师" },
+  { title = "在多机器人协同工作的场景下,如何设计路径规划算法以避免碰撞并优化整体", slug = "2026-12-08-embodied-1-3-1", position = "具身智能算法工程师" },
+  { title = "假设你需要设计一个多机器人协同系统来完成仓库货物搬运任务,请详细描述", slug = "2026-12-08-embodied-1-6-1", position = "具身智能算法工程师" },
+  { title = "在多机器人系统中,任务分配是一个关键问题,请描述一种你熟悉的任务分配", slug = "2026-12-08-embodied-1-6-5", position = "具身智能算法工程师" },
+  { title = "请分析在复杂动态环境下,市场机制相比集中式任务分配方法的优势和潜在挑", slug = "2026-12-08-embodied-13-3-1", position = "具身智能算法工程师" },
+  { title = "当多机器人系统中存在通信延迟时,你会如何设计分布式优化算法来保证任务", slug = "2026-12-08-embodied-13-3-2", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -3369,11 +3605,11 @@ positions = [
   { name = "机器人运动控制算法工程师", domain = "具身智能", salary = "60-96", note = "RL 策略 × MPC · 动力学仿真/Sim2Real 校准（50-80K/月，薪数未标按 12 薪折算）" },
 ]
 questions = [
-  { title = "该题目考察候选人对PID控制器参数调整的实际应用能力，重点聚焦在系统", slug = "2026-12-08-embodied-1-1-4", position = "具身智能算法工程师" },
-  { title = "该题目旨在考察候选人对机器人动力学控制算法的掌握程度，要求候选人不仅", slug = "2026-12-08-embodied-1-5-1", position = "具身智能算法工程师" },
-  { title = "本题旨在评估候选人对强化学习算法（PPO和SAC）在机器人运动控制场", slug = "2026-12-08-embodied-1-5-2", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人对强化学习在机器人运动控制中的实际应用能力，重点聚焦", slug = "2026-12-08-embodied-1-5-3", position = "具身智能算法工程师" },
-  { title = "本题旨在考察候选人对强化学习在机器人运动控制中的核心应用逻辑的理解，", slug = "2026-12-08-embodied-1-5-4", position = "具身智能算法工程师" },
+  { title = "对比PPO和SAC算法在机器人运动控制任务中的优缺点,并说明在什么场", slug = "2026-12-08-embodied-1-5-1", position = "具身智能算法工程师" },
+  { title = "在设计基于强化学习的机器人运动控制算法时,如何根据具体任务需求(如平", slug = "2026-12-08-embodied-1-5-2", position = "具身智能算法工程师" },
+  { title = "请简要说明强化学习在机器人运动控制中的基本工作原理,并解释为什么它适", slug = "2026-12-08-embodied-1-5-3", position = "具身智能算法工程师" },
+  { title = "请比较策略梯度方法与值函数方法的优缺点,并举例说明在机器人控制任务中", slug = "2026-12-08-embodied-10-3-1", position = "具身智能算法工程师" },
+  { title = "请结合实际案例,说明如何在机器人自主探索任务中设计合理的奖励函数,以", slug = "2026-12-08-embodied-10-3-2", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -3385,11 +3621,11 @@ positions = [
   { name = "VLA 算法工程师", domain = "具身智能", salary = "60-97.5", note = "视触觉融合 VLA 基座 · 柔性操作/长时序任务 · Sim2Real 真机落地（40-65K/月 ×15薪）" },
 ]
 questions = [
-  { title = "本题考察候选人对多模态信息融合在机器人自主探索任务中的实际应用能力。", slug = "2026-12-08-embodied-10-1-2", position = "具身智能算法工程师" },
-  { title = "本题旨在考察候选人对SLAM技术两大主流分支（视觉SLAM和激光SL", slug = "2026-12-08-embodied-10-4-2", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对SLAM系统在动态环境中的鲁棒性优化能力的理解。动态", slug = "2026-12-08-embodied-10-4-3", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对迁移学习在机器人任务中实际应用的理解，重点关注负迁移", slug = "2026-12-08-embodied-10-5-5", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人对元学习在机器人领域实际应用的综合能力。核心在于如何", slug = "2026-12-08-embodied-11-1-2", position = "具身智能算法工程师" },
+  { title = "针对动态非结构化环境,如何设计一个端到端的深度学习框架来实现多模态感", slug = "2026-12-08-embodied-6-6-5", position = "具身智能算法工程师" },
+  { title = "的动作优化技术有哪些，各自的核心逻辑？", slug = "2026-12-08-vla-1-2-5", position = "VLA 算法工程师" },
+  { title = "影响 VLA 动作生成精度的核心因素及应对方法", slug = "2026-12-08-vla-3-1-5", position = "VLA 算法工程师" },
+  { title = "VLA 动作生成中，如何平衡动作精度与实时性", slug = "2026-12-08-vla-3-1-7", position = "VLA 算法工程师" },
+  { title = "VLA 模型动作生成的精细化优化方法", slug = "2026-12-08-vla-3-2-1", position = "VLA 算法工程师" },
 ]
 
 [[link]]
@@ -3402,11 +3638,11 @@ positions = [
   { name = "运动控制算法工程师（规控）", domain = "具身智能", salary = "28-56", note = "机械臂/四足整机规控 · 轨迹规划与伺服控制全链路" },
 ]
 questions = [
-  { title = "对于需要快速响应且对超调敏感的机器人运动控制场景，你会如何设计一个改", slug = "2026-12-08-embodied-1-1-1", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对PID控制算法的深入理解和实际应用能力，特别是在快速", slug = "2026-12-08-embodied-1-1-2", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对PID控制器实际应用问题的深入理解，特别是积分饱和现", slug = "2026-12-08-embodied-1-1-3", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人对PID控制器参数调整的实际应用能力，重点聚焦在系统", slug = "2026-12-08-embodied-1-1-4", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对PID参数整定的实际工程能力，要求不仅理解PID控制", slug = "2026-12-08-embodied-1-1-5", position = "具身智能算法工程师" },
+  { title = "对于需要快速响应且对超调敏感的机器人运动控制场景,你会如何设计一个改", slug = "2026-12-08-embodied-1-1-1", position = "具身智能算法工程师" },
+  { title = "在实际应用中,为什么有时需要对PID控制器进行抗饱和处理?请结合机器", slug = "2026-12-08-embodied-1-1-2", position = "具身智能算法工程师" },
+  { title = "当机器人电机出现明显的响应延迟时,你会如何调整PID控制器来改善系统", slug = "2026-12-08-embodied-1-1-3", position = "具身智能算法工程师" },
+  { title = "请简要解释PID控制的基本原理及其在机器人运动控制中的应用场景。", slug = "2026-12-08-embodied-10-2-2", position = "具身智能算法工程师" },
+  { title = "当机器人同时需要满足运动平滑性、避障实时性和能耗优化等多目标时,你会", slug = "2026-12-08-embodied-10-2-3", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -3428,6 +3664,7 @@ positions = [
   { name = "规划控制算法工程师", domain = "自动驾驶", salary = "60-100", note = "横纵向规划与控制 · 凸优化轨迹规划 · MPC/控制理论 · 端到端规控与安全兜底（JD 50-80K·15薪档）" },
 ]
 questions = [
+  { title = "针对多任务机器人控制场景,请阐述你如何设计分层强化学习架构,并讨论这", slug = "2026-12-08-embodied-8-6-2", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -3439,11 +3676,8 @@ positions = [
   { name = "VLA 算法工程师", domain = "具身智能", salary = "60-97.5", note = "视触觉融合 VLA 基座 · 柔性操作/长时序任务 · Sim2Real 真机落地（40-65K/月 ×15薪）" },
 ]
 questions = [
-  { title = "对于需要快速响应且对超调敏感的机器人运动控制场景，你会如何设计一个改", slug = "2026-12-08-embodied-1-1-1", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对PID控制算法的深入理解和实际应用能力，特别是在快速", slug = "2026-12-08-embodied-1-1-2", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对PID控制器实际应用问题的深入理解，特别是积分饱和现", slug = "2026-12-08-embodied-1-1-3", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人对PID控制器参数调整的实际应用能力，重点聚焦在系统", slug = "2026-12-08-embodied-1-1-4", position = "具身智能算法工程师" },
-  { title = "本题旨在考察候选人对PID控制核心组成部分的理解程度，重点测试其对*", slug = "2026-12-08-embodied-1-2-1", position = "具身智能算法工程师" },
+  { title = "假设机器人在运动过程中遇到未知外力干扰,你会如何调整控制算法以确保其", slug = "2026-12-08-embodied-1-4-1", position = "具身智能算法工程师" },
+  { title = "在机器人动态平衡控制中,PID控制有哪些局限性?请结合实际案例说明如", slug = "2026-12-08-embodied-6-2-5", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -3455,11 +3689,11 @@ positions = [
   { name = "VLA 算法工程师", domain = "具身智能", salary = "60-97.5", note = "视触觉融合 VLA 基座 · 柔性操作/长时序任务 · Sim2Real 真机落地（40-65K/月 ×15薪）" },
 ]
 questions = [
-  { title = "该题目旨在考察候选人对神经符号系统在具身智能领域的核心价值和技术原理", slug = "2026-12-08-embodied-11-1-1", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人在多模态记忆与学习场景下，如何处理数据质量不一致的实", slug = "2026-12-08-embodied-11-3-5", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对强化学习核心机制的理解深度，重点评估两方面能力： 1", slug = "2026-12-08-embodied-4-1-2", position = "具身智能算法工程师" },
-  { title = "该题目旨在考察候选人对Q-Learning这一经典强化学习算法的核心", slug = "2026-12-08-embodied-8-1-4", position = "具身智能算法工程师" },
-  { title = "离线评估和在线评估的区别及适用场景", slug = "2026-12-08-vla-1-3-4", position = "VLA 算法工程师" },
+  { title = "针对高维连续动作空间的机器人运动控制问题,如何结合模型预测控制(MP", slug = "2026-12-08-embodied-1-5-5", position = "具身智能算法工程师" },
+  { title = "在复杂地形导航任务中,如何处理强化学习训练过程中的样本效率问题?请列", slug = "2026-12-08-embodied-6-5-2", position = "具身智能算法工程师" },
+  { title = "请描述一种你使用过的提高强化学习样本效率的技术,并分析其在机器人控制", slug = "2026-12-08-embodied-8-6-3", position = "具身智能算法工程师" },
+  { title = "当仿真环境与真实环境存在较大差异时,除了域随机化外,你还知道哪些先进", slug = "2026-12-08-embodied-9-4-1", position = "具身智能算法工程师" },
+  { title = "在设计仿真环境的奖励函数时,你会考虑哪些因素来确保算法能够高效学习到", slug = "2026-12-08-embodied-9-4-4", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -3470,6 +3704,7 @@ positions = [
   { name = "VLA 算法工程师", domain = "具身智能", salary = "60-97.5", note = "视触觉融合 VLA 基座 · 柔性操作/长时序任务 · Sim2Real 真机落地（40-65K/月 ×15薪）" },
 ]
 questions = [
+  { title = "在复杂地形导航任务中,如何处理强化学习训练过程中的样本效率问题?请列", slug = "2026-12-08-embodied-6-5-2", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -3480,11 +3715,11 @@ positions = [
   { name = "具身智能大模型算法专家", domain = "具身智能", salary = "75-120", note = "VLA/世界模型体系设计 · Sim2Real/具身 RL · 从 0 到 1 搭建" },
 ]
 questions = [
-  { title = "本题考察候选人对正运动学基础概念的理解和计算能力。题目设定了一个典型", slug = "2026-12-08-embodied-1-2-5", position = "具身智能算法工程师" },
-  { title = "该题目旨在考察候选人对机器人运动学基础理论的掌握程度，尤其是正运动学", slug = "2026-12-08-embodied-1-3-1", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人对多机器人协同控制的核心挑战——路径协调和避碰的解决", slug = "2026-12-08-embodied-1-6-4", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对多机器人协同控制两大核心架构（分布式控制与集中式控制", slug = "2026-12-08-embodied-1-6-5", position = "具身智能算法工程师" },
-  { title = "该题目旨在考察候选人对强化学习理论基础的核心概念——**马尔可夫决策", slug = "2026-12-08-embodied-10-3-4", position = "具身智能算法工程师" },
+  { title = "请简要说明多机器人协同控制的基本概念及其在实际应用中的主要挑战。", slug = "2026-12-08-embodied-1-6-2", position = "具身智能算法工程师" },
+  { title = "请分析分布式控制与集中式控制在多机器人协同系统中的适用场景,并比较它", slug = "2026-12-08-embodied-1-6-4", position = "具身智能算法工程师" },
+  { title = "当前多智能体系统研究面临的主要挑战有哪些?针对这些挑战,你认为未来的", slug = "2026-12-08-embodied-13-1-1", position = "具身智能算法工程师" },
+  { title = "请简要说明什么是多智能体系统,并列举两个实际应用场景。", slug = "2026-12-08-embodied-13-1-2", position = "具身智能算法工程师" },
+  { title = "在多智能体系统中,群体协作的核心价值是什么?请结合具体案例阐述。", slug = "2026-12-08-embodied-13-1-3", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -3493,6 +3728,10 @@ neighbors = ["llm", "vlm", "vla", "il", "dp", "act", "dagger", "vla-frontier"]
 positions = [
 ]
 questions = [
+  { title = "假设你需要为一个家庭服务机器人设计基于模仿学习的抓取策略,但专家示范", slug = "2026-12-08-embodied-8-5-1", position = "具身智能算法工程师" },
+  { title = "在多智能体强化学习场景下,模仿学习和逆强化学习可能面临哪些挑战?请结", slug = "2026-12-08-embodied-8-5-2", position = "具身智能算法工程师" },
+  { title = "如何设计一个合理的奖励函数是逆强化学习中的关键问题,请描述你会采用哪", slug = "2026-12-08-embodied-8-5-4", position = "具身智能算法工程师" },
+  { title = "请简要解释模仿学习和逆强化学习的基本概念,并说明它们在具身智能中的应", slug = "2026-12-08-embodied-8-5-5", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -3503,6 +3742,7 @@ positions = [
   { name = "VLA 算法工程师", domain = "具身智能", salary = "60-97.5", note = "视触觉融合 VLA 基座 · 柔性操作/长时序任务 · Sim2Real 真机落地（40-65K/月 ×15薪）" },
 ]
 questions = [
+  { title = "的动作优化技术有哪些，各自的核心逻辑？", slug = "2026-12-08-vla-1-2-5", position = "VLA 算法工程师" },
 ]
 
 [[link]]
@@ -3537,6 +3777,11 @@ neighbors = ["path-planning", "ro-control", "manipulation", "mobile-robots", "co
 positions = [
 ]
 questions = [
+  { title = "在机器人自主探索任务中,多模态信息融合如何提升机器人的环境理解能力?", slug = "2026-12-08-embodied-10-1-1", position = "具身智能算法工程师" },
+  { title = "针对复杂地形下的轮式机器人,如何将深度学习获得的语义信息与传统运动控", slug = "2026-12-08-embodied-10-2-1", position = "具身智能算法工程师" },
+  { title = "在动态障碍物环境中,传统的A*算法可能面临哪些挑战?你会如何改进以适", slug = "2026-12-08-embodied-10-2-4", position = "具身智能算法工程师" },
+  { title = "请结合实际案例,说明如何在机器人自主探索任务中设计合理的奖励函数,以", slug = "2026-12-08-embodied-10-3-2", position = "具身智能算法工程师" },
+  { title = "请简要解释什么是⻢尔可夫决策过程(MDP),并说明它在强化学习中的作", slug = "2026-12-08-embodied-10-3-3", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -3550,11 +3795,10 @@ positions = [
   { name = "机器人运动控制算法工程师", domain = "具身智能", salary = "60-96", note = "RL 策略 × MPC · 动力学仿真/Sim2Real 校准（50-80K/月，薪数未标按 12 薪折算）" },
 ]
 questions = [
-  { title = "该题目考察候选人对机器人动力学建模核心要素的理解，要求从惯性、摩擦力", slug = "2026-12-08-embodied-1-4-3", position = "具身智能算法工程师" },
+  { title = "请描述逆运动学的基本概念,并举例说明在机器人腿部运动规划中如何应用逆", slug = "2026-12-08-embodied-6-1-3", position = "具身智能算法工程师" },
+  { title = "请描述倒立摆模型的基本原理,并分析其在机器人动态平衡控制中的应用场景", slug = "2026-12-08-embodied-6-3-4", position = "具身智能算法工程师" },
+  { title = "请简要解释什么是动态平衡控制,并说明其在双足机器人运动中的重要性。", slug = "2026-12-08-embodied-6-3-5", position = "具身智能算法工程师" },
   { title = "请定义 VLA（Vision-Language-Action）模型，", slug = "2026-12-08-vla-1-1-1", position = "VLA 算法工程师" },
-  { title = "请区分 VLA 模型与 VLM（视觉-语言模型）、VMA（视觉动作模", slug = "2026-12-08-vla-1-1-2", position = "VLA 算法工程师" },
-  { title = "请解释 VLA 模型中“动作表征”的定义和核心作用，说明构建动作表征", slug = "2026-12-08-vla-1-1-4", position = "VLA 算法工程师" },
-  { title = "请详细说明 VLA 模型中视觉感知模块的核心功能，列举 2种常用的视", slug = "2026-12-08-vla-1-2-1", position = "VLA 算法工程师" },
 ]
 
 [[link]]
@@ -3568,11 +3812,11 @@ positions = [
   { name = "机器人操作算法工程师", domain = "具身智能", salary = "75-120", note = "机械臂+灵巧手灵巧操作 · 模仿/强化学习 skill 训练 · 仿真强化学习与蒸馏压缩 · sim2real 真机部署" },
 ]
 questions = [
-  { title = "该题目考察候选人对机器人动力学建模核心要素的理解，要求从惯性、摩擦力", slug = "2026-12-08-embodied-1-4-3", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人在具身智能领域如何将多任务学习应用于机器人自主探索系", slug = "2026-12-08-embodied-10-5-2", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人对元学习在机器人领域实际应用的综合能力。核心在于如何", slug = "2026-12-08-embodied-11-1-2", position = "具身智能算法工程师" },
-  { title = "该题目旨在考察候选人对**多任务强化学习（Multi-Task Re", slug = "2026-12-08-embodied-4-6-3", position = "具身智能算法工程师" },
-  { title = "本题旨在考察候选人对主流机器人仿真平台的技术特点和适用场景的深入理解", slug = "2026-12-08-embodied-9-1-5", position = "具身智能算法工程师" },
+  { title = "当强化学习训练的机器人运动策略在仿真环境中表现良好,但在真实世界中泛", slug = "2026-12-08-embodied-1-5-4", position = "具身智能算法工程师" },
+  { title = "请分析深度强化学习(如DQN、PPO等)在具身智能系统中的挑战,并提", slug = "2026-12-08-embodied-10-3-5", position = "具身智能算法工程师" },
+  { title = "假设需要将一个在仿真环境中训练的决策模型迁移到真实机器人上,你会设计", slug = "2026-12-08-embodied-10-5-3", position = "具身智能算法工程师" },
+  { title = "面对具身智能系统在跨场景任务中的泛化能力不足问题,你会采取哪些策略来", slug = "2026-12-08-embodied-10-6-1", position = "具身智能算法工程师" },
+  { title = "在机器人自主探索未知环境时,如何设计强化学习算法以提高样本效率?请分", slug = "2026-12-08-embodied-10-6-3", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -3607,6 +3851,7 @@ neighbors = ["vecdb", "memory", "rag", "infer-kv", "ctx-compress"]
 positions = [
 ]
 questions = [
+  { title = "请解释神经符号系统(Neural-SymbolicSystems)在", slug = "2026-12-08-embodied-10-6-5", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -3616,6 +3861,10 @@ positions = [
   { name = "Agent 平台工程师", domain = "AI Agent", salary = "50-90", note = "多智能体平台与基建 · 主从编排/共享黑板/子Agent派发 · 工具路由与并行调用 · Agent Harness 与" },
 ]
 questions = [
+  { title = "在具身智能系统中,如何结合大语言模型(如GPT系列)提升机器人的自主", slug = "2026-12-08-embodied-10-6-4", position = "具身智能算法工程师" },
+  { title = "请解释神经符号系统(Neural-SymbolicSystems)在", slug = "2026-12-08-embodied-10-6-5", position = "具身智能算法工程师" },
+  { title = "在设计多机器人协同任务算法时,如何平衡个体智能体的自主性与群体协作的", slug = "2026-12-08-embodied-13-1-4", position = "具身智能算法工程师" },
+  { title = "在多机器人协作任务中,如何设计一个高效的信息共享机制来避免信息冗余和", slug = "2026-12-08-embodied-13-2-4", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -3625,6 +3874,7 @@ positions = [
   { name = "Agent 平台工程师", domain = "AI Agent", salary = "50-90", note = "多智能体平台与基建 · 主从编排/共享黑板/子Agent派发 · 工具路由与并行调用 · Agent Harness 与" },
 ]
 questions = [
+  { title = "在实现多模块协同的自我修复系统时,你会如何处理不同模块之间的依赖关系", slug = "2026-12-08-embodied-15-5-3", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -3634,6 +3884,10 @@ positions = [
   { name = "Agent 平台工程师", domain = "AI Agent", salary = "50-90", note = "多智能体平台与基建 · 主从编排/共享黑板/子Agent派发 · 工具路由与并行调用 · Agent Harness 与" },
 ]
 questions = [
+  { title = "当多个机器人在狭窄通道中相遇时,你会采用什么策略确保它们高效避障且不", slug = "2026-12-08-embodied-13-4-3", position = "具身智能算法工程师" },
+  { title = "在具身智能系统中,形式化验证如何用于确保机器人行为的安全性?请结合实", slug = "2026-12-08-embodied-14-2-3", position = "具身智能算法工程师" },
+  { title = "在实现多模块协同的自我修复系统时,你会如何处理不同模块之间的依赖关系", slug = "2026-12-08-embodied-15-5-3", position = "具身智能算法工程师" },
+  { title = "在设计基于规则的自我修复算法时,你会如何定义故障检测的触发条件和相应", slug = "2026-12-08-embodied-15-5-5", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -3643,6 +3897,9 @@ positions = [
   { name = "Agent 评测工程师", domain = "AI Agent", salary = "40-75", note = "评测集/可观测/安全护栏 · Bad Case 分析与 Agent 效果评估 · LLM 全链路追踪 · 提示注入防御与" },
 ]
 questions = [
+  { title = "在设计伦理决策算法时,如何确保其行为既符合伦理要求,又能适应复杂多变", slug = "2026-12-08-embodied-14-3-2", position = "具身智能算法工程师" },
+  { title = "当具身智能系统在家庭服务场景中面临用户指令与伦理准则冲突时(如老人要", slug = "2026-12-08-embodied-14-6-2", position = "具身智能算法工程师" },
+  { title = "VLA 动作生成中，指令歧义场景的优化方法", slug = "2026-12-08-vla-3-2-10", position = "VLA 算法工程师" },
 ]
 
 [[link]]
@@ -3654,11 +3911,11 @@ positions = [
   { name = "AI Agent 研发工程师", domain = "AI Agent", salary = "72-96", note = "业务问题定义与归因 · Agent 架构设计与核心闭环工程 · 评测与观测体系 · 性能成本与稳定性治理（45-60K/" },
 ]
 questions = [
+  { title = "请简要解释可解释AI(XAI)在机器人伦理决策中的作用,并说明为什么", slug = "2026-12-08-embodied-14-6-4", position = "具身智能算法工程师" },
   { title = "幻觉一定是有害的吗？", slug = "2026-12-12-llm-5-5-1-64-30c913", position = "大模型算法工程师" },
   { title = "幻觉有哪些不同类型？", slug = "2026-12-12-llm-5-5-1-65-b8ef6c", position = "大模型算法工程师" },
   { title = "如何度量幻觉？", slug = "2026-12-12-llm-5-5-1-66-91c475", position = "大模型算法工程师" },
   { title = "何为 Faithfulness and Factualness？", slug = "2026-12-12-llm-5-5-1-69-e3fc34", position = "大模型算法工程师" },
-  { title = "针对不同任务，幻觉的定义有何差异？", slug = "2026-12-12-llm-5-5-1-70-76a073", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -3668,6 +3925,7 @@ positions = [
   { name = "Agent 评测工程师", domain = "AI Agent", salary = "40-75", note = "评测集/可观测/安全护栏 · Bad Case 分析与 Agent 效果评估 · LLM 全链路追踪 · 提示注入防御与" },
 ]
 questions = [
+  { title = "VLA 模型部署中，对抗攻击的应对方法", slug = "2026-12-08-vla-4-3-20", position = "VLA 算法工程师" },
 ]
 
 [[link]]
@@ -3690,6 +3948,9 @@ positions = [
   { name = "Agent 平台工程师", domain = "AI Agent", salary = "50-90", note = "多智能体平台与基建 · 主从编排/共享黑板/子Agent派发 · 工具路由与并行调用 · Agent Harness 与" },
 ]
 questions = [
+  { title = "VLA 模型部署中的权限管理与安全审计方案", slug = "2026-12-08-vla-4-1-25", position = "VLA 算法工程师" },
+  { title = "VLA 模型部署中，日志管理与分析方法", slug = "2026-12-08-vla-4-3-27", position = "VLA 算法工程师" },
+  { title = "VLA 模型部署后的性能监测与故障排查方法", slug = "2026-12-08-vla-4-3-8", position = "VLA 算法工程师" },
 ]
 
 [[link]]
@@ -3732,6 +3993,11 @@ neighbors = ["llm", "vlm", "vla", "il", "dp", "act", "dagger", "vla-frontier"]
 positions = [
 ]
 questions = [
+  { title = "请简要解释多任务学习和迁移学习的基本概念,并说明它们在机器人自主决策", slug = "2026-12-08-embodied-10-5-2", position = "具身智能算法工程师" },
+  { title = "请简要说明具身智能与传统AI的主要区别,并举例说明具身智能在实际应用", slug = "2026-12-08-embodied-10-6-2", position = "具身智能算法工程师" },
+  { title = "结合当前具身智能领域的最新进展,你认为迁移学习在未来机器人自主学习中", slug = "2026-12-08-embodied-11-5-2", position = "具身智能算法工程师" },
+  { title = "请简要解释迁移学习的基本概念,并说明它在机器人学习中的主要优势是什么", slug = "2026-12-08-embodied-11-5-5", position = "具身智能算法工程师" },
+  { title = "请简要解释什么是⻓期记忆机制,并说明它在具身智能系统中的重要性。", slug = "2026-12-08-embodied-11-6-2", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -3742,11 +4008,11 @@ positions = [
   { name = "VLA 算法工程师", domain = "具身智能", salary = "60-97.5", note = "视触觉融合 VLA 基座 · 柔性操作/长时序任务 · Sim2Real 真机落地（40-65K/月 ×15薪）" },
 ]
 questions = [
-  { title = "请说明 VLA 模型中“跨模态对齐”的核心意义，列举 3 种主流的跨", slug = "2026-12-08-vla-1-1-3", position = "VLA 算法工程师" },
+  { title = "请简要解释多任务学习和迁移学习的基本概念,并说明它们在机器人自主决策", slug = "2026-12-08-embodied-10-5-2", position = "具身智能算法工程师" },
+  { title = "面对具身智能系统在跨场景任务中的泛化能力不足问题,你会采取哪些策略来", slug = "2026-12-08-embodied-10-6-1", position = "具身智能算法工程师" },
+  { title = "结合当前具身智能领域的最新进展,你认为迁移学习在未来机器人自主学习中", slug = "2026-12-08-embodied-11-5-2", position = "具身智能算法工程师" },
   { title = "请解释 VLA模型中的“few-shot学习”和“zero-shot", slug = "2026-12-08-vla-1-2-9", position = "VLA 算法工程师" },
-  { title = "VLA 模型评估与传统算法模型评估的核心差异", slug = "2026-12-08-vla-1-3-9", position = "VLA 算法工程师" },
-  { title = "强化学习的核心要素有哪些，如何适配 VLA 模型的需求", slug = "2026-12-08-vla-2-1-1", position = "VLA 算法工程师" },
-  { title = "强化学习中的“探索与利用”权衡，在 VLA 模型中如何实现", slug = "2026-12-08-vla-2-1-7", position = "VLA 算法工程师" },
+  { title = "强化学习中多任务学习在 VLA 模型中的应用", slug = "2026-12-08-vla-2-2-5", position = "VLA 算法工程师" },
 ]
 
 [[link]]
@@ -3758,11 +4024,11 @@ positions = [
   { name = "VLA 算法工程师", domain = "具身智能", salary = "60-97.5", note = "视触觉融合 VLA 基座 · 柔性操作/长时序任务 · Sim2Real 真机落地（40-65K/月 ×15薪）" },
 ]
 questions = [
-  { title = "本题考察候选人对多机器人协同控制两大核心架构（分布式控制与集中式控制", slug = "2026-12-08-embodied-1-6-5", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对路径规划算法在动态环境中的适应性改进能力。核心在于分", slug = "2026-12-08-embodied-10-2-5", position = "具身智能算法工程师" },
-  { title = "本在考 （nsfer", slug = "2026-12-08-embodied-10-5-3", position = "具身智能算法工程师" },
-  { title = "该题目旨在考察候选人对元学习（Meta-Learning）的核心概念", slug = "2026-12-08-embodied-11-1-3", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人在具身智能领域对多模态记忆和迁移学习的综合应用能力。", slug = "2026-12-08-embodied-11-3-2", position = "具身智能算法工程师" },
+  { title = "在机器人自主探索未知环境时,如何设计强化学习算法以提高样本效率?请分", slug = "2026-12-08-embodied-10-6-3", position = "具身智能算法工程师" },
+  { title = "如何设计一个迁移学习框架,使得机器人在完成A任务后能够快速适应B任务", slug = "2026-12-08-embodied-11-5-4", position = "具身智能算法工程师" },
+  { title = "在设计多机器人协同任务算法时,如何平衡个体智能体的自主性与群体协作的", slug = "2026-12-08-embodied-13-1-4", position = "具身智能算法工程师" },
+  { title = "在多智能体系统的实时决策过程中,如何平衡计算效率与决策质量?请结合你", slug = "2026-12-08-embodied-13-6-1", position = "具身智能算法工程师" },
+  { title = "在多智能体协作中,如何设计一个有效的任务分解机制,以确保复杂任务在动", slug = "2026-12-08-embodied-13-6-3", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -3771,6 +4037,11 @@ neighbors = ["path-planning", "ro-control", "manipulation", "mobile-robots", "co
 positions = [
 ]
 questions = [
+  { title = "请解释 VLA 模型中“动作表征”的定义和核心作用，说明构建动作表征", slug = "2026-12-08-vla-1-1-4", position = "VLA 算法工程师" },
+  { title = "请说明 VLA 模型中动作生成模块的核心功能，列举 2 种主流的动作", slug = "2026-12-08-vla-1-2-4", position = "VLA 算法工程师" },
+  { title = "VLA 模型中，强化学习在动作优化中的具体实现步骤", slug = "2026-12-08-vla-2-1-10", position = "VLA 算法工程师" },
+  { title = "VLA 模型动作生成的核心逻辑及关键步骤", slug = "2026-12-08-vla-3-1-1", position = "VLA 算法工程师" },
+  { title = "VLA 动作生成与传统动作生成的核心区别", slug = "2026-12-08-vla-3-1-2", position = "VLA 算法工程师" },
 ]
 
 [[link]]
@@ -3779,6 +4050,7 @@ neighbors = ["cv-feature", "occupancy", "slam", "nerf", "gs", "pointcloud", "tac
 positions = [
 ]
 questions = [
+  { title = "请区分 VLA 模型与 VLM（视觉-语言模型）、VMA（视觉动作模", slug = "2026-12-08-vla-1-1-2", position = "VLA 算法工程师" },
 ]
 
 [[link]]
@@ -3797,6 +4069,9 @@ positions = [
   { name = "机器人感知算法工程师", domain = "具身智能", salary = "50-85", note = "6D 位姿估计与场景理解 · 点云处理 · 本体感知融合 · 深度估计与视觉伺服（具身感知 JD）" },
 ]
 questions = [
+  { title = "在机器人自主探索任务中,多模态信息融合如何提升机器人的环境理解能力?", slug = "2026-12-08-embodied-10-1-1", position = "具身智能算法工程师" },
+  { title = "在未知环境中,如何设计一种高效的探索策略来平衡地图构建的完整性和路径", slug = "2026-12-08-embodied-10-4-4", position = "具身智能算法工程师" },
+  { title = "在多机器人协同探索未知环境时,如何设计通信协议和信息共享策略来平衡探", slug = "2026-12-08-embodied-13-2-2", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -3828,11 +4103,11 @@ positions = [
   { name = "运动控制算法工程师（规控）", domain = "具身智能", salary = "28-56", note = "机械臂/四足整机规控 · 轨迹规划与伺服控制全链路" },
 ]
 questions = [
-  { title = "该题目考察候选人对逆运动学（IK）问题的深入理解，特别是对多解性和无", slug = "2026-12-08-embodied-1-2-4", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对RRT算法在动态环境中应用的掌握程度。动态环境意味着", slug = "2026-12-08-embodied-1-3-3", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对路径规划算法在动态环境中的适应性改进能力。核心在于分", slug = "2026-12-08-embodied-10-2-5", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对回放缓冲区（Replay Buff er）在具身智能", slug = "2026-12-08-embodied-11-2-3", position = "具身智能算法工程师" },
-  { title = "本题旨在考察候选人对增量学习中核心挑战灾难性遗忘的理解深度，以及将理", slug = "2026-12-08-embodied-11-2-5", position = "具身智能算法工程师" },
+  { title = "在实际机器人系统中部署强化学习算法时,会遇到哪些现实挑战(如安全性、", slug = "2026-12-08-embodied-6-5-1", position = "具身智能算法工程师" },
+  { title = "针对动态非结构化环境,如何设计一个端到端的深度学习框架来实现多模态感", slug = "2026-12-08-embodied-6-6-5", position = "具身智能算法工程师" },
+  { title = "VLA 模型落地中，强化学习与实时控制的协同方法", slug = "2026-12-08-vla-2-3-3", position = "VLA 算法工程师" },
+  { title = "VLA 模型中，动作生成与环境交互的协同机制", slug = "2026-12-08-vla-3-1-8", position = "VLA 算法工程师" },
+  { title = "VLA 模型部署中，多模态数据的实时处理优化方法", slug = "2026-12-08-vla-4-1-19", position = "VLA 算法工程师" },
 ]
 
 [[link]]
@@ -3844,6 +4119,11 @@ positions = [
   { name = "机器人系统工程师", domain = "具身智能", salary = "45-80", note = "ROS2 实时部署与系统集成 · 策略-控制接口 · 实时控制回路 ·  EtherCAT 总线与端侧推理（具身系统 J" },
 ]
 questions = [
+  { title = "针对高维连续动作空间的机器人运动控制问题,如何结合模型预测控制(MP", slug = "2026-12-08-embodied-1-5-5", position = "具身智能算法工程师" },
+  { title = "请分析深度强化学习(如DQN、PPO等)在具身智能系统中的挑战,并提", slug = "2026-12-08-embodied-10-3-5", position = "具身智能算法工程师" },
+  { title = "面对具身智能系统在跨场景任务中的泛化能力不足问题,你会采取哪些策略来", slug = "2026-12-08-embodied-10-6-1", position = "具身智能算法工程师" },
+  { title = "在机器人快速适应新任务的过程中,可能会遇到哪些挑战?请结合元学习的原", slug = "2026-12-08-embodied-11-1-3", position = "具身智能算法工程师" },
+  { title = "在多智能体强化学习框架下,设计群体路径规划算法时需要考虑哪些关键因素", slug = "2026-12-08-embodied-13-4-4", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -3852,6 +4132,11 @@ neighbors = ["ad-datasets", "bench-embodied", "anomaly-det", "ad-safety", "sim2r
 positions = [
 ]
 questions = [
+  { title = "在具身智能算法开发中,如何平衡机器人自主决策能力与安全约束之间的关系", slug = "2026-12-08-embodied-14-1-4", position = "具身智能算法工程师" },
+  { title = "请简要说明HAZOP⻛险评估框架的基本原理及其在机器人行为安全评估中", slug = "2026-12-08-embodied-14-2-4", position = "具身智能算法工程师" },
+  { title = "如何设计一个动态⻛险评估模型,以应对机器人在复杂环境中可能遇到的突发", slug = "2026-12-08-embodied-14-2-5", position = "具身智能算法工程师" },
+  { title = "在设计伦理决策算法时,如何确保其行为既符合伦理要求,又能适应复杂多变", slug = "2026-12-08-embodied-14-3-2", position = "具身智能算法工程师" },
+  { title = "假设你开发的具身智能机器人在执行任务时面临伦理冲突,例如救助一个人可", slug = "2026-12-08-embodied-14-3-3", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -3861,10 +4146,11 @@ positions = [
   { name = "具身智能算法工程师", domain = "具身智能", salary = "80-128", note = "Embodied VLM/VLA/VLN/世界模型 · 训练微调部署" },
 ]
 questions = [
-  { title = "本题考察候选人对多模态情感计算的系统性设计能力，重点评估以下维度： ", slug = "2026-12-08-embodied-12-2-5", position = "具身智能算法工程师" },
-  { title = "本题考察候选人在多模态情感融合技术中的实际问题解决能力。不一致性问题", slug = "2026-12-08-embodied-12-5-4", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人对情感计算算法在跨文化场景下的实践理解，重点关注两方", slug = "2026-12-08-embodied-12-6-3", position = "具身智能算法工程师" },
-  { title = "该题目旨在考察候选人情感计算技术的实际应用能力，以及如何将其与机器人", slug = "2026-12-08-embodied-5-5-5", position = "具身智能算法工程师" },
+  { title = "在设计机器人情感生成算法时,你会考虑哪些关键因素以确保生成的情感表达", slug = "2026-12-08-embodied-12-1-1", position = "具身智能算法工程师" },
+  { title = "请结合具体案例,说明情感计算技术如何提升服务机器人在养老院场景中的用", slug = "2026-12-08-embodied-12-1-4", position = "具身智能算法工程师" },
+  { title = "请简要解释情感计算的定义及其在机器人领域的核心作用。", slug = "2026-12-08-embodied-12-1-5", position = "具身智能算法工程师" },
+  { title = "在多模态情感交互场景中,如何协调语音、表情和肢体动作等多种情感表达方", slug = "2026-12-08-embodied-12-4-2", position = "具身智能算法工程师" },
+  { title = "在设计机器人情感响应策略时,你会考虑哪些关键因素来确保情感表达的自然", slug = "2026-12-08-embodied-12-4-4", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -3884,6 +4170,8 @@ positions = [
   { name = "预测决策算法工程师", domain = "自动驾驶", salary = "60-105", note = "轨迹/行为预测与决策规划 · 占用流预测 · 预测-规划联合建模 · 长尾场景与安全护栏（JD 60-90K·14薪档）" },
 ]
 questions = [
+  { title = "在动态障碍物环境中,传统的A*算法可能面临哪些挑战?你会如何改进以适", slug = "2026-12-08-embodied-10-2-4", position = "具身智能算法工程师" },
+  { title = "请简要说明在人机交互中,意图识别的基本原理及其在安全协作中的作用。", slug = "2026-12-08-embodied-14-5-2", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -3907,11 +4195,10 @@ positions = [
   { name = "仿真测试工程师", domain = "自动驾驶", salary = "40-70", note = "闭环仿真与评测 · 传感器仿真/场景生成 · 世界模型在环 · 实车-仿真差异定位（JD 40-70K·14薪档）" },
 ]
 questions = [
-  { title = "该题目考察候选人对增量学习在具身智能场景下的综合应用能力。核心是评估", slug = "2026-12-08-embodied-11-2-4", position = "具身智能算法工程师" },
-  { title = "请说明 VLA 模型中“模态缺失”问题的定义，列举 2 种解决模态缺", slug = "2026-12-08-vla-1-2-10", position = "VLA 算法工程师" },
-  { title = "请列举 VLA 模型的核心性能评估指标，说明每种指标的定义和计算方式", slug = "2026-12-08-vla-1-3-1", position = "VLA 算法工程师" },
-  { title = "如何验证 VLA 模型评估结果的可靠性", slug = "2026-12-08-vla-1-3-10", position = "VLA 算法工程师" },
-  { title = "如何提升 VLA 模型评估的准确性", slug = "2026-12-08-vla-1-3-5", position = "VLA 算法工程师" },
+  { title = "假设需要将一个在仿真环境中训练的决策模型迁移到真实机器人上,你会设计", slug = "2026-12-08-embodied-10-5-3", position = "具身智能算法工程师" },
+  { title = "请说明 VLA 模型性能评估的核心流程，结合企业实际评估场景，说明评", slug = "2026-12-08-vla-1-3-2", position = "VLA 算法工程师" },
+  { title = "请对比 VLA 模型在“静态场景”与“动态场景”下的性能评估差异，说", slug = "2026-12-08-vla-1-3-3", position = "VLA 算法工程师" },
+  { title = "VLA 模型评估与传统算法模型评估的核心差异", slug = "2026-12-08-vla-1-3-9", position = "VLA 算法工程师" },
 ]
 
 [[link]]
@@ -3974,6 +4261,11 @@ neighbors = ["ad-datasets", "bench-embodied", "anomaly-det", "ad-safety", "sim2r
 positions = [
 ]
 questions = [
+  { title = "针对具身智能体的交互设计,如何平衡算法的复杂度和用户体验?请结合具体", slug = "2026-12-08-embodied-5-1-1", position = "具身智能算法工程师" },
+  { title = "请简要说明人机交互的基本概念,并列举三种常⻅的交互方式及其适用场景。", slug = "2026-12-08-embodied-5-1-5", position = "具身智能算法工程师" },
+  { title = "在设计一个结合语音、手势和视觉的多模态交互系统时,你会如何解决模态冲", slug = "2026-12-08-embodied-5-4-1", position = "具身智能算法工程师" },
+  { title = "请简要说明多模态交互融合技术的基本概念及其在人机交互中的重要性。", slug = "2026-12-08-embodied-5-4-3", position = "具身智能算法工程师" },
+  { title = "请结合实际案例,说明如何评估多模态交互系统的性能,并分析影响系统性能", slug = "2026-12-08-embodied-5-4-4", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -3985,11 +4277,7 @@ positions = [
   { name = "VLA 算法工程师", domain = "具身智能", salary = "60-97.5", note = "视触觉融合 VLA 基座 · 柔性操作/长时序任务 · Sim2Real 真机落地（40-65K/月 ×15薪）" },
 ]
 questions = [
-  { title = "本题旨在考察候选人对元学习核心方法的理解深度，特别是MAML和Rep", slug = "2026-12-08-embodied-11-2-1", position = "具身智能算法工程师" },
-  { title = "本题旨在考察候选人对增量学习中核心挑战灾难性遗忘的理解深度，以及将理", slug = "2026-12-08-embodied-11-2-5", position = "具身智能算法工程师" },
-  { title = "该题目旨在考察候选人情感计算在实际机器人系统中的落地能力，重点关注三", slug = "2026-12-08-embodied-12-6-2", position = "具身智能算法工程师" },
-  { title = "请定义 VLA（Vision-Language-Action）模型，", slug = "2026-12-08-vla-1-1-1", position = "VLA 算法工程师" },
-  { title = "请列举 VLA 模型中常用的损失函数，说明每种损失函数的核心作用，适", slug = "2026-12-08-vla-1-2-7", position = "VLA 算法工程师" },
+  { title = "大模型训练中如何应对“灾难性遗忘”问题？", slug = "2026-12-12-llm-14-14-1-112-3526ef", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -4016,6 +4304,11 @@ neighbors = ["sft", "lora", "rlhf", "dpo", "grpo", "model-merge", "forgetting", 
 positions = [
 ]
 questions = [
+  { title = "如何评估一个具身智能系统的伦理合规性?请列举至少三个评估维度并简要说", slug = "2026-12-08-embodied-14-1-1", position = "具身智能算法工程师" },
+  { title = "请简要解释阿⻄莫夫机器人三定律,并说明其在具身智能中的实际应用意义。", slug = "2026-12-08-embodied-14-1-3", position = "具身智能算法工程师" },
+  { title = "针对中国市场的具身智能产品,你认为在伦理与安全算法设计中需要特别注意", slug = "2026-12-08-embodied-14-1-5", position = "具身智能算法工程师" },
+  { title = "请举例说明如何在多目标优化算法(如Pareto最优)中融入伦理权衡,", slug = "2026-12-08-embodied-14-3-1", position = "具身智能算法工程师" },
+  { title = "在设计伦理决策算法时,如何确保其行为既符合伦理要求,又能适应复杂多变", slug = "2026-12-08-embodied-14-3-2", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -4027,11 +4320,11 @@ positions = [
   { name = "VLA 算法工程师", domain = "具身智能", salary = "60-97.5", note = "视触觉融合 VLA 基座 · 柔性操作/长时序任务 · Sim2Real 真机落地（40-65K/月 ×15薪）" },
 ]
 questions = [
-  { title = "该题目考察候选人对PID控制器参数调整的实际应用能力，重点聚焦在系统", slug = "2026-12-08-embodied-1-1-4", position = "具身智能算法工程师" },
-  { title = "本题旨在考察候选人对传统GMM-HMM模型和端到端语音识别模型的核心", slug = "2026-12-08-embodied-5-2-5", position = "具身智能算法工程师" },
-  { title = "该题目旨在考察候选人对卡尔曼滤波在多传感器融合中的核心作用的理解，尤", slug = "2026-12-08-embodied-7-4-4", position = "具身智能算法工程师" },
-  { title = "该题目旨在考察候选人对Q-Learning这一经典强化学习算法的核心", slug = "2026-12-08-embodied-8-1-4", position = "具身智能算法工程师" },
-  { title = "本题旨在考察候选人对SARSA算法和Q-Learning两类经典强化", slug = "2026-12-08-embodied-8-2-1", position = "具身智能算法工程师" },
+  { title = "针对实时人机交互场景,如何优化现有情感特征工程流程以满足低延迟要求?", slug = "2026-12-08-embodied-12-2-3", position = "具身智能算法工程师" },
+  { title = "请比较分析RNN和Transformer在时序情感数据建模中的性能差", slug = "2026-12-08-embodied-12-3-2", position = "具身智能算法工程师" },
+  { title = "假设你需要设计一个面向服务机器人的多模态情感融合系统,你会如何考虑不", slug = "2026-12-08-embodied-12-5-5", position = "具身智能算法工程师" },
+  { title = "在多智能体系统的实时决策过程中,如何平衡计算效率与决策质量?请结合你", slug = "2026-12-08-embodied-13-6-1", position = "具身智能算法工程师" },
+  { title = "在机器人伦理算法开发中,如何平衡安全性与执行效率之间的矛盾?请提出你", slug = "2026-12-08-embodied-14-2-2", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -4042,6 +4335,7 @@ positions = [
   { name = "大模型应用工程师", domain = "大小模型", salary = "30-45", note = "RAG/Agent 应用与工具调用 · Prompt/记忆/评测 · Token 成本治理（猎聘 JD 20-30K·1" },
 ]
 questions = [
+  { title = "假设你需要设计一个面向服务机器人的多模态情感融合系统,你会如何考虑不", slug = "2026-12-08-embodied-12-5-5", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -4053,8 +4347,11 @@ positions = [
   { name = "VLA 算法工程师", domain = "具身智能", salary = "60-97.5", note = "视触觉融合 VLA 基座 · 柔性操作/长时序任务 · Sim2Real 真机落地（40-65K/月 ×15薪）" },
 ]
 questions = [
-  { title = "VLA 模型部署中，数据传输的优化策略", slug = "2026-12-08-vla-4-1-24", position = "VLA 算法工程师" },
-  { title = "VLA 模型与工业机器人的部署联动方法", slug = "2026-12-08-vla-4-3-16", position = "VLA 算法工程师" },
+  { title = "请描述一个你使用云端协同计算解决仿真任务中高计算负载问题的实际案例,", slug = "2026-12-08-embodied-9-6-5", position = "具身智能算法工程师" },
+  { title = "强化学习在 VLA 模型多设备协同落地中的应用", slug = "2026-12-08-vla-2-3-6", position = "VLA 算法工程师" },
+  { title = "VLA 模型部署与 AIo T 设备的联动优化策略", slug = "2026-12-08-vla-4-1-27", position = "VLA 算法工程师" },
+  { title = "VLA 模型云边端协同部署的实现方法", slug = "2026-12-08-vla-4-3-17", position = "VLA 算法工程师" },
+  { title = "VLA 模型不同部署方式（单机/集群/边缘）的对比及选型建议", slug = "2026-12-08-vla-4-3-2", position = "VLA 算法工程师" },
 ]
 
 [[link]]
@@ -4068,11 +4365,11 @@ positions = [
   { name = "Agent 平台工程师", domain = "AI Agent", salary = "50-90", note = "多智能体平台与基建 · 主从编排/共享黑板/子Agent派发 · 工具路由与并行调用 · Agent Harness 与" },
 ]
 questions = [
+  { title = "VLA 模型部署的成本优化策略", slug = "2026-12-08-vla-4-3-28", position = "VLA 算法工程师" },
   { title = "为什么需要对软件（算法）进行保护？", slug = "2026-12-12-dl500-19-19-1-1-8aa38e", position = "机器学习算法工程师" },
   { title = "学习率的作用", slug = "2026-12-12-dl500-3-3-1-40-1be6a7", position = "机器学习算法工程师" },
   { title = "对比学习负样本是否重要？负样本构造成本过高应该怎么解", slug = "2026-12-12-llm-1-1-1-46-755adc", position = "大模型算法工程师" },
   { title = "如何运⽤⼤语⾔模型（How）", slug = "2026-12-12-llm-12-12-1-5-4b4f91", position = "大模型算法工程师" },
-  { title = "如何在大模型训练中解决计算资源和成本问题？", slug = "2026-12-12-llm-14-14-1-119-3bef3d", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -4095,11 +4392,11 @@ positions = [
   { name = "VLA 算法工程师", domain = "具身智能", salary = "60-97.5", note = "视触觉融合 VLA 基座 · 柔性操作/长时序任务 · Sim2Real 真机落地（40-65K/月 ×15薪）" },
 ]
 questions = [
-  { title = "该题目考察候选人在具身智能领域如何将多任务学习应用于机器人自主探索系", slug = "2026-12-08-embodied-10-5-2", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对多任务学习（MTL）在机器人决策系统中的实际应用能力", slug = "2026-12-08-embodied-10-6-1", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对大语言模型（LLM）与具身智能系统融合的前沿技术理解", slug = "2026-12-08-embodied-10-6-5", position = "具身智能算法工程师" },
-  { title = "该题目旨在考察候选人对神经符号系统在具身智能领域的核心价值和技术原理", slug = "2026-12-08-embodied-11-1-1", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人对元学习在机器人领域实际应用的综合能力。核心在于如何", slug = "2026-12-08-embodied-11-1-2", position = "具身智能算法工程师" },
+  { title = "在实际应用中,如何设计一个基于元学习的框架,使机器人能够快速适应新的", slug = "2026-12-08-embodied-11-1-1", position = "具身智能算法工程师" },
+  { title = "请简要解释什么是元学习,并说明它在机器人快速适应新任务中的作用。", slug = "2026-12-08-embodied-11-1-2", position = "具身智能算法工程师" },
+  { title = "在机器人快速适应新任务的过程中,可能会遇到哪些挑战?请结合元学习的原", slug = "2026-12-08-embodied-11-1-3", position = "具身智能算法工程师" },
+  { title = "请设计一个实验方案,验证元学习方法在机器人快速适应新任务中的有效性,", slug = "2026-12-08-embodied-11-1-4", position = "具身智能算法工程师" },
+  { title = "请比较MAML和Reptile这两种元学习方法的异同点,并说明它们在", slug = "2026-12-08-embodied-11-1-5", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -4108,6 +4405,8 @@ neighbors = ["ml-linear", "metrics", "ml-tree", "ml-svm", "pgm-em", "ml-cluster"
 positions = [
 ]
 questions = [
+  { title = "在医疗机器人场景中,如何利用联邦学习技术平衡患者隐私保护与模型性能提", slug = "2026-12-08-embodied-14-6-1", position = "具身智能算法工程师" },
+  { title = "VLA 模型部署中，数据隐私保护的实现方法", slug = "2026-12-08-vla-4-3-29", position = "VLA 算法工程师" },
 ]
 
 [[link]]
@@ -4125,6 +4424,11 @@ neighbors = ["vlm", "video-underst", "mm-fusion", "t2i", "asr", "tts", "3d-gen",
 positions = [
 ]
 questions = [
+  { title = "如何处理语音情感数据中的噪声干扰问题?请描述你的技术方案。", slug = "2026-12-08-embodied-12-2-2", position = "具身智能算法工程师" },
+  { title = "在设计语音交互系统时,如何解决方言识别和背景噪音干扰的问题?请结合实", slug = "2026-12-08-embodied-5-1-3", position = "具身智能算法工程师" },
+  { title = "针对餐厅嘈杂环境下的语音交互场景,你会从哪些方面优化语音识别算法?请", slug = "2026-12-08-embodied-5-2-1", position = "具身智能算法工程师" },
+  { title = "当面对一个包含多种方言的语音识别项目时,你会如何设计模型架构和训练策", slug = "2026-12-08-embodied-5-2-2", position = "具身智能算法工程师" },
+  { title = "请简要说明语音识别系统的基本组成部分及其各自的作用。", slug = "2026-12-08-embodied-5-2-5", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -4142,6 +4446,7 @@ positions = [
   { name = "感知算法工程师", domain = "自动驾驶", salary = "70-126", note = "多传感器融合感知 · 2D/3D检测+分割+跟踪 · Occupancy 占用网络 · BEV 真值生成与长尾障碍检出（" },
 ]
 questions = [
+  { title = "请结合具身智能的应用场景,分析当前物体检测算法在机器人环境感知中的主", slug = "2026-12-08-embodied-2-2-4", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -4151,6 +4456,10 @@ positions = [
   { name = "AI 工程化工程师", domain = "人工智能", salary = "14-35", note = "推理框架选型与调优 · MCP 网关/沙箱 · CI/CD 与可观测（猎聘 JD 10-25K·14薪）" },
 ]
 questions = [
+  { title = "VLA 模型部署的自动化部署流程设计", slug = "2026-12-08-vla-4-1-22", position = "VLA 算法工程师" },
+  { title = "VLA 模型部署中，模型版本管理方法", slug = "2026-12-08-vla-4-3-21", position = "VLA 算法工程师" },
+  { title = "VLA 模型部署的标准化流程制定方法", slug = "2026-12-08-vla-4-3-30", position = "VLA 算法工程师" },
+  { title = "5.8 企业级 VLA 算法落地的项目管理流程及关键节点", slug = "2026-12-08-vla-5-8", position = "VLA 算法工程师" },
 ]
 
 [[link]]
@@ -4161,6 +4470,11 @@ positions = [
   { name = "大模型预训练工程师", domain = "大小模型", salary = "75-105", note = "数据/训练/post-training 工程链路 · 多机多卡稳定训练与训推一致性（猎聘 JD 50-70K·15薪）" },
 ]
 questions = [
+  { title = "当前多模态信息融合技术面临的主要挑战有哪些?针对这些挑战,你认为未来", slug = "2026-12-08-embodied-10-1-2", position = "具身智能算法工程师" },
+  { title = "假设你需要为一个家庭服务机器人设计增量学习系统,你会如何结合多种方法", slug = "2026-12-08-embodied-11-2-3", position = "具身智能算法工程师" },
+  { title = "当面对多模态数据质量不一致的情况(如视觉数据清晰但触觉数据噪声大),", slug = "2026-12-08-embodied-11-3-4", position = "具身智能算法工程师" },
+  { title = "在一个实际机器人导航任务中,如果发现经验回放导致学习效率下降,你会如", slug = "2026-12-08-embodied-11-4-2", position = "具身智能算法工程师" },
+  { title = "在具身智能系统中,如何评估一个⻓期记忆机制的有效性?请提出具体的评估", slug = "2026-12-08-embodied-11-6-3", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -4180,6 +4494,8 @@ positions = [
   { name = "平台基建工程师", domain = "工具平台", salary = "56-88", note = "CI/CD 与 PaaS · K8s 集群 · Metrics/Trace/Log/Profile 可观测（猎聘 JD " },
 ]
 questions = [
+  { title = "假设你需要为一个包含数百个机器人的仿真环境设计分布式系统,你会如何确", slug = "2026-12-08-embodied-9-6-1", position = "具身智能算法工程师" },
+  { title = "VLA 模型集群部署的负载均衡策略", slug = "2026-12-08-vla-4-3-10", position = "VLA 算法工程师" },
 ]
 
 [[link]]
@@ -4206,6 +4522,8 @@ neighbors = ["norm", "activation", "pt-autograd", "pt-data", "dl-cnn", "dl-rnn",
 positions = [
 ]
 questions = [
+  { title = "VLA 模型中，动作生成的时序建模方法及应用", slug = "2026-12-08-vla-3-1-6", position = "VLA 算法工程师" },
+  { title = "VLA 模型动作生成的时序优化策略", slug = "2026-12-08-vla-3-2-5", position = "VLA 算法工程师" },
   { title = "https://modelscope.cn/models?name=", slug = "2026-12-12-llm-9-9-1-2-f92bd1", position = "大模型算法工程师" },
 ]
 
@@ -4236,11 +4554,11 @@ positions = [
   { name = "VLA 算法工程师", domain = "具身智能", salary = "60-97.5", note = "视触觉融合 VLA 基座 · 柔性操作/长时序任务 · Sim2Real 真机落地（40-65K/月 ×15薪）" },
 ]
 questions = [
-  { title = "对于需要快速响应且对超调敏感的机器人运动控制场景，你会如何设计一个改", slug = "2026-12-08-embodied-1-1-1", position = "具身智能算法工程师" },
-  { title = "本题考察候选人对PID控制算法的深入理解和实际应用能力，特别是在快速", slug = "2026-12-08-embodied-1-1-2", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人对PID控制器参数调整的实际应用能力，重点聚焦在系统", slug = "2026-12-08-embodied-1-1-4", position = "具身智能算法工程师" },
-  { title = "本题旨在考察候选人对PID控制核心组成部分的理解程度，重点测试其对*", slug = "2026-12-08-embodied-1-2-1", position = "具身智能算法工程师" },
-  { title = "该题目考察候选人对六自由度工业机器人逆运动学（IK）求解的优化能力，", slug = "2026-12-08-embodied-1-2-2", position = "具身智能算法工程师" },
+  { title = "请讨论一下当前强化学习在具身智能领域的最新研究进展,并分析这些进展如", slug = "2026-12-08-embodied-4-1-4", position = "具身智能算法工程师" },
+  { title = "强化学习的核心要素有哪些，如何适配 VLA 模型的需求", slug = "2026-12-08-vla-2-1-1", position = "VLA 算法工程师" },
+  { title = "VLA 模型中，强化学习在动作优化中的具体实现步骤", slug = "2026-12-08-vla-2-1-10", position = "VLA 算法工程师" },
+  { title = "VLA 模型中，强化学习的核心应用场景有哪些", slug = "2026-12-08-vla-2-1-2", position = "VLA 算法工程师" },
+  { title = "中的应用优势", slug = "2026-12-08-vla-2-1-3", position = "VLA 算法工程师" },
 ]
 
 [[link]]
@@ -4257,6 +4575,11 @@ neighbors = ["hitl", "perm-tiers", "agent-eval", "agent-safety", "guardrails", "
 positions = [
 ]
 questions = [
+  { title = "在设计机器人情感生成算法时,你会考虑哪些关键因素以确保生成的情感表达", slug = "2026-12-08-embodied-12-1-1", position = "具身智能算法工程师" },
+  { title = "当前情感计算领域面临的主要挑战是什么?针对这些挑战,你认为未来的研究", slug = "2026-12-08-embodied-12-1-3", position = "具身智能算法工程师" },
+  { title = "请简要解释情感计算的定义及其在机器人领域的核心作用。", slug = "2026-12-08-embodied-12-1-5", position = "具身智能算法工程师" },
+  { title = "请列举三种常⻅的情感数据采集方式,并简要说明其适用场景。", slug = "2026-12-08-embodied-12-2-5", position = "具身智能算法工程师" },
+  { title = "在机器人情感识别系统中,如何处理不同文化背景下情感表达的差异性?请谈", slug = "2026-12-08-embodied-12-3-4", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -4283,6 +4606,8 @@ neighbors = ["pt-amp", "cuda", "cpp-perf", "pt-ckpt", "tuning", "simd", "dist-tr
 positions = [
 ]
 questions = [
+  { title = "请说明 VLA 模型中“端到端训练”的核心定义，对比端到端训练与分模", slug = "2026-12-08-vla-1-2-6", position = "VLA 算法工程师" },
+  { title = "5.1 结合具体场景，说明 VLA 算法的核心应用逻辑及落地难点解决", slug = "2026-12-08-vla-5-1", position = "VLA 算法工程师" },
 ]
 
 [[link]]
@@ -4292,6 +4617,11 @@ positions = [
   { name = "平台基建工程师", domain = "工具平台", salary = "56-88", note = "CI/CD 与 PaaS · K8s 集群 · Metrics/Trace/Log/Profile 可观测（猎聘 JD " },
 ]
 questions = [
+  { title = "如何设计一个高效的经验回放缓冲区,以平衡存储效率和样本多样性?请描述", slug = "2026-12-08-embodied-11-4-4", position = "具身智能算法工程师" },
+  { title = "在资源受限的嵌入式设备上,你会如何优化传感器数据的存储和传输方案,以", slug = "2026-12-08-embodied-15-2-3", position = "具身智能算法工程师" },
+  { title = "在多智能体协作的自我维护场景中,如何设计通信机制以确保智能体之间高效", slug = "2026-12-08-embodied-15-6-3", position = "具身智能算法工程师" },
+  { title = "针对大规模异构机器人集群的协同仿真需求,如何设计一个可扩展的数字孪生", slug = "2026-12-08-embodied-9-7-3", position = "具身智能算法工程师" },
+  { title = "VLA 模型部署中，数据传输的优化策略", slug = "2026-12-08-vla-4-1-24", position = "VLA 算法工程师" },
 ]
 
 [[link]]
@@ -4316,6 +4646,7 @@ neighbors = ["sft", "rlhf", "dpo", "agent-framework", "fault-tolerance", "harnes
 positions = [
 ]
 questions = [
+  { title = "针对具身智能体的交互设计,如何平衡算法的复杂度和用户体验?请结合具体", slug = "2026-12-08-embodied-5-1-1", position = "具身智能算法工程师" },
 ]
 
 [[link]]
@@ -4337,6 +4668,9 @@ positions = [
   { name = "一段式端到端算法工程师", domain = "自动驾驶", salary = "60-105", note = "One Model 统一多任务端到端 · 数据驱动迭代 · 车端嵌入式部署（40-70K/月 ×15薪）" },
 ]
 questions = [
+  { title = "请简要说明数字孪生技术在机器人仿真环境中的核心作用及其与具身智能的关", slug = "2026-12-08-embodied-9-7-1", position = "具身智能算法工程师" },
+  { title = "在构建虚实闭环的机器人仿真系统时,你会如何设计实时数据驱动的仿真框架", slug = "2026-12-08-embodied-9-7-4", position = "具身智能算法工程师" },
+  { title = "强化学习在 VLA 模型落地后的迭代优化策略", slug = "2026-12-08-vla-2-3-10", position = "VLA 算法工程师" },
 ]
 
 [[link]]
@@ -4345,6 +4679,11 @@ neighbors = ["ad-hw", "ros2", "v2x", "can-tools", "multisensor-calib", "ad-safet
 positions = [
 ]
 questions = [
+  { title = "VLA 模型落地中，强化学习的部署优化策略", slug = "2026-12-08-vla-2-3-1", position = "VLA 算法工程师" },
+  { title = "VLA 模型工程化部署的核心流程及关键步骤", slug = "2026-12-08-vla-4-1-1", position = "VLA 算法工程师" },
+  { title = "VLA 模型在工业场景部署的适配要点及优化策略", slug = "2026-12-08-vla-4-1-16", position = "VLA 算法工程师" },
+  { title = "VLA 模型在工业场景下的性能适配优化", slug = "2026-12-08-vla-4-2-22", position = "VLA 算法工程师" },
+  { title = "VLA 模型从训练完成到实际部署的完整流程", slug = "2026-12-08-vla-4-3-1", position = "VLA 算法工程师" },
 ]
 
 [[link]]
@@ -4357,6 +4696,9 @@ positions = [
   { name = "机器人数据工程师", domain = "具身智能", salary = "40-70", note = "遥操作采集与数据管线 · 演示数据增广 · 仿真合成数据 · 具身数据质量评估与跨本体混训（具身数据 JD）" },
 ]
 questions = [
+  { title = "请解释什么是增量学习,并说明它在具身智能中的重要性。", slug = "2026-12-08-embodied-11-2-1", position = "具身智能算法工程师" },
+  { title = "在机器人跨任务学习中,基于特征的迁移学习和基于实例的迁移学习有什么区", slug = "2026-12-08-embodied-11-5-1", position = "具身智能算法工程师" },
+  { title = "VLA 模型中，强化学习训练数据的高效利用方法", slug = "2026-12-08-vla-2-2-7", position = "VLA 算法工程师" },
 ]
 
 [[link]]

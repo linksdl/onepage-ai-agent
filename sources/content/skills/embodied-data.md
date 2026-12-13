@@ -73,7 +73,7 @@ flowchart TD
 ## 推荐学习资源
 
 - [Open X-Embodiment (arXiv:2310.08864)](https://arxiv.org/abs/2310.08864)
-- [RT-2 论文 (arXiv:2307.15809)](https://arxiv.org/abs/2307.15809)
+- [RT-2 论文 (arXiv:2307.15818)](https://arxiv.org/abs/2307.15818)
 - [LeRobot (Hugging Face)](https://github.com/huggingface/lerobot)
 - [具身数据综述](https://arxiv.org/search/?query=embodied+AI+data+survey&searchtype=all)
 

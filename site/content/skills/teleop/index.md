@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 22:32"
+updated_at = "2026-12-13 23:40"
 version = 2
 description = "遥操作与真机数据产线：ALOHA/UMI 采集方案、质量与多样性控制。"
 math = false
@@ -126,7 +126,7 @@ def validate_episode(ep):
 
 - [LeRobot 项目](https://github.com/huggingface/lerobot)
 - [ALOHA / ACT 论文 (arXiv:2304.13705)](https://arxiv.org/abs/2304.13705)
-- [RT-2 论文 (arXiv:2307.15809)](https://arxiv.org/abs/2307.15809)
+- [RT-2 论文 (arXiv:2307.15818)](https://arxiv.org/abs/2307.15818)
 
 ## 关联技能点
 

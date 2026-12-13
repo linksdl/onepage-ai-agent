@@ -108,7 +108,7 @@ def decode_action(uniform_action, target_spec):
 ## 推荐学习资源
 
 - [OpenVLA 论文 (arXiv:2406.09246)](https://arxiv.org/abs/2406.09246)
-- [RT-2 论文 (arXiv:2307.15809)](https://arxiv.org/abs/2307.15809)
+- [RT-2 论文 (arXiv:2307.15818)](https://arxiv.org/abs/2307.15818)
 - [LeRobot 项目](https://github.com/huggingface/lerobot)
 - [Modern Robotics: Manipulation 章节](http://modernrobotics.us/)
 
@@ -187,7 +187,7 @@ FAST 特别适合**自回归 VLA**（把机器人动作当"语言 token"生成�
 - [FAST 论文 (arXiv:2406.xxxxx 相关)](https://arxiv.org/search/?query=FAST+action+tokenization+DCT+robot&searchtype=all)
 - [DCT 教程](https://en.wikipedia.org/wiki/Discrete_cosine_transform)
 - [OpenVLA 论文 (arXiv:2406.09246)](https://arxiv.org/abs/2406.09246)
-- [RT-2 论文 (arXiv:2307.15809)](https://arxiv.org/abs/2307.15809)
+- [RT-2 论文 (arXiv:2307.15818)](https://arxiv.org/abs/2307.15818)
 
 ### 关联技能点
 

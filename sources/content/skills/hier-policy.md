@@ -102,7 +102,7 @@ flowchart TD
 
 - [Option-Critic Architecture (arXiv:1611.08307)](https://arxiv.org/abs/1611.08307)
 - [FeUdal Networks (arXiv:1703.01161)](https://arxiv.org/abs/1703.01161)
-- [RT-2: Vision-Language-Action Models (arXiv:2307.15809)](https://arxiv.org/abs/2307.15809)
+- [RT-2: Vision-Language-Action Models (arXiv:2307.15818)](https://arxiv.org/abs/2307.15818)
 - [OpenVLA (arXiv:2406.09246)](https://arxiv.org/abs/2406.09246)
 
 ## 关联技能点

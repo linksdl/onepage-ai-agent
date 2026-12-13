@@ -6,7 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 22:32"
+updated_at = "2026-12-13 23:40"
 version = 2
 description = "通用机器人策略基座：多任务多本体预训练、视觉-语言-动作统一建模、动作 token 与连续动作头、数据混合与部署後适配。"
 math = false
@@ -105,7 +105,7 @@ flowchart TD
 
 ## 推荐学习资源
 
-- [RT-2: Vision-Language-Action Models (arXiv:2307.15809)](https://arxiv.org/abs/2307.15809)
+- [RT-2: Vision-Language-Action Models (arXiv:2307.15818)](https://arxiv.org/abs/2307.15818)
 - [OpenVLA (arXiv:2406.09246)](https://arxiv.org/abs/2406.09246)
 - [Octo: An Open-Source Generalist Robot Policy (arXiv:2405.12107)](https://arxiv.org/abs/2405.12107)
 - [π0: A Vision-Language-Action Flow Model (arXiv:2412.02637)](https://arxiv.org/abs/2412.02637)

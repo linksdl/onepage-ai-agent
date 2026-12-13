@@ -96,7 +96,7 @@ def wam_forward(obs, instruction, noisy_video, noisy_action, t):
 
 ## 推荐学习资源
 
-- [RT-2: Vision-Language-Action Models (arXiv:2307.15809)](https://arxiv.org/abs/2307.15809)
+- [RT-2: Vision-Language-Action Models (arXiv:2307.15818)](https://arxiv.org/abs/2307.15818)
 - [OpenVLA 论文 (arXiv:2406.09246)](https://arxiv.org/abs/2406.09246)
 - [Physical Intelligence / π0](https://www.physicalintelligence.company/)
 - [World Models (arXiv:1803.10122)](https://arxiv.org/abs/1803.10122)

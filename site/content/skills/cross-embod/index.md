@@ -6,7 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 22:32"
+updated_at = "2026-12-13 23:40"
 version = 2
 description = "跨本体数据混训：多机器人本体数据配比与统一训练、开放视频→人类行为→机器人交互渐进课程，含对比表与面试追问链。"
 math = false
@@ -83,7 +83,7 @@ VLA 模型（如 RT-2、OpenVLA）把视觉-语言预训练知识迁移到机器
 
 - [Open X-Embodiment (arXiv:2310.08864)](https://arxiv.org/abs/2310.08864)
 - [OpenVLA 论文 (arXiv:2406.09246)](https://arxiv.org/abs/2406.09246)
-- [RT-2 论文 (arXiv:2307.15809)](https://arxiv.org/abs/2307.15809)
+- [RT-2 论文 (arXiv:2307.15818)](https://arxiv.org/abs/2307.15818)
 - [LeRobot (Hugging Face)](https://github.com/huggingface/lerobot)
 
 ## 关联技能点

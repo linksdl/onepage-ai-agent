@@ -6,7 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 23:40"
 version = 2
 description = "人类视频预训练：从第一/第三人称视频学习动作先验、手物交互与意图信号，跨本体重定向到机器人策略。"
 math = false
@@ -101,7 +101,7 @@ flowchart TD
 ## 推荐学习资源
 
 - [Ego4D 数据集 (arXiv:2110.07058)](https://arxiv.org/abs/2110.07058)
-- [RT-2: Vision-Language-Action Models (arXiv:2307.15809)](https://arxiv.org/abs/2307.15809)
+- [RT-2: Vision-Language-Action Models (arXiv:2307.15818)](https://arxiv.org/abs/2307.15818)
 - [OpenVLA (arXiv:2406.09246)](https://arxiv.org/abs/2406.09246)
 - [LeRobot 官方仓库](https://github.com/huggingface/lerobot)
 - [Data-Centric AI](https://www.datacentricai.org/)

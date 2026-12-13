@@ -98,7 +98,7 @@ flowchart TD
 
 ## 推荐学习资源
 
-- [RT-2: Vision-Language-Action Models (arXiv:2307.15809)](https://arxiv.org/abs/2307.15809)
+- [RT-2: Vision-Language-Action Models (arXiv:2307.15818)](https://arxiv.org/abs/2307.15818)
 - [OpenVLA (arXiv:2406.09246)](https://arxiv.org/abs/2406.09246)
 - [Octo: An Open-Source Generalist Robot Policy (arXiv:2405.12107)](https://arxiv.org/abs/2405.12107)
 - [π0: A Vision-Language-Action Flow Model (arXiv:2412.02637)](https://arxiv.org/abs/2412.02637)

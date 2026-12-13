@@ -150,3 +150,37 @@
 | ostep | Operating Systems: Three Easy Pieces | 文档 | https://pages.cs.wisc.edu/~remzi/OSTEP/ | 免费的操作系统教材，覆盖虚拟化、并发、持久化 | os |
 | py-multiprocessing | Python multiprocessing 文档 | 文档 | https://docs.python.org/3/library/multiprocessing.html | 官方文档：基于进程的并行 | os |
 | py-socket | Python socket 文档 | 文档 | https://docs.python.org/3/library/socket.html | 官方文档：底层网络套接字接口 | network |
+
+| dwa-paper | 动态窗口法 | 学术 | https://ieeexplore.ieee.org/document/609927 | Fox、Burgard、Thrun 的动态窗口法原始论文（IROS 1997） | mobile-robots |
+| orb-slam-paper | ORB-SLAM：通用精确的开源 SLAM 系统 | 学术 | https://doi.org/10.1109/TRO.2015.2463671 | ORB-SLAM 原始论文（IEEE T-RO 2015）：特征点法视觉 SLAM 的三线程结构 | slam;feature-detect |
+| kubernetes-docs | Kubernetes 官方文档 | 文档 | https://kubernetes.io/zh-cn/docs/home/ | 容器编排官方文档：Pod、调度、扩缩容与故障恢复 | k8s |
+| affective-computing | Affective Computing（MIT Press） | 文档 | https://mitpress.mit.edu/9780262661157/affective-computing/ | Picard《情感计算》专著，情感识别与情感交互的基础 | sentiment |
+| iso-ts-15066 | ISO/TS 15066 协作机器人安全规范 | 文档 | https://www.iso.org/standard/62996.html | 协作机器人安全准则：功率与力限制、速度与间距监测等 | hri-safety |
+| maxq-paper | MAXQ：分层强化学习的值函数分解 | 学术 | https://doi.org/10.1613/jair.639 | Dietterich 提出的 MAXQ 分解原始论文（JAIR 2000） | hier-policy |
+| ros2-concepts | ROS 2 概念文档 | 文档 | https://docs.ros.org/en/humble/Concepts.html | ROS 2 官方概念说明：节点、话题、服务、DDS 通信与执行器 | ros2 |
+| cbf-paper | 基于控制屏障函数二次规划的安全关键系统控制 | 学术 | https://doi.org/10.1109/TAC.2016.2638961 | Ames 等的控制屏障函数安全滤波器论文（IEEE TAC 2016） | safety-layer |
+| trolley-science | 自动驾驶汽车的社会困境 | 学术 | https://doi.org/10.1126/science.aaf2654 | Bonnefon 等关于自动驾驶电车难题的 Science 论文（2016） | responsible-ai |
+| tensorrt-docs | NVIDIA TensorRT 文档 | 文档 | https://docs.nvidia.com/tensorrt/ | TensorRT 推理引擎官方文档：量化、算子融合与内核自动调优 | onnx-trt |
+| apf-paper | 实时避障的操作臂实时控制 | 学术 | https://doi.org/10.1177/027836498600500106 | Khatib 的人工势场法原始论文（IJRR 1986） | path-planning |
+| astar-paper | 启发式搜索的 A* 算法 | 学术 | https://doi.org/10.1109/TSSC.1968.300136 | Hart、Nilsson、Raphael 的 A* 原始论文（1968） | algo-graph |
+| iec-61882 | IEC 61882:2016 危险与可操作性研究（HAZOP）应用指南 | 文档 | https://webstore.iec.ch/en/publication/24321 | HAZOP 分析的国际标准：引导词、偏差分析与风险识别流程 | hri-safety |
+| pcl-docs | Point Cloud Library 文档 | 文档 | https://pointclouds.org/documentation/ | 点云库 PCL 官方文档：滤波、配准、分割与关键点提取 | pointcloud |
+| feedback-systems | Feedback Systems（第二版） | 文档 | https://fbswiki.org/wiki/index.php/Feedback_Systems:_An_Introduction_for_Scientists_and_Engineers | Åström 与 Murray 反馈控制系统教材，官方免费全文，PID 与稳定性分析 | ro-control |
+| modern-robotics-book | Modern Robotics（教材官网） | 文档 | https://modernrobotics.northwestern.edu/nu-gm-book-resource/ | Lynch 与 Park《Modern Robotics》教材与公开课，覆盖运动学、动力学、控制与规划 | kinematics;ro-dyn;ro-control |
+| zhang-calibration | 一种灵活的相机标定新技术 | 学术 | https://doi.org/10.1109/34.888718 | 张正友标定法原始论文（TPAMI 2000） | camera-calib |
+| genai-measures | 《生成式人工智能服务管理暂行办法》 | 文档 | https://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm | 国家网信办等七部门 2023 年发布的生成式人工智能服务管理办法 | responsible-ai |
+| cuda-docs | NVIDIA CUDA 工具包文档 | 文档 | https://docs.nvidia.com/cuda/ | CUDA 编程模型与 GPU 加速的官方文档 | cuda |
+| gazebo-docs | Gazebo 官方文档 | 文档 | https://gazebosim.org/docs | Gazebo 仿真器文档：物理引擎、传感器插件与 ROS 集成 | gazebo |
+| planning-algorithms | Planning Algorithms | 文档 | http://planning.cs.uiuc.edu/ | LaValle 运动规划教材，官方免费全文，覆盖图搜索、采样规划与动力学约束规划 | path-planning |
+| sutton-barto | Reinforcement Learning: An Introduction（第二版） | 文档 | http://incompleteideas.net/book/the-book-2nd.html | Sutton 与 Barto 强化学习教材，官方免费全文 | rl-mdp;mc-td;dp-rl |
+| mujoco-docs | MuJoCo 官方文档 | 文档 | https://mujoco.readthedocs.io/ | MuJoCo 物理引擎文档：接触与摩擦模型、传感器、并行仿真 | mujoco |
+| isolation-forest-paper | Isolation Forest | 学术 | https://doi.org/10.1109/ICDM.2008.17 | Liu 等的孤立森林原始论文（ICDM 2008） | anomaly-det |
+| isaac-sim-docs | NVIDIA Isaac Sim 文档 | 文档 | https://docs.isaacsim.omniverse.nvidia.com/ | Isaac Sim 仿真平台文档：物理、渲染、多机器人与大规模仿真 | isaac |
+| hand-eye-paper | 机器人手眼标定 | 学术 | https://doi.org/10.1109/70.326576 | Park 与 Martin 的手眼标定论文（IEEE T-RA 1994） | hand-eye-calib |
+| options-paper | 在时间扩展动作间进行规划的 MDP 与半 MDP | 学术 | https://doi.org/10.1016/S0004-3702(99)00052-1 | Sutton 等提出 Options 框架的原始论文（Artificial Intelligence 1999） | hier-policy |
+| rrt-paper | RRT：快速探索随机树 | 学术 | https://doi.org/10.1177/02783640122067453 | LaValle 与 Kuffner 的 RRT 原始论文（IJRR 2001） | path-planning |
+| sift-paper | SIFT：独特的图像尺度不变特征 | 学术 | https://doi.org/10.1023/B:VISI.0000029664.99615.94 | Lowe 的 SIFT 原始论文（IJCV 2004） | feature-detect |
+| ukf-paper | 无迹卡尔曼滤波 | 学术 | https://doi.org/10.1109/JPROC.2003.823141 | Julier 与 Uhlmann 关于无迹卡尔曼滤波的综述性论文（Proceedings of the IEEE 2004） | ad-filter |
+| iso-13482 | ISO 13482 个人护理机器人安全要求 | 文档 | https://www.iso.org/standard/53820.html | 个人护理机器人的安全标准：物理安全、风险评估与用户保护 | hri-safety |
+| probabilistic-robotics | Probabilistic Robotics（MIT Press） | 文档 | https://mitpress.mit.edu/9780262201629/probabilistic-robotics/ | Thrun 等《概率机器人》，覆盖递归状态估计（KF/EKF/PF）、定位与建图 | ad-filter;slam |
+| iso-10218 | ISO 10218-1:2025 工业机器人安全要求 | 文档 | https://www.iso.org/standard/73933.html | 工业机器人安全标准：设计、集成、保护距离与验证 | hri-safety |

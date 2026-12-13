@@ -6,7 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 22:32"
+updated_at = "2026-12-13 23:40"
 version = 2
 description = "世界动作模型：联合建模环境动态与动作生成，级联式与 Video DiT + Action DiT 多流耦合。"
 math = false
@@ -103,7 +103,7 @@ def wam_forward(obs, instruction, noisy_video, noisy_action, t):
 
 ## 推荐学习资源
 
-- [RT-2: Vision-Language-Action Models (arXiv:2307.15809)](https://arxiv.org/abs/2307.15809)
+- [RT-2: Vision-Language-Action Models (arXiv:2307.15818)](https://arxiv.org/abs/2307.15818)
 - [OpenVLA 论文 (arXiv:2406.09246)](https://arxiv.org/abs/2406.09246)
 - [Physical Intelligence / π0](https://www.physicalintelligence.company/)
 - [World Models (arXiv:1803.10122)](https://arxiv.org/abs/1803.10122)

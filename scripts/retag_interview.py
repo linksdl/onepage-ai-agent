@@ -299,7 +299,12 @@ def main():
         title = (g("title") or "").strip('"')
         desc = (g("description") or "").strip('"')
         if series in ("具身智能算法工程师面试题库", "VLA算法工程师面试题库"):
-            continue  # 具身题库无源专题标签，本轮不动
+            # 两套具身题库已人工逐题挂标签（apply_embodied_answers.py / retag_vla.py），这里只统计进报告
+            tags = [x.strip().strip('"') for x in (g("tags") or "").strip("[]").split(",") if x.strip()]
+            stats[(series, "人工逐题")] += 1
+            for tg in tags:
+                per_series[series][tg] += 1
+            continue
         note = re.search(r"（([^）]*)）\s*\"?$", desc)
         section = note.group(1) if note else ""
         tags, how = decide(series, title.split("·", 1)[-1], body, section)
@@ -327,9 +332,9 @@ def main():
         print(f"\n{s} 未归类样例: " + " | ".join(v[:12]))
     if not dry:
         lines = ["# 面试题 → 技能点 映射报告", "", "> 由 `scripts/retag_interview.py` 生成。按题目内容逐题判定，首个命中的规则即落点。", "",
-                 "## 统计", "", "| 题库 | 规则命中 | 分节默认 | 未归类 |", "|---|---|---|---|"]
+                 "## 统计", "", "| 题库 | 规则命中 | 分节默认 | 未归类 | 人工逐题 |", "|---|---|---|---|---|"]
         for s in sorted({k[0] for k in stats}):
-            lines.append(f"| {s} | {stats[(s, 'rule')]} | {stats[(s, 'default')]} | {stats[(s, 'none')]} |")
+            lines.append(f"| {s} | {stats[(s, 'rule')]} | {stats[(s, 'default')]} | {stats[(s, 'none')]} | {stats[(s, '人工逐题')]} |")
         for s, c in per_series.items():
             lines += ["", f"## {s}", "", "| 技能点 | 题数 |", "|---|---|"] + [f"| `{k}` | {v} |" for k, v in c.most_common()]
         for s, v in examples.items():
