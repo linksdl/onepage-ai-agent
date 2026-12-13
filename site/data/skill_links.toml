@@ -507,7 +507,7 @@ questions = [
 
 [[link]]
 id = "cv-seg"
-neighbors = ["cv-det", "cv-track", "cv-feature", "vit", "nerf", "gs", "pointcloud", "pose-6d"]
+neighbors = ["cv-det", "cv-track", "cv-feature", "vit", "image-filter", "template-matching", "edge-detection", "corner-detection"]
 positions = [
   { name = "计算机视觉算法工程师", domain = "人工智能", salary = "28-56", note = "图像增强/分类/检测/OCR · 训练调优与压缩量化（猎聘 JD 20-40K·14薪）" },
   { name = "感知算法工程师", domain = "自动驾驶", salary = "70-126", note = "多传感器融合感知 · 2D/3D检测+分割+跟踪 · Occupancy 占用网络 · BEV 真值生成与长尾障碍检出（" },
@@ -524,7 +524,7 @@ questions = [
 
 [[link]]
 id = "cv-track"
-neighbors = ["cv-det", "cv-seg", "cv-feature", "vit", "nerf", "gs", "pointcloud", "pose-6d"]
+neighbors = ["cv-det", "cv-seg", "cv-feature", "vit", "image-filter", "template-matching", "edge-detection", "corner-detection"]
 positions = [
   { name = "感知算法工程师", domain = "自动驾驶", salary = "70-126", note = "多传感器融合感知 · 2D/3D检测+分割+跟踪 · Occupancy 占用网络 · BEV 真值生成与长尾障碍检出（" },
 ]
@@ -533,7 +533,7 @@ questions = [
 
 [[link]]
 id = "cv-feature"
-neighbors = ["cv-det", "cv-seg", "cv-track", "vit", "nerf", "gs", "pointcloud", "pose-6d"]
+neighbors = ["cv-det", "cv-seg", "cv-track", "vit", "image-filter", "template-matching", "edge-detection", "corner-detection"]
 positions = [
   { name = "计算机视觉算法工程师", domain = "人工智能", salary = "28-56", note = "图像增强/分类/检测/OCR · 训练调优与压缩量化（猎聘 JD 20-40K·14薪）" },
   { name = "具身智能算法工程师", domain = "具身智能", salary = "80-128", note = "Embodied VLM/VLA/VLN/世界模型 · 训练微调部署" },
@@ -857,7 +857,7 @@ questions = [
 
 [[link]]
 id = "vit"
-neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "nerf", "gs", "pointcloud", "pose-6d"]
+neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "image-filter", "template-matching", "edge-detection", "corner-detection"]
 positions = [
   { name = "感知算法工程师", domain = "自动驾驶", salary = "70-126", note = "多传感器融合感知 · 2D/3D检测+分割+跟踪 · Occupancy 占用网络 · BEV 真值生成与长尾障碍检出（" },
 ]
@@ -1001,6 +1001,46 @@ questions = [
 [[link]]
 id = "distribution-shift"
 neighbors = ["ml-linear", "metrics", "ml-tree", "ml-svm", "pgm-em", "ml-cluster", "knn", "naive-bayes"]
+positions = [
+]
+questions = [
+]
+
+[[link]]
+id = "image-filter"
+neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "template-matching", "edge-detection", "corner-detection"]
+positions = [
+]
+questions = [
+]
+
+[[link]]
+id = "template-matching"
+neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "image-filter", "edge-detection", "corner-detection"]
+positions = [
+]
+questions = [
+]
+
+[[link]]
+id = "edge-detection"
+neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "image-filter", "template-matching", "corner-detection"]
+positions = [
+]
+questions = [
+]
+
+[[link]]
+id = "corner-detection"
+neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "image-filter", "template-matching", "edge-detection"]
+positions = [
+]
+questions = [
+]
+
+[[link]]
+id = "feature-detect"
+neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "image-filter", "template-matching", "edge-detection"]
 positions = [
 ]
 questions = [
@@ -1655,7 +1695,7 @@ questions = [
 
 [[link]]
 id = "nerf"
-neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "gs", "pointcloud", "pose-6d"]
+neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "image-filter", "template-matching", "edge-detection"]
 positions = [
   { name = "机器人感知算法工程师", domain = "具身智能", salary = "50-85", note = "6D 位姿估计与场景理解 · 点云处理 · 本体感知融合 · 深度估计与视觉伺服（具身感知 JD）" },
 ]
@@ -1664,7 +1704,7 @@ questions = [
 
 [[link]]
 id = "gs"
-neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "nerf", "pointcloud", "pose-6d"]
+neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "image-filter", "template-matching", "edge-detection"]
 positions = [
   { name = "机器人感知算法工程师", domain = "具身智能", salary = "50-85", note = "6D 位姿估计与场景理解 · 点云处理 · 本体感知融合 · 深度估计与视觉伺服（具身感知 JD）" },
 ]
@@ -1673,7 +1713,7 @@ questions = [
 
 [[link]]
 id = "pointcloud"
-neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "nerf", "gs", "pose-6d"]
+neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "image-filter", "template-matching", "edge-detection"]
 positions = [
   { name = "感知算法工程师", domain = "自动驾驶", salary = "70-126", note = "多传感器融合感知 · 2D/3D检测+分割+跟踪 · Occupancy 占用网络 · BEV 真值生成与长尾障碍检出（" },
   { name = "具身智能算法工程师", domain = "具身智能", salary = "80-128", note = "Embodied VLM/VLA/VLN/世界模型 · 训练微调部署" },
@@ -2410,7 +2450,7 @@ questions = [
 
 [[link]]
 id = "ocr"
-neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "nerf", "gs", "pointcloud"]
+neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "image-filter", "template-matching", "edge-detection"]
 positions = [
 ]
 questions = [
@@ -2423,7 +2463,7 @@ questions = [
 
 [[link]]
 id = "img-edit"
-neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "nerf", "gs", "pointcloud"]
+neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "image-filter", "template-matching", "edge-detection"]
 positions = [
 ]
 questions = [
@@ -2432,7 +2472,7 @@ questions = [
 
 [[link]]
 id = "bovw"
-neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "nerf", "gs", "pointcloud"]
+neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "image-filter", "template-matching", "edge-detection"]
 positions = [
 ]
 questions = [
@@ -2911,7 +2951,7 @@ questions = [
 
 [[link]]
 id = "image-stitch"
-neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "nerf", "gs", "pointcloud"]
+neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "image-filter", "template-matching", "edge-detection"]
 positions = [
 ]
 questions = [
@@ -2919,7 +2959,7 @@ questions = [
 
 [[link]]
 id = "human-pose"
-neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "nerf", "gs", "pointcloud"]
+neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "image-filter", "template-matching", "edge-detection"]
 positions = [
 ]
 questions = [
@@ -2927,7 +2967,7 @@ questions = [
 
 [[link]]
 id = "camera-calib"
-neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "nerf", "gs", "pointcloud"]
+neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "image-filter", "template-matching", "edge-detection"]
 positions = [
 ]
 questions = [
@@ -2935,7 +2975,7 @@ questions = [
 
 [[link]]
 id = "optical-flow"
-neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "nerf", "gs", "pointcloud"]
+neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "image-filter", "template-matching", "edge-detection"]
 positions = [
 ]
 questions = [
@@ -2943,7 +2983,7 @@ questions = [
 
 [[link]]
 id = "sfm-recon"
-neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "nerf", "gs", "pointcloud"]
+neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "image-filter", "template-matching", "edge-detection"]
 positions = [
 ]
 questions = [
@@ -4185,7 +4225,7 @@ questions = [
 
 [[link]]
 id = "open-vocab"
-neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "nerf", "gs", "pointcloud"]
+neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "image-filter", "template-matching", "edge-detection"]
 positions = [
   { name = "感知算法工程师", domain = "自动驾驶", salary = "70-126", note = "多传感器融合感知 · 2D/3D检测+分割+跟踪 · Occupancy 占用网络 · BEV 真值生成与长尾障碍检出（" },
 ]

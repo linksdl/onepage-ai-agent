@@ -46,11 +46,11 @@
 | 动手学自然语言处理 | 12 | 语义分析 | `coref` |
 | 动手学自然语言处理 | 13 | 篇章分析 | `coref` |
 | 动手学计算机视觉 | 2 | 卷积 | `dl-cnn` |
-| 动手学计算机视觉 | 3 | 滤波 | `cv-feature` |
-| 动手学计算机视觉 | 4 | 模版匹配 | `cv-feature` |
-| 动手学计算机视觉 | 5 | 边缘检测 | `cv-feature` |
-| 动手学计算机视觉 | 6 | 角点检测 | `cv-feature` |
-| 动手学计算机视觉 | 7 | 特征检测 | `cv-feature` |
+| 动手学计算机视觉 | 3 | 滤波 | `image-filter` |
+| 动手学计算机视觉 | 4 | 模板匹配 | `template-matching` |
+| 动手学计算机视觉 | 5 | 边缘检测 | `edge-detection` |
+| 动手学计算机视觉 | 6 | 角点检测 | `corner-detection` |
+| 动手学计算机视觉 | 7 | 特征检测 | `feature-detect` |
 | 动手学计算机视觉 | 8 | 图像拼接 | `image-stitch`; `cv-feature` |
 | 动手学计算机视觉 | 9 | 图像分割 | `cv-seg` |
 | 动手学计算机视觉 | 10 | 图像分类 | `bovw`; `vit` |

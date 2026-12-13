@@ -53,7 +53,7 @@
 | dl-survey | 深度学习综述 | 专栏 | https://tingdeliu.github.io/Deep-Learning-Survey/ | 研究系列 · 人工智能：深度学习体系综述 | activation;loss-func;dl-opt |
 | rl-survey | 强化学习综述 | 专栏 | https://tingdeliu.github.io/Reinforcement-Learning-Survey/ | 研究系列 · 人工智能：强化学习综述 | sparse-reward;diffusion-rl;vla-rl |
 | hrl | 动手学强化学习 | 课程 | https://github.com/boyu-ai/Hands-on-RL | 伯禹《动手学强化学习》官方教程：从多臂老虎机到多智能体的完整中文强化学习教材 | rl-mdp;mc-td;dqn;rl-pg;a2c;rl-ppo;sac;il;mpc;model-rl;offline-rl;sparse-reward;marl;gail |
-| hcv | 动手学计算机视觉 | 课程 | https://github.com/boyu-ai/Hands-on-CV | 伯禹《动手学计算机视觉》官方教程：卷积与经典特征到拼接/分割/检测/标定/光流/双目/三维重建的完整中文教材 | dl-cnn;cv-feature;image-stitch;cv-seg;bovw;cv-det;human-pose;video-underst;camera-calib;optical-flow;depth-est;sfm-recon |
+| hcv | 动手学计算机视觉 | 课程 | https://github.com/boyu-ai/Hands-on-CV | 伯禹《动手学计算机视觉》官方教程：卷积与经典特征到拼接/分割/检测/标定/光流/双目/三维重建的完整中文教材 | dl-cnn;cv-feature;image-stitch;cv-seg;bovw;cv-det;human-pose;video-underst;camera-calib;optical-flow;depth-est;sfm-recon |;image-filter;template-matching;edge-detection;corner-detection;feature-detect |
 | hnlp | 动手学自然语言处理 | 课程 | https://github.com/boyu-ai/Hands-on-NLP | 伯禹《动手学自然语言处理》官方教程：文本规范化/表示/分类/聚类/语言模型/序列到序列/预训练语言模型/序列标注/句法与语义篇章分析的完整中文教材 | tokenization;embedding;nlp-cls;ml-cluster;lm-objective;dl-rnn;mt;transformer;hf-stack;ner;syn-parse;coref |
 | llm-survey | LLM综述 | 专栏 | https://tingdeliu.github.io/LLM-Training-Survey/ | 研究系列 · 大小模型：LLM 训练综述 | llm |
 | vlm-survey | VLM综述 | 专栏 | https://tingdeliu.github.io/VLM-Survey/ | 研究系列 · 大小模型：VLM 综述 | vlm |

@@ -710,6 +710,46 @@ status = "planned"
 subdomains = ["机器学习"]
 
 [[skill]]
+id = "image-filter"
+name = "图像滤波"
+note = "均值/高斯/中值/双边滤波、噪声模型、卷积核、频域视角"
+level = "基础"
+status = "planned"
+subdomains = ["计算机视觉"]
+
+[[skill]]
+id = "template-matching"
+name = "模板匹配"
+note = "归一化互相关、平方差匹配、滑动窗口定位、多尺度与旋转模板"
+level = "基础"
+status = "planned"
+subdomains = ["计算机视觉"]
+
+[[skill]]
+id = "edge-detection"
+name = "边缘检测"
+note = "梯度算子、Sobel/Prewitt/Laplacian、Canny 非极大值抑制与双阈值、LoG"
+level = "基础"
+status = "planned"
+subdomains = ["计算机视觉"]
+
+[[skill]]
+id = "corner-detection"
+name = "角点检测"
+note = "Harris 角点响应、Shi-Tomasi、FAST、结构张量、角点在各方向灰度变化大"
+level = "基础"
+status = "planned"
+subdomains = ["计算机视觉"]
+
+[[skill]]
+id = "feature-detect"
+name = "局部特征检测"
+note = "SIFT 尺度空间与 DoG、SURF、ORB、HOG 描述子、关键点定位与匹配"
+level = "基础"
+status = "planned"
+subdomains = ["计算机视觉"]
+
+[[skill]]
 id = "cpp-perf"
 name = "C++ 性能调优"
 note = "profiling、缓存友好代码、零成本抽象、内联与编译优化"
@@ -3540,7 +3580,7 @@ name = "人工智能"
 prefix = "算法"
 note = "算法工程师的地基：经典机器学习方法与深度学习训练工程。"
 color = "#38bdf8"
-skills = ["ml-linear", "metrics", "norm", "activation", "pt-autograd", "pt-data", "ml-tree", "ml-svm", "pgm-em", "ml-cluster", "knn", "naive-bayes", "hmm", "dl-cnn", "dl-rnn", "transformer", "dl-train", "cv-det", "cv-seg", "cv-track", "cv-feature", "tf-attention", "tf-pos", "tokenization", "vit", "nlp-cls", "sentiment", "loss-func", "residual", "init", "data-aug", "distribution-shift", "rl-mdp", "rl-pg", "rl-ppo", "embedding", "vlm", "nerf", "gs", "pointcloud", "video-underst", "dqn", "sac", "a2c", "dialog-mgmt", "pose-6d", "depth-est", "mm-fusion", "feat-eng", "imbalanced", "gan-vae", "diffusion", "gnn", "t2i", "asr", "tts", "ocr", "img-edit", "bovw", "ner", "mt", "summ", "ie", "syn-parse", "coref", "eval-ml", "hf-stack", "rl-lib", "semi-sup", "sparse-reward", "3d-gen", "3d-llm", "rec-system", "quadruped-rl", "causal-infer", "feature-store", "time-series", "mc-td", "image-stitch", "human-pose", "camera-calib", "optical-flow", "sfm-recon", "contrastive", "mask-recon", "moe", "rl-robot", "model-rl", "offline-rl", "marl", "flow-match", "kg", "safety-align", "automl", "meta-learn", "fed-learn", "t2v", "audio-lm", "omni", "open-vocab", "mlops", "model-monitor", "mamba", "ff-3d", "data-system", "data-loop"]
+skills = ["ml-linear", "metrics", "norm", "activation", "pt-autograd", "pt-data", "ml-tree", "ml-svm", "pgm-em", "ml-cluster", "knn", "naive-bayes", "hmm", "dl-cnn", "dl-rnn", "transformer", "dl-train", "cv-det", "cv-seg", "cv-track", "cv-feature", "tf-attention", "tf-pos", "tokenization", "vit", "nlp-cls", "sentiment", "loss-func", "residual", "init", "data-aug", "distribution-shift", "image-filter", "template-matching", "edge-detection", "corner-detection", "feature-detect", "rl-mdp", "rl-pg", "rl-ppo", "embedding", "vlm", "nerf", "gs", "pointcloud", "video-underst", "dqn", "sac", "a2c", "dialog-mgmt", "pose-6d", "depth-est", "mm-fusion", "feat-eng", "imbalanced", "gan-vae", "diffusion", "gnn", "t2i", "asr", "tts", "ocr", "img-edit", "bovw", "ner", "mt", "summ", "ie", "syn-parse", "coref", "eval-ml", "hf-stack", "rl-lib", "semi-sup", "sparse-reward", "3d-gen", "3d-llm", "rec-system", "quadruped-rl", "causal-infer", "feature-store", "time-series", "mc-td", "image-stitch", "human-pose", "camera-calib", "optical-flow", "sfm-recon", "contrastive", "mask-recon", "moe", "rl-robot", "model-rl", "offline-rl", "marl", "flow-match", "kg", "safety-align", "automl", "meta-learn", "fed-learn", "t2v", "audio-lm", "omni", "open-vocab", "mlops", "model-monitor", "mamba", "ff-3d", "data-system", "data-loop"]
 
 [[domain]]
 name = "大小模型"

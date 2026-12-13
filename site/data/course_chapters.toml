@@ -157,27 +157,27 @@ skills = ["dl-cnn"]
 [[course.chapters]]
 no = 3
 title = "滤波"
-skills = ["cv-feature"]
+skills = ["image-filter"]
 
 [[course.chapters]]
 no = 4
-title = "模版匹配"
-skills = ["cv-feature"]
+title = "模板匹配"
+skills = ["template-matching"]
 
 [[course.chapters]]
 no = 5
 title = "边缘检测"
-skills = ["cv-feature"]
+skills = ["edge-detection"]
 
 [[course.chapters]]
 no = 6
 title = "角点检测"
-skills = ["cv-feature"]
+skills = ["corner-detection"]
 
 [[course.chapters]]
 no = 7
 title = "特征检测"
-skills = ["cv-feature"]
+skills = ["feature-detect"]
 
 [[course.chapters]]
 no = 8
