@@ -261,12 +261,14 @@ def migrate(key, rel):
     return f"{mark_of(key)}\n## {title}\n\n{t}\n", None
 
 
-def apply(sid, sec, key):
+def apply(sid, sec, key, course="d2l"):
+    """把一节正文插到技能文档「推荐学习资源」前（已有同键标记则整节替换）。其它课程复用时传 course。"""
+    mark = f"<!-- course-full-migration:{course}:{key} -->"
     p = os.path.join(SKILLS, sid + '.md')
     if not os.path.exists(p):
         return False, "技能文档不存在"
     t = open(p, encoding='utf-8').read()
-    start = t.find(mark_of(key))
+    start = t.find(mark)
     if start >= 0:                                       # 幂等：替换本章节已有的整节
         head_end = t.index('\n', start) + 1          # 跳过本节自己的节标题行
         nxt = re.compile(r'(?m)^<!-- course-full-migration:|^## ').search(t, t.index('\n', head_end) + 1)
@@ -284,7 +286,8 @@ def apply(sid, sec, key):
                  lambda mm: f"version = {int(mm.group().split('=')[1]) + 1}", new, count=1)
     today = datetime.date.today().isoformat()
     new = re.sub(r'(?m)^updated = "[^"]+"', f'updated = "{today}"', new, count=1)
-    open(p, 'w', encoding='utf-8').write(new)
+    with open(p, 'w', encoding='utf-8') as f:
+        f.write(new)
     return True, f"{len(sec)}字符"
 
 

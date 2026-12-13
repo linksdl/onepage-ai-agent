@@ -73,7 +73,7 @@ def main():
     cm = {"具身智能基础（Foundation of Embodied AI）": ["foundation-of-embodied-ai"], "动手学机器学习": ["hands-on-ml"],
           "机器学习（西瓜书）": ["ml-books"], "吴恩达机器学习": ["ml-books"], "吴恩达深度学习": ["wu-dl"],
           "动手学强化学习": ["hrl", "hrl-code"], "动手学计算机视觉": ["hcv"], "动手学自然语言处理": ["hnlp"],
-          "动手学深度学习": ["wu-dl"]}
+          "动手学深度学习": ["wu-dl"], "动手学数据结构与算法": ["hods-code"]}
     pending_courses = [
         ("《深度学习》花书 12 章 PDF", "AI Basics/DeepLearning-master", "已读，未 1:1 进技能正文"),
         ("《强化学习》RLbook2020", "RL Books/RLbook2020.pdf", "未处理"),
@@ -107,7 +107,8 @@ def main():
     for c, v in courses.items():
         keys = [k for k in cm.get(c, []) if k in mk]
         if keys:
-            L.append(f"| {c} | {len(v)} | 已完成 | 正文块 {sum(mk[k] for k in keys)} 个；重跑只校验落点 |")
+            extra = "；本地知识库只有随书代码仓库、无教材正文，故迁入的是各章代码清单" if c == "动手学数据结构与算法" else "；重跑只校验落点"
+            L.append(f"| {c} | {len(v)} | 已完成 | 正文块 {sum(mk[k] for k in keys)} 个{extra} |")
         else:
             L.append(f"| {c} | {len(v)} | 未完成 | 只有课程映射，正文未迁移 |")
     # 李沐《动手学深度学习》：按正文里的 d2l 小节标记计进度（分母 = 课程小节 md 数，不含 index/_origin）
