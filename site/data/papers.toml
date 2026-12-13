@@ -7,6 +7,69 @@
 
 
 [[paper]]
+abbr = "arxiv:2612.17132"
+title = "Real-Time VLAs with World Model Foresight"
+title_zh = "实时 VLA：以世界模型预判执行时刻观测"
+date = "2026-12-10"
+source = "arXiv"
+authors = "Ji, Kangye、Bai, Lei、Liu, Huanan 等"
+org = "—"
+link = "https://arxiv.org/abs/2612.17132"
+summary = "异步动作分块让 VLA 推理与机器人执行重叠，但每个新动作块仍是基于过期视觉观测规划的，造成观测与执行错位。WM4VLA 让世界模型先预测「执行时刻」的观测，VLA 再基于该预测规划下一块动作；用视界条件化的世界模型直接输出目标时刻观测（不生成中间帧），并把端到端时延从 4.18 s 压到 31.3 ms（单张 RTX 4090）。在 Kinetix、Meta-World 与真实传送带抓取任务上优于实时异步 VLA 基线。"
+tags = ["vla", "vla-efficient", "world-model", "rt-loop"]
+
+[[paper]]
+abbr = "arxiv:2612.16385"
+title = "DriveSurgeon: LLM Agents Repair Autonomous Driving Policies by Weight Space Editing"
+title_zh = "DriveSurgeon：LLM 智能体通过编辑权重修复驾驶策略"
+date = "2026-12-10"
+source = "arXiv"
+authors = "Li, Zirui、Mao, Zhiqi、Wu, Dongming 等"
+org = "南洋理工大学 · 香港中文大学（MMLab）"
+link = "https://arxiv.org/abs/2612.16385"
+summary = "驾驶策略在特定场景失败后，常规做法是用专家示教微调，既需要失败处的专家动作，又可能损伤原本正常的行为。DriveSurgeon 让 LLM 智能体读取冻结策略的权重与记录到的中间特征，以闭式解直接改写少量权重，在预算受限的闭环滚动中测试，只有通过常规驾驶保持性检查的候选才被采纳，全程不用反向传播也不用失败场景的专家动作。在 CARLA 中只改动 TransFuser v6 约 6900 万参数中的 265 个，把切车刹入场景的严格成功率从 25.0% 提到 83.3%，141 条常规路线完成率 93.6% 且无可复现回归。"
+tags = ["e2e-ad", "agent-framework", "model-merge", "closed-loop-eval"]
+
+[[paper]]
+abbr = "arxiv:2612.13510"
+title = "Contact-Informed Visuomotor Interface: Learning Force-Vision Fusion in Image Space for Contact-Rich Manipulation"
+title_zh = "接触感知视觉运动接口：在图像空间学习力–视觉融合"
+date = "2026-12-08"
+source = "arXiv"
+authors = "Liu, Chenxi、Jia, Haorun、Yang, Guoshai 等"
+org = "西北工业大学 · 中国地质大学（武汉）"
+link = "https://arxiv.org/abs/2612.13510"
+summary = "接触丰富的操作中，看起来一样的画面可能对应完全不同的接触状态与负载。CIVI 用动作监督的教师模型把六维力/力矩历史与视觉 token 融合，再让学生渲染器把这种表征蒸馏成加到 RGB 图像上的残差，并通过接触门控只在交互期间触发渲染；渲染器冻结后可被不同视觉运动策略原样复用。在 Weight Sort 任务上把 π0 的成功率从 44.5% 提升到 79.0%，真实任务上 π0 与 Diffusion Policy 的平均成功率分别提升 20.0 和 18.3 个百分点。"
+tags = ["manipulation", "mm-fusion", "tactile", "dp"]
+
+[[paper]]
+abbr = "arxiv:2612.13448"
+title = "OfficeRL: Training Office-Editing Agents via Verified Task Synthesis"
+title_zh = "OfficeRL：用可验证任务合成训练办公编辑智能体"
+date = "2026-12-08"
+source = "arXiv"
+authors = "Li, Mingxuan、Zhou, Jingbo、Zhang, Le 等"
+org = "复旦大学 · 百度"
+link = "https://arxiv.org/abs/2612.13448"
+github = "https://github.com/baidu-frontier-research/OfficeRL"
+summary = "用强化学习训练能在 Word、Excel、PowerPoint 中执行精确编辑的智能体，难点在于把各种操作「预期效果」转成可在保存文件上可靠校验的条件。OfficeRL 把三类应用的编辑效果统一编码为作用在 Office Open XML 文件上的 675 条可执行规则，用规则组合出多目标编辑任务，并由确定性打分器做规则匹配与整文件完整性检查；以组相对强化学习训练 Qwen3.5-9B 得到 OfficeRL-9B。OfficeRL-9B 在 SpreadsheetBench Verified、PPT-Eval、WordEval、OmegaUse-OfficeVal 四个外部基准上超过基座模型，PPT-Eval 成功率提升 20.0 个百分点、SpreadsheetBench Verified 通过率提升 18.8 个百分点。"
+tags = ["rl-agent", "rlvr", "sft-data", "agent-eval"]
+
+[[paper]]
+abbr = "arxiv:2612.06316"
+title = "LoopDrive: Compact End-to-End Autonomous Driving with Selectively Looped Transformers"
+title_zh = "LoopDrive：用选择性循环 Transformer 构建紧凑的端到端自动驾驶"
+date = "2026-12-03"
+source = "arXiv"
+authors = "Weng, Haodi、Li, Bohan、Zhao, Tong 等"
+org = "—"
+link = "https://arxiv.org/abs/2612.06316"
+github = "https://github.com/AFARI-Research/LoopDrive"
+project = "https://victorvv-1024.github.io/LoopDrive/"
+summary = "端到端自动驾驶越来越依赖 Transformer，但参数量与推理开销阻碍实时部署。本文在感知、轨迹生成、轨迹打分三个模块上分别引入「循环」Transformer（复用同一组块迭代计算）：循环对感知和轨迹生成有效，可在缩小模型的同时保持竞争力，对轨迹打分却无益甚至略降性能，作者认为后者包含多种不同判断、难以由单一共享块承担。直接把预训练视觉骨干改造成循环结构效果较差，因此采用两阶段训练：先把 DINOv2 特征蒸馏进循环编码器，再冻结骨干、仅用轻量 LoRA 参数适配驾驶任务。"
+tags = ["e2e-ad", "driving-fm", "latency-tuning", "distill"]
+
+[[paper]]
 abbr = "arxiv:2612.06021"
 title = "Fast-RUA: Post-Training a Real-Time Robot-Use Agent"
 title_zh = "—"
@@ -357,6 +420,18 @@ summary = "We present Segment Anything Model 2 (SAM 2), a foundation model towar
 tags = ["vla"]
 
 [[paper]]
+abbr = "arxiv:2407.07111"
+title = "Diffusion Model-Based Video Editing: A Survey"
+title_zh = "—"
+date = "2024-06-26"
+source = "技能正文引用"
+authors = "Wenhao Sun、Rong-Cheng Tu、Jingyi Liao 等"
+org = "—"
+link = "https://arxiv.org/abs/2407.07111"
+summary = "The rapid development of diffusion models (DMs) has significantly advanced image and video applications, making \"what you want is what you see\" a reality. Among"
+tags = ["video-edit"]
+
+[[paper]]
 abbr = "arxiv:2406.09246"
 title = "OpenVLA: An Open-Source Vision-Language-Action Model"
 title_zh = "—"
@@ -392,6 +467,42 @@ org = "—"
 link = "https://arxiv.org/abs/2312.08344"
 summary = "We present FoundationPose, a unified foundation model for 6D object pose estimation and tracking, supporting both model-based and model-free setups. Our approach can be instantly a"
 tags = ["vla"]
+
+[[paper]]
+abbr = "arxiv:2309.06180"
+title = "Efficient Memory Management for Large Language Model Serving with PagedAttention"
+title_zh = "—"
+date = "2023-09-12"
+source = "技能正文引用"
+authors = "Woosuk Kwon、Zhuohan Li、Siyuan Zhuang 等"
+org = "—"
+link = "https://arxiv.org/abs/2309.06180"
+summary = "High throughput serving of large language models (LLMs) requires batching sufficiently many requests at a time. However, existing systems struggle because the k"
+tags = ["llm-deploy"]
+
+[[paper]]
+abbr = "arxiv:2309.03897"
+title = "ProPainter: Improving Propagation and Transformer for Video Inpainting"
+title_zh = "—"
+date = "2023-09-07"
+source = "技能正文引用"
+authors = "Shangchen Zhou、Chongyi Li、Kelvin C. K. Chan 等"
+org = "—"
+link = "https://arxiv.org/abs/2309.03897"
+summary = "Flow-based propagation and spatiotemporal Transformer are two mainstream mechanisms in video inpainting (VI). Despite the effectiveness of these components, the"
+tags = ["video-edit"]
+
+[[paper]]
+abbr = "Imitation Survey"
+title = "A Survey of Imitation Learning: Algorithms, Recent Developments, and Challenges"
+title_zh = "模仿学习综述：算法、近期进展与挑战"
+date = "2023-09-05"
+source = "技能正文引用"
+authors = "Maryam Zare、Parham M. Kebria、Abbas Khosravi、Saeid Nahavandi"
+org = "—"
+link = "https://arxiv.org/abs/2309.02473"
+summary = "系统综述模仿学习算法、近期进展与挑战，覆盖行为克隆、逆强化学习与对抗式方法等主线，适合建立模仿学习全景认知"
+tags = ["gail", "il"]
 
 [[paper]]
 abbr = "3DGS"
@@ -458,6 +569,18 @@ summary = "把机器人 visuomotor policy 建模为动作序列扩散去噪，�
 tags = ["dp"]
 
 [[paper]]
+abbr = "arxiv:2302.05543"
+title = "Adding Conditional Control to Text-to-Image Diffusion Models"
+title_zh = "—"
+date = "2023-02-10"
+source = "技能正文引用"
+authors = "Lvmin Zhang、Anyi Rao、Maneesh Agrawala"
+org = "—"
+link = "https://arxiv.org/abs/2302.05543"
+summary = "We present ControlNet, a neural network architecture to add spatial conditioning controls to large, pretrained text-to-image diffusion models. ControlNet locks"
+tags = ["controlnet"]
+
+[[paper]]
 abbr = "arxiv:2302.02948"
 title = "Efficient Online Reinforcement Learning with Offline Data"
 title_zh = "—"
@@ -468,6 +591,18 @@ org = "—"
 link = "https://arxiv.org/abs/2302.02948"
 summary = "Sample efficiency and exploration remain major challenges in online reinforcement learning (RL). A powerful approach that can be applied to address these issues is the inclusion of"
 tags = ["sac", "dqn", "rl-ppo"]
+
+[[paper]]
+abbr = "arxiv:2211.12194"
+title = "SadTalker: Learning Realistic 3D Motion Coefficients for Stylized Audio-Driven Single Image Talking Face Animation"
+title_zh = "—"
+date = "2022-11-22"
+source = "技能正文引用"
+authors = "Wenxuan Zhang、Xiaodong Cun、Xuan Wang 等"
+org = "—"
+link = "https://arxiv.org/abs/2211.12194"
+summary = "Generating talking head videos through a face image and a piece of speech audio still contains many challenges. ie, unnatural head movement, distorted expressio"
+tags = ["avatar-gen"]
 
 [[paper]]
 abbr = "ReAct"
@@ -592,6 +727,18 @@ summary = "Learned world models summarize an agent's experience to facilitate le
 tags = ["vla"]
 
 [[paper]]
+abbr = "arxiv:1911.02685"
+title = "A Comprehensive Survey on Transfer Learning"
+title_zh = "—"
+date = "2019-11-07"
+source = "技能正文引用"
+authors = "Fuzhen Zhuang、Zhiyuan Qi、Keyu Duan 等"
+org = "—"
+link = "https://arxiv.org/abs/1911.02685"
+summary = "Transfer learning aims at improving the performance of target learners on target domains by transferring the knowledge contained in different but related source"
+tags = ["transfer-learning"]
+
+[[paper]]
 abbr = "arxiv:1906.08253"
 title = "When to Trust Your Model: Model-Based Policy Optimization"
 title_zh = "—"
@@ -664,6 +811,18 @@ summary = "In value-based reinforcement learning methods such as deep Q-learning
 tags = ["sac", "dqn", "rl-ppo"]
 
 [[paper]]
+abbr = "arxiv:1801.07698"
+title = "ArcFace: Additive Angular Margin Loss for Deep Face Recognition"
+title_zh = "—"
+date = "2018-01-23"
+source = "技能正文引用"
+authors = "Jiankang Deng、Jia Guo、Jing Yang 等"
+org = "—"
+link = "https://arxiv.org/abs/1801.07698"
+summary = "Recently, a popular line of research in face recognition is adopting margins in the well-established softmax loss function to maximize class separability. In th"
+tags = ["face-recog"]
+
+[[paper]]
 abbr = "arxiv:1801.01290"
 title = "Soft Actor-Critic: Off-Policy Maximum Entropy Deep Reinforcement Learning with a Stochastic Actor"
 title_zh = "—"
@@ -688,6 +847,18 @@ summary = "L$_2$ regularization and weight decay regularization are equivalent f
 tags = ["vla"]
 
 [[paper]]
+abbr = "AIRL"
+title = "Learning Robust Rewards with Adversarial Inverse Reinforcement Learning"
+title_zh = "用对抗逆强化学习学习鲁棒奖励"
+date = "2017-10-30"
+source = "技能正文引用"
+authors = "Justin Fu、Katie Luo、Sergey Levine"
+org = "—"
+link = "https://arxiv.org/abs/1710.11248"
+summary = "提出对抗逆强化学习，从专家示范中恢复可迁移的鲁棒奖励函数，解决奖励随环境动态变化而失效的问题；与 GAIL 同属对抗式模仿学习"
+tags = ["gail", "il"]
+
+[[paper]]
 abbr = "arxiv:1707.06347"
 title = "Proximal Policy Optimization Algorithms"
 title_zh = "—"
@@ -710,6 +881,18 @@ org = "—"
 link = "https://arxiv.org/abs/1706.03762"
 summary = "The dominant sequence transduction models are based on complex recurrent or convolutional neural networks in an encoder-decoder configuration. The best performing models also conne"
 tags = ["vla"]
+
+[[paper]]
+abbr = "GAIL"
+title = "Generative Adversarial Imitation Learning"
+title_zh = "生成对抗模仿学习"
+date = "2016-06-10"
+source = "技能正文引用"
+authors = "Jonathan Ho、Stefano Ermon"
+org = "—"
+link = "https://arxiv.org/abs/1606.03476"
+summary = "把模仿学习表述为占用度量匹配，用判别器区分专家与策略轨迹并对抗训练，直接从示范中学策略而无需手工奖励；GAIL 算法原始论文"
+tags = ["gail", "il"]
 
 [[paper]]
 abbr = "arxiv:1512.03385"
@@ -760,6 +943,18 @@ summary = "Policy gradient methods are an appealing approach in reinforcement le
 tags = ["rl-ppo", "a2c", "rl-pg"]
 
 [[paper]]
+abbr = "arxiv:1503.03832"
+title = "FaceNet: A Unified Embedding for Face Recognition and Clustering"
+title_zh = "—"
+date = "2015-03-12"
+source = "技能正文引用"
+authors = "Florian Schroff、Dmitry Kalenichenko、James Philbin"
+org = "—"
+link = "https://arxiv.org/abs/1503.03832"
+summary = "Despite significant recent advances in the field of face recognition, implementing face verification and recognition efficiently at scale presents serious chall"
+tags = ["face-recog"]
+
+[[paper]]
 abbr = "arxiv:1502.05477"
 title = "Trust Region Policy Optimization"
 title_zh = "—"
@@ -795,138 +990,6 @@ link = "https://arxiv.org/abs/1011.0686"
 summary = "Sequential prediction problems such as imitation learning, where future observations depend on previous predictions (actions), violate the common i.i.d. assumptions made in statist"
 tags = ["vla"]
 
-[[paper]]
-abbr = "arxiv:1503.03832"
-title = "FaceNet: A Unified Embedding for Face Recognition and Clustering"
-title_zh = "—"
-date = "2015-03-12"
-source = "技能正文引用"
-authors = "Florian Schroff、Dmitry Kalenichenko、James Philbin"
-org = "—"
-link = "https://arxiv.org/abs/1503.03832"
-summary = "Despite significant recent advances in the field of face recognition, implementing face verification and recognition efficiently at scale presents serious chall"
-tags = ["face-recog"]
-
-[[paper]]
-abbr = "arxiv:1801.07698"
-title = "ArcFace: Additive Angular Margin Loss for Deep Face Recognition"
-title_zh = "—"
-date = "2018-01-23"
-source = "技能正文引用"
-authors = "Jiankang Deng、Jia Guo、Jing Yang 等"
-org = "—"
-link = "https://arxiv.org/abs/1801.07698"
-summary = "Recently, a popular line of research in face recognition is adopting margins in the well-established softmax loss function to maximize class separability. In th"
-tags = ["face-recog"]
-
-[[paper]]
-abbr = "arxiv:2302.05543"
-title = "Adding Conditional Control to Text-to-Image Diffusion Models"
-title_zh = "—"
-date = "2023-02-10"
-source = "技能正文引用"
-authors = "Lvmin Zhang、Anyi Rao、Maneesh Agrawala"
-org = "—"
-link = "https://arxiv.org/abs/2302.05543"
-summary = "We present ControlNet, a neural network architecture to add spatial conditioning controls to large, pretrained text-to-image diffusion models. ControlNet locks"
-tags = ["controlnet"]
-
-[[paper]]
-abbr = "arxiv:2309.06180"
-title = "Efficient Memory Management for Large Language Model Serving with PagedAttention"
-title_zh = "—"
-date = "2023-09-12"
-source = "技能正文引用"
-authors = "Woosuk Kwon、Zhuohan Li、Siyuan Zhuang 等"
-org = "—"
-link = "https://arxiv.org/abs/2309.06180"
-summary = "High throughput serving of large language models (LLMs) requires batching sufficiently many requests at a time. However, existing systems struggle because the k"
-tags = ["llm-deploy"]
-
-[[paper]]
-abbr = "arxiv:2211.12194"
-title = "SadTalker: Learning Realistic 3D Motion Coefficients for Stylized Audio-Driven Single Image Talking Face Animation"
-title_zh = "—"
-date = "2022-11-22"
-source = "技能正文引用"
-authors = "Wenxuan Zhang、Xiaodong Cun、Xuan Wang 等"
-org = "—"
-link = "https://arxiv.org/abs/2211.12194"
-summary = "Generating talking head videos through a face image and a piece of speech audio still contains many challenges. ie, unnatural head movement, distorted expressio"
-tags = ["avatar-gen"]
-
-[[paper]]
-abbr = "arxiv:2309.03897"
-title = "ProPainter: Improving Propagation and Transformer for Video Inpainting"
-title_zh = "—"
-date = "2023-09-07"
-source = "技能正文引用"
-authors = "Shangchen Zhou、Chongyi Li、Kelvin C. K. Chan 等"
-org = "—"
-link = "https://arxiv.org/abs/2309.03897"
-summary = "Flow-based propagation and spatiotemporal Transformer are two mainstream mechanisms in video inpainting (VI). Despite the effectiveness of these components, the"
-tags = ["video-edit"]
-
-[[paper]]
-abbr = "arxiv:2407.07111"
-title = "Diffusion Model-Based Video Editing: A Survey"
-title_zh = "—"
-date = "2024-06-26"
-source = "技能正文引用"
-authors = "Wenhao Sun、Rong-Cheng Tu、Jingyi Liao 等"
-org = "—"
-link = "https://arxiv.org/abs/2407.07111"
-summary = "The rapid development of diffusion models (DMs) has significantly advanced image and video applications, making \"what you want is what you see\" a reality. Among"
-tags = ["video-edit"]
-
-[[paper]]
-abbr = "arxiv:1911.02685"
-title = "A Comprehensive Survey on Transfer Learning"
-title_zh = "—"
-date = "2019-11-07"
-source = "技能正文引用"
-authors = "Fuzhen Zhuang、Zhiyuan Qi、Keyu Duan 等"
-org = "—"
-link = "https://arxiv.org/abs/1911.02685"
-summary = "Transfer learning aims at improving the performance of target learners on target domains by transferring the knowledge contained in different but related source"
-tags = ["transfer-learning"]
-
-[[paper]]
-abbr = "GAIL"
-title = "Generative Adversarial Imitation Learning"
-title_zh = "生成对抗模仿学习"
-date = "2016-06-10"
-source = "技能正文引用"
-authors = "Jonathan Ho、Stefano Ermon"
-org = "—"
-link = "https://arxiv.org/abs/1606.03476"
-summary = "把模仿学习表述为占用度量匹配，用判别器区分专家与策略轨迹并对抗训练，直接从示范中学策略而无需手工奖励；GAIL 算法原始论文"
-tags = ["gail", "il"]
-
-[[paper]]
-abbr = "AIRL"
-title = "Learning Robust Rewards with Adversarial Inverse Reinforcement Learning"
-title_zh = "用对抗逆强化学习学习鲁棒奖励"
-date = "2017-10-30"
-source = "技能正文引用"
-authors = "Justin Fu、Katie Luo、Sergey Levine"
-org = "—"
-link = "https://arxiv.org/abs/1710.11248"
-summary = "提出对抗逆强化学习，从专家示范中恢复可迁移的鲁棒奖励函数，解决奖励随环境动态变化而失效的问题；与 GAIL 同属对抗式模仿学习"
-tags = ["gail", "il"]
-
-[[paper]]
-abbr = "Imitation Survey"
-title = "A Survey of Imitation Learning: Algorithms, Recent Developments, and Challenges"
-title_zh = "模仿学习综述：算法、近期进展与挑战"
-date = "2023-09-05"
-source = "技能正文引用"
-authors = "Maryam Zare、Parham M. Kebria、Abbas Khosravi、Saeid Nahavandi"
-org = "—"
-link = "https://arxiv.org/abs/2309.02473"
-summary = "系统综述模仿学习算法、近期进展与挑战，覆盖行为克隆、逆强化学习与对抗式方法等主线，适合建立模仿学习全景认知"
-tags = ["gail", "il"]
-
 # ---- 标签分组（预计算）：id = 技能点 id 或自由标签；命中技能点时带
 #      skill=技能名/level=等级/domain=首领域/color=领域主题色（可省）；
 #      papers = 组内论文简写（=上方 [[paper]].abbr）；组序 = 篇数降序→id 字典序
@@ -936,8 +999,8 @@ skill = "VLA"
 level = "进阶"
 domain = "具身智能"
 color = "#00ff9d"
-count = 49
-papers = ["arxiv:2612.06021", "OmniBrain-0", "arxiv:2610.28480", "arxiv:2610.15625", "arxiv:2608.04404", "arxiv:2608.02365", "arxiv:2607.24008", "arxiv:2606.17906", "arxiv:2606.08015", "arxiv:2605.03065", "arxiv:2604.23073", "arxiv:2603.16666", "arxiv:2602.15922", "arxiv:2602.07837", "arxiv:2512.05964", "arxiv:2512.01031", "arxiv:2511.07820", "arxiv:2508.08241", "arxiv:2506.15799", "arxiv:2506.07339", "arxiv:2504.16054", "arxiv:2503.14734", "arxiv:2503.02881", "arxiv:2410.21229", "arxiv:2409.00588", "arxiv:2408.00714", "arxiv:2406.09246", "arxiv:2312.08344", "arxiv:2307.08691", "arxiv:2304.13705", "arxiv:2210.02747", "arxiv:2205.14135", "arxiv:2204.07137", "arxiv:2107.04034", "arxiv:2106.09685", "arxiv:2104.02180", "arxiv:2010.11929", "arxiv:1912.01603", "arxiv:1906.08253", "arxiv:1810.02890", "arxiv:1805.12114", "arxiv:1804.02717", "arxiv:1801.01290", "arxiv:1711.05101", "arxiv:1707.06347", "arxiv:1706.03762", "arxiv:1512.03385", "arxiv:1412.6980", "arxiv:1011.0686"]
+count = 50
+papers = ["arxiv:2612.17132", "arxiv:2612.06021", "OmniBrain-0", "arxiv:2610.28480", "arxiv:2610.15625", "arxiv:2608.04404", "arxiv:2608.02365", "arxiv:2607.24008", "arxiv:2606.17906", "arxiv:2606.08015", "arxiv:2605.03065", "arxiv:2604.23073", "arxiv:2603.16666", "arxiv:2602.15922", "arxiv:2602.07837", "arxiv:2512.05964", "arxiv:2512.01031", "arxiv:2511.07820", "arxiv:2508.08241", "arxiv:2506.15799", "arxiv:2506.07339", "arxiv:2504.16054", "arxiv:2503.14734", "arxiv:2503.02881", "arxiv:2410.21229", "arxiv:2409.00588", "arxiv:2408.00714", "arxiv:2406.09246", "arxiv:2312.08344", "arxiv:2307.08691", "arxiv:2304.13705", "arxiv:2210.02747", "arxiv:2205.14135", "arxiv:2204.07137", "arxiv:2107.04034", "arxiv:2106.09685", "arxiv:2104.02180", "arxiv:2010.11929", "arxiv:1912.01603", "arxiv:1906.08253", "arxiv:1810.02890", "arxiv:1805.12114", "arxiv:1804.02717", "arxiv:1801.01290", "arxiv:1711.05101", "arxiv:1707.06347", "arxiv:1706.03762", "arxiv:1512.03385", "arxiv:1412.6980", "arxiv:1011.0686"]
 
 [[tag]]
 id = "rl-ppo"
@@ -973,7 +1036,7 @@ level = "高阶"
 domain = "具身智能"
 color = "#00ff9d"
 count = 3
-papers = ["GAIL", "AIRL", "Imitation Survey"]
+papers = ["Imitation Survey", "AIRL", "GAIL"]
 
 [[tag]]
 id = "il"
@@ -982,7 +1045,7 @@ level = "进阶"
 domain = "具身智能"
 color = "#00ff9d"
 count = 3
-papers = ["GAIL", "AIRL", "Imitation Survey"]
+papers = ["Imitation Survey", "AIRL", "GAIL"]
 
 [[tag]]
 id = "a2c"
@@ -994,13 +1057,40 @@ count = 2
 papers = ["arxiv:1506.02438", "arxiv:1502.05477"]
 
 [[tag]]
+id = "distill"
+skill = "知识蒸馏"
+level = "高阶"
+domain = "大小模型"
+color = "#a78bfa"
+count = 2
+papers = ["arxiv:2612.06316", "OmniBrain-0"]
+
+[[tag]]
+id = "dp"
+skill = "Diffusion Policy"
+level = "进阶"
+domain = "具身智能"
+color = "#00ff9d"
+count = 2
+papers = ["arxiv:2612.13510", "Diffusion Policy"]
+
+[[tag]]
+id = "e2e-ad"
+skill = "端到端自动驾驶"
+level = "高阶"
+domain = "自动驾驶"
+color = "#ff9f43"
+count = 2
+papers = ["arxiv:2612.16385", "arxiv:2612.06316"]
+
+[[tag]]
 id = "face-recog"
 skill = "人脸识别与分析"
 level = "进阶"
 domain = "人工智能"
 color = "#38bdf8"
 count = 2
-papers = ["arxiv:1503.03832", "arxiv:1801.07698"]
+papers = ["arxiv:1801.07698", "arxiv:1503.03832"]
 
 [[tag]]
 id = "ff-3d"
@@ -1036,7 +1126,25 @@ level = "进阶"
 domain = "人工智能"
 color = "#38bdf8"
 count = 2
-papers = ["arxiv:2309.03897", "arxiv:2407.07111"]
+papers = ["arxiv:2407.07111", "arxiv:2309.03897"]
+
+[[tag]]
+id = "agent-eval"
+skill = "Agent 评测"
+level = "高阶"
+domain = "AI Agent"
+color = "#f472b6"
+count = 1
+papers = ["arxiv:2612.13448"]
+
+[[tag]]
+id = "agent-framework"
+skill = "Agent 框架工程"
+level = "进阶"
+domain = "AI Agent"
+color = "#f472b6"
+count = 1
+papers = ["arxiv:2612.16385"]
 
 [[tag]]
 id = "agent-skills"
@@ -1055,6 +1163,15 @@ domain = "人工智能"
 color = "#38bdf8"
 count = 1
 papers = ["arxiv:2211.12194"]
+
+[[tag]]
+id = "closed-loop-eval"
+skill = "闭环评估"
+level = "高阶"
+domain = "自动驾驶"
+color = "#ff9f43"
+count = 1
+papers = ["arxiv:2612.16385"]
 
 [[tag]]
 id = "code-as-action"
@@ -1084,22 +1201,13 @@ count = 1
 papers = ["VGGT"]
 
 [[tag]]
-id = "distill"
-skill = "知识蒸馏"
+id = "driving-fm"
+skill = "驾驶基础模型"
 level = "高阶"
-domain = "大小模型"
-color = "#a78bfa"
+domain = "自动驾驶"
+color = "#ff9f43"
 count = 1
-papers = ["OmniBrain-0"]
-
-[[tag]]
-id = "dp"
-skill = "Diffusion Policy"
-level = "进阶"
-domain = "具身智能"
-color = "#00ff9d"
-count = 1
-papers = ["Diffusion Policy"]
+papers = ["arxiv:2612.06316"]
 
 [[tag]]
 id = "gs"
@@ -1120,6 +1228,15 @@ count = 1
 papers = ["arxiv:2511.07820"]
 
 [[tag]]
+id = "latency-tuning"
+skill = "时延吞吐调优"
+level = "高阶"
+domain = "大小模型"
+color = "#a78bfa"
+count = 1
+papers = ["arxiv:2612.06316"]
+
+[[tag]]
 id = "llm-deploy"
 skill = "大模型推理框架与部署"
 level = "进阶"
@@ -1127,6 +1244,33 @@ domain = "大小模型"
 color = "#a78bfa"
 count = 1
 papers = ["arxiv:2309.06180"]
+
+[[tag]]
+id = "manipulation"
+skill = "机械臂操作与抓取"
+level = "进阶"
+domain = "具身智能"
+color = "#00ff9d"
+count = 1
+papers = ["arxiv:2612.13510"]
+
+[[tag]]
+id = "mm-fusion"
+skill = "多模态传感器融合"
+level = "进阶"
+domain = "具身智能"
+color = "#00ff9d"
+count = 1
+papers = ["arxiv:2612.13510"]
+
+[[tag]]
+id = "model-merge"
+skill = "模型融合"
+level = "进阶"
+domain = "大小模型"
+color = "#a78bfa"
+count = 1
+papers = ["arxiv:2612.16385"]
 
 [[tag]]
 id = "pointcloud"
@@ -1147,6 +1291,51 @@ count = 1
 papers = ["ReAct"]
 
 [[tag]]
+id = "rl-agent"
+skill = "RL for Agent"
+level = "高阶"
+domain = "AI Agent"
+color = "#f472b6"
+count = 1
+papers = ["arxiv:2612.13448"]
+
+[[tag]]
+id = "rlvr"
+skill = "可验证奖励 RL"
+level = "高阶"
+domain = "大小模型"
+color = "#a78bfa"
+count = 1
+papers = ["arxiv:2612.13448"]
+
+[[tag]]
+id = "rt-loop"
+skill = "实时控制回路"
+level = "高阶"
+domain = "具身智能"
+color = "#00ff9d"
+count = 1
+papers = ["arxiv:2612.17132"]
+
+[[tag]]
+id = "sft-data"
+skill = "指令数据合成"
+level = "进阶"
+domain = "大小模型"
+color = "#a78bfa"
+count = 1
+papers = ["arxiv:2612.13448"]
+
+[[tag]]
+id = "tactile"
+skill = "触觉传感"
+level = "进阶"
+domain = "具身智能"
+color = "#00ff9d"
+count = 1
+papers = ["arxiv:2612.13510"]
+
+[[tag]]
 id = "transfer-learning"
 skill = "迁移学习"
 level = "基础"
@@ -1154,6 +1343,15 @@ domain = "人工智能"
 color = "#38bdf8"
 count = 1
 papers = ["arxiv:1911.02685"]
+
+[[tag]]
+id = "vla-efficient"
+skill = "VLA 高效训练与推理"
+level = "高阶"
+domain = "具身智能"
+color = "#00ff9d"
+count = 1
+papers = ["arxiv:2612.17132"]
 
 [[tag]]
 id = "vlm"
@@ -1190,3 +1388,12 @@ domain = "物理 AI"
 color = "#c084fc"
 count = 1
 papers = ["WAM-Brain"]
+
+[[tag]]
+id = "world-model"
+skill = "世界模型"
+level = "高阶"
+domain = "自动驾驶"
+color = "#ff9f43"
+count = 1
+papers = ["arxiv:2612.17132"]

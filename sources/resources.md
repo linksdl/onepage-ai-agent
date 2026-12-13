@@ -32,6 +32,9 @@
 
 | id | 名称 | 类型 | 链接 | 说明 | 关联技能点 |
 | --- | --- | --- | --- | --- | --- |
+| raschka-positional-embeddings | Understanding Positional Embeddings in Modern LLMs（Ahead of AI） | 博客 | https://magazine.sebastianraschka.com/p/understanding-positional-embeddings | Sebastian Raschka 系统梳理 LLM 位置编码：从 GPT-2 可学习绝对位置嵌入、原始 Transformer 正弦编码，到 RoPE 的二维旋转推导与「平移不变」性质，再对比 Partial RoPE、NoPE、可学习相对偏置等现代变体及其参数开销 | tf-pos;transformer;lm-objective |
+| nvidia-wam-manipulation | Beyond VLAs: How World Action Models Reshape Robot Manipulation（NVIDIA 技术博客） | 博客 | https://developer.nvidia.com/blog/beyond-vlas-how-world-action-models-reshape-robot-manipulation/ | 解释世界动作模型（WAM）为何用视频世界模型替代 VLM 骨干：骨干自带物理先验，后训练只需做特化；介绍 Cosmos 3 的 MoT 全模态架构、Policy-DROID 策略的后训练结果与工作站/机载两档部署方案 | wam;vla;cosmos;world-model;vla-efficient |
+| nvidia-alpamayo2-edge-av | Running AV Reasoning Models Within Onboard Compute and Latency Limits（NVIDIA 技术博客） | 博客 | https://developer.nvidia.com/blog/running-av-reasoning-models-within-onboard-compute-and-latency-limits/ | Alpamayo 2 Edge（2B 自适应推理 VLA）在 DRIVE AGX Thor 上把像素到轨迹时延压到 160–190 ms：按需生成推理内容、蒸馏 + 闭环强化学习后训练、TensorRT 与投机解码加速，以及 AlpaJudge 推理质量评估模型 | e2e-ad;driving-fm;latency-tuning;spec-decode;jetson |
 | pytorch-docs | PyTorch 官方文档 | 文档 | https://pytorch.org/docs/stable/ | 深度学习框架一手文档：API、教程、性能调优 | pytorch |
 | hf-hub | Hugging Face | 文档 | https://huggingface.co/ | 模型 / 数据集 / Space 生态门户，多模态与具身模型集散地 | hf-stack |
 | transformers | Transformers 库 | 开源项目 | https://github.com/huggingface/transformers | HF 神经网络库官方仓：预训练模型事实标准 | hf-stack |
