@@ -1,6 +1,6 @@
 +++
 description = "Euler-Lagrange 推导、M/C/g 标准动力学、牛顿-欧拉递推与接触互补问题。"
-version = 5
+version = 6
 updated = "2026-12-13"
 math = true
 +++
@@ -120,9 +120,7 @@ def contact_dynamics(robot, q, dq, tau, Jc, lambda_c):
 
 
 <!-- course-full-migration:foundation-of-embodied-ai -->
-## 课程完整讲义：机器人动力学（1:1 迁移自《具身智能基础》主题 3）
-
-> 本节为公开课程《具身智能基础》主题 3「机器人动力学」讲义的**完整迁移**，公式、表格、推导、代码与案例全部原样保留，与上文本站基础讲解互补。课程原文与许可见文末资源。
+## 机器人动力学：面向具身智能的理论与仿真实践
 
 | 项目 | 说明 |
 |---|---|
@@ -461,6 +459,4 @@ Domain randomization 的作用是覆盖现实中合理的参数变化，而不�
 9. [SuperMimic](https://arxiv.org/abs/2610.28480)：学习动力学代理模型的研究案例。
 
 ---
-
-完整原文与许可：[机器人动力学 · 课程仓库](https://github.com/zengxiong111/Foundation_of_Embodied_AI)（CC BY-NC-SA 4.0 · Xiong Zeng and contributors）。
 

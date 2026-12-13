@@ -6,8 +6,8 @@ level = "基础"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 17:37"
-version = 5
+updated_at = "2026-12-13 17:53"
+version = 6
 description = "ROS2 中间件：话题/服务/动作、DDS QoS、生命周期节点、Action 取消语义与 Zenoh 互联。"
 math = false
 +++
@@ -124,9 +124,7 @@ def cancel_goal_safely(client: ActionClient, goal_handle):
 
 
 <!-- course-full-migration:foundation-of-embodied-ai -->
-## 课程完整讲义：ROS 2 基础（1:1 迁移自《具身智能基础》主题 14）
-
-> 本节为公开课程《具身智能基础》主题 14「ROS 2 基础」讲义的**完整迁移**，公式、表格、推导、代码与案例全部原样保留，与上文本站基础讲解互补。课程原文与许可见文末资源。
+## ROS 2 基础
 
 <!-- course-meta:start -->
 
@@ -1266,6 +1264,4 @@ ROS 2 在机器人学习中的价值可以归为三类：
 9. [ROS 2 Lyrical 官方发行记录](https://github.com/ros2/ros2/releases)
 
 **文档说明**：本教程为学习与工程设计材料，代码中的虚拟动作 Topic 仅供无硬件示例测试；真实机器人部署必须结合厂商接口文档和设备安全要求检查。
-
-完整原文与许可：[ROS 2 基础 · 课程仓库](https://github.com/zengxiong111/Foundation_of_Embodied_AI)（CC BY-NC-SA 4.0 · Xiong Zeng and contributors）。
 

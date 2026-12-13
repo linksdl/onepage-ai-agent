@@ -6,8 +6,8 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 17:37"
-version = 5
+updated_at = "2026-12-13 17:53"
+version = 6
 description = "模型基强化学习：DreamerV3/TD-MPC2/Dreamer 4 世界模型 RL、MuZero 表征学习、RSSM 与想象 rollout、规划与学习的结合，含架构、对比表、代码与面试追问链。"
 math = true
 +++
@@ -84,9 +84,7 @@ def imagine_train(world_model, actor, critic, h0, horizon=15, gamma=0.99):
 
 
 <!-- course-full-migration:foundation-of-embodied-ai -->
-## 课程完整讲义：基于模型的强化学习（1:1 迁移自《具身智能基础》主题 7）
-
-> 本节为公开课程《具身智能基础》主题 7「基于模型的强化学习」讲义的**完整迁移**，公式、表格、推导、代码与案例全部原样保留，与上文本站基础讲解互补。课程原文与许可见文末资源。
+## 基于世界模型的强化学习：从模型学习到可微策略优化
 
 | 项目 | 说明 |
 |---|---|
@@ -429,6 +427,4 @@ $$
 - [Liao et al., *SuperMimic: Scaling Humanoid Whole-Body Control with One Differentiable World Model*（2026）](https://arxiv.org/abs/2610.28480)
 
 外部论文、代码及图片遵循其各自许可。
-
-完整原文与许可：[基于模型的强化学习 · 课程仓库](https://github.com/zengxiong111/Foundation_of_Embodied_AI)（CC BY-NC-SA 4.0 · Xiong Zeng and contributors）。
 

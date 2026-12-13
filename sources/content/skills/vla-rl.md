@@ -1,6 +1,6 @@
 +++
 description = "VLA 在线 RL 后训练：成功信号组内优势、Flow-Noise/SDE、专家干预与数字孪生抗过拟合。"
-version = 5
+version = 6
 updated = "2026-12-13"
 math = true
 +++
@@ -103,9 +103,7 @@ def vla_rl_group_update(policy, tasks, group_size=6):
 
 
 <!-- course-full-migration:foundation-of-embodied-ai -->
-## 课程完整讲义：VLA 和 WAM 的后训练（1:1 迁移自《具身智能基础》主题 12）
-
-> 本节为公开课程《具身智能基础》主题 12「VLA 和 WAM 的后训练」讲义的**完整迁移**，公式、表格、推导、代码与案例全部原样保留，与上文本站基础讲解互补。课程原文与许可见文末资源。
+## VLA 和 WAM 的后训练
 
 **Post-training for VLA and WAM**
 
@@ -525,6 +523,4 @@ RLinf 已包含 SFT 与多类 RL 工作流，不能声称“它只支持 RL”�
 | **训练与部署系统** | [RLinf](https://github.com/RLinf/RLinf) · [RLinf-USER](https://arxiv.org/abs/2602.07837) · [RTC](https://rlinf.readthedocs.io/en/latest/rst_source/guides/rtc.html) |
 
 *资料截至 2026 年 10 月 20 日；公式与表格以教学结构呈现，论文数值均明确标注出处。*
-
-完整原文与许可：[VLA 和 WAM 的后训练 · 课程仓库](https://github.com/zengxiong111/Foundation_of_Embodied_AI)（CC BY-NC-SA 4.0 · Xiong Zeng and contributors）。
 

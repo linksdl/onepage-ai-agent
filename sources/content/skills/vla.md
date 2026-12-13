@@ -1,6 +1,6 @@
 +++
 description = "VLA 视觉-语言-动作模型：把预训练 VLM 的视觉语义能力迁移为机器人动作策略。含 RT-1/RT-2/OpenVLA/π0 技术路线对比、动作专家与动作分块、flow matching 生成动作、残差 VLA（冻结骨干 + RL 残差修正）、效率优化与工程要点。"
-version = 5
+version = 6
 updated = "2026-12-13"
 math = true
 +++
@@ -97,9 +97,7 @@ $$
 
 
 <!-- course-full-migration:foundation-of-embodied-ai -->
-## 课程完整讲义：GR00T 与 SONIC（1:1 迁移自《具身智能基础》主题 10）
-
-> 本节为公开课程《具身智能基础》主题 10「GR00T 与 SONIC」讲义的**完整迁移**，公式、表格、推导、代码与案例全部原样保留，与上文本站基础讲解互补。课程原文与许可见文末资源。
+## GR00T 与 SONIC
 
 <!-- course-meta:start -->
 
@@ -655,6 +653,4 @@ $$
 - **[R6] WBC 代码库：** [NVlabs/GR00T-WholeBodyControl](https://github.com/NVlabs/GR00T-WholeBodyControl)
 
 *整理日期：2026 年 10 月 16 日。本文的尺寸、频率与模型版本针对上述公开实现，不代表所有人形机器人系统的统一标准。*
-
-完整原文与许可：[GR00T 与 SONIC · 课程仓库](https://github.com/zengxiong111/Foundation_of_Embodied_AI)（CC BY-NC-SA 4.0 · Xiong Zeng and contributors）。
 

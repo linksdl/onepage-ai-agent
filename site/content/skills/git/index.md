@@ -6,8 +6,8 @@ level = "基础"
 status = "mastered"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 17:37"
-version = 5
+updated_at = "2026-12-13 17:53"
+version = 6
 description = "Git 工程实践：对象模型、分支与 rebase/merge、冲突解决、PR 评审、reflog 恢复、submodule/worktree 与仓库协作规范。"
 math = false
 +++
@@ -134,9 +134,7 @@ flowchart LR
 
 
 <!-- course-full-migration:foundation-of-embodied-ai -->
-## 课程完整讲义：Git 基础（1:1 迁移自《具身智能基础》主题 13）
-
-> 本节为公开课程《具身智能基础》主题 13「Git 基础」讲义的**完整迁移**，公式、表格、推导、代码与案例全部原样保留，与上文本站基础讲解互补。课程原文与许可见文末资源。
+## Git 使用教程：30 分钟必学与科研进阶参考
 
 <!-- course-meta:start -->
 
@@ -1106,6 +1104,4 @@ VS Code 的 Diff Editor 会直观显示删除和新增的行。对于涉及多�
 ---
 
 **结语**：对于科研代码，Git 最重要的价值不是“把代码上传到 GitHub”，而是将**源代码版本、实验变更与可复现结果**联系起来。先保持“小步提交、分支实验、审查 Diff、避免上传大文件”的习惯，再逐步扩展到团队协作。
-
-完整原文与许可：[Git 基础 · 课程仓库](https://github.com/zengxiong111/Foundation_of_Embodied_AI)（CC BY-NC-SA 4.0 · Xiong Zeng and contributors）。
 

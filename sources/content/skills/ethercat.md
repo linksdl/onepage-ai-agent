@@ -1,6 +1,6 @@
 +++
 description = "实时总线：EtherCAT/CANopen 实时通信原理、伺服驱动集成与运动控制，含对比表与面试追问链。"
-version = 5
+version = 6
 updated = "2026-12-13"
 math = true
 +++
@@ -71,9 +71,7 @@ flowchart TD
 
 
 <!-- course-full-migration:foundation-of-embodied-ai -->
-## 课程完整讲义：通信与实时系统（1:1 迁移自《具身智能基础》主题 19）
-
-> 本节为公开课程《具身智能基础》主题 19「通信与实时系统」讲义的**完整迁移**，公式、表格、推导、代码与案例全部原样保留，与上文本站基础讲解互补。课程原文与许可见文末资源。
+## 机器人通信与实时系统：从 ROS 2 到电机驱动
 
 <!-- course-meta:start -->
 
@@ -263,6 +261,4 @@ ROS 2 的 `Reliable` QoS 不等于功能安全认证；EtherCAT 或 CAN 本身�
 6. 课程配套：[ROS 2 基础](ROS2_Robot_Learning_Tutorial_ZH.md)、[高效训练与实时推理](Efficient_Training_Real_Time_Inference_ZH.md)、[底层控制](Robot_Low_Level_Control_ZH.md)。
 
 *说明：本讲介绍通信架构和验证方法，不代替设备网络配置、安全认证或电气接线规范。新增原创内容使用 CC BY-NC-SA 4.0；第三方资料及原课程内容版权保持不变。*
-
-完整原文与许可：[通信与实时系统 · 课程仓库](https://github.com/zengxiong111/Foundation_of_Embodied_AI)（CC BY-NC-SA 4.0 · Xiong Zeng and contributors）。
 

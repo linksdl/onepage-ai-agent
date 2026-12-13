@@ -6,8 +6,8 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 17:37"
-version = 5
+updated_at = "2026-12-13 17:53"
+version = 6
 description = "DDPG/TD3/SAC、最大熵框架、温度自动调节与大规模并行异策略强化学习。"
 math = true
 +++
@@ -128,9 +128,7 @@ def sac_update(actor, q1, q2, replay, alpha):
 
 
 <!-- course-full-migration:foundation-of-embodied-ai -->
-## 课程完整讲义：Q 学习 / SAC（1:1 迁移自《具身智能基础》主题 6）
-
-> 本节为公开课程《具身智能基础》主题 6「Q 学习 / SAC」讲义的**完整迁移**，公式、表格、推导、代码与案例全部原样保留，与上文本站基础讲解互补。课程原文与许可见文末资源。
+## 从 Q-learning 到 Soft Actor-Critic
 
 | 项目 | 说明 |
 |---|---|
@@ -886,6 +884,4 @@ $$
 ***
 
 *教学使用与许可：原创表述按课程仓库的 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 许可使用；课程讲义及论文的第三方材料继续受其各自许可约束。本文仅作教学概述，不提供训练性能保证，也不包含实验或可执行代码。*
-
-完整原文与许可：[Q 学习 / SAC · 课程仓库](https://github.com/zengxiong111/Foundation_of_Embodied_AI)（CC BY-NC-SA 4.0 · Xiong Zeng and contributors）。
 

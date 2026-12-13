@@ -6,8 +6,8 @@ level = "基础"
 status = "learning"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 17:48"
-version = 5
+updated_at = "2026-12-13 17:53"
+version = 6
 description = "感知-决策-执行闭环、机器人分类、五大子系统与四大坐标系。"
 math = true
 +++
@@ -106,9 +106,7 @@ def robot_loop(robot):
 
 
 <!-- course-full-migration:foundation-of-embodied-ai -->
-## 课程完整讲义：具身 Agent：统一机器人架构（1:1 迁移自《具身智能基础》主题 22）
-
-> 本节为公开课程《具身智能基础》主题 22「具身 Agent：统一机器人架构」讲义的**完整迁移**，公式、表格、推导、代码与案例全部原样保留，与上文本站基础讲解互补。课程原文与许可见文末资源。
+## 具身 Agent：统一机器人架构
 
 **从通用 Agent 到可训练的 Robot-Use Agent**
 
@@ -566,6 +564,4 @@ F --> G
 - [F14](https://github.com/roboterax/Fast-RUA/blob/main/docs/real_robot.md) Fast-RUA：FR3 部署.
 - [F15](https://github.com/roboterax/Fast-RUA/tree/main/harness/src/rua_harness/real/franka) Fast-RUA：FR3 适配.
 - [F16](https://arxiv.org/html/2612.06021v1) Fast-RUA：论文.
-
-完整原文与许可：[具身 Agent：统一机器人架构 · 课程仓库](https://github.com/zengxiong111/Foundation_of_Embodied_AI)（CC BY-NC-SA 4.0 · Xiong Zeng and contributors）。
 

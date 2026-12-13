@@ -6,8 +6,8 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 17:37"
-version = 5
+updated_at = "2026-12-13 17:53"
+version = 6
 description = "PPO：重要性采样、裁剪目标、信任域直觉、KL 惩罚与多 epoch 离线复用。"
 math = true
 +++
@@ -119,9 +119,7 @@ def ppo_clip_loss(logp, old_logp, adv, eps=0.2, vf_coef=0.5, ent_coef=0.01):
 
 
 <!-- course-full-migration:foundation-of-embodied-ai -->
-## 课程完整讲义：PPO / 行动者–评论家（1:1 迁移自《具身智能基础》主题 5）
-
-> 本节为公开课程《具身智能基础》主题 5「PPO / 行动者–评论家」讲义的**完整迁移**，公式、表格、推导、代码与案例全部原样保留，与上文本站基础讲解互补。课程原文与许可见文末资源。
+## PPO 完整推导与设计动机
 
 ### 第一部分　从预期回报到策略梯度
 
@@ -1400,6 +1398,4 @@ $$
 
 **版权与许可**：CC BY 4.0。  
 **代码说明**：代码片段仅用于解释算法机制，并非经过完整环境验证的可直接训练脚本。
-
-完整原文与许可：[PPO / 行动者–评论家 · 课程仓库](https://github.com/zengxiong111/Foundation_of_Embodied_AI)（CC BY-NC-SA 4.0 · Xiong Zeng and contributors）。
 

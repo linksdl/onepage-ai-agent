@@ -109,24 +109,20 @@ def migrate(no, name, fn):
     p = os.path.join(COURSE_MD, fn)
     if not os.path.exists(p):
         return None, "讲义不存在"
-    t = open(p, encoding='utf-8').read()
-    t = strip_frontmatter(t)
+    raw = open(p, encoding='utf-8').read()
+    # 分节标题用讲义自己的原始 title，不注入任何迁移标注 / 自述声明 / 署名行
+    mt = re.search(r'(?m)^title:\s*"?([^"\n]+?)"?\s*$', raw)
+    doc_title = mt.group(1).strip() if mt else name
+    t = strip_frontmatter(raw)
     t = strip_toc_nav(t)
     t = demote_headings(t).strip()
     # 清洁度：只拦截真实本地用户路径；/tmp/ 是教程里的通用系统路径（如 ROS2 安装命令），属正常技术内容
     for bad in ('/Users/shengdaolin', '/Users/', 'shengdaolin', 'Techs/'):
         if bad in t:
             return None, f"检测到本地痕迹 {bad}，拒绝迁移"
-    sec = (
-        f"{MARK}\n"
-        f"## 课程完整讲义：{name}（1:1 迁移自《具身智能基础》主题 {no}）\n\n"
-        f"> 本节为公开课程《具身智能基础》主题 {no}「{name}」讲义的**完整迁移**，"
-        f"公式、表格、推导、代码与案例全部原样保留，与上文本站基础讲解互补。"
-        f"课程原文与许可见文末资源。\n\n"
-        f"{t}\n\n"
-        f"完整原文与许可：[{name} · 课程仓库]({COURSE_URL})"
-        f"（CC BY-NC-SA 4.0 · Xiong Zeng and contributors）。\n"
-    )
+    # 只放讲义原文（t），标题是讲义自带 title；无其它注入内容。
+    # MARK 是不可见的 HTML 注释，仅供脚本幂等定位替换区间，网页不显示。
+    sec = f"{MARK}\n## {doc_title}\n\n{t}\n"
     return sec, None
 
 

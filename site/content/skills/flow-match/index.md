@@ -6,8 +6,8 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 17:48"
-version = 5
+updated_at = "2026-12-13 17:53"
+version = 6
 description = "Flow Matching：流匹配生成式策略（π0/GR00T 路线）、连续归一化流与向量场回归、相比扩散的优势，含完整数学推导链、π0.5 实现细节、RL 残差速度微调、对比表与面试追问链。"
 math = true
 +++
@@ -64,9 +64,7 @@ flowchart TD
 - **评测**：生成质量 + 采样速度 + 下游任务成功率（见 `bench-embodied`、`eval-protocol`）。
 
 <!-- course-full-migration:foundation-of-embodied-ai -->
-## 课程完整讲义：流匹配（1:1 迁移自《具身智能基础》主题 9）
-
-> 本节为公开课程《具身智能基础》主题 9「流匹配」讲义的**完整迁移**，公式、表格、推导、代码与案例全部原样保留，与上文本站基础讲解互补。课程原文与许可见文末资源。
+## Flow Matching：从数学原理到完整推导
 
 <!-- course-meta:start -->
 
@@ -1471,6 +1469,4 @@ $$
 ---
 
 **文档说明：** 本版仅保留 Flow Matching 基础推导、条件流匹配、实现流程、π0.5 和强化学习残差速度微调内容；已删除指定的两部分，并将后续章节与公式编号连续调整。
-
-完整原文与许可：[流匹配 · 课程仓库](https://github.com/zengxiong111/Foundation_of_Embodied_AI)（CC BY-NC-SA 4.0 · Xiong Zeng and contributors）。
 

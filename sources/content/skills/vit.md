@@ -1,6 +1,6 @@
 +++
 description = "视觉 Transformer：ViT/Swin/ConvNeXt 骨干、MAE/DINOv2 自监督预训练、位置编码与注意力复杂度优化，含公式与面试追问链。"
-version = 5
+version = 6
 updated = "2026-12-13"
 math = true
 +++
@@ -93,9 +93,7 @@ class PatchEmbed(nn.Module):
 
 
 <!-- course-full-migration:foundation-of-embodied-ai -->
-## 课程完整讲义：视觉基础模型（1:1 迁移自《具身智能基础》主题 2）
-
-> 本节为公开课程《具身智能基础》主题 2「视觉基础模型」讲义的**完整迁移**，公式、表格、推导、代码与案例全部原样保留，与上文本站基础讲解互补。课程原文与许可见文末资源。
+## 视觉基础模型
 
 >
 ### 1. 从机器人任务理解视觉模型
@@ -334,6 +332,4 @@ class PatchEmbed(nn.Module):
 8. [Grounding DINO（IDEA-Research，官方仓库）](https://github.com/IDEA-Research/GroundingDINO)。
 
 *课程来源与署名：改写自《Foundation of Embodied AI》课程原有《视觉感知与状态估计》讲义（CC BY 4.0）。第三方模型、代码、权重及资料遵循各自许可证。2026 年 10 月修订；具体模型接口、许可与性能请以使用版本的官方资料为准。*
-
-完整原文与许可：[视觉基础模型 · 课程仓库](https://github.com/zengxiong111/Foundation_of_Embodied_AI)（CC BY-NC-SA 4.0 · Xiong Zeng and contributors）。
 

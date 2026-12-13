@@ -6,8 +6,8 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 17:37"
-version = 5
+updated_at = "2026-12-13 17:53"
+version = 6
 description = "投机解码：小模型草稿、大模型并行验证、接受概率与吞吐加速。"
 math = true
 +++
@@ -127,9 +127,7 @@ def speculative_step(prefix, draft_model, target_model, gamma=5, rng=None):
 
 
 <!-- course-full-migration:foundation-of-embodied-ai -->
-## 课程完整讲义：推理与部署（1:1 迁移自《具身智能基础》主题 24）
-
-> 本节为公开课程《具身智能基础》主题 24「推理与部署」讲义的**完整迁移**，公式、表格、推导、代码与案例全部原样保留，与上文本站基础讲解互补。课程原文与许可见文末资源。
+## 推理与部署
 
 **从通用 Agent 到可训练的 Robot-Use Agent**
 
@@ -338,6 +336,4 @@ F --> B
 - [F15](https://github.com/roboterax/Fast-RUA/tree/main/harness/src/rua_harness/real/franka) Fast-RUA：FR3 适配.
 - [F16](https://arxiv.org/html/2612.06021v1) Fast-RUA：论文.
 - [F17](https://roboterax.github.io/Fast-RUA/) Fast-RUA：项目主页.
-
-完整原文与许可：[推理与部署 · 课程仓库](https://github.com/zengxiong111/Foundation_of_Embodied_AI)（CC BY-NC-SA 4.0 · Xiong Zeng and contributors）。
 

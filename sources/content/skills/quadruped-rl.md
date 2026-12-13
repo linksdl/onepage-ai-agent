@@ -1,6 +1,6 @@
 +++
 description = "四足强化学习运动控制：浮动基座建模与系统辨识、PPO 步态奖励设计、地形适应与课程学习、教师-学生 Sim2Real 迁移，含统一框架、对比表、代码与面试追问链。"
-version = 5
+version = 6
 updated = "2026-12-13"
 math = true
 +++
@@ -82,9 +82,7 @@ def compute_reward(obs, action, cmd, dt):
 
 
 <!-- course-full-migration:foundation-of-embodied-ai -->
-## 课程完整讲义：运动控制强化学习（1:1 迁移自《具身智能基础》主题 17）
-
-> 本节为公开课程《具身智能基础》主题 17「运动控制强化学习」讲义的**完整迁移**，公式、表格、推导、代码与案例全部原样保留，与上文本站基础讲解互补。课程原文与许可见文末资源。
+## 具身智能运动控制强化学习
 
 | 项目 | 说明 |
 |---|---|
@@ -470,6 +468,4 @@ flowchart TD
 
 - [Isaac Lab 官方文档](https://isaac-sim.github.io/IsaacLab/main/index.html)；[RSL-RL 官方文档](https://leggedrobotics.github.io/rsl_rl/)。
 - [MuJoCo Playground](https://github.com/google-deepmind/mujoco_playground)；[Unitree RL Lab](https://github.com/unitreerobotics/unitree_rl_lab)。
-
-完整原文与许可：[运动控制强化学习 · 课程仓库](https://github.com/zengxiong111/Foundation_of_Embodied_AI)（CC BY-NC-SA 4.0 · Xiong Zeng and contributors）。
 

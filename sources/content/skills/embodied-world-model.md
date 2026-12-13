@@ -1,6 +1,6 @@
 +++
 description = "具身世界模型：潜在动态模型、Dreamer 潜想象、序列决策与观测模型、视频预测规划、世界模型中的 KL 散度与奖励预测，含公式、对比表、代码与面试追问链。"
-version = 5
+version = 6
 updated = "2026-12-13"
 math = true
 +++
@@ -82,9 +82,7 @@ def world_model_loss(x_seq, a_seq, r_seq, enc, trans, dec, rew, beta=0.5):
 
 
 <!-- course-full-migration:foundation-of-embodied-ai -->
-## 课程完整讲义：世界动作模型（1:1 迁移自《具身智能基础》主题 11）
-
-> 本节为公开课程《具身智能基础》主题 11「世界动作模型」讲义的**完整迁移**，公式、表格、推导、代码与案例全部原样保留，与上文本站基础讲解互补。课程原文与许可见文末资源。
+## 世界动作模型：从 DreamZero 到 Dream-1
 
 | 项目 | 说明 |
 |---|---|
@@ -390,6 +388,4 @@ $$
 ---
 
 *文中标为“教学抽象”的公式不代表具体模型公开的逐项实现。*
-
-完整原文与许可：[世界动作模型 · 课程仓库](https://github.com/zengxiong111/Foundation_of_Embodied_AI)（CC BY-NC-SA 4.0 · Xiong Zeng and contributors）。
 

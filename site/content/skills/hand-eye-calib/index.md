@@ -6,8 +6,8 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 17:37"
-version = 5
+updated_at = "2026-12-13 17:53"
+version = 6
 description = "手眼标定：eye-in-hand/eye-to-hand 两种构型、AX=XB 方程、Tsai/Rodriguez 等解法、标定精度评估，以及与 6D 抓取定位的衔接，含推导、对比表、代码与面试追问链。"
 math = true
 +++
@@ -100,9 +100,7 @@ print("相机系 → 末端系变换:\n", X)
 
 
 <!-- course-full-migration:foundation-of-embodied-ai -->
-## 课程完整讲义：相机标定（1:1 迁移自《具身智能基础》主题 15）
-
-> 本节为公开课程《具身智能基础》主题 15「相机标定」讲义的**完整迁移**，公式、表格、推导、代码与案例全部原样保留，与上文本站基础讲解互补。课程原文与许可见文末资源。
+## 机器人学习中的相机标定教程
 
 <!-- course-meta:start -->
 
@@ -1038,6 +1036,4 @@ $$
 ---
 
 *说明：本教程中的尺寸、采样数量、路径、TF 名称及部分命令参数为示例或工程建议，并非 Tron2 的厂家参数或经现场标定的真实结果。实际部署必须以设备、URDF、采集日志与实验验证为准。*
-
-完整原文与许可：[相机标定 · 课程仓库](https://github.com/zengxiong111/Foundation_of_Embodied_AI)（CC BY-NC-SA 4.0 · Xiong Zeng and contributors）。
 

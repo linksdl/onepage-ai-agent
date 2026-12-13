@@ -1,6 +1,6 @@
 +++
 description = "张量运算与矩阵分解：einsum、条件数与数值稳定性、正交初始化、低秩近似与 LoRA，含对比表与面试追问链。"
-version = 5
+version = 6
 updated = "2026-12-13"
 math = true
 +++
@@ -70,9 +70,7 @@ einsum 用下标记号表达张量运算，避免繁琐的 reshape/transpose：
 
 
 <!-- course-full-migration:foundation-of-embodied-ai -->
-## 课程完整讲义：深度学习基础（1:1 迁移自《具身智能基础》主题 1）
-
-> 本节为公开课程《具身智能基础》主题 1「深度学习基础」讲义的**完整迁移**，公式、表格、推导、代码与案例全部原样保留，与上文本站基础讲解互补。课程原文与许可见文末资源。
+## 具身智能中的深度学习基础：从梯度下降到 Transformer
 
 | 项目 | 说明 |
 |:--|:--|
@@ -795,6 +793,4 @@ $$
 **与其他课程的关系：**深入控制与 Sim2Real 参阅 Robot Dynamics、Low-Level Control与 Isaac/MuJoCo；深入生成式动作参阅 Flow Matching、Imitation Learning 与 RL Post-training；理解视觉基础模型与 WAM 则继续阅读 Visual State Estimation 与 World Action Models。
 
 **版权说明：**本文延续原项目的学术课程格式。原教程中先前以 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 授权的内容维持该授权；符合权利条件、2026-10-22 后首发的新增原创内容按项目约定采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)。引用论文及第三方项目遵循各自许可；本讲义中的结构图为教学示意，非对特定 VLA 官方架构的声明。
-
-完整原文与许可：[深度学习基础 · 课程仓库](https://github.com/zengxiong111/Foundation_of_Embodied_AI)（CC BY-NC-SA 4.0 · Xiong Zeng and contributors）。
 

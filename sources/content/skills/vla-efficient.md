@@ -1,6 +1,6 @@
 +++
 description = "VLA 高效训练与推理：动作分块、流式推理、量化裁剪与机上部署。"
-version = 5
+version = 6
 updated = "2026-12-13"
 math = true
 +++
@@ -102,9 +102,7 @@ def streaming_control(obs, instruction, model, controller):
 
 
 <!-- course-full-migration:foundation-of-embodied-ai -->
-## 课程完整讲义：高效训练与实时推理（1:1 迁移自《具身智能基础》主题 18）
-
-> 本节为公开课程《具身智能基础》主题 18「高效训练与实时推理」讲义的**完整迁移**，公式、表格、推导、代码与案例全部原样保留，与上文本站基础讲解互补。课程原文与许可见文末资源。
+## 具身基础模型的高效训练与实时推理
 
 [课程仓库](https://github.com/zengxiong111/Foundation_of_Embodied_AI) · [English](Efficient_Training_Real_Time_Inference_EN.md) · [流匹配](https://github.com/zengxiong111/Foundation_of_Embodied_AI/blob/main/md/Flow_Matching_详细推导_精简版.md) · [VLA和WAM的后训练](https://github.com/zengxiong111/Foundation_of_Embodied_AI/blob/main/md/Embodied_Post_Training_ZH.md) · [PDF](https://zengxiong111.github.io/zengxiong.github.io/files/Efficient_Training_Real_Time_Inference_ZH.pdf)
 
@@ -472,6 +470,4 @@ Dream Labs 于 2026 年 10 月发布 Dream-1 的官方介绍，称其通过 API 
 11. Ye et al., [World Action Models are Zero-shot Policies (DreamZero)](https://arxiv.org/abs/2602.15922), 2026；数值来自论文 Table 1、Table 3 与 §§3.1–3.2。
 12. DreamZero authors, [官方项目页](https://dreamzero0.github.io/), 2026.
 13. Dream Labs, [Zero-Shot to New Robots: Introducing Dream-1](https://dreamlabs.ai/research/dream-1/), 2026-10；价格为官方宣传的服务标价。
-
-完整原文与许可：[高效训练与实时推理 · 课程仓库](https://github.com/zengxiong111/Foundation_of_Embodied_AI)（CC BY-NC-SA 4.0 · Xiong Zeng and contributors）。
 

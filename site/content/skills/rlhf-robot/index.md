@@ -6,8 +6,8 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 17:37"
-version = 5
+updated_at = "2026-12-13 17:53"
+version = 6
 description = "机器人策略偏好对齐：成对轨迹反馈、奖励模型、PPO/GRPO 更新与安全约束。"
 math = true
 +++
@@ -118,9 +118,7 @@ def rlhf_step(policy, reward_model, ref_policy, rollouts):
 
 
 <!-- course-full-migration:foundation-of-embodied-ai -->
-## 课程完整讲义：具身 Agent：后训练（1:1 迁移自《具身智能基础》主题 23）
-
-> 本节为公开课程《具身智能基础》主题 23「具身 Agent：后训练」讲义的**完整迁移**，公式、表格、推导、代码与案例全部原样保留，与上文本站基础讲解互补。课程原文与许可见文末资源。
+## 具身 Agent：后训练
 
 **从通用 Agent 到可训练的 Robot-Use Agent**
 
@@ -516,6 +514,4 @@ HexaShell 在 RoboDojo 配对感知消融中，完整系统 67.8%，仅图像 40
 - [F12](https://github.com/roboterax/Fast-RUA/tree/main/src/fast_rua/sim) Fast-RUA：仿真与通信.
 - [F16](https://arxiv.org/html/2612.06021v1) Fast-RUA：论文.
 - [F17](https://roboterax.github.io/Fast-RUA/) Fast-RUA：项目主页.
-
-完整原文与许可：[具身 Agent：后训练 · 课程仓库](https://github.com/zengxiong111/Foundation_of_Embodied_AI)（CC BY-NC-SA 4.0 · Xiong Zeng and contributors）。
 

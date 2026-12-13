@@ -1,6 +1,6 @@
 +++
 description = "机器人控制：计算力矩法、阻抗/导纳控制、LQR、自适应控制与 Lyapunov 稳定性。"
-version = 5
+version = 6
 updated = "2026-12-13"
 math = true
 +++
@@ -130,9 +130,7 @@ def admittance_step(x, dx, f_ext, mass, damping, stiffness, dt):
 
 
 <!-- course-full-migration:foundation-of-embodied-ai -->
-## 课程完整讲义：底层控制（1:1 迁移自《具身智能基础》主题 4）
-
-> 本节为公开课程《具身智能基础》主题 4「底层控制」讲义的**完整迁移**，公式、表格、推导、代码与案例全部原样保留，与上文本站基础讲解互补。课程原文与许可见文末资源。
+## 机器人底层控制：从电机伺服到柔顺接触
 
 <!-- course-meta:start -->
 
@@ -366,6 +364,4 @@ Isaac Lab 中 `ImplicitActuator` 将 PD 参数交给物理求解器；`IdealPDAc
 6. [课程配套：机器人动力学](Robot_Dynamics_Embodied_CN.md)；[运动控制强化学习](Embodied_Motion_Control_RL_Tutorial_ZH.md)；[Isaac / MuJoCo](Isaac_MuJoCo_RL_完整教程_中文.md)。
 
 *说明：本讲为教学性控制架构分析，不构成针对具体机器人型号的安全操作说明或厂商功能承诺。新增原创内容使用 CC BY-NC-SA 4.0；第三方资料及原课程内容版权保持不变。*
-
-完整原文与许可：[底层控制 · 课程仓库](https://github.com/zengxiong111/Foundation_of_Embodied_AI)（CC BY-NC-SA 4.0 · Xiong Zeng and contributors）。
 

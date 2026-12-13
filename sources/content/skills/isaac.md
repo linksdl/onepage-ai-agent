@@ -1,6 +1,6 @@
 +++
 description = "Isaac Sim/Gym：NVIDIA GPU 并行物理仿真、Isaac Lab RL 训练环境、域随机化与 Sim2Real，含代码与面试追问链。"
-version = 5
+version = 6
 updated = "2026-12-13"
 math = true
 +++
@@ -75,9 +75,7 @@ for step in range(max_steps):
 
 
 <!-- course-full-migration:foundation-of-embodied-ai -->
-## 课程完整讲义：仿真与强化学习（1:1 迁移自《具身智能基础》主题 16）
-
-> 本节为公开课程《具身智能基础》主题 16「仿真与强化学习」讲义的**完整迁移**，公式、表格、推导、代码与案例全部原样保留，与上文本站基础讲解互补。课程原文与许可见文末资源。
+## 具身智能仿真与强化学习：从物理引擎到 Sim-to-Real
 
 | 项目 | 说明 |
 |:---|:---|
@@ -293,6 +291,4 @@ RL 环境把连续的机器人仿真包装成一个可训练的闭环：**读取
 8. [Newton 官方文档](https://newton-physics.github.io/newton/stable/guide/overview.html) 与 [求解器比较](https://newton-physics.github.io/newton/latest/solvers/index.html) — Warp 引擎及其不同求解器。
 9. [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie) — 公开机器人模型。
 10. [BrainCo 机器人描述仓库](https://github.com/BrainCoTech/brainco-description) — Revo3 的实际模型应按仓库版本验证。
-
-完整原文与许可：[仿真与强化学习 · 课程仓库](https://github.com/zengxiong111/Foundation_of_Embodied_AI)（CC BY-NC-SA 4.0 · Xiong Zeng and contributors）。
 

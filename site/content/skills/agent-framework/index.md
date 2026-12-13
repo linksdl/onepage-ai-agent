@@ -6,8 +6,8 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 17:48"
-version = 5
+updated_at = "2026-12-13 17:53"
+version = 6
 description = "Agent 框架工程：状态机式编排（LangGraph）、断点恢复、人机协同、显式状态图、行为树、重试预算与无进展检测，含对比表与面试追问链。"
 math = true
 +++
@@ -83,9 +83,7 @@ flowchart TD
 
 
 <!-- course-full-migration:foundation-of-embodied-ai -->
-## 课程完整讲义：通用 Agent：原理与实现（1:1 迁移自《具身智能基础》主题 20）
-
-> 本节为公开课程《具身智能基础》主题 20「通用 Agent：原理与实现」讲义的**完整迁移**，公式、表格、推导、代码与案例全部原样保留，与上文本站基础讲解互补。课程原文与许可见文末资源。
+## 通用 Agent：原理与实现
 
 **从通用 Agent 到可训练的 Robot-Use Agent**
 
@@ -641,6 +639,4 @@ $$\hat p=\frac{1}{N}\sum_{i=1}^N S_i,\qquad
 - [C9](https://huggingface.co/learn/agents-course/unit2/llama-index/introduction) LlamaIndex 课程.
 - [C10](https://huggingface.co/docs/trl/sft_trainer) TRL：SFTTrainer.
 - [C16](https://huggingface.co/learn/agents-course/unit0/introduction) HF Agents Course：课程主页.
-
-完整原文与许可：[通用 Agent：原理与实现 · 课程仓库](https://github.com/zengxiong111/Foundation_of_Embodied_AI)（CC BY-NC-SA 4.0 · Xiong Zeng and contributors）。
 

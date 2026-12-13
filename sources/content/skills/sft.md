@@ -1,6 +1,6 @@
 +++
 description = "监督微调 SFT：用高质量指令-回答对教大模型「如何遵循指令、如何对话」，学的是行为格式而非知识注入。含预训练与 SFT 的区别、指令数据构建、损失掩码、灾难性遗忘、Base/Chat 底座选型、超参配置与 loss spike 排查。"
-version = 5
+version = 6
 updated = "2026-12-13"
 math = true
 +++
@@ -149,9 +149,7 @@ $$
 
 
 <!-- course-full-migration:foundation-of-embodied-ai -->
-## 课程完整讲义：通用 Agent：训练原理与系统（1:1 迁移自《具身智能基础》主题 21）
-
-> 本节为公开课程《具身智能基础》主题 21「通用 Agent：训练原理与系统」讲义的**完整迁移**，公式、表格、推导、代码与案例全部原样保留，与上文本站基础讲解互补。课程原文与许可见文末资源。
+## 通用 Agent：训练原理与系统
 
 **从通用 Agent 到可训练的 Robot-Use Agent**
 
@@ -605,6 +603,4 @@ Rollout Manager 分配任务与 Worker；Inference Server 批量生成；每个 
 - [C13](https://huggingface.co/docs/trl/grpo_trainer) TRL：GRPO.
 - [C14](https://huggingface.co/docs/trl/openenv) TRL：OpenEnv.
 - [C15](https://huggingface.co/docs/trl/async_grpo_trainer) TRL：Async GRPO.
-
-完整原文与许可：[通用 Agent：训练原理与系统 · 课程仓库](https://github.com/zengxiong111/Foundation_of_Embodied_AI)（CC BY-NC-SA 4.0 · Xiong Zeng and contributors）。
 

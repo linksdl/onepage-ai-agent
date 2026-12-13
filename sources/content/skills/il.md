@@ -1,6 +1,6 @@
 +++
 description = "模仿学习（Imitation Learning）：行为克隆 BC、DAgger、逆强化学习 IRL、生成对抗模仿学习 GAIL、从观察模仿、第三视角/单样本模仿、Diffusion Policy。以经典论文与综述为主体，含方法对比、公式、面试追问链与公开资源。"
-version = 5
+version = 6
 updated = "2026-12-13"
 math = true
 +++
@@ -113,9 +113,7 @@ $$
 → `dagger`、`gail`、`rl-pg`、`vla`、`offline-rl`、`distribution-shift`
 
 <!-- course-full-migration:foundation-of-embodied-ai -->
-## 课程完整讲义：模仿学习和 VLA（1:1 迁移自《具身智能基础》主题 8）
-
-> 本节为公开课程《具身智能基础》主题 8「模仿学习和 VLA」讲义的**完整迁移**，公式、表格、推导、代码与案例全部原样保留，与上文本站基础讲解互补。课程原文与许可见文末资源。
+## 模仿学习和VLA
 
 | 项目 | 说明 |
 |---|---|
@@ -286,6 +284,4 @@ RDP 针对**动作块内部**的高频触觉闭环。RTR（扩展阅读）针对
 14. **RTR (Reuse-then-Refine)**, further reading. https://proceedings.mlr.press/v306/wang26lj.html
 
 **许可说明：** 引用论文及图像遵循各自许可。
-
-完整原文与许可：[模仿学习和 VLA · 课程仓库](https://github.com/zengxiong111/Foundation_of_Embodied_AI)（CC BY-NC-SA 4.0 · Xiong Zeng and contributors）。
 
