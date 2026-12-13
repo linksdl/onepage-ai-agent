@@ -99,7 +99,6 @@ print(associate(ego, rsu))   # 车端0 与路侧0 关联成同一目标 → 扩�
 
 ## 推荐学习资源
 
-- [3GPP C-V2X 标准解读（ETSI）](https://www.etsi.org/technologies/c-v2x)
 - [中国 C-V2X 产业联盟](http://www.c-v2x.org.cn/)
 - [SAE J2735 消息集标准](https://www.sae.org/standards/content/j2735_202009/)
 

@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 20:30"
 version = 2
 description = "幂等重试设计：副作用分类、幂等键、去重账本、UNKNOWN 对账、重试退避与分布式系统恰好一次语义。 "
 math = false
@@ -126,7 +126,6 @@ UNKNOWN 是最重要也最容易被忽略的状态：
 
 - [Stripe Idempotent Requests 文档](https://docs.stripe.com/api/idempotent_requests)
 - [AWS 幂等性模式](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/idempotent-consumer.html)
-- [Microsoft Idempotency 指南](https://learn.microsoft.com/en-us/azure/architecture/best-practices/idempotency)
 - [Saga 模式论文](https://www.cs.cornell.edu/andru/cs711/2002fa/reading/sagas.pdf)
 - [LangGraph 官方文档](https://langchain-ai.github.io/langgraph/)
 

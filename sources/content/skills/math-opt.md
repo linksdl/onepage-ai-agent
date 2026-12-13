@@ -1245,7 +1245,6 @@ $\overline{X} = \frac{1}{n}\sum_{i = 1}^{n}X_{i},S^{2} = \frac{1}{n - 1}\sum_{i 
 
 - [Convex Optimization 教材](https://web.stanford.edu/~boyd/cvxbook/)
 - [Stanford CS229 机器学习](https://cs229.stanford.edu/)
-- [MIT OCW 最优化课程](https://ocw.mit.edu/courses/6-0002-a1-intermediate-mathematics-for-machine-learning-and-data-science-spring-2016/)
 - [Adam 论文 (arXiv:1412.6980)](https://arxiv.org/abs/1412.6980)
 - [Numerical Optimization](https://www-users.cs.umn.edu/~saad/books.html)
 

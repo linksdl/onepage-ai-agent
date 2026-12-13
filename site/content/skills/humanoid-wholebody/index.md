@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 20:30"
 version = 2
 description = "人形全身运动控制：GMR 动作重定向、教师-学生全身跟踪、分层 RL 导航、蹲姿/行走 MDP 与 Isaac Gym 大规模并行训练，含架构、对比表、代码与面试追问链。"
 +++
@@ -90,7 +90,6 @@ def wholebody_tracking_reward(obs, ref, action):
 ## 推荐学习资源
 
 - [Unitree RL Gym（G1 行走）](https://github.com/unitreerobotics/unitree_rl_gym)
-- [HumanoidBench：人形机器人基准](https://github.com/Simple-Robotics/humanoidbench)
 - [DeepMotion / BeyondMimic 全身跟踪相关研究](https://arxiv.org/search/?query=humanoid+whole+body+tracking&searchtype=all)
 
 ## 关联技能点

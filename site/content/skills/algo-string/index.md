@@ -6,7 +6,7 @@ level = "入门"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 20:30"
 version = 2
 description = "字符串算法：KMP（next 数组）、Rabin-Karp 滚动哈希、Manacher、回文判断，含对比表与面试追问链。"
 math = false
@@ -102,7 +102,6 @@ def build_next(p):
 - [VisuAlgo 算法可视化](https://visualgo.net/en)
 - [《算法导论》CLRS 官网](https://www.clrs.cc/)
 - [LeetCode 题库](https://leetcode.com/)
-- [KMP 与字符串算法讲解 (cp-algorithms)](https://cp-algorithms.com/string/)
 
 ## 关联技能点
 

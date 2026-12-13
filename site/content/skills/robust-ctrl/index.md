@@ -6,7 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 20:30"
 version = 2
 description = "LQG/H∞、滑模控制、自适应控制的鲁棒性设计与不确定性建模。"
 math = true
@@ -118,7 +118,6 @@ def sliding_mode_control(e, de, model, k=2.0, phi=0.1):
 ## 推荐学习资源
 
 - [Modern Robotics: Control 章节](http://modernrobotics.us/)
-- [Zhou, Doyle & Glover: Robust and Optimal Control](https://www.cs.cmu.edu/~442/)
 - [MuJoCo 官方文档](https://mujoco.readthedocs.io/)
 - [MPC 综述 (arXiv:1907.06709)](https://arxiv.org/abs/1907.06709)
 

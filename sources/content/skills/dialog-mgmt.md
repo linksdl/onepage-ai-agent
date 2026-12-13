@@ -77,7 +77,7 @@ DST 维护对话的**信念状态**（belief state）：用户意图 + 槽位-�
 - [ReAct 论文 (arXiv:2210.03629)](https://arxiv.org/abs/2210.03629)
 - [LangGraph 官方文档（State/记忆）](https://langchain-ai.github.io/langgraph/)
 - [任务型对话 DST 综述](https://arxiv.org/abs/1708.05138)
-- [LlamaIndex Agents](https://docs.llamaindex.ai/en/stable/module_guides/delegating/)
+- [LlamaIndex Agents](https://docs.llamaindex.ai/en/stable/)
 
 ## 关联技能点
 

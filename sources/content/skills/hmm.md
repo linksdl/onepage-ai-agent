@@ -146,7 +146,6 @@ EM 保证似然单调不降，但只保证局部最优；初始化、平滑项�
 - [Stanford CS229 机器学习](https://cs229.stanford.edu/)
 - [Rabiner: A Tutorial on Hidden Markov Models](https://www.cs.cmu.edu/afs/cs.cmu.edu/project/voice/ftp/papers/hmm_tutorial.pdf)
 - [scikit-learn 官方文档](https://scikit-learn.org/stable/)
-- [HMM 与 EM 讲解 (Stanford)](https://cs229.stanford.edu/notes2022fall/cs229-notes12.pdf)
 - [Pattern Recognition and Machine Learning](https://www.microsoft.com/en-us/research/people/cmbishop/prml-book/)
 
 ## 关联技能点

@@ -60,7 +60,6 @@ def joint_objective(ego_traj, pred_trajs, pred_probs, w):
 
 - [Wayformer: Motion Forecasting via Attention](https://arxiv.org/abs/2207.05844)
 - [博弈论交互规划研究](https://arxiv.org/search/?query=game+theoretic+interactive+planning+autonomous+driving&searchtype=all)
-- [端到端自动驾驶综述](https://github.com/OpenDriveLab/Awesome-End-to-End-Autonomous-Driving)
 
 ## 关联技能点
 

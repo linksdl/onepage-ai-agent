@@ -6,7 +6,7 @@ level = "基础"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 20:30"
 version = 2
 description = "自动驾驶硬件与计算平台：线控底盘、Orin/Thor/DriveOS、华为 MDC/地平线 J6 算力格局，含对比表与面试追问链。"
 math = false
@@ -74,9 +74,6 @@ flowchart TD
 
 ## 推荐学习资源
 
-- [NVIDIA DRIVE Orin 平台](https://www.nvidia.com/en-us/auto/drive-orin/)
-- [NVIDIA DRIVE OS](https://developer.nvidia.com/drive/drive-os-6)
-- [华为 MDC 平台](https://www.huawei.com/cn/industries/automotive/mdc)
 - [地平线征程系列](https://www.horizon.ai/)
 - [Baidu Apollo 开源平台](https://apollo.auto/)
 

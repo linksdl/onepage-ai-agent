@@ -6,7 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 20:30"
 version = 2
 description = "铰接物体操作：关节类型与参数辨识、铰链物体交互策略、门/抽屉/工具的状态估计与操作，含对比表与面试追问链。"
 math = false
@@ -80,7 +80,6 @@ flowchart TD
 ## 推荐学习资源
 
 - [Modern Robotics 教材](https://modernrobotics.northwestern.edu/)
-- [PartNet-Mobility 数据集](https://partsnet.github.io/mobility/)
 - [ROS2 官方文档](https://docs.ros.org/en/rolling/)
 - [Peter Corke Robotics Toolbox](https://petercorke.com/toolboxes/robotics-toolbox/)
 

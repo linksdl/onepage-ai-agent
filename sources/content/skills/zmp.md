@@ -117,7 +117,6 @@ def inside_support_polygon(zmp, foot_polygon, margin=0.02):
 ## 推荐学习资源
 
 - [Modern Robotics: Legged Robots 相关章节](http://modernrobotics.us/)
-- [The Capture Point: A Step Toward Humanoid Push Recovery](https://www.ri.cmu.edu/pub_files/2006/4/Pratt-capturepoint-IROS-2006.pdf)
 - [Humanoid Robot Control 综述](https://arxiv.org/abs/2104.05747)
 - [Peter Corke Robotics Toolbox](https://petercorke.com/toolboxes/robotics-toolbox/)
 

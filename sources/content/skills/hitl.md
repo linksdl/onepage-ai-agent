@@ -131,7 +131,6 @@ HITL 应作为 Harness 的一种恢复/授权分支：
 - [OWASP Top 10 for LLM Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
 - [Human-in-the-Loop Machine Learning](https://www.manning.com/books/human-in-the-loop-machine-learning)
 - [ReAct 论文 (arXiv:2210.03629)](https://arxiv.org/abs/2210.03629)
-- [LangGraph Human-in-the-loop 文档](https://langchain-ai.github.io/langgraph/how-tos/human_in_the_loop/)
 
 ## 关联技能点
 

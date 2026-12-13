@@ -6,7 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 20:30"
 version = 2
 description = "位姿图优化、RRT/RRT*/PRM、CHOMP/TrajOpt、高斯过程、贝叶斯优化与最优传输。"
 math = true
@@ -119,7 +119,6 @@ def rrt_star(start, goal, sampler, steer, collision_free, near, n=5000):
 ## 推荐学习资源
 
 - [Boyd & Vandenberghe: Convex Optimization](https://web.stanford.edu/~boyd/cvxbook/)
-- [Probabilistic Robotics](http://www.probabilistic-robotics.org/)
 - [Modern Robotics: Planning 章节](http://modernrobotics.us/)
 - [Bayesian Optimization 综述 (arXiv:1807.02811)](https://arxiv.org/abs/1807.02811)
 

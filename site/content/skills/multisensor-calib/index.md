@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 20:30"
 version = 2
 description = "多传感器标定：相机内参与畸变、雷达-相机/激光-相机外参、手眼标定、产线标定间与在线自标定、标定精度评估与量产量检，含方法对比、代码与面试追问链。"
 math = true
@@ -89,7 +89,6 @@ reprojection_err = np.linalg.norm(projected_uv - observed_uv, axis=1).mean()
 ## 推荐学习资源
 
 - [OpenCV 相机标定文档](https://docs.opencv.org/4.x/dc/dbb/tutorial_py_calibration.html)
-- [Autoware 传感器标定文档](https://autowarefoundation.github.io/autoware-documentation/main/how-to-guides/calibration/)
 - [张正友平面标定法论文](https://ieeexplore.ieee.org/document/4509374)
 
 ## 关联技能点

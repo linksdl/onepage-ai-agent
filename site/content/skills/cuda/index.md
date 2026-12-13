@@ -6,7 +6,7 @@ level = "基础"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 20:30"
 version = 2
 description = "CUDA 编程：线程层次（thread/block/grid）、内存模型与访存优化、核函数编写、流与异步、Nsight 调优，含代码与面试追问链。"
 math = false
@@ -104,7 +104,6 @@ cudaDeviceSynchronize();
 ## 推荐学习资源
 
 - [NVIDIA CUDA 文档](https://docs.nvidia.com/cuda/)
-- [CUDA C++ Programming Guide](https://docs.nvidia.com/cuda/cuda-c-programming-guide/)
 - [Triton 官方文档](https://triton-lang.org/)
 
 ## 关联技能点

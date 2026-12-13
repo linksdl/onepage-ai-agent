@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 20:30"
 version = 2
 description = "机器人本体 SDK：ROS2 通信（节点/话题/服务/动作）、ros2_control、unitree_sdk2 与 libfranka 机械臂控制，含代码与面试追问链。"
 math = false
@@ -99,7 +99,6 @@ rclpy.init(); rclpy.spin(CmdNode())
 - [ROS2 官方文档](https://docs.ros.org/en/rolling/index.html)
 - [ros2_control 文档](https://control.ros.org/)
 - [unitree_sdk2 GitHub](https://github.com/unitreerobotics/unitree_sdk2)
-- [libfranka 文档](https://frankaemika.github.io/docs/)
 
 ## 关联技能点
 

@@ -82,7 +82,6 @@ reprojection_err = np.linalg.norm(projected_uv - observed_uv, axis=1).mean()
 ## 推荐学习资源
 
 - [OpenCV 相机标定文档](https://docs.opencv.org/4.x/dc/dbb/tutorial_py_calibration.html)
-- [Autoware 传感器标定文档](https://autowarefoundation.github.io/autoware-documentation/main/how-to-guides/calibration/)
 - [张正友平面标定法论文](https://ieeexplore.ieee.org/document/4509374)
 
 ## 关联技能点

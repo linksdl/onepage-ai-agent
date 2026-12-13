@@ -6,7 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 20:30"
 version = 2
 description = "一致性裁决：投票机制、共识算法与冲突消解，多 Agent 分歧下的决策聚合，含对比表与面试追问链。"
 math = false
@@ -87,7 +87,6 @@ flowchart TD
 - [Self-Consistency 论文 (arXiv:2203.11171)](https://arxiv.org/abs/2203.11171)
 - [Debate 论文 (arXiv:2210.10802)](https://arxiv.org/abs/2210.10802)
 - [多 Agent 协作综述 (arXiv:2402.01680)](https://arxiv.org/abs/2402.01680)
-- [混合专家/集成学习基础](https://www.cs.cmu.edu/~ggordon/10725-F12/slides/25-voting.pdf)
 
 ## 关联技能点
 

@@ -87,7 +87,7 @@ def reverse(head):
 
 ## 推荐学习资源
 
-- [VisuAlgo 算法可视化](https://visualgo.net/en/linkedlist)
+- [VisuAlgo 算法可视化](https://visualgo.net/en/list)
 - [《算法导论》CLRS 官网](https://www.clrs.cc/)
 - [LeetCode 题库](https://leetcode.com/)
 - [Redis 跳表设计（Zhang 文章）](https://redis.io/blog/)

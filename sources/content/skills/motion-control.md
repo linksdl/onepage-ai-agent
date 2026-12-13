@@ -74,7 +74,6 @@ def joint_pd_with_gravity(q, qd, q_des, qd_des, M, g, Kp, Kd):
 ## 推荐学习资源
 
 - [Modern Robotics：控制章节](https://modernrobotics.northwestern.edu/)
-- [Robotics, Vision and Control (Corke)](https://link.springer.com/book/10.1007/978-3-642-201799-5)
 - [人类友好机器人的阻抗控制综述](https://ieeexplore.ieee.org/document/8208388)
 
 ## 关联技能点

@@ -95,7 +95,6 @@ def run_episode(env, policy):
 
 - [SAPIEN 官方文档](https://sapien.ucsd.edu/docs/)
 - [ManiSkill 官方文档](https://maniskill.readthedocs.io/)
-- [PartNet-Mobility 数据集](https://stanfordcs.github.io/PartNet-Mobility-dataset/)
 - [MuJoCo 官方文档](https://mujoco.readthedocs.io/)
 
 ## 关联技能点

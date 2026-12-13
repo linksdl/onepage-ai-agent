@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 20:30"
 version = 2
 description = "SAPIEN 仿真平台、PartNet-Mobility 铰链物体与接触丰富的物理交互仿真。"
 math = false
@@ -102,7 +102,6 @@ def run_episode(env, policy):
 
 - [SAPIEN 官方文档](https://sapien.ucsd.edu/docs/)
 - [ManiSkill 官方文档](https://maniskill.readthedocs.io/)
-- [PartNet-Mobility 数据集](https://stanfordcs.github.io/PartNet-Mobility-dataset/)
 - [MuJoCo 官方文档](https://mujoco.readthedocs.io/)
 
 ## 关联技能点

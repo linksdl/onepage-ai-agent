@@ -6,7 +6,7 @@ level = "基础"
 status = "learning"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 20:02"
+updated_at = "2026-12-13 20:30"
 version = 3
 description = "三维几何与旋转表示：SO(3)/SE(3)、欧拉角与四元数、李代数扰动模型、坐标变换链，含公式、对比表、代码与面试追问链。"
 math = true
@@ -231,7 +231,6 @@ def log_so3(R):
 ## 推荐学习资源
 
 - [Modern Robotics: Mechanics, Planning, and Control](http://modernrobotics.us/)
-- [Lie Theory for Robotics 相关讲义](https://www.cs.cmu.edu/~15326/)
 - [Peter Corke Robotics Toolbox](https://petercorke.com/toolboxes/robotics-toolbox/)
 - [Sophus 库文档](https://github.com/strasdat/Sophus)
 

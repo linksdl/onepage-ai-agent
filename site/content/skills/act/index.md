@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 20:30"
 version = 2
 description = "ACT：CVAE 动作分块、高频双臂模仿、Action Chunking 与时序聚合，缓解模仿学习的因果混淆与复合误差，含对比表与面试追问链。"
 math = false
@@ -84,7 +84,6 @@ flowchart TD
 ## 推荐学习资源
 
 - [ACT 论文 (arXiv:2304.13705)](https://arxiv.org/abs/2304.13705)
-- [DAgger 论文](https://www.ri.cmu.edu/pub_files/2011/4/Ross-Algorithms-Incurring-Expert-Annotations.pdf)
 - [Diffusion Policy 论文 (arXiv:2303.17792)](https://arxiv.org/abs/2303.17792)
 
 ## 关联技能点

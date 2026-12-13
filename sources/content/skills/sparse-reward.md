@@ -124,7 +124,6 @@ def her_relabel(transition, achieved_goal_fn, strategy="final"):
 ## 推荐学习资源
 
 - [Hindsight Experience Replay (arXiv:1707.01495)](https://arxiv.org/abs/1707.01495)
-- [Policy Invariance Under Reward Transformations](https://www.cs.cmu.edu/~mmv/papers/99icml-041-ng.pdf)
 - [Curiosity-driven Exploration by Self-supervised Prediction (arXiv:1705.05363)](https://arxiv.org/abs/1705.05363)
 - [Stable-Baselines3 文档](https://stable-baselines3.readthedocs.io/)
 

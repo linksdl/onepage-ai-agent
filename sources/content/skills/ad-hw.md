@@ -67,9 +67,6 @@ flowchart TD
 
 ## 推荐学习资源
 
-- [NVIDIA DRIVE Orin 平台](https://www.nvidia.com/en-us/auto/drive-orin/)
-- [NVIDIA DRIVE OS](https://developer.nvidia.com/drive/drive-os-6)
-- [华为 MDC 平台](https://www.huawei.com/cn/industries/automotive/mdc)
 - [地平线征程系列](https://www.horizon.ai/)
 - [Baidu Apollo 开源平台](https://apollo.auto/)
 

@@ -100,7 +100,6 @@ flowchart TD
 
 ## 推荐学习资源
 
-- [Options Framework 原始论文](https://www.cs.utexas.edu/~pstone/Papers/bib2html-links/ICML99-options.pdf)
 - [Option-Critic Architecture (arXiv:1611.08307)](https://arxiv.org/abs/1611.08307)
 - [FeUdal Networks (arXiv:1703.01161)](https://arxiv.org/abs/1703.01161)
 - [RT-2: Vision-Language-Action Models (arXiv:2307.15809)](https://arxiv.org/abs/2307.15809)

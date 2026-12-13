@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 20:02"
+updated_at = "2026-12-13 20:30"
 version = 3
 description = "半监督学习：伪标签、FixMatch 强弱增强一致性、Mean Teacher 与确认偏差控制。"
 math = true
@@ -544,7 +544,6 @@ $$
 
 - [FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence](https://arxiv.org/abs/2001.07685)
 - [Mean Teachers are Better Role Models](https://arxiv.org/abs/1703.01780)
-- [Pseudo-Label: The Simple and Efficient Semi-Supervised Learning Method](https://www.cs.cmu.edu/~kuznetsov/semi_supervised/)
 - [Stanford CS229 机器学习课程](https://cs229.stanford.edu/)
 
 ## 关联技能点

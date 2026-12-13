@@ -752,3 +752,87 @@ skills = ["math-prob"]
 no = 13
 title = "机器学习数学基础"
 skills = ["math-opt"]
+
+[[course]]
+name = "吴恩达深度学习"
+chapter_count = 16
+
+[[course.chapters]]
+no = 1
+title = "深度学习引言"
+skills = ["dl-tensor"]
+
+[[course.chapters]]
+no = 2
+title = "神经网络的编程基础"
+skills = ["ml-linear", "loss-func"]
+
+[[course.chapters]]
+no = 3
+title = "浅层神经网络"
+skills = ["dl-tensor", "activation"]
+
+[[course.chapters]]
+no = 4
+title = "深层神经网络"
+skills = ["dl-tensor"]
+
+[[course.chapters]]
+no = 5
+title = "深度学习的实践层面"
+skills = ["dl-train", "norm"]
+
+[[course.chapters]]
+no = 6
+title = "优化算法"
+skills = ["dl-opt"]
+
+[[course.chapters]]
+no = 7
+title = "超参数调试与Batch Norm"
+skills = ["tuning", "norm"]
+
+[[course.chapters]]
+no = 8
+title = "机器学习策略（1）"
+skills = ["eval-ml", "metrics"]
+
+[[course.chapters]]
+no = 9
+title = "机器学习策略（2）"
+skills = ["eval-ml"]
+
+[[course.chapters]]
+no = 10
+title = "卷积神经网络基础"
+skills = ["dl-cnn"]
+
+[[course.chapters]]
+no = 11
+title = "深度卷积网络实例探究"
+skills = ["dl-cnn"]
+
+[[course.chapters]]
+no = 12
+title = "目标检测"
+skills = ["cv-det"]
+
+[[course.chapters]]
+no = 13
+title = "人脸识别与神经风格转换"
+skills = ["cv-feature"]
+
+[[course.chapters]]
+no = 14
+title = "循环序列模型"
+skills = ["dl-rnn"]
+
+[[course.chapters]]
+no = 15
+title = "自然语言处理与词嵌入"
+skills = ["embedding"]
+
+[[course.chapters]]
+no = 16
+title = "序列模型与注意力机制"
+skills = ["tf-attention"]

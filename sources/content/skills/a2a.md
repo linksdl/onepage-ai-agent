@@ -85,7 +85,7 @@ A2A Task 状态覆盖从创建到终结的完整流程：
 
 ## 推荐学习资源
 
-- [A2A 协议官网](https://google.github.io/A2A/)
+- [A2A 协议官网](https://a2a-protocol.org/)
 - [A2A 规范 GitHub](https://github.com/google/A2A)
 - [Model Context Protocol 官方文档](https://modelcontextprotocol.io/)
 

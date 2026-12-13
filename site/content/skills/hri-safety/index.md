@@ -6,7 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 20:30"
 version = 2
 description = "人机共处安全：协作机器人模式、安全距离、速度与功率/力限制、风险评估、急停与验证，面向人形与服务机器人。"
 math = false
@@ -118,7 +118,6 @@ flowchart TD
 - [ISO/TS 15066 协作机器人安全规范](https://www.iso.org/standard/62996.html)
 - [ROS2 官方文档](https://docs.ros.org/en/rolling/)
 - [Modern Robotics 教材](https://modernrobotics.northwestern.edu/)
-- [NIST 机器人安全相关项目](https://www.nist.gov/programs-projects/robotics)
 
 ## 关联技能点
 

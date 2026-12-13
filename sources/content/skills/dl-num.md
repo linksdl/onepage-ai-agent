@@ -78,7 +78,6 @@ flowchart TD
 
 - [混合精度训练论文 (arXiv:1710.03740)](https://arxiv.org/abs/1710.03740)
 - [量化综述 (arXiv:2103.05622)](https://arxiv.org/abs/2103.05622)
-- [NVIDIA BF16 说明](https://developer.nvidia.com/blog/bfloat16-and-bfloat16/)
 - [Numerical Computing 经典 (NR 书)](https://numerical.recipes/)
 
 ## 关联技能点

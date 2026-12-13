@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 20:30"
 version = 2
 description = "6DoF 抓取：抓取位姿估计（GraspNet/AnyGrasp）、碰撞检测、夹爪与灵巧手映射，含对比表与面试追问链。"
 math = false
@@ -91,7 +91,6 @@ success = check_lift_and_force()             # 抬起 + 力反馈确认
 ## 推荐学习资源
 
 - [GraspNet 论文与代码](https://github.com/graspnet/graspnet-baseline)
-- [AnyGrasp 项目主页](https://github.com/graspnet/anygrasp)
 - [MoveIt2 官方文档](https://moveit.picknik.ai/)
 - [FCL 碰撞检测库](https://github.com/flexible-collision-library/fcl)
 

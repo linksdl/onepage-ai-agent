@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 20:02"
+updated_at = "2026-12-13 20:30"
 version = 2
 description = "数值方法：FP16/BF16/FP32 浮点格式、Loss Scaling、LogSumExp 稳定性、PTQ/QAT 量化数学，含对比表与面试追问链。"
 math = false
@@ -85,7 +85,6 @@ flowchart TD
 
 - [混合精度训练论文 (arXiv:1710.03740)](https://arxiv.org/abs/1710.03740)
 - [量化综述 (arXiv:2103.05622)](https://arxiv.org/abs/2103.05622)
-- [NVIDIA BF16 说明](https://developer.nvidia.com/blog/bfloat16-and-bfloat16/)
 - [Numerical Computing 经典 (NR 书)](https://numerical.recipes/)
 
 ## 关联技能点

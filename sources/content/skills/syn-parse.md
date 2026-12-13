@@ -104,7 +104,6 @@ def cky(scores, mask):
 
 ## 推荐学习资源
 
-- [动手学自然语言处理（Hands-on NLP）](https://hnlp.boyuai.com/)
 - [SuPar：句子级结构化预测工具包](https://github.com/yzhangcs/parser)
 - [STANZA 依存句法分析](https://stanfordnlp.github.io/stanza/)
 - [Neural Dependency Parsing (Chen & Manning, 2014)](https://aclanthology.org/P14-1062/)

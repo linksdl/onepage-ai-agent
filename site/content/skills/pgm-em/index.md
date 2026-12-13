@@ -6,7 +6,7 @@ level = "基础"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 19:06"
+updated_at = "2026-12-13 20:30"
 version = 4
 description = "概率图模型与 EM 算法：贝叶斯网络/马尔可夫随机场、朴素贝叶斯文本分类、Ising 模型图像去噪与 ICM、GMM 高斯混合与 EM 迭代（含 random/KMeans 初始化）、Jensen 不等式与下界。以动手学机器学习概率图模型/EM 章节为主体，含公式、代码与面试追问链。"
 math = true
@@ -993,9 +993,6 @@ $$
 
 ## 公开资源
 
-- [动手学机器学习（在线章节）](https://github.com/cnmlcn/handbook-ML)
-- [EM 算法详解（科普中国/机器之心）](https://www.cs.cmu.edu/~awm/papers/em-tutorial.pdf)
-- [Sutton & GMM/EM 推导](https://www.nature.com/articles/s42256-020-00268-1)
 ## 关联技能点
 
 → `naive-bayes`、`ml-cluster`、`hmm`、`math-prob`、`rec-system`

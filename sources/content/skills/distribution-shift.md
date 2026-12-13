@@ -123,8 +123,6 @@ def estimate_weight_ratio(X_src, X_tgt, hidden=64):
 ## 推荐学习资源
 
 - [动手学深度学习：环境和分布偏移（在线版）](https://zh.d2l.ai/chapter_multilayer-perceptrons/environment.html)
-- [Covariate Shift 纠正经典论文 (NeurIPS 2016)](https://papers.nips.cc/paper/2016/hash/a3048f95a90ead431bA4233e5fec1e18-Abstract.html)
-- [Domain Adaptation 综述 (JMLR)](https://jmlr.org/papers/v12/pan10a.html)
 
 ## 关联技能点
 

@@ -1,0 +1,1754 @@
+[
+  {
+    "url": "http://nlp.seas.harvard.edu/annotated-transformer/",
+    "status": 200,
+    "final": "http://nlp.seas.harvard.edu/annotated-transformer/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L86 [annotated-transformer]"
+    ]
+  },
+  {
+    "url": "https://apollo.baidu.com",
+    "status": 200,
+    "final": "https://apollo.baidu.com/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L98 [apollo]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org",
+    "status": 200,
+    "final": "https://arxiv.org/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L88 [arxiv]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/1011.0686",
+    "status": 200,
+    "final": "https://arxiv.org/abs/1011.0686",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L93 [arxiv:1011.0686]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/1412.6980",
+    "status": 200,
+    "final": "https://arxiv.org/abs/1412.6980",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L92 [arxiv:1412.6980]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/1502.05477",
+    "status": 200,
+    "final": "https://arxiv.org/abs/1502.05477",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L91 [arxiv:1502.05477]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/1506.02438",
+    "status": 200,
+    "final": "https://arxiv.org/abs/1506.02438",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L90 [arxiv:1506.02438]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/1509.02971",
+    "status": 200,
+    "final": "https://arxiv.org/abs/1509.02971",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L89 [arxiv:1509.02971]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/1509.06461",
+    "status": 200,
+    "final": "https://arxiv.org/abs/1509.06461",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L88 [arxiv:1509.06461]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/1512.03385",
+    "status": 200,
+    "final": "https://arxiv.org/abs/1512.03385",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L87 [arxiv:1512.03385]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/1706.03762",
+    "status": 200,
+    "final": "https://arxiv.org/abs/1706.03762",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L86 [arxiv:1706.03762]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/1707.06347",
+    "status": 200,
+    "final": "https://arxiv.org/abs/1707.06347",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L85 [arxiv:1707.06347]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/1711.05101",
+    "status": 200,
+    "final": "https://arxiv.org/abs/1711.05101",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L84 [arxiv:1711.05101]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/1801.01290",
+    "status": 200,
+    "final": "https://arxiv.org/abs/1801.01290",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L83 [arxiv:1801.01290]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/1802.09477",
+    "status": 200,
+    "final": "https://arxiv.org/abs/1802.09477",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L82 [arxiv:1802.09477]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/1804.02717",
+    "status": 200,
+    "final": "https://arxiv.org/abs/1804.02717",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L81 [arxiv:1804.02717]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/1805.12114",
+    "status": 200,
+    "final": "https://arxiv.org/abs/1805.12114",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L80 [arxiv:1805.12114]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/1810.02890",
+    "status": 200,
+    "final": "https://arxiv.org/abs/1810.02890",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L79 [arxiv:1810.02890]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/1812.05905",
+    "status": 200,
+    "final": "https://arxiv.org/abs/1812.05905",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L78 [arxiv:1812.05905]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/1906.08253",
+    "status": 200,
+    "final": "https://arxiv.org/abs/1906.08253",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L77 [arxiv:1906.08253]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/1912.01603",
+    "status": 200,
+    "final": "https://arxiv.org/abs/1912.01603",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L76 [arxiv:1912.01603]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2010.11929",
+    "status": 200,
+    "final": "https://arxiv.org/abs/2010.11929",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L75 [arxiv:2010.11929]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2103.00020",
+    "status": 200,
+    "final": "https://arxiv.org/abs/2103.00020",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L74 [CLIP]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2104.02180",
+    "status": 200,
+    "final": "https://arxiv.org/abs/2104.02180",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L73 [arxiv:2104.02180]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2106.09685",
+    "status": 200,
+    "final": "https://arxiv.org/abs/2106.09685",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L72 [arxiv:2106.09685]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2107.04034",
+    "status": 200,
+    "final": "https://arxiv.org/abs/2107.04034",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L71 [arxiv:2107.04034]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2204.07137",
+    "status": 200,
+    "final": "https://arxiv.org/abs/2204.07137",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L70 [arxiv:2204.07137]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2205.14135",
+    "status": 200,
+    "final": "https://arxiv.org/abs/2205.14135",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L69 [arxiv:2205.14135]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2210.02747",
+    "status": 200,
+    "final": "https://arxiv.org/abs/2210.02747",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L68 [arxiv:2210.02747]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2210.03629",
+    "status": 200,
+    "final": "https://arxiv.org/abs/2210.03629",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L67 [ReAct]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2302.02948",
+    "status": 200,
+    "final": "https://arxiv.org/abs/2302.02948",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L66 [arxiv:2302.02948]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2303.04137",
+    "status": 200,
+    "final": "https://arxiv.org/abs/2303.04137",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L65 [Diffusion Policy]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2304.13705",
+    "status": 200,
+    "final": "https://arxiv.org/abs/2304.13705",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L64 [arxiv:2304.13705]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2305.16291",
+    "status": 200,
+    "final": "https://arxiv.org/abs/2305.16291",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L63 [Voyager]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2307.08691",
+    "status": 200,
+    "final": "https://arxiv.org/abs/2307.08691",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L62 [arxiv:2307.08691]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2308.15240",
+    "status": 200,
+    "final": "https://arxiv.org/abs/2308.15240",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L61 [3DGS]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2312.08344",
+    "status": 200,
+    "final": "https://arxiv.org/abs/2312.08344",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L60 [arxiv:2312.08344]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2312.14132",
+    "status": 200,
+    "final": "https://arxiv.org/abs/2312.14132",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L59 [DUSt3R]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2406.09246",
+    "status": 200,
+    "final": "https://arxiv.org/abs/2406.09246",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L58 [arxiv:2406.09246]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2408.00714",
+    "status": 200,
+    "final": "https://arxiv.org/abs/2408.00714",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L57 [arxiv:2408.00714]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2409.00588",
+    "status": 200,
+    "final": "https://arxiv.org/abs/2409.00588",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L56 [arxiv:2409.00588]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2410.19113",
+    "status": 200,
+    "final": "https://arxiv.org/abs/2410.19113",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L55 [arxiv:2410.19113]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2410.21229",
+    "status": 200,
+    "final": "https://arxiv.org/abs/2410.21229",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L54 [arxiv:2410.21229]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2503.02881",
+    "status": 200,
+    "final": "https://arxiv.org/abs/2503.02881",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L53 [arxiv:2503.02881]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2503.11651",
+    "status": 200,
+    "final": "https://arxiv.org/abs/2503.11651",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L52 [VGGT]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2503.14734",
+    "status": 200,
+    "final": "https://arxiv.org/abs/2503.14734",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L51 [arxiv:2503.14734]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2504.16054",
+    "status": 200,
+    "final": "https://arxiv.org/abs/2504.16054",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L50 [arxiv:2504.16054]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2506.07339",
+    "status": 200,
+    "final": "https://arxiv.org/abs/2506.07339",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L49 [arxiv:2506.07339]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2506.15799",
+    "status": 200,
+    "final": "https://arxiv.org/abs/2506.15799",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L48 [arxiv:2506.15799]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2508.08241",
+    "status": 200,
+    "final": "https://arxiv.org/abs/2508.08241",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L47 [arxiv:2508.08241]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2511.07820",
+    "status": 200,
+    "final": "https://arxiv.org/abs/2511.07820",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L46 [arxiv:2511.07820]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2512.01031",
+    "status": 200,
+    "final": "https://arxiv.org/abs/2512.01031",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L45 [arxiv:2512.01031]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2512.05964",
+    "status": 200,
+    "final": "https://arxiv.org/abs/2512.05964",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L44 [arxiv:2512.05964]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2602.07837",
+    "status": 200,
+    "final": "https://arxiv.org/abs/2602.07837",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L43 [arxiv:2602.07837]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2602.15922",
+    "status": 200,
+    "final": "https://arxiv.org/abs/2602.15922",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L42 [arxiv:2602.15922]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2603.16666",
+    "status": 200,
+    "final": "https://arxiv.org/abs/2603.16666",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L41 [arxiv:2603.16666]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2604.23073",
+    "status": 200,
+    "final": "https://arxiv.org/abs/2604.23073",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L40 [arxiv:2604.23073]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2605.03065",
+    "status": 200,
+    "final": "https://arxiv.org/abs/2605.03065",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L39 [arxiv:2605.03065]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2606.08015",
+    "status": 200,
+    "final": "https://arxiv.org/abs/2606.08015",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L38 [arxiv:2606.08015]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2606.17906",
+    "status": 200,
+    "final": "https://arxiv.org/abs/2606.17906",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L37 [arxiv:2606.17906]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2607.11689",
+    "status": 200,
+    "final": "https://arxiv.org/abs/2607.11689",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L36 [WAM-Brain]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2607.24008",
+    "status": 200,
+    "final": "https://arxiv.org/abs/2607.24008",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L35 [arxiv:2607.24008]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2608.02365",
+    "status": 200,
+    "final": "https://arxiv.org/abs/2608.02365",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L34 [arxiv:2608.02365]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2608.04404",
+    "status": 200,
+    "final": "https://arxiv.org/abs/2608.04404",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L33 [arxiv:2608.04404]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2610.15625",
+    "status": 200,
+    "final": "https://arxiv.org/abs/2610.15625",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L32 [arxiv:2610.15625]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2610.28480",
+    "status": 200,
+    "final": "https://arxiv.org/abs/2610.28480",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L31 [arxiv:2610.28480]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2610.36013",
+    "status": 200,
+    "final": "https://arxiv.org/abs/2610.36013",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L30 [OmniBrain-0]"
+    ]
+  },
+  {
+    "url": "https://arxiv.org/abs/2612.06021",
+    "status": 200,
+    "final": "https://arxiv.org/abs/2612.06021",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L29 [arxiv:2612.06021]"
+    ]
+  },
+  {
+    "url": "https://autoware.org",
+    "status": 200,
+    "final": "https://www.autoware.org/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L99 [autoware]"
+    ]
+  },
+  {
+    "url": "https://building-a-coding-agent-from-scratch-course.decodingai.com/",
+    "status": 200,
+    "final": "https://building-a-coding-agent-from-scratch-course.decodingai.com/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L109 [build-coding-agent]"
+    ]
+  },
+  {
+    "url": "https://carla.org",
+    "status": 200,
+    "final": "https://carla.org/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L101 [carla-res]"
+    ]
+  },
+  {
+    "url": "https://cs224r.stanford.edu/",
+    "status": 200,
+    "final": "https://cs224r.stanford.edu/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L122 [cs224r]"
+    ]
+  },
+  {
+    "url": "https://d2l.ai",
+    "status": 200,
+    "final": "https://d2l.ai/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L78 [d2l]"
+    ]
+  },
+  {
+    "url": "https://docs.nvidia.com/isaaclab/",
+    "status": 200,
+    "final": "https://docs.nvidia.com/isaaclab/isaac-lab",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L118 [isaac-lab-docs]"
+    ]
+  },
+  {
+    "url": "https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html",
+    "status": 200,
+    "final": "https://docs.opencv.org/4.13.0/d9/d0c/group__calib3d.html",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L132 [opencv-calib]"
+    ]
+  },
+  {
+    "url": "https://docs.ros.org/",
+    "status": 200,
+    "final": "https://docs.ros.org/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L38 [ros2-docs]"
+    ]
+  },
+  {
+    "url": "https://git-scm.com/book/zh/v2",
+    "status": 200,
+    "final": "https://git-scm.com/book/zh/v2",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L131 [git-pro]"
+    ]
+  },
+  {
+    "url": "https://github.com/Genesis-Embodied-AI/Genesis",
+    "status": 200,
+    "final": "https://github.com/Genesis-Embodied-AI/genesis-world",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L47 [genesis]"
+    ]
+  },
+  {
+    "url": "https://github.com/HexaFuture/HexaShell",
+    "status": 200,
+    "final": "https://github.com/HexaFuture/HexaShell",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L111 [hexashell]"
+    ]
+  },
+  {
+    "url": "https://github.com/IDEA-Research/GroundingDINO",
+    "status": 200,
+    "final": "https://github.com/IDEA-Research/GroundingDINO",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L135 [groundingdino]"
+    ]
+  },
+  {
+    "url": "https://github.com/MineDojo/Voyager",
+    "status": null,
+    "final": null,
+    "ok": false,
+    "note": "timeout",
+    "sources": [
+      "papers.md:L63 [Voyager]"
+    ]
+  },
+  {
+    "url": "https://github.com/NVIDIA/Isaac-GR00T",
+    "status": null,
+    "final": null,
+    "ok": false,
+    "note": "timeout",
+    "sources": [
+      "resources.md:L41 [groot]"
+    ]
+  },
+  {
+    "url": "https://github.com/NVlabs/FoundationPose",
+    "status": 200,
+    "final": "https://github.com/NVlabs/FoundationPose",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L134 [foundationpose]"
+    ]
+  },
+  {
+    "url": "https://github.com/NVlabs/GR00T-WholeBodyControl",
+    "status": 200,
+    "final": "https://github.com/NVlabs/GR00T-WholeBodyControl",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L136 [gr00t-wbc]"
+    ]
+  },
+  {
+    "url": "https://github.com/Newton-Physics/newton",
+    "status": 200,
+    "final": "https://github.com/Newton-Physics/newton",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L117 [newton-physics]"
+    ]
+  },
+  {
+    "url": "https://github.com/Physical-Intelligence/openpi",
+    "status": 200,
+    "final": "https://github.com/Physical-Intelligence/openpi",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L137 [pi-openpi]"
+    ]
+  },
+  {
+    "url": "https://github.com/RLinf/RLinf",
+    "status": 200,
+    "final": "https://github.com/RLinf/RLinf",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L113 [rlinf]"
+    ]
+  },
+  {
+    "url": "https://github.com/TransformerLensOrg/TransformerLens",
+    "status": 200,
+    "final": "https://github.com/TransformerLensOrg/TransformerLens",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L95 [transformerlens]"
+    ]
+  },
+  {
+    "url": "https://github.com/commaai/openpilot",
+    "status": 200,
+    "final": "https://github.com/commaai/openpilot",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L100 [openpilot]"
+    ]
+  },
+  {
+    "url": "https://github.com/ethz-asl/kalibr",
+    "status": 200,
+    "final": "https://github.com/ethz-asl/kalibr",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L129 [kalibr]"
+    ]
+  },
+  {
+    "url": "https://github.com/facebookresearch/sam2",
+    "status": 200,
+    "final": "https://github.com/facebookresearch/sam2",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L133 [sam2]"
+    ]
+  },
+  {
+    "url": "https://github.com/facebookresearch/vggt",
+    "status": null,
+    "final": null,
+    "ok": false,
+    "note": "timeout",
+    "sources": [
+      "papers.md:L52 [VGGT]"
+    ]
+  },
+  {
+    "url": "https://github.com/facebookresearch/xformers",
+    "status": 200,
+    "final": "https://github.com/facebookresearch/xformers",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L96 [xformers]"
+    ]
+  },
+  {
+    "url": "https://github.com/ggerganov/llama.cpp",
+    "status": 200,
+    "final": "https://github.com/ggml-org/llama.cpp",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L97 [llama-cpp]"
+    ]
+  },
+  {
+    "url": "https://github.com/google-deepmind/mujoco",
+    "status": null,
+    "final": null,
+    "ok": false,
+    "note": "timeout",
+    "sources": [
+      "resources.md:L39 [mujoco]"
+    ]
+  },
+  {
+    "url": "https://github.com/google-deepmind/mujoco_menagerie",
+    "status": 200,
+    "final": "https://github.com/google-deepmind/mujoco_menagerie",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L116 [mujoco-menagerie]"
+    ]
+  },
+  {
+    "url": "https://github.com/google-deepmind/mujoco_playground",
+    "status": 200,
+    "final": "https://github.com/google-deepmind/mujoco_playground",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L115 [mujoco-playground]"
+    ]
+  },
+  {
+    "url": "https://github.com/google-deepmind/open_x_embodiment",
+    "status": 200,
+    "final": "https://github.com/google-deepmind/open_x_embodiment",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L44 [openx]"
+    ]
+  },
+  {
+    "url": "https://github.com/graphdeco-inria/gaussian-splatting",
+    "status": null,
+    "final": null,
+    "ok": false,
+    "note": "timeout",
+    "sources": [
+      "papers.md:L61 [3DGS]"
+    ]
+  },
+  {
+    "url": "https://github.com/huggingface/lerobot",
+    "status": 200,
+    "final": "https://github.com/huggingface/lerobot",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L43 [lerobot]"
+    ]
+  },
+  {
+    "url": "https://github.com/huggingface/peft",
+    "status": 200,
+    "final": "https://github.com/huggingface/peft",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L106 [hf-peft]"
+    ]
+  },
+  {
+    "url": "https://github.com/huggingface/smolagents",
+    "status": 200,
+    "final": "https://github.com/huggingface/smolagents",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L107 [hf-smolagents]"
+    ]
+  },
+  {
+    "url": "https://github.com/huggingface/transformers",
+    "status": null,
+    "final": null,
+    "ok": false,
+    "note": "timeout",
+    "sources": [
+      "resources.md:L37 [transformers]"
+    ]
+  },
+  {
+    "url": "https://github.com/huggingface/trl",
+    "status": 200,
+    "final": "https://github.com/huggingface/trl",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L105 [hf-trl]"
+    ]
+  },
+  {
+    "url": "https://github.com/isaac-sim/IsaacLab",
+    "status": null,
+    "final": null,
+    "ok": false,
+    "note": "timeout",
+    "sources": [
+      "resources.md:L40 [isaac-lab]"
+    ]
+  },
+  {
+    "url": "https://github.com/jessevig/bertviz",
+    "status": 200,
+    "final": "https://github.com/jessevig/bertviz",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L94 [bertviz]"
+    ]
+  },
+  {
+    "url": "https://github.com/karpathy/minbpe",
+    "status": 200,
+    "final": "https://github.com/karpathy/minbpe",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L93 [minbpe]"
+    ]
+  },
+  {
+    "url": "https://github.com/karpathy/nanoGPT",
+    "status": 200,
+    "final": "https://github.com/karpathy/nanoGPT",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L92 [nanogpt]"
+    ]
+  },
+  {
+    "url": "https://github.com/leggedrobotics/rsl_rl",
+    "status": 200,
+    "final": "https://github.com/leggedrobotics/rsl_rl",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L119 [rsl-rl]"
+    ]
+  },
+  {
+    "url": "https://github.com/marcoesposito1988/easy_handeye2",
+    "status": 200,
+    "final": "https://github.com/marcoesposito1988/easy_handeye2",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L128 [easy-handeye]"
+    ]
+  },
+  {
+    "url": "https://github.com/naver/dust3r",
+    "status": null,
+    "final": null,
+    "ok": false,
+    "note": "timeout",
+    "sources": [
+      "papers.md:L59 [DUSt3R]"
+    ]
+  },
+  {
+    "url": "https://github.com/nvidia-cosmos",
+    "status": 200,
+    "final": "https://github.com/nvidia-cosmos",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L42 [cosmos]"
+    ]
+  },
+  {
+    "url": "https://github.com/openai/CLIP",
+    "status": null,
+    "final": null,
+    "ok": false,
+    "note": "timeout",
+    "sources": [
+      "papers.md:L74 [CLIP]"
+    ]
+  },
+  {
+    "url": "https://github.com/real-stanford/diffusion_policy",
+    "status": 200,
+    "final": "https://github.com/real-stanford/diffusion_policy",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L65 [Diffusion Policy]"
+    ]
+  },
+  {
+    "url": "https://github.com/roboterax/Fast-RUA",
+    "status": 200,
+    "final": "https://github.com/roboterax/Fast-RUA",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L112 [fast-rua]"
+    ]
+  },
+  {
+    "url": "https://github.com/state-spaces/mamba",
+    "status": 200,
+    "final": "https://github.com/state-spaces/mamba",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L46 [mamba]"
+    ]
+  },
+  {
+    "url": "https://github.com/vllm-project/vllm",
+    "status": 200,
+    "final": "https://github.com/vllm-project/vllm",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L45 [vllm]"
+    ]
+  },
+  {
+    "url": "https://github.com/ysymyth/ReAct",
+    "status": null,
+    "final": null,
+    "ok": false,
+    "note": "timeout",
+    "sources": [
+      "papers.md:L67 [ReAct]"
+    ]
+  },
+  {
+    "url": "https://github.com/zengxiong111/Foundation_of_Embodied_AI",
+    "status": 200,
+    "final": "https://github.com/zengxiong111/Foundation_of_Embodied_AI",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L104 [feai-course]"
+    ]
+  },
+  {
+    "url": "https://huggingface.co/",
+    "status": null,
+    "final": null,
+    "ok": false,
+    "note": "timeout",
+    "sources": [
+      "resources.md:L36 [hf-hub]"
+    ]
+  },
+  {
+    "url": "https://huggingface.co/learn/agents-course",
+    "status": null,
+    "final": null,
+    "ok": false,
+    "note": "timeout",
+    "sources": [
+      "resources.md:L108 [hf-agents-course]"
+    ]
+  },
+  {
+    "url": "https://huggingface.co/papers",
+    "status": null,
+    "final": null,
+    "ok": false,
+    "note": "timeout",
+    "sources": [
+      "resources.md:L91 [hf-daily-papers]"
+    ]
+  },
+  {
+    "url": "https://jalammar.github.io/illustrated-gpt2/",
+    "status": 200,
+    "final": "https://jalammar.github.io/illustrated-gpt2/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L84 [illustrated-gpt2]"
+    ]
+  },
+  {
+    "url": "https://jalammar.github.io/illustrated-transformer/",
+    "status": 200,
+    "final": "https://jalammar.github.io/illustrated-transformer/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L83 [illustrated-transformer]"
+    ]
+  },
+  {
+    "url": "https://karpathy.ai/zero-to-hero.html",
+    "status": 200,
+    "final": "https://karpathy.ai/zero-to-hero.html",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L81 [karpathy-z2h]"
+    ]
+  },
+  {
+    "url": "https://lilianweng.github.io/posts/2018-06-24-attention/",
+    "status": 200,
+    "final": "https://lilianweng.github.io/posts/2018-06-24-attention/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L85 [lilian-attention]"
+    ]
+  },
+  {
+    "url": "https://modernrobotics.northwestern.edu/",
+    "status": 200,
+    "final": "https://modernrobotics.northwestern.edu/nu-gm-book-resource/foundations-of-robot-motion/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L123 [modern-robotics]"
+    ]
+  },
+  {
+    "url": "https://moveit.picknik.ai/",
+    "status": 200,
+    "final": "https://moveit.picknik.ai/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L127 [moveit2]"
+    ]
+  },
+  {
+    "url": "https://paperswithcode.com",
+    "status": null,
+    "final": null,
+    "ok": false,
+    "note": "timeout",
+    "sources": [
+      "resources.md:L90 [pwc]"
+    ]
+  },
+  {
+    "url": "https://public-bots.github.io/OmniBrain-0",
+    "status": 200,
+    "final": "https://public-bots.github.io/OmniBrain-0/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L30 [OmniBrain-0]"
+    ]
+  },
+  {
+    "url": "https://pytorch.org/docs/stable/",
+    "status": 200,
+    "final": "https://docs.pytorch.org/docs/stable/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L35 [pytorch-docs]"
+    ]
+  },
+  {
+    "url": "https://rail.eecs.berkeley.edu/deeprlcourse/",
+    "status": 200,
+    "final": "https://rail.eecs.berkeley.edu/deeprlcourse/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L121 [berkeley-deeprl]"
+    ]
+  },
+  {
+    "url": "https://rlinf.readthedocs.io/",
+    "status": 200,
+    "final": "https://rlinf.readthedocs.io/en/latest/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L114 [rlinf-docs]"
+    ]
+  },
+  {
+    "url": "https://royfeatherstone.org/spatial/index.html",
+    "status": 200,
+    "final": "https://royfeatherstone.org/spatial/index.html",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L125 [featherstone-spatial]"
+    ]
+  },
+  {
+    "url": "https://selfdrivingcars.mit.edu",
+    "status": null,
+    "final": null,
+    "ok": false,
+    "note": "conn: HTTPSConnectionPool(host='selfdrivingcars.mit.edu'",
+    "sources": [
+      "resources.md:L102 [mit-sdcs]"
+    ]
+  },
+  {
+    "url": "https://spinningup.openai.com/",
+    "status": 200,
+    "final": "https://spinningup.openai.com/en/latest/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L120 [spinningup]"
+    ]
+  },
+  {
+    "url": "https://tingdeliu.github.io/AI-Agent-Survey/",
+    "status": 200,
+    "final": "https://tingdeliu.github.io/AI-Agent-Survey/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L70 [ai-agent-survey]",
+      "research.md:L70 [AI Agent]"
+    ]
+  },
+  {
+    "url": "https://tingdeliu.github.io/Agentic-Navigation-Papers/",
+    "status": 200,
+    "final": "https://tingdeliu.github.io/Agentic-Navigation-Papers/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L63 [agentic-nav-papers]",
+      "research.md:L63 [具身导航]"
+    ]
+  },
+  {
+    "url": "https://tingdeliu.github.io/Deep-Learning-Survey/",
+    "status": 200,
+    "final": "https://tingdeliu.github.io/Deep-Learning-Survey/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L53 [dl-survey]",
+      "research.md:L53 [人工智能]"
+    ]
+  },
+  {
+    "url": "https://tingdeliu.github.io/Embodied-Agent-Harness-Survey/",
+    "status": 200,
+    "final": "https://tingdeliu.github.io/Embodied-Agent-Harness-Survey/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L65 [embodied-agent-survey]",
+      "research.md:L65 [具身Agent]"
+    ]
+  },
+  {
+    "url": "https://tingdeliu.github.io/Embodied-Agent-Papers/",
+    "status": 200,
+    "final": "https://tingdeliu.github.io/Embodied-Agent-Papers/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L66 [embodied-agent-papers]",
+      "research.md:L66 [具身Agent]"
+    ]
+  },
+  {
+    "url": "https://tingdeliu.github.io/Harness-Engineering/",
+    "status": 200,
+    "final": "https://tingdeliu.github.io/Harness-Engineering/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L71 [harness-engineering]",
+      "research.md:L71 [AI Agent]"
+    ]
+  },
+  {
+    "url": "https://tingdeliu.github.io/LLM-Training-Survey/",
+    "status": 200,
+    "final": "https://tingdeliu.github.io/LLM-Training-Survey/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L55 [llm-survey]",
+      "research.md:L55 [大小模型]"
+    ]
+  },
+  {
+    "url": "https://tingdeliu.github.io/Machine-Learning-Survey/",
+    "status": 200,
+    "final": "https://tingdeliu.github.io/Machine-Learning-Survey/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L52 [ml-survey]",
+      "research.md:L52 [人工智能]"
+    ]
+  },
+  {
+    "url": "https://tingdeliu.github.io/Python-Engineering-Survey/",
+    "status": 200,
+    "final": "https://tingdeliu.github.io/Python-Engineering-Survey/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L77 [python-eng-survey]",
+      "research.md:L77 [工程实践]"
+    ]
+  },
+  {
+    "url": "https://tingdeliu.github.io/ROS2-Survey/",
+    "status": 200,
+    "final": "https://tingdeliu.github.io/ROS2-Survey/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L76 [ros2-survey]",
+      "research.md:L76 [工程实践]"
+    ]
+  },
+  {
+    "url": "https://tingdeliu.github.io/Reinforcement-Learning-Survey/",
+    "status": 200,
+    "final": "https://tingdeliu.github.io/Reinforcement-Learning-Survey/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L54 [rl-survey]",
+      "research.md:L54 [人工智能]"
+    ]
+  },
+  {
+    "url": "https://tingdeliu.github.io/Robot-Navigation-Survey/",
+    "status": 200,
+    "final": "https://tingdeliu.github.io/Robot-Navigation-Survey/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L64 [robot-nav-survey]",
+      "research.md:L64 [具身导航]"
+    ]
+  },
+  {
+    "url": "https://tingdeliu.github.io/Spatial-Intelligence-Papers/",
+    "status": 200,
+    "final": "https://tingdeliu.github.io/Spatial-Intelligence-Papers/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L68 [spatial-papers]",
+      "research.md:L68 [物理AI]"
+    ]
+  },
+  {
+    "url": "https://tingdeliu.github.io/Spatial-Intelligence-Survey/",
+    "status": 200,
+    "final": "https://tingdeliu.github.io/Spatial-Intelligence-Survey/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L67 [spatial-survey]",
+      "research.md:L67 [物理AI]"
+    ]
+  },
+  {
+    "url": "https://tingdeliu.github.io/VLA-Papers/",
+    "status": 200,
+    "final": "https://tingdeliu.github.io/VLA-Papers/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L58 [vla-papers]",
+      "research.md:L58 [具身大脑]"
+    ]
+  },
+  {
+    "url": "https://tingdeliu.github.io/VLA-Survey/",
+    "status": 200,
+    "final": "https://tingdeliu.github.io/VLA-Survey/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L57 [vla-survey]",
+      "research.md:L57 [具身大脑]"
+    ]
+  },
+  {
+    "url": "https://tingdeliu.github.io/VLM-Survey/",
+    "status": 200,
+    "final": "https://tingdeliu.github.io/VLM-Survey/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L56 [vlm-survey]",
+      "research.md:L56 [大小模型]"
+    ]
+  },
+  {
+    "url": "https://tingdeliu.github.io/VLN-Papers-Extended/",
+    "status": 200,
+    "final": "https://tingdeliu.github.io/VLN-Papers-Extended/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L61 [vln-papers-extended]",
+      "research.md:L61 [具身导航]"
+    ]
+  },
+  {
+    "url": "https://tingdeliu.github.io/VLN-Papers-Outdoor/",
+    "status": 200,
+    "final": "https://tingdeliu.github.io/VLN-Papers-Outdoor/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L62 [vln-papers-outdoor]",
+      "research.md:L62 [具身导航]"
+    ]
+  },
+  {
+    "url": "https://tingdeliu.github.io/VLN-Papers/",
+    "status": 200,
+    "final": "https://tingdeliu.github.io/VLN-Papers/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L60 [vln-papers]",
+      "research.md:L60 [具身导航]"
+    ]
+  },
+  {
+    "url": "https://tingdeliu.github.io/VLN-Survey/",
+    "status": 200,
+    "final": "https://tingdeliu.github.io/VLN-Survey/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L59 [vln-survey]",
+      "research.md:L59 [具身导航]"
+    ]
+  },
+  {
+    "url": "https://tingdeliu.github.io/World-Models-Survey/",
+    "status": 200,
+    "final": "https://tingdeliu.github.io/World-Models-Survey/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L69 [world-models-survey]",
+      "research.md:L69 [物理AI]"
+    ]
+  },
+  {
+    "url": "https://underactuated.mit.edu/",
+    "status": 200,
+    "final": "https://underactuated.mit.edu/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L124 [underactuated]"
+    ]
+  },
+  {
+    "url": "https://vercel.com/academy/build-ai-agent-harness",
+    "status": 200,
+    "final": "https://vercel.com/academy/build-ai-agent-harness",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L110 [vercel-agent-harness]"
+    ]
+  },
+  {
+    "url": "https://vggt.github.io/",
+    "status": 404,
+    "final": "https://vggt.github.io/",
+    "ok": false,
+    "note": "HTTP 404",
+    "sources": [
+      "papers.md:L52 [VGGT]"
+    ]
+  },
+  {
+    "url": "https://voyager.minedojo.org/",
+    "status": 200,
+    "final": "https://voyager.minedojo.org/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "papers.md:L63 [Voyager]"
+    ]
+  },
+  {
+    "url": "https://web.stanford.edu/class/cs224n/",
+    "status": 200,
+    "final": "https://web.stanford.edu/class/cs224n/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L79 [cs224n]"
+    ]
+  },
+  {
+    "url": "https://web.stanford.edu/class/cs25/",
+    "status": 200,
+    "final": "https://web.stanford.edu/class/cs25/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L80 [cs25]"
+    ]
+  },
+  {
+    "url": "https://www.3blue1brown.com",
+    "status": 200,
+    "final": "https://www.3blue1brown.com/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L82 [b3-gpt]"
+    ]
+  },
+  {
+    "url": "https://www.alphaxiv.org/",
+    "status": 200,
+    "final": "https://www.alphaxiv.org/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L48 [alphaxiv]"
+    ]
+  },
+  {
+    "url": "https://www.deeplearningbook.org",
+    "status": 200,
+    "final": "https://www.deeplearningbook.org/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L87 [deeplearningbook]"
+    ]
+  },
+  {
+    "url": "https://www.ethercat.org/en/technology.html",
+    "status": 200,
+    "final": "https://www.ethercat.org/en/technology.html",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L130 [ethercat]"
+    ]
+  },
+  {
+    "url": "https://www.jiqizhixin.com/",
+    "status": 200,
+    "final": "https://www.jiqizhixin.com/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L49 [jiqizhixin]"
+    ]
+  },
+  {
+    "url": "https://www.pi.website/research/real_time_chunking",
+    "status": 200,
+    "final": "https://www.pi.website/research/real_time_chunking",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L126 [realtime-chunking]"
+    ]
+  },
+  {
+    "url": "https://www.semanticscholar.org",
+    "status": 200,
+    "final": "https://www.semanticscholar.org/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L89 [semanticscholar]"
+    ]
+  },
+  {
+    "url": "https://www.shenlanxueyuan.com/",
+    "status": 200,
+    "final": "https://www.shenlanxueyuan.com/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L51 [shenlan-academy]"
+    ]
+  },
+  {
+    "url": "https://www.zdjszx.com/",
+    "status": 200,
+    "final": "https://www.zdjszx.com/",
+    "ok": true,
+    "note": "",
+    "sources": [
+      "resources.md:L50 [autodriving-heart]"
+    ]
+  }
+]

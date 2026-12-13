@@ -985,9 +985,6 @@ $$
 
 ## 公开资源
 
-- [动手学机器学习（在线章节）](https://github.com/cnmlcn/handbook-ML)
-- [EM 算法详解（科普中国/机器之心）](https://www.cs.cmu.edu/~awm/papers/em-tutorial.pdf)
-- [Sutton & GMM/EM 推导](https://www.nature.com/articles/s42256-020-00268-1)
 ## 关联技能点
 
 → `naive-bayes`、`ml-cluster`、`hmm`、`math-prob`、`rec-system`

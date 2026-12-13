@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 15:50"
+updated_at = "2026-12-13 20:30"
 version = 2
 description = "句法分析：成分句法（CFG、CKY、内向算法、双仿射跨度打分、基于转移）与依存句法（Eisner、MST、arc 打分、转移系统），含图算法、损失、代码骨架与面试追问链。以动手学自然语言处理句法章节为主体。"
 math = true
@@ -111,7 +111,6 @@ def cky(scores, mask):
 
 ## 推荐学习资源
 
-- [动手学自然语言处理（Hands-on NLP）](https://hnlp.boyuai.com/)
 - [SuPar：句子级结构化预测工具包](https://github.com/yzhangcs/parser)
 - [STANZA 依存句法分析](https://stanfordnlp.github.io/stanza/)
 - [Neural Dependency Parsing (Chen & Manning, 2014)](https://aclanthology.org/P14-1062/)

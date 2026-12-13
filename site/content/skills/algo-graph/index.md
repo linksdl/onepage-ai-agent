@@ -6,7 +6,7 @@ level = "入门"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 20:30"
 version = 2
 description = "图论：邻接矩阵/表、BFS/DFS、拓扑排序（Kahn）、最短路（Dijkstra/Bellman-Ford/Floyd）、MST（Kruskal/Prim），含对比表与面试追问链。"
 math = false
@@ -93,7 +93,6 @@ flowchart TD
 - [VisuAlgo 算法可视化](https://visualgo.net/en)
 - [《算法导论》CLRS 官网](https://www.clrs.cc/)
 - [LeetCode 题库](https://leetcode.com/)
-- [cp-algorithms 图论](https://cp-algorithms.com/graph/)
 
 ## 关联技能点
 

@@ -119,7 +119,6 @@ UNKNOWN 是最重要也最容易被忽略的状态：
 
 - [Stripe Idempotent Requests 文档](https://docs.stripe.com/api/idempotent_requests)
 - [AWS 幂等性模式](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/idempotent-consumer.html)
-- [Microsoft Idempotency 指南](https://learn.microsoft.com/en-us/azure/architecture/best-practices/idempotency)
 - [Saga 模式论文](https://www.cs.cornell.edu/andru/cs711/2002fa/reading/sagas.pdf)
 - [LangGraph 官方文档](https://langchain-ai.github.io/langgraph/)
 

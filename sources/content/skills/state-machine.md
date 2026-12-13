@@ -122,7 +122,7 @@ def advance(state, event, ctx):
 
 - [LangGraph 官方文档](https://langchain-ai.github.io/langgraph/)
 - [ReAct 论文 (arXiv:2210.03629)](https://arxiv.org/abs/2210.03629)
-- [LlamaIndex Agents](https://docs.llamaindex.ai/en/stable/module_guides/delegating/)
+- [LlamaIndex Agents](https://docs.llamaindex.ai/en/stable/)
 - [AWS Step Functions 状态机概念](https://docs.aws.amazon.com/step-functions/latest/dg/concepts-state.html)
 
 ## 关联技能点

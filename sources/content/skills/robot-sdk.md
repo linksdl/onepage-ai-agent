@@ -92,7 +92,6 @@ rclpy.init(); rclpy.spin(CmdNode())
 - [ROS2 官方文档](https://docs.ros.org/en/rolling/index.html)
 - [ros2_control 文档](https://control.ros.org/)
 - [unitree_sdk2 GitHub](https://github.com/unitreerobotics/unitree_sdk2)
-- [libfranka 文档](https://frankaemika.github.io/docs/)
 
 ## 关联技能点
 

@@ -88,7 +88,6 @@ DAgger 与 ACT 从不同角度缓解 BC 问题，可结合。
 
 ## 推荐学习资源
 
-- [DAgger 论文（Ross 等）](https://www.ri.cmu.edu/pub_files/2011/4/Ross-Algorithms-Incurring-Expert-Annotations.pdf)
 - [Behavior Cloning 综述 (arXiv:2306.09317)](https://arxiv.org/abs/2306.09317)
 - [HG-DAgger (arXiv:1908.06158)](https://arxiv.org/abs/1908.06158)
 - [ imitation learning 教程](https://cs224r.stanford.edu/)

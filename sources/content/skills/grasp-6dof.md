@@ -84,7 +84,6 @@ success = check_lift_and_force()             # 抬起 + 力反馈确认
 ## 推荐学习资源
 
 - [GraspNet 论文与代码](https://github.com/graspnet/graspnet-baseline)
-- [AnyGrasp 项目主页](https://github.com/graspnet/anygrasp)
 - [MoveIt2 官方文档](https://moveit.picknik.ai/)
 - [FCL 碰撞检测库](https://github.com/flexible-collision-library/fcl)
 

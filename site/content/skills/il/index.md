@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 17:53"
+updated_at = "2026-12-13 20:30"
 version = 6
 description = "模仿学习（Imitation Learning）：行为克隆 BC、DAgger、逆强化学习 IRL、生成对抗模仿学习 GAIL、从观察模仿、第三视角/单样本模仿、Diffusion Policy。以经典论文与综述为主体，含方法对比、公式、面试追问链与公开资源。"
 math = true
@@ -111,7 +111,6 @@ $$
 
 - Imitation Learning 综述（Hussein et al. 2017）：<https://arxiv.org/abs/1705.08841>
 - GAIL 原论文（Ho & Ermon 2016）：<https://arxiv.org/abs/1606.03476>
-- DAgger 论文（Ross et al. 2011）：<https://www.ri.cmu.edu/pub_files/2011/4/Ross-Algorithms-Incurring-Expert-Annotations.pdf>
 - Diffusion Policy（Chi et al. 2023）：<https://arxiv.org/abs/2303.08737>
 - CS234 Imitation Learning 讲义：<http://cs234.stanford.edu/lectures/lecture-13-imitation-learning.pdf>
 

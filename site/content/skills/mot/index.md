@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 20:30"
 version = 2
 description = "多目标跟踪：检测驱动跟踪范式、数据关联（匈牙利/JPDA）、卡尔曼滤波轨迹预测、ReID 关联、ByteTrack 与 DeepSORT，含流程、对比表、代码与面试追问链。"
 math = true
@@ -85,7 +85,6 @@ cost = motion_dist + 0.5 * appearance_dist
 
 - [ByteTrack: Multi-Object Tracking by Associating Every Detection Box](https://arxiv.org/abs/2110.06864)
 - [Deep SORT: Simple Online and Realtime Tracking with a Deep Association Metric](https://arxiv.org/abs/1703.07402)
-- [MOT 综述与 benchmark](https://www.motchallenge.net/)
 
 ## 关联技能点
 

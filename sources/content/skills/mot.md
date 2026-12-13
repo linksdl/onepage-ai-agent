@@ -78,7 +78,6 @@ cost = motion_dist + 0.5 * appearance_dist
 
 - [ByteTrack: Multi-Object Tracking by Associating Every Detection Box](https://arxiv.org/abs/2110.06864)
 - [Deep SORT: Simple Online and Realtime Tracking with a Deep Association Metric](https://arxiv.org/abs/1703.07402)
-- [MOT 综述与 benchmark](https://www.motchallenge.net/)
 
 ## 关联技能点
 

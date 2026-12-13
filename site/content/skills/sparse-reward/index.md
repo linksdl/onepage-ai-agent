@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 20:30"
 version = 2
 description = "稀疏奖励与内在激励：奖励塑形、HER、课程学习、ICM 好奇心与 Reward Hacking。"
 math = true
@@ -131,7 +131,6 @@ def her_relabel(transition, achieved_goal_fn, strategy="final"):
 ## 推荐学习资源
 
 - [Hindsight Experience Replay (arXiv:1707.01495)](https://arxiv.org/abs/1707.01495)
-- [Policy Invariance Under Reward Transformations](https://www.cs.cmu.edu/~mmv/papers/99icml-041-ng.pdf)
 - [Curiosity-driven Exploration by Self-supervised Prediction (arXiv:1705.05363)](https://arxiv.org/abs/1705.05363)
 - [Stable-Baselines3 文档](https://stable-baselines3.readthedocs.io/)
 

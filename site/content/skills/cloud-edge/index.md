@@ -6,7 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 20:30"
 version = 2
 description = "端云协同：云端大模型 + 端侧小模型分工、云端 rollout/端侧控制、断连降级与隐私，含对比表与面试追问链。"
 math = false
@@ -85,7 +85,6 @@ flowchart TD
 ## 推荐学习资源
 
 - [Edge AI / Cloud-Edge 协同综述 (arXiv:2311.03251)](https://arxiv.org/abs/2311.03251)
-- [NVIDIA DRIVE Constellation](https://www.nvidia.com/en-us/auto/drive-constellation/)
 - [MLC-LLM 文档](https://llm.mlc.ai/docs/)
 - [Ollama 官网](https://ollama.com/)
 

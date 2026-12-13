@@ -77,7 +77,7 @@ flowchart TD
 
 ## 推荐学习资源
 
-- [vLLM 性能调优文档](https://docs.vllm.ai/en/latest/serving/optimization.html)
+- [vLLM 性能调优文档](https://docs.vllm.ai/en/latest/)
 - [SGLang 文档](https://docs.sglang.ai/)
 - [LLM 推理性能分析](https://arxiv.org/abs/2401.09670)
 

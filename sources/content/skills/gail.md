@@ -112,7 +112,6 @@ flowchart TD
 
 - [Generative Adversarial Imitation Learning (arXiv:1606.03476)](https://arxiv.org/abs/1606.03476)
 - [Adversarial Inverse Reinforcement Learning (arXiv:1710.11248)](https://arxiv.org/abs/1710.11248)
-- [DAgger 论文](https://www.ri.cmu.edu/pub_files/2011/4/Ross-Algorithms-Incurring-Expert-Annotations.pdf)
 - [A Survey of Imitation Learning (arXiv:2306.09317)](https://arxiv.org/abs/2306.09317)
 - [OpenAI Spinning Up：RL 算法实践](https://spinningup.openai.com/en/latest/)
 

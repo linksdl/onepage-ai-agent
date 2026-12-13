@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 20:30"
 version = 2
 description = "接触力学：摩擦锥、接触动力学建模、软接触与抓取力学，机器人操作稳定性的物理基础，含对比表与面试追问链。"
 math = false
@@ -76,7 +76,6 @@ flowchart TD
 ## 推荐学习资源
 
 - [Modern Robotics 教材（接触章节）](https://modernrobotics.northwestern.edu/)
-- [Robotics: Modelling, Planning and Control (Siciliano)](https://link.springer.com/book/10.1007/978-1-4471-7411-1)
 - [A Mathematical Introduction to Robotic Manipulation (Murray 等)](https://www.cds.caltech.edu/~murray/books/MLS/pdf/mls94-complete.pdf)
 - [Peter Corke Robotics Toolbox](https://petercorke.com/toolboxes/robotics-toolbox/)
 

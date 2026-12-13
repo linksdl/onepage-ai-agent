@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 15:50"
+updated_at = "2026-12-13 20:30"
 version = 2
 description = "篇章与语义分析：共指消解（提及检测/提及聚类、双仿射打分、e2e 模型）、WordNet 词义资源（同义词集/上位下位词/词义相似度），含打分公式、代码骨架与面试追问链。以动手学自然语言处理篇章/语义分析章节为主体。"
 math = true
@@ -87,7 +87,6 @@ def coref_scores(word_features):
 
 ## 推荐学习资源
 
-- [动手学自然语言处理（Hands-on NLP）](https://hnlp.boyuai.com/)
 - [WordNet 官方站点](https://wordnet.princeton.edu/)
 - [End-to-end Neural Coreference Resolution (Lee et al., 2017)](https://aclanthology.org/D17-1283/)
 - [SpanBERT (Joshi et al., 2020)](https://aclanthology.org/2020.tacl-1.18/)

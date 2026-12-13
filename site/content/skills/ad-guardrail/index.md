@@ -6,7 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 20:30"
 version = 2
 description = "驾驶安全护栏：RSS 责任敏感安全模型、形式化安全判据、规则兜底与安全降级策略，含对比表与面试追问链。"
 math = false
@@ -90,7 +90,6 @@ RSS 由 Mobileye 提出，用五条形式化常识规则把"安全驾驶"变成�
 
 - [RSS 论文 (arXiv:1707.06528)](https://arxiv.org/abs/1707.06528)
 - [SOTIF ISO 21448 介绍](https://www.iso.org/standard/77490.html)
-- [Mobileye RSS 白皮书](https://www.mobileye.com/responsibility-sensitive-safety/)
 - [OWASP LLM Top 10](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
 
 ## 关联技能点

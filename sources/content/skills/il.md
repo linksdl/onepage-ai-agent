@@ -104,7 +104,6 @@ $$
 
 - Imitation Learning 综述（Hussein et al. 2017）：<https://arxiv.org/abs/1705.08841>
 - GAIL 原论文（Ho & Ermon 2016）：<https://arxiv.org/abs/1606.03476>
-- DAgger 论文（Ross et al. 2011）：<https://www.ri.cmu.edu/pub_files/2011/4/Ross-Algorithms-Incurring-Expert-Annotations.pdf>
 - Diffusion Policy（Chi et al. 2023）：<https://arxiv.org/abs/2303.08737>
 - CS234 Imitation Learning 讲义：<http://cs234.stanford.edu/lectures/lecture-13-imitation-learning.pdf>
 

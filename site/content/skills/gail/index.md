@@ -6,7 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 20:30"
 version = 2
 description = "GAIL 对抗模仿学习：判别器区分专家与策略轨迹，把对抗信号转成 RL 奖励，覆盖占用度量匹配、BC/DAgger/AIRL 对比、训练稳定性与工程评估。"
 math = false
@@ -119,7 +119,6 @@ flowchart TD
 
 - [Generative Adversarial Imitation Learning (arXiv:1606.03476)](https://arxiv.org/abs/1606.03476)
 - [Adversarial Inverse Reinforcement Learning (arXiv:1710.11248)](https://arxiv.org/abs/1710.11248)
-- [DAgger 论文](https://www.ri.cmu.edu/pub_files/2011/4/Ross-Algorithms-Incurring-Expert-Annotations.pdf)
 - [A Survey of Imitation Learning (arXiv:2306.09317)](https://arxiv.org/abs/2306.09317)
 - [OpenAI Spinning Up：RL 算法实践](https://spinningup.openai.com/en/latest/)
 

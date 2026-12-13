@@ -119,7 +119,6 @@ def validate_episode(ep):
 
 - [LeRobot 项目](https://github.com/huggingface/lerobot)
 - [ALOHA / ACT 论文 (arXiv:2304.13705)](https://arxiv.org/abs/2304.13705)
-- [UMI: Universal Manipulation Interface](https://umi-acquisition.github.io/)
 - [RT-2 论文 (arXiv:2307.15809)](https://arxiv.org/abs/2307.15809)
 
 ## 关联技能点

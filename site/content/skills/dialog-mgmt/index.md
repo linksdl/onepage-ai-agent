@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 20:30"
 version = 2
 description = "多轮对话管理：对话状态跟踪、槽位管理、上下文衔接与话题切换，含对比表与面试追问链。"
 math = false
@@ -84,7 +84,7 @@ DST 维护对话的**信念状态**（belief state）：用户意图 + 槽位-�
 - [ReAct 论文 (arXiv:2210.03629)](https://arxiv.org/abs/2210.03629)
 - [LangGraph 官方文档（State/记忆）](https://langchain-ai.github.io/langgraph/)
 - [任务型对话 DST 综述](https://arxiv.org/abs/1708.05138)
-- [LlamaIndex Agents](https://docs.llamaindex.ai/en/stable/module_guides/delegating/)
+- [LlamaIndex Agents](https://docs.llamaindex.ai/en/stable/)
 
 ## 关联技能点
 

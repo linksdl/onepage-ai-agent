@@ -80,7 +80,6 @@ def coref_scores(word_features):
 
 ## 推荐学习资源
 
-- [动手学自然语言处理（Hands-on NLP）](https://hnlp.boyuai.com/)
 - [WordNet 官方站点](https://wordnet.princeton.edu/)
 - [End-to-end Neural Coreference Resolution (Lee et al., 2017)](https://aclanthology.org/D17-1283/)
 - [SpanBERT (Joshi et al., 2020)](https://aclanthology.org/2020.tacl-1.18/)

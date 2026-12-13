@@ -138,7 +138,7 @@ UNKNOWN 是最危险的状态：模型常把它当成成功或失败继续推进
 
 - [ReAct 论文 (arXiv:2210.03629)](https://arxiv.org/abs/2210.03629)
 - [LangGraph 官方文档](https://langchain-ai.github.io/langgraph/)
-- [LlamaIndex Agents](https://docs.llamaindex.ai/en/stable/module_guides/delegating/)
+- [LlamaIndex Agents](https://docs.llamaindex.ai/en/stable/)
 - [OpenAI Function Calling 指南](https://platform.openai.com/docs/guides/function-calling)
 - [Saga 模式论文](https://www.cs.cornell.edu/andru/cs711/2002fa/reading/sagas.pdf)
 

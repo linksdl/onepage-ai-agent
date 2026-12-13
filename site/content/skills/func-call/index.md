@@ -6,7 +6,7 @@ level = "基础"
 status = "learning"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 20:30"
 version = 2
 description = "Function Calling 函数调用：让大模型输出结构化的工具调用请求（函数名+参数），由应用执行后再把结果回传模型。含工具 schema 设计、auto/none/强制三种模式、完整调用闭环、与 ReAct/Agent 的关系、错误处理与循环终止条件。"
 math = false
@@ -132,7 +132,7 @@ Function Calling 提供的是"调用工具"这个原子能力，而 ReAct 把它
 - [OpenAI Function Calling 官方文档](https://platform.openai.com/docs/guides/function-calling)
 - [ReAct 论文](https://arxiv.org/abs/2210.03629)
 - [LangGraph 官方文档](https://langchain-ai.github.io/langgraph/)
-- [LlamaIndex Agents 文档](https://docs.llamaindex.ai/en/stable/module_guides/delegating/)
+- [LlamaIndex Agents 文档](https://docs.llamaindex.ai/en/stable/)
 
 ## 关联技能点
 

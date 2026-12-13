@@ -224,7 +224,6 @@ def log_so3(R):
 ## 推荐学习资源
 
 - [Modern Robotics: Mechanics, Planning, and Control](http://modernrobotics.us/)
-- [Lie Theory for Robotics 相关讲义](https://www.cs.cmu.edu/~15326/)
 - [Peter Corke Robotics Toolbox](https://petercorke.com/toolboxes/robotics-toolbox/)
 - [Sophus 库文档](https://github.com/strasdat/Sophus)
 

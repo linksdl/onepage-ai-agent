@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 20:30"
 version = 2
 description = "传感器仿真：相机-LiDAR 联合生成、多视角同步、噪声模型与时间偏移建模。"
 math = true
@@ -121,7 +121,6 @@ def simulate_lidar(scene, lidar_pose, rays):
 - [NVIDIA Isaac Sim 传感器文档](https://docs.nvidia.com/isaac-sim/)
 - [Gazebo Sensors 文档](https://gazebosim.org/docs)
 - [CARLA 传感器文档](https://carla.readthedocs.io/)
-- [Probabilistic Robotics](http://www.probabilistic-robotics.org/)
 
 ## 关联技能点
 

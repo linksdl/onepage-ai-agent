@@ -73,7 +73,6 @@ flowchart TD
 ## 推荐学习资源
 
 - [Modern Robotics 教材](https://modernrobotics.northwestern.edu/)
-- [PartNet-Mobility 数据集](https://partsnet.github.io/mobility/)
 - [ROS2 官方文档](https://docs.ros.org/en/rolling/)
 - [Peter Corke Robotics Toolbox](https://petercorke.com/toolboxes/robotics-toolbox/)
 

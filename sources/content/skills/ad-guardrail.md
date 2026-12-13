@@ -83,7 +83,6 @@ RSS 由 Mobileye 提出，用五条形式化常识规则把"安全驾驶"变成�
 
 - [RSS 论文 (arXiv:1707.06528)](https://arxiv.org/abs/1707.06528)
 - [SOTIF ISO 21448 介绍](https://www.iso.org/standard/77490.html)
-- [Mobileye RSS 白皮书](https://www.mobileye.com/responsibility-sensitive-safety/)
 - [OWASP LLM Top 10](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
 
 ## 关联技能点

@@ -111,7 +111,6 @@ flowchart TD
 - [ISO/TS 15066 协作机器人安全规范](https://www.iso.org/standard/62996.html)
 - [ROS2 官方文档](https://docs.ros.org/en/rolling/)
 - [Modern Robotics 教材](https://modernrobotics.northwestern.edu/)
-- [NIST 机器人安全相关项目](https://www.nist.gov/programs-projects/robotics)
 
 ## 关联技能点
 

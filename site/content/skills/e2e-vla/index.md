@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 20:30"
 version = 2
 description = "端到端 VLA 自驾：感知到控制一体化、UniAD/VAD/UAD 模块化端到端、驾驶 VLA 与世界模型路线、数据格式与闭环评测，含架构对比、代码与面试追问链。"
 +++
@@ -75,7 +75,6 @@ loss = traj_l2(pred, expert) + collision_penalty + comfort_reg
 
 - [UniAD: Planning-oriented Autonomous Driving](https://arxiv.org/abs/2212.10156)
 - [VAD: Vectorized Scene Representation for Efficient Autonomous Driving](https://arxiv.org/abs/2303.12077)
-- [OpenDriveLab 端到端自动驾驶综述](https://github.com/OpenDriveLab/Awesome-End-to-End-Autonomous-Driving)
 
 ## 关联技能点
 

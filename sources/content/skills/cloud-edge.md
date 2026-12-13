@@ -78,7 +78,6 @@ flowchart TD
 ## 推荐学习资源
 
 - [Edge AI / Cloud-Edge 协同综述 (arXiv:2311.03251)](https://arxiv.org/abs/2311.03251)
-- [NVIDIA DRIVE Constellation](https://www.nvidia.com/en-us/auto/drive-constellation/)
 - [MLC-LLM 文档](https://llm.mlc.ai/docs/)
 - [Ollama 官网](https://ollama.com/)
 

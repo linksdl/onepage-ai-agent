@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 20:30"
 version = 2
 description = "ZMP/Capture Point、步态规划与全身平衡，双足机器人稳定行走的核心判据。"
 math = true
@@ -124,7 +124,6 @@ def inside_support_polygon(zmp, foot_polygon, margin=0.02):
 ## 推荐学习资源
 
 - [Modern Robotics: Legged Robots 相关章节](http://modernrobotics.us/)
-- [The Capture Point: A Step Toward Humanoid Push Recovery](https://www.ri.cmu.edu/pub_files/2006/4/Pratt-capturepoint-IROS-2006.pdf)
 - [Humanoid Robot Control 综述](https://arxiv.org/abs/2104.05747)
 - [Peter Corke Robotics Toolbox](https://petercorke.com/toolboxes/robotics-toolbox/)
 

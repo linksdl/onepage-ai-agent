@@ -83,7 +83,6 @@ def wholebody_tracking_reward(obs, ref, action):
 ## 推荐学习资源
 
 - [Unitree RL Gym（G1 行走）](https://github.com/unitreerobotics/unitree_rl_gym)
-- [HumanoidBench：人形机器人基准](https://github.com/Simple-Robotics/humanoidbench)
 - [DeepMotion / BeyondMimic 全身跟踪相关研究](https://arxiv.org/search/?query=humanoid+whole+body+tracking&searchtype=all)
 
 ## 关联技能点

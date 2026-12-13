@@ -79,7 +79,7 @@ flowchart TD
 ## 推荐学习资源
 
 - [LangGraph 官方文档（State/Checkpoint）](https://langchain-ai.github.io/langgraph/)
-- [A2A 协议官网](https://google.github.io/A2A/)
+- [A2A 协议官网](https://a2a-protocol.org/)
 - [ReAct 论文 (arXiv:2210.03629)](https://arxiv.org/abs/2210.03629)
 - [Long-term Memory for Agents (arXiv:2404.13501)](https://arxiv.org/abs/2404.13501)
 

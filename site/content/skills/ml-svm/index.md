@@ -6,7 +6,7 @@ level = "基础"
 status = "learning"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 19:35"
+updated_at = "2026-12-13 20:30"
 version = 4
 description = "支持向量机：最大间隔与硬/软间隔、对偶问题与拉格朗日、核技巧与常见核函数、SMO 求解、SVR 回归，含完整推导、对比表、代码与面试追问链。"
 math = true
@@ -1015,7 +1015,6 @@ $n$为特征数，$m$为训练样本数。
 
 ## 推荐学习资源
 
-- [斯坦福 CS229 讲义：SVM](https://cs229.stanford.edu/notes2022fall/cs229-notes3.pdf)
 - [scikit-learn：支持向量机](https://scikit-learn.org/stable/modules/svm.html)
 - [周志华《机器学习》第 6 章 支持向量机](https://book.douban.com/subject/26708119/)
 

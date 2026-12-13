@@ -114,7 +114,6 @@ def simulate_lidar(scene, lidar_pose, rays):
 - [NVIDIA Isaac Sim 传感器文档](https://docs.nvidia.com/isaac-sim/)
 - [Gazebo Sensors 文档](https://gazebosim.org/docs)
 - [CARLA 传感器文档](https://carla.readthedocs.io/)
-- [Probabilistic Robotics](http://www.probabilistic-robotics.org/)
 
 ## 关联技能点
 

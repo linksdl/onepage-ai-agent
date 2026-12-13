@@ -95,7 +95,6 @@ def build_next(p):
 - [VisuAlgo 算法可视化](https://visualgo.net/en)
 - [《算法导论》CLRS 官网](https://www.clrs.cc/)
 - [LeetCode 题库](https://leetcode.com/)
-- [KMP 与字符串算法讲解 (cp-algorithms)](https://cp-algorithms.com/string/)
 
 ## 关联技能点
 

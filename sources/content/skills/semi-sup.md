@@ -537,7 +537,6 @@ $$
 
 - [FixMatch: Simplifying Semi-Supervised Learning with Consistency and Confidence](https://arxiv.org/abs/2001.07685)
 - [Mean Teachers are Better Role Models](https://arxiv.org/abs/1703.01780)
-- [Pseudo-Label: The Simple and Efficient Semi-Supervised Learning Method](https://www.cs.cmu.edu/~kuznetsov/semi_supervised/)
 - [Stanford CS229 机器学习课程](https://cs229.stanford.edu/)
 
 ## 关联技能点

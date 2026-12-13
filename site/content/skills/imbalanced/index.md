@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 20:30"
 version = 2
 description = "类别不平衡学习：重采样、类别权重、代价敏感与 Focal Loss，阈值选择、校准、PR-AUC 评测与业务落地。"
 math = false
@@ -135,7 +135,6 @@ SMOTE 在少数类近邻之间插值生成样本，但必须只在训练集内�
 ## 推荐学习资源
 
 - [Stanford CS229 机器学习](https://cs229.stanford.edu/)
-- [scikit-learn 不平衡学习文档](https://scikit-learn.org/stable/modules/imbalanced.html)
 - [SMOTE 原论文](https://jair.org/index.php/jair/article/view/10302)
 - [Focal Loss 论文 (arXiv:1708.02002)](https://arxiv.org/abs/1708.02002)
 - [imbalanced-learn 官方文档](https://imbalanced-learn.org/stable/)

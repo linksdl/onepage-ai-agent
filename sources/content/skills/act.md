@@ -77,7 +77,6 @@ flowchart TD
 ## 推荐学习资源
 
 - [ACT 论文 (arXiv:2304.13705)](https://arxiv.org/abs/2304.13705)
-- [DAgger 论文](https://www.ri.cmu.edu/pub_files/2011/4/Ross-Algorithms-Incurring-Expert-Annotations.pdf)
 - [Diffusion Policy 论文 (arXiv:2303.17792)](https://arxiv.org/abs/2303.17792)
 
 ## 关联技能点

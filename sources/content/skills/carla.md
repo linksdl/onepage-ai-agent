@@ -109,7 +109,6 @@ cam.destroy(); ego.destroy()
 
 - [CARLA 官方文档](https://carla.readthedocs.io/)
 - [CARLA GitHub](https://github.com/carla-simulator/carla)
-- [ScenarioRunner 文档](https://carla-scenariorunner.readthedocs.io/)
 
 ## 关联技能点
 

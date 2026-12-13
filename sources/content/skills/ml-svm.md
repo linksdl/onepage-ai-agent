@@ -1008,7 +1008,6 @@ $n$为特征数，$m$为训练样本数。
 
 ## 推荐学习资源
 
-- [斯坦福 CS229 讲义：SVM](https://cs229.stanford.edu/notes2022fall/cs229-notes3.pdf)
 - [scikit-learn：支持向量机](https://scikit-learn.org/stable/modules/svm.html)
 - [周志华《机器学习》第 6 章 支持向量机](https://book.douban.com/subject/26708119/)
 

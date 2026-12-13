@@ -81,7 +81,6 @@ loss = bce_with_logits(occ_logits, occ_gt, pos_weight=fg_weight) + ce(sem_logits
 
 - [Occupancy Networks (CVPR 2019)](https://arxiv.org/abs/1812.03828)
 - [OpenOccupancy 基准](https://arxiv.org/abs/2306.02858)
-- [BEVDet/Occupancy 类工作综述](https://github.com/OpenDriveLab/Occupancy-Gradients)
 
 ## 关联技能点
 

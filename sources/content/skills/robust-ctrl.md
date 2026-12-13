@@ -111,7 +111,6 @@ def sliding_mode_control(e, de, model, k=2.0, phi=0.1):
 ## 推荐学习资源
 
 - [Modern Robotics: Control 章节](http://modernrobotics.us/)
-- [Zhou, Doyle & Glover: Robust and Optimal Control](https://www.cs.cmu.edu/~442/)
 - [MuJoCo 官方文档](https://mujoco.readthedocs.io/)
 - [MPC 综述 (arXiv:1907.06709)](https://arxiv.org/abs/1907.06709)
 

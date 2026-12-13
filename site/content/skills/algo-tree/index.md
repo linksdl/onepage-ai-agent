@@ -6,7 +6,7 @@ level = "入门"
 status = "learning"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 20:30"
 version = 2
 description = "树：四种遍历、BST 验证、AVL vs 红黑树、堆与 Top K，含对比表与面试追问链。"
 math = false
@@ -90,7 +90,6 @@ BST 性质：任一节点满足 `左子树所有值 < 根 < 右子树所有值`�
 - [VisuAlgo 算法可视化](https://visualgo.net/en/bst)
 - [《算法导论》CLRS 官网](https://www.clrs.cc/)
 - [LeetCode 题库](https://leetcode.com/)
-- [Red-black tree 讲解 (erdman)](https://www.cs.auckland.ac.nz/~mjd/redblack/)
 
 ## 关联技能点
 

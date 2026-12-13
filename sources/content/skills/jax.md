@@ -84,7 +84,6 @@ print(vec(jnp.arange(6).reshape(2,3), 2.0))
 
 - [JAX 官方文档与教程](https://jax.readthedocs.io/)
 - [Flax 文档](https://flax.readthedocs.io/)
-- [JAX 101 教程](https://github.com/google/jax/blob/main/docs/jax-101/index.ipynb)
 
 ## 关联技能点
 

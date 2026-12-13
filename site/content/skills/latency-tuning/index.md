@@ -6,7 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 20:30"
 version = 2
 description = "时延吞吐调优：TTFT/TPOT 指标、批调度与并发调参、KV Cache 与显存权衡，含对比表与面试追问链。"
 math = false
@@ -84,7 +84,7 @@ flowchart TD
 
 ## 推荐学习资源
 
-- [vLLM 性能调优文档](https://docs.vllm.ai/en/latest/serving/optimization.html)
+- [vLLM 性能调优文档](https://docs.vllm.ai/en/latest/)
 - [SGLang 文档](https://docs.sglang.ai/)
 - [LLM 推理性能分析](https://arxiv.org/abs/2401.09670)
 

@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 20:30"
 version = 2
 description = "V2X 车联网：V2V/V2I/V2P/V2N 四类通信、C-V2X vs DSRC、PC5/ Uu 接口、路侧感知与云端协同、协同感知/决策，含对比表、协议栈、代码与面试追问链。"
 math = false
@@ -106,7 +106,6 @@ print(associate(ego, rsu))   # 车端0 与路侧0 关联成同一目标 → 扩�
 
 ## 推荐学习资源
 
-- [3GPP C-V2X 标准解读（ETSI）](https://www.etsi.org/technologies/c-v2x)
 - [中国 C-V2X 产业联盟](http://www.c-v2x.org.cn/)
 - [SAE J2735 消息集标准](https://www.sae.org/standards/content/j2735_202009/)
 

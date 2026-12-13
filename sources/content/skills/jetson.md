@@ -104,7 +104,6 @@ stream = cuda.Stream()
 
 ## 推荐学习资源
 
-- [NVIDIA Jetson 开发者中心](https://developer.nvidia.com/embedded/jetson-developer-kit)
 - [TensorRT 文档](https://docs.nvidia.com/deeplearning/tensorrt/)
 - [DeepStream SDK](https://developer.nvidia.com/deepstream-sdk)
 

@@ -80,7 +80,6 @@ flowchart TD
 - [Self-Consistency 论文 (arXiv:2203.11171)](https://arxiv.org/abs/2203.11171)
 - [Debate 论文 (arXiv:2210.10802)](https://arxiv.org/abs/2210.10802)
 - [多 Agent 协作综述 (arXiv:2402.01680)](https://arxiv.org/abs/2402.01680)
-- [混合专家/集成学习基础](https://www.cs.cmu.edu/~ggordon/10725-F12/slides/25-voting.pdf)
 
 ## 关联技能点
 

@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 20:30"
 version = 2
 description = "JAX：jit/vmap/grad 函数变换、XLA 编译、pytree、Flax/Equinox 神经网络库，含代码与面试追问链。"
 math = true
@@ -91,7 +91,6 @@ print(vec(jnp.arange(6).reshape(2,3), 2.0))
 
 - [JAX 官方文档与教程](https://jax.readthedocs.io/)
 - [Flax 文档](https://flax.readthedocs.io/)
-- [JAX 101 教程](https://github.com/google/jax/blob/main/docs/jax-101/index.ipynb)
 
 ## 关联技能点
 

@@ -86,7 +86,6 @@ flowchart TD
 - [VisuAlgo 算法可视化](https://visualgo.net/en)
 - [《算法导论》CLRS 官网](https://www.clrs.cc/)
 - [LeetCode 题库](https://leetcode.com/)
-- [cp-algorithms 图论](https://cp-algorithms.com/graph/)
 
 ## 关联技能点
 

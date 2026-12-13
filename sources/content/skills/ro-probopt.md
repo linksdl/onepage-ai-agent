@@ -112,7 +112,6 @@ def rrt_star(start, goal, sampler, steer, collision_free, near, n=5000):
 ## 推荐学习资源
 
 - [Boyd & Vandenberghe: Convex Optimization](https://web.stanford.edu/~boyd/cvxbook/)
-- [Probabilistic Robotics](http://www.probabilistic-robotics.org/)
 - [Modern Robotics: Planning 章节](http://modernrobotics.us/)
 - [Bayesian Optimization 综述 (arXiv:1807.02811)](https://arxiv.org/abs/1807.02811)
 

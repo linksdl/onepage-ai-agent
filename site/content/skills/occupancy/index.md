@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 20:30"
 version = 2
 description = "Occupancy 占用网络：类别无关障碍物表达、体素/Tpv/高斯表示演进、时序世界模型化，含表示对比、架构、代码与面试追问链。"
 math = false
@@ -88,7 +88,6 @@ loss = bce_with_logits(occ_logits, occ_gt, pos_weight=fg_weight) + ce(sem_logits
 
 - [Occupancy Networks (CVPR 2019)](https://arxiv.org/abs/1812.03828)
 - [OpenOccupancy 基准](https://arxiv.org/abs/2306.02858)
-- [BEVDet/Occupancy 类工作综述](https://github.com/OpenDriveLab/Occupancy-Gradients)
 
 ## 关联技能点
 

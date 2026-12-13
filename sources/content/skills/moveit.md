@@ -65,7 +65,7 @@ else:
 
 ## 推荐学习资源
 
-- [MoveIt2 官方文档](https://moveit.picknik.ai/main/doc/index.html)
+- [MoveIt2 官方文档](https://moveit.ai/)
 - [OMPL：Open Motion Planning Library](https://ompl.kavrakilab.org/)
 - [cuRobo: GPU Accelerated Motion Generation](https://curobo.org/)
 

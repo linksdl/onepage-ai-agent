@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 20:30"
 version = 2
 description = "人工确认门：审批流设计、风险分级与升级策略、确认点粒度、双签与审计、延迟妥协和反馈闭环。"
 math = false
@@ -138,7 +138,6 @@ HITL 应作为 Harness 的一种恢复/授权分支：
 - [OWASP Top 10 for LLM Applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
 - [Human-in-the-Loop Machine Learning](https://www.manning.com/books/human-in-the-loop-machine-learning)
 - [ReAct 论文 (arXiv:2210.03629)](https://arxiv.org/abs/2210.03629)
-- [LangGraph Human-in-the-loop 文档](https://langchain-ai.github.io/langgraph/how-tos/human_in_the_loop/)
 
 ## 关联技能点
 

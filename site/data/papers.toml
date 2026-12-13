@@ -293,7 +293,6 @@ authors = "J. Wang, M. Karaev 等"
 org = "Oxford VGG · Meta"
 link = "https://arxiv.org/abs/2503.11651"
 github = "https://github.com/facebookresearch/vggt"
-project = "https://vggt.github.io/"
 summary = "单个 Transformer 一次前馈同时输出相机参数/深度/点图/轨迹，无需 Bundle Adjustment，CVPR 2025 Best Paper；把几何重建从迭代优化推向前馈化"
 tags = ["ff-3d", "depth-est", "pointcloud"]
 

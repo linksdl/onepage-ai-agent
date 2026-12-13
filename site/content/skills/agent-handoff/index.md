@@ -6,7 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 20:30"
 version = 2
 description = "任务交接：会话状态迁移、交接协议与连续性、上下文压缩与幂等恢复，实现跨 Agent/跨会话无缝协作，含对比表与面试追问链。"
 math = false
@@ -86,7 +86,7 @@ flowchart TD
 ## 推荐学习资源
 
 - [LangGraph 官方文档（State/Checkpoint）](https://langchain-ai.github.io/langgraph/)
-- [A2A 协议官网](https://google.github.io/A2A/)
+- [A2A 协议官网](https://a2a-protocol.org/)
 - [ReAct 论文 (arXiv:2210.03629)](https://arxiv.org/abs/2210.03629)
 - [Long-term Memory for Agents (arXiv:2404.13501)](https://arxiv.org/abs/2404.13501)
 

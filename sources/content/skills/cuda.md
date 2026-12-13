@@ -97,7 +97,6 @@ cudaDeviceSynchronize();
 ## 推荐学习资源
 
 - [NVIDIA CUDA 文档](https://docs.nvidia.com/cuda/)
-- [CUDA C++ Programming Guide](https://docs.nvidia.com/cuda/cuda-c-programming-guide/)
 - [Triton 官方文档](https://triton-lang.org/)
 
 ## 关联技能点

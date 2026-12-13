@@ -80,9 +80,6 @@ top1 = (clf.predict(test_feats) == test_labels).mean()
 6. **Q：BoVW 与 VLAD/Fisher Vector 的区别？** → BoVW 硬量化只计词频；VLAD 累加每个特征到词中心的残差、保留更多编码信息；Fisher Vector 建模高斯混合的参数梯度，表达更强。
 ## 公开资源
 
-- [视觉词袋模型综述（BoVW, SIFT, SPM）](https://www.cs.cmu.edu/~efros/courses/LHV08/Lectures/BoVW.ppt)
-- [Spatial Pyramid Matching 论文 (PAMI 2006)](https://www.cs.cmu.edu/~efros/courses/LHV08/Lectures/spatial_pyramid.pdf)
-- [动手学计算机视觉（在线章节）](https://github.com/cnmlcn/handson-cv)
 ## 关联技能点
 
 → `cv-feature`、`cv-seg`、`vit`、`ml-cluster`、`ml-svm`

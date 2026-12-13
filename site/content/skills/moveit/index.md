@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 20:30"
 version = 2
 description = "MoveIt2：运动规划栈（OMPL 采样式、CHOMP/STOMP 优化式、cuRobo GPU 加速）、碰撞检测、场景配置与轨迹执行，含规划器对比、代码与面试追问链。"
 +++
@@ -72,7 +72,7 @@ else:
 
 ## 推荐学习资源
 
-- [MoveIt2 官方文档](https://moveit.picknik.ai/main/doc/index.html)
+- [MoveIt2 官方文档](https://moveit.ai/)
 - [OMPL：Open Motion Planning Library](https://ompl.kavrakilab.org/)
 - [cuRobo: GPU Accelerated Motion Generation](https://curobo.org/)
 

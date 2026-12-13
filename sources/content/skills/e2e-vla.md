@@ -68,7 +68,6 @@ loss = traj_l2(pred, expert) + collision_penalty + comfort_reg
 
 - [UniAD: Planning-oriented Autonomous Driving](https://arxiv.org/abs/2212.10156)
 - [VAD: Vectorized Scene Representation for Efficient Autonomous Driving](https://arxiv.org/abs/2303.12077)
-- [OpenDriveLab 端到端自动驾驶综述](https://github.com/OpenDriveLab/Awesome-End-to-End-Autonomous-Driving)
 
 ## 关联技能点
 

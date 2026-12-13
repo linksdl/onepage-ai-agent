@@ -69,7 +69,6 @@ flowchart TD
 ## 推荐学习资源
 
 - [Modern Robotics 教材（接触章节）](https://modernrobotics.northwestern.edu/)
-- [Robotics: Modelling, Planning and Control (Siciliano)](https://link.springer.com/book/10.1007/978-1-4471-7411-1)
 - [A Mathematical Introduction to Robotic Manipulation (Murray 等)](https://www.cds.caltech.edu/~murray/books/MLS/pdf/mls94-complete.pdf)
 - [Peter Corke Robotics Toolbox](https://petercorke.com/toolboxes/robotics-toolbox/)
 
