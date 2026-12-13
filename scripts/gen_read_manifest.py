@@ -31,6 +31,7 @@ COURSE_META = {
     "hrl": ("动手学强化学习 · 讲解", "Techs/AI Basics/动手学强化学习/learn-lr-master（20 章）"),
     "hrl-code": ("动手学强化学习 · 官方代码", "Techs/AI Basics/动手学强化学习/Hands-on-RL（20 章代码）"),
     "hcv": ("动手学计算机视觉", "Techs/AI Basics/动手学计算机视觉/Hands-on-CV（18 章 notebook）"),
+    "hnlp": ("动手学自然语言处理", "Techs/AI Basics/动手学自然语言处理/Hands-on-NLP（12 章 notebook）"),
     "foundation-of-embodied-ai": ("具身基础模型 Foundation of Embodied AI", "materials/techs/foundation-of-embodied-ai（24 篇中文讲义）"),
 }
 
@@ -43,7 +44,7 @@ FOUNDATION = re.compile(
 
 def clean_title(t):
     t = t.strip()
-    t = re.sub(r"^动手学(强化学习|计算机视觉)\s*·\s*", "", t)
+    t = re.sub(r"^动手学(强化学习|计算机视觉|自然语言处理)\s*·\s*", "", t)
     t = re.sub(r"^(吴恩达(机器学习|深度学习)|机器学习（西瓜书）)\s*·\s*", "", t)
     return t.strip()
 
@@ -82,7 +83,7 @@ def main():
     read_state = collect_read_state()
 
     order = ["foundation-of-embodied-ai", "hands-on-ml", "ml-books",
-             "wu-dl", "hrl", "hrl-code", "hcv"]
+             "wu-dl", "hrl", "hrl-code", "hcv", "hnlp"]
     L = []
     L.append("# 已解读材料台账\n")
     L.append("> **用途**：凡本台账标注为「已解读」的课程 / 章节 / 文档，后续解读、同步、")

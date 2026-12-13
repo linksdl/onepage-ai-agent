@@ -498,6 +498,97 @@ color = "#38bdf8"
 
 
 [[resource]]
+id = "hnlp"
+name = "动手学自然语言处理"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-NLP"
+note = "伯禹《动手学自然语言处理》官方教程：文本规范化/表示/分类/聚类/语言模型/序列到序列/预训练语言模型/序列标注/句法与语义篇章分析的完整中文教材"
+[[resource.skill]]
+id = "tokenization"
+name = "文本规范化与分词"
+level = "基础"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "embedding"
+name = "词向量与文本表示"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "nlp-cls"
+name = "文本分类"
+level = "基础"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "ml-cluster"
+name = "聚类与降维"
+level = "基础"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "lm-objective"
+name = "语言模型训练目标"
+level = "基础"
+domain = "大小模型"
+color = "#a78bfa"
+
+[[resource.skill]]
+id = "dl-rnn"
+name = "循环神经网络"
+level = "基础"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "mt"
+name = "机器翻译"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "transformer"
+name = "Transformer"
+level = "基础"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "hf-stack"
+name = "HuggingFace"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "ner"
+name = "命名实体识别"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "syn-parse"
+name = "句法分析"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "coref"
+name = "篇章与语义分析"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+
+[[resource]]
 id = "llm-survey"
 name = "LLM综述"
 type = "专栏"
@@ -2231,6 +2322,13 @@ type = "专栏"
 link = "https://tingdeliu.github.io/AI-Agent-Survey/"
 
 [[skill_resource]]
+id = "coref"
+[[skill_resource.res]]
+name = "动手学自然语言处理"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-NLP"
+
+[[skill_resource]]
 id = "cosmos"
 [[skill_resource.res]]
 name = "NVIDIA Cosmos"
@@ -2321,6 +2419,10 @@ link = "https://tingdeliu.github.io/Deep-Learning-Survey/"
 [[skill_resource]]
 id = "dl-rnn"
 [[skill_resource.res]]
+name = "动手学自然语言处理"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-NLP"
+[[skill_resource.res]]
 name = "动手学深度学习"
 type = "课程"
 link = "https://d2l.ai"
@@ -2377,6 +2479,13 @@ id = "edge-infer"
 name = "llama.cpp"
 type = "开源项目"
 link = "https://github.com/ggerganov/llama.cpp"
+
+[[skill_resource]]
+id = "embedding"
+[[skill_resource.res]]
+name = "动手学自然语言处理"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-NLP"
 
 [[skill_resource]]
 id = "embodied-data"
@@ -2513,6 +2622,10 @@ link = "https://huggingface.co/"
 name = "Transformers 库"
 type = "开源项目"
 link = "https://github.com/huggingface/transformers"
+[[skill_resource.res]]
+name = "动手学自然语言处理"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-NLP"
 
 [[skill_resource]]
 id = "hmm"
@@ -2610,6 +2723,10 @@ link = "https://tingdeliu.github.io/LLM-Training-Survey/"
 [[skill_resource]]
 id = "lm-objective"
 [[skill_resource.res]]
+name = "动手学自然语言处理"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-NLP"
+[[skill_resource.res]]
 name = "The Illustrated GPT-2"
 type = "博客"
 link = "https://jalammar.github.io/illustrated-gpt2/"
@@ -2650,6 +2767,13 @@ type = "课程"
 link = "https://github.com/boyu-ai/Hands-on-RL"
 
 [[skill_resource]]
+id = "ml-cluster"
+[[skill_resource.res]]
+name = "动手学自然语言处理"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-NLP"
+
+[[skill_resource]]
 id = "model-rl"
 [[skill_resource.res]]
 name = "动手学强化学习"
@@ -2682,6 +2806,13 @@ type = "课程"
 link = "https://github.com/boyu-ai/Hands-on-RL"
 
 [[skill_resource]]
+id = "mt"
+[[skill_resource.res]]
+name = "动手学自然语言处理"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-NLP"
+
+[[skill_resource]]
 id = "mujoco"
 [[skill_resource.res]]
 name = "MuJoCo"
@@ -2709,6 +2840,20 @@ id = "naive-bayes"
 name = "机器学习综述"
 type = "专栏"
 link = "https://tingdeliu.github.io/Machine-Learning-Survey/"
+
+[[skill_resource]]
+id = "ner"
+[[skill_resource.res]]
+name = "动手学自然语言处理"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-NLP"
+
+[[skill_resource]]
+id = "nlp-cls"
+[[skill_resource.res]]
+name = "动手学自然语言处理"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-NLP"
 
 [[skill_resource]]
 id = "offline-rl"
@@ -3050,6 +3195,13 @@ type = "专栏"
 link = "https://tingdeliu.github.io/Spatial-Intelligence-Survey/"
 
 [[skill_resource]]
+id = "syn-parse"
+[[skill_resource.res]]
+name = "动手学自然语言处理"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-NLP"
+
+[[skill_resource]]
 id = "teleop"
 [[skill_resource.res]]
 name = "Fast-RUA"
@@ -3078,6 +3230,10 @@ link = "https://github.com/facebookresearch/xformers"
 [[skill_resource]]
 id = "tokenization"
 [[skill_resource.res]]
+name = "动手学自然语言处理"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-NLP"
+[[skill_resource.res]]
 name = "Stanford CS224N"
 type = "课程"
 link = "https://web.stanford.edu/class/cs224n/"
@@ -3088,6 +3244,10 @@ link = "https://github.com/karpathy/minbpe"
 
 [[skill_resource]]
 id = "transformer"
+[[skill_resource.res]]
+name = "动手学自然语言处理"
+type = "课程"
+link = "https://github.com/boyu-ai/Hands-on-NLP"
 [[skill_resource.res]]
 name = "动手学深度学习"
 type = "课程"

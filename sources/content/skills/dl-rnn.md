@@ -1,6 +1,6 @@
 +++
 description = "循环神经网络：序列建模与隐状态、RNN cell 公式、BPTT 与梯度消失/爆炸、LSTM 三门与记忆元、GRU 重置/更新门、双向与深层 RNN、困惑度。以动手学深度学习循环网络章节为主体，含公式、图、代码与面试追问链。"
-version = 3
+version = 4
 updated = "2026-12-13"
 math = true
 +++
@@ -763,6 +763,736 @@ $ dx^{\langle t \rangle} = W_f^T*d\Gamma_f^{\langle t \rangle} + W_u^T * d\Gamma
 这就是深层**RNN**的内容，从基本的**RNN**网络，基本的循环单元到**GRU**，**LSTM**，再到双向**RNN**，还有深层版的模型。这节课后，你已经可以构建很不错的学习序列的模型了。
 
 <!-- course-full-migration:wu-dl:lesson14:end -->
+
+<!-- course-full-migration:hnlp:lesson7:start -->
+
+## 动手学自然语言处理 · 第7章 序列到序列模型
+
+下面介绍基于循环神经网络的编码器和解码器的代码实现。首先是作为编码器的循环神经网络。
+
+```python
+"""
+代码修改自GitHub项目pytorch/tutorials
+（Copyright (c) 2023, PyTorch, BSD-3-Clause License（见附录））
+"""
+import torch
+import torch.nn as nn
+
+class RNNEncoder(nn.Module):
+    def __init__(self, vocab_size, hidden_size):
+        super(RNNEncoder, self).__init__()
+        # 隐层大小
+        self.hidden_size = hidden_size
+        # 词表大小
+        self.vocab_size = vocab_size
+        # 词嵌入层
+        self.embedding = nn.Embedding(self.vocab_size,\
+            self.hidden_size)
+        self.gru = nn.GRU(self.hidden_size, self.hidden_size,\
+            batch_first=True)
+
+    def forward(self, inputs):
+        # inputs: batch * seq_len
+        # 注意门控循环单元使用batch_first=True，因此输入需要至少batch为1
+        features = self.embedding(inputs)
+        output, hidden = self.gru(features)
+        return output, hidden
+```
+
+接下来是作为解码器的另一个循环神经网络的代码实现。<!--我们使用编码器最终的输出用作解码器的初始隐状态，这个输出向量有时称作上下文向量（context vector），它编码了整个源序列的信息。解码器最初的输入词元是“\<sos\>”（start-of-string）。解码器的目标为，输入编码器隐状态，一步一步解码出整个目标序列。解码器每一步的输入可以是真实目标序列，也可以是解码器上一步的预测结果。-->
+
+```python
+class RNNDecoder(nn.Module):
+    def __init__(self, vocab_size, hidden_size):
+        super(RNNDecoder, self).__init__()
+        self.hidden_size = hidden_size
+        self.vocab_size = vocab_size
+        # 序列到序列任务并不限制编码器和解码器输入同一种语言，
+        # 因此解码器也需要定义一个嵌入层
+        self.embedding = nn.Embedding(self.vocab_size, self.hidden_size)
+        self.gru = nn.GRU(self.hidden_size, self.hidden_size,\
+            batch_first=True)
+        # 用于将输出的隐状态映射为词表上的分布
+        self.out = nn.Linear(self.hidden_size, self.vocab_size)
+
+    # 解码整个序列
+    def forward(self, encoder_outputs, encoder_hidden, target_tensor=None):
+        batch_size = encoder_outputs.size(0)
+        # 从<sos>开始解码
+        decoder_input = torch.empty(batch_size, 1,\
+            dtype=torch.long).fill_(SOS_token)
+        decoder_hidden = encoder_hidden
+        decoder_outputs = []
+        
+        # 如果目标序列确定，最大解码步数确定；
+        # 如果目标序列不确定，解码到最大长度
+        if target_tensor is not None:
+            seq_length = target_tensor.size(1)
+        else:
+            seq_length = MAX_LENGTH
+        
+        # 进行seq_length次解码
+        for i in range(seq_length):
+            # 每次输入一个词和一个隐状态
+            decoder_output, decoder_hidden = self.forward_step(\
+                decoder_input, decoder_hidden)
+            decoder_outputs.append(decoder_output)
+
+            if target_tensor is not None:
+                # teacher forcing: 使用真实目标序列作为下一步的输入
+                decoder_input = target_tensor[:, i].unsqueeze(1)
+            else:
+                # 从当前步的输出概率分布中选取概率最大的预测结果
+                # 作为下一步的输入
+                _, topi = decoder_output.topk(1)
+                # 使用detach从当前计算图中分离，避免回传梯度
+                decoder_input = topi.squeeze(-1).detach()
+
+        decoder_outputs = torch.cat(decoder_outputs, dim=1)
+        decoder_outputs = F.log_softmax(decoder_outputs, dim=-1)
+        # 为了与AttnRNNDecoder接口保持统一，最后输出None
+        return decoder_outputs, decoder_hidden, None
+
+    # 解码一步
+    def forward_step(self, input, hidden):
+        output = self.embedding(input)
+        output = F.relu(output)
+        output, hidden = self.gru(output, hidden)
+        output = self.out(output)
+        return output, hidden
+```
+
+下面介绍基于注意力机制的循环神经网络解码器的代码实现。
+我们使用一个注意力层来计算注意力权重，其输入为解码器的输入和隐状态。
+这里使用Bahdanau注意力（Bahdanau attention），这是序列到序列模型中应用最广泛的注意力机制，特别是机器翻译任务。该注意力机制使用一个对齐模型（alignment model）来计算编码器和解码器隐状态之间的注意力分数，具体来讲就是一个前馈神经网络。相比于点乘注意力，Bahdanau注意力利用了非线性变换。
+
+```python
+"""
+代码修改自GitHub项目pytorch/tutorials
+（Copyright (c) 2023, PyTorch, BSD-3-Clause License（见附录））
+"""
+import torch.nn.functional as F
+
+class BahdanauAttention(nn.Module):
+    def __init__(self, hidden_size):
+        super(BahdanauAttention, self).__init__()
+        self.Wa = nn.Linear(hidden_size, hidden_size)
+        self.Ua = nn.Linear(hidden_size, hidden_size)
+        self.Va = nn.Linear(hidden_size, 1)
+
+    def forward(self, query, keys):
+        # query: batch * 1 * hidden_size
+        # keys: batch * seq_length * hidden_size
+        # 这一步用到了广播（broadcast）机制
+        scores = self.Va(torch.tanh(self.Wa(query) + self.Ua(keys)))
+        scores = scores.squeeze(2).unsqueeze(1)
+
+        weights = F.softmax(scores, dim=-1)
+        context = torch.bmm(weights, keys)
+        return context, weights
+
+class AttnRNNDecoder(nn.Module):
+    def __init__(self, vocab_size, hidden_size):
+        super(AttnRNNDecoder, self).__init__()
+        self.hidden_size = hidden_size
+        self.vocab_size = vocab_size
+        self.embedding = nn.Embedding(self.vocab_size, self.hidden_size)
+        self.attention = BahdanauAttention(hidden_size)
+        # 输入来自解码器输入和上下文向量，因此输入大小为2 * hidden_size
+        self.gru = nn.GRU(2 * self.hidden_size, self.hidden_size,\
+            batch_first=True)
+        # 用于将注意力的结果映射为词表上的分布
+        self.out = nn.Linear(self.hidden_size, self.vocab_size)
+
+    # 解码整个序列
+    def forward(self, encoder_outputs, encoder_hidden, target_tensor=None):
+        batch_size = encoder_outputs.size(0)
+        # 从<sos>开始解码
+        decoder_input = torch.empty(batch_size, 1, dtype=\
+            torch.long).fill_(SOS_token)
+        decoder_hidden = encoder_hidden
+        decoder_outputs = []
+        attentions = []
+
+        # 如果目标序列确定，最大解码步数确定；
+        # 如果目标序列不确定，解码到最大长度
+        if target_tensor is not None:
+            seq_length = target_tensor.size(1)
+        else:
+            seq_length = MAX_LENGTH
+        
+        # 进行seq_length次解码
+        for i in range(seq_length):
+            # 每次输入一个词和一个隐状态
+            decoder_output, decoder_hidden, attn_weights = \
+                self.forward_step(
+                    decoder_input, decoder_hidden, encoder_outputs
+            )
+            decoder_outputs.append(decoder_output)
+            attentions.append(attn_weights)
+
+            if target_tensor is not None:
+                # teacher forcing: 使用真实目标序列作为下一步的输入
+                decoder_input = target_tensor[:, i].unsqueeze(1)
+            else:
+                # 从当前步的输出概率分布中选取概率最大的预测结果
+                # 作为下一步的输入
+                _, topi = decoder_output.topk(1)
+                # 使用detach从当前计算图中分离，避免回传梯度
+                decoder_input = topi.squeeze(-1).detach()
+
+        decoder_outputs = torch.cat(decoder_outputs, dim=1)
+        decoder_outputs = F.log_softmax(decoder_outputs, dim=-1)
+        attentions = torch.cat(attentions, dim=1)
+        # 与RNNDecoder接口保持统一，最后输出注意力权重
+        return decoder_outputs, decoder_hidden, attentions
+
+    # 解码一步
+    def forward_step(self, input, hidden, encoder_outputs):
+        embeded =  self.embedding(input)
+        # 输出的隐状态为1 * batch * hidden_size，
+        # 注意力的输入需要batch * 1 * hidden_size
+        query = hidden.permute(1, 0, 2)
+        context, attn_weights = self.attention(query, encoder_outputs)
+        input_gru = torch.cat((embeded, context), dim=2)
+        # 输入的隐状态需要1 * batch * hidden_size
+        output, hidden = self.gru(input_gru, hidden)
+        output = self.out(output)
+        return output, hidden, attn_weights
+```
+
+接下来我们实现基于Transformer的编码器和解码器。
+
+```python
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+import numpy as np
+import sys
+sys.path.append('./code')
+from transformer import *
+
+class TransformerEncoder(nn.Module):
+    def __init__(self, vocab_size, max_len, hidden_size, num_heads,\
+            dropout, intermediate_size):
+        super().__init__()
+        self.embedding_layer = EmbeddingLayer(vocab_size, max_len,\
+            hidden_size)
+        # 直接使用TransformerLayer作为编码层，简单起见只使用一层
+        self.layer = TransformerLayer(hidden_size, num_heads,\
+            dropout, intermediate_size)
+        # 与TransformerLM不同，编码器不需要线性层用于输出
+        
+    def forward(self, input_ids):
+        # 这里实现的forward()函数一次只能处理一句话，
+        # 如果想要支持批次运算，需要根据输入序列的长度返回隐状态
+        assert input_ids.ndim == 2 and input_ids.size(0) == 1
+        seq_len = input_ids.size(1)
+        assert seq_len <= self.embedding_layer.max_len
+        
+        # 1 * seq_len
+        pos_ids = torch.unsqueeze(torch.arange(seq_len), dim=0)
+        attention_mask = torch.ones((1, seq_len), dtype=torch.int32)
+        input_states = self.embedding_layer(input_ids, pos_ids)
+        hidden_states = self.layer(input_states, attention_mask)
+        return hidden_states, attention_mask
+```
+
+```python
+class MultiHeadCrossAttention(MultiHeadSelfAttention):
+    def forward(self, tgt, tgt_mask, src, src_mask):
+        """
+        tgt: query, batch_size * tgt_seq_len * hidden_size
+        tgt_mask: batch_size * tgt_seq_len
+        src: keys/values, batch_size * src_seq_len * hidden_size
+        src_mask: batch_size * src_seq_len
+        """
+        # (batch_size * num_heads) * seq_len * (hidden_size / num_heads)
+        queries = self.transpose_qkv(self.W_q(tgt))
+        keys = self.transpose_qkv(self.W_k(src))
+        values = self.transpose_qkv(self.W_v(src))
+        # 这一步与自注意力不同，计算交叉掩码
+        # batch_size * tgt_seq_len * src_seq_len
+        attention_mask = tgt_mask.unsqueeze(2) * src_mask.unsqueeze(1)
+        # 重复张量的元素，用以支持多个注意力头的运算
+        # (batch_size * num_heads) * tgt_seq_len * src_seq_len
+        attention_mask = torch.repeat_interleave(attention_mask,\
+            repeats=self.num_heads, dim=0)
+        # (batch_size * num_heads) * tgt_seq_len * \
+        # (hidden_size / num_heads)
+        output = self.attention(queries, keys, values, attention_mask)
+        # batch * tgt_seq_len * hidden_size
+        output_concat = self.transpose_output(output)
+        return self.W_o(output_concat)
+
+# TransformerDecoderLayer比TransformerLayer多了交叉多头注意力
+class TransformerDecoderLayer(nn.Module):
+    def __init__(self, hidden_size, num_heads, dropout,\
+                 intermediate_size):
+        super().__init__()
+        self.self_attention = MultiHeadSelfAttention(hidden_size,\
+            num_heads, dropout)
+        self.add_norm1 = AddNorm(hidden_size, dropout)
+        self.enc_attention = MultiHeadCrossAttention(hidden_size,\
+            num_heads, dropout)
+        self.add_norm2 = AddNorm(hidden_size, dropout)
+        self.fnn = PositionWiseFNN(hidden_size, intermediate_size)
+        self.add_norm3 = AddNorm(hidden_size, dropout)
+
+    def forward(self, src_states, src_mask, tgt_states, tgt_mask):
+        # 掩码多头自注意力
+        tgt = self.add_norm1(tgt_states, self.self_attention(\
+            tgt_states, tgt_states, tgt_states, tgt_mask))
+        # 交叉多头自注意力
+        tgt = self.add_norm2(tgt, self.enc_attention(tgt,\
+            tgt_mask, src_states, src_mask))
+        # 前馈神经网络
+        return self.add_norm3(tgt, self.fnn(tgt))
+
+class TransformerDecoder(nn.Module):
+    def __init__(self, vocab_size, max_len, hidden_size, num_heads,\
+                 dropout, intermediate_size):
+        super().__init__()
+        self.embedding_layer = EmbeddingLayer(vocab_size, max_len,\
+            hidden_size)
+        # 简单起见只使用一层
+        self.layer = TransformerDecoderLayer(hidden_size, num_heads,\
+            dropout, intermediate_size)
+        # 解码器与TransformerLM一样，需要输出层
+        self.output_layer = nn.Linear(hidden_size, vocab_size)
+        
+    def forward(self, src_states, src_mask, tgt_tensor=None):
+        # 确保一次只输入一句话，形状为1 * seq_len * hidden_size
+        assert src_states.ndim == 3 and src_states.size(0) == 1
+        
+        if tgt_tensor is not None:
+            # 确保一次只输入一句话，形状为1 * seq_len
+            assert tgt_tensor.ndim == 2 and tgt_tensor.size(0) == 1
+            seq_len = tgt_tensor.size(1)
+            assert seq_len <= self.embedding_layer.max_len
+        else:
+            seq_len = self.embedding_layer.max_len
+        
+        decoder_input = torch.empty(1, 1, dtype=torch.long).\
+            fill_(SOS_token)
+        decoder_outputs = []
+        
+        for i in range(seq_len):
+            decoder_output = self.forward_step(decoder_input,\
+                src_mask, src_states)
+            decoder_outputs.append(decoder_output)
+            
+            if tgt_tensor is not None:
+                # teacher forcing: 使用真实目标序列作为下一步的输入
+                decoder_input = torch.cat((decoder_input,\
+                    tgt_tensor[:, i:i+1]), 1)
+            else:
+                # 从当前步的输出概率分布中选取概率最大的预测结果
+                # 作为下一步的输入
+                _, topi = decoder_output.topk(1)
+                # 使用detach从当前计算图中分离，避免回传梯度
+                decoder_input = torch.cat((decoder_input,\
+                    topi.squeeze(-1).detach()), 1)
+                
+        decoder_outputs = torch.cat(decoder_outputs, dim=1)
+        decoder_outputs = F.log_softmax(decoder_outputs, dim=-1)
+        # 与RNNDecoder接口保持统一
+        return decoder_outputs, None, None
+        
+    # 解码一步，与RNNDecoder接口略有不同，RNNDecoder一次输入
+    # 一个隐状态和一个词，输出一个分布、一个隐状态
+    # TransformerDecoder不需要输入隐状态，
+    # 输入整个目标端历史输入序列，输出一个分布，不输出隐状态
+    def forward_step(self, tgt_inputs, src_mask, src_states):
+        seq_len = tgt_inputs.size(1)
+        # 1 * seq_len
+        pos_ids = torch.unsqueeze(torch.arange(seq_len), dim=0)
+        tgt_mask = torch.ones((1, seq_len), dtype=torch.int32)
+        tgt_states = self.embedding_layer(tgt_inputs, pos_ids)
+        hidden_states = self.layer(src_states, src_mask, tgt_states,\
+            tgt_mask)
+        output = self.output_layer(hidden_states[:, -1:, :])
+        return output
+```
+
+下面以机器翻译（中-英）为例展示如何训练序列到序列模型。这里使用的是中英文Books数据，其中中文标题来源于第4章所使用的数据集，英文标题是使用已训练好的机器翻译模型从中文标题翻译而得，因此该数据并不保证准确性，仅用于演示。
+
+首先需要对源语言和目标语言分别建立索引，并记录词频。
+
+<!-- 代码来自：
+
+https://pytorch.org/tutorials/intermediate/seq2seq_translation_tutorial.html <span style="color:blue;font-size:20px">BSD-3-Clause license</span>
+
+下载链接：
+
+https://github.com/zwhe99/LLM-MT-Eval/blob/main/data/raw/wmt22.zh-en.en
+
+https://github.com/zwhe99/LLM-MT-Eval/blob/main/data/raw/wmt22.zh-en.zh
+ -->
+
+```python
+"""
+代码修改自GitHub项目pytorch/tutorials
+（Copyright (c) 2023, PyTorch, BSD-3-Clause License（见附录））
+"""
+SOS_token = 0
+EOS_token = 1
+
+class Lang:
+    def __init__(self, name):
+        self.name = name
+        self.word2index = {}
+        self.word2count = {}
+        self.index2word = {0: "<sos>", 1: "<eos>"}
+        self.n_words = 2  # Count SOS and EOS
+
+    def addSentence(self, sentence):
+        for word in sentence.split(' '):
+            self.addWord(word)
+
+    def addWord(self, word):
+        if word not in self.word2index:
+            self.word2index[word] = self.n_words
+            self.word2count[word] = 1
+            self.index2word[self.n_words] = word
+            self.n_words += 1
+        else:
+            self.word2count[word] += 1
+            
+    def sent2ids(self, sent):
+        return [self.word2index[word] for word in sent.split(' ')]
+    
+    def ids2sent(self, ids):
+        return ' '.join([self.index2word[idx] for idx in ids])
+
+import unicodedata
+import string
+import re
+import random
+
+# 文件使用unicode编码，我们将unicode转为ASCII，转为小写，并修改标点
+def unicodeToAscii(s):
+    return ''.join(
+        c for c in unicodedata.normalize('NFD', s)
+        if unicodedata.category(c) != 'Mn'
+    )
+
+def normalizeString(s):
+    s = unicodeToAscii(s.lower().strip())
+    # 在标点前插入空格
+    s = re.sub(r"([,.!?])", r" \1", s)
+    return s.strip()
+```
+
+```python
+# 读取文件，一共有两个文件，两个文件的同一行对应一对源语言和目标语言句子
+def readLangs(lang1, lang2):
+    # 读取文件，分句
+    lines1 = open(f'{lang1}.txt', encoding='utf-8').read()\
+        .strip().split('\n')
+    lines2 = open(f'{lang2}.txt', encoding='utf-8').read()\
+        .strip().split('\n')
+    print(len(lines1), len(lines2))
+    
+    # 规范化
+    lines1 = [normalizeString(s) for s in lines1]
+    lines2 = [normalizeString(s) for s in lines2]
+    if lang1 == 'zh':
+        lines1 = [' '.join(list(s.replace(' ', ''))) for s in lines1]
+    if lang2 == 'zh':
+        lines2 = [' '.join(list(s.replace(' ', ''))) for s in lines2]
+    pairs = [[l1, l2] for l1, l2 in zip(lines1, lines2)]
+
+    input_lang = Lang(lang1)
+    output_lang = Lang(lang2)
+    return input_lang, output_lang, pairs
+```
+
+```python
+# 为了快速训练，过滤掉一些过长的句子
+MAX_LENGTH = 30
+
+def filterPair(p):
+    return len(p[0].split(' ')) < MAX_LENGTH and \
+        len(p[1].split(' ')) < MAX_LENGTH
+
+def filterPairs(pairs):
+    return [pair for pair in pairs if filterPair(pair)]
+
+def prepareData(lang1, lang2):
+    input_lang, output_lang, pairs = readLangs(lang1, lang2)
+    print(f"读取 {len(pairs)} 对序列")
+    pairs = filterPairs(pairs)
+    print(f"过滤后剩余 {len(pairs)} 对序列")
+    print("统计词数")
+    for pair in pairs:
+        input_lang.addSentence(pair[0])
+        output_lang.addSentence(pair[1])
+    print(input_lang.name, input_lang.n_words)
+    print(output_lang.name, output_lang.n_words)
+    return input_lang, output_lang, pairs
+
+input_lang, output_lang, pairs = prepareData('zh', 'en')
+print(random.choice(pairs))
+```
+
+为了便于训练，对每一对源-目标句子需要准备一个源张量（源句子的词元索引）和一个目标张量（目标句子的词元索引）。在两个句子的末尾会添加“\<eos\>”。
+
+```python
+def get_train_data():
+    input_lang, output_lang, pairs = prepareData('zh', 'en')
+    train_data = []
+    for idx, (src_sent, tgt_sent) in enumerate(pairs):
+        src_ids = input_lang.sent2ids(src_sent)
+        tgt_ids = output_lang.sent2ids(tgt_sent)
+        # 添加<eos>
+        src_ids.append(EOS_token)
+        tgt_ids.append(EOS_token)
+        train_data.append([src_ids, tgt_ids])
+    return input_lang, output_lang, train_data
+        
+input_lang, output_lang, train_data = get_train_data()
+```
+
+<!--训练时，我们使用编码器编码源句子，并且保留每一步的输出向量和最终的隐状态。然后解码器以“\<sos\>”作为第一个输入，以及编码器的最终隐状态作为它的第一个隐状态。-->
+接下来是训练代码。
+
+```python
+from tqdm import trange
+import matplotlib.pyplot as plt
+from torch.optim import Adam
+import numpy as np
+
+# 训练序列到序列模型
+def train_seq2seq_mt(train_data, encoder, decoder, epochs=20,\
+        learning_rate=1e-3):
+    # 准备模型和优化器
+    encoder_optimizer = Adam(encoder.parameters(), lr=learning_rate)
+    decoder_optimizer = Adam(decoder.parameters(), lr=learning_rate)
+    criterion = nn.NLLLoss()
+
+    encoder.train()
+    decoder.train()
+    encoder.zero_grad()
+    decoder.zero_grad()
+
+    step_losses = []
+    plot_losses = []
+    with trange(n_epochs, desc='epoch', ncols=60) as pbar:
+        for epoch in pbar:
+            np.random.shuffle(train_data)
+            for step, data in enumerate(train_data):
+                # 将源序列和目标序列转为 1 * seq_len 的tensor
+                # 这里为了简单实现，采用了批次大小为1，
+                # 当批次大小大于1时，编码器需要进行填充
+                # 并且返回最后一个非填充词的隐状态，
+                # 解码也需要进行相应的处理
+                input_ids, target_ids = data
+                input_tensor, target_tensor = \
+                    torch.tensor(input_ids).unsqueeze(0),\
+                    torch.tensor(target_ids).unsqueeze(0)
+
+                encoder_optimizer.zero_grad()
+                decoder_optimizer.zero_grad()
+
+                encoder_outputs, encoder_hidden = encoder(input_tensor)
+                # 输入目标序列用于teacher forcing训练
+                decoder_outputs, _, _ = decoder(encoder_outputs,\
+                    encoder_hidden, target_tensor)
+
+                loss = criterion(
+                    decoder_outputs.view(-1, decoder_outputs.size(-1)),
+                    target_tensor.view(-1)
+                )
+                pbar.set_description(f'epoch-{epoch}, '+\
+                    f'loss={loss.item():.4f}')
+                step_losses.append(loss.item())
+                # 实际训练批次为1，训练损失波动过大
+                # 将多步损失求平均可以得到更平滑的训练曲线，便于观察
+                plot_losses.append(np.mean(step_losses[-32:]))
+                loss.backward()
+
+                encoder_optimizer.step()
+                decoder_optimizer.step()
+
+    plot_losses = np.array(plot_losses)
+    plt.plot(range(len(plot_losses)), plot_losses)
+    plt.xlabel('training step')
+    plt.ylabel('loss')
+    plt.show()
+
+    
+hidden_size = 128
+n_epochs = 20
+learning_rate = 1e-3
+
+encoder = RNNEncoder(input_lang.n_words, hidden_size)
+decoder = AttnRNNDecoder(output_lang.n_words, hidden_size)
+
+train_seq2seq_mt(train_data, encoder, decoder, n_epochs, learning_rate)
+```
+
+下面实现贪心搜索解码
+
+```python
+"""
+代码修改自GitHub项目pytorch/tutorials
+（Copyright (c) 2023, PyTorch, BSD-3-Clause License（见附录））
+"""
+def greedy_decode(encoder, decoder, sentence, input_lang, output_lang):
+    with torch.no_grad():
+        # 将源序列转为 1 * seq_length 的tensor
+        input_ids = input_lang.sent2ids(sentence)
+        input_tensor = torch.tensor(input_ids).unsqueeze(0)
+        
+        encoder_outputs, encoder_hidden = encoder(input_tensor)
+        decoder_outputs, decoder_hidden, decoder_attn = \
+            decoder(encoder_outputs, encoder_hidden)
+        
+        # 取出每一步预测概率最大的词
+        _, topi = decoder_outputs.topk(1)
+        
+        decoded_ids = []
+        for idx in topi.squeeze():
+            if idx.item() == EOS_token:
+                break
+            decoded_ids.append(idx.item())
+    return output_lang.ids2sent(decoded_ids), decoder_attn
+            
+encoder.eval()
+decoder.eval()
+for i in range(5):
+    pair = random.choice(pairs)
+    print('input：', pair[0])
+    print('target：', pair[1])
+    output_sentence, _ = greedy_decode(encoder, decoder, pair[0],
+        input_lang, output_lang)
+    print('pred：', output_sentence)
+    print('')
+```
+
+接下来使用束搜索解码来验证模型。
+
+```python
+# 定义容器类用于管理所有的候选结果
+class BeamHypotheses:
+    def __init__(self, num_beams, max_length):
+        self.max_length = max_length
+        self.num_beams = num_beams
+        self.beams = []
+        self.worst_score = 1e9
+
+    def __len__(self):
+        return len(self.beams)
+    
+    # 添加一个候选结果，更新最差得分
+    def add(self, sum_logprobs, hyp, hidden):
+        score = sum_logprobs / max(len(hyp), 1)
+        if len(self) < self.num_beams or score > self.worst_score:
+            # 可更新的情况：数量未饱和或超过最差得分
+            self.beams.append((score, hyp, hidden))
+            if len(self) > self.num_beams:
+                # 数量饱和需要删掉一个最差的
+                sorted_scores = sorted([(s, idx) for idx,\
+                    (s, _, _) in enumerate(self.beams)])
+                del self.beams[sorted_scores[0][1]]
+                self.worst_score = sorted_scores[1][0]
+            else:
+                self.worst_score = min(score, self.worst_score)
+    
+    # 取出一个未停止的候选结果，第一个返回值表示是否成功取出，
+    # 如成功，则第二个值为目标候选结果
+    def pop(self):
+        if len(self) == 0:
+            return False, None
+        for i, (s, hyp, hid) in enumerate(self.beams):
+            # 未停止的候选结果需满足：长度小于最大解码长度；不以<eos>结束
+            if len(hyp) < self.max_length and (len(hyp) == 0\
+                    or hyp[-1] != EOS_token):
+                del self.beams[i]
+                if len(self) > 0:
+                    sorted_scores = sorted([(s, idx) for idx,\
+                        (s, _, _) in enumerate(self.beams)])
+                    self.worst_score = sorted_scores[0][0]
+                else:
+                    self.worst_score = 1e9
+                return True, (s, hyp, hid)
+        return False, None
+    
+    # 取出分数最高的候选结果，第一个返回值表示是否成功取出，
+    # 如成功，则第二个值为目标候选结果
+    def pop_best(self):
+        if len(self) == 0:
+            return False, None
+        sorted_scores = sorted([(s, idx) for idx, (s, _, _)\
+            in enumerate(self.beams)])
+        return True, self.beams[sorted_scores[-1][1]]
+
+def beam_search_decode(encoder, decoder, sentence, input_lang,
+        output_lang, num_beams=3):
+    with torch.no_grad():
+        # 将源序列转为 1 * seq_length 的tensor
+        input_ids = input_lang.sent2ids(sentence)
+        input_tensor = torch.tensor(input_ids).unsqueeze(0)
+
+        # 在容器中插入一个空的候选结果
+        encoder_outputs, encoder_hidden = encoder(input_tensor)
+        init_hyp = []
+        hypotheses = BeamHypotheses(num_beams, MAX_LENGTH)
+        hypotheses.add(0, init_hyp, encoder_hidden)
+
+        while True:
+            # 每次取出一个未停止的候选结果
+            flag, item = hypotheses.pop()
+            if not flag:
+                break
+                
+            score, hyp, decoder_hidden = item
+            
+            # 当前解码器输入
+            if len(hyp) > 0:
+                decoder_input = torch.empty(1, 1,\
+                    dtype=torch.long).fill_(hyp[-1])
+            else:
+                decoder_input = torch.empty(1, 1,\
+                    dtype=torch.long).fill_(SOS_token)
+
+            # 解码一步
+            decoder_output, decoder_hidden, _ = decoder.forward_step(
+                decoder_input, decoder_hidden, encoder_outputs
+            )
+
+            # 从输出分布中取出前k个结果
+            topk_values, topk_ids = decoder_output.topk(num_beams)
+            # 生成并添加新的候选结果到容器
+            for logp, token_id in zip(topk_values.squeeze(),\
+                    topk_ids.squeeze()):
+                sum_logprobs = score * len(hyp) + logp.item()
+                new_hyp = hyp + [token_id.item()]
+                hypotheses.add(sum_logprobs, new_hyp, decoder_hidden)
+
+        flag, item = hypotheses.pop_best()
+        if flag:
+            hyp = item[1]
+            if hyp[-1] == EOS_token:
+                del hyp[-1]
+            return output_lang.ids2sent(hyp)
+        else:
+            return ''
+
+encoder.eval()
+decoder.eval()
+for i in range(5):
+    pair = random.choice(pairs)
+    print('input：', pair[0])
+    print('target：', pair[1])
+    output_sentence = beam_search_decode(encoder, decoder,\
+        pair[0], input_lang, output_lang)
+    print('pred：', output_sentence)
+    print('')
+```
+
+<!-- course-full-migration:hnlp:lesson7:end -->
 
 ## 推荐学习资源
 
