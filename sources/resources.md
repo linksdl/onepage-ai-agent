@@ -138,3 +138,12 @@
 | groundingdino | Grounding DINO | 开源项目 | https://github.com/IDEA-Research/GroundingDINO | IDEA 开放词汇目标检测（文本驱动）官方实现 | open-vocab;cv-det |
 | gr00t-wbc | GR00T WholeBodyControl | 开源项目 | https://github.com/NVlabs/GR00T-WholeBodyControl | NVIDIA GR00T 人形机器人全身控制官方实现 | humanoid-wholebody;vla |
 | pi-openpi | OpenPI (π0/π0.5) | 开源项目 | https://github.com/Physical-Intelligence/openpi | Physical Intelligence 流匹配 VLA 官方实现（pi0/pi0.5） | vla;flow-match |
+| sklearn-cv | scikit-learn 交叉验证文档 | 文档 | https://scikit-learn.org/stable/modules/cross_validation.html | 官方文档：k 折交叉验证与多种划分策略的用法 | ml-basics |
+| pytorch-transfer | PyTorch 迁移学习教程 | 文档 | https://pytorch.org/tutorials/beginner/transfer_learning_tutorial.html | 官方教程：预训练网络的特征提取与微调 | transfer-learning |
+| insightface | InsightFace | 开源项目 | https://github.com/deepinsight/insightface | 开源人脸分析库：检测、对齐、特征嵌入 | face-recog |
+| vllm-docs | vLLM 官方文档 | 文档 | https://docs.vllm.ai/ | 大模型推理服务引擎文档：安装、批量推理、量化与参数 | llm-deploy |
+| cjig-avatar | 音频驱动的数字人技术进展 | 学术 | https://www.cjig.cn/zh/article/doi/10.11834/jig.260103 | 中国图象图形学报综述：二维、三维数字人与音频驱动说话人 | avatar-gen |
+| flame | FLAME 参数化头部模型 | 开源项目 | https://flame.is.tue.mpg.de/ | FLAME 官方主页：解耦形状、表情、姿态的头部模型 | avatar-gen |
+| ostep | Operating Systems: Three Easy Pieces | 文档 | https://pages.cs.wisc.edu/~remzi/OSTEP/ | 免费的操作系统教材，覆盖虚拟化、并发、持久化 | os |
+| py-multiprocessing | Python multiprocessing 文档 | 文档 | https://docs.python.org/3/library/multiprocessing.html | 官方文档：基于进程的并行 | os |
+| py-socket | Python socket 文档 | 文档 | https://docs.python.org/3/library/socket.html | 官方文档：底层网络套接字接口 | network |

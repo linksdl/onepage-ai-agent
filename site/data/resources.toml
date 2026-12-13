@@ -2264,6 +2264,132 @@ domain = "人工智能"
 color = "#38bdf8"
 
 
+[[resource]]
+id = "sklearn-cv"
+name = "scikit-learn 交叉验证文档"
+type = "文档"
+link = "https://scikit-learn.org/stable/modules/cross_validation.html"
+note = "官方文档：k 折交叉验证与多种划分策略的用法"
+[[resource.skill]]
+id = "ml-basics"
+name = "机器学习基础概念"
+level = "基础"
+domain = "人工智能"
+color = "#38bdf8"
+
+
+[[resource]]
+id = "pytorch-transfer"
+name = "PyTorch 迁移学习教程"
+type = "文档"
+link = "https://pytorch.org/tutorials/beginner/transfer_learning_tutorial.html"
+note = "官方教程：预训练网络的特征提取与微调"
+[[resource.skill]]
+id = "transfer-learning"
+name = "迁移学习"
+level = "基础"
+domain = "人工智能"
+color = "#38bdf8"
+
+
+[[resource]]
+id = "insightface"
+name = "InsightFace"
+type = "开源项目"
+link = "https://github.com/deepinsight/insightface"
+note = "开源人脸分析库：检测、对齐、特征嵌入"
+[[resource.skill]]
+id = "face-recog"
+name = "人脸识别与分析"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+
+[[resource]]
+id = "vllm-docs"
+name = "vLLM 官方文档"
+type = "文档"
+link = "https://docs.vllm.ai/"
+note = "大模型推理服务引擎文档：安装、批量推理、量化与参数"
+[[resource.skill]]
+id = "llm-deploy"
+name = "大模型推理框架与部署"
+level = "进阶"
+domain = "大小模型"
+color = "#a78bfa"
+
+
+[[resource]]
+id = "cjig-avatar"
+name = "音频驱动的数字人技术进展"
+type = "学术"
+link = "https://www.cjig.cn/zh/article/doi/10.11834/jig.260103"
+note = "中国图象图形学报综述：二维、三维数字人与音频驱动说话人"
+[[resource.skill]]
+id = "avatar-gen"
+name = "数字人生成"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+
+[[resource]]
+id = "flame"
+name = "FLAME 参数化头部模型"
+type = "开源项目"
+link = "https://flame.is.tue.mpg.de/"
+note = "FLAME 官方主页：解耦形状、表情、姿态的头部模型"
+[[resource.skill]]
+id = "avatar-gen"
+name = "数字人生成"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+
+[[resource]]
+id = "ostep"
+name = "Operating Systems: Three Easy Pieces"
+type = "文档"
+link = "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+note = "免费的操作系统教材，覆盖虚拟化、并发、持久化"
+[[resource.skill]]
+id = "os"
+name = "操作系统"
+level = "基础"
+domain = "算法基础"
+color = "#60a5fa"
+
+
+[[resource]]
+id = "py-multiprocessing"
+name = "Python multiprocessing 文档"
+type = "文档"
+link = "https://docs.python.org/3/library/multiprocessing.html"
+note = "官方文档：基于进程的并行"
+[[resource.skill]]
+id = "os"
+name = "操作系统"
+level = "基础"
+domain = "算法基础"
+color = "#60a5fa"
+
+
+[[resource]]
+id = "py-socket"
+name = "Python socket 文档"
+type = "文档"
+link = "https://docs.python.org/3/library/socket.html"
+note = "官方文档：底层网络套接字接口"
+[[resource.skill]]
+id = "network"
+name = "计算机网络"
+level = "基础"
+domain = "算法基础"
+color = "#60a5fa"
+
+
 [[skill_resource]]
 id = "3d-gen"
 [[skill_resource.res]]
@@ -2363,6 +2489,18 @@ type = "课程"
 link = "https://building-a-coding-agent-from-scratch-course.decodingai.com/"
 
 [[skill_resource]]
+id = "avatar-gen"
+paper = ["arxiv:2211.12194"]
+[[skill_resource.res]]
+name = "音频驱动的数字人技术进展"
+type = "学术"
+link = "https://www.cjig.cn/zh/article/doi/10.11834/jig.260103"
+[[skill_resource.res]]
+name = "FLAME 参数化头部模型"
+type = "开源项目"
+link = "https://flame.is.tue.mpg.de/"
+
+[[skill_resource]]
 id = "bandit"
 [[skill_resource.res]]
 name = "动手学强化学习"
@@ -2397,6 +2535,10 @@ paper = ["Voyager"]
 name = "AI Agent综述"
 type = "专栏"
 link = "https://tingdeliu.github.io/AI-Agent-Survey/"
+
+[[skill_resource]]
+id = "controlnet"
+paper = ["arxiv:2302.05543"]
 
 [[skill_resource]]
 id = "coref"
@@ -2604,6 +2746,14 @@ id = "ethercat"
 name = "EtherCAT"
 type = "文档"
 link = "https://www.ethercat.org/en/technology.html"
+
+[[skill_resource]]
+id = "face-recog"
+paper = ["arxiv:1503.03832", "arxiv:1801.07698"]
+[[skill_resource.res]]
+name = "InsightFace"
+type = "开源项目"
+link = "https://github.com/deepinsight/insightface"
 
 [[skill_resource]]
 id = "fault-tolerance"
@@ -2847,6 +2997,14 @@ type = "专栏"
 link = "https://tingdeliu.github.io/LLM-Training-Survey/"
 
 [[skill_resource]]
+id = "llm-deploy"
+paper = ["arxiv:2309.06180"]
+[[skill_resource.res]]
+name = "vLLM 官方文档"
+type = "文档"
+link = "https://docs.vllm.ai/"
+
+[[skill_resource]]
 id = "lm-objective"
 [[skill_resource.res]]
 name = "动手学自然语言处理"
@@ -2891,6 +3049,13 @@ id = "mc-td"
 name = "动手学强化学习"
 type = "课程"
 link = "https://github.com/boyu-ai/Hands-on-RL"
+
+[[skill_resource]]
+id = "ml-basics"
+[[skill_resource.res]]
+name = "scikit-learn 交叉验证文档"
+type = "文档"
+link = "https://scikit-learn.org/stable/modules/cross_validation.html"
 
 [[skill_resource]]
 id = "ml-cluster"
@@ -2975,6 +3140,13 @@ type = "课程"
 link = "https://github.com/boyu-ai/Hands-on-NLP"
 
 [[skill_resource]]
+id = "network"
+[[skill_resource.res]]
+name = "Python socket 文档"
+type = "文档"
+link = "https://docs.python.org/3/library/socket.html"
+
+[[skill_resource]]
 id = "nlp-cls"
 [[skill_resource.res]]
 name = "动手学自然语言处理"
@@ -3001,6 +3173,17 @@ id = "optical-flow"
 name = "动手学计算机视觉"
 type = "课程"
 link = "https://github.com/boyu-ai/Hands-on-CV"
+
+[[skill_resource]]
+id = "os"
+[[skill_resource.res]]
+name = "Operating Systems: Three Easy Pieces"
+type = "文档"
+link = "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+[[skill_resource.res]]
+name = "Python multiprocessing 文档"
+type = "文档"
+link = "https://docs.python.org/3/library/multiprocessing.html"
 
 [[skill_resource]]
 id = "path-planning"
@@ -3383,6 +3566,14 @@ type = "开源项目"
 link = "https://github.com/karpathy/minbpe"
 
 [[skill_resource]]
+id = "transfer-learning"
+paper = ["arxiv:1911.02685"]
+[[skill_resource.res]]
+name = "PyTorch 迁移学习教程"
+type = "文档"
+link = "https://pytorch.org/tutorials/beginner/transfer_learning_tutorial.html"
+
+[[skill_resource]]
 id = "transformer"
 [[skill_resource.res]]
 name = "动手学自然语言处理"
@@ -3431,6 +3622,10 @@ id = "triton"
 name = "xformers"
 type = "开源项目"
 link = "https://github.com/facebookresearch/xformers"
+
+[[skill_resource]]
+id = "video-edit"
+paper = ["arxiv:2309.03897", "arxiv:2407.07111"]
 
 [[skill_resource]]
 id = "video-underst"

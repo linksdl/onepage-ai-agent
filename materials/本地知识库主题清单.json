@@ -1,0 +1,7394 @@
+[
+ {
+  "kind": "面试题库",
+  "source": "Deep-Learning-Interview-Book",
+  "group": "（根）",
+  "topic": "SLAM",
+  "chars": 4709,
+  "h2": [
+   "001 什么是回环检测？",
+   "002 常用的回环检测方法有哪些？",
+   "003 介绍一下Gauss-Netwon和LM算法",
+   "004 介绍一下Ceres优化库，比如你使用过里面哪些内容？",
+   "005 描述（扩展）卡尔曼滤波与粒子滤波，你自己在用卡尔曼滤波时遇到什么问题没有？",
+   "006 除了视觉传感，还用过其他传感吗？比如GPS，激光雷达",
+   "007 什么是紧耦合、松耦合？优缺点",
+   "008 你认为室内SLAM与自动驾驶SLAM有什么区别？",
+   "009 地图点的构建方法有哪些？",
+   "010 如果对于一个3D点，我们在连续帧之间形成了2D特征点之间的匹配，但是这个匹配中可能存在错误的匹配。请问你如何去构建3D点？",
+   "011 RANSAC在选择最佳模型的时候用的metric是什么？",
+   "012 除了RANSAC之外，还有什么鲁棒估计的方法？",
+   "013 有哪几种鲁棒核函数？",
+   "014 3D地图点是怎么存储的？表达方式？",
+   "015 给你m相机n个点的bundle adjustment。当我们在仿真的时候，在迭代的时候，相机的位姿会很快的接近真值。而地图点却不能很快的收敛这是为什么呢？",
+   "016 LM算法里面那个 ![\\lambda](https://www.zhihu.com/equation?tex=%5Clambda) 是如何变化的呢？",
+   "017 说一下3D空间的位姿如何去表达?",
+   "018 介绍一下李群和李代数的关系",
+   "019 写出单目相机的投影模型，畸变模型",
+   "020 说一个自己熟悉的SLAM算法，Lidar/Visual slam，说优缺点",
+   "021 读Maplab，设计室内服务机器人地图更新的方法、流程",
+   "022 安装2D lidar的平台匀速旋转的时候，去激光数据畸变，写代码",
+   "023 给两组已经匹配好的3D点，计算相对位姿变换。已知匹配的ICP问题，写代码。",
+   "024 ORB-SLAM初始化的时候为什么要同时计算H矩阵和F矩阵？",
+   "025 说一下Dog-Leg算法",
+   "026 什么是边缘化？First Estimate Jacobian？一致性？可观性？",
+   "027 说一下VINS-Mono的优缺点",
+   "028 什么是Essential，Fundamental矩阵？",
+   "029 给定几个连续帧的带有位姿的帧，如何去测量车道线相对于世界坐标系的坐标。",
+   "030 在给定一些有噪声的GPS信号的时候如何去精准的定位？",
+   "031 如何标定IMU与相机之间的外参数？",
+   "032 给你xx误差的GPS，给你xx误差的惯导你怎么得到一个cm级别的地图？",
+   "033 计算H矩阵和F矩阵的时候有什么技巧呢？实际上在问归一化的操作",
+   "034 给一组点云，从中提取平面",
+   "035 给一张图片，知道相机与地面之间的相对关系，计算出图的俯视图",
+   "036 RGB-D的SLAM和RGB的SLAM有什么区别？",
+   "037 机器人从超市门口出发，前往3公里外的小区送货。请你设计一个定位系统，包括传感器的配置、算法的流程，用伪代码写出来",
+   "038 什么是ORB特征，ORB特征的旋转不变性是如何做的，BRIEF算子是怎么提取的。",
+   "039 如果把一张图像去畸变，写公式，流程",
+   "040 ORB-SLAM中的特征是如何提取的？如何均匀化的？",
+   "参考"
+  ],
+  "path": "AI Basics/Deep-Learning-Interview-Book/docs/SLAM.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Deep-Learning-Interview-Book",
+  "group": "（根）",
+  "topic": "传统图像处理",
+  "chars": 2587,
+  "h2": [
+   "颜色空间",
+   "高斯滤波",
+   "腐蚀和膨胀",
+   "开运算和闭运算",
+   "如何求一张图片的均值？",
+   "线性插值",
+   "双线性插值",
+   "仿射变换",
+   "透视变换",
+   "常见的边缘检测算子",
+   "Sobel 算法",
+   "Canny 算法",
+   "Hough 变换原理（直线和圆检测）",
+   "找轮廓（findCountours）",
+   "单应性（homography）原理",
+   "二维高斯滤波能否分解成一维操作",
+   "图像去噪算法",
+   "HOG 算法",
+   "高斯滤波",
+   "均值滤波",
+   "中值滤波",
+   "双边滤波",
+   "图像中的低频信息和高频信息",
+   "引导滤波",
+   "直方图均衡化",
+   "相机标定方法与流程",
+   "分水岭算法",
+   "RANSAC 算法",
+   "Bundle Adjustment（BA）算法",
+   "L-M 算法",
+   "SIFT 算法",
+   "SURF 算法",
+   "ORB 算法",
+   "LSD 算法",
+   "LBP 算法",
+   "KCF 算法",
+   "TODO"
+  ],
+  "path": "AI Basics/Deep-Learning-Interview-Book/docs/传统图像处理.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Deep-Learning-Interview-Book",
+  "group": "（根）",
+  "topic": "其它",
+  "chars": 10703,
+  "h2": [
+   "TCP与UDP的区别",
+   "UDP没有拥塞控制，因此网络出现拥塞不会使源主机的发送速率降低（对实时应用很有用，如IP电话，实时视频会议等）",
+   "TCP三次握手",
+   "TCP四次挥手",
+   "TCP连接的可靠性",
+   "TCP 面向字节流的体现",
+   "UDP 面向报文的体现",
+   "ISO的7层网络模型",
+   "DNS",
+   "DOS",
+   "大小端模式",
+   "线程和进程的区别",
+   "Linux 常见命令",
+   "操作系统加载流程？",
+   "进程与线程的区别和联系？",
+   "进程的常见状态？以及各种状态之间的转换条件？",
+   "静态链接与动态链接的优缺点？",
+   "死锁？死锁产生的条件？预防、避免死锁的方法？",
+   "进程间通信的方式？各种方式的区别以及应用场景？",
+   "线程同步的方式？各种方式的区别？",
+   "虚拟内存？使用虚拟内存的优点？",
+   "Linux下进程的内存布局？",
+   "页面置换算法？LRU Cache算法？",
+   "Linux IO多路复用的机制：select,poll,epoll。三种复用机制的区别与联系？",
+   "OSI 7层网络模型中各层的名称及其作用？",
+   "TCP/IP 4层网络模型名称及其作用？",
+   "OSI 7层网络中各层的常见协议以及协议作用？",
+   "OSI网络模型中工作在各个层次的物理设备以及其作用？",
+   "IP层功能？如何用int型变量保存一个IPv4地址？",
+   "UDP协议：头信息？使用场景？如何使用UDP建立可靠连接？",
+   "http协议：各个版本的区别？http请求头，响应头常用属性？常用状态码及其含义？",
+   "socket编程：服务端，客户端建立TCP连接调用那些函数？分别对应什么状态？",
+   "Linux 常用网络命令的原理：ping, traceroute",
+   "浏览器中点击一个超链接到显示对应页面的全过程？",
+   "DNS的作用？什么时候使用TCP? 什么时候使用UDP?",
+   "TODO"
+  ],
+  "path": "AI Basics/Deep-Learning-Interview-Book/docs/其它.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Deep-Learning-Interview-Book",
+  "group": "（根）",
+  "topic": "学习资料",
+  "chars": 675,
+  "h2": [],
+  "path": "AI Basics/Deep-Learning-Interview-Book/docs/学习资料.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Deep-Learning-Interview-Book",
+  "group": "（根）",
+  "topic": "强化学习",
+  "chars": 2230,
+  "h2": [
+   "强化学习解决的是什么样的问题？",
+   "举出强化学习与有监督学习的异同点。有监督学习靠样本标签训练模型，强化学习靠的是什么？",
+   "强化学习的损失函数（loss function）是什么？",
+   "写贝尔曼方程（Bellman Equation）",
+   "最优值函数和最优策略为什么等价？",
+   "求解马尔科夫决策过程都有哪些方法？",
+   "简述蒙特卡罗估计值函数的算法。",
+   "简述时间差分算法",
+   "介绍Q-Learning",
+   "DQN 算法",
+   "介绍OpenAI用的PPO算法",
+   "介绍TRPO算法",
+   "为什么TRPO能保证新策略的回报函数单调不减？",
+   "介绍DDPG算法",
+   "画出DDPG框架",
+   "DDPG中的第二个D 为什么要确定？",
+   "介绍A3C算法",
+   "A3C中优势函数意义",
+   "强化学习如何用在推荐系统中？",
+   "介绍Sarsa算法",
+   "Sarsa 和 Q-Learning区别",
+   "强化学习中有value-based 和 policy-based，这两种的优缺点分别是什么？应用场景分别是什么？",
+   "value-based方法学习的目标是什么？",
+   "强化学习 DQN，DDQN，AC，DDPG 的区别",
+   "参考资料"
+  ],
+  "path": "AI Basics/Deep-Learning-Interview-Book/docs/强化学习.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Deep-Learning-Interview-Book",
+  "group": "（根）",
+  "topic": "推荐算法",
+  "chars": 367,
+  "h2": [
+   "常见的推荐算法有哪些？",
+   "介绍 FM 和 DeepFM",
+   "介绍一下协同过滤的冷启动和原因",
+   "基于内容的推荐算法优缺点",
+   "你了解的 CTR 预估模型有哪些？",
+   "推荐里面的低秩矩阵分解具体是怎么做的？",
+   "TODO"
+  ],
+  "path": "AI Basics/Deep-Learning-Interview-Book/docs/推荐算法.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Deep-Learning-Interview-Book",
+  "group": "（根）",
+  "topic": "数学",
+  "chars": 2098,
+  "h2": [
+   "书籍&视频",
+   "知识点",
+   "书籍&视频",
+   "知识点"
+  ],
+  "path": "AI Basics/Deep-Learning-Interview-Book/docs/数学.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Deep-Learning-Interview-Book",
+  "group": "（根）",
+  "topic": "数据结构与算法",
+  "chars": 29881,
+  "h2": [
+   "排序",
+   "查找",
+   "分治与递归",
+   "贪婪算法",
+   "动态规划",
+   "字符串匹配算法",
+   "线性表",
+   "二叉树",
+   "链表",
+   "堆",
+   "打印螺旋矩阵",
+   "找最小字串",
+   "2-sum、3-sum和4-sum问题",
+   "无序数组a，b 归并排序成有序数组c",
+   "二分查找",
+   "分治与递归：逆序对数、大数相加、大数相乘",
+   "动态规划：背包问题、找零钱问题和最长公共子序列（LCS）",
+   "青蛙跳台阶",
+   "BFS和DFS解决最短路径",
+   "DFS和BFS的区别（优缺点）",
+   "数组的最大区间和",
+   "迪杰斯特拉 (Dijkstra) 算法",
+   "两个栈实现一个队列",
+   "TODO",
+   "参考资料"
+  ],
+  "path": "AI Basics/Deep-Learning-Interview-Book/docs/数据结构与算法.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Deep-Learning-Interview-Book",
+  "group": "（根）",
+  "topic": "机器学习",
+  "chars": 33840,
+  "h2": [
+   "逻辑回归（LR）",
+   "线性回归",
+   "支持向量机（SVM）",
+   "梯度提升树（GBDT）",
+   "AdaBoost",
+   "XGBoost",
+   "LightGBM",
+   "K-Means",
+   "Bagging",
+   "Boosting",
+   "朴素贝叶斯",
+   "EM 算法",
+   "决策树",
+   "随机森林（RF）",
+   "CART回归树是怎么实现的？",
+   "CART分类树和ID3以及C4.5有什么区别？",
+   "机器学习中的分类、回归和聚类模型有哪些？",
+   "高斯混合模型（GMM）",
+   "马尔科夫随机场（MRF）",
+   "隐马尔科夫模型（HMM）",
+   "条件随机场（CRF）",
+   "主成分分析（PCA）",
+   "线性判别分析（LDA）",
+   "奇异值分解（SVD）",
+   "凸优化",
+   "神经网络",
+   "Accuracy、Precision、Recall和 F1 Score",
+   "正则化方法",
+   "过拟合和欠拟合",
+   "精确率（Precision）和召回率（Recall）",
+   "AUC 和 ROC",
+   "梯度弥散和梯度爆炸",
+   "什么是参数范数惩罚？",
+   "为什么要进行归一化？优点？",
+   "CCA和PCA的区别",
+   "Softmax",
+   "交叉熵损失函数",
+   "通俗解释一下信息熵",
+   "如何加快梯度下降收敛速度？",
+   "如何解决正负样本数量不均衡？",
+   "如何解决异常值问题？",
+   "机器学习中使用正则化来防止过拟合是什么原理？",
+   "机器学习中常常提到的正则化到底是什么意思？",
+   "梯度下降陷入局部最优有什么解决办法",
+   "聚类算法中的距离度量有哪些？",
+   "KL 散度和交叉熵的区别",
+   "降维的方法都有哪些？",
+   "TODO"
+  ],
+  "path": "AI Basics/Deep-Learning-Interview-Book/docs/机器学习.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Deep-Learning-Interview-Book",
+  "group": "（根）",
+  "topic": "深度学习",
+  "chars": 41152,
+  "h2": [
+   "神经网络中的Epoch、Iteration、Batchsize",
+   "反向传播（BP）",
+   "CNN本质和优势",
+   "鞍点的定义和特点？",
+   "神经网络数据预处理方法有哪些？",
+   "神经网络怎样进行参数初始化？",
+   "卷积",
+   "CNN 模型所需的计算力（flops）和参数（parameters）数量是怎么计算的？",
+   "池化（Pooling）",
+   "感受野",
+   "权重初始化方法",
+   "正则化方法",
+   "Batch Normalization（BN）",
+   "Weight Normalization（WN）",
+   "Layer Normalization（LN）",
+   "Instance Normalization（IN）",
+   "Group Normalization（GN）",
+   "优化算法",
+   "011 梯度下降法",
+   "017 常见的激活函数及其特点",
+   "激活函数",
+   "018 ReLU及其变体",
+   "Dropout",
+   "损失函数（Loss）",
+   "1*1 卷积有什么作用？",
+   "AlexNet",
+   "VGG",
+   "ResNet",
+   "ResNet v2",
+   "ResNeXt",
+   "Inception系列（V1-V4）",
+   "023 R-CNN系列",
+   "DenseNet",
+   "SE-Net",
+   "FCN",
+   "U-Net",
+   "DeepLab 系列",
+   "边框回顾（Bounding-Box Regression）",
+   "反卷积（deconv）/转置卷积（trans）",
+   "空洞卷积（dilated/Atrous conv）",
+   "Pooling层原理",
+   "depthwise卷积加速比推导",
+   "为什么降采用使用max pooling，而分类使用average pooling",
+   "max pooling如何反向传播",
+   "反卷积",
+   "组卷积（group convolution）",
+   "交错组卷积（Interleaved group convolutions，IGC）",
+   "空洞/扩张卷积（Dilated/Atrous Convolution）",
+   "转置卷积（Transposed Convolutions/deconvlution）",
+   "Group Normalization",
+   "Xception",
+   "SENet",
+   "SKNet",
+   "GCNet",
+   "Octave Convolution",
+   "MobileNet 系列（V1-V3）",
+   "ShuffleNet 系列（V1-V2++）",
+   "IGC 系列（V1-V3）",
+   "深度可分离网络（Depth separable convolution）",
+   "学习率如何调整",
+   "神经网络的深度和宽度作用",
+   "网络压缩与量化",
+   "Batch Size",
+   "BN和Dropout在训练和测试时的差别",
+   "深度学习调参有哪些技巧？",
+   "为什么深度学习中的模型基本用3x3和5x5的卷积（奇数），而不是2x2和4x4的卷积（偶数）？",
+   "深度学习训练中是否有必要使用L1获得稀疏解?",
+   "EfficientNet",
+   "如何理解归一化（Normalization）对于神经网络（深度学习）的帮助？",
+   "多标签分类怎么解决？",
+   "TODO"
+  ],
+  "path": "AI Basics/Deep-Learning-Interview-Book/docs/深度学习.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Deep-Learning-Interview-Book",
+  "group": "（根）",
+  "topic": "深度学习框架",
+  "chars": 522,
+  "h2": [
+   "001 深度学习框架有哪些？各有什么特点？",
+   "002 介绍一下TensorFlow常用的Optimizer",
+   "003 Caffe的depthwise为什么慢，怎么解决",
+   "004 比较小米MACE和腾讯NCNN框架",
+   "005 MACE和NCNN加速原理",
+   "006 TensorRT原理",
+   "007 Caffe新加一层需要哪些操作",
+   "TODO"
+  ],
+  "path": "AI Basics/Deep-Learning-Interview-Book/docs/深度学习框架.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Deep-Learning-Interview-Book",
+  "group": "（根）",
+  "topic": "编程语言",
+  "chars": 6422,
+  "h2": [
+   "一、C/C++",
+   "二、Python"
+  ],
+  "path": "AI Basics/Deep-Learning-Interview-Book/docs/编程语言.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Deep-Learning-Interview-Book",
+  "group": "（根）",
+  "topic": "自我介绍",
+  "chars": 233,
+  "h2": [
+   "重点",
+   "模板"
+  ],
+  "path": "AI Basics/Deep-Learning-Interview-Book/docs/自我介绍.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Deep-Learning-Interview-Book",
+  "group": "（根）",
+  "topic": "自然语言处理",
+  "chars": 2075,
+  "h2": [
+   "列出几种文本特征提取算法",
+   "RNN",
+   "LSTM",
+   "深度学习如何提取query特征？",
+   "如何利用深度学习计算语义相似度？",
+   "word2vec",
+   "GRU 和 LSTM、RNN的区别是什么？",
+   "Sentence Embedding",
+   "SeqSeq",
+   "Transformer",
+   "如何做文本摘要？",
+   "CTC loss公式推导",
+   "ELMO",
+   "BERT",
+   "XLNet",
+   "生成式问答解决生成句子多样性的方法",
+   "怎么评价生成效果的好坏？",
+   "参考资料"
+  ],
+  "path": "AI Basics/Deep-Learning-Interview-Book/docs/自然语言处理.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Deep-Learning-Interview-Book",
+  "group": "（根）",
+  "topic": "计算机视觉",
+  "chars": 35315,
+  "h2": [
+   "IoU",
+   "混淆矩阵对角线上只保留一类非0，其他类都置0",
+   "结果是0类IoU/num_classes",
+   "mAP",
+   "目标检测度量标准",
+   "图像分割度量标准",
+   "非极大值抑制NMS",
+   "目标检测中的Anchor",
+   "原始图片中的ROI如何映射到到feature map?",
+   "请问Faster R-CNN和SSD 中为什么用smooth l1 loss，和l2有什么区别？",
+   "给定5个人脸关键点和5个对齐后的点，求怎么变换的？",
+   "Bounding boxes 回归原理/公式",
+   "U-Net 和 FCN的区别",
+   "介绍KCF算法",
+   "介绍MobileNet-SSD算法",
+   "目标检测中的多尺度训练/测试？",
+   "目标检测中的正负样本不平衡问题",
+   "目标检测中的类别漏检问题该怎么解决？",
+   "RPN",
+   "RoI Pooling",
+   "RoI Align",
+   "为什么深度学习中的图像分割要先编码再解码？",
+   "NMS",
+   "NMS及其变体",
+   "R-CNN 系列",
+   "SSD 算法",
+   "YOLO系列（V1-V8）",
+   "RetinaNet（Focal loss）",
+   "FPN 特征金字塔网络",
+   "ROI Pooling、ROI Align和ROI Warping对比",
+   "DeepLab系列（V1-V3+）",
+   "U-Net神经网络为什么会在医学图像分割表现好？",
+   "Scene Parsing和Semantic Segmentation有什么不同?",
+   "CenterNet",
+   "ViT",
+   "Swin",
+   "PVT",
+   "TODO"
+  ],
+  "path": "AI Basics/Deep-Learning-Interview-Book/docs/计算机视觉.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Deep-Learning-Interview-Book",
+  "group": "（根）",
+  "topic": "面试技巧",
+  "chars": 16,
+  "h2": [
+   "TODO"
+  ],
+  "path": "AI Basics/Deep-Learning-Interview-Book/docs/面试技巧.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Deep-Learning-Interview-Book",
+  "group": "（根）",
+  "topic": "面试经验",
+  "chars": 16317,
+  "h2": [
+   "经验总结",
+   "HR 面",
+   "2021届",
+   "2020届",
+   "2019届",
+   "2018届"
+  ],
+  "path": "AI Basics/Deep-Learning-Interview-Book/docs/面试经验.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-500-questions",
+  "group": "（根）",
+  "topic": "README",
+  "chars": 5698,
+  "h2": [
+   "深度学习500问——AI工程师面试宝典(博文视点出品)，谈继勇 主编，郭子钊，李剑，佃松宜 副主编 著"
+  ],
+  "path": "AI Basics/DeepLearning-500-questions/README.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-500-questions",
+  "group": "（根）",
+  "topic": "_sidebar",
+  "chars": 942,
+  "h2": [],
+  "path": "AI Basics/DeepLearning-500-questions/_sidebar.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-500-questions",
+  "group": "（根）",
+  "topic": "readme",
+  "chars": 220,
+  "h2": [],
+  "path": "AI Basics/DeepLearning-500-questions/ch01_数学基础/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-500-questions",
+  "group": "（根）",
+  "topic": "第一章_数学基础",
+  "chars": 13340,
+  "h2": [
+   "1.1 向量和矩阵",
+   "1.2 导数和偏导数",
+   "1.3 特征值和特征向量",
+   "1.4 概率分布与随机变量",
+   "1.5 常见概率分布",
+   "1.6 期望、方差、协方差、相关系数",
+   "参考文献"
+  ],
+  "path": "AI Basics/DeepLearning-500-questions/ch01_数学基础/第一章_数学基础.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-500-questions",
+  "group": "（根）",
+  "topic": "readme",
+  "chars": 261,
+  "h2": [],
+  "path": "AI Basics/DeepLearning-500-questions/ch02_机器学习基础/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-500-questions",
+  "group": "（根）",
+  "topic": "第二章_机器学习基础",
+  "chars": 70543,
+  "h2": [
+   "2.1 基本概念",
+   "2.2 机器学习学习方式",
+   "2.8 分类算法",
+   "2.9 逻辑回归",
+   "2.10 代价函数",
+   "2.11 损失函数",
+   "2.12 梯度下降",
+   "2.13 自然梯度法",
+   "2.14 线性判别分析（LDA）",
+   "2.15  主成分分析（PCA）",
+   "2.16 模型评估",
+   "2.17 决策树",
+   "2.18 支持向量机",
+   "2.19 贝叶斯分类器",
+   "2.20 EM算法",
+   "2.21 降维和聚类",
+   "参考文献"
+  ],
+  "path": "AI Basics/DeepLearning-500-questions/ch02_机器学习基础/第二章_机器学习基础.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-500-questions",
+  "group": "（根）",
+  "topic": "readme",
+  "chars": 210,
+  "h2": [],
+  "path": "AI Basics/DeepLearning-500-questions/ch03_深度学习基础/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-500-questions",
+  "group": "（根）",
+  "topic": "第三章_深度学习基础",
+  "chars": 36064,
+  "h2": [
+   "3.1 基本概念",
+   "3.2 网络操作与计算",
+   "3.3 超参数",
+   "3.4 激活函数",
+   "3.5 Batch_Size",
+   "3.6 归一化",
+   "3.7 预训练与微调(fine tuning)",
+   "3.8 权重偏差初始化",
+   "3.9 学习率",
+   "3.12 Dropout 系列问题",
+   "3.13 深度学习中常用的数据增强方法？",
+   "3.14 如何理解 Internal Covariate Shift？",
+   "参考文献"
+  ],
+  "path": "AI Basics/DeepLearning-500-questions/ch03_深度学习基础/第三章_深度学习基础.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-500-questions",
+  "group": "（根）",
+  "topic": "readme",
+  "chars": 247,
+  "h2": [],
+  "path": "AI Basics/DeepLearning-500-questions/ch04_经典网络/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-500-questions",
+  "group": "（根）",
+  "topic": "第四章_经典网络",
+  "chars": 17577,
+  "h2": [
+   "4.1 LeNet-5",
+   "4.2 AlexNet",
+   "4.3 ZFNet",
+   "4.4 Network in Network",
+   "4.5 VGGNet",
+   "4.6 GoogLeNet",
+   "Restnet",
+   "Densenet",
+   "4.7 为什么现在的CNN模型都是在GoogleNet、VGGNet或者AlexNet上调整的？",
+   "参考文献"
+  ],
+  "path": "AI Basics/DeepLearning-500-questions/ch04_经典网络/第四章_经典网络.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-500-questions",
+  "group": "（根）",
+  "topic": "readme",
+  "chars": 221,
+  "h2": [],
+  "path": "AI Basics/DeepLearning-500-questions/ch05_卷积神经网络(CNN)/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-500-questions",
+  "group": "（根）",
+  "topic": "第五章_卷积神经网络(CNN)",
+  "chars": 19587,
+  "h2": [
+   "5.1 卷积神经网络的组成层",
+   "5.2 卷积在图像中有什么直观作用",
+   "5.3 卷积层有哪些基本参数？",
+   "5.4 卷积核有什么类型？",
+   "5.5 二维卷积与三维卷积有什么区别？",
+   "5.7 有哪些池化方法？",
+   "5.8 $1\\times1$卷积作用？",
+   "5.9 卷积层和池化层有什么区别？",
+   "5.10 卷积核是否一定越大越好？",
+   "5.11 每层卷积是否只能用一种尺寸的卷积核？",
+   "5.12 怎样才能减少卷积层参数量？",
+   "5.13 在进行卷积操作时，必须同时考虑通道和区域吗？",
+   "5.14 采用宽卷积的好处有什么？",
+   "5.15 理解转置卷积与棋盘效应",
+   "5.16 卷积神经网络的参数设置",
+   "5.17 提高卷积神经网络的泛化能力",
+   "5.18 卷积神经网络在不同领域的应用",
+   "5.19 卷积神经网络凸显共性的方法？",
+   "5.20 全连接、局部连接、全卷积与局部卷积",
+   "5.21 局部卷积的应用",
+   "5.22 NetVLAD池化    （贡献者：熊楚原-中国人民大学）",
+   "参考文献"
+  ],
+  "path": "AI Basics/DeepLearning-500-questions/ch05_卷积神经网络(CNN)/第五章_卷积神经网络(CNN).md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-500-questions",
+  "group": "（根）",
+  "topic": "readme",
+  "chars": 210,
+  "h2": [],
+  "path": "AI Basics/DeepLearning-500-questions/ch06_循环神经网络(RNN)/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-500-questions",
+  "group": "（根）",
+  "topic": "第六章_循环神经网络(RNN)",
+  "chars": 17104,
+  "h2": [
+   "6.1 为什么需要RNN？",
+   "6.2 图解RNN基本结构",
+   "6.3 RNNs典型特点？",
+   "6.4 CNN和RNN的区别 ？",
+   "6.5 RNNs和FNNs有什么区别？",
+   "6.6 RNNs训练和传统ANN训练异同点？",
+   "6.7 为什么RNN 训练的时候Loss波动很大",
+   "6.8 标准RNN前向输出流程",
+   "6.9 BPTT算法推导",
+   "6.9 RNN中为什么会出现梯度消失？",
+   "6.10 如何解决RNN中的梯度消失问题？",
+   "6.11 LSTM",
+   "6.12 LSTMs与GRUs的区别",
+   "6.13 RNNs在NLP中典型应用？",
+   "6.13 常见的RNNs扩展和改进模型",
+   "参考文献"
+  ],
+  "path": "AI Basics/DeepLearning-500-questions/ch06_循环神经网络(RNN)/第六章_循环神经网络(RNN).md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-500-questions",
+  "group": "（根）",
+  "topic": "ch7",
+  "chars": 18255,
+  "h2": [
+   "7.1 GAN基本概念",
+   "7.2 GAN的生成能力评价",
+   "7.3 其他常见的生成式模型有哪些？",
+   "7.4 GAN的改进与优化",
+   "7.3 GAN的应用（图像翻译）",
+   "7.4 GAN的应用（文本生成）",
+   "7.5 GAN在其他领域的应用",
+   "参考文献"
+  ],
+  "path": "AI Basics/DeepLearning-500-questions/ch07_生成对抗网络(GAN)/ch7.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-500-questions",
+  "group": "（根）",
+  "topic": "readme",
+  "chars": 294,
+  "h2": [],
+  "path": "AI Basics/DeepLearning-500-questions/ch07_生成对抗网络(GAN)/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-500-questions",
+  "group": "（根）",
+  "topic": "readme",
+  "chars": 747,
+  "h2": [],
+  "path": "AI Basics/DeepLearning-500-questions/ch08_目标检测/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-500-questions",
+  "group": "（根）",
+  "topic": "第八章_目标检测",
+  "chars": 50370,
+  "h2": [
+   "8.1 基本概念",
+   "8.2 Two Stage目标检测算法",
+   "8.3 One Stage目标检测算法",
+   "8.4 人脸检测",
+   "8.5 目标检测的技巧汇总",
+   "8.6 目标检测的常用数据集",
+   "8.7 目标检测常用标注工具",
+   "8.8 目标检测工具和框架（贡献者：北京理工大学--明奇）",
+   "TODO",
+   "参考文献"
+  ],
+  "path": "AI Basics/DeepLearning-500-questions/ch08_目标检测/第八章_目标检测.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-500-questions",
+  "group": "（根）",
+  "topic": "readme",
+  "chars": 406,
+  "h2": [],
+  "path": "AI Basics/DeepLearning-500-questions/ch09_图像分割/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-500-questions",
+  "group": "（根）",
+  "topic": "第九章_图像分割",
+  "chars": 31624,
+  "h2": [
+   "9.1 图像分割算法分类？",
+   "9.2 传统的基于CNN的分割方法缺点？",
+   "9.3 FCN",
+   "9.3 U-Net",
+   "9.4 SegNet",
+   "9.5 空洞卷积(Dilated Convolutions)",
+   "9.6 RefineNet",
+   "9.7 PSPNet",
+   "9.8 DeepLab系列",
+   "9.9 Mask-R-CNN",
+   "9.10 CNN在基于弱监督学习的图像分割中的应用",
+   "9.11 DenseNet（贡献者：黄钦建－华南理工大学）",
+   "9.12 图像分割的常用数据集",
+   "9.13 全景分割（贡献者：北京理工大学--明奇）"
+  ],
+  "path": "AI Basics/DeepLearning-500-questions/ch09_图像分割/第九章_图像分割.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-500-questions",
+  "group": "（根）",
+  "topic": "readme",
+  "chars": 210,
+  "h2": [],
+  "path": "AI Basics/DeepLearning-500-questions/ch10_强化学习/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-500-questions",
+  "group": "（根）",
+  "topic": "第十章_强化学习",
+  "chars": 8637,
+  "h2": [
+   "10.1 强化学习的主要特点？",
+   "10.2 强化学习应用实例",
+   "10.3 强化学习和监督式学习、非监督式学习的区别",
+   "10.4 强化学习主要有哪些算法？",
+   "10.5 深度迁移强化学习算法",
+   "10.6 分层深度强化学习算法",
+   "10.7 深度记忆强化学习算法",
+   "10.8 多智能体深度强化学习算法",
+   "10.9 强化学习开源框架",
+   "10.10 深度强化学习算法小结"
+  ],
+  "path": "AI Basics/DeepLearning-500-questions/ch10_强化学习/第十章_强化学习.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-500-questions",
+  "group": "（根）",
+  "topic": "readme",
+  "chars": 301,
+  "h2": [],
+  "path": "AI Basics/DeepLearning-500-questions/ch11_迁移学习/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-500-questions",
+  "group": "（根）",
+  "topic": "第十一章_迁移学习",
+  "chars": 36345,
+  "h2": [
+   "11.1 迁移学习基础知识",
+   "11.2 迁移学习的基本思路有哪些？",
+   "11.3 迁移学习的常用方法",
+   "参考文献"
+  ],
+  "path": "AI Basics/DeepLearning-500-questions/ch11_迁移学习/第十一章_迁移学习.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-500-questions",
+  "group": "（根）",
+  "topic": "readme",
+  "chars": 210,
+  "h2": [],
+  "path": "AI Basics/DeepLearning-500-questions/ch12_网络搭建及训练/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-500-questions",
+  "group": "（根）",
+  "topic": "第十二章_网络搭建及训练",
+  "chars": 22001,
+  "h2": [
+   "12.1.1 TensorFlow是什么？",
+   "12.1.2 TensorFlow的设计理念是什么？",
+   "12.1.3 TensorFlow特点有哪些？",
+   "12.1.4 TensorFlow的系统架构是怎样的？",
+   "12.1.5 TensorFlow编程模型是怎样的？",
+   "12.1.6 如何基于tensorflow搭建VGG16",
+   "12.2.1 Pytorch是什么？",
+   "12.2.2 为什么选择 Pytorch？",
+   "12.2.3 PyTorch 的架构是怎样的？",
+   "12.2.4 Pytorch 与 tensorflow 之间的差异在哪里？",
+   "12.2.5 Pytorch有哪些常用工具包？",
+   "12.3.1 什么是 Caffe？",
+   "12.3.2 Caffe的特点是什么？",
+   "12.3.3 Caffe的设计思想是怎样的？",
+   "12.3.4 Caffe架构是怎样的？",
+   "12.3.5 Caffe的有哪些接口？",
+   "10.5 有哪些经典的网络模型值得我们去学习的？",
+   "10.6 网络训练有哪些技巧吗？"
+  ],
+  "path": "AI Basics/DeepLearning-500-questions/ch12_网络搭建及训练/第十二章_网络搭建及训练.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-500-questions",
+  "group": "（根）",
+  "topic": "readme",
+  "chars": 210,
+  "h2": [],
+  "path": "AI Basics/DeepLearning-500-questions/ch13_优化算法/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-500-questions",
+  "group": "（根）",
+  "topic": "第十三章_优化算法",
+  "chars": 14716,
+  "h2": [
+   "13.1 如何解决训练样本少的问题",
+   "13.2 深度学习是否能胜任所有数据集?",
+   "13.3 有没有可能找到比已知算法更好的算法?",
+   "13.4 什么是共线性，如何判断和解决共线性问题?",
+   "13.5 权值初始化方法有哪些？",
+   "13.5 如何防止梯度下降陷入局部最优解?",
+   "13.7 为什么需要激活函数？",
+   "13.6 常见的损失函数有哪些?",
+   "13.7 如何进行特征选择(feature selection)?",
+   "13.8 梯度消失/梯度爆炸原因，以及解决方法",
+   "13.9 深度学习为什么不用二阶优化？",
+   "13.10 为什么要设置单一数字评估指标，设置指标的意义？",
+   "13.11训练/验证/测试集的定义及划分",
+   "13.12 什么是TOP5错误率？",
+   "13.13 什么是泛化误差，如何理解方差和偏差？",
+   "13.14 如何提升模型的稳定性？",
+   "13.15 有哪些改善模型的思路",
+   "13.16 如何快速构建有效初始模型？",
+   "13.17 如何通过模型重新观察数据？",
+   "13.18 如何解决数据不匹配问题？",
+   "参考文献"
+  ],
+  "path": "AI Basics/DeepLearning-500-questions/ch13_优化算法/第十三章_优化算法.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-500-questions",
+  "group": "（根）",
+  "topic": "readme",
+  "chars": 190,
+  "h2": [],
+  "path": "AI Basics/DeepLearning-500-questions/ch14_超参数调整/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-500-questions",
+  "group": "（根）",
+  "topic": "第十四章_超参数调整",
+  "chars": 16040,
+  "h2": [
+   "14.1 写在前面",
+   "14.2 超参数概念",
+   "14.3 网络训练中的超参调整策略",
+   "14.4 合理使用预训练网络",
+   "14.5 如何改善 GAN 的性能",
+   "14.6 AutoML"
+  ],
+  "path": "AI Basics/DeepLearning-500-questions/ch14_超参数调整/第十四章_超参数调整.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-500-questions",
+  "group": "（根）",
+  "topic": "readme",
+  "chars": 208,
+  "h2": [],
+  "path": "AI Basics/DeepLearning-500-questions/ch15_GPU和框架选型/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-500-questions",
+  "group": "（根）",
+  "topic": "第十五章_异构运算、GPU及框架选型",
+  "chars": 12056,
+  "h2": [
+   "15.1 什么是异构计算？",
+   "15.2 什么是GPU？",
+   "15.3 GPU架构简介",
+   "15.4 CUDA 框架",
+   "15.5 GPU硬件环境配置推荐",
+   "15.6 软件环境搭建",
+   "15.7 框架选择",
+   "15.8 其他",
+   "15.1 GPU购买指南",
+   "15.2 框架选型",
+   "15.3 模型部署"
+  ],
+  "path": "AI Basics/DeepLearning-500-questions/ch15_GPU和框架选型/第十五章_异构运算、GPU及框架选型.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-500-questions",
+  "group": "（根）",
+  "topic": "readme",
+  "chars": 222,
+  "h2": [],
+  "path": "AI Basics/DeepLearning-500-questions/ch16_自然语言处理(NLP)/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-500-questions",
+  "group": "（根）",
+  "topic": "第十六章_NLP",
+  "chars": 7105,
+  "h2": [
+   "16.0 NLP 发展史简述",
+   "16.1 如何理解序列到序列模型？",
+   "16.2 序列到序列模型有什么限制吗？",
+   "16.3 如果不采用序列到序列模型，可以考虑用其它模型方法吗？",
+   "16.4 如何理解词向量？",
+   "16.5 词向量哪家好？",
+   "16.6 解释一下注意力机制的原理？",
+   "16.7 注意力机制是不是适用于所有场景呢？它的鲁棒性如何？",
+   "16.8 怎么将原有的模型加上注意力机制呢？",
+   "16.9 通俗地解释一下词法分析是什么？有什么应用场景？",
+   "16.10 深度学习中的词法分析有哪些常见模型呢？",
+   "16.11 通俗地解释一下知识图谱是什么？有什么应用场景？",
+   "16.12 深度学习中的知识图谱有哪些常见模型呢？",
+   "16.13 深度学习中的机器翻译有哪些常见模型呢？",
+   "16.14 机器翻译的通俗实现以及部署过程是怎样的呢？",
+   "16.15 通俗地解释一下文本情感分析是什么？常见的应用场景是？",
+   "16.16 最常用的情感分析模型是什么呢？如何快速部署呢？",
+   "16.17 通俗地解释一下问答系统？它涵盖哪些领域？常见的应用场景是？",
+   "16.18 常见的问答系统模型是什么？如何快速部署呢？",
+   "16.19 图像文字生成是什么？它的技术原理是什么？",
+   "16.20 常见的图像文字生成模型是什么？",
+   "16.21 NLP 的无监督学习发展动态是怎样的？有哪些领域在尝试无监督学习？",
+   "16.22 NLP 和强化学习的结合方式是怎样的？有哪些方向在尝试强化学习？",
+   "16.23 NLP 和元学习？元学习如何能够和 NLP 结合起来？",
+   "16.24 能说一下各自领域最常用且常见的基准模型有哪些吗？"
+  ],
+  "path": "AI Basics/DeepLearning-500-questions/ch16_自然语言处理(NLP)/第十六章_NLP.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-500-questions",
+  "group": "（根）",
+  "topic": "17.8.1 NCNN部署",
+  "chars": 21686,
+  "h2": [],
+  "path": "AI Basics/DeepLearning-500-questions/ch17_模型压缩、加速及移动端部署/17.8.1 NCNN部署.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-500-questions",
+  "group": "（根）",
+  "topic": "readme",
+  "chars": 261,
+  "h2": [],
+  "path": "AI Basics/DeepLearning-500-questions/ch17_模型压缩、加速及移动端部署/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-500-questions",
+  "group": "（根）",
+  "topic": "第十七章_模型压缩、加速及移动端部署",
+  "chars": 50096,
+  "h2": [
+   "17.1 模型压缩理解",
+   "17.2 为什么需要模型压缩和加速？",
+   "17.3 模型压缩的必要性及可行性",
+   "17.4 目前有哪些深度学习模型压缩方法？",
+   "17.5 目前有哪些深度学习模型优化加速方法？",
+   "17.6 影响神经网络速度的4个因素（再稍微详细一点）",
+   "17.7 压缩和加速方法如何选择？",
+   "17.8 改变网络结构设计为什么会实现模型压缩、加速？",
+   "17.9 常用的轻量级网络有哪些？",
+   "17.10 现有移动端开源框架及其特点",
+   "17.11 移动端开源框架部署",
+   "17.9 移动端开源框架部署疑难",
+   "参考文献"
+  ],
+  "path": "AI Basics/DeepLearning-500-questions/ch17_模型压缩、加速及移动端部署/第十七章_模型压缩、加速及移动端部署.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-500-questions",
+  "group": "（根）",
+  "topic": "readme",
+  "chars": 188,
+  "h2": [],
+  "path": "AI Basics/DeepLearning-500-questions/ch18_后端架构选型、离线及实时计算/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-500-questions",
+  "group": "（根）",
+  "topic": "第十八章_后端架构选型、离线及实时计算",
+  "chars": 18664,
+  "h2": [
+   "18.1 为什么需要分布式计算？",
+   "18.2 目前有哪些深度学习分布式计算框架？",
+   "18.3 如何选择合适的分布式计算框架进行模型训练？",
+   "18.4 如何进行实时计算？",
+   "18.5 如何进行离线计算？",
+   "18.6 如何使用分布式框架提高模型训练速度？",
+   "18.7 深度学习分布式计算框架如何在移动互联网中应用？",
+   "18.8 如何在个性化推荐中应用深度学习分布式框架？",
+   "18.9 如何评价个性化推荐系统的效果？",
+   "18.10 参考文献"
+  ],
+  "path": "AI Basics/DeepLearning-500-questions/ch18_后端架构选型、离线及实时计算/第十八章_后端架构选型、离线及实时计算.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-500-questions",
+  "group": "（根）",
+  "topic": "readme",
+  "chars": 191,
+  "h2": [],
+  "path": "AI Basics/DeepLearning-500-questions/ch18_后端架构选型及应用场景/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-500-questions",
+  "group": "（根）",
+  "topic": "第十八章_后端架构选型及应用场景",
+  "chars": 42698,
+  "h2": [
+   "18.1 为什么需要分布式计算？",
+   "18.2 目前有哪些深度学习分布式计算框架？",
+   "18.3 如何进行实时计算？",
+   "18.4 如何进行离线计算？",
+   "18.5 如何设计一个人机交互系统？",
+   "18.6 如何设计个性化推荐系统？",
+   "18.7 参考文献"
+  ],
+  "path": "AI Basics/DeepLearning-500-questions/ch18_后端架构选型及应用场景/第十八章_后端架构选型及应用场景.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-500-questions",
+  "group": "（根）",
+  "topic": "readme",
+  "chars": 183,
+  "h2": [],
+  "path": "AI Basics/DeepLearning-500-questions/ch19_软件专利申请及权利保护/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-500-questions",
+  "group": "（根）",
+  "topic": "第十九章_软件专利申请及权利保护",
+  "chars": 8743,
+  "h2": [
+   "19.1 为什么需要对软件（算法）进行保护？",
+   "19.2 软件或者系统该申请怎样的保护？",
+   "19.3 如何保护自己的软件或算法？",
+   "19.4 如何保护自己的代码？",
+   "19.5 如何申请软件（算法）专利（发明专利）？",
+   "19.6 如何申请软件著作权？",
+   "19.7 如何申请非中国范围内的算法专利？",
+   "19.8 如何在写专利前进行适当检索？",
+   "19.9 参考文献"
+  ],
+  "path": "AI Basics/DeepLearning-500-questions/ch19_软件专利申请及权利保护/第十九章_软件专利申请及权利保护.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-500-questions",
+  "group": "（根）",
+  "topic": "目录预览",
+  "chars": 8181,
+  "h2": [
+   "第一章 数学基础\t1",
+   "第二章 机器学习基础\t14",
+   "第三章 深度学习基础\t88",
+   "第四章 经典网络\t129",
+   "第五章 卷积神经网络(CNN)\t170",
+   "第六章 循环神经网络(RNN)\t218",
+   "第七章 目标检测\t228",
+   "第八章 图像分割\t269",
+   "第九章 强化学习\t301",
+   "第十章 迁移学习\t309",
+   "第十三章 优化算法\t314",
+   "第十四章 超参数调整\t358",
+   "第十五章 正则化\t361",
+   "参考文献\t366"
+  ],
+  "path": "AI Basics/DeepLearning-500-questions/目录预览.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "README",
+  "chars": 323,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/AI多模态基础/README.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "多模态-大模型主干",
+  "chars": 6840,
+  "h2": [
+   "目录"
+  ],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/AI多模态基础/多模态-大模型主干.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "多模态-核心模型",
+  "chars": 7818,
+  "h2": [
+   "目录"
+  ],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/AI多模态基础/多模态-核心模型.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "多模态-模态生成器",
+  "chars": 5083,
+  "h2": [
+   "目录"
+  ],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/AI多模态基础/多模态-模态生成器.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "多模态-模态编码器",
+  "chars": 3801,
+  "h2": [
+   "目录"
+  ],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/AI多模态基础/多模态-模态编码器.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "多模态-理论知识",
+  "chars": 15784,
+  "h2": [
+   "目录"
+  ],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/AI多模态基础/多模态-理论知识.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "多模态-训练与微调",
+  "chars": 11916,
+  "h2": [
+   "目录"
+  ],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/AI多模态基础/多模态-训练与微调.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "多模态-输入映射器",
+  "chars": 240,
+  "h2": [
+   "目录"
+  ],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/AI多模态基础/多模态-输入映射器.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "多模态-输出映射器",
+  "chars": 2084,
+  "h2": [
+   "目录"
+  ],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/AI多模态基础/多模态-输出映射器.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "AI绘画大模型基础",
+  "chars": 45814,
+  "h2": [
+   "第一章 Stable Diffusion系列核心高频考点",
+   "第二章 Midjourney高频考点",
+   "第三章 AI绘画大模型优化技术高频考点",
+   "第四章 其他主流AI绘画大模型高频考点",
+   "第一章 Stable Diffusion系列核心高频考点正文",
+   "第二章 Midjourney高频考点正文",
+   "第三章 AI绘画大模型优化技术高频考点正文",
+   "第四章 其他主流AI绘画大模型高频考点正文"
+  ],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/AI绘画基础/AI绘画大模型基础.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "AI绘画提示词工程基础",
+  "chars": 720,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/AI绘画基础/AI绘画提示词工程基础.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "AI绘画框架基础",
+  "chars": 7720,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/AI绘画基础/AI绘画框架基础.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "GAN模型基础",
+  "chars": 3741,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/AI绘画基础/GAN模型基础.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "readme",
+  "chars": 298,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/AI绘画基础/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "人脸分析基础",
+  "chars": 6772,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/AI绘画基础/人脸分析基础.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "图像处理基础",
+  "chars": 23719,
+  "h2": [
+   "第一章 图像基础概念高频考点",
+   "第二章 图像经典处理技术高频考点",
+   "第三章 工业界图像处理实际案例高频考点",
+   "第一章 图像基础概念高频考点正文",
+   "第二章 图像经典处理技术高频考点正文",
+   "第三章 工业界图像处理实际案例高频考点正文"
+  ],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/AI绘画基础/图像处理基础.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "类ControlNet技术基础",
+  "chars": 29521,
+  "h2": [
+   "EasyPhoto的训练流程",
+   "EasyPhoto的推理流程",
+   "训练阶段",
+   "推理阶段"
+  ],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/AI绘画基础/类ControlNet技术基础.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "类LoRA技术基础",
+  "chars": 5841,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/AI绘画基础/类LoRA技术基础.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "AI视频训练与微调技术",
+  "chars": 608,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/AI视频基础/AI视频训练与微调技术.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "readme",
+  "chars": 312,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/AI视频基础/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "视频理解典型模型与架构",
+  "chars": 3003,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/AI视频基础/视频理解典型模型与架构.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "视频理解基础知识",
+  "chars": 8493,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/AI视频基础/视频理解基础知识.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "视频生成典型模型与架构",
+  "chars": 21620,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/AI视频基础/视频生成典型模型与架构.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "视频生成基础知识",
+  "chars": 11728,
+  "h2": [
+   "目录"
+  ],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/AI视频基础/视频生成基础知识.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "视频编辑典型模型与架构",
+  "chars": 681,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/AI视频基础/视频编辑典型模型与架构.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "视频编辑基础知识",
+  "chars": 3033,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/AI视频基础/视频编辑基础知识.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "训练数据集与性能评测",
+  "chars": 101,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/AI视频基础/训练数据集与性能评测.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "（根）",
+  "topic": "README",
+  "chars": 3788,
+  "h2": [
+   "目录",
+   "作者介绍",
+   "AIGCmagic社区与知识星球",
+   "AI行业技术交流群",
+   "合作&共建"
+  ],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/README.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "readme",
+  "chars": 19,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/大厂高频算法题/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "各大厂算法面试题",
+  "chars": 18872,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/大厂高频算法题/各大厂算法面试题.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "大厂高频手撕算法题",
+  "chars": 10664,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/大厂高频算法题/大厂高频手撕算法题.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "面试笔试算法题精华",
+  "chars": 19950,
+  "h2": [
+   "二叉树经典问题",
+   "数组经典问题（双指针、滑动窗口、二分）",
+   "回溯算法经典问题",
+   "动态规划经典问题",
+   "基础数据结构经典问题（链表、队列、栈）",
+   "字符串经典问题",
+   "基础图论问题",
+   "基础计算几何问题"
+  ],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/大厂高频算法题/面试笔试算法题精华.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "readme",
+  "chars": 253,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/大模型基础/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "基础知识",
+  "chars": 59652,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/大模型基础/基础知识.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "大模型的安全性",
+  "chars": 3354,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/大模型基础/大模型的安全性.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "模型推理与应用",
+  "chars": 38212,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/大模型基础/模型推理与应用.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "经典模型与架构",
+  "chars": 34409,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/大模型基础/经典模型与架构.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "训练与微调技术",
+  "chars": 15243,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/大模型基础/训练与微调技术.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "训练数据集与性能评测",
+  "chars": 15327,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/大模型基础/训练数据集与性能评测.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "AI业务场景问题",
+  "chars": 3727,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/开放性问题/AI业务场景问题.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "AI行业发展趋势问题",
+  "chars": 6258,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/开放性问题/AI行业发展趋势问题.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "readme",
+  "chars": 368,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/开放性问题/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "算法工程师个人成长问题",
+  "chars": 4560,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/开放性问题/算法工程师个人成长问题.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "2D数字人生成基础",
+  "chars": 11856,
+  "h2": [
+   "第一章 可控数字人生成",
+   "第一章 可控数字人生成"
+  ],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/数字人基础/2D数字人生成基础.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "3D数字人生成基础",
+  "chars": 2299,
+  "h2": [
+   "第一章 3D数字人生成"
+  ],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/数字人基础/3D数字人生成基础.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "3D数据的表示",
+  "chars": 962,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/数字人基础/3D数据的表示.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "readme",
+  "chars": 23,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/数字人基础/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "渲染的基础知识",
+  "chars": 1535,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/数字人基础/渲染的基础知识.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "readme",
+  "chars": 24,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/数据结构基础/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "数据结构基础",
+  "chars": 13196,
+  "h2": [
+   "【一】常用数据结构的相关知识",
+   "堆排序",
+   "**输入格式**",
+   "**输出格式**",
+   "**输入输出样例**",
+   "**说明/提示**"
+  ],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/数据结构基础/数据结构基础.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "readme",
+  "chars": 202,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/机器学习基础/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "损失函数知识点",
+  "chars": 16789,
+  "h2": [
+   "一、什么是总变分损失？",
+   "二、为什么需要总变分损失？",
+   "三、总变分损失是如何工作的？",
+   "四、举例说明",
+   "五、注意事项"
+  ],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/机器学习基础/损失函数知识点.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "机器学习优化方法知识点",
+  "chars": 19802,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/机器学习基础/机器学习优化方法知识点.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "机器学习基础概念知识点",
+  "chars": 32388,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/机器学习基础/机器学习基础概念知识点.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "模型评估知识点",
+  "chars": 4653,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/机器学习基础/模型评估知识点.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "经典机器学习算法知识点",
+  "chars": 30136,
+  "h2": [
+   "**1. SVD 的数学原理**",
+   "**2. SVD 的应用场景**",
+   "**3. SVD 的优点与缺点**",
+   "**4. SVD 与其他分解方法的对比**"
+  ],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/机器学习基础/经典机器学习算法知识点.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "readme",
+  "chars": 244,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/模型部署基础/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "大模型部署方案",
+  "chars": 23182,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/模型部署基础/大模型部署方案.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "推理框架知识点",
+  "chars": 52557,
+  "h2": [
+   "环境搭建"
+  ],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/模型部署基础/推理框架知识点.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "数据处理知识点",
+  "chars": 11354,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/模型部署基础/数据处理知识点.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "模型压缩知识点",
+  "chars": 10369,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/模型部署基础/模型压缩知识点.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "模型部署基础概念",
+  "chars": 35244,
+  "h2": [
+   "**1. 计算神经网络的参数量的基本原则**",
+   "**2. 不同类型网络的参数量计算**",
+   "**3. 参数量的自动计算方法**"
+  ],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/模型部署基础/模型部署基础概念.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "自定义算子实现",
+  "chars": 3110,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/模型部署基础/自定义算子实现.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "边云端部署知识点",
+  "chars": 7757,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/模型部署基础/边云端部署知识点.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "readme",
+  "chars": 325,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/深度学习基础/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "全连接层知识点",
+  "chars": 2796,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/深度学习基础/全连接层知识点.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "卷积层知识点",
+  "chars": 8696,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/深度学习基础/卷积层知识点.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "数据预处理知识点",
+  "chars": 12216,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/深度学习基础/数据预处理知识点.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "池化层知识点",
+  "chars": 5899,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/深度学习基础/池化层知识点.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "注意力机制知识点",
+  "chars": 41066,
+  "h2": [
+   "1、Transforme模块"
+  ],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/深度学习基础/注意力机制知识点.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "深度学习优化方法知识点",
+  "chars": 35765,
+  "h2": [
+   "综上",
+   "一、Adafactor提出的背景",
+   "二、Adafactor 的原理",
+   "三、Adafactor 的特点",
+   "四、与其他优化器的比较",
+   "1. 局部和全局特征的有效结合",
+   "2. 计算效率和模型性能的平衡",
+   "3. 提高模型的鲁棒性和泛化能力",
+   "4. 多模态任务中的优势"
+  ],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/深度学习基础/深度学习优化方法知识点.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "深度学习基础概念知识点",
+  "chars": 41213,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/深度学习基础/深度学习基础概念知识点.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "深度学习框架知识点",
+  "chars": 46901,
+  "h2": [
+   "Pytorch官方文档的描述",
+   "深入探究",
+   "结论",
+   "1. torch.matmul()",
+   "2. torch.mm()",
+   "3. torch.bmm()",
+   "4. @运算符",
+   "5. torch.dot()",
+   "6. torch.mv()",
+   "7. torch.einsum()",
+   "总结",
+   "1. view() 和 reshape()",
+   "2. squeeze() 和 unsqueeze()",
+   "3. transpose() 和 permute()",
+   "4. expand() 和 repeat()",
+   "5. flatten() 和 ravel()",
+   "6. stack() 和 cat()",
+   "7. split() 和 chunk()",
+   "8. broadcast_to()",
+   "9. narrow()",
+   "10. unfold()",
+   "总结",
+   "1. nn.Module",
+   "2. nn.Sequential",
+   "3. 常用层类型",
+   "4. 激活函数",
+   "5. 池化层",
+   "6. 归一化层",
+   "7. 损失函数",
+   "8. 优化器",
+   "9. 参数初始化",
+   "10. 模型保存和加载",
+   "11. 数据并行处理",
+   "12. 自定义层",
+   "13. 模型训练循环",
+   "14. 模型评估",
+   "结论",
+   "一个简单的自定义模块",
+   "模块作为构建块",
+   "设置随机种子",
+   "常用的随机采样方法",
+   "使用示例",
+   "常见上下文管理器及其用法",
+   "用法示例",
+   "**1. 内存布局**",
+   "**2. 连续性检查**",
+   "**3. 连续性的重要性**",
+   "**4. 转换为连续张量**",
+   "**5. 常见操作对连续性的影响**"
+  ],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/深度学习基础/深度学习框架知识点.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "激活函数层知识点",
+  "chars": 12708,
+  "h2": [
+   "一、GELU 激活函数的回顾",
+   "二、NewGELU 的引入",
+   "三、NewGELU 激活函数的定义",
+   "四、NewGELU 的特性",
+   "五、总结"
+  ],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/深度学习基础/激活函数层知识点.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "2025年AI算法岗招聘&内推信息汇总",
+  "chars": 0,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/算法岗面试求职宝典/2025年AI算法岗招聘&内推信息汇总.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "AIGC招聘求职关键时间节点",
+  "chars": 1806,
+  "h2": [
+   "1. 实习价值拆解",
+   "2. 秋招提前批（神仙打架）",
+   "3. 秋招正式批（神仙继续打架+菜鸡互啄）",
+   "4. 春招正式批（主要以岗位补录为主）",
+   "5. 干货资讯"
+  ],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/算法岗面试求职宝典/AIGC招聘求职关键时间节点.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "AIGC类公司清单与介绍",
+  "chars": 0,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/算法岗面试求职宝典/AIGC类公司清单与介绍.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "readme",
+  "chars": 0,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/算法岗面试求职宝典/AI算法岗简历模版/AI算法岗简历模版汇总/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "readme",
+  "chars": 0,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/算法岗面试求职宝典/AI算法岗简历模版/Rocky独家简历模版/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "readme",
+  "chars": 47,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/算法岗面试求职宝典/AI算法岗简历模版/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "AI算法岗面试经验汇总",
+  "chars": 0,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/算法岗面试求职宝典/AI算法岗面试经验汇总.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "readme",
+  "chars": 45,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/算法岗面试求职宝典/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "各AI公司面试辛秘资讯",
+  "chars": 0,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/算法岗面试求职宝典/各AI公司面试辛秘资讯.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "往届AIGC算法岗薪资情况汇总",
+  "chars": 48,
+  "h2": [
+   "小米汽车校招薪资爆料"
+  ],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/算法岗面试求职宝典/往届AIGC算法岗薪资情况汇总.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "校招违约话术模版",
+  "chars": 1964,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/算法岗面试求职宝典/校招违约话术模版.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "OCR高频知识点",
+  "chars": 4804,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/经典模型/OCR高频知识点.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "ReID高频知识点",
+  "chars": 0,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/经典模型/ReID高频知识点.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "readme",
+  "chars": 332,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/经典模型/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "人脸模型高频知识点",
+  "chars": 3965,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/经典模型/人脸模型高频知识点.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "图像分割高频知识点",
+  "chars": 663,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/经典模型/图像分割高频知识点.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "图像分类高频知识点",
+  "chars": 14443,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/经典模型/图像分类高频知识点.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "强化学习高频知识点",
+  "chars": 2037,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/经典模型/强化学习高频知识点.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "目标检测高频知识点",
+  "chars": 14157,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/经典模型/目标检测高频知识点.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "目标跟踪高频知识点",
+  "chars": 457,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/经典模型/目标跟踪高频知识点.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "自然语言处理高频知识点",
+  "chars": 0,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/经典模型/自然语言处理高频知识点.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "C和C++基础知识高频考点",
+  "chars": 18449,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/编程基础：C和C++/C和C++基础知识高频考点.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "C和C++实战及经典考点",
+  "chars": 6701,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/编程基础：C和C++/C和C++实战及经典考点.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "C和C++进阶知识高频考点",
+  "chars": 15946,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/编程基础：C和C++/C和C++进阶知识高频考点.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "readme",
+  "chars": 149,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/编程基础：C和C++/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "AI行业常用Python代码案例考频考点",
+  "chars": 40638,
+  "h2": [
+   "**1. 使用 `sys.path` 动态添加路径**",
+   "**2. 使用 `importlib` 动态加载模块**",
+   "**3. 设置环境变量 `PYTHONPATH`**",
+   "**4. 使用 `.pth` 文件**",
+   "**5. 加载本地开发库（开发模式安装）**",
+   "**总结**"
+  ],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/编程基础：Python/AI行业常用Python代码案例考频考点.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "Python基础知识高频考点",
+  "chars": 38992,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/编程基础：Python/Python基础知识高频考点.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "Python进阶知识高频考点",
+  "chars": 47304,
+  "h2": [
+   "一. 优化代码结构",
+   "二、利用高性能的库和工具",
+   "三、性能分析和监控",
+   "四、优化代码实践",
+   "五、核心思想总结",
+   "五、抽象基类（Abstract Base Class）",
+   "六、Python 中不支持方法重载",
+   "七、方法解析顺序（MRO）在多态中的作用"
+  ],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/编程基础：Python/Python进阶知识高频考点.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "readme",
+  "chars": 170,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/编程基础：Python/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "readme",
+  "chars": 273,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/计算机基础/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "操作系统高频知识点",
+  "chars": 45382,
+  "h2": [
+   "一、文件权限概述",
+   "二、修改文件权限的命令：`chmod`",
+   "三、修改文件所有者和所属组的命令：`chown` 和 `chgrp`",
+   "四、修改用户账户权限的命令",
+   "五、管理用户和组",
+   "六、权限管理示例",
+   "七、注意事项"
+  ],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/计算机基础/操作系统高频知识点.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "数据库高频知识点",
+  "chars": 3,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/计算机基础/数据库高频知识点.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "计算机工程基础高频知识点",
+  "chars": 38350,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/计算机基础/计算机工程基础高频知识点.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "Interview-for-Algorithm-Engineer",
+  "group": "",
+  "topic": "计算机网络高频知识点",
+  "chars": 19614,
+  "h2": [],
+  "path": "AI Basics/Interview-for-Algorithm-Engineer/计算机基础/计算机网络高频知识点.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "01-LLM基础与全景",
+  "chars": 14939,
+  "h2": [
+   "学习目标",
+   "知识框架",
+   "一、题库原文汇编",
+   "二、外部补充（题库未覆盖的近年考点）",
+   "三、延伸学习资源（课程映射）",
+   "四、资料索引（题库原始 PDF）"
+  ],
+  "path": "Learning/LLMs-Interview/L1-基础概念/01-LLM基础与全景.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "02-Tokenizer与Embedding",
+  "chars": 18345,
+  "h2": [
+   "学习目标",
+   "知识框架",
+   "一、题库原文汇编",
+   "Save",
+   "Add Chinese tokens to LLaMA tokenizer",
+   "Save",
+   "二、外部补充（题库未覆盖的近年考点）",
+   "三、延伸学习资源（课程映射）",
+   "四、资料索引（题库原始 PDF）"
+  ],
+  "path": "Learning/LLMs-Interview/L1-基础概念/02-Tokenizer与Embedding.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "03-损失函数与相似度",
+  "chars": 4282,
+  "h2": [
+   "学习目标",
+   "知识框架",
+   "一、题库原文汇编",
+   "二、外部补充（题库未覆盖的近年考点）",
+   "三、延伸学习资源（课程映射）",
+   "四、资料索引（题库原始 PDF）"
+  ],
+  "path": "Learning/LLMs-Interview/L1-基础概念/03-损失函数与相似度.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "04-Attention机制",
+  "chars": 6263,
+  "h2": [
+   "学习目标",
+   "知识框架",
+   "一、题库原文汇编",
+   "cls向量",
+   "hidden_states，包括13层，第一层即索引0是输入embedding向量，后面1-12索引是每层的",
+   "二、外部补充（题库未覆盖的基础考点）",
+   "三、延伸学习资源（课程映射）",
+   "四、资料索引（题库原始 PDF）"
+  ],
+  "path": "Learning/LLMs-Interview/L2-Transformer核心/04-Attention机制.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "05-位置编码",
+  "chars": 5375,
+  "h2": [
+   "学习目标",
+   "知识框架",
+   "一、题库原文汇编",
+   "二、外部补充（题库未覆盖的近年考点）",
+   "三、延伸学习资源（课程映射）",
+   "四、资料索引（题库原始 PDF）"
+  ],
+  "path": "Learning/LLMs-Interview/L2-Transformer核心/05-位置编码.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "06-归一化与激活函数",
+  "chars": 3212,
+  "h2": [
+   "学习目标",
+   "知识框架",
+   "一、题库原文汇编",
+   "二、外部补充（题库未覆盖的近年考点）",
+   "三、延伸学习资源（课程映射）",
+   "四、资料索引（题库原始 PDF）"
+  ],
+  "path": "Learning/LLMs-Interview/L2-Transformer核心/06-归一化与激活函数.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "07-预训练与数据工程",
+  "chars": 43625,
+  "h2": [
+   "学习目标",
+   "知识框架",
+   "一、题库原文汇编",
+   "二、外部补充（题库未覆盖的近年考点）",
+   "三、延伸学习资源（课程映射）",
+   "四、资料索引（题库原始 PDF）"
+  ],
+  "path": "Learning/LLMs-Interview/L3-训练与微调/07-预训练与数据工程.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "08-SFT与微调",
+  "chars": 29318,
+  "h2": [
+   "学习目标",
+   "知识框架",
+   "一、题库原文汇编",
+   "二、外部补充（题库未覆盖的近年考点）",
+   "三、延伸学习资源（课程映射）",
+   "四、资料索引（题库原始 PDF）"
+  ],
+  "path": "Learning/LLMs-Interview/L3-训练与微调/08-SFT与微调.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "09-PEFT与LoRA",
+  "chars": 27349,
+  "h2": [
+   "学习目标",
+   "知识框架",
+   "一、题库原文汇编",
+   "用来检查权重是否合并成功，合并成功weight会改变",
+   "二、外部补充（题库未覆盖的近年考点）",
+   "三、延伸学习资源（课程映射）",
+   "四、资料索引（题库原始 PDF）"
+  ],
+  "path": "Learning/LLMs-Interview/L3-训练与微调/09-PEFT与LoRA.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "10-显存与分布式训练",
+  "chars": 98630,
+  "h2": [
+   "学习目标",
+   "知识框架",
+   "一、题库原文汇编",
+   "二、外部补充（题库未覆盖的近年考点）",
+   "三、延伸学习资源（课程映射）",
+   "四、资料索引（题库原始 PDF）"
+  ],
+  "path": "Learning/LLMs-Interview/L3-训练与微调/10-显存与分布式训练.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "11-RLHF与对齐",
+  "chars": 15301,
+  "h2": [
+   "学习目标",
+   "知识框架",
+   "一、题库原文汇编",
+   "二、外部补充（题库未覆盖的近年考点）",
+   "三、延伸学习资源（课程映射）",
+   "四、资料索引（题库原始 PDF）"
+  ],
+  "path": "Learning/LLMs-Interview/L4-对齐与强化学习/11-RLHF与对齐.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "12-解码与推理优化",
+  "chars": 11913,
+  "h2": [
+   "学习目标",
+   "知识框架",
+   "一、题库原文汇编",
+   "二、外部补充（题库未覆盖的近年考点）",
+   "三、延伸学习资源（课程映射）",
+   "四、资料索引（题库原始 PDF）"
+  ],
+  "path": "Learning/LLMs-Interview/L5-推理与部署/12-解码与推理优化.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "13-推理框架与部署",
+  "chars": 21814,
+  "h2": [
+   "学习目标",
+   "知识框架",
+   "一、题库原文汇编",
+   "二、外部补充（题库未覆盖的近年考点）",
+   "三、延伸学习资源（课程映射）",
+   "四、资料索引（题库原始 PDF）"
+  ],
+  "path": "Learning/LLMs-Interview/L5-推理与部署/13-推理框架与部署.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "14-评测与幻觉",
+  "chars": 15574,
+  "h2": [
+   "学习目标",
+   "知识框架",
+   "一、题库原文汇编",
+   "二、外部补充（题库未覆盖的近年考点）",
+   "三、延伸学习资源（课程映射）",
+   "四、资料索引（题库原始 PDF）"
+  ],
+  "path": "Learning/LLMs-Interview/L5-推理与部署/14-评测与幻觉.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "15-Prompt工程与CoT",
+  "chars": 13668,
+  "h2": [
+   "学习目标",
+   "知识框架",
+   "一、题库原文汇编",
+   "二、外部补充（题库未覆盖的近年考点）",
+   "三、延伸学习资源（课程映射）",
+   "四、资料索引（题库原始 PDF）"
+  ],
+  "path": "Learning/LLMs-Interview/L6-应用与前沿/15-Prompt工程与CoT.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "16-RAG",
+  "chars": 90815,
+  "h2": [
+   "学习目标",
+   "知识框架",
+   "一、题库原文汇编",
+   "得交叉熵损失函数的标签",
+   "二、外部补充（题库未覆盖的近年考点）",
+   "三、延伸学习资源（课程映射）",
+   "四、资料索引（题库原始 PDF）"
+  ],
+  "path": "Learning/LLMs-Interview/L6-应用与前沿/16-RAG.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "17-LangChain与应用开发",
+  "chars": 14048,
+  "h2": [
+   "学习目标",
+   "知识框架",
+   "一、题库原文汇编",
+   "二、外部补充（题库未覆盖的近年考点）",
+   "三、延伸学习资源（课程映射）",
+   "四、资料索引（题库原始 PDF）"
+  ],
+  "path": "Learning/LLMs-Interview/L6-应用与前沿/17-LangChain与应用开发.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "18-Agent与多模态",
+  "chars": 27884,
+  "h2": [
+   "学习目标",
+   "知识框架",
+   "一、题库原文汇编",
+   "二、外部补充（题库未覆盖的近年考点）",
+   "三、延伸学习资源（课程映射）",
+   "四、资料索引（题库原始 PDF）"
+  ],
+  "path": "Learning/LLMs-Interview/L6-应用与前沿/18-Agent与多模态.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "（根）",
+  "topic": "README",
+  "chars": 4105,
+  "h2": [
+   "编排原则",
+   "学习路线（由浅入深）",
+   "模块依赖关系",
+   "高频考点优先级（2025-26 面经频次口径）",
+   "使用建议",
+   "资料来源说明"
+  ],
+  "path": "Learning/LLMs-Interview/README.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "（根）",
+  "topic": "外部题库-DeepLearning-Interview-Awesome-2024",
+  "chars": 12787,
+  "h2": [
+   "一、题目全文（45 题，逐字收录）",
+   "二、逐题查重映射（题号 → 主线模块）",
+   "三、资料索引"
+  ],
+  "path": "Learning/LLMs-Interview/外部题库-DeepLearning-Interview-Awesome-2024.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "（根）",
+  "topic": "推荐读物与论文",
+  "chars": 6171,
+  "h2": [
+   "一、推荐读物（27 份）",
+   "二、推荐论文（5 个主题）",
+   "三、使用建议",
+   "四、资料索引（原目录位置）"
+  ],
+  "path": "Learning/LLMs-Interview/推荐读物与论文.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "（根）",
+  "topic": "模型原理与论文",
+  "chars": 3296,
+  "h2": [
+   "主题总览",
+   "0-预备知识：Transformer（5 项）",
+   "1-GPT 1-4 讲解（5 篇）",
+   "2-Llama 3.1 讲解（1 篇）",
+   "3-相关论文推荐（16 篇，ChatGPT/GPT-3 评估与分析）",
+   "4-LLM&GPT 的复现和实践（12 个 zip 项目）",
+   "5-Sora 系列（1 篇）",
+   "使用建议"
+  ],
+  "path": "Learning/LLMs-Interview/模型原理与论文.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "README",
+  "chars": 6879,
+  "h2": [
+   "项目简介",
+   "项目意义",
+   "项目受众",
+   "项目亮点",
+   "学习指南",
+   "致谢",
+   "Star History",
+   "关注我们",
+   "LICENSE"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/README.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "readme",
+  "chars": 772,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "1. 简介",
+  "chars": 1998,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修一-Prompt Engineering For Developers/1. 简介.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "9. 总结",
+  "chars": 629,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修一-Prompt Engineering For Developers/9. 总结.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "readme",
+  "chars": 363,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修一-Prompt Engineering For Developers/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "1.简介 Introduction",
+  "chars": 711,
+  "h2": [
+   "一、LangChain的诞生和发展",
+   "二、课程基本内容",
+   "三、致谢课程重要贡献者"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修三-LangChain for LLM Application Development/1.简介 Introduction.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "8.总结 Conclusion",
+  "chars": 470,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修三-LangChain for LLM Application Development/8.总结 Conclusion.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "readme",
+  "chars": 342,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修三-LangChain for LLM Application Development/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "1.简介 Introduction",
+  "chars": 421,
+  "h2": [
+   "简介"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修二-Building Systems with the ChatGPT API/1.简介 Introduction.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "11.总结 conclusion",
+  "chars": 299,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修二-Building Systems with the ChatGPT API/11.总结 conclusion.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "readme",
+  "chars": 526,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修二-Building Systems with the ChatGPT API/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "1.简介 Introduction",
+  "chars": 1166,
+  "h2": [
+   "一、背景",
+   "二、 课程基本内容",
+   "三、致谢课程重要贡献者"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/1.简介 Introduction.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "8.总结 summary",
+  "chars": 396,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/8.总结 summary.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "#letstalkaboutstress 64040a0733074994976118bbe0acc7fb",
+  "chars": 1286,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/#letstalkaboutstress 64040a0733074994976118bbe0acc7fb.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "Good reads e817491d84d549f886af972e0668192e",
+  "chars": 2669,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/#letstalkaboutstress 64040a0733074994976118bbe0acc7fb/Good reads e817491d84d549f886af972e0668192e.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "Intro two things you should know b5fd0c5393a9498b93396e79fe71e8bf",
+  "chars": 3141,
+  "h2": [
+   "**1. Blendle is a startup**",
+   "2. Working at Blendle can be stressful",
+   "**TL;DR**",
+   "[Continue reading, start finding out what stress is](https://www.notion.so/What-is-stress-3df1f17be99246679d91509cee79bf47?pvs=21) >>"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/#letstalkaboutstress 64040a0733074994976118bbe0acc7fb/Intro two things you should know b5fd0c5393a9498b93396e79fe71e8bf.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "What can Blendle do 618ab89df4a647bf96e7b432af82779f",
+  "chars": 3260,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/#letstalkaboutstress 64040a0733074994976118bbe0acc7fb/What can Blendle do 618ab89df4a647bf96e7b432af82779f.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "What can I do 09c1b13703ef42d4a889e2059c5b25fe",
+  "chars": 10254,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/#letstalkaboutstress 64040a0733074994976118bbe0acc7fb/What can I do 09c1b13703ef42d4a889e2059c5b25fe.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "What is stress b198b685ed6a474ab14f6fafff7004b6",
+  "chars": 4157,
+  "h2": [
+   "Basic stress system",
+   "We push ourselves to grow",
+   "[How do you know when there is too much stress?](https://www.notion.so/When-is-there-too-much-stress-fb1f90853ed347f1b7cdb74626be2f92?pvs=21) >>"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/#letstalkaboutstress 64040a0733074994976118bbe0acc7fb/What is stress b198b685ed6a474ab14f6fafff7004b6.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "When is there too much stress dc135b9a86a843cbafd115aa128c5c90",
+  "chars": 4776,
+  "h2": [
+   "[What can we do?](https://www.notion.so/What-can-I-do-787ffe3aa6394af9bb588725979c07fa?pvs=21) >>>"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/#letstalkaboutstress 64040a0733074994976118bbe0acc7fb/When is there too much stress dc135b9a86a843cbafd115aa128c5c90.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "About this document and the author 76a144f94cbd4d779f0098fe25b7ec74",
+  "chars": 1725,
+  "h2": [
+   "About the author"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/About this document and the author 76a144f94cbd4d779f0098fe25b7ec74.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "Blendle Social Code 33b085aa2d4d430185fe2bb9a63027e6",
+  "chars": 2593,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/Blendle Social Code 33b085aa2d4d430185fe2bb9a63027e6.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "Addressing harassment 4605ba2f211445c19ef7f0ba79b4768c",
+  "chars": 2529,
+  "h2": [
+   "**What's not acceptable at Blendle**"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/Blendle Social Code 33b085aa2d4d430185fe2bb9a63027e6/Addressing harassment 4605ba2f211445c19ef7f0ba79b4768c.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "General disciplinary measures 99aa3536e14f4055b7563101d1ec38e1",
+  "chars": 1545,
+  "h2": [
+   "When do we apply these measures"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/Blendle Social Code 33b085aa2d4d430185fe2bb9a63027e6/General disciplinary measures 99aa3536e14f4055b7563101d1ec38e1.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "Sexual harassment ad537dbaafd74442a86785d41b5df204",
+  "chars": 5235,
+  "h2": [
+   "Our principles",
+   "What’s not acceptable at Blendle",
+   "Inadvertent harassment",
+   "Disciplinary measures",
+   "**What you can expect from HR**"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/Blendle Social Code 33b085aa2d4d430185fe2bb9a63027e6/Sexual harassment ad537dbaafd74442a86785d41b5df204.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "Blendle library a8ce7db8587a4ae5bf786446454bf45e",
+  "chars": 1706,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/Blendle library a8ce7db8587a4ae5bf786446454bf45e.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "Blendle's Employee Handbook d331da39bd0341ed8d5ee2942fecf17a",
+  "chars": 5172,
+  "h2": [
+   "Blendle general",
+   "People operations",
+   "People topics",
+   "Feedback and development",
+   "**Hiring**",
+   "How to lead at Blendle",
+   "About this document"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/Blendle's Employee Handbook d331da39bd0341ed8d5ee2942fecf17a.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "Calling in sick better 9219eaa9dabc456bb1b49f2e9decbc1a",
+  "chars": 1431,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/Calling in sick better 9219eaa9dabc456bb1b49f2e9decbc1a.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "DNA & culture 237e15b3264d46adb866936cd13f6dd3",
+  "chars": 3324,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/DNA & culture 237e15b3264d46adb866936cd13f6dd3.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "Diversity and inclusion 460f5e9759fd439bb7bccceae81c21ff",
+  "chars": 4018,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/Diversity and inclusion 460f5e9759fd439bb7bccceae81c21ff.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "Feedback cycle 76db1b6873c9447780fc41d81a69441b",
+  "chars": 4277,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/Feedback cycle 76db1b6873c9447780fc41d81a69441b.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "Firing d930cdc39090418ea504f297425c97d7",
+  "chars": 4179,
+  "h2": [
+   "Here's what you can do:"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/Firing d930cdc39090418ea504f297425c97d7.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "General & practical 437c608f7c4e4cfeabf76af7b831a441",
+  "chars": 1223,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/General & practical 437c608f7c4e4cfeabf76af7b831a441.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "Tools and tips 3a39f08a1bf04e659a4d91e15bc5c8de",
+  "chars": 1848,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/General & practical 437c608f7c4e4cfeabf76af7b831a441/Tools and tips 3a39f08a1bf04e659a4d91e15bc5c8de.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "Getting people in (branding&sourcing) 3c64133079924ff6820b3b7631074a83",
+  "chars": 7436,
+  "h2": [
+   "1. Job posting",
+   "2. Branding",
+   "3. Sourcing"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/Getting people in (branding&sourcing) 3c64133079924ff6820b3b7631074a83.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "Goals 96276a9614204d1ea000613c432d5724",
+  "chars": 2552,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/Goals 96276a9614204d1ea000613c432d5724.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "Highly Skilled Migrants and relocation ddf512ef9032450f9d4b2ad8a2221bea",
+  "chars": 3458,
+  "h2": [
+   "Blendle Relocation package",
+   "Some important reminders"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/Highly Skilled Migrants and relocation ddf512ef9032450f9d4b2ad8a2221bea.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "Hiring 553b27f441d44be6bc98653afbe0dd61",
+  "chars": 8028,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/Hiring 553b27f441d44be6bc98653afbe0dd61.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "Hiring process 21b759ccebb1488bb11de2cc783fe418",
+  "chars": 10502,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/Hiring 553b27f441d44be6bc98653afbe0dd61/Hiring process 21b759ccebb1488bb11de2cc783fe418.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "Interviewing 9e084758ad2a4922a2cbc86a6d01b3d4",
+  "chars": 10389,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/Hiring 553b27f441d44be6bc98653afbe0dd61/Interviewing 9e084758ad2a4922a2cbc86a6d01b3d4.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "Opening up a new job df2ca8fd3d4e4e1ab62a0c97618141a8",
+  "chars": 1833,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/Hiring 553b27f441d44be6bc98653afbe0dd61/Opening up a new job df2ca8fd3d4e4e1ab62a0c97618141a8.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "History 73f3f1512c1949079eed545034c25739",
+  "chars": 17957,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/History 73f3f1512c1949079eed545034c25739.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "Holidays b309d1e278d2418f828a0f85b733c5d1",
+  "chars": 1309,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/Holidays b309d1e278d2418f828a0f85b733c5d1.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "How to lead at Blendle 08d66c91017c4a3c85da0601bf9fe150",
+  "chars": 1439,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/How to lead at Blendle 08d66c91017c4a3c85da0601bf9fe150.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "Leading Feedback 304a48f9a954482bb434e75cc581f04b",
+  "chars": 17783,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/Leading Feedback 304a48f9a954482bb434e75cc581f04b.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "Office aa9cf6e6bdfa4277932056d700608387",
+  "chars": 3587,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/Office aa9cf6e6bdfa4277932056d700608387.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "Parenthood 909ce46f34174854a7b011778689ff56",
+  "chars": 3212,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/Parenthood 909ce46f34174854a7b011778689ff56.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "Party and study budget 93163720d55940beb0a1e70c7f121a96",
+  "chars": 1962,
+  "h2": [
+   "Party budget",
+   "Study budget"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/Party and study budget 93163720d55940beb0a1e70c7f121a96.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "Perks and benefits 2f1a58f0a86d4c4d88c178e131dde968",
+  "chars": 2942,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/Perks and benefits 2f1a58f0a86d4c4d88c178e131dde968.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "Fitness subscription with discount 6d96d6b1bc3647b6a415c170e666bd57",
+  "chars": 2913,
+  "h2": [
+   "BedrijfsFitnessOnline.nl/Blendle",
+   "deworkout.nl"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/Perks and benefits 2f1a58f0a86d4c4d88c178e131dde968/Fitness subscription with discount 6d96d6b1bc3647b6a415c170e666bd57.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "Headspace Things 2f805b807f734860858677534b7c0c45",
+  "chars": 2640,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/Perks and benefits 2f1a58f0a86d4c4d88c178e131dde968/Headspace Things 2f805b807f734860858677534b7c0c45.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "Personal User Guide c4cfa4e0683144aabf09ff955a5177be",
+  "chars": 2556,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/Personal User Guide c4cfa4e0683144aabf09ff955a5177be.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "Alexander's personal user guide e12c70a9ad9e4450924c012213e036c5",
+  "chars": 11096,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/Personal User Guide c4cfa4e0683144aabf09ff955a5177be/Alexander's personal user guide e12c70a9ad9e4450924c012213e036c5.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "Rating systems 53c7d4de5be4490f8277a30f4019c805",
+  "chars": 6372,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/Rating systems 53c7d4de5be4490f8277a30f4019c805.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "Salary talks 9878e565393348189d8816689013b4f1",
+  "chars": 5804,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/Salary talks 9878e565393348189d8816689013b4f1.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "Sickness absence 2a1d61a941c940068ecbb1e4521a90b2",
+  "chars": 3440,
+  "h2": [
+   "What to do when someone calls in sick **⛑**",
+   "**Recurring sickness 🌡**",
+   "**The conversation**"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/Sickness absence 2a1d61a941c940068ecbb1e4521a90b2.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "When is there too much stress a4f312be82cd46d8a8660be180f29fb8",
+  "chars": 4776,
+  "h2": [
+   "[What can we do?](https://www.notion.so/What-can-I-do-787ffe3aa6394af9bb588725979c07fa?pvs=21) >>>"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/Sickness absence 2a1d61a941c940068ecbb1e4521a90b2/When is there too much stress a4f312be82cd46d8a8660be180f29fb8.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "Soft shizzle 7fa3bb0ec8114b34b18fd6143cd17171",
+  "chars": 2083,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/Soft shizzle 7fa3bb0ec8114b34b18fd6143cd17171.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "The Matrix™ (job profiles) 215d09c0ccc84239ab64f7a16d7c0f7c",
+  "chars": 2937,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/The Matrix™ (job profiles) 215d09c0ccc84239ab64f7a16d7c0f7c.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "Time off holidays and national holidays dc2d206a3096412abe58e1db0ac79450",
+  "chars": 4424,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/Time off holidays and national holidays dc2d206a3096412abe58e1db0ac79450.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "To Do Read in your first week 3b93655c75fc4b0db0f20d09be26ab1d",
+  "chars": 8649,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/To Do Read in your first week 3b93655c75fc4b0db0f20d09be26ab1d.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "Travel costs and reimbursements 0fbe38e2e708470b8079e33ec39205a0",
+  "chars": 903,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/Travel costs and reimbursements 0fbe38e2e708470b8079e33ec39205a0.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "Your 1st month eef9b2e7b3a54d11ae0aa7d64e77e30f",
+  "chars": 8559,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/Your 1st month eef9b2e7b3a54d11ae0aa7d64e77e30f.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "Your check-list 6928b6412e4a4026a25bb9003661dcab",
+  "chars": 1214,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/docs/Notion_DB/Your check-list 6928b6412e4a4026a25bb9003661dcab.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "readme",
+  "chars": 346,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/必修四-LangChain Chat with Your Data/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "1. 简介 Introduction",
+  "chars": 3906,
+  "h2": [
+   "1. 教程概述",
+   "2. 其他说明"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/选修-Advanced Prompting/1. 简介 Introduction.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "1. 简介 Introduction",
+  "chars": 683,
+  "h2": [
+   "简介",
+   "课程内容",
+   "致谢"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/选修-Advanced Retrieval for AI with Chroma/1. 简介 Introduction.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "7. 其他技术 Other techniques",
+  "chars": 228,
+  "h2": [
+   "课程总结"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/选修-Advanced Retrieval for AI with Chroma/7. 其他技术 Other techniques.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "readme",
+  "chars": 237,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/选修-Advanced Retrieval for AI with Chroma/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "1. 简介 Introduction",
+  "chars": 694,
+  "h2": [
+   "一、Gradio概览",
+   "二、课程基本内容"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/选修-Building Generative AI Applications with Gradio/1. 简介 Introduction.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "7. 总结 Conclusion",
+  "chars": 209,
+  "h2": [
+   "💪🏻 展望"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/选修-Building Generative AI Applications with Gradio/7. 总结 Conclusion.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "readme",
+  "chars": 273,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/选修-Building Generative AI Applications with Gradio/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "1. 简介 Introduction",
+  "chars": 931,
+  "h2": [
+   "一、背景",
+   "二、课程内容概览",
+   "三、专家指导",
+   "四、课程亮点",
+   "五、致谢"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/选修-Building and Evaluating Advanced RAG Applications/1. 简介 Introduction.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "6.总结 conclusion",
+  "chars": 556,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/选修-Building and Evaluating Advanced RAG Applications/6.总结 conclusion.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "readme",
+  "chars": 188,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/选修-Building and Evaluating Advanced RAG Applications/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "1.简介 Introduction",
+  "chars": 802,
+  "h2": [
+   "简介",
+   "课程内容",
+   "致谢"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/选修-Evaluating and Debugging Generative AI/1.简介 Introduction.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "7.总结 Conclusion",
+  "chars": 394,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/选修-Evaluating and Debugging Generative AI/7.总结 Conclusion.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "readme",
+  "chars": 275,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/选修-Evaluating and Debugging Generative AI/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "1. 简介 Introduction",
+  "chars": 856,
+  "h2": [
+   "一、prompt工程与微调",
+   "二、课程基本内容"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/选修-Finetuning Large Language Models/1. 简介 Introduction.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "8. 入门注意事项 Consideration on getting started now",
+  "chars": 1697,
+  "h2": [
+   "微调使用步骤",
+   "任务微调",
+   "模型大小与计算资源",
+   "参数高效微调"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/选修-Finetuning Large Language Models/8. 入门注意事项 Consideration on getting started now.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "9. 总结 Conclusion",
+  "chars": 95,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/选修-Finetuning Large Language Models/9. 总结 Conclusion.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "lamini安装使用教程",
+  "chars": 1126,
+  "h2": [
+   "安装",
+   "注册",
+   "使用"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/选修-Finetuning Large Language Models/lamini安装使用教程.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "readme",
+  "chars": 300,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/选修-Finetuning Large Language Models/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "1. 简介 Introduction",
+  "chars": 809,
+  "h2": [
+   "一、背景",
+   "二、课程基本内容"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/选修-Functions, Tools and Agents with LangChain/1. 简介 Introduction.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "8. 总结 Conclusion",
+  "chars": 201,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/选修-Functions, Tools and Agents with LangChain/8. 总结 Conclusion.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "readme",
+  "chars": 263,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/选修-Functions, Tools and Agents with LangChain/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "1.简介 introduction",
+  "chars": 938,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/选修-Large Language Models with Semantic Search/1.简介 introduction.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "8.总结 summary",
+  "chars": 293,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/选修-Large Language Models with Semantic Search/8.总结 summary.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "readme",
+  "chars": 158,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/content/选修-Large Language Models with Semantic Search/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "1. 简介 Introduction",
+  "chars": 1758,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/docs/C1/1. 简介 Introduction.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "2. 提示原则 Guidelines",
+  "chars": 20534,
+  "h2": [
+   "一、原则一 编写清晰、具体的指令",
+   "二、原则二 给模型时间去思考",
+   "三、局限性",
+   "四、英文原版 Prompt"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/docs/C1/2. 提示原则 Guidelines.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "3. 迭代优化 Iterative",
+  "chars": 18144,
+  "h2": [
+   "一、从产品说明书生成营销产品描述",
+   "二、总结",
+   "三、英文版"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/docs/C1/3. 迭代优化 Iterative.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "4. 文本概括 Summarizing",
+  "chars": 9161,
+  "h2": [
+   "一、单一文本概括",
+   "二、同时概括多条文本",
+   "三、英文版"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/docs/C1/4. 文本概括 Summarizing.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "5. 推断 Inferring",
+  "chars": 9620,
+  "h2": [
+   "一、情感推断",
+   "二、信息提取",
+   "三、主题推断",
+   "英文版"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/docs/C1/5. 推断 Inferring.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "6. 文本转换 Transforming",
+  "chars": 20360,
+  "h2": [
+   "一、文本翻译",
+   "二、语气与写作风格调整",
+   "三、文件格式转换",
+   "四、拼写及语法纠正",
+   "五、综合样例",
+   "六、英文版"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/docs/C1/6. 文本转换 Transforming.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "7. 文本扩展 Expanding",
+  "chars": 8710,
+  "h2": [
+   "一、定制客户邮件",
+   "二、引入温度系数",
+   "三、英文版"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/docs/C1/7. 文本扩展 Expanding.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "8. 聊天机器人 Chatbot",
+  "chars": 9565,
+  "h2": [
+   "一、给定身份",
+   "二、构建上下文",
+   "三、订餐机器人",
+   "三、英文版"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/docs/C1/8. 聊天机器人 Chatbot.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "9. 总结 Summary",
+  "chars": 433,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/docs/C1/9. 总结 Summary.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "readme",
+  "chars": 1025,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/docs/C1/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "1. 简介 Introduction",
+  "chars": 399,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/docs/C2/1. 简介 Introduction.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "10. 评估（下）Evaluation-part2",
+  "chars": 12760,
+  "h2": [
+   "一、运行问答系统获得一个复杂回答",
+   "二、使用 GPT 评估回答是否正确",
+   "三、评估生成回答与标准回答的差距",
+   "四、英文版"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/docs/C2/10. 评估（下）Evaluation-part2.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "11.总结 conclusion",
+  "chars": 315,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/docs/C2/11.总结 conclusion.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "2. 语言模型，提问范式与 Token Language Models, the Chat Format and Tokens",
+  "chars": 11105,
+  "h2": [
+   "一、语言模型",
+   "二、Tokens",
+   "三、Helper function 辅助函数 (提问范式)",
+   "四、英文版"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/docs/C2/2. 语言模型，提问范式与 Token Language Models, the Chat Format and Tokens.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "3. 评估输入-分类 Classification",
+  "chars": 3610,
+  "h2": [
+   "英文版"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/docs/C2/3. 评估输入-分类 Classification.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "4. 检查输入-监督 Moderation",
+  "chars": 10296,
+  "h2": [
+   "一、审核",
+   "二、 Prompt 注入",
+   "三、英文版提示"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/docs/C2/4. 检查输入-监督 Moderation.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "5. 处理输入-思维链推理 Chain of Thought Reasoning",
+  "chars": 8061,
+  "h2": [
+   "一、思维链提示设计",
+   "二、内心独白",
+   "三、英文版"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/docs/C2/5. 处理输入-思维链推理 Chain of Thought Reasoning.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "6. 处理输入-链式 Prompt Chaining Prompts",
+  "chars": 19768,
+  "h2": [
+   "一、 提取产品和类别",
+   "二、检索详细信息",
+   "三、生成查询答案",
+   "四、总结",
+   "五、英文版"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/docs/C2/6. 处理输入-链式 Prompt Chaining Prompts.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "7. 检查结果 Check Outputs",
+  "chars": 10140,
+  "h2": [
+   "一、检查有害内容",
+   "二、检查是否符合产品信息",
+   "三、英文版"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/docs/C2/7. 检查结果 Check Outputs.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "8. 搭建一个带评估的端到端问答系统 Evaluation",
+  "chars": 9599,
+  "h2": [
+   "二、端到端实现问答系统",
+   "二、持续收集用户和助手消息",
+   "三、英文版"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/docs/C2/8. 搭建一个带评估的端到端问答系统 Evaluation.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "9. 评估（上） Evaluation-part1",
+  "chars": 27384,
+  "h2": [
+   "一、找出相关产品和类别名称",
+   "二、在一些查询上进行评估",
+   "三、更难的测试用例",
+   "四、修改指令以处理难测试用例",
+   "五、在难测试用例上评估修改后的指令",
+   "六、回归测试：验证模型在以前的测试用例上仍然有效",
+   "七、收集开发集进行自动化测试",
+   "八、通过与理想答案比较来评估测试用例",
+   "九、在所有测试用例上运行评估，并计算正确的用例比例",
+   "十、英文版"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/docs/C2/9. 评估（上） Evaluation-part1.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "readme",
+  "chars": 1124,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/docs/C2/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "1. 简介 Introduction",
+  "chars": 655,
+  "h2": [
+   "一、LangChain的诞生和发展",
+   "二、课程基本内容"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/docs/C3/1. 简介 Introduction.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "2. 模型、提示和解析器 Models, Prompts and Output Parsers",
+  "chars": 18690,
+  "h2": [
+   "一、直接调用OpenAI",
+   "二、通过LangChain使用OpenAI",
+   "三、英文版提示"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/docs/C3/2. 模型、提示和解析器 Models, Prompts and Output Parsers.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "3. 储存 Memory",
+  "chars": 16329,
+  "h2": [
+   "一、对话缓存储存",
+   "二、对话缓存窗口储存",
+   "三、对话字符缓存储存",
+   "四、对话摘要缓存储存",
+   "英文版提示"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/docs/C3/3. 储存 Memory.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "4. 模型链 Chains",
+  "chars": 18916,
+  "h2": [
+   "一、大语言模型链",
+   "二、简单顺序链",
+   "三、 顺序链",
+   "四、 路由链",
+   "英文版提示"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/docs/C3/4. 模型链 Chains.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "5. 基于文档的问答 Question and Answer",
+  "chars": 14641,
+  "h2": [
+   "一、直接使用向量储存查询",
+   "二、 结合表征模型和向量存储",
+   "英文版提示"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/docs/C3/5. 基于文档的问答 Question and Answer.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "6. 评估 Evaluation",
+  "chars": 28006,
+  "h2": [
+   "一、 创建LLM应用",
+   "二、 人工评估",
+   "三、 通过LLM进行评估实例",
+   "英文版提示"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/docs/C3/6. 评估 Evaluation.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "7. 代理 Agent",
+  "chars": 31841,
+  "h2": [
+   "一、使用LangChain内置工具llm-math和wikipedia",
+   "二、 使用LangChain内置工具PythonREPLTool",
+   "三、 定义自己的工具并在代理中使用",
+   "四、英文版"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/docs/C3/7. 代理 Agent.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "8. 总结 Conclusion",
+  "chars": 459,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/docs/C3/8. 总结 Conclusion.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "readme",
+  "chars": 709,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/docs/C3/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "1. 简介 Introduction",
+  "chars": 1076,
+  "h2": [
+   "一、背景",
+   "二、 课程基本内容"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/docs/C4/1. 简介 Introduction.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "2. 文档加载 Document Loading",
+  "chars": 14415,
+  "h2": [
+   "一、PDF 文档",
+   "二、YouTube音频",
+   "三、网页文档",
+   "四、Notion文档",
+   "五、英文版"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/docs/C4/2. 文档加载 Document Loading.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "3. 文档分割 Splitting",
+  "chars": 13438,
+  "h2": [
+   "一、为什么要进行文档分割",
+   "二、文档分割方式",
+   "三、基于字符分割",
+   "四、基于 Token 分割",
+   "五、分割Markdown文档",
+   "第一章\\n\\n \\",
+   "第二章\\n\\n \\",
+   "5.2 分割数据库中的 Markdown 文档",
+   "六、英文版",
+   "Chapter 1\\n\\n \\",
+   "Chapter 2\\n\\n \\"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/docs/C4/3. 文档分割 Splitting.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "4. 向量数据库与词向量 Vectorstores and Embeddings",
+  "chars": 17495,
+  "h2": [
+   "一、读取文档",
+   "二、Embeddings",
+   "三、Vectorstores",
+   "四、失败的情况(Failure modes)",
+   "五、英文版"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/docs/C4/4. 向量数据库与词向量 Vectorstores and Embeddings.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "5. 检索 Retrieval",
+  "chars": 21106,
+  "h2": [
+   "一、向量数据库检索",
+   "二、结合各种技术",
+   "三、其他类型的检索",
+   "四、总结",
+   "五、英文版"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/docs/C4/5. 检索 Retrieval.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "6. 问答 Question Answering",
+  "chars": 14246,
+  "h2": [
+   "一、加载向量数据库",
+   "二、构造检索式问答链",
+   "三、深入探究检索式问答链",
+   "四、实验：状态记录",
+   "五、英文版"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/docs/C4/6. 问答 Question Answering.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "7. 聊天 Chat",
+  "chars": 16842,
+  "h2": [
+   "一、复现之前代码",
+   "二、记忆（Memory）",
+   "三、对话检索链（ConversationalRetrievalChain）",
+   "四、定义一个适用于您文档的聊天机器人",
+   "五、英文版"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/docs/C4/7. 聊天 Chat.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "8. 总结 Summary",
+  "chars": 385,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/docs/C4/8. 总结 Summary.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "readme",
+  "chars": 661,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/docs/C4/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "README",
+  "chars": 6859,
+  "h2": [
+   "项目简介",
+   "项目意义",
+   "项目受众",
+   "项目亮点",
+   "学习指南",
+   "致谢",
+   "Star History",
+   "关注我们",
+   "LICENSE"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/docs/README.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "_sidebar",
+  "chars": 2266,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/docs/_sidebar.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "前言",
+  "chars": 1369,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/docs/前言.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "环境配置",
+  "chars": 2057,
+  "h2": [
+   "一、安装Anaconda",
+   "二、安装本书需要用到的python库",
+   "等更多的python包",
+   "三、获取并配置OpenAI API key"
+  ],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/docs/环境配置.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "readme",
+  "chars": 18,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/figures/docs/C0/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "readme",
+  "chars": 7,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/figures/docs/C1/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "readme",
+  "chars": 10,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/figures/docs/C2/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "readme",
+  "chars": 16,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/figures/docs/C3/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "readme",
+  "chars": 17,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/figures/docs/C4/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "readme",
+  "chars": 0,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/02-llm-cookbook/figures/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "readme",
+  "chars": 22797,
+  "h2": [
+   "项目动机",
+   "前置实现",
+   "核心实现",
+   "实际应用示例",
+   "扩展性说明",
+   "写在最后",
+   "致谢",
+   "源码获取",
+   "引用"
+  ],
+  "path": "Learning/LLMs-Interview/课程/05-HappyLLM从零构建大模型/Extra-Chapter/CDDRS/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "Readme",
+  "chars": 1884,
+  "h2": [
+   "📖 为什么会有 Extra Chapter？",
+   "📋 PR 贡献规范"
+  ],
+  "path": "Learning/LLMs-Interview/课程/05-HappyLLM从零构建大模型/Extra-Chapter/Readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "readme",
+  "chars": 8284,
+  "h2": [
+   "贪婪解码（Greedy Decoding）",
+   "采样解码（Sampling Decoding）",
+   "束搜索（Beam Search）",
+   "辅助模型投机解码（Assisted Decoding）"
+  ],
+  "path": "Learning/LLMs-Interview/课程/05-HappyLLM从零构建大模型/Extra-Chapter/generation-method/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "readme",
+  "chars": 4702,
+  "h2": [
+   "代码实现",
+   "结果分析"
+  ],
+  "path": "Learning/LLMs-Interview/课程/05-HappyLLM从零构建大模型/Extra-Chapter/s1-vllm-thinking-budget/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "readme",
+  "chars": 35938,
+  "h2": [
+   "1.理解词嵌入",
+   "2.分词",
+   "3.将标记转换为标记ID",
+   "4.添加特殊上下文标记",
+   "5.字节对编码",
+   "6.使用滑动窗口进行数据采样",
+   "7.创建词嵌入",
+   "8.编码词位置",
+   "贡献者主页"
+  ],
+  "path": "Learning/LLMs-Interview/课程/05-HappyLLM从零构建大模型/Extra-Chapter/text-data-processing/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "readme",
+  "chars": 11119,
+  "h2": [
+   "从经典架构开始：Encoder-Decoder结构",
+   "Positional Encoding：位置编码设计",
+   "从PyTorch源码API来理解transformer的架构设计",
+   "Encoder编码器层",
+   "Decoder解码器",
+   "注意力机制的核心计算"
+  ],
+  "path": "Learning/LLMs-Interview/课程/05-HappyLLM从零构建大模型/Extra-Chapter/transformer-architecture/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "README",
+  "chars": 22120,
+  "h2": [
+   "摘要",
+   "目录",
+   "SmolVLM2的背景知识",
+   "模型拼接和微调思路简介",
+   "模型拼接实现和关键代码讲解",
+   "微调数据集构建",
+   "微调方法与代码实现",
+   "微调训练&结果展示",
+   "代码及数据集链接汇总",
+   "参考资料"
+  ],
+  "path": "Learning/LLMs-Interview/课程/05-HappyLLM从零构建大模型/Extra-Chapter/vlm-concatenation-finetune/README.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "readme",
+  "chars": 8473,
+  "h2": [
+   "微调模型的需求性",
+   "配置环境 下载数据",
+   "处理数据",
+   "加载模型",
+   "Lora Config",
+   "Training Arguments",
+   "SwanLab 简介",
+   "测试文本"
+  ],
+  "path": "Learning/LLMs-Interview/课程/05-HappyLLM从零构建大模型/Extra-Chapter/why-fine-tune-small-large-language-models/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "README",
+  "chars": 7159,
+  "h2": [
+   "🎯 项目介绍",
+   "📖 内容导航",
+   "💡 如何学习",
+   "🤝 如何贡献",
+   "🙏 致谢",
+   "Star History",
+   "关于 Datawhale",
+   "📜 开源协议"
+  ],
+  "path": "Learning/LLMs-Interview/课程/05-HappyLLM从零构建大模型/README.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "README_en",
+  "chars": 10519,
+  "h2": [
+   "🎯 Project Introduction",
+   "📖 Content Navigation",
+   "💡 How to Learn",
+   "🤝 How to Contribute",
+   "🙏 Acknowledgments",
+   "Star History",
+   "About Datawhale",
+   "📜 Open Source License",
+   "📜 Open Source License"
+  ],
+  "path": "Learning/LLMs-Interview/课程/05-HappyLLM从零构建大模型/README_en.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "README",
+  "chars": 5156,
+  "h2": [
+   "🎯 项目介绍",
+   "📖 内容导航",
+   "💡 如何学习",
+   "🤝 如何贡献",
+   "🙏 致谢",
+   "Star History",
+   "关于 Datawhale",
+   "📜 开源协议"
+  ],
+  "path": "Learning/LLMs-Interview/课程/05-HappyLLM从零构建大模型/docs/README.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "_sidebar",
+  "chars": 437,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/课程/05-HappyLLM从零构建大模型/docs/_sidebar.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "第一章 NLP基础概念",
+  "chars": 10756,
+  "h2": [
+   "1.1 什么是 NLP",
+   "1.2 NLP 发展历程",
+   "1.3 NLP 任务",
+   "1.4 文本表示的发展历程",
+   "参考文献"
+  ],
+  "path": "Learning/LLMs-Interview/课程/05-HappyLLM从零构建大模型/docs/chapter1/第一章 NLP基础概念.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "第二章 Transformer架构",
+  "chars": 27543,
+  "h2": [
+   "2.1 注意力机制",
+   "2.2 Encoder-Decoder",
+   "2.3 搭建一个 Transformer"
+  ],
+  "path": "Learning/LLMs-Interview/课程/05-HappyLLM从零构建大模型/docs/chapter2/第二章 Transformer架构.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "第三章 预训练语言模型",
+  "chars": 30338,
+  "h2": [
+   "3.1 Encoder-only PLM",
+   "3.2 Encoder-Decoder PLM",
+   "3.3 Decoder-Only PLM"
+  ],
+  "path": "Learning/LLMs-Interview/课程/05-HappyLLM从零构建大模型/docs/chapter3/第三章 预训练语言模型.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "第四章 大语言模型",
+  "chars": 20067,
+  "h2": [
+   "4.1 什么是 LLM",
+   "4.2 如何训练一个 LLM"
+  ],
+  "path": "Learning/LLMs-Interview/课程/05-HappyLLM从零构建大模型/docs/chapter4/第四章 大语言模型.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "第五章 动手搭建大模型",
+  "chars": 58196,
+  "h2": [
+   "5.1 动手实现一个 LLaMA2 大模型",
+   "5.2 训练 Tokenizer",
+   "5.3 预训练一个小型LLM"
+  ],
+  "path": "Learning/LLMs-Interview/课程/05-HappyLLM从零构建大模型/docs/chapter5/第五章 动手搭建大模型.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "6.4[WIP] 偏好对齐",
+  "chars": 3992,
+  "h2": [
+   "6.4.1 强化学习的基本原理",
+   "6.4.2 强化学习的目标",
+   "6.4.3 奖励模型",
+   "6.4.4 数据集构建",
+   "7.2.2 奖励模型训练"
+  ],
+  "path": "Learning/LLMs-Interview/课程/05-HappyLLM从零构建大模型/docs/chapter6/6.4[WIP] 偏好对齐.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "readme",
+  "chars": 1441,
+  "h2": [
+   "1. 本章包含什么",
+   "2. 推荐学习顺序",
+   "3. 代码入口",
+   "4. 环境建议",
+   "5. 实践建议"
+  ],
+  "path": "Learning/LLMs-Interview/课程/05-HappyLLM从零构建大模型/docs/chapter6/readme.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "第六章 大模型训练流程实践",
+  "chars": 30447,
+  "h2": [
+   "6.1 模型预训练",
+   "6.2 模型有监督微调",
+   "6.3 高效微调",
+   "6.4 偏好对齐"
+  ],
+  "path": "Learning/LLMs-Interview/课程/05-HappyLLM从零构建大模型/docs/chapter6/第六章 大模型训练流程实践.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "第七章 大模型应用",
+  "chars": 22001,
+  "h2": [
+   "7.1 LLM 的评测",
+   "7.2 RAG",
+   "7.3 Agent"
+  ],
+  "path": "Learning/LLMs-Interview/课程/05-HappyLLM从零构建大模型/docs/chapter7/第七章 大模型应用.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "README",
+  "chars": 1446,
+  "h2": [
+   "文件说明",
+   "运行前准备",
+   "运行同步版",
+   "运行异步版",
+   "同步版代码阅读顺序"
+  ],
+  "path": "Learning/LLMs-Interview/课程/05-HappyLLM从零构建大模型/docs/chapter8/grpo/README.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "README",
+  "chars": 1556,
+  "h2": [
+   "文件说明",
+   "运行前准备",
+   "运行同步版",
+   "运行异步版",
+   "同步版代码阅读顺序"
+  ],
+  "path": "Learning/LLMs-Interview/课程/05-HappyLLM从零构建大模型/docs/chapter8/opd/README.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "README",
+  "chars": 1083,
+  "h2": [
+   "运行前准备",
+   "准备数据",
+   "最小试跑",
+   "文件说明"
+  ],
+  "path": "Learning/LLMs-Interview/课程/05-HappyLLM从零构建大模型/docs/chapter8/retool/README.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "README",
+  "chars": 1110,
+  "h2": [
+   "运行前准备",
+   "准备数据",
+   "最小试跑",
+   "文件说明"
+  ],
+  "path": "Learning/LLMs-Interview/课程/05-HappyLLM从零构建大模型/docs/chapter8/search-r1/README.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "第八章 大模型强化学习",
+  "chars": 69043,
+  "h2": [
+   "8.1 GRPO",
+   "8.2 On-Policy Distillation",
+   "8.3 Search-R1",
+   "8.4 ReTool",
+   "本章小结",
+   "参考资料"
+  ],
+  "path": "Learning/LLMs-Interview/课程/05-HappyLLM从零构建大模型/docs/chapter8/第八章 大模型强化学习.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "前言",
+  "chars": 2690,
+  "h2": [
+   "写给读者的建议"
+  ],
+  "path": "Learning/LLMs-Interview/课程/05-HappyLLM从零构建大模型/docs/前言.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "",
+  "topic": "学习与环境准备",
+  "chars": 4565,
+  "h2": [
+   "1. 阅读与实践建议",
+   "2. 分章环境说明",
+   "3. 通用准备步骤",
+   "4. 第六章快速开始",
+   "5. 第八章快速开始",
+   "6. 常见问题"
+  ],
+  "path": "Learning/LLMs-Interview/课程/05-HappyLLM从零构建大模型/docs/学习与环境准备.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "（根）",
+  "topic": "课程导读",
+  "chars": 4170,
+  "h2": [
+   "课程总览",
+   "一、吴恩达 LLM 系列课程-中文版（373 页 PDF）",
+   "二、llm-cookbook —— 《面向开发者的大模型手册》（Datawhale）",
+   "三、大模型学习路线与指南（2 份）",
+   "四、DeepSeek 从入门到精通（104 页）",
+   "五、Happy-LLM 从零构建大模型（Datawhale）",
+   "六、使用建议"
+  ],
+  "path": "Learning/LLMs-Interview/课程导读.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "（根）",
+  "topic": "资料总索引",
+  "chars": 6767,
+  "h2": [
+   "一、已收录源（按模块）",
+   "二、特殊处理说明",
+   "三、未收录（决定不用）",
+   "四、配套课程资料（延伸学习映射）",
+   "五、推荐读物与论文（延伸阅读，非题库）",
+   "六、课程与外部题库（2026-12-07 增补）"
+  ],
+  "path": "Learning/LLMs-Interview/资料总索引.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "（根）",
+  "topic": "附录-高频手撕代码题",
+  "chars": 6084,
+  "h2": [
+   "1. 数值稳定的 Softmax ★",
+   "2. Self-Attention / MHA ★★",
+   "3. Top-k / Top-p（nucleus）采样 ★★",
+   "4. KV Cache 显存计算（算术题）★★",
+   "5. RoPE 旋转位置编码 ★★★",
+   "6. RMSNorm ★",
+   "7. 带 label smoothing 的交叉熵 / PPL ★★",
+   "8. LoRA 前向 ★★★",
+   "9. DPO Loss ★★★",
+   "10. GRPO 组相对优势 ★★★",
+   "11. BPE 合并训练 ★★",
+   "12. Beam Search ★★",
+   "出题频次参考（2025-26 面经口径）"
+  ],
+  "path": "Learning/LLMs-Interview/附录-高频手撕代码题.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs-Interview（L1-L6）",
+  "group": "（根）",
+  "topic": "面经实录-2024大模型岗位面试全纪录",
+  "chars": 3765,
+  "h2": [],
+  "path": "Learning/LLMs-Interview/面经实录-2024大模型岗位面试全纪录.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-Interview-Awesome-2024",
+  "group": "（根）",
+  "topic": "Reference",
+  "chars": 2681,
+  "h2": [],
+  "path": "AI Basics/DeepLearing-Interview-Awesome-2024/AwesomeProjects/Reference.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-Interview-Awesome-2024",
+  "group": "（根）",
+  "topic": "Reference",
+  "chars": 13995,
+  "h2": [],
+  "path": "AI Basics/DeepLearing-Interview-Awesome-2024/CodeAnything/Reference.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-Interview-Awesome-2024",
+  "group": "（根）",
+  "topic": "Reference",
+  "chars": 10828,
+  "h2": [],
+  "path": "AI Basics/DeepLearing-Interview-Awesome-2024/DeepLearning/Reference.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-Interview-Awesome-2024",
+  "group": "（根）",
+  "topic": "Reference",
+  "chars": 5615,
+  "h2": [],
+  "path": "AI Basics/DeepLearing-Interview-Awesome-2024/IndustryAlgorithm/Reference.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-Interview-Awesome-2024",
+  "group": "（根）",
+  "topic": "Reference",
+  "chars": 11149,
+  "h2": [],
+  "path": "AI Basics/DeepLearing-Interview-Awesome-2024/LLMs/Reference.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-Interview-Awesome-2024",
+  "group": "（根）",
+  "topic": "README",
+  "chars": 24004,
+  "h2": [],
+  "path": "AI Basics/DeepLearing-Interview-Awesome-2024/README.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "DeepLearning-Interview-Awesome-2024",
+  "group": "（根）",
+  "topic": "Reference",
+  "chars": 13588,
+  "h2": [],
+  "path": "AI Basics/DeepLearing-Interview-Awesome-2024/VisionPerception/Reference.md"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs 面试专题（PDF）",
+  "group": "（根）",
+  "topic": "LLMs 面试之Langchain专题",
+  "chars": 583863,
+  "h2": [],
+  "path": "LLMs-Re/LLMs 面试之Langchain专题.pdf"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs 面试专题（PDF）",
+  "group": "（根）",
+  "topic": "LLMs 面试之模型基础专题",
+  "chars": 9527023,
+  "h2": [],
+  "path": "LLMs-Re/LLMs 面试之模型基础专题.pdf"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs 面试专题（PDF）",
+  "group": "（根）",
+  "topic": "Transformer专题",
+  "chars": 1271885,
+  "h2": [],
+  "path": "LLMs-Re/Transformer专题.pdf"
+ },
+ {
+  "kind": "面试题库",
+  "source": "LLMs 面试专题（PDF）",
+  "group": "（根）",
+  "topic": "大模型微调",
+  "chars": 86703377,
+  "h2": [],
+  "path": "LLMs-Re/大模型微调.pdf"
+ },
+ {
+  "kind": "面试题库",
+  "source": "具身 / VLA 面试题库（PDF）",
+  "group": "（根）",
+  "topic": "VLA算法工程师面试题库",
+  "chars": 2405619,
+  "h2": [],
+  "path": "Interview/VLA算法工程师面试题库.pdf"
+ },
+ {
+  "kind": "面试题库",
+  "source": "具身 / VLA 面试题库（PDF）",
+  "group": "（根）",
+  "topic": "具身智能算法工程师",
+  "chars": 6857917,
+  "h2": [],
+  "path": "Interview/具身智能算法工程师.pdf"
+ },
+ {
+  "kind": "课程库",
+  "source": "动手学深度学习 d2l",
+  "group": "深度学习-吴恩达",
+  "topic": "README",
+  "chars": 9419,
+  "h2": [
+   "第一门课 神经网络和深度学习(Neural Networks and Deep Learning)",
+   "第二门课 改善深层神经网络：超参数调试、正则化以及优化(Improving Deep Neural Networks:Hyperparameter tuning, Regularization and Optimization)",
+   "第三门课 结构化机器学习项目 (Structuring Machine Learning Projects)",
+   "第四门课 卷积神经网络（Convolutional Neural Networks）"
+  ],
+  "path": "AI Basics/动手学深度学习/深度学习-吴恩达/deeplearning_ai_books-master/README.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "动手学深度学习 d2l",
+  "group": "深度学习-吴恩达",
+  "topic": "README",
+  "chars": 101,
+  "h2": [],
+  "path": "AI Basics/动手学深度学习/深度学习-吴恩达/deeplearning_ai_books-master/html/README.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "动手学深度学习 d2l",
+  "group": "深度学习-吴恩达",
+  "topic": "README",
+  "chars": 1903,
+  "h2": [],
+  "path": "AI Basics/动手学深度学习/深度学习-吴恩达/deeplearning_ai_books-master/markdown/README.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "动手学深度学习 d2l",
+  "group": "深度学习-吴恩达",
+  "topic": "SUMMARY",
+  "chars": 8113,
+  "h2": [
+   "第一门课 神经网络和深度学习(Neural Networks and Deep Learning)",
+   "第二门课 改善深层神经网络：超参数调试、正则化以及优化(Improving Deep Neural Networks:Hyperparameter tuning, Regularization and Optimization)",
+   "第三门课 结构化机器学习项目 (Structuring Machine Learning Projects)"
+  ],
+  "path": "AI Basics/动手学深度学习/深度学习-吴恩达/deeplearning_ai_books-master/markdown/SUMMARY.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "动手学深度学习 d2l",
+  "group": "深度学习-吴恩达",
+  "topic": "interview",
+  "chars": 39960,
+  "h2": [],
+  "path": "AI Basics/动手学深度学习/深度学习-吴恩达/deeplearning_ai_books-master/markdown/interview.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "动手学深度学习 d2l",
+  "group": "深度学习-吴恩达",
+  "topic": "lesson1-week1",
+  "chars": 11045,
+  "h2": [],
+  "path": "AI Basics/动手学深度学习/深度学习-吴恩达/deeplearning_ai_books-master/markdown/lesson1-week1.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "动手学深度学习 d2l",
+  "group": "深度学习-吴恩达",
+  "topic": "lesson1-week2",
+  "chars": 41811,
+  "h2": [],
+  "path": "AI Basics/动手学深度学习/深度学习-吴恩达/deeplearning_ai_books-master/markdown/lesson1-week2.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "动手学深度学习 d2l",
+  "group": "深度学习-吴恩达",
+  "topic": "lesson1-week3",
+  "chars": 23124,
+  "h2": [],
+  "path": "AI Basics/动手学深度学习/深度学习-吴恩达/deeplearning_ai_books-master/markdown/lesson1-week3.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "动手学深度学习 d2l",
+  "group": "深度学习-吴恩达",
+  "topic": "lesson1-week4",
+  "chars": 13258,
+  "h2": [],
+  "path": "AI Basics/动手学深度学习/深度学习-吴恩达/deeplearning_ai_books-master/markdown/lesson1-week4.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "动手学深度学习 d2l",
+  "group": "深度学习-吴恩达",
+  "topic": "lesson2-week1",
+  "chars": 35632,
+  "h2": [],
+  "path": "AI Basics/动手学深度学习/深度学习-吴恩达/deeplearning_ai_books-master/markdown/lesson2-week1.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "动手学深度学习 d2l",
+  "group": "深度学习-吴恩达",
+  "topic": "lesson2-week2",
+  "chars": 25834,
+  "h2": [],
+  "path": "AI Basics/动手学深度学习/深度学习-吴恩达/deeplearning_ai_books-master/markdown/lesson2-week2.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "动手学深度学习 d2l",
+  "group": "深度学习-吴恩达",
+  "topic": "lesson2-week3",
+  "chars": 37308,
+  "h2": [],
+  "path": "AI Basics/动手学深度学习/深度学习-吴恩达/deeplearning_ai_books-master/markdown/lesson2-week3.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "动手学深度学习 d2l",
+  "group": "深度学习-吴恩达",
+  "topic": "lesson3-week1",
+  "chars": 26354,
+  "h2": [],
+  "path": "AI Basics/动手学深度学习/深度学习-吴恩达/deeplearning_ai_books-master/markdown/lesson3-week1.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "动手学深度学习 d2l",
+  "group": "深度学习-吴恩达",
+  "topic": "lesson3-week2",
+  "chars": 35561,
+  "h2": [],
+  "path": "AI Basics/动手学深度学习/深度学习-吴恩达/deeplearning_ai_books-master/markdown/lesson3-week2.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "动手学深度学习 d2l",
+  "group": "深度学习-吴恩达",
+  "topic": "lesson4-week1",
+  "chars": 32829,
+  "h2": [],
+  "path": "AI Basics/动手学深度学习/深度学习-吴恩达/deeplearning_ai_books-master/markdown/lesson4-week1.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "动手学深度学习 d2l",
+  "group": "深度学习-吴恩达",
+  "topic": "lesson4-week2",
+  "chars": 33403,
+  "h2": [],
+  "path": "AI Basics/动手学深度学习/深度学习-吴恩达/deeplearning_ai_books-master/markdown/lesson4-week2.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "动手学深度学习 d2l",
+  "group": "深度学习-吴恩达",
+  "topic": "lesson4-week3",
+  "chars": 28303,
+  "h2": [],
+  "path": "AI Basics/动手学深度学习/深度学习-吴恩达/deeplearning_ai_books-master/markdown/lesson4-week3.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "动手学深度学习 d2l",
+  "group": "深度学习-吴恩达",
+  "topic": "lesson4-week4",
+  "chars": 28754,
+  "h2": [],
+  "path": "AI Basics/动手学深度学习/深度学习-吴恩达/deeplearning_ai_books-master/markdown/lesson4-week4.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "动手学深度学习 d2l",
+  "group": "深度学习-吴恩达",
+  "topic": "lesson5-week1",
+  "chars": 40857,
+  "h2": [],
+  "path": "AI Basics/动手学深度学习/深度学习-吴恩达/deeplearning_ai_books-master/markdown/lesson5-week1.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "动手学深度学习 d2l",
+  "group": "深度学习-吴恩达",
+  "topic": "lesson5-week2",
+  "chars": 38425,
+  "h2": [],
+  "path": "AI Basics/动手学深度学习/深度学习-吴恩达/deeplearning_ai_books-master/markdown/lesson5-week2.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "动手学深度学习 d2l",
+  "group": "深度学习-吴恩达",
+  "topic": "lesson5-week3",
+  "chars": 34318,
+  "h2": [],
+  "path": "AI Basics/动手学深度学习/深度学习-吴恩达/deeplearning_ai_books-master/markdown/lesson5-week3.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "动手学深度学习 d2l",
+  "group": "深度学习-吴恩达",
+  "topic": "math",
+  "chars": 34161,
+  "h2": [],
+  "path": "AI Basics/动手学深度学习/深度学习-吴恩达/deeplearning_ai_books-master/markdown/math.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "动手学深度学习 d2l",
+  "group": "深度学习-吴恩达",
+  "topic": "notation",
+  "chars": 1216,
+  "h2": [
+   "常用的定义",
+   "深度学习图示"
+  ],
+  "path": "AI Basics/动手学深度学习/深度学习-吴恩达/deeplearning_ai_books-master/markdown/notation.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "动手学深度学习 d2l",
+  "group": "深度学习-吴恩达",
+  "topic": "README",
+  "chars": 201,
+  "h2": [],
+  "path": "AI Basics/动手学深度学习/深度学习-吴恩达/deeplearning_ai_books-master/参考论文/README.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "动手学深度学习 d2l",
+  "group": "深度学习-吴恩达",
+  "topic": "README",
+  "chars": 743,
+  "h2": [],
+  "path": "AI Basics/动手学深度学习/深度学习-吴恩达/deeplearning_ai_books-master/课程作业代码/README.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "动手学机器学习",
+  "group": "Hands-on-ML",
+  "topic": "10 循环神经网络",
+  "chars": 0,
+  "h2": [],
+  "path": "AI Basics/动手学机器学习/Hands-on-ML/第10章 循环神经网络/10 循环神经网络.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "动手学机器学习",
+  "group": "Hands-on-ML",
+  "topic": "11 支持向量机",
+  "chars": 0,
+  "h2": [],
+  "path": "AI Basics/动手学机器学习/Hands-on-ML/第11章 支持向量机/11 支持向量机.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "动手学机器学习",
+  "group": "Hands-on-ML",
+  "topic": "12 决策树",
+  "chars": 0,
+  "h2": [],
+  "path": "AI Basics/动手学机器学习/Hands-on-ML/第12章 决策树/12 决策树.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "动手学机器学习",
+  "group": "Hands-on-ML",
+  "topic": "13 集成学习与梯度提升决策树",
+  "chars": 0,
+  "h2": [],
+  "path": "AI Basics/动手学机器学习/Hands-on-ML/第13章 集成学习与梯度提升决策树/13 集成学习与梯度提升决策树.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "动手学机器学习",
+  "group": "Hands-on-ML",
+  "topic": "14 k均值聚类",
+  "chars": 0,
+  "h2": [],
+  "path": "AI Basics/动手学机器学习/Hands-on-ML/第14章 k均值聚类/14 k均值聚类.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "动手学机器学习",
+  "group": "Hands-on-ML",
+  "topic": "15 主成分分析",
+  "chars": 0,
+  "h2": [],
+  "path": "AI Basics/动手学机器学习/Hands-on-ML/第15章 主成分分析/15 主成分分析.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "动手学机器学习",
+  "group": "Hands-on-ML",
+  "topic": "16 概率图模型",
+  "chars": 0,
+  "h2": [],
+  "path": "AI Basics/动手学机器学习/Hands-on-ML/第16章 概率图模型/16 概率图模型.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "动手学机器学习",
+  "group": "Hands-on-ML",
+  "topic": "17 EM算法",
+  "chars": 0,
+  "h2": [],
+  "path": "AI Basics/动手学机器学习/Hands-on-ML/第17章 EM算法/17 EM算法.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "动手学机器学习",
+  "group": "Hands-on-ML",
+  "topic": "18 自动编码器",
+  "chars": 0,
+  "h2": [],
+  "path": "AI Basics/动手学机器学习/Hands-on-ML/第18章 自动编码器/18 自动编码器.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "动手学机器学习",
+  "group": "Hands-on-ML",
+  "topic": "03 k近邻算法",
+  "chars": 0,
+  "h2": [],
+  "path": "AI Basics/动手学机器学习/Hands-on-ML/第3章 k近邻算法/03 k近邻算法.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "动手学机器学习",
+  "group": "Hands-on-ML",
+  "topic": "04 线性回归",
+  "chars": 0,
+  "h2": [],
+  "path": "AI Basics/动手学机器学习/Hands-on-ML/第4章 线性回归/04 线性回归.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "动手学机器学习",
+  "group": "Hands-on-ML",
+  "topic": "06 逻辑斯谛回归",
+  "chars": 0,
+  "h2": [],
+  "path": "AI Basics/动手学机器学习/Hands-on-ML/第6章 逻辑斯谛回归/06 逻辑斯谛回归.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "动手学机器学习",
+  "group": "Hands-on-ML",
+  "topic": "07 双线性模型",
+  "chars": 0,
+  "h2": [],
+  "path": "AI Basics/动手学机器学习/Hands-on-ML/第7章 双线性模型/07 双线性模型.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "动手学机器学习",
+  "group": "Hands-on-ML",
+  "topic": "08 神经网络与多层感知机",
+  "chars": 0,
+  "h2": [],
+  "path": "AI Basics/动手学机器学习/Hands-on-ML/第8章 神经网络与多层感知机/08 神经网络与多层感知机.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "动手学机器学习",
+  "group": "Hands-on-ML",
+  "topic": "09 卷积神经网络",
+  "chars": 0,
+  "h2": [],
+  "path": "AI Basics/动手学机器学习/Hands-on-ML/第9章 卷积神经网络/09 卷积神经网络.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "动手学机器学习",
+  "group": "机器学习-吴恩达",
+  "topic": "ML-Exercise1",
+  "chars": 1755,
+  "h2": [
+   "单变量线性回归",
+   "多变量线性回归"
+  ],
+  "path": "AI Basics/动手学机器学习/机器学习-吴恩达/Coursera-ML-AndrewNg-Notes-master/code/ex1-linear regression/ML-Exercise1.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "动手学机器学习",
+  "group": "机器学习-吴恩达",
+  "topic": "ML-Exercise2",
+  "chars": 3644,
+  "h2": [
+   "逻辑回归",
+   "正则化逻辑回归"
+  ],
+  "path": "AI Basics/动手学机器学习/机器学习-吴恩达/Coursera-ML-AndrewNg-Notes-master/code/ex2-logistic regression/ML-Exercise2.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "动手学机器学习",
+  "group": "机器学习-吴恩达",
+  "topic": "ML-Exercise3",
+  "chars": 2191,
+  "h2": [],
+  "path": "AI Basics/动手学机器学习/机器学习-吴恩达/Coursera-ML-AndrewNg-Notes-master/code/ex3-neural network/ML-Exercise3.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "动手学机器学习",
+  "group": "机器学习-吴恩达",
+  "topic": "ML-Exercise4",
+  "chars": 1745,
+  "h2": [],
+  "path": "AI Basics/动手学机器学习/机器学习-吴恩达/Coursera-ML-AndrewNg-Notes-master/code/ex4-NN back propagation/ML-Exercise4.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "动手学机器学习",
+  "group": "机器学习-吴恩达",
+  "topic": "ML-Exercise5",
+  "chars": 673,
+  "h2": [],
+  "path": "AI Basics/动手学机器学习/机器学习-吴恩达/Coursera-ML-AndrewNg-Notes-master/code/ex5-bias vs variance/ML-Exercise5.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "动手学机器学习",
+  "group": "机器学习-吴恩达",
+  "topic": "ML-Exercise6",
+  "chars": 1372,
+  "h2": [],
+  "path": "AI Basics/动手学机器学习/机器学习-吴恩达/Coursera-ML-AndrewNg-Notes-master/code/ex6-SVM/ML-Exercise6.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "动手学机器学习",
+  "group": "机器学习-吴恩达",
+  "topic": "ML-Exercise7",
+  "chars": 1625,
+  "h2": [
+   "K-means 聚类",
+   "Principal component analysis（主成分分析）"
+  ],
+  "path": "AI Basics/动手学机器学习/机器学习-吴恩达/Coursera-ML-AndrewNg-Notes-master/code/ex7-kmeans and PCA/ML-Exercise7.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "动手学机器学习",
+  "group": "机器学习-吴恩达",
+  "topic": "ML-Exercise8",
+  "chars": 1907,
+  "h2": [
+   "Anomaly detection（异常检测）",
+   "协同过滤"
+  ],
+  "path": "AI Basics/动手学机器学习/机器学习-吴恩达/Coursera-ML-AndrewNg-Notes-master/code/ex8-anomaly detection and recommendation/ML-Exercise8.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "花书 DeepLearning",
+  "group": "（根）",
+  "topic": "11 实践方法论",
+  "chars": 649982,
+  "h2": [],
+  "path": "AI Basics/DeepLearning-master/11 实践方法论.pdf"
+ },
+ {
+  "kind": "课程库",
+  "source": "花书 DeepLearning",
+  "group": "（根）",
+  "topic": "2 线性代数",
+  "chars": 229662,
+  "h2": [],
+  "path": "AI Basics/DeepLearning-master/2 线性代数.pdf"
+ },
+ {
+  "kind": "课程库",
+  "source": "花书 DeepLearning",
+  "group": "（根）",
+  "topic": "3 概率与信息论",
+  "chars": 578083,
+  "h2": [],
+  "path": "AI Basics/DeepLearning-master/3 概率与信息论.pdf"
+ },
+ {
+  "kind": "课程库",
+  "source": "花书 DeepLearning",
+  "group": "（根）",
+  "topic": "4 数值计算",
+  "chars": 113295,
+  "h2": [],
+  "path": "AI Basics/DeepLearning-master/4 数值计算.pdf"
+ },
+ {
+  "kind": "课程库",
+  "source": "花书 DeepLearning",
+  "group": "（根）",
+  "topic": "5 机器学习基础",
+  "chars": 714193,
+  "h2": [],
+  "path": "AI Basics/DeepLearning-master/5 机器学习基础.pdf"
+ },
+ {
+  "kind": "课程库",
+  "source": "花书 DeepLearning",
+  "group": "（根）",
+  "topic": "6 深度前馈网络",
+  "chars": 777312,
+  "h2": [],
+  "path": "AI Basics/DeepLearning-master/6 深度前馈网络.pdf"
+ },
+ {
+  "kind": "课程库",
+  "source": "花书 DeepLearning",
+  "group": "（根）",
+  "topic": "7 深度学习中的正则化",
+  "chars": 927188,
+  "h2": [],
+  "path": "AI Basics/DeepLearning-master/7 深度学习中的正则化.pdf"
+ },
+ {
+  "kind": "课程库",
+  "source": "花书 DeepLearning",
+  "group": "（根）",
+  "topic": "8 深度模型中的优化",
+  "chars": 555729,
+  "h2": [],
+  "path": "AI Basics/DeepLearning-master/8 深度模型中的优化.pdf"
+ },
+ {
+  "kind": "课程库",
+  "source": "花书 DeepLearning",
+  "group": "（根）",
+  "topic": "9 卷积网络",
+  "chars": 885530,
+  "h2": [],
+  "path": "AI Basics/DeepLearning-master/9 卷积网络.pdf"
+ },
+ {
+  "kind": "课程库",
+  "source": "花书 DeepLearning",
+  "group": "（根）",
+  "topic": "DL中文",
+  "chars": 11993782,
+  "h2": [],
+  "path": "AI Basics/DeepLearning-master/DL中文.pdf"
+ },
+ {
+  "kind": "课程库",
+  "source": "花书 DeepLearning",
+  "group": "（根）",
+  "topic": "DL英文",
+  "chars": 21111071,
+  "h2": [],
+  "path": "AI Basics/DeepLearning-master/DL英文.pdf"
+ },
+ {
+  "kind": "课程库",
+  "source": "花书 DeepLearning",
+  "group": "（根）",
+  "topic": "default",
+  "chars": 3691512,
+  "h2": [],
+  "path": "AI Basics/DeepLearning-master/default.pdf"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "Data_Imitation_Learning_EN",
+  "chars": 12096,
+  "h2": [
+   "Contents",
+   "1. Imitation Learning Foundations: BC and DAgger",
+   "2. Action Chunking and Generative Imitation Learning",
+   "3. From Imitation Learning to VLA",
+   "4. Real-Time Execution: From RTC to Future-State Compensation",
+   "References and Further Reading"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/Data_Imitation_Learning_EN.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "Data_Imitation_Learning_ZH",
+  "chars": 7157,
+  "h2": [
+   "目录",
+   "1. 模仿学习基础：BC 与 DAgger",
+   "2. 动作块与生成式模仿学习",
+   "3. 从模仿学习到视觉–语言–动作模型（VLA）",
+   "4. 实时动作执行：从 RTC 到未来状态补偿",
+   "参考文献与延伸阅读"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/Data_Imitation_Learning_ZH.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "Deep_Learning_Foundations_EN",
+  "chars": 40463,
+  "h2": [
+   "Contents",
+   "1. Understanding deep learning through a robot task",
+   "2. From linear models to multilayer perceptrons",
+   "3. Loss functions, probability models, and behavior cloning",
+   "4. Backpropagation and neural-network optimization",
+   "5. Training a reliable neural network",
+   "6. Visual representations: from CNNs to Vision Transformers",
+   "7. Transformers: from tokens to attention",
+   "8. Multimodal models and robot action generation",
+   "9. From pretraining to RL post-training",
+   "10. From network training to robot deployment",
+   "Appendix A. BPTT and differentiable world models",
+   "Appendix B. Glossary, reading paths, and references"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/Deep_Learning_Foundations_EN.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "Deep_Learning_Foundations_ZH",
+  "chars": 22131,
+  "h2": [
+   "目录",
+   "1. 从机器人任务理解深度学习",
+   "2. 从线性模型到多层感知机",
+   "3. 损失函数、概率建模与行为克隆",
+   "4. 反向传播与神经网络优化",
+   "5. 如何训练一个可靠的神经网络",
+   "6. 视觉表征：从 CNN 到 Vision Transformer",
+   "7. Transformer：从 Token 到 Attention",
+   "8. 多模态模型与机器人动作生成",
+   "9. 从预训练到强化学习后训练",
+   "10. 从网络训练到机器人部署",
+   "附录 A. BPTT 与可微世界模型",
+   "附录 B. 术语、阅读路线与参考文献"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/Deep_Learning_Foundations_ZH.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "Efficient_Training_Real_Time_Inference_EN",
+  "chars": 25743,
+  "h2": [
+   "Contents",
+   "1. Begin with Three Optimization Objectives",
+   "2. Why Are Transformers and WAMs Expensive?",
+   "3. FlashAttention: Efficient Exact Attention",
+   "4. Efficient Training: VLA versus WAM Bottlenecks",
+   "5. KV Cache and DiT Caching: When Reuse Is Valid",
+   "6. Few-Step Flow Matching and WAM Inference",
+   "7. Real-Time Robots: Asynchronous Closed-Loop Execution",
+   "8. Comparing π0.5, GR00T, DreamZero, and Dream-1",
+   "9. Practical Priorities: Diagnose Before Optimizing",
+   "10. Six Common Confusions",
+   "11. Conclusion",
+   "References"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/Efficient_Training_Real_Time_Inference_EN.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "Efficient_Training_Real_Time_Inference_ZH",
+  "chars": 13820,
+  "h2": [
+   "目录",
+   "1. 先分清三个优化目标",
+   "2. 为什么 Transformer 与 WAM 训练昂贵？",
+   "3. FlashAttention：高效而精确的 Attention",
+   "4. 高效训练：VLA 与 WAM 分别优化什么？",
+   "5. KV Cache 与 DiT Caching：复用的边界",
+   "6. Flow Matching 与 WAM 少步推理",
+   "7. 实时机器人：异步推理与闭环执行",
+   "8. π0.5、GR00T、DreamZero 与 Dream-1 对比",
+   "9. 实际技术选择：先诊断，再优化",
+   "10. 六个容易混淆的问题",
+   "11. 结论",
+   "参考资料"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/Efficient_Training_Real_Time_Inference_ZH.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "Embodied_AI_Agents_EN",
+  "chars": 117342,
+  "h2": [
+   "Contents",
+   "Part I. General Agent Engineering",
+   "Part II. General Agent Training",
+   "Part III. Embodied Agent Engineering",
+   "Part IV. Embodied Agent Post-training",
+   "Part V. Inference and Deployment",
+   "Source references and further reading"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/Embodied_AI_Agents_EN.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "Embodied_AI_Agents_Part_01_EN",
+  "chars": 29130,
+  "h2": [
+   "Contents",
+   "Part I. General Agent Engineering",
+   "Source references and further reading"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/Embodied_AI_Agents_Part_01_EN.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "Embodied_AI_Agents_Part_01_ZH",
+  "chars": 18428,
+  "h2": [
+   "目录",
+   "Part I. 通用 Agent：原理与实现",
+   "参考源码与资料"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/Embodied_AI_Agents_Part_01_ZH.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "Embodied_AI_Agents_Part_02_EN",
+  "chars": 25546,
+  "h2": [
+   "Contents",
+   "Part II. General Agent Training",
+   "Source references and further reading"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/Embodied_AI_Agents_Part_02_EN.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "Embodied_AI_Agents_Part_02_ZH",
+  "chars": 15567,
+  "h2": [
+   "目录",
+   "Part II. 通用 Agent：训练原理与系统",
+   "参考源码与资料"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/Embodied_AI_Agents_Part_02_ZH.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "Embodied_AI_Agents_Part_03_EN",
+  "chars": 32588,
+  "h2": [
+   "Contents",
+   "Part III. Embodied Agent Engineering",
+   "Source references and further reading"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/Embodied_AI_Agents_Part_03_EN.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "Embodied_AI_Agents_Part_03_ZH",
+  "chars": 20539,
+  "h2": [
+   "目录",
+   "Part III. 具身 Agent：统一机器人架构",
+   "参考源码与资料"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/Embodied_AI_Agents_Part_03_ZH.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "Embodied_AI_Agents_Part_04_EN",
+  "chars": 25421,
+  "h2": [
+   "Contents",
+   "Part IV. Embodied Agent Post-training",
+   "Source references and further reading"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/Embodied_AI_Agents_Part_04_EN.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "Embodied_AI_Agents_Part_04_ZH",
+  "chars": 15656,
+  "h2": [
+   "目录",
+   "Part IV. 具身 Agent：后训练",
+   "参考源码与资料"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/Embodied_AI_Agents_Part_04_ZH.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "Embodied_AI_Agents_Part_05_EN",
+  "chars": 14995,
+  "h2": [
+   "Contents",
+   "Part V. Inference and Deployment",
+   "Source references and further reading"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/Embodied_AI_Agents_Part_05_EN.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "Embodied_AI_Agents_Part_05_ZH",
+  "chars": 8903,
+  "h2": [
+   "目录",
+   "Part V. 推理与部署",
+   "参考源码与资料"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/Embodied_AI_Agents_Part_05_ZH.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "Embodied_AI_Agents_ZH",
+  "chars": 72071,
+  "h2": [
+   "目录",
+   "Part I. 通用 Agent：原理与实现",
+   "Part II. 通用 Agent：训练原理与系统",
+   "Part III. 具身 Agent：统一机器人架构",
+   "Part IV. 具身 Agent：后训练",
+   "Part V. 推理与部署",
+   "参考源码与资料"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/Embodied_AI_Agents_ZH.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "Embodied_Motion_Control_RL_Tutorial_EN",
+  "chars": 23933,
+  "h2": [
+   "Contents",
+   "1. What Is Reinforcement Learning for Motion Control?",
+   "2. How Do We Formulate a Motion-Control RL Task?",
+   "3. How Do We Train a Motion-Control Policy?",
+   "4. How Can Robots Learn Motion from Human Demonstrations?",
+   "5. How Do We Scale from One Motion to Generalist Control?",
+   "6. How Do We Bridge Simulation and Reality?",
+   "7. Two Connected Case Studies and Evaluation",
+   "References and Open-Source Resources"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/Embodied_Motion_Control_RL_Tutorial_EN.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "Embodied_Motion_Control_RL_Tutorial_ZH",
+  "chars": 11287,
+  "h2": [
+   "目录",
+   "1. 什么是运动控制强化学习？",
+   "2. 如何定义一个运动控制 RL 任务？",
+   "3. 如何训练运动控制策略？",
+   "4. 如何从人类动作学习机器人运动？",
+   "5. 如何从单一动作扩展到通用运动控制？",
+   "6. 如何实现 Sim-to-Real？",
+   "7. 两个贯穿案例与评价方法",
+   "参考阅读与开源入口"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/Embodied_Motion_Control_RL_Tutorial_ZH.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "Embodied_Post_Training_EN",
+  "chars": 26262,
+  "h2": [
+   "Contents",
+   "1. What is post-training?",
+   "2. SFT and RL objectives",
+   "3. VLA SFT post-training",
+   "4. VLA RL post-training: six routes retained from the original tutorial",
+   "5. WAM architecture and SFT post-training",
+   "6. WAM RL post-training: the WAM-RL case study",
+   "7. Systematic VLA versus WAM post-training comparison",
+   "8. Shared online RL and actor–critic semantics",
+   "9. RLinf infrastructure: retain VLA capabilities, identify WAM integration requirements",
+   "10. Real-robot deployment and unresolved questions",
+   "11. Decision guide",
+   "12. Primary papers and official resources"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/Embodied_Post_Training_EN.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "Embodied_Post_Training_ZH",
+  "chars": 15412,
+  "h2": [
+   "目录",
+   "1. 后训练究竟训练什么？",
+   "2. SFT 与 RL：目标函数及相互关系",
+   "3. VLA 的 SFT 后训练",
+   "4. VLA 的 RL 后训练：保留原课程的六类路线",
+   "5. WAM 的结构和 SFT 后训练",
+   "6. WAM 的 RL 后训练：以 WAM-RL 为核心案例",
+   "7. VLA 与 WAM 后训练：系统比较",
+   "8. 两种模型共用的 Online RL 与 Actor–Critic 闭环",
+   "9. RLinf：保留原有 VLA 基础设施讨论，补充 WAM 边界",
+   "10. 真机部署与研究难题",
+   "11. 总结：一张选择路线图",
+   "12. 原始论文与扩展阅读"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/Embodied_Post_Training_ZH.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "Flow_Matching_Step_by_Step_Derivation_EN",
+  "chars": 33332,
+  "h2": [
+   "Contents",
+   "Step 1 — Why do we need Flow Matching?",
+   "Step 2 — Why introduce an ODE?",
+   "Step 3 — Why do we need the continuity equation?",
+   "Step 4 — What is the ideal Flow Matching objective?",
+   "Step 5 — How is Conditional Flow Matching constructed?",
+   "Step 6 — Why does conditional velocity regression recover the global field?",
+   "Step 7 — Why does MSE regression learn the conditional expectation?",
+   "Step 8 — Why introduce more general Gaussian conditional paths?",
+   "Step 9 — How are Flow Matching models trained and sampled?",
+   "Step 10 — Why can Flow Matching generate multimodal distributions?",
+   "Step 11 — How does π0.5 use Flow Matching?",
+   "Step 12 — How can Flow Matching be fine-tuned with reinforcement learning?",
+   "Step 13 — Synthesis: the complete mathematical logic of Flow Matching"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/Flow_Matching_Step_by_Step_Derivation_EN.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "Flow_Matching_详细推导_精简版",
+  "chars": 20359,
+  "h2": [
+   "目录",
+   "一、第一步：为什么需要 Flow Matching？",
+   "二、第二步：为什么引入 ODE？",
+   "三、第三步：为什么需要连续性方程？",
+   "四、第四步：Flow Matching 的理想目标是什么？",
+   "五、第五步：Conditional Flow Matching 的构造",
+   "六、第六步：为什么条件速度回归能够得到全局速度场？",
+   "七、第七步：为什么 MSE 能学到条件期望？",
+   "八、第八步：为什么还要引入 Gaussian Conditional Path？",
+   "九、第九步：Flow Matching 实际如何训练和生成？",
+   "十、第十步：为什么 Flow Matching 能生成多模态分布？",
+   "十一、第十一步：π0.5 如何使用 Flow Matching？",
+   "十二、第十二步：Flow Matching 如何用于强化学习微调？",
+   "十三、总结：Flow Matching 的完整数学逻辑"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/Flow_Matching_详细推导_精简版.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "Git_Tutorial_English",
+  "chars": 27657,
+  "h2": [
+   "Contents",
+   "Part I: The 30-Minute Essentials",
+   "Part II: Research-Oriented Reference"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/Git_Tutorial_English.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "Git_使用教程_中文版",
+  "chars": 16029,
+  "h2": [
+   "目录",
+   "第一部分：30 分钟必学",
+   "第二部分：科研进阶参考"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/Git_使用教程_中文版.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "Isaac_MuJoCo_RL_Complete_Guide_EN",
+  "chars": 18086,
+  "h2": [
+   "Contents",
+   "1. Understand the stack before choosing a platform",
+   "2. Understand the robot model: why does it move?",
+   "3. Understand the RL environment: how does the policy interact?",
+   "4. A unified RL workflow across frameworks",
+   "5. Move from simulation to reality: why isn't training enough?",
+   "6. Common failures and practical principles",
+   "References and further learning"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/Isaac_MuJoCo_RL_Complete_Guide_EN.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "Isaac_MuJoCo_RL_完整教程_中文",
+  "chars": 8917,
+  "h2": [
+   "目录",
+   "1. 认识平台：先理解层次，再选择工具",
+   "2. 理解机器人仿真模型：为什么它会运动？",
+   "3. 理解 RL 环境：策略怎样与仿真交互？",
+   "4. 统一 RL 训练流程：不同平台怎样接入？",
+   "5. 从仿真到真机：为什么训练成功还不够？",
+   "6. 常见问题与最佳实践",
+   "参考资料与后续学习"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/Isaac_MuJoCo_RL_完整教程_中文.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "Model_Based_RL_Differentiable_World_Models_EN",
+  "chars": 18173,
+  "h2": [
+   "Contents",
+   "1. Why model-based reinforcement learning?",
+   "2. How do we learn a world model?",
+   "3. How does a world model improve actions?",
+   "4. How does a differentiable model optimize a policy?",
+   "5. SHAC: Why does short-horizon BPTT need a critic?",
+   "6. SuperMimic: From simulator data to differentiable policy learning",
+   "7. Dexterous manipulation: Contact gradients and deployment limits",
+   "8. Recap, self-check, and references"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/Model_Based_RL_Differentiable_World_Models_EN.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "Model_Based_RL_Differentiable_World_Models_ZH",
+  "chars": 9539,
+  "h2": [
+   "目录",
+   "1. 为什么需要 Model-Based RL？",
+   "2. 如何学习一个世界模型？",
+   "3. 如何利用世界模型改善动作？",
+   "4. 为什么可微模型能直接优化策略？",
+   "5. SHAC：短视野 BPTT 为什么需要 Critic？",
+   "6. SuperMimic：从仿真数据到可微策略学习",
+   "7. 扩展到灵巧手：接触梯度与部署边界",
+   "8. 回顾、自测与参考资料"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/Model_Based_RL_Differentiable_World_Models_ZH.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "PPO_Complete_Derivation_and_Design_Motivations_English",
+  "chars": 56935,
+  "h2": [
+   "Contents",
+   "Part I. From Expected Return to Policy Gradients",
+   "Part II. Baselines, Value Functions, and Advantage",
+   "Part III. Performance Differences, Surrogate Objectives, and Importance Sampling",
+   "Part IV. TRPO: Controlling Policy Updates with a Trust Region",
+   "Part V. Deriving the PPO-Clipped Objective",
+   "Part VI. GAE: How Do We Estimate the Advantage?",
+   "Part VII. The Complete Actor–Critic Loss",
+   "Part VIII. Continuous-Action PPO and Robot Control",
+   "Part IX. A Complete PPO Iteration",
+   "Part X. Hyperparameters and Diagnostics",
+   "Part XI. Connections to REINFORCE, Actor–Critic, and TRPO",
+   "Part XII. Final Formula Sheet and Research Takeaways"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/PPO_Complete_Derivation_and_Design_Motivations_English.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "PPO_完整推导与设计动机_中文",
+  "chars": 36403,
+  "h2": [
+   "目录",
+   "第一部分　从预期回报到策略梯度",
+   "第二部分　Baseline、Value 与 Advantage",
+   "第三部分　性能差分、Surrogate Objective 与重要性采样",
+   "第四部分　TRPO：用 Trust Region 控制更新",
+   "第五部分　PPO-Clip 的核心推导",
+   "第六部分　GAE：Advantage 究竟如何估计？",
+   "第七部分　完整 Actor–Critic 损失",
+   "第八部分　连续动作 PPO 与机器人控制",
+   "第九部分　一次 PPO Iteration 的完整执行过程",
+   "第十部分　超参数与实际诊断",
+   "第十一部分　与 REINFORCE、Actor–Critic、TRPO 的关系",
+   "第十二部分　最终公式总览与研究启示"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/PPO_完整推导与设计动机_中文.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "ROS2_Robot_Learning_Tutorial_EN",
+  "chars": 32690,
+  "h2": [
+   "Contents",
+   "1. What Is ROS, and Why Use It in Robot Learning?",
+   "2. ROS 1 vs. ROS 2 and Choosing a Distribution",
+   "3. Core ROS 2 Concepts",
+   "4. Installing ROS 2 Jazzy on Ubuntu 24.04",
+   "5. Hands-on: Writing a Robot Learning Policy Node in Python",
+   "6. Recording Robot Learning Data with ROS 2",
+   "7. URDF, TF2, RViz, and ros2_control",
+   "8. Connecting ROS to Isaac Lab / MuJoCo RL",
+   "9. A Tron2 Architecture",
+   "10. Common ROS Issues in Robot Learning",
+   "11. A Recommended Learning Path",
+   "12. Summary and Practical Recommendations",
+   "13. Official Documentation and References"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/ROS2_Robot_Learning_Tutorial_EN.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "ROS2_Robot_Learning_Tutorial_ZH",
+  "chars": 20903,
+  "h2": [
+   "目录",
+   "一、ROS 是什么？为什么机器人学习需要 ROS？",
+   "二、ROS 1 与 ROS 2，以及发行版选择",
+   "三、ROS 2 的核心概念",
+   "四、Ubuntu 24.04 安装 ROS 2 Jazzy",
+   "五、实操：用 Python 编写机器人学习策略节点",
+   "六、ROS 2 如何用于机器人数据采集？",
+   "七、URDF、TF2、RViz 和 ros2_control",
+   "八、ROS 如何连接 Isaac Lab / MuJoCo 强化学习？",
+   "九、Tron2 项目架构",
+   "十、机器人学习中的 ROS 常见问题",
+   "十一、推荐学习路线",
+   "十二、总结与实践建议",
+   "十三、官方文档与参考资料"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/ROS2_Robot_Learning_Tutorial_ZH.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "Robot_Camera_Calibration_Tutorial_EN",
+  "chars": 32612,
+  "h2": [
+   "Contents",
+   "1. Types of Camera Calibration and Their Uses",
+   "2. Essential Mathematics and Coordinate Frames",
+   "3. Intrinsic Calibration",
+   "4. Extrinsic Calibration",
+   "5. Hand-Eye Calibration",
+   "6. Specific Considerations for Tron2 Head and Wrist Cameras",
+   "7. RGB-D and Depth-Camera Calibration",
+   "8. Complete OpenCV Hand-Eye Example",
+   "9. Camera Calibration in ROS 2",
+   "10. Using Calibration Results in ROS TF2 and URDF",
+   "11. How Calibration Is Used in Robot Learning",
+   "12. Accuracy Metrics and Calibration Validation",
+   "13. Common Failure Modes and Troubleshooting",
+   "14. Recommended Open-Source Tools and References",
+   "15. Recommended Tron2 Implementation Plan",
+   "16. Summary and Deployment Checklist"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/Robot_Camera_Calibration_Tutorial_EN.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "Robot_Camera_Calibration_Tutorial_ZH",
+  "chars": 20011,
+  "h2": [
+   "目录",
+   "一、相机标定的分类与用途",
+   "二、最重要的数学概念与坐标系",
+   "三、相机内参标定（Intrinsic Calibration）",
+   "四、相机外参标定（Extrinsic Calibration）",
+   "五、手眼标定（Hand-Eye Calibration）",
+   "六、Tron2 头部与腕部相机的特殊情况",
+   "七、RGB-D 深度相机标定与对齐",
+   "八、OpenCV 完整手眼标定代码",
+   "九、ROS 2 中的标定工具与基本操作",
+   "十、将标定结果写入 ROS TF2 / URDF",
+   "十一、相机标定如何进入机器人学习",
+   "十二、标定精度与结果验证",
+   "十三、常见问题与排查",
+   "十四、推荐开源工具与官方资料",
+   "十五、针对 Tron2 的实施路线",
+   "十六、总结与检查清单"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/Robot_Camera_Calibration_Tutorial_ZH.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "Robot_Communication_Real_Time_Systems_EN",
+  "chars": 12360,
+  "h2": [
+   "Contents",
+   "1. Why robot communication deserves its own chapter",
+   "2. The stack: ROS, SDKs, and physical buses",
+   "3. CAN / CAN-FD and EtherCAT",
+   "4. ROS 2, DDS, QoS, and ros2_control",
+   "5. Clock synchronization, freshness, and alignment",
+   "6. Real-time scheduling: frequency is not determinism",
+   "7. Multirate control and asynchronous inference",
+   "8. Communication faults and independent safety",
+   "9. Reproducible exercises and self-check",
+   "References"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/Robot_Communication_Real_Time_Systems_EN.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "Robot_Communication_Real_Time_Systems_ZH",
+  "chars": 6595,
+  "h2": [
+   "目录",
+   "1. 为什么需要单独学习机器人通信",
+   "2. 通信栈：ROS、SDK 与物理总线",
+   "3. CAN / CAN-FD 与 EtherCAT",
+   "4. ROS 2、DDS、QoS 与 ros2_control",
+   "5. 时间同步、观测新鲜度与数据对齐",
+   "6. 实时调度：频率不等于确定性",
+   "7. 多频率闭环与异步策略推理",
+   "8. 通信故障与独立安全机制",
+   "9. 可复现的验证任务与自测",
+   "参考资料"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/Robot_Communication_Real_Time_Systems_ZH.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "Robot_Dynamics_Embodied_CN",
+  "chars": 9307,
+  "h2": [
+   "目录",
+   "1. 从一次抓取理解动力学",
+   "2. 执行器：为什么位置命令不会立即实现",
+   "3. 从一个关节理解质量、惯量与重力",
+   "4. 多关节机器人：读懂一条动力学方程",
+   "5. Jacobian：连接末端运动和关节受力",
+   "6. 接触与摩擦：为什么能抓住，也为什么会掉落",
+   "7. 从动力学走向低层控制",
+   "8. 人形机器人为什么还需要浮动基座动力学",
+   "9. 在 MuJoCo 与 Isaac 中如何理解这些物理量",
+   "10. 从仿真到真机：按失败现象反查模型",
+   "11. 一页总结：真正需要记住的公式",
+   "参考资料"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/Robot_Dynamics_Embodied_CN.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "Robot_Dynamics_Embodied_EN",
+  "chars": 20504,
+  "h2": [
+   "Contents",
+   "1. Understanding Dynamics Through a Single Grasp",
+   "2. Actuators: Why a Position Command Does Not Take Effect Instantly",
+   "3. Mass, Inertia, and Gravity: Start With One Joint",
+   "4. Multi-Joint Robots: One Equation Explains the Coupling",
+   "5. The Jacobian: Connecting Fingertip Motion and Joint Forces",
+   "6. Contact and Friction: Why Objects Stay Grasped or Slip",
+   "7. From Dynamics to Low-Level Control",
+   "8. Why Humanoid Robots Need Floating-Base Dynamics",
+   "9. Interpreting Physical Parameters in MuJoCo and Isaac",
+   "10. From Simulation to Hardware: Diagnose the Model From Failure Modes",
+   "11. One-Page Summary: The Equations Worth Remembering",
+   "References"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/Robot_Dynamics_Embodied_EN.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "Robot_Low_Level_Control_EN",
+  "chars": 14552,
+  "h2": [
+   "Contents",
+   "1. Why an embodied policy needs a low-level controller",
+   "2. Motors, transmissions, and servo loops",
+   "3. Position, velocity, torque, and MIT Mode",
+   "4. Impedance, admittance, and compliant control",
+   "5. Hybrid force/position control in contact tasks",
+   "6. What should an AI policy output?",
+   "7. Matching simulated actuators to real hardware",
+   "8. Case study: TRON2 and a dexterous hand",
+   "9. Tuning and safety validation sequence",
+   "10. Self-check and takeaways",
+   "References"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/Robot_Low_Level_Control_EN.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "Robot_Low_Level_Control_ZH",
+  "chars": 7058,
+  "h2": [
+   "目录",
+   "1. 为什么具身策略需要底层控制",
+   "2. 电机、传动与伺服环",
+   "3. 位置、速度、力矩控制与 MIT Mode",
+   "4. 阻抗、导纳与柔顺控制",
+   "5. 接触任务中的力/位混合控制",
+   "6. AI Policy 应该输出什么动作",
+   "7. 仿真执行器与真实硬件对齐",
+   "8. 案例：TRON2 与多指灵巧手",
+   "9. 调参与安全验证顺序",
+   "10. 自测题与关键结论",
+   "参考资料"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/Robot_Low_Level_Control_ZH.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "SAC_Complete_Derivation_CN",
+  "chars": 23411,
+  "h2": [
+   "目录",
+   "1. 价值函数与 Bellman 方程",
+   "2. TD Learning 与 Q-learning",
+   "3. 从 Fitted Q-Iteration 到 DQN",
+   "4. 从离散 Q-learning 到连续动作 Actor–Critic",
+   "5. Soft Actor-Critic：最大熵、三类损失与算法闭环",
+   "6. PPO、DQN 与 SAC：如何正确选择",
+   "7. 机器人应用：示教、在线学习和 VLA/WAM 后训练",
+   "附录 A：关键数学推导",
+   "附录 B：实现约定与常见误区",
+   "参考文献与课程资源"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/SAC_Complete_Derivation_CN.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "SAC_Complete_Derivation_EN",
+  "chars": 38852,
+  "h2": [
+   "Contents",
+   "1. Value Functions and Bellman Equations",
+   "2. Temporal-Difference Learning and Q-Learning",
+   "3. From Fitted Q-Iteration to DQN",
+   "4. From Discrete Q-Learning to Continuous-Action Actor–Critic",
+   "5. Soft Actor-Critic: Maximum Entropy, Three Losses, and the Learning Loop",
+   "6. PPO, DQN, and SAC: Making the Right Choice",
+   "7. Robotics Applications: Demonstrations, Online Learning, and VLA/WAM Post-Training",
+   "Appendix A: Mathematical Derivations",
+   "Appendix B: Implementation Conventions and Misconceptions",
+   "References and Course Resources"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/SAC_Complete_Derivation_EN.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "System1_System0_GR00T_SONIC_CN",
+  "chars": 14598,
+  "h2": [
+   "目录",
+   "1. 整体架构：两个系统分别解决什么问题",
+   "2. System 1：GR00T 如何理解任务并生成动作",
+   "3. System 0：SONIC 如何学习全身运动控制",
+   "4. 两个系统如何通过 Motion Token 连接",
+   "5. 完整例子：走路、抓取、踩踏板、投放",
+   "6. 从零训练、采集数据与真机部署",
+   "7. 研究方向与常见误区",
+   "8. 总结与参考资料"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/System1_System0_GR00T_SONIC_CN.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "System1_System0_GR00T_SONIC_EN",
+  "chars": 25664,
+  "h2": [
+   "Contents",
+   "1. Overall architecture: the two distinct problems",
+   "2. System 1: how GR00T understands tasks and generates actions",
+   "3. System 0: how SONIC learns whole-body motion control",
+   "4. Connecting the two systems through motion tokens",
+   "5. Worked example: walking, grasping, pedal pressing, disposal",
+   "6. Training, demonstration collection, and real-robot deployment",
+   "7. Research directions and common misconceptions",
+   "8. Summary and references"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/System1_System0_GR00T_SONIC_EN.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "Visual_State_Estimation_EN",
+  "chars": 25112,
+  "h2": [
+   "Contents",
+   "1. Start with the robot's task, not the model name",
+   "2. Core models: what they do and how they work",
+   "3. Comparisons that matter when choosing a model",
+   "4. Four representative robotics workflows",
+   "5. Deployment: turning useful models into a reliable system",
+   "6. Frequent questions and the final takeaway",
+   "Official references"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/Visual_State_Estimation_EN.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "Visual_State_Estimation_ZH",
+  "chars": 11462,
+  "h2": [
+   "目录",
+   "1. 从机器人任务理解视觉模型",
+   "2. 核心模型：从“能做什么”到“如何工作”",
+   "3. 该选谁？关键模型差异与选型路径",
+   "4. 四类典型机器人工作流",
+   "5. 实际使用：从模型输出到可靠系统",
+   "6. 常见问题与一句话总结",
+   "官方参考资料"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/Visual_State_Estimation_ZH.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "World_Action_Models_EN",
+  "chars": 23808,
+  "h2": [
+   "Contents",
+   "1. What Is a World Action Model?",
+   "2. How Are WAMs Trained?",
+   "3. DreamZero: Joint Generation and Closed-Loop Control",
+   "4. Dream-1: Zero-Shot Cross-Embodiment Transfer and Its Limits",
+   "5. Efficient WAMs: How Much Future Information Is Needed at Test Time?",
+   "6. VLA vs. WAM: Fair Comparisons and Model Selection",
+   "7. Real-Robot Deployment, Contact Manipulation, and Research Directions",
+   "References"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/World_Action_Models_EN.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "具身基础 Foundation of Embodied AI",
+  "group": "（根）",
+  "topic": "World_Action_Models_ZH",
+  "chars": 11074,
+  "h2": [
+   "目录",
+   "1. 什么是世界动作模型？",
+   "2. WAM 如何训练？",
+   "3. DreamZero：联合生成与实时闭环",
+   "4. Dream-1：零样本跨本体与能力边界",
+   "5. 高效 WAM：推理时究竟需要多少未来信息？",
+   "6. VLA 与 WAM：如何公平比较与选择？",
+   "7. 真机部署、接触操作与研究方向",
+   "参考资料"
+  ],
+  "path": "Foundation_of_Embodied_AI-main/md/World_Action_Models_ZH.md"
+ },
+ {
+  "kind": "课程库",
+  "source": "RL Books",
+  "group": "（根）",
+  "topic": "RLbook2020",
+  "chars": 73129769,
+  "h2": [],
+  "path": "RL Books/RLbook2020.pdf"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "2. 提示原则 Guidelines",
+  "chars": 4076,
+  "h2": [
+   "一、环境配置",
+   "二、两个基本原则",
+   "三、局限性"
+  ],
+  "path": "LLMs/llm-cookbook/content/必修一-Prompt Engineering For Developers/2. 提示原则 Guidelines.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "3. 迭代优化 Iterative",
+  "chars": 2659,
+  "h2": [
+   "一、环境配置",
+   "二、任务——从产品说明书生成一份营销产品描述",
+   "2.1 问题一：生成文本太长",
+   "2.2 问题二：抓错文本细节",
+   "2.3 问题三：添加表格描述"
+  ],
+  "path": "LLMs/llm-cookbook/content/必修一-Prompt Engineering For Developers/3. 迭代优化 Iterative.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "4. 文本概括 Summarizing",
+  "chars": 1761,
+  "h2": [
+   "一、引言",
+   "二、单一文本概括",
+   "三、同时概括多条文本"
+  ],
+  "path": "LLMs/llm-cookbook/content/必修一-Prompt Engineering For Developers/4. 文本概括 Summarizing.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "5. 推断 Inferring",
+  "chars": 3138,
+  "h2": [
+   "一、引言",
+   "二、情感推断与信息提取",
+   "三、主题推断"
+  ],
+  "path": "LLMs/llm-cookbook/content/必修一-Prompt Engineering For Developers/5. 推断 Inferring.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "6. 文本转换 Transforming",
+  "chars": 3095,
+  "h2": [
+   "一、引言",
+   "二、文本翻译",
+   "三、语气与写作风格调整",
+   "四、文件格式转换",
+   "五、拼写及语法纠正",
+   "六、综合样例"
+  ],
+  "path": "LLMs/llm-cookbook/content/必修一-Prompt Engineering For Developers/6. 文本转换 Transforming.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "7. 文本扩展 Expanding",
+  "chars": 1508,
+  "h2": [
+   "一、引言",
+   "二、定制客户邮件",
+   "三、引入温度系数"
+  ],
+  "path": "LLMs/llm-cookbook/content/必修一-Prompt Engineering For Developers/7. 文本扩展 Expanding.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "8. 聊天机器人 Chatbot",
+  "chars": 2722,
+  "h2": [
+   "一、引言",
+   "二、身份与上下文构建",
+   "三、订餐机器人"
+  ],
+  "path": "LLMs/llm-cookbook/content/必修一-Prompt Engineering For Developers/8. 聊天机器人 Chatbot.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "附1-使用ChatGLM进行学习",
+  "chars": 2566,
+  "h2": [
+   "一、环境配置",
+   "二、文本理解",
+   "三、结构化输出",
+   "四、翻译与转换",
+   "五、逻辑推理"
+  ],
+  "path": "LLMs/llm-cookbook/content/必修一-Prompt Engineering For Developers/附1-使用ChatGLM进行学习.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "2.模型、提示和解析器 Models, Prompts and Output Parsers",
+  "chars": 5669,
+  "h2": [
+   "一、设置OpenAI API Key",
+   "二、直接使用OpenAI",
+   "三、通过LangChain使用OpenAI",
+   "四、补充材料"
+  ],
+  "path": "LLMs/llm-cookbook/content/必修三-LangChain for LLM Application Development/2.模型、提示和解析器 Models, Prompts and Output Parsers.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "3.储存  Memory",
+  "chars": 4481,
+  "h2": [
+   "一、设置OpenAI API Key",
+   "二、对话缓存储存",
+   "三、对话缓存窗口储存",
+   "四、对话token缓存储存",
+   "五、对话摘要缓存储存"
+  ],
+  "path": "LLMs/llm-cookbook/content/必修三-LangChain for LLM Application Development/3.储存  Memory.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "4.模型链 Chains",
+  "chars": 3622,
+  "h2": [
+   "一、设置OpenAI API Key",
+   "二、大语言模型链",
+   "三、顺序链",
+   "四、 路由链"
+  ],
+  "path": "LLMs/llm-cookbook/content/必修三-LangChain for LLM Application Development/4.模型链 Chains.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "5.基于文档的问答 Question and Answer",
+  "chars": 1872,
+  "h2": [
+   "一、设置OpenAI API Key",
+   "二、 结合表征模型和向量存储"
+  ],
+  "path": "LLMs/llm-cookbook/content/必修三-LangChain for LLM Application Development/5.基于文档的问答 Question and Answer.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "6.评估 Evaluation",
+  "chars": 3771,
+  "h2": [
+   "一、设置OpenAI API Key",
+   "二、 创建LLM应用",
+   "三、 人工评估",
+   "四、 通过LLM进行评估实例"
+  ],
+  "path": "LLMs/llm-cookbook/content/必修三-LangChain for LLM Application Development/6.评估 Evaluation.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "7.代理 Agent",
+  "chars": 5667,
+  "h2": [
+   "一、设置OpenAI API Key",
+   "二、LangChain内置工具",
+   "三、 定义自己的工具并在代理中使用"
+  ],
+  "path": "LLMs/llm-cookbook/content/必修三-LangChain for LLM Application Development/7.代理 Agent.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "10.评估（下）Evaluation-part2",
+  "chars": 1027,
+  "h2": [
+   "一、环境配置",
+   "二、运行问答系统获得一个复杂回答",
+   "三、使用 GPT 评估回答是否正确",
+   "四、给出一个标准回答，要求其评估生成回答与标准回答的差距"
+  ],
+  "path": "LLMs/llm-cookbook/content/必修二-Building Systems with the ChatGPT API/10.评估（下）Evaluation-part2.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "2.语言模型，提问范式与 Token Language Models, the Chat Format and Tokens",
+  "chars": 3173,
+  "h2": [
+   "一、环境配置",
+   "二、尝试向模型提问并得到结果",
+   "三、Tokens",
+   "四、Helper function 辅助函数 (提问范式)"
+  ],
+  "path": "LLMs/llm-cookbook/content/必修二-Building Systems with the ChatGPT API/2.语言模型，提问范式与 Token Language Models, the Chat Format and Tokens.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "3.评估输入-分类 Classification",
+  "chars": 1124,
+  "h2": [
+   "一、环境配置",
+   "二、对用户指令进行分类"
+  ],
+  "path": "LLMs/llm-cookbook/content/必修二-Building Systems with the ChatGPT API/3.评估输入-分类 Classification.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "4.检查输入-监督 Moderation",
+  "chars": 2980,
+  "h2": [
+   "一、 环境配置",
+   "二、 Moderation API",
+   "三、 Prompt 注入"
+  ],
+  "path": "LLMs/llm-cookbook/content/必修二-Building Systems with the ChatGPT API/4.检查输入-监督 Moderation.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "5.处理输入-思维链推理 Chain of Thought Reasoning",
+  "chars": 733,
+  "h2": [
+   "一、环境配置",
+   "二、思维链 Prompt",
+   "三、内心独白（Inner monologue）"
+  ],
+  "path": "LLMs/llm-cookbook/content/必修二-Building Systems with the ChatGPT API/5.处理输入-思维链推理 Chain of Thought Reasoning.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "6.处理输入-链式 Prompt Chaining Prompts",
+  "chars": 2847,
+  "h2": [
+   "一、环境设置",
+   "二、 实现一个包含多个提示的复杂任务"
+  ],
+  "path": "LLMs/llm-cookbook/content/必修二-Building Systems with the ChatGPT API/6.处理输入-链式 Prompt Chaining Prompts.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "7.检查结果 Check Outputs",
+  "chars": 999,
+  "h2": [
+   "一、环境配置",
+   "二、检查输出是否有潜在的有害内容",
+   "三、检查输出结果是否与提供的产品信息相符合"
+  ],
+  "path": "LLMs/llm-cookbook/content/必修二-Building Systems with the ChatGPT API/7.检查结果 Check Outputs.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "8.搭建一个带评估的端到端问答系统 Evaluation",
+  "chars": 559,
+  "h2": [
+   "一、环境配置",
+   "二、用于处理用户查询的链式 Prompt 系统"
+  ],
+  "path": "LLMs/llm-cookbook/content/必修二-Building Systems with the ChatGPT API/8.搭建一个带评估的端到端问答系统 Evaluation.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "9.评估（上） Evaluation-part1",
+  "chars": 2268,
+  "h2": [
+   "一、环境配置",
+   "二、找出相关产品和类别名称",
+   "三、在一些查询上进行评估",
+   "四、更难的测试用例",
+   "五、修改指令以处理难测试用例",
+   "六、在难测试用例上评估修改后的指令",
+   "七、回归测试：验证模型在以前的测试用例上仍然有效",
+   "八、收集开发集进行自动化测试",
+   "九、通过与理想答案比较来评估测试用例",
+   "十、在所有测试用例上运行评估，并计算正确的用例比例"
+  ],
+  "path": "LLMs/llm-cookbook/content/必修二-Building Systems with the ChatGPT API/9.评估（上） Evaluation-part1.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "2.文档加载 Document Loading",
+  "chars": 1528,
+  "h2": [
+   "一、PDF文档",
+   "二、网页文档",
+   "三、Notion文档"
+  ],
+  "path": "LLMs/llm-cookbook/content/必修四-LangChain Chat with Your Data/2.文档加载 Document Loading.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "3.文档分割 Splitting",
+  "chars": 1339,
+  "h2": [
+   "一、配置环境",
+   "二、文档分割重要性",
+   "三、文档分割方式"
+  ],
+  "path": "LLMs/llm-cookbook/content/必修四-LangChain Chat with Your Data/3.文档分割 Splitting.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "4.向量数据库与词向量 Vectorstores and Embeddings",
+  "chars": 2423,
+  "h2": [
+   "一、环境配置",
+   "二、读取文档",
+   "三、Embeddings",
+   "四、Vectorstores",
+   "五、失败的情况(Failure modes)"
+  ],
+  "path": "LLMs/llm-cookbook/content/必修四-LangChain Chat with Your Data/4.向量数据库与词向量 Vectorstores and Embeddings.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "5.检索 retrieval",
+  "chars": 2028,
+  "h2": [
+   "一、向量数据库检索",
+   "二、结合各种技术",
+   "三、其他类型的检索"
+  ],
+  "path": "LLMs/llm-cookbook/content/必修四-LangChain Chat with Your Data/5.检索 retrieval.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "6.问答 Question Answering",
+  "chars": 2089,
+  "h2": [
+   "一、引言",
+   "二、环境配置",
+   "三、加载向量数据库",
+   "四、构造检索式问答连",
+   "五、深入探究检索式问答链",
+   "六、实验：状态记录"
+  ],
+  "path": "LLMs/llm-cookbook/content/必修四-LangChain Chat with Your Data/6.问答 Question Answering.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "7.聊天 Chat",
+  "chars": 1589,
+  "h2": [
+   "一、环境配置",
+   "二、记忆（Memory）",
+   "三、对话检索链（ConversationalRetrievalChain）",
+   "四、创建一个适用于您文档的聊天机器人",
+   "五、创建聊天机器人",
+   "六、致谢"
+  ],
+  "path": "LLMs/llm-cookbook/content/必修四-LangChain Chat with Your Data/7.聊天 Chat.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "2. 思维链和自我一致性",
+  "chars": 6787,
+  "h2": [
+   "一、引言",
+   "二、CoT 提示方法与代码示例",
+   "三、总结与讨论"
+  ],
+  "path": "LLMs/llm-cookbook/content/选修-Advanced Prompting/2. 思维链和自我一致性.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "3. 提示优化工具",
+  "chars": 2226,
+  "h2": [
+   "一、引言",
+   "二、优化 Prompt 的代码示例",
+   "三、总结与讨论"
+  ],
+  "path": "LLMs/llm-cookbook/content/选修-Advanced Prompting/3. 提示优化工具.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "4. 协同推理和行动 ReAct",
+  "chars": 6892,
+  "h2": [
+   "一、引言",
+   "二、ReAct 框架的核心要点",
+   "三、ReAct 应用示例",
+   "四、总结与讨论"
+  ],
+  "path": "LLMs/llm-cookbook/content/选修-Advanced Prompting/4. 协同推理和行动 ReAct.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "5. 情绪激励提示",
+  "chars": 3281,
+  "h2": [
+   "一、引言",
+   "二、情绪激励提示",
+   "三、总结与讨论"
+  ],
+  "path": "LLMs/llm-cookbook/content/选修-Advanced Prompting/5. 情绪激励提示.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "6. 后退式提示",
+  "chars": 5074,
+  "h2": [
+   "一、引言",
+   "二、后退式提示的核心要点",
+   "三、Step-Back Prompting 应用示例",
+   "四、总结与讨论"
+  ],
+  "path": "LLMs/llm-cookbook/content/选修-Advanced Prompting/6. 后退式提示.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "7. 程序辅助 LLM",
+  "chars": 4233,
+  "h2": [
+   "一、引言",
+   "二、程序辅助 LLM",
+   "三、总结与讨论"
+  ],
+  "path": "LLMs/llm-cookbook/content/选修-Advanced Prompting/7. 程序辅助 LLM.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "8. 思维骨架提示",
+  "chars": 2610,
+  "h2": [
+   "一、引言",
+   "二、思维骨架提示",
+   "三、总结与讨论"
+  ],
+  "path": "LLMs/llm-cookbook/content/选修-Advanced Prompting/8. 思维骨架提示.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "2. 基于嵌入的检索技术概述 Overview of embeddings-based retrieval",
+  "chars": 1212,
+  "h2": [
+   "一、课程notebook注意事项",
+   "二、课程内容",
+   "2.2 系统具体实现"
+  ],
+  "path": "LLMs/llm-cookbook/content/选修-Advanced Retrieval for AI with Chroma/2. 基于嵌入的检索技术概述 Overview of embeddings-based retrieval.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "3. 检索陷阱 Pitfalls of retrieval",
+  "chars": 1919,
+  "h2": [
+   "目录",
+   "3.1 可视化技巧",
+   "3.2 相似性和干扰项",
+   "3.3 总结"
+  ],
+  "path": "LLMs/llm-cookbook/content/选修-Advanced Retrieval for AI with Chroma/3. 检索陷阱 Pitfalls of retrieval.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "4. 查询扩展 Query Expansion",
+  "chars": 1613,
+  "h2": [
+   "目录",
+   "4.1  Expansion with generator answers（生成器答案扩展）",
+   "4.2 Expansion with multiple queries（多个查询的查询扩展）",
+   "4.3 总结"
+  ],
+  "path": "LLMs/llm-cookbook/content/选修-Advanced Retrieval for AI with Chroma/4. 查询扩展 Query Expansion.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "5. 交叉编码器的重排序 Cross-encoder re-ranking",
+  "chars": 1198,
+  "h2": [
+   "一、底层原理",
+   "二、实现过程"
+  ],
+  "path": "LLMs/llm-cookbook/content/选修-Advanced Retrieval for AI with Chroma/5. 交叉编码器的重排序 Cross-encoder re-ranking.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "6. 嵌入适配器 Embedding Adaptors",
+  "chars": 2394,
+  "h2": [
+   "目录",
+   "6.1  Embedding Adaptors原理及准备工作",
+   "6.2 Creating a dataset（创建数据集）",
+   "6.3 Setting up the model（设置模型）",
+   "6.4 总结"
+  ],
+  "path": "LLMs/llm-cookbook/content/选修-Advanced Retrieval for AI with Chroma/6. 嵌入适配器 Embedding Adaptors.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "2. 图片总结应用 Image captioning app",
+  "chars": 976,
+  "h2": [
+   "一、构建一个图片标题App",
+   "二、图片标题APP `gr.Interface()`"
+  ],
+  "path": "LLMs/llm-cookbook/content/选修-Building Generative AI Applications with Gradio/2. 图片总结应用 Image captioning app.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "3. 用一个简单的界面完成NLP任务 NLP tasks with a simple interface",
+  "chars": 1883,
+  "h2": [
+   "一、选择使用api在线服务",
+   "二、构建一个文本摘要应用程序",
+   "三、构建一个命名实体识别应用程序"
+  ],
+  "path": "LLMs/llm-cookbook/content/选修-Building Generative AI Applications with Gradio/3. 用一个简单的界面完成NLP任务 NLP tasks with a simple interface.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "4. 图像生成应用程序 Image Generation APP",
+  "chars": 1729,
+  "h2": [
+   "一、背景知识",
+   "二、 环境配置",
+   "三、使用文本图像生成模型",
+   "四、通过`gr.Interface()`构建图片生成应用程序"
+  ],
+  "path": "LLMs/llm-cookbook/content/选修-Building Generative AI Applications with Gradio/4. 图像生成应用程序 Image Generation APP.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "5. 描述与生成游戏 Descirbe and Generate Game",
+  "chars": 591,
+  "h2": [
+   "一、背景",
+   "二、环境配置",
+   "三、核心 API 调用",
+   "四、通过 `gr.Blocks()` 构建简单的游戏"
+  ],
+  "path": "LLMs/llm-cookbook/content/选修-Building Generative AI Applications with Gradio/5. 描述与生成游戏 Descirbe and Generate Game.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "6. 与任意LLM交流 Chat_with_any_LLM",
+  "chars": 2935,
+  "h2": [
+   "建立一个应用程序，与任何LLM聊天！",
+   "使用 `gr.Chatbot()` 来助力!"
+  ],
+  "path": "LLMs/llm-cookbook/content/选修-Building Generative AI Applications with Gradio/6. 与任意LLM交流 Chat_with_any_LLM.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "2.高级RAG管道 Advanced RAG Pipeline",
+  "chars": 897,
+  "h2": [
+   "一、基础RAG通道",
+   "二、使用Trulens进行评测",
+   "三、高级的RAG通道"
+  ],
+  "path": "LLMs/llm-cookbook/content/选修-Building and Evaluating Advanced RAG Applications/2.高级RAG管道 Advanced RAG Pipeline.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "3.评估RAG应用的指标 RAG Traid of Metrics",
+  "chars": 2070,
+  "h2": [
+   "一、介绍",
+   "二、 Feedback functions",
+   "三、Evaluation of the RAG application"
+  ],
+  "path": "LLMs/llm-cookbook/content/选修-Building and Evaluating Advanced RAG Applications/3.评估RAG应用的指标 RAG Traid of Metrics.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "4.句子滑窗检索 Sentence window retrieval",
+  "chars": 2922,
+  "h2": [
+   "一、句子滑窗检索设置",
+   "二、合并上述操作",
+   "三、TruLens评测"
+  ],
+  "path": "LLMs/llm-cookbook/content/选修-Building and Evaluating Advanced RAG Applications/4.句子滑窗检索 Sentence window retrieval.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "5.自动合并检索 Auto-merging Retrieval",
+  "chars": 2435,
+  "h2": [
+   "一、自动合并检索的设置",
+   "二、整合所有步骤",
+   "三、TruLens评估"
+  ],
+  "path": "LLMs/llm-cookbook/content/选修-Building and Evaluating Advanced RAG Applications/5.自动合并检索 Auto-merging Retrieval.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "2.测量权重和偏差 W&B",
+  "chars": 2705,
+  "h2": [
+   "一、将权重和偏差纳入训练过程",
+   "二、实战演练——前期准备工作",
+   "三、实战演练——使用 wandb 云平台",
+   "四、实战演练——训练模型"
+  ],
+  "path": "LLMs/llm-cookbook/content/选修-Evaluating and Debugging Generative AI/2.测量权重和偏差 W&B.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "3.通过W&B训练一个扩散模型 Training a Diffusion Model with Weights and Biases (W&B) copy",
+  "chars": 1075,
+  "h2": [],
+  "path": "LLMs/llm-cookbook/content/选修-Evaluating and Debugging Generative AI/3.通过W&B训练一个扩散模型 Training a Diffusion Model with Weights and Biases (W&B) copy.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "4.评估一个扩散模型 Evaluating a Diffusion Model",
+  "chars": 868,
+  "h2": [
+   "一、初始化",
+   "二、采样",
+   "三、DDPM和DDIM对比："
+  ],
+  "path": "LLMs/llm-cookbook/content/选修-Evaluating and Debugging Generative AI/4.评估一个扩散模型 Evaluating a Diffusion Model.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "5.大语言模型评估以及用 W&B 追踪 Evaluation and Tracing",
+  "chars": 2391,
+  "h2": [
+   "一、使用表格进行评估",
+   "二、使用追踪器来记录更复杂的链",
+   "三、Langchain 代理"
+  ],
+  "path": "LLMs/llm-cookbook/content/选修-Evaluating and Debugging Generative AI/5.大语言模型评估以及用 W&B 追踪 Evaluation and Tracing.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "6.微调语言模型 Finetuning a language model",
+  "chars": 2802,
+  "h2": [
+   "一. 微调语言模型的重要性",
+   "二. 使用 Hugging Face 微调语言模型",
+   "三. 模型训练结果的实时查看和分析"
+  ],
+  "path": "LLMs/llm-cookbook/content/选修-Evaluating and Debugging Generative AI/6.微调语言模型 Finetuning a language model.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "2. 为什么要微调 Why finetune",
+  "chars": 432,
+  "h2": [
+   "2.1 尝试一个没有经过微调的模型",
+   "2.2 比较一下经过微调的模型",
+   "2.3 与chatPT作比较"
+  ],
+  "path": "LLMs/llm-cookbook/content/选修-Finetuning Large Language Models/2. 为什么要微调 Why finetune.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "3.微调的应用场景 Where Finetuning Fits In",
+  "chars": 2824,
+  "h2": [
+   "3.2 实验"
+  ],
+  "path": "LLMs/llm-cookbook/content/选修-Finetuning Large Language Models/3.微调的应用场景 Where Finetuning Fits In.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "4. 指令微调 Instruction finetuning",
+  "chars": 3155,
+  "h2": [
+   "一、加载指令微调数据集",
+   "二、两个prompt模板",
+   "三、融合prompts（将数据加入prompts）",
+   "四、jsonl数据存储",
+   "五、比较未经指令微调和经过指令微调的模型",
+   "六、尝试更小的模型",
+   "七、与微调后的更小模型比较"
+  ],
+  "path": "LLMs/llm-cookbook/content/选修-Finetuning Large Language Models/4. 指令微调 Instruction finetuning.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "5. 数据处理 Data proparation",
+  "chars": 3692,
+  "h2": [
+   "一. 准备训练数据的重要因素",
+   "二. 数据处理步骤"
+  ],
+  "path": "LLMs/llm-cookbook/content/选修-Finetuning Large Language Models/5. 数据处理 Data proparation.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "6. 训练过程 Training process",
+  "chars": 9932,
+  "h2": [
+   "6.1 前言：需要几行代码就可以在GPU训练lamini",
+   "6.2 EleutherAI/pythia模型介绍",
+   "6.3 微调实验准备",
+   "6.4 微调训练",
+   "6.5 附表"
+  ],
+  "path": "LLMs/llm-cookbook/content/选修-Finetuning Large Language Models/6. 训练过程 Training process.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "7. 评估迭代 Evaluation and iteration",
+  "chars": 2998,
+  "h2": [
+   "<a id='toc1_1_'></a>[一、评估方法及误差分析](#toc0_)",
+   "<a id='toc1_2_'></a>[二、代码实战](#toc0_)"
+  ],
+  "path": "LLMs/llm-cookbook/content/选修-Finetuning Large Language Models/7. 评估迭代 Evaluation and iteration.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "2. OpenAI函数调用 OpenAI Function Calling",
+  "chars": 3740,
+  "h2": [
+   "一、OpenAI函数新参数",
+   "二、Function Call参数模式",
+   "三、函数调用以及执行函数",
+   "四、英文版提示"
+  ],
+  "path": "LLMs/llm-cookbook/content/选修-Functions, Tools and Agents with LangChain/2. OpenAI函数调用 OpenAI Function Calling.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "3. LangChain表达式语言 LCEL",
+  "chars": 5295,
+  "h2": [
+   "一、简单链 Simple Chain",
+   "二、更复杂的链 More complex chain",
+   "三、绑定 Bind",
+   "四、后备措施 Fallbacks",
+   "五、接口 Interface",
+   "六、英文提示词"
+  ],
+  "path": "LLMs/llm-cookbook/content/选修-Functions, Tools and Agents with LangChain/3. LangChain表达式语言 LCEL.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "4. 在 LangChain 中调用 OpenAI Function Calling",
+  "chars": 1775,
+  "h2": [
+   "2.1 简单创建Python类",
+   "2.2 使用 Pydantic 创建类",
+   "3.1 构造 OpenAI 的 function",
+   "3.2 通过langchain使用function",
+   "3.3 强制使用function",
+   "4.1 链式使用",
+   "4.2 使用多个function"
+  ],
+  "path": "LLMs/llm-cookbook/content/选修-Functions, Tools and Agents with LangChain/4. 在 LangChain 中调用 OpenAI Function Calling.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "5. 标记和提取 Tagging and Extraction",
+  "chars": 1754,
+  "h2": [
+   "2.1 创建Tagging函数",
+   "2.2 通过LangChain实现Tagging",
+   "2.3 结构化解析Tagging结果",
+   "3.1 创建Extraction函数",
+   "3.2 通过LangChain实现创建Extraction函数",
+   "3.3 结构化解析Extraction结果",
+   "4.1 加载数据",
+   "4.2 提取文章概览",
+   "4.3 提取文章信息",
+   "4.4 分块文本提取"
+  ],
+  "path": "LLMs/llm-cookbook/content/选修-Functions, Tools and Agents with LangChain/5. 标记和提取 Tagging and Extraction.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "6. 工具和路由 Tools and Routing",
+  "chars": 1040,
+  "h2": [
+   "2.1-通过装饰器之间定义Tool",
+   "2.2-通过pydantic类定义Tool",
+   "2.3-天气查询应用案例",
+   "2.4-通过tool定义function",
+   "2.5-通过API定义function案例",
+   "3.1-Tool转换为Function",
+   "3.2-通过route进行tools的选择"
+  ],
+  "path": "LLMs/llm-cookbook/content/选修-Functions, Tools and Agents with LangChain/6. 工具和路由 Tools and Routing.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "7. 对话代理 Conversational agent",
+  "chars": 472,
+  "h2": [
+   "2.1 定义Tools和Function",
+   "2.2 加入中间步骤结果",
+   "3.3 加入对话历史"
+  ],
+  "path": "LLMs/llm-cookbook/content/选修-Functions, Tools and Agents with LangChain/7. 对话代理 Conversational agent.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "设置OpenAI_API_KEY",
+  "chars": 330,
+  "h2": [],
+  "path": "LLMs/llm-cookbook/content/选修-Functions, Tools and Agents with LangChain/设置OpenAI_API_KEY.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "2.关键词检索 Keyword Search",
+  "chars": 12383,
+  "h2": [
+   "目录",
+   "一、环境配置  <a id=\"一、\"></a>",
+   "二、Weaviate 数据库  <a id=\"二、\"></a>",
+   "三、关键词检索  <a id=\"三、\"></a>",
+   "四、关键词检索的更深理解  <a id=\"四、\"></a>",
+   "五、关键词检索的限制  <a id=\"五、\"></a>"
+  ],
+  "path": "LLMs/llm-cookbook/content/选修-Large Language Models with Semantic Search/2.关键词检索 Keyword Search.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "3.嵌入 Embeddings",
+  "chars": 3215,
+  "h2": [
+   "目录",
+   "一、环境配置  <a id=\"一、\"></a>",
+   "二、词嵌入（Word Embeddings）<a id=\"二、\"></a>",
+   "三、句嵌入（Sentence Embeddings）<a id=\"三、\"></a>",
+   "四、文档嵌入（Articles Embeddings）<a id=\"四、\"></a>"
+  ],
+  "path": "LLMs/llm-cookbook/content/选修-Large Language Models with Semantic Search/3.嵌入 Embeddings.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "4.稠密搜索 Dense_Retrieval",
+  "chars": 2373,
+  "h2": [
+   "一、环境配置",
+   "二、面向语义检索的向量数据库",
+   "三、从头构建语义向量库"
+  ],
+  "path": "LLMs/llm-cookbook/content/选修-Large Language Models with Semantic Search/4.稠密搜索 Dense_Retrieval.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "5.重排 Rerank",
+  "chars": 2975,
+  "h2": [
+   "一、配置环境",
+   "二、稠密检索",
+   "三、使用重排改进关键词检索",
+   "四、使用重排改进稠密检索"
+  ],
+  "path": "LLMs/llm-cookbook/content/选修-Large Language Models with Semantic Search/5.重排 Rerank.ipynb"
+ },
+ {
+  "kind": "课程库",
+  "source": "LLM Cookbook",
+  "group": "content",
+  "topic": "6.生成回答 Generating_Answers",
+  "chars": 4013,
+  "h2": [
+   "一、基础介绍",
+   "二、项目实战"
+  ],
+  "path": "LLMs/llm-cookbook/content/选修-Large Language Models with Semantic Search/6.生成回答 Generating_Answers.ipynb"
+ }
+]

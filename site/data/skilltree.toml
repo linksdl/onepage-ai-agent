@@ -774,6 +774,46 @@ status = "planned"
 subdomains = ["深度学习"]
 
 [[skill]]
+id = "ml-basics"
+name = "机器学习基础概念"
+note = "监督与无监督学习、经验误差与泛化误差、偏差—方差分解、正则化、k 折交叉验证"
+level = "基础"
+status = "planned"
+subdomains = ["机器学习"]
+
+[[skill]]
+id = "transfer-learning"
+name = "迁移学习"
+note = "域与任务的形式化定义、同构与异构迁移、归纳式与直推式、特征提取与微调、负迁移"
+level = "基础"
+status = "planned"
+subdomains = ["机器学习"]
+
+[[skill]]
+id = "image-cls"
+name = "图像分类与经典网络"
+note = "分类流程、Softmax 交叉熵、LeNet/AlexNet/VGG/GoogLeNet/ResNet/MobileNet、残差连接"
+level = "基础"
+status = "planned"
+subdomains = ["计算机视觉"]
+
+[[skill]]
+id = "os"
+name = "操作系统"
+note = "进程与线程、调度、虚拟内存与页表、进程间通信、同步原语、死锁四个条件"
+level = "基础"
+status = "planned"
+subdomains = ["计算机基础"]
+
+[[skill]]
+id = "network"
+name = "计算机网络"
+note = "五层模型、TCP 三次握手与四次挥手、TCP 与 UDP、带宽时延积、HTTP/1.1、2、3、套接字编程"
+level = "基础"
+status = "planned"
+subdomains = ["计算机基础"]
+
+[[skill]]
 id = "cpp-perf"
 name = "C++ 性能调优"
 note = "profiling、缓存友好代码、零成本抽象、内联与编译优化"
@@ -2200,6 +2240,46 @@ status = "planned"
 subdomains = ["强化学习"]
 
 [[skill]]
+id = "face-recog"
+name = "人脸识别与分析"
+note = "检测、对齐、特征嵌入、比对、Triplet Loss、ArcFace、TAR@FAR"
+level = "进阶"
+status = "planned"
+subdomains = ["计算机视觉"]
+
+[[skill]]
+id = "controlnet"
+name = "可控图像生成（ControlNet 类）"
+note = "冻结预训练扩散模型、可训练编码器副本、零卷积、边缘/深度/姿态条件"
+level = "进阶"
+status = "planned"
+subdomains = ["多模态"]
+
+[[skill]]
+id = "video-edit"
+name = "视频编辑"
+note = "文本引导编辑、视频修复、风格迁移、反演、特征传播、注意力共享、Token 合并"
+level = "进阶"
+status = "planned"
+subdomains = ["多模态"]
+
+[[skill]]
+id = "avatar-gen"
+name = "数字人生成"
+note = "二维与三维数字人、编码—映射—渲染、FLAME 参数化模型、混合变形、口型同步评价"
+level = "进阶"
+status = "planned"
+subdomains = ["多模态"]
+
+[[skill]]
+id = "llm-deploy"
+name = "大模型推理框架与部署"
+note = "KV 缓存显存估算、连续批处理、分页注意力、量化、多查询注意力、投机解码、vLLM/TensorRT-LLM/llama.cpp"
+level = "进阶"
+status = "planned"
+subdomains = ["推理与部署"]
+
+[[skill]]
 id = "nodejs"
 name = "NodeJs"
 note = "事件循环与异步 I/O、npm 生态、Node 服务端工程"
@@ -3417,6 +3497,11 @@ areas = ["算法基础"]
 note = "数据结构与算法体系（刷题与工程双用）"
 
 [[subdomain]]
+name = "计算机基础"
+areas = ["算法基础"]
+note = "操作系统、计算机网络等工程基础"
+
+[[subdomain]]
 name = "编程语言"
 areas = ["工具平台"]
 note = "Python/C++ 等语言工程能力（必要技能点）"
@@ -3628,14 +3713,14 @@ name = "人工智能"
 prefix = "算法"
 note = "算法工程师的地基：经典机器学习方法与深度学习训练工程。"
 color = "#38bdf8"
-skills = ["ml-linear", "metrics", "norm", "activation", "dp-rl", "bandit", "pt-autograd", "pt-data", "ml-tree", "ml-svm", "pgm-em", "ml-cluster", "knn", "naive-bayes", "hmm", "dl-cnn", "dl-rnn", "transformer", "dl-train", "cv-det", "cv-seg", "cv-track", "cv-feature", "tf-attention", "tf-pos", "tokenization", "vit", "nlp-cls", "sentiment", "loss-func", "residual", "init", "data-aug", "distribution-shift", "image-filter", "template-matching", "edge-detection", "corner-detection", "feature-detect", "nn-basic", "rl-mdp", "rl-pg", "rl-ppo", "embedding", "vlm", "nerf", "gs", "pointcloud", "video-underst", "dqn", "sac", "a2c", "dialog-mgmt", "pose-6d", "depth-est", "mm-fusion", "feat-eng", "imbalanced", "gan-vae", "diffusion", "gnn", "t2i", "asr", "tts", "ocr", "img-edit", "bovw", "ner", "mt", "summ", "ie", "syn-parse", "coref", "eval-ml", "hf-stack", "rl-lib", "semi-sup", "sparse-reward", "3d-gen", "3d-llm", "rec-system", "quadruped-rl", "causal-infer", "feature-store", "time-series", "mc-td", "image-stitch", "human-pose", "camera-calib", "optical-flow", "sfm-recon", "instance-seg", "semantic-seg", "ddpg", "contrastive", "mask-recon", "moe", "rl-robot", "model-rl", "offline-rl", "marl", "flow-match", "kg", "safety-align", "automl", "meta-learn", "fed-learn", "t2v", "audio-lm", "omni", "open-vocab", "mlops", "model-monitor", "mamba", "ff-3d", "data-system", "data-loop"]
+skills = ["ml-linear", "metrics", "norm", "activation", "dp-rl", "bandit", "pt-autograd", "pt-data", "ml-tree", "ml-svm", "pgm-em", "ml-cluster", "knn", "naive-bayes", "hmm", "dl-cnn", "dl-rnn", "transformer", "dl-train", "cv-det", "cv-seg", "cv-track", "cv-feature", "tf-attention", "tf-pos", "tokenization", "vit", "nlp-cls", "sentiment", "loss-func", "residual", "init", "data-aug", "distribution-shift", "image-filter", "template-matching", "edge-detection", "corner-detection", "feature-detect", "nn-basic", "ml-basics", "transfer-learning", "image-cls", "rl-mdp", "rl-pg", "rl-ppo", "embedding", "vlm", "nerf", "gs", "pointcloud", "video-underst", "dqn", "sac", "a2c", "dialog-mgmt", "pose-6d", "depth-est", "mm-fusion", "feat-eng", "imbalanced", "gan-vae", "diffusion", "gnn", "t2i", "asr", "tts", "ocr", "img-edit", "bovw", "ner", "mt", "summ", "ie", "syn-parse", "coref", "eval-ml", "hf-stack", "rl-lib", "semi-sup", "sparse-reward", "3d-gen", "3d-llm", "rec-system", "quadruped-rl", "causal-infer", "feature-store", "time-series", "mc-td", "image-stitch", "human-pose", "camera-calib", "optical-flow", "sfm-recon", "instance-seg", "semantic-seg", "ddpg", "face-recog", "controlnet", "video-edit", "avatar-gen", "contrastive", "mask-recon", "moe", "rl-robot", "model-rl", "offline-rl", "marl", "flow-match", "kg", "safety-align", "automl", "meta-learn", "fed-learn", "t2v", "audio-lm", "omni", "open-vocab", "mlops", "model-monitor", "mamba", "ff-3d", "data-system", "data-loop"]
 
 [[domain]]
 name = "大小模型"
 prefix = "大模型"
 note = "从 Transformer 到 LLM/VLM 全链路：微调对齐、推理服务化与落地。"
 color = "#a78bfa"
-skills = ["pt-amp", "tf-attention", "tf-pos", "tokenization", "lm-objective", "func-call", "sft", "lora", "rlhf", "dpo", "embedding", "vecdb", "rerank", "prompt-eng", "decode-strategy", "llm-eval", "llm", "vlm", "onnx-trt", "grpo", "rag", "data-pipeline", "scaling-law", "model-merge", "slm", "edge-infer", "semantic-cache", "forgetting", "sft-data", "peft-adapter", "deep-research", "dist-train", "quant", "prune", "distill", "vllm", "infer-kv", "moe", "long-ctx", "spec-decode", "model-routing", "cpt", "rlvr", "reasoning-train", "safety-align", "latency-tuning", "cascade", "cloud-edge", "cost-ctrl", "mu-param", "llm-system", "domain-llm", "agentops"]
+skills = ["pt-amp", "tf-attention", "tf-pos", "tokenization", "lm-objective", "func-call", "sft", "lora", "rlhf", "dpo", "embedding", "vecdb", "rerank", "prompt-eng", "decode-strategy", "llm-eval", "llm", "vlm", "onnx-trt", "grpo", "rag", "data-pipeline", "scaling-law", "model-merge", "slm", "edge-infer", "semantic-cache", "forgetting", "sft-data", "peft-adapter", "deep-research", "llm-deploy", "dist-train", "quant", "prune", "distill", "vllm", "infer-kv", "moe", "long-ctx", "spec-decode", "model-routing", "cpt", "rlvr", "reasoning-train", "safety-align", "latency-tuning", "cascade", "cloud-edge", "cost-ctrl", "mu-param", "llm-system", "domain-llm", "agentops"]
 
 [[domain]]
 name = "自动驾驶"
@@ -3677,4 +3762,4 @@ name = "算法基础"
 prefix = "基础"
 note = "算法工程师的数理地基：数学基础与数据结构与算法，一切领域的公共底座。"
 color = "#60a5fa"
-skills = ["algo-complexity", "algo-array", "algo-string", "algo-list", "algo-stack", "algo-hash", "algo-tree", "algo-graph", "algo-sort", "algo-search", "math-linear", "math-prob", "math-calc", "math-opt", "math-info", "algo-dp", "algo-greedy", "algo-divide", "algo-backtrack", "algo-adv", "dl-tensor", "dl-matrixcalc", "dl-opt", "dl-num", "dl-gen"]
+skills = ["algo-complexity", "algo-array", "algo-string", "algo-list", "algo-stack", "algo-hash", "algo-tree", "algo-graph", "algo-sort", "algo-search", "math-linear", "math-prob", "math-calc", "math-opt", "math-info", "os", "network", "algo-dp", "algo-greedy", "algo-divide", "algo-backtrack", "algo-adv", "dl-tensor", "dl-matrixcalc", "dl-opt", "dl-num", "dl-gen"]

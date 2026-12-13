@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+"""生成 materials/执行清单.md —— 四条通道的执行状态总表。
+
+通道（用户定，不得混放）：
+  A 课程原文 → 技能正文
+  B 面试题   → 面试导航
+  C 论文     → 论文导航
+  D 资源     → 资源导航
+规则：清单里标「已完成」的项不再执行；重跑只做校验式更新或联网校正。
+本脚本只读扫描，可重复运行。
+"""
+import collections
+import glob
+import json
+import os
+import re
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "materials/执行清单.md")
+SKILLS = os.path.join(ROOT, "sources/content/skills")
+
+
+def course_rows():
+    rows = []
+    for ln in open(os.path.join(ROOT, "sources/course_chapters.md"), encoding="utf-8"):
+        m = re.match(r"^\| ([^|]+) \| (\d+) \| ([^|]+) \| (.*?) \|\s*$", ln)
+        if m and m.group(1).strip() != "课程":
+            rows.append((m.group(1).strip(), int(m.group(2)), m.group(3).strip(), re.findall(r"`([^`]+)`", m.group(4))))
+    return rows
+
+
+def markers():
+    c = collections.Counter()
+    for f in glob.glob(os.path.join(SKILLS, "*.md")):
+        for k in re.findall(r"<!-- course-full-migration:([a-z0-9-]+)", open(f, encoding="utf-8").read()):
+            c[k] += 1
+    return c
+
+
+def interview_stats():
+    st = collections.OrderedDict()
+    for f in glob.glob(os.path.join(ROOT, "sources/content/interview/*.md")):
+        t = open(f, encoding="utf-8").read()
+        s = re.search(r'(?m)^series = \["([^"]+)"\]', t)
+        g = re.search(r'(?m)^tags = \[(.*?)\]', t)
+        ser = s.group(1) if s else "?"
+        d = st.setdefault(ser, {"n": 0, "tagged": 0, "placeholder": 0})
+        d["n"] += 1
+        if g and g.group(1).strip():
+            d["tagged"] += 1
+        if "待归类" in t or "- [ ] TO" in t:
+            d["placeholder"] += 1
+    return st
+
+
+def table_rows(path, section):
+    """数据节内的表格行数（去掉表头与分隔行）。"""
+    n, on = 0, False
+    for ln in open(path, encoding="utf-8"):
+        if ln.startswith("## "):
+            on = ln.strip() == f"## {section}"
+        elif on and ln.startswith("| "):
+            n += 1
+    return max(n - 2, 0)
+
+
+def main():
+    mk = markers()
+    courses = collections.OrderedDict()
+    for c, ch, name, ids in course_rows():
+        courses.setdefault(c, []).append((ch, name, ids))
+    # 课程 → 迁移标记
+    cm = {"具身智能基础（Foundation of Embodied AI）": ["foundation-of-embodied-ai"], "动手学机器学习": ["hands-on-ml"],
+          "机器学习（西瓜书）": ["ml-books"], "吴恩达机器学习": ["ml-books"], "吴恩达深度学习": ["wu-dl"],
+          "动手学强化学习": ["hrl", "hrl-code"], "动手学计算机视觉": ["hcv"], "动手学自然语言处理": ["hnlp"],
+          "动手学深度学习": ["wu-dl"]}
+    pending_courses = [
+        ("《动手学深度学习》李沐版", "AI Basics/Dive_Into_Deep_Learning-Pytorch/Version2/d2l-zh-master", "课程库最大缺口，尚未 1:1 进技能正文"),
+        ("《深度学习》花书 12 章 PDF", "AI Basics/DeepLearning-master", "已读，未 1:1 进技能正文"),
+        ("《强化学习》RLbook2020", "RL Books/RLbook2020.pdf", "未处理"),
+        ("吴恩达 LLM 系列课程", "Learning/LLMs-Interview/课程 与 LLMs/llm-cookbook", "未进技能正文"),
+        ("自动驾驶课程库", "AutoDrive/*", "未处理"),
+        ("深蓝学院 /具身课程讲义", "PhyAI-shenlan 与 PhyAIs/*", "未处理"),
+    ]
+    iv = interview_stats()
+    n_skills = len(glob.glob(os.path.join(SKILLS, "*.md")))
+    n_with = sum(1 for f in glob.glob(os.path.join(SKILLS, "*.md")) if "course-full-migration:" in open(f, encoding="utf-8").read())
+    n_papers = table_rows(os.path.join(ROOT, "sources/papers.md"), "论文清单")
+    n_res = table_rows(os.path.join(ROOT, "sources/resources.md"), "资源清单")
+    n_self = 0  # 正文是自编内容、没有课程原文支撑的技能点
+    for f in glob.glob(os.path.join(SKILLS, "*.md")):
+        s = open(f, encoding="utf-8").read()
+        if "course-full-migration:" not in s and len(re.sub(r"\A\+\+\+.*?\+\+\+", "", s, flags=re.S).strip()) > 200:
+            n_self += 1
+    n_empty = n_skills - n_with - n_self
+
+    L = ["# 执行清单（四条通道）", "",
+         "> 由 `python3 scripts/gen_execution_checklist.py` 生成，只读扫描。",
+         "> **执行规则**：标「已完成」的项**不再执行**；重跑只做校验式更新（核对落点、补漏、纠错）或联网校正，不重复搬运。",
+         "> **四条通道不得混放**：课程原文进技能正文，面试题进面试导航，论文进论文导航，资源进资源导航。", "",
+         "## 总览", "",
+         "| 通道 | 目标位置 | 规模 | 状态 |", "|---|---|---|---|",
+         f"| A 课程原文 | 技能正文 | {n_skills} 个技能点，其中 {n_with} 个已有课程原文块 | 进行中：另有 {n_self} 个技能点正文是自编内容、没有课程原文支撑，需逐步用课程原文或经核对的权威内容替换；{n_empty} 个正文为空 |",
+         f"| B 面试题 | 面试导航 | {sum(v['n'] for v in iv.values())} 道题 / {len(iv)} 套 | 进行中：见下表 |",
+         f"| C 论文 | 论文导航 | 已登记 {n_papers} 篇 | 进行中：本地 PDF 未逐篇接入 |",
+         f"| D 资源 | 资源导航 | 已登记 {n_res} 条 | 已完成链接核查；重跑只做校正 |", ""]
+    L += ["## A · 课程原文 → 技能正文", "", "| 课程 | 章数 | 状态 | 说明 |", "|---|---|---|---|"]
+    for c, v in courses.items():
+        keys = [k for k in cm.get(c, []) if k in mk]
+        if keys:
+            L.append(f"| {c} | {len(v)} | 已完成 | 正文块 {sum(mk[k] for k in keys)} 个；重跑只校验落点 |")
+        else:
+            L.append(f"| {c} | {len(v)} | 未完成 | 只有课程映射，正文未迁移 |")
+    for name, path, note in pending_courses:
+        L.append(f"| {name} | — | 未完成 | {note}（`{path}`） |")
+    L += ["", "## B · 面试题 → 面试导航", "", "| 题库 | 题数 | 已挂技能点 | 状态 |", "|---|---|---|---|"]
+    for s, d in iv.items():
+        if s in ("具身智能算法工程师面试题库", "VLA算法工程师面试题库"):
+            L.append(f"| {s} | {d['n']} | — | 未完成：现有标签是批量套的默认值，未按题目内容映射 |")
+            continue
+        else:
+            st = "已完成内容映射；重跑只校正" if d["n"] - d["tagged"] <= 15 else "进行中"
+        L.append(f"| {s} | {d['n']} | {d['tagged']} | {st} |")
+    L += ["", f"## C · 论文 → 论文导航", "", f"- 已登记 {n_papers} 篇；本地知识库中的 PDF 尚未逐篇核对登记，属于未完成项。", "",
+          f"## D · 资源 → 资源导航", "", f"- 已登记 {n_res} 条；死链核查已完成一次（只删 404/410 真死链），后续重跑仅校正。", ""]
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    open(OUT, "w", encoding="utf-8").write("\n".join(L))
+    print("\n".join(L[:16]))
+
+
+if __name__ == "__main__":
+    main()

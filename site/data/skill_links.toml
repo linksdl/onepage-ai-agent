@@ -7,7 +7,6 @@ neighbors = ["algo-array", "algo-string", "algo-list", "algo-stack", "algo-hash"
 positions = [
 ]
 questions = [
-  { title = "模型有哪些比较检验方法", slug = "2026-12-12-dl500-2-2-1-27-f79d00", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -16,6 +15,7 @@ neighbors = ["algo-complexity", "algo-string", "algo-list", "algo-stack", "algo-
 positions = [
 ]
 questions = [
+  { title = "模型有哪些比较检验方法", slug = "2026-12-12-dl500-2-2-1-27-f79d00", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -32,11 +32,6 @@ neighbors = ["algo-complexity", "algo-array", "algo-string", "algo-stack", "algo
 positions = [
 ]
 questions = [
-  { title = "pandas 库怎么读取超大型文件？................", slug = "2026-12-12-llm-14-14-1-24-86ebde", position = "大模型算法工程师" },
-  { title = "圆上任选一条弦，其长度大于圆内接正三角形边长的概率为？.......", slug = "2026-12-12-llm-14-14-1-29-570726", position = "大模型算法工程师" },
-  { title = "L1/L2 的区别和作用", slug = "2026-12-12-llm-14-14-1-40-29dea8", position = "大模型算法工程师" },
-  { title = "圆上任选一条弦，其长度大于圆内接正三角形边长的概率为？", slug = "2026-12-12-llm-14-14-1-51-437926", position = "大模型算法工程师" },
-  { title = "Xgboost、lightGBM 和 Catboost 之间的异同？", slug = "2026-12-12-llm-14-14-1-7-a965d8", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -53,7 +48,8 @@ neighbors = ["algo-complexity", "algo-array", "algo-string", "algo-list", "algo-
 positions = [
 ]
 questions = [
-  { title = "L1/L2 的区别和作用", slug = "2026-12-12-llm-14-14-1-40-29dea8", position = "大模型算法工程师" },
+  { title = "如何消除一个变量上的所有引用计数", slug = "2026-12-12-alg-7-7-1-4-5ff9e9", position = "算法工程师" },
+  { title = "Python 字典采用的是什么数据结构？", slug = "2026-12-12-dlbook-1-1-1-51-c7f40b", position = "深度学习算法工程师" },
 ]
 
 [[link]]
@@ -62,6 +58,11 @@ neighbors = ["algo-complexity", "algo-array", "algo-string", "algo-list", "algo-
 positions = [
 ]
 questions = [
+  { title = "问题9. **说一下广度优先遍历和深度优先遍历？**", slug = "2026-12-12-alg-2-2-1-17-efee9b", position = "算法工程师" },
+  { title = "什么是满二叉树、完全二叉树、完美二叉树、二叉搜索树和平衡二叉树？", slug = "2026-12-12-alg-2-2-1-32-f00dd1", position = "算法工程师" },
+  { title = "给定节点总数 $n$ ，完全二叉树可能的最小高度是多少？", slug = "2026-12-12-alg-2-2-1-33-b81b47", position = "算法工程师" },
+  { title = "给定节点总数 $n$ ，这有可能是一棵满二叉树吗？", slug = "2026-12-12-alg-2-2-1-34-e5a300", position = "算法工程师" },
+  { title = "二叉搜索树的前驱后继怎么找（迭代实现）？", slug = "2026-12-12-alg-2-2-1-35-305b5c", position = "算法工程师" },
 ]
 
 [[link]]
@@ -78,8 +79,9 @@ neighbors = ["algo-complexity", "algo-array", "algo-string", "algo-list", "algo-
 positions = [
 ]
 questions = [
-  { title = "什么是个性化推荐系统？", slug = "2026-12-12-dl500-18-18-1-11-b4eeb6", position = "机器学习算法工程师" },
-  { title = "LightGBM 与 XGBoost 的区别", slug = "2026-12-12-llm-14-14-1-105-3278fd", position = "大模型算法工程师" },
+  { title = "快速排序的原理：", slug = "2026-12-12-alg-2-2-1-31-25d4fb", position = "算法工程师" },
+  { title = "如何对结果进行排序打分？", slug = "2026-12-12-dl500-18-18-1-9-7d9eef", position = "机器学习算法工程师" },
+  { title = "如何区分单栏还是双栏pdf？如何重新排序？", slug = "2026-12-12-llm-6-6-1-127-5b52bc", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -88,11 +90,7 @@ neighbors = ["algo-complexity", "algo-array", "algo-string", "algo-list", "algo-
 positions = [
 ]
 questions = [
-  { title = "问题9. **说一下广度优先遍历和深度优先遍历？**", slug = "2026-12-12-alg-2-2-1-17-efee9b", position = "算法工程师" },
-  { title = "自动化超参数搜索方法有哪些？", slug = "2026-12-12-dl500-14-14-1-17-ff7c79", position = "机器学习算法工程师" },
-  { title = "什么是神经网络架构搜索（NAS）", slug = "2026-12-12-dl500-14-14-1-18-05a9b3", position = "机器学习算法工程师" },
-  { title = "如何在海量的向量中查找相似的TopN向量？", slug = "2026-12-12-dl500-18-18-1-7-0df56a", position = "机器学习算法工程师" },
-  { title = "超参数搜索一般过程？", slug = "2026-12-12-dl500-3-3-1-14-9ea495", position = "机器学习算法工程师" },
+  { title = "二分查找如何实现？开区间写法、闭区间写法？", slug = "2026-12-12-alg-2-2-1-38-9e3dc4", position = "算法工程师" },
 ]
 
 [[link]]
@@ -101,8 +99,7 @@ neighbors = ["math-prob", "math-calc", "math-opt", "math-info", "dl-tensor", "dl
 positions = [
 ]
 questions = [
-  { title = "如何提高深度学习系统的性能", slug = "2026-12-12-dl500-13-13-1-23-cbf5b1", position = "机器学习算法工程师" },
-  { title = "深度学习的先决条件是什么？", slug = "2026-12-12-llm-14-14-1-206-41f4a7", position = "大模型算法工程师" },
+  { title = "如何判断一个矩阵为正定", slug = "2026-12-12-dl500-1-1-1-2-eaeae7", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -111,8 +108,11 @@ neighbors = ["math-linear", "math-calc", "math-opt", "math-info", "dl-tensor", "
 positions = [
 ]
 questions = [
-  { title = "困惑度（PPL）与交叉熵的关系是什么？", slug = "2026-12-13-llm-supp-1-2-2", position = "大模型算法工程师" },
-  { title = "分类问题为什么用交叉熵而不是均方误差？", slug = "2026-12-13-llm-supp-1-2-4", position = "大模型算法工程师" },
+  { title = "变量与随机变量有什么区别", slug = "2026-12-12-dl500-1-1-1-4-7e309f", position = "机器学习算法工程师" },
+  { title = "联合概率与边缘概率联系区别", slug = "2026-12-12-dl500-1-1-1-5-1677b5", position = "机器学习算法工程师" },
+  { title = "什么是TOP5错误率？", slug = "2026-12-12-dl500-13-13-1-15-bcd9ca", position = "机器学习算法工程师" },
+  { title = "如何处理长难句？", slug = "2026-12-12-dl500-18-18-1-4-c29e54", position = "机器学习算法工程师" },
+  { title = "如何计算TPR，FPR", slug = "2026-12-12-dl500-2-2-1-24-720174", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -121,6 +121,11 @@ neighbors = ["math-linear", "math-prob", "math-opt", "math-info", "dl-tensor", "
 positions = [
 ]
 questions = [
+  { title = "EMA 的工作原理", slug = "2026-12-12-alg-6-6-1-16-03d772", position = "算法工程师" },
+  { title = "导数和偏导数有什么区别？", slug = "2026-12-12-dl500-1-1-1-3-115adf", position = "机器学习算法工程师" },
+  { title = "为什么要使用梯度更新规则?", slug = "2026-12-12-dl500-13-13-1-11-eb28cb", position = "机器学习算法工程师" },
+  { title = "随机梯度和批量梯度区别", slug = "2026-12-12-dl500-2-2-1-13-80e5a6", position = "机器学习算法工程师" },
+  { title = "为什么我们需要自然梯度", slug = "2026-12-12-dl500-2-2-1-14-0c18a3", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -130,6 +135,11 @@ positions = [
   { name = "机器学习算法工程师", domain = "人工智能", salary = "42-70", note = "经典 ML 建模与特征工程 · NLP/扩散/GNN 与系统化实验复现（猎聘 JD 30-50K·14薪）" },
 ]
 questions = [
+  { title = "问题4. **L1，L2正则化的区别，岭回归是L1正则化还是L2正则", slug = "2026-12-12-alg-2-2-1-12-99bf86", position = "算法工程师" },
+  { title = "问题5：L1、L2正则化的效果、区别、原理？", slug = "2026-12-12-alg-2-2-1-22-b8063f", position = "算法工程师" },
+  { title = "如何提升模型的稳定性？", slug = "2026-12-12-dl500-13-13-1-17-a52ab8", position = "机器学习算法工程师" },
+  { title = "什么是共线性，如何判断和解决共线性问题?", slug = "2026-12-12-dl500-13-13-1-4-25f253", position = "机器学习算法工程师" },
+  { title = "逻辑回归与朴素贝叶斯有什么区别", slug = "2026-12-12-dl500-2-2-1-5-f5b68b", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -139,9 +149,11 @@ positions = [
   { name = "Agent 评测工程师", domain = "AI Agent", salary = "40-75", note = "评测集/可观测/安全护栏 · Bad Case 分析与 Agent 效果评估 · LLM 全链路追踪 · 提示注入防御与" },
 ]
 questions = [
-  { title = "分类问题为什么用交叉熵而不是均方误差？", slug = "2026-12-13-llm-supp-1-2-4", position = "大模型算法工程师" },
-  { title = "多任务学习各 loss 差异过大如何处理？", slug = "2026-12-13-llm-supp-1-2-5", position = "大模型算法工程师" },
-  { title = "大模型怎么评测？有哪些评估方法和工具？", slug = "2026-12-13-llm-supp-6-2-5", position = "大模型算法工程师" },
+  { title = "问题7：什么是 AUC？", slug = "2026-12-12-alg-2-2-1-30-acf9bc", position = "算法工程师" },
+  { title = "完整的使用流程", slug = "2026-12-12-alg-5-5-1-19-651210", position = "算法工程师" },
+  { title = "为什么 `ProcessPoolExecutor` 受欢迎？", slug = "2026-12-12-alg-7-7-1-7-7b3796", position = "算法工程师" },
+  { title = "如何画ROC曲线", slug = "2026-12-12-dl500-2-2-1-23-40539d", position = "机器学习算法工程师" },
+  { title = "如何计算AUC", slug = "2026-12-12-dl500-2-2-1-25-9a1300", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -176,8 +188,11 @@ neighbors = ["activation", "pt-autograd", "pt-data", "dl-cnn", "dl-rnn", "transf
 positions = [
 ]
 questions = [
-  { title = "Deep Norm 思路？ ....................", slug = "2026-12-12-llm-14-14-1-216-d28e63", position = "大模型算法工程师" },
-  { title = "BN 的优点？", slug = "2026-12-12-llm-14-14-1-87-902c72", position = "大模型算法工程师" },
+  { title = "适应性学习率方法", slug = "2026-12-12-alg-6-6-1-17-832743", position = "算法工程师" },
+  { title = "以下是一些常见的标准化/归一化方法：", slug = "2026-12-12-alg-6-6-1-4-2c5122", position = "算法工程师" },
+  { title = "使用归一化/标准化会改变数据原来的规律吗？", slug = "2026-12-12-alg-6-6-1-5-7c0461", position = "算法工程师" },
+  { title = "如果是单纯想实现消除量级和量纲的影响，用Min-Max还是用Z-Sc", slug = "2026-12-12-alg-6-6-1-6-b8a85a", position = "算法工程师" },
+  { title = "目标检测中如何从零开始训练(train from scratch)？", slug = "2026-12-12-dl500-14-14-1-14-45eff9", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -186,11 +201,11 @@ neighbors = ["norm", "pt-autograd", "pt-data", "dl-cnn", "dl-rnn", "transformer"
 positions = [
 ]
 questions = [
-  { title = "数据集生成流程", slug = "2026-12-12-alg-1-1-1-8-022a7a", position = "算法工程师" },
-  { title = "问题5：yolov5 相比于之前增加的特性有哪些？", slug = "2026-12-12-alg-2-2-1-2-4ce5c0", position = "算法工程师" },
-  { title = "梯度爆炸和梯度消失的解决方法", slug = "2026-12-12-alg-4-4-1-3-c686b6", position = "算法工程师" },
-  { title = "**为什么需要自定义算子？**", slug = "2026-12-12-alg-5-5-1-21-e7c490", position = "算法工程师" },
-  { title = "结构和工作原理", slug = "2026-12-12-alg-6-6-1-12-fd5b98", position = "算法工程师" },
+  { title = "为什么需要稀疏模型？", slug = "2026-12-12-alg-5-5-1-16-b16484", position = "算法工程师" },
+  { title = "激活函数的作用", slug = "2026-12-12-alg-6-6-1-24-db03ff", position = "算法工程师" },
+  { title = "为什么需要激活函数？", slug = "2026-12-12-dl500-13-13-1-7-65762d", position = "机器学习算法工程师" },
+  { title = "What are the advantages of using t", slug = "2026-12-12-dl500-22-22-1-19-1ca176", position = "机器学习算法工程师" },
+  { title = "How to understand Relu (< 0) is a ", slug = "2026-12-12-dl500-22-22-1-21-e04f39", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -199,6 +214,7 @@ neighbors = ["linux", "shell", "git", "docker", "numpy", "pandas", "ipc", "tenso
 positions = [
 ]
 questions = [
+  { title = "如何构建数据索引？", slug = "2026-12-12-llm-6-6-1-39-871fc0", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -224,8 +240,6 @@ positions = [
 ]
 questions = [
   { title = "什么是Shell", slug = "2026-12-12-alg-8-8-1-1-0dce4b", position = "算法工程师" },
-  { title = "操作系统选择？", slug = "2026-12-12-dl500-15-15-1-6-a902c2", position = "机器学习算法工程师" },
-  { title = "常用基础软件安装？", slug = "2026-12-12-dl500-15-15-1-7-68f6ea", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -234,7 +248,6 @@ neighbors = ["sql", "linux", "git", "docker", "numpy", "pandas", "ipc", "tensorf
 positions = [
 ]
 questions = [
-  { title = "什么是Shell", slug = "2026-12-12-alg-8-8-1-1-0dce4b", position = "算法工程师" },
 ]
 
 [[link]]
@@ -243,9 +256,6 @@ neighbors = ["sql", "linux", "shell", "docker", "numpy", "pandas", "ipc", "tenso
 positions = [
 ]
 questions = [
-  { title = "TensorFlow是什么？", slug = "2026-12-12-dl500-12-12-1-1-3a6766", position = "机器学习算法工程师" },
-  { title = "Albert是通过什么方法压缩网络参数的？有什么问题？", slug = "2026-12-12-llm-14-14-1-166-f9df62", position = "大模型算法工程师" },
-  { title = "思维图 Graph of Thoughts（GOT）：一种把思维链过", slug = "2026-12-12-llm-6-6-1-20-f96e46", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -258,8 +268,9 @@ positions = [
   { name = "平台基建工程师", domain = "工具平台", salary = "56-88", note = "CI/CD 与 PaaS · K8s 集群 · Metrics/Trace/Log/Profile 可观测（猎聘 JD " },
 ]
 questions = [
+  { title = "什么是Jenkins？", slug = "2026-12-12-alg-5-5-1-17-ef14bd", position = "算法工程师" },
+  { title = "Jenkins的作用", slug = "2026-12-12-alg-5-5-1-18-e52b9d", position = "算法工程师" },
   { title = "什么是Dockerfile", slug = "2026-12-12-alg-8-8-1-3-be8bae", position = "算法工程师" },
-  { title = "Text generation inference 的优点有哪些？", slug = "2026-12-12-llm-5-5-1-39-8fb5db", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -273,11 +284,11 @@ positions = [
   { name = "AI 工程化工程师", domain = "人工智能", salary = "14-35", note = "推理框架选型与调优 · MCP 网关/沙箱 · CI/CD 与可观测（猎聘 JD 10-25K·14薪）" },
 ]
 questions = [
-  { title = "Jenkins的作用", slug = "2026-12-12-alg-5-5-1-18-e52b9d", position = "算法工程师" },
+  { title = "**`@app.route('/predict', methods=", slug = "2026-12-12-alg-7-7-1-1-576609", position = "算法工程师" },
+  { title = "调用父类的方法", slug = "2026-12-12-alg-7-7-1-10-262cb4", position = "算法工程师" },
   { title = "方法解析顺序（MRO）在多态中的作用", slug = "2026-12-12-alg-7-7-1-11-958052", position = "算法工程师" },
-  { title = "`async def` 的作用", slug = "2026-12-12-alg-7-7-1-12-7f54cb", position = "算法工程师" },
+  { title = "`str.format()` 方法", slug = "2026-12-12-alg-7-7-1-2-0399d9", position = "算法工程师" },
   { title = "引用计数原理", slug = "2026-12-12-alg-7-7-1-3-862ab5", position = "算法工程师" },
-  { title = "如何消除一个变量上的所有引用计数", slug = "2026-12-12-alg-7-7-1-4-5ff9e9", position = "算法工程师" },
 ]
 
 [[link]]
@@ -291,11 +302,10 @@ positions = [
   { name = "边缘模型部署工程师", domain = "大小模型", salary = "42-70", note = "端侧 LLM/VLM 部署 · 转换/量化/裁剪/推理加速 · 云边协同（猎聘 JD 30-50K·14薪）" },
 ]
 questions = [
-  { title = "真正实现方法", slug = "2026-12-12-alg-1-1-1-1-84f36e", position = "算法工程师" },
-  { title = "SimM方法", slug = "2026-12-12-alg-1-1-1-11-6b036b", position = "算法工程师" },
-  { title = "**Q1：为什么DPM++采样器名称中有“2M”或“SDE”？**", slug = "2026-12-12-alg-1-1-1-4-0592e4", position = "算法工程师" },
-  { title = "**Q2：如何避免采样器导致的“面部扭曲”？**", slug = "2026-12-12-alg-1-1-1-5-a297fa", position = "算法工程师" },
-  { title = "**Q3：哪个采样器最适合生成插画？**", slug = "2026-12-12-alg-1-1-1-6-f316a2", position = "算法工程师" },
+  { title = "When can I use the linear activati", slug = "2026-12-12-dl500-22-22-1-20-a93ecb", position = "机器学习算法工程师" },
+  { title = "static 作用", slug = "2026-12-12-dlbook-1-1-1-47-cf43f8", position = "深度学习算法工程师" },
+  { title = "结构体和联合体的区别", slug = "2026-12-12-dlbook-1-1-1-48-caadd6", position = "深度学习算法工程师" },
+  { title = "析构函数 virtual 作用", slug = "2026-12-12-dlbook-1-1-1-50-b872f2", position = "深度学习算法工程师" },
 ]
 
 [[link]]
@@ -304,7 +314,6 @@ neighbors = ["sql", "linux", "shell", "git", "docker", "pandas", "ipc", "tensorf
 positions = [
 ]
 questions = [
-  { title = "Pytorch有哪些常用工具包？", slug = "2026-12-12-dl500-12-12-1-8-4e510b", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -329,11 +338,6 @@ neighbors = ["norm", "activation", "pt-autograd", "dl-cnn", "dl-rnn", "transform
 positions = [
 ]
 questions = [
-  { title = "DataLoader的作用", slug = "2026-12-12-alg-6-6-1-22-647a50", position = "算法工程师" },
-  { title = "DataLoader读取数据流程", slug = "2026-12-12-alg-6-6-1-23-578dee", position = "算法工程师" },
-  { title = "nn.DataParallel 函数参数更新方式 ？", slug = "2026-12-12-llm-3-3-1-189-7ab276", position = "大模型算法工程师" },
-  { title = "nn.parallel.DistributedDataParalle", slug = "2026-12-12-llm-3-3-1-196-1a13e4", position = "大模型算法工程师" },
-  { title = "增量预训练中 loss 上升是否正常？学习率如何设置？", slug = "2026-12-13-llm-supp-3-2-1", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -342,11 +346,11 @@ neighbors = ["tf-pos", "tokenization", "lm-objective", "llm", "vlm", "data-pipel
 positions = [
 ]
 questions = [
-  { title = "如何降低显存需求", slug = "2026-12-12-alg-3-3-1-1-b757c7", position = "算法工程师" },
-  { title = "如何改进 SFT 过程以避免“变傻”", slug = "2026-12-12-alg-3-3-1-2-c84c9f", position = "算法工程师" },
-  { title = "在训练大模型时，如何有效地管理内存？", slug = "2026-12-12-llm-14-14-1-130-51ff3b", position = "大模型算法工程师" },
-  { title = "Transformer模型如何平衡模型性能与计算资源的消耗?", slug = "2026-12-12-llm-14-14-1-170-a2f09b", position = "大模型算法工程师" },
-  { title = "LangChain 的常用模块有哪些？", slug = "2026-12-12-llm-14-14-1-229-29030c", position = "大模型算法工程师" },
+  { title = "**1.1 为什么需要 NF4？**", slug = "2026-12-12-alg-5-5-1-20-c1ba2c", position = "算法工程师" },
+  { title = "fp32和fp16的区别，混合精度的原理", slug = "2026-12-12-llm-1-1-1-47-1376ba", position = "大模型算法工程师" },
+  { title = "半精度是什么？", slug = "2026-12-12-llm-1-1-1-48-ef6019", position = "大模型算法工程师" },
+  { title = "半精度的理论原理是什么？", slug = "2026-12-12-llm-1-1-1-49-5f26c9", position = "大模型算法工程师" },
+  { title = "什么是混合精度训练", slug = "2026-12-12-llm-14-14-1-235-14f398", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -355,11 +359,6 @@ neighbors = ["math-linear", "math-prob", "math-calc", "math-info", "dl-tensor", 
 positions = [
 ]
 questions = [
-  { title = "张量与矩阵的区别", slug = "2026-12-12-dl500-1-1-1-1-c2463d", position = "机器学习算法工程师" },
-  { title = "如何判断一个矩阵为正定", slug = "2026-12-12-dl500-1-1-1-2-eaeae7", position = "机器学习算法工程师" },
-  { title = "导数和偏导数有什么区别？", slug = "2026-12-12-dl500-1-1-1-3-115adf", position = "机器学习算法工程师" },
-  { title = "变量与随机变量有什么区别", slug = "2026-12-12-dl500-1-1-1-4-7e309f", position = "机器学习算法工程师" },
-  { title = "联合概率与边缘概率联系区别", slug = "2026-12-12-dl500-1-1-1-5-1677b5", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -368,7 +367,6 @@ neighbors = ["math-linear", "math-prob", "math-calc", "math-opt", "dl-tensor", "
 positions = [
 ]
 questions = [
-  { title = "什么是信息增益？", slug = "2026-12-12-llm-1-1-1-40-7ded4b", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -378,9 +376,11 @@ positions = [
   { name = "机器学习算法工程师", domain = "人工智能", salary = "42-70", note = "经典 ML 建模与特征工程 · NLP/扩散/GNN 与系统化实验复现（猎聘 JD 30-50K·14薪）" },
 ]
 questions = [
+  { title = "（2）基本流程", slug = "2026-12-12-alg-4-4-1-12-7bd389", position = "算法工程师" },
+  { title = "决策树的基本原理", slug = "2026-12-12-dl500-2-2-1-30-30f536", position = "机器学习算法工程师" },
+  { title = "决策树的三要素？", slug = "2026-12-12-dl500-2-2-1-31-a7504f", position = "机器学习算法工程师" },
   { title = "XGBoost 和 GBDT 的区别", slug = "2026-12-12-dlbook-1-1-1-17-e11a12", position = "深度学习算法工程师" },
-  { title = "gbdt 和 bagging 的区别，样本权重为什么会改变？....", slug = "2026-12-12-llm-14-14-1-25-d536a0", position = "大模型算法工程师" },
-  { title = "随机森林算法原理及优缺点？", slug = "2026-12-12-llm-14-14-1-46-db71f5", position = "大模型算法工程师" },
+  { title = "XGBoost 有哪些参数，取指范围，各代表什么意思？", slug = "2026-12-12-dlbook-1-1-1-18-e7747e", position = "深度学习算法工程师" },
 ]
 
 [[link]]
@@ -390,11 +390,11 @@ positions = [
   { name = "机器学习算法工程师", domain = "人工智能", salary = "42-70", note = "经典 ML 建模与特征工程 · NLP/扩散/GNN 与系统化实验复现（猎聘 JD 30-50K·14薪）" },
 ]
 questions = [
-  { title = "Re-Ranking的方法", slug = "2026-12-12-alg-3-3-1-7-136b89", position = "算法工程师" },
   { title = "什么是支持向量机", slug = "2026-12-12-dl500-2-2-1-32-097af2", position = "机器学习算法工程师" },
+  { title = "核函数特点及其作用", slug = "2026-12-12-dl500-2-2-1-33-2eebec", position = "机器学习算法工程师" },
   { title = "如何理解SVM中的对偶问题", slug = "2026-12-12-dl500-2-2-1-34-230a79", position = "机器学习算法工程师" },
   { title = "生成模型和判别模型的区别", slug = "2026-12-12-dl500-2-2-1-4-5606ff", position = "机器学习算法工程师" },
-  { title = "SVM 的优化函数公式怎么写，代价函数是什么？", slug = "2026-12-12-llm-14-14-1-45-9c7d1d", position = "大模型算法工程师" },
+  { title = "Why does SVM introduce dual proble", slug = "2026-12-12-dl500-21-21-1-43-894476", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -403,6 +403,7 @@ neighbors = ["ml-linear", "metrics", "ml-tree", "ml-svm", "ml-cluster", "knn", "
 positions = [
 ]
 questions = [
+  { title = "EM算法流程", slug = "2026-12-12-dl500-2-2-1-37-3f10e3", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -412,6 +413,11 @@ positions = [
   { name = "机器学习算法工程师", domain = "人工智能", salary = "42-70", note = "经典 ML 建模与特征工程 · NLP/扩散/GNN 与系统化实验复现（猎聘 JD 30-50K·14薪）" },
 ]
 questions = [
+  { title = "**什么是聚类？**", slug = "2026-12-12-alg-4-4-1-13-d16067", position = "算法工程师" },
+  { title = "**如何选择聚类算法？**", slug = "2026-12-12-alg-4-4-1-14-e0f95f", position = "算法工程师" },
+  { title = "K-Means++ 的数学原理", slug = "2026-12-12-alg-4-4-1-18-7c5acb", position = "算法工程师" },
+  { title = "更符合距离度量的直观意义", slug = "2026-12-12-alg-4-4-1-2-91e27a", position = "算法工程师" },
+  { title = "为什么要做学习率调整?", slug = "2026-12-12-dl500-14-14-1-6-ecdec6", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -420,8 +426,7 @@ neighbors = ["ml-linear", "metrics", "ml-tree", "ml-svm", "pgm-em", "ml-cluster"
 positions = [
 ]
 questions = [
-  { title = "gbdt 和 bagging 的区别，样本权重为什么会改变？....", slug = "2026-12-12-llm-14-14-1-25-d536a0", position = "大模型算法工程师" },
-  { title = "归一化和标准化区别", slug = "2026-12-12-llm-14-14-1-38-f7b2dd", position = "大模型算法工程师" },
+  { title = "（2）KNN的算法流程", slug = "2026-12-12-alg-4-4-1-11-3d0a45", position = "算法工程师" },
 ]
 
 [[link]]
@@ -430,11 +435,7 @@ neighbors = ["ml-linear", "metrics", "ml-tree", "ml-svm", "pgm-em", "ml-cluster"
 positions = [
 ]
 questions = [
-  { title = "贝叶斯分类器基本原理", slug = "2026-12-12-dl500-2-2-1-36-ccfe02", position = "机器学习算法工程师" },
-  { title = "生成模型和判别模型的区别", slug = "2026-12-12-dl500-2-2-1-4-5606ff", position = "机器学习算法工程师" },
-  { title = "逻辑回归与朴素贝叶斯有什么区别", slug = "2026-12-12-dl500-2-2-1-5-f5b68b", position = "机器学习算法工程师" },
   { title = "为什么朴素贝叶斯如此“朴素”？", slug = "2026-12-12-llm-14-14-1-202-16c791", position = "大模型算法工程师" },
-  { title = "圆上任选一条弦，其长度大于圆内接正三角形边长的概率为？.......", slug = "2026-12-12-llm-14-14-1-29-570726", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -443,7 +444,9 @@ neighbors = ["ml-cluster", "dl-rnn", "tokenization", "nlp-cls", "sentiment", "em
 positions = [
 ]
 questions = [
+  { title = "HMM、MEMM vs CRF 对比？", slug = "2026-12-12-dlbook-1-1-1-25-3662ca", position = "深度学习算法工程师" },
   { title = "HMM与CRF的区别？", slug = "2026-12-12-llm-6-6-1-216-93d340", position = "大模型算法工程师" },
+  { title = "隐马尔可夫算法中的两个假设是什么？", slug = "2026-12-12-llm-6-6-1-220-b72396", position = "大模型算法工程师" },
   { title = "隐马尔可夫模型三个基本问题是什么？", slug = "2026-12-12-llm-6-6-1-221-6e317b", position = "大模型算法工程师" },
   { title = "隐马尔可夫模型三个基本问题的联系？", slug = "2026-12-12-llm-6-6-1-222-e07c6e", position = "大模型算法工程师" },
 ]
@@ -454,11 +457,11 @@ neighbors = ["norm", "activation", "pt-autograd", "pt-data", "dl-rnn", "transfor
 positions = [
 ]
 questions = [
-  { title = "如何计算卷积神经网络输出值？", slug = "2026-12-12-dl500-3-3-1-9-2cf5ad", position = "机器学习算法工程师" },
-  { title = "卷积在图像中有什么直观作用", slug = "2026-12-12-dl500-5-5-1-1-f05bdb", position = "机器学习算法工程师" },
-  { title = "有哪些池化方法？", slug = "2026-12-12-dl500-5-5-1-5-eb0b83", position = "机器学习算法工程师" },
-  { title = "卷积核是否一定越大越好？", slug = "2026-12-12-dl500-5-5-1-8-06b1db", position = "机器学习算法工程师" },
-  { title = "RNNs在NLP中典型应用？", slug = "2026-12-12-dl500-6-6-1-13-66cf74", position = "机器学习算法工程师" },
+  { title = "问题4：介绍下深度可分离卷积和传统卷积的区别", slug = "2026-12-12-alg-2-2-1-28-e80dcb", position = "算法工程师" },
+  { title = "可变形卷积的工作原理", slug = "2026-12-12-alg-6-6-1-2-17eb69", position = "算法工程师" },
+  { title = "D卷积的基本原理", slug = "2026-12-12-alg-6-6-1-3-68211d", position = "算法工程师" },
+  { title = "How to calculate the output value ", slug = "2026-12-12-dl500-22-22-1-10-39402b", position = "机器学习算法工程师" },
+  { title = "When do you use local-conv? When d", slug = "2026-12-12-dl500-22-22-1-43-4ec81a", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -467,11 +470,11 @@ neighbors = ["ml-cluster", "hmm", "tokenization", "nlp-cls", "sentiment", "embed
 positions = [
 ]
 questions = [
-  { title = "为什么深层神经网络难以训练？", slug = "2026-12-12-dl500-3-3-1-5-e04cda", position = "机器学习算法工程师" },
-  { title = "RNNs典型特点？", slug = "2026-12-12-dl500-6-6-1-3-d3e9a3", position = "机器学习算法工程师" },
-  { title = "解释一下“Transformer”架构，并说明它为何在现代大模型中如", slug = "2026-12-12-llm-14-14-1-148-47a349", position = "大模型算法工程师" },
-  { title = "介绍下 bert 位置编码和 transformer 的区别", slug = "2026-12-12-llm-14-14-1-19-b4a6f7", position = "大模型算法工程师" },
-  { title = "深度学习的一些免费学习资源有哪些？", slug = "2026-12-12-llm-14-14-1-212-0b4275", position = "大模型算法工程师" },
+  { title = "如何提高深度学习系统的性能", slug = "2026-12-12-dl500-13-13-1-23-cbf5b1", position = "机器学习算法工程师" },
+  { title = "为什么需要RNN？", slug = "2026-12-12-dl500-6-6-1-1-5c89e7", position = "机器学习算法工程师" },
+  { title = "图解标准RNN和LSTM的区别", slug = "2026-12-12-dl500-6-6-1-11-57db94", position = "机器学习算法工程师" },
+  { title = "LSTMs与GRUs的区别", slug = "2026-12-12-dl500-6-6-1-12-3badd7", position = "机器学习算法工程师" },
+  { title = "RNNs在NLP中典型应用？", slug = "2026-12-12-dl500-6-6-1-13-66cf74", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -498,9 +501,11 @@ neighbors = ["norm", "activation", "pt-autograd", "pt-data", "dl-cnn", "dl-rnn",
 positions = [
 ]
 questions = [
-  { title = "为何现在的大模型大部分是Decoder only结构？", slug = "2026-12-12-llm-1-1-1-5-88f24f", position = "大模型算法工程师" },
-  { title = "思维链提示适用场景有哪些？", slug = "2026-12-12-llm-6-6-1-5-24a581", position = "大模型算法工程师" },
-  { title = "思维链提示对推动语言模型复杂推理能力研究有哪些启发和影响?", slug = "2026-12-12-llm-6-6-1-7-7860b9", position = "大模型算法工程师" },
+  { title = "问题6：Dropout的原理、在训练和测试时的区别？", slug = "2026-12-12-alg-2-2-1-23-129abf", position = "算法工程师" },
+  { title = "DataLoader的作用", slug = "2026-12-12-alg-6-6-1-22-647a50", position = "算法工程师" },
+  { title = "深度学习是否能胜任所有数据集?", slug = "2026-12-12-dl500-13-13-1-2-e72998", position = "机器学习算法工程师" },
+  { title = "如何进行离线计算？", slug = "2026-12-12-dl500-18-18-1-1-d0ecb8", position = "机器学习算法工程师" },
+  { title = "What are the disadvantages of drop", slug = "2026-12-12-dl500-22-22-1-40-346f3c", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -575,11 +580,11 @@ positions = [
   { name = "具身智能大模型算法专家", domain = "具身智能", salary = "75-120", note = "VLA/世界模型体系设计 · Sim2Real/具身 RL · 从 0 到 1 搭建" },
 ]
 questions = [
+  { title = "SimM方法", slug = "2026-12-12-alg-1-1-1-11-6b036b", position = "算法工程师" },
   { title = "问题6：可以介绍一下 attention 机制吗？", slug = "2026-12-12-alg-2-2-1-3-1bd0c1", position = "算法工程师" },
   { title = "问题7：关于 attention 机制，三个矩阵 Q,K,V的作用是", slug = "2026-12-12-alg-2-2-1-4-ff3c6d", position = "算法工程师" },
+  { title = "问题1：为什么 self-attention 可以堆叠多层，有什么作", slug = "2026-12-12-alg-2-2-1-6-37422d", position = "算法工程师" },
   { title = "问题2：多头有什么作用？如果想让不同头之间有交互，可以怎么做？", slug = "2026-12-12-alg-2-2-1-7-b51e08", position = "算法工程师" },
-  { title = "旋转位置编码的本质和计算流程", slug = "2026-12-12-alg-3-3-1-11-af49cc", position = "算法工程师" },
-  { title = "为什么要使用Page-Attention", slug = "2026-12-12-alg-5-5-1-1-ee48f5", position = "算法工程师" },
 ]
 
 [[link]]
@@ -589,10 +594,10 @@ positions = [
 ]
 questions = [
   { title = "旋转位置编码的本质和计算流程", slug = "2026-12-12-alg-3-3-1-11-af49cc", position = "算法工程师" },
-  { title = "如何设计人机交互系统的问答引擎算法架构？", slug = "2026-12-12-dl500-18-18-1-3-e51118", position = "机器学习算法工程师" },
-  { title = "相比于 baichuan-7B，baichuan-13B 的特点体现", slug = "2026-12-12-llm-1-1-1-19-3082a5", position = "大模型算法工程师" },
-  { title = "解释 Transformer 架构，并说明为什么它在大模型中如此重要", slug = "2026-12-12-llm-14-14-1-117-27a220", position = "大模型算法工程师" },
-  { title = "Bert中的transformer和原生的transformer有什", slug = "2026-12-12-llm-14-14-1-165-1a4aa4", position = "大模型算法工程师" },
+  { title = "ROPE 的原理", slug = "2026-12-12-alg-6-6-1-15-ee8861", position = "算法工程师" },
+  { title = "Understanding the principle and fu", slug = "2026-12-12-dl500-22-22-1-36-c669f6", position = "机器学习算法工程师" },
+  { title = "介绍下 bert 位置编码和 transformer 的区别", slug = "2026-12-12-llm-14-14-1-19-b4a6f7", position = "大模型算法工程师" },
+  { title = "什么是位置编码？", slug = "2026-12-12-llm-2-2-1-13-4ccb01", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -601,11 +606,11 @@ neighbors = ["ml-cluster", "hmm", "dl-rnn", "nlp-cls", "sentiment", "embedding",
 positions = [
 ]
 questions = [
+  { title = "Byte-Pair Encoding(BPE) 如何构建词典？", slug = "2026-12-12-llm-1-1-1-26-1fdd29", position = "大模型算法工程师" },
+  { title = "WordPiece 与 BPE 异同点是什么？", slug = "2026-12-12-llm-1-1-1-27-ebb9e7", position = "大模型算法工程师" },
   { title = "为什么需要构建中文tokenization？", slug = "2026-12-12-llm-1-1-1-29-dc6cb0", position = "大模型算法工程师" },
   { title = "如何构建中文的词库？", slug = "2026-12-12-llm-1-1-1-31-519a6f", position = "大模型算法工程师" },
-  { title = "如何使用transformers库加载sentencepiece模型", slug = "2026-12-12-llm-1-1-1-32-a844fe", position = "大模型算法工程师" },
   { title = "如何合并英文词表和中文词表？", slug = "2026-12-12-llm-1-1-1-33-92e7e3", position = "大模型算法工程师" },
-  { title = "怎么使用修改后的词表？", slug = "2026-12-12-llm-1-1-1-34-ddb487", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -622,11 +627,11 @@ neighbors = ["react", "struct-out", "prompt-eng", "decode-strategy", "reflection
 positions = [
 ]
 questions = [
-  { title = "有哪些大模型的训练集？", slug = "2026-12-12-llm-3-3-1-17-cae7e4", position = "大模型算法工程师" },
-  { title = "如何训练自己的大模型？", slug = "2026-12-12-llm-3-3-1-46-406a63", position = "大模型算法工程师" },
   { title = "什么是思维链提示？", slug = "2026-12-12-llm-6-6-1-1-9826ac", position = "大模型算法工程师" },
-  { title = "为什么需要思维树 Tree of Thoughts（TOT）？", slug = "2026-12-12-llm-6-6-1-17-499894", position = "大模型算法工程师" },
-  { title = "介绍一下规划（planning）？", slug = "2026-12-12-llm-6-6-1-176-d85334", position = "大模型算法工程师" },
+  { title = "如果需要你对思维链提示进行改进，你觉得你会改进哪些地方？", slug = "2026-12-12-llm-6-6-1-11-f4edcf", position = "大模型算法工程师" },
+  { title = "思维链提示未来研究方向？", slug = "2026-12-12-llm-6-6-1-12-fcf8ad", position = "大模型算法工程师" },
+  { title = "什么是思维链 Chain-of-Thought（COT）？", slug = "2026-12-12-llm-6-6-1-13-acde16", position = "大模型算法工程师" },
+  { title = "思维链 Chain-of-Thought（COT）是思路是什么？", slug = "2026-12-12-llm-6-6-1-14-a074e9", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -636,8 +641,6 @@ positions = [
   { name = "AI Agent 研发工程师", domain = "AI Agent", salary = "72-96", note = "业务问题定义与归因 · Agent 架构设计与核心闭环工程 · 评测与观测体系 · 性能成本与稳定性治理（45-60K/" },
 ]
 questions = [
-  { title = "LangChainAgents的设计理念与工作原理", slug = "2026-12-12-llm-20-20-1-6-52dee8", position = "大模型算法工程师" },
-  { title = "如何解决回答不全面问题？", slug = "2026-12-12-llm-6-6-1-72-d708fb", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -646,8 +649,7 @@ neighbors = ["cot", "react", "prompt-eng", "decode-strategy", "reflection", "tot
 positions = [
 ]
 questions = [
-  { title = "原生的视频生成方法", slug = "2026-12-12-llm-20-20-1-5-8ba23a", position = "大模型算法工程师" },
-  { title = "为什么选择RRF？ 逆向排名融合（RRF）是一种将多个搜索结果列表的", slug = "2026-12-12-llm-6-6-1-153-f49cf1", position = "大模型算法工程师" },
+  { title = "LangChain 中 Output Parsers 是什么？", slug = "2026-12-12-llm-6-6-1-159-6dd9f8", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -661,7 +663,6 @@ positions = [
   { name = "工具协议工程师", domain = "AI Agent", salary = "40-75", note = "MCP/A2A/Function Calling 接口集成 · MCP Server 开发 · OpenAPI/JSON" },
 ]
 questions = [
-  { title = "LangChain Agent 是如何工作和使用？", slug = "2026-12-12-llm-14-14-1-139-27d59c", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -675,6 +676,7 @@ positions = [
   { name = "AI Agent 研发工程师", domain = "AI Agent", salary = "72-96", note = "业务问题定义与归因 · Agent 架构设计与核心闭环工程 · 评测与观测体系 · 性能成本与稳定性治理（45-60K/" },
 ]
 questions = [
+  { title = "**1. 什么是API？**", slug = "2026-12-12-alg-8-8-1-9-7dae4d", position = "算法工程师" },
 ]
 
 [[link]]
@@ -825,7 +827,6 @@ positions = [
   { name = "机器人系统工程师", domain = "具身智能", salary = "45-80", note = "ROS2 实时部署与系统集成 · 策略-控制接口 · 实时控制回路 ·  EtherCAT 总线与端侧推理（具身系统 J" },
 ]
 questions = [
-  { title = "nn.DataParallel(以下简称DP) vs Distrib", slug = "2026-12-12-llm-3-3-1-198-150ff4", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -838,11 +839,11 @@ positions = [
   { name = "高性能计算工程师", domain = "工具平台", salary = "52.5-97.5", note = "LLM 推理引擎优化 · CUDA/Triton 算子 · 分布式与量化加速（猎聘 JD 35-65K·15薪）" },
 ]
 questions = [
-  { title = "示例：完整流程", slug = "2026-12-12-alg-5-5-1-6-7d9d27", position = "算法工程师" },
-  { title = "什么是GPU？", slug = "2026-12-12-dl500-15-15-1-2-101c9f", position = "机器学习算法工程师" },
+  { title = "什么是异构计算？", slug = "2026-12-12-dl500-15-15-1-1-0c09fc", position = "机器学习算法工程师" },
   { title = "如何通俗理解GPU的架构？", slug = "2026-12-12-dl500-15-15-1-3-ae2f46", position = "机器学习算法工程师" },
   { title = "CUDA 核心是什么？", slug = "2026-12-12-dl500-15-15-1-4-321752", position = "机器学习算法工程师" },
   { title = "为什么要使用GPU？", slug = "2026-12-12-dl500-15-15-1-5-734108", position = "机器学习算法工程师" },
+  { title = "常用基础软件安装？", slug = "2026-12-12-dl500-15-15-1-7-68f6ea", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -856,11 +857,6 @@ positions = [
   { name = "一段式端到端算法工程师", domain = "自动驾驶", salary = "60-105", note = "One Model 统一多任务端到端 · 数据驱动迭代 · 车端嵌入式部署（40-70K/月 ×15薪）" },
 ]
 questions = [
-  { title = "TensorFlow是什么？", slug = "2026-12-12-dl500-12-12-1-1-3a6766", position = "机器学习算法工程师" },
-  { title = "TensorFlow的设计理念是什么？", slug = "2026-12-12-dl500-12-12-1-2-f36460", position = "机器学习算法工程师" },
-  { title = "TensorFlow编程模型是怎样的？", slug = "2026-12-12-dl500-12-12-1-3-32b128", position = "机器学习算法工程师" },
-  { title = "PyTorch 的架构是怎样的？", slug = "2026-12-12-dl500-12-12-1-6-253b33", position = "机器学习算法工程师" },
-  { title = "权值初始化方法有哪些？", slug = "2026-12-12-dl500-13-13-1-5-7efad1", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -878,9 +874,7 @@ positions = [
   { name = "感知算法工程师", domain = "自动驾驶", salary = "70-126", note = "多传感器融合感知 · 2D/3D检测+分割+跟踪 · Occupancy 占用网络 · BEV 真值生成与长尾障碍检出（" },
 ]
 questions = [
-  { title = "**什么是 Pooled Embedding？**", slug = "2026-12-12-alg-6-6-1-9-81609f", position = "算法工程师" },
-  { title = "如何才能使用 bitsandbytes？", slug = "2026-12-12-llm-5-5-1-53-34d88b", position = "大模型算法工程师" },
-  { title = "多模态中常见的SOTA模型有哪些？", slug = "2026-12-12-llm-6-6-1-200-75e750", position = "大模型算法工程师" },
+  { title = "What are the comparison test metho", slug = "2026-12-12-dl500-21-21-1-35-259304", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -923,11 +917,7 @@ positions = [
   { name = "NLP 算法工程师", domain = "人工智能", salary = "35-56", note = "自然语言理解/语义检索 · 大模型微调与 Function Calling · 端侧部署（猎聘 JD 25-40K·14" },
 ]
 questions = [
-  { title = "问题3. **自然语言处理有哪些任务？**", slug = "2026-12-12-alg-2-2-1-11-3da0c2", position = "算法工程师" },
-  { title = "bert和gpt有什么区别", slug = "2026-12-12-llm-1-1-1-10-9fc87f", position = "大模型算法工程师" },
-  { title = "讲讲Bart和Bert的区别？", slug = "2026-12-12-llm-1-1-1-13-712b84", position = "大模型算法工程师" },
-  { title = "目前主流的大模型体系有哪些？", slug = "2026-12-12-llm-14-14-1-116-b93d3f", position = "大模型算法工程师" },
-  { title = "大模型如何选型？如何基于场景选用 ChatGLM、LlaMa、 Be", slug = "2026-12-12-llm-14-14-1-127-49aded", position = "大模型算法工程师" },
+  { title = "文本分类的具体流程？", slug = "2026-12-12-llm-6-6-1-204-cd9be8", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -952,10 +942,10 @@ positions = [
 ]
 questions = [
   { title = "问题4：为什么不用 MSE 分类用交叉熵？", slug = "2026-12-12-alg-2-2-1-1-89e9a2", position = "算法工程师" },
-  { title = "问题8. **了解对比学习嘛？**", slug = "2026-12-12-alg-2-2-1-16-a84307", position = "算法工程师" },
+  { title = "问题1：分类问题的交叉熵是什么？", slug = "2026-12-12-alg-2-2-1-18-457a87", position = "算法工程师" },
   { title = "问题2：分类问题是否可以用MSE？", slug = "2026-12-12-alg-2-2-1-19-acc995", position = "算法工程师" },
-  { title = "问题4：过拟合怎么处理？", slug = "2026-12-12-alg-2-2-1-21-671d82", position = "算法工程师" },
-  { title = "如何改进 SFT 过程以避免“变傻”", slug = "2026-12-12-alg-3-3-1-2-c84c9f", position = "算法工程师" },
+  { title = "**一、权重0初始化能否更新？**", slug = "2026-12-12-alg-6-6-1-20-3ed92f", position = "算法工程师" },
+  { title = "常见的损失函数有哪些?", slug = "2026-12-12-dl500-13-13-1-8-e6fbf2", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -965,9 +955,8 @@ positions = [
 ]
 questions = [
   { title = "残差结构的意义", slug = "2026-12-12-alg-6-6-1-10-ef619a", position = "算法工程师" },
-  { title = "GPT-4的技术原理", slug = "2026-12-12-llm-12-12-1-3-32eeda", position = "大模型算法工程师" },
-  { title = "ransformer模型的基本结构是什么?它是如何改变深度学习领域的", slug = "2026-12-12-llm-14-14-1-167-6b0643", position = "大模型算法工程师" },
-  { title = "Transformer网络很深，是怎么避免过拟合问题的?", slug = "2026-12-12-llm-14-14-1-179-7f3806", position = "大模型算法工程师" },
+  { title = "为什么 ResNet 不在一开始就使用residual block,", slug = "2026-12-12-dlbook-1-1-1-41-f24e89", position = "深度学习算法工程师" },
+  { title = "ResNet v1 与 ResNet v2的区别", slug = "2026-12-12-dlbook-1-1-1-42-6fd914", position = "深度学习算法工程师" },
   { title = "Deep Norm 思路？", slug = "2026-12-12-llm-2-2-1-35-d009da", position = "大模型算法工程师" },
 ]
 
@@ -977,9 +966,8 @@ neighbors = ["norm", "activation", "pt-autograd", "pt-data", "dl-cnn", "dl-rnn",
 positions = [
 ]
 questions = [
+  { title = "Xavier 初始化的原理", slug = "2026-12-12-alg-6-6-1-18-6c5828", position = "算法工程师" },
   { title = "权值初始化方法有哪些？", slug = "2026-12-12-dl500-13-13-1-5-7efad1", position = "机器学习算法工程师" },
-  { title = "如何对梯度下降法进行调优", slug = "2026-12-12-dl500-2-2-1-12-0c4bed", position = "机器学习算法工程师" },
-  { title = "MoE如何解决训练稳定性问题？", slug = "2026-12-12-llm-6-6-1-190-e7c7ec", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -991,11 +979,6 @@ positions = [
   { name = "VLA 算法工程师", domain = "具身智能", salary = "60-97.5", note = "视触觉融合 VLA 基座 · 柔性操作/长时序任务 · Sim2Real 真机落地（40-65K/月 ×15薪）" },
 ]
 questions = [
-  { title = "DataLoader的作用", slug = "2026-12-12-alg-6-6-1-22-647a50", position = "算法工程师" },
-  { title = "有哪些经典的网络模型值得我们去学习的？", slug = "2026-12-12-dl500-12-12-1-14-586ce9", position = "机器学习算法工程师" },
-  { title = "深度学习中常用的数据增强方法？", slug = "2026-12-12-dl500-3-3-1-43-6c4784", position = "机器学习算法工程师" },
-  { title = "对比学习负样本是否重要？负样本构造成本过高应该怎么解", slug = "2026-12-12-llm-1-1-1-46-755adc", position = "大模型算法工程师" },
-  { title = "模型有过拟合的现象，过拟合怎么办？", slug = "2026-12-12-llm-14-14-1-100-eff762", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -1012,6 +995,8 @@ neighbors = ["sql", "linux", "shell", "git", "docker", "numpy", "pandas", "ipc"]
 positions = [
 ]
 questions = [
+  { title = "为什么需要分布式计算？", slug = "2026-12-12-dl500-17-17-1-1-1b7aac", position = "机器学习算法工程师" },
+  { title = "什么是话术澄清？", slug = "2026-12-12-dl500-18-18-1-8-bd424a", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -1028,6 +1013,7 @@ neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "template-matc
 positions = [
 ]
 questions = [
+  { title = "简述“模型膨胀（Model Bloating）”问题，并提供解决方案", slug = "2026-12-12-llm-14-14-1-153-9f06b4", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -1044,6 +1030,7 @@ neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "image-filter"
 positions = [
 ]
 questions = [
+  { title = "How to understand Internal Covaria", slug = "2026-12-12-dl500-22-22-1-42-3886cb", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -1052,6 +1039,8 @@ neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "image-filter"
 positions = [
 ]
 questions = [
+  { title = "fasttext 的改进，特征 hash 的作用", slug = "2026-12-12-llm-14-14-1-53-4876a8", position = "大模型算法工程师" },
+  { title = "fastText的分类过程？fastText的优点？", slug = "2026-12-12-llm-6-6-1-205-6fd24d", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -1060,6 +1049,7 @@ neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "image-filter"
 positions = [
 ]
 questions = [
+  { title = "传统图像处理提取的 sift 特征是什么意思？", slug = "2026-12-12-llm-14-14-1-194-b474dc", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -1068,6 +1058,72 @@ neighbors = ["norm", "activation", "pt-autograd", "pt-data", "dl-cnn", "dl-rnn",
 positions = [
 ]
 questions = [
+  { title = "MLP的工作原理", slug = "2026-12-12-alg-6-6-1-1-ac05fd", position = "算法工程师" },
+  { title = "reshape方法", slug = "2026-12-12-alg-6-6-1-21-63b350", position = "算法工程师" },
+  { title = "当数据出现离群点时，用什么方法？", slug = "2026-12-12-alg-6-6-1-7-3827fa", position = "算法工程师" },
+  { title = "Robust标准化（RobustScaler）介绍？", slug = "2026-12-12-alg-6-6-1-8-3efce4", position = "算法工程师" },
+  { title = "Derivative calculation of common a", slug = "2026-12-12-dl500-22-22-1-16-6c0dc1", position = "机器学习算法工程师" },
+]
+
+[[link]]
+id = "ml-basics"
+neighbors = ["ml-linear", "metrics", "ml-tree", "ml-svm", "pgm-em", "ml-cluster", "knn", "naive-bayes"]
+positions = [
+]
+questions = [
+  { title = "问题4：过拟合怎么处理？", slug = "2026-12-12-alg-2-2-1-21-671d82", position = "算法工程师" },
+  { title = "问题6：BN 在训练和测试的时候的区别？可以防止过拟合吗？", slug = "2026-12-12-alg-2-2-1-29-495195", position = "算法工程师" },
+  { title = "如何提高信噪比", slug = "2026-12-12-alg-4-4-1-10-46c4c8", position = "算法工程师" },
+  { title = "PEFT的主要方法", slug = "2026-12-12-alg-4-4-1-4-2c039c", position = "算法工程师" },
+  { title = "鞍点与局部最小值的区别", slug = "2026-12-12-alg-4-4-1-5-31f369", position = "算法工程师" },
+]
+
+[[link]]
+id = "transfer-learning"
+neighbors = ["ml-linear", "metrics", "ml-tree", "ml-svm", "pgm-em", "ml-cluster", "knn", "naive-bayes"]
+positions = [
+]
+questions = [
+  { title = "什么是迁移学习？", slug = "2026-12-12-dl500-11-11-1-1-d24ebf", position = "机器学习算法工程师" },
+  { title = "迁移学习的基本思路有哪些？", slug = "2026-12-12-dl500-11-11-1-10-a3154d", position = "机器学习算法工程师" },
+  { title = "统计特征对齐方法", slug = "2026-12-12-dl500-11-11-1-11-ede6be", position = "机器学习算法工程师" },
+  { title = "为什么需要迁移学习？", slug = "2026-12-12-dl500-11-11-1-2-d0c22f", position = "机器学习算法工程师" },
+  { title = "迁移学习的基本问题有哪些？", slug = "2026-12-12-dl500-11-11-1-3-279c92", position = "机器学习算法工程师" },
+]
+
+[[link]]
+id = "image-cls"
+neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "image-filter", "template-matching", "edge-detection"]
+positions = [
+]
+questions = [
+  { title = "finetune为什么有效？", slug = "2026-12-12-dl500-11-11-1-14-2da538", position = "机器学习算法工程师" },
+]
+
+[[link]]
+id = "os"
+neighbors = ["network"]
+positions = [
+]
+questions = [
+  { title = "线程池与进程池的具体区别", slug = "2026-12-12-alg-7-7-1-5-6a08fa", position = "算法工程师" },
+  { title = "如何选择线程池还是进程池？", slug = "2026-12-12-alg-7-7-1-6-89e357", position = "算法工程师" },
+  { title = "Python中的内存管理机制", slug = "2026-12-12-alg-7-7-1-8-5d7239", position = "算法工程师" },
+  { title = "Gunicorn 的工作原理", slug = "2026-12-12-alg-8-8-1-4-9adabe", position = "算法工程师" },
+  { title = "Uvicorn 的工作原理", slug = "2026-12-12-alg-8-8-1-5-77181a", position = "算法工程师" },
+]
+
+[[link]]
+id = "network"
+neighbors = ["os"]
+positions = [
+]
+questions = [
+  { title = "什么是深度网络自适应？", slug = "2026-12-12-dl500-11-11-1-15-968b59", position = "机器学习算法工程师" },
+  { title = "有哪些经典的网络模型值得我们去学习的？", slug = "2026-12-12-dl500-12-12-1-14-586ce9", position = "机器学习算法工程师" },
+  { title = "极端批样本数量下，如何训练网络？", slug = "2026-12-12-dl500-14-14-1-8-0a46ab", position = "机器学习算法工程师" },
+  { title = "网络压缩未来研究方向有哪些？", slug = "2026-12-12-dl500-16-16-1-4-0216f2", position = "机器学习算法工程师" },
+  { title = "什么是神经网络", slug = "2026-12-12-dl500-2-2-1-1-83f711", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -1084,10 +1140,11 @@ neighbors = ["pt-amp", "cuda", "cpp-perf", "tuning", "simd", "dist-train", "quan
 positions = [
 ]
 questions = [
-  { title = "如果想要在某个模型基础上做全参数微调，究竟需要多少显存？", slug = "2026-12-12-llm-3-3-1-36-30180e", position = "大模型算法工程师" },
-  { title = "增量预训练训练流程是怎么样？", slug = "2026-12-12-llm-3-3-1-4-b0931b", position = "大模型算法工程师" },
-  { title = "有哪些省内存的大语言模型训练/微调/推理方法？", slug = "2026-12-12-llm-5-5-1-6-cc7947", position = "大模型算法工程师" },
-  { title = "为什么大模型训练用 bf16 而不是 fp16？", slug = "2026-12-13-llm-supp-1-2-1", position = "大模型算法工程师" },
+  { title = "如何降低显存需求", slug = "2026-12-12-alg-3-3-1-1-b757c7", position = "算法工程师" },
+  { title = "大模型推理时，显存中有那几部分数据？", slug = "2026-12-12-llm-14-14-1-231-f84bc0", position = "大模型算法工程师" },
+  { title = "模型在训练和推理的时候各占用显存的多少？", slug = "2026-12-12-llm-14-14-1-234-d6e443", position = "大模型算法工程师" },
+  { title = "模型显存占用的部分有哪些？", slug = "2026-12-12-llm-3-3-1-120-f5266c", position = "大模型算法工程师" },
+  { title = "模型显存占用优化策略？", slug = "2026-12-12-llm-3-3-1-121-7ae76e", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -1096,9 +1153,6 @@ neighbors = ["algo-complexity", "algo-array", "algo-string", "algo-list", "algo-
 positions = [
 ]
 questions = [
-  { title = "layer norm 和 batch norm 的区别", slug = "2026-12-12-llm-14-14-1-15-767c30", position = "大模型算法工程师" },
-  { title = "Bert 模型中多头的作用", slug = "2026-12-12-llm-14-14-1-69-97be52", position = "大模型算法工程师" },
-  { title = "隐马尔可夫模型三个基本问题是什么？", slug = "2026-12-12-llm-6-6-1-221-6e317b", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -1107,8 +1161,6 @@ neighbors = ["algo-complexity", "algo-array", "algo-string", "algo-list", "algo-
 positions = [
 ]
 questions = [
-  { title = "XGBoost 和 GBDT 的区别", slug = "2026-12-12-dlbook-1-1-1-17-e11a12", position = "深度学习算法工程师" },
-  { title = "抽取式摘要和生成式摘要存在哪些问题？", slug = "2026-12-12-llm-6-6-1-209-10dd31", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -1125,8 +1177,6 @@ neighbors = ["algo-complexity", "algo-array", "algo-string", "algo-list", "algo-
 positions = [
 ]
 questions = [
-  { title = "return max(min(int(*re.findall('^[", slug = "2026-12-12-llm-14-14-1-20-e3d999", position = "大模型算法工程师" },
-  { title = "介绍一下规划（planning）？", slug = "2026-12-12-llm-6-6-1-176-d85334", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -1144,10 +1194,9 @@ positions = [
 ]
 questions = [
   { title = "张量与矩阵的区别", slug = "2026-12-12-dl500-1-1-1-1-c2463d", position = "机器学习算法工程师" },
-  { title = "如何判断一个矩阵为正定", slug = "2026-12-12-dl500-1-1-1-2-eaeae7", position = "机器学习算法工程师" },
-  { title = "导数和偏导数有什么区别？", slug = "2026-12-12-dl500-1-1-1-3-115adf", position = "机器学习算法工程师" },
-  { title = "变量与随机变量有什么区别", slug = "2026-12-12-dl500-1-1-1-4-7e309f", position = "机器学习算法工程师" },
-  { title = "联合概率与边缘概率联系区别", slug = "2026-12-12-dl500-1-1-1-5-1677b5", position = "机器学习算法工程师" },
+  { title = "The relationship between random va", slug = "2026-12-12-dl500-20-20-1-7-3adff9", position = "机器学习算法工程师" },
+  { title = "When is a normal distribution?", slug = "2026-12-12-dl500-20-20-1-8-34b30c", position = "机器学习算法工程师" },
+  { title = "What is the difference between joi", slug = "2026-12-12-dl500-20-20-1-9-53db14", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -1164,6 +1213,11 @@ neighbors = ["math-linear", "math-prob", "math-calc", "math-opt", "math-info", "
 positions = [
 ]
 questions = [
+  { title = "问题7：SGD、Adam、动量优化的SGD？", slug = "2026-12-12-alg-2-2-1-24-2b8c09", position = "算法工程师" },
+  { title = "问题8：Adam和动量优化的SGD效率上的区别？", slug = "2026-12-12-alg-2-2-1-25-e72037", position = "算法工程师" },
+  { title = "梯度爆炸和梯度消失的解决方法", slug = "2026-12-12-alg-4-4-1-3-c686b6", position = "算法工程师" },
+  { title = "梯度消失/爆炸产生的原因?", slug = "2026-12-12-dl500-13-13-1-12-649f46", position = "机器学习算法工程师" },
+  { title = "如何解决数据不匹配问题?", slug = "2026-12-12-dl500-13-13-1-22-2b133e", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -1172,11 +1226,6 @@ neighbors = ["math-linear", "math-prob", "math-calc", "math-opt", "math-info", "
 positions = [
 ]
 questions = [
-  { title = "**1. 什么是采样器？**", slug = "2026-12-12-alg-1-1-1-3-698532", position = "算法工程师" },
-  { title = "什么是混合精度训练", slug = "2026-12-12-llm-14-14-1-235-14f398", position = "大模型算法工程师" },
-  { title = "为什么大模型训练用 bf16 而不是 fp16？", slug = "2026-12-13-llm-supp-1-2-1", position = "大模型算法工程师" },
-  { title = "softmax 的 e 次方超过 float 范围怎么办？", slug = "2026-12-13-llm-supp-1-2-3", position = "大模型算法工程师" },
-  { title = "如何估算 7B 模型 4K 序列的 KV Cache 显存？", slug = "2026-12-13-llm-supp-5-2-4", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -1185,6 +1234,11 @@ neighbors = ["dp-rl", "bandit", "rl-pg", "rl-ppo", "dqn", "sac", "a2c", "rl-lib"
 positions = [
 ]
 questions = [
+  { title = "冷启动数据的作用", slug = "2026-12-12-alg-3-3-1-15-78cb56", position = "算法工程师" },
+  { title = "强化学习的主要特点？", slug = "2026-12-12-dl500-10-10-1-1-b7e1ec", position = "机器学习算法工程师" },
+  { title = "强化学习和监督式学习、非监督式学习的区别", slug = "2026-12-12-dl500-10-10-1-2-24f7f9", position = "机器学习算法工程师" },
+  { title = "强化学习和监督式学习的区别：", slug = "2026-12-12-dl500-10-10-1-3-05ecac", position = "机器学习算法工程师" },
+  { title = "强化学习和非监督式学习的区别：", slug = "2026-12-12-dl500-10-10-1-4-92ddb4", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -1193,7 +1247,6 @@ neighbors = ["dp-rl", "bandit", "rl-mdp", "rl-ppo", "dqn", "sac", "a2c", "rl-lib
 positions = [
 ]
 questions = [
-  { title = "强化学习主要有哪些算法？", slug = "2026-12-12-dl500-10-10-1-5-35f565", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -1221,7 +1274,11 @@ positions = [
   { name = "大模型预训练工程师", domain = "大小模型", salary = "75-105", note = "数据/训练/post-training 工程链路 · 多机多卡稳定训练与训推一致性（猎聘 JD 50-70K·15薪）" },
 ]
 questions = [
-  { title = "Caffe的设计思想是怎样的？", slug = "2026-12-12-dl500-12-12-1-11-d6c746", position = "机器学习算法工程师" },
+  { title = "什么是超参数，参数和超参数的区别？", slug = "2026-12-12-dl500-14-14-1-1-d1ab8a", position = "机器学习算法工程师" },
+  { title = "自动化超参数搜索方法有哪些？", slug = "2026-12-12-dl500-14-14-1-17-ff7c79", position = "机器学习算法工程师" },
+  { title = "神经网络中包含哪些超参数？", slug = "2026-12-12-dl500-14-14-1-2-6c9804", position = "机器学习算法工程师" },
+  { title = "为什么要进行超参数调优？", slug = "2026-12-12-dl500-14-14-1-3-51f239", position = "机器学习算法工程师" },
+  { title = "部分超参数如何影响模型性能？", slug = "2026-12-12-dl500-14-14-1-4-40d052", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -1235,11 +1292,11 @@ positions = [
   { name = "VLA 算法工程师", domain = "具身智能", salary = "60-97.5", note = "视触觉融合 VLA 基座 · 柔性操作/长时序任务 · Sim2Real 真机落地（40-65K/月 ×15薪）" },
 ]
 questions = [
-  { title = "P-tuning原理", slug = "2026-12-12-alg-3-3-1-17-7e8c4b", position = "算法工程师" },
   { title = "如何改进 SFT 过程以避免“变傻”", slug = "2026-12-12-alg-3-3-1-2-c84c9f", position = "算法工程师" },
-  { title = "目前主流的开源模型体系有哪些？", slug = "2026-12-12-llm-1-1-1-1-16a2b9", position = "大模型算法工程师" },
-  { title = "gpt3和gpt2的区别？", slug = "2026-12-12-llm-1-1-1-14-33b109", position = "大模型算法工程师" },
-  { title = "相比较于llama而言，llama2有哪些改进，对于llama2是应", slug = "2026-12-12-llm-1-1-1-15-f1de84", position = "大模型算法工程师" },
+  { title = "Schedule-Free的核心原理", slug = "2026-12-12-alg-6-6-1-19-cab173", position = "算法工程师" },
+  { title = "什么是finetune？", slug = "2026-12-12-dl500-11-11-1-13-cb00d7", position = "机器学习算法工程师" },
+  { title = "如何解决训练样本少的问题", slug = "2026-12-12-dl500-13-13-1-1-df3048", position = "机器学习算法工程师" },
+  { title = "微调有哪些不同方法？", slug = "2026-12-12-dl500-14-14-1-10-33d791", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -1250,11 +1307,11 @@ positions = [
   { name = "具身智能算法工程师", domain = "具身智能", salary = "80-128", note = "Embodied VLM/VLA/VLN/世界模型 · 训练微调部署" },
 ]
 questions = [
-  { title = "在进行大模型微调时，有哪些常见的策略或技巧？", slug = "2026-12-12-llm-14-14-1-147-75c213", position = "大模型算法工程师" },
-  { title = "RLHF 的具体工程是什么?包含了哪几个模型?", slug = "2026-12-12-llm-14-14-1-241-ee4969", position = "大模型算法工程师" },
-  { title = "项目最后上线了么，上线之后发现什么问题，如何解决？", slug = "2026-12-12-llm-14-14-1-246-a85fce", position = "大模型算法工程师" },
-  { title = "能不能总结一下各种参数高效微调方法？", slug = "2026-12-12-llm-3-3-1-126-653332", position = "大模型算法工程师" },
-  { title = "P-tuning v2 思路是什么？", slug = "2026-12-12-llm-3-3-1-137-9c3979", position = "大模型算法工程师" },
+  { title = "真正实现方法", slug = "2026-12-12-alg-1-1-1-1-84f36e", position = "算法工程师" },
+  { title = "EasyPhoto的训练流程", slug = "2026-12-12-alg-1-1-1-10-35fd29", position = "算法工程师" },
+  { title = "LORA原理", slug = "2026-12-12-alg-3-3-1-16-75cbd9", position = "算法工程师" },
+  { title = "什么是 lora 微调", slug = "2026-12-12-llm-14-14-1-227-ce93d6", position = "大模型算法工程师" },
+  { title = "（1）实现流程", slug = "2026-12-12-llm-25-25-1-2-5c4e89", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -1267,11 +1324,11 @@ positions = [
   { name = "AI Agent 研发工程师", domain = "AI Agent", salary = "72-96", note = "业务问题定义与归因 · Agent 架构设计与核心闭环工程 · 评测与观测体系 · 性能成本与稳定性治理（45-60K/" },
 ]
 questions = [
-  { title = "相比较于llama而言，llama2有哪些改进，对于llama2是应", slug = "2026-12-12-llm-1-1-1-15-f1de84", position = "大模型算法工程师" },
-  { title = "baichuan-53B 如何进行搜索增强？", slug = "2026-12-12-llm-1-1-1-24-8dcac7", position = "大模型算法工程师" },
-  { title = "有哪几种 SFT 方法", slug = "2026-12-12-llm-14-14-1-226-548098", position = "大模型算法工程师" },
-  { title = "LangChain 的常用模块有哪些？", slug = "2026-12-12-llm-14-14-1-229-29030c", position = "大模型算法工程师" },
+  { title = "深度学习只是一种炒作，还是有真实的应用程序？", slug = "2026-12-12-llm-14-14-1-204-1e51d1", position = "大模型算法工程师" },
   { title = "RLHF 的具体工程是什么?包含了哪几个模型?", slug = "2026-12-12-llm-14-14-1-241-ee4969", position = "大模型算法工程师" },
+  { title = "为什么需要偏好对齐", slug = "2026-12-12-llm-25-25-1-3-40e2be", position = "大模型算法工程师" },
+  { title = "RM（奖励模型）的数据格式？", slug = "2026-12-12-llm-3-3-1-13-2b5fc2", position = "大模型算法工程师" },
+  { title = "是否可以结合其他库使用？", slug = "2026-12-12-llm-3-3-1-77-906190", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -1283,8 +1340,6 @@ positions = [
   { name = "AI Agent 研发工程师", domain = "AI Agent", salary = "72-96", note = "业务问题定义与归因 · Agent 架构设计与核心闭环工程 · 评测与观测体系 · 性能成本与稳定性治理（45-60K/" },
 ]
 questions = [
-  { title = "如何解决 PPO 的训练过程同时存在4个模型（2训练，2推理），对计", slug = "2026-12-12-llm-4-4-1-16-4c873b", position = "大模型算法工程师" },
-  { title = "RLHF 有哪些替代方案？", slug = "2026-12-12-llm-4-4-1-33-3e9bba", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -1297,11 +1352,11 @@ positions = [
   { name = "AI Agent 研发工程师", domain = "AI Agent", salary = "72-96", note = "业务问题定义与归因 · Agent 架构设计与核心闭环工程 · 评测与观测体系 · 性能成本与稳定性治理（45-60K/" },
 ]
 questions = [
-  { title = "ROPE 的原理", slug = "2026-12-12-alg-6-6-1-15-ee8861", position = "算法工程师" },
+  { title = "问题3. **自然语言处理有哪些任务？**", slug = "2026-12-12-alg-2-2-1-11-3da0c2", position = "算法工程师" },
+  { title = "为什么要使用 Base64 编码图像？", slug = "2026-12-12-alg-5-5-1-13-c8fc24", position = "算法工程师" },
+  { title = "什么是Gstreamer", slug = "2026-12-12-alg-5-5-1-9-64d9d9", position = "算法工程师" },
   { title = "**什么是 Pooled Embedding？**", slug = "2026-12-12-alg-6-6-1-9-81609f", position = "算法工程师" },
-  { title = "什么是 Caffe？", slug = "2026-12-12-dl500-12-12-1-9-a1963c", position = "机器学习算法工程师" },
-  { title = "怎么使用修改后的词表？", slug = "2026-12-12-llm-1-1-1-34-ddb487", position = "大模型算法工程师" },
-  { title = "解释“嵌入（Embedding）”在大模型中的作用。", slug = "2026-12-12-llm-14-14-1-134-d20132", position = "大模型算法工程师" },
+  { title = "流形学习方法", slug = "2026-12-12-dl500-11-11-1-12-4a83d0", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -1326,9 +1381,8 @@ positions = [
   { name = "AI Agent 研发工程师", domain = "AI Agent", salary = "72-96", note = "业务问题定义与归因 · Agent 架构设计与核心闭环工程 · 评测与观测体系 · 性能成本与稳定性治理（45-60K/" },
 ]
 questions = [
-  { title = "如何对数据进行检索（Retrieval）？", slug = "2026-12-12-llm-6-6-1-40-11a7d7", position = "大模型算法工程师" },
-  { title = "RAG 各模块有哪些优化策略？", slug = "2026-12-12-llm-6-6-1-45-521b22", position = "大模型算法工程师" },
-  { title = "RAG 检索召回率低如何系统排查和优化？", slug = "2026-12-13-llm-supp-6-2-3", position = "大模型算法工程师" },
+  { title = "什么是Re-Ranking", slug = "2026-12-12-alg-3-3-1-6-29a569", position = "算法工程师" },
+  { title = "Re-Ranking的方法", slug = "2026-12-12-alg-3-3-1-7-136b89", position = "算法工程师" },
 ]
 
 [[link]]
@@ -1341,8 +1395,11 @@ positions = [
   { name = "AI Agent 研发工程师", domain = "AI Agent", salary = "72-96", note = "业务问题定义与归因 · Agent 架构设计与核心闭环工程 · 评测与观测体系 · 性能成本与稳定性治理（45-60K/" },
 ]
 questions = [
-  { title = "生成模型与大语言模型的区别", slug = "2026-12-12-llm-20-20-1-9-9b249d", position = "大模型算法工程师" },
-  { title = "什么是查询转换（Query Transformation）？", slug = "2026-12-13-llm-supp-6-2-2", position = "大模型算法工程师" },
+  { title = "解释一下“Prompting”技术，并举例说明。", slug = "2026-12-12-llm-14-14-1-150-cfd642", position = "大模型算法工程师" },
+  { title = "如何迭代优化 Prompt Itrative @邹雨衡", slug = "2026-12-12-llm-15-15-1-1-8ea602", position = "大模型算法工程师" },
+  { title = "为什么需要提示学习（Prompting）？", slug = "2026-12-12-llm-3-3-1-93-c1f473", position = "大模型算法工程师" },
+  { title = "什么是提示学习（Prompting）？", slug = "2026-12-12-llm-3-3-1-94-50b33b", position = "大模型算法工程师" },
+  { title = "提示学习（Prompting） 有什么优点？", slug = "2026-12-12-llm-3-3-1-95-f54097", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -1351,11 +1408,9 @@ neighbors = ["func-call", "embedding", "vecdb", "rerank", "prompt-eng", "llm-eva
 positions = [
 ]
 questions = [
-  { title = "如何缓解 LLMs 复读机问题？", slug = "2026-12-12-llm-3-3-1-68-880535", position = "大模型算法工程师" },
-  { title = "大模型生成时的参数怎么设置？", slug = "2026-12-12-llm-5-5-1-5-2f84b6", position = "大模型算法工程师" },
-  { title = "什么是投机解码（Speculative Decoding），为什么无", slug = "2026-12-13-llm-supp-5-2-1", position = "大模型算法工程师" },
+  { title = "随机采样策略（Random Sampling）方法", slug = "2026-12-12-llm-6-6-1-92-d2239a", position = "大模型算法工程师" },
+  { title = "Top-K负例采样策略（Top-K Hard Negative Sa", slug = "2026-12-12-llm-6-6-1-93-af67cc", position = "大模型算法工程师" },
   { title = "解码策略：temperature、top-k、top-p 分别起什么", slug = "2026-12-13-llm-supp-5-2-3", position = "大模型算法工程师" },
-  { title = "StreamingLLM 为什么能实现无限长流式生成？", slug = "2026-12-13-llm-supp-5-2-5", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -1368,11 +1423,11 @@ positions = [
   { name = "AI Agent 研发工程师", domain = "AI Agent", salary = "72-96", note = "业务问题定义与归因 · Agent 架构设计与核心闭环工程 · 评测与观测体系 · 性能成本与稳定性治理（45-60K/" },
 ]
 questions = [
-  { title = "请解释什么是过拟合和欠拟合，并说明如何在大模型评测中避免它们。", slug = "2026-12-12-llm-14-14-1-142-8984d5", position = "大模型算法工程师" },
-  { title = "在大模型评测中，你如何进行特征选择和模型调优？", slug = "2026-12-12-llm-14-14-1-143-457892", position = "大模型算法工程师" },
-  { title = "请谈谈你对A/B 测试的理解，并说明它在大模型评测中的应用。", slug = "2026-12-12-llm-14-14-1-144-f2a7fb", position = "大模型算法工程师" },
-  { title = "如何缓解大模型的幻觉？", slug = "2026-12-13-llm-supp-6-2-4", position = "大模型算法工程师" },
-  { title = "大模型怎么评测？有哪些评估方法和工具？", slug = "2026-12-13-llm-supp-6-2-5", position = "大模型算法工程师" },
+  { title = "三者的关系与区别", slug = "2026-12-12-alg-4-4-1-1-70d65d", position = "算法工程师" },
+  { title = "为什么要设置单一数字评估指标，设置指标的意义？", slug = "2026-12-12-dl500-13-13-1-14-c42b10", position = "机器学习算法工程师" },
+  { title = "总体压缩效果评价指标有哪些？", slug = "2026-12-12-dl500-16-16-1-3-9e2242", position = "机器学习算法工程师" },
+  { title = "如何评估人机交互系统的效果？", slug = "2026-12-12-dl500-18-18-1-10-96069d", position = "机器学习算法工程师" },
+  { title = "分类算法的评估方法", slug = "2026-12-12-dl500-2-2-1-2-00952c", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -1386,11 +1441,6 @@ positions = [
   { name = "边缘模型部署工程师", domain = "大小模型", salary = "42-70", note = "端侧 LLM/VLM 部署 · 转换/量化/裁剪/推理加速 · 云边协同（猎聘 JD 30-50K·14薪）" },
 ]
 questions = [
-  { title = "为什么没有Q-cache", slug = "2026-12-12-alg-3-3-1-10-8d8e38", position = "算法工程师" },
-  { title = "LORA原理", slug = "2026-12-12-alg-3-3-1-16-75cbd9", position = "算法工程师" },
-  { title = "P-tuning原理", slug = "2026-12-12-alg-3-3-1-17-7e8c4b", position = "算法工程师" },
-  { title = "什么是HyDE", slug = "2026-12-12-alg-3-3-1-3-3fe6a7", position = "算法工程师" },
-  { title = "HyDE的作用", slug = "2026-12-12-alg-3-3-1-4-066b3c", position = "算法工程师" },
 ]
 
 [[link]]
@@ -1404,6 +1454,10 @@ positions = [
   { name = "自动驾驶大模型/端到端算法工程师", domain = "自动驾驶", salary = "37.5-75", note = "LLM/VLM 多模态感知 · 端到端预测决策规划 · 车端准实时部署（25-50K/月 ×15薪）" },
 ]
 questions = [
+  { title = "请将具体案例与数据分析相结合，生成一份包含案例分析的多模态报告。", slug = "2026-12-12-llm-21-21-1-2-2ed13d", position = "大模型算法工程师" },
+  { title = "blip2的架构，优势和之前多模态模型的区别？", slug = "2026-12-12-llm-6-6-1-198-57f6a1", position = "大模型算法工程师" },
+  { title = "多模态融合后，怎样知道最终结果受哪种模态影响更大？", slug = "2026-12-12-llm-6-6-1-199-251bef", position = "大模型算法工程师" },
+  { title = "多模态中常见的SOTA模型有哪些？", slug = "2026-12-12-llm-6-6-1-200-75e750", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -1416,6 +1470,11 @@ positions = [
   { name = "AI Agent 研发工程师", domain = "AI Agent", salary = "72-96", note = "业务问题定义与归因 · Agent 架构设计与核心闭环工程 · 评测与观测体系 · 性能成本与稳定性治理（45-60K/" },
 ]
 questions = [
+  { title = "为什么使用 Nginx？", slug = "2026-12-12-alg-8-8-1-8-565931", position = "算法工程师" },
+  { title = "如何申请非中国范围内的算法专利？", slug = "2026-12-12-dl500-19-19-1-11-432b61", position = "机器学习算法工程师" },
+  { title = "申请国外的专利是否能自己进行？", slug = "2026-12-12-dl500-19-19-1-13-08e2cb", position = "机器学习算法工程师" },
+  { title = "为什么需要AgentTuning？", slug = "2026-12-12-llm-20-20-1-4-49635d", position = "大模型算法工程师" },
+  { title = "为什么Agent需要设计工作流?", slug = "2026-12-12-llm-20-20-1-7-5499e1", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -1673,7 +1732,7 @@ questions = [
 
 [[link]]
 id = "onnx-trt"
-neighbors = ["tf-attention", "edge-infer", "vllm", "infer-kv", "spec-decode", "latency-tuning", "hf-stack", "ft-tools"]
+neighbors = ["tf-attention", "edge-infer", "llm-deploy", "vllm", "infer-kv", "spec-decode", "latency-tuning", "hf-stack"]
 positions = [
   { name = "计算机视觉算法工程师", domain = "人工智能", salary = "28-56", note = "图像增强/分类/检测/OCR · 训练调优与压缩量化（猎聘 JD 20-40K·14薪）" },
   { name = "多模态算法工程师", domain = "人工智能", salary = "52.5-97.5", note = "CV+LLM 融合 · 多模态大模型/Agent · 数据闭环与场景泛化（猎聘 JD 35-65K·15薪）" },
@@ -1682,11 +1741,11 @@ positions = [
   { name = "边缘模型部署工程师", domain = "大小模型", salary = "42-70", note = "端侧 LLM/VLM 部署 · 转换/量化/裁剪/推理加速 · 云边协同（猎聘 JD 30-50K·14薪）" },
 ]
 questions = [
-  { title = "真正实现方法", slug = "2026-12-12-alg-1-1-1-1-84f36e", position = "算法工程师" },
-  { title = "SimM方法", slug = "2026-12-12-alg-1-1-1-11-6b036b", position = "算法工程师" },
-  { title = "**Q1：为什么DPM++采样器名称中有“2M”或“SDE”？**", slug = "2026-12-12-alg-1-1-1-4-0592e4", position = "算法工程师" },
-  { title = "**Q2：如何避免采样器导致的“面部扭曲”？**", slug = "2026-12-12-alg-1-1-1-5-a297fa", position = "算法工程师" },
-  { title = "**Q3：哪个采样器最适合生成插画？**", slug = "2026-12-12-alg-1-1-1-6-f316a2", position = "算法工程师" },
+  { title = "哪些框架对于部署环境友好？", slug = "2026-12-12-dl500-15-15-1-8-bce6d9", position = "机器学习算法工程师" },
+  { title = "模型优化加速方法", slug = "2026-12-12-dl500-16-16-1-5-880d84", position = "机器学习算法工程师" },
+  { title = "TensorRT加速原理", slug = "2026-12-12-dl500-16-16-1-6-7f77c3", position = "机器学习算法工程师" },
+  { title = "TensorRT如何优化重构模型？", slug = "2026-12-12-dl500-16-16-1-7-f37524", position = "机器学习算法工程师" },
+  { title = "TensorRT加速效果如何？", slug = "2026-12-12-dl500-16-16-1-8-47a53b", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -1755,7 +1814,7 @@ questions = [
 
 [[link]]
 id = "video-underst"
-neighbors = ["vlm", "mm-fusion", "t2i", "asr", "tts", "3d-gen", "3d-llm", "t2v"]
+neighbors = ["vlm", "mm-fusion", "t2i", "asr", "tts", "3d-gen", "3d-llm", "controlnet"]
 positions = [
 ]
 questions = [
@@ -1838,7 +1897,10 @@ neighbors = ["dp-rl", "bandit", "rl-mdp", "rl-pg", "rl-ppo", "dqn", "sac", "rl-l
 positions = [
 ]
 questions = [
-  { title = "如何解决 PPO 的训练过程同时存在 4 个模型（2 训练，2 推理", slug = "2026-12-12-llm-14-14-1-223-3ea413", position = "大模型算法工程师" },
+  { title = "介绍A3C算法", slug = "2026-12-12-dlbook-1-1-1-8-5e7d2f", position = "深度学习算法工程师" },
+  { title = "深度学习的一些免费学习资源有哪些？", slug = "2026-12-12-llm-14-14-1-212-0b4275", position = "大模型算法工程师" },
+  { title = "深度学习的相关面试问题有哪些？", slug = "2026-12-12-llm-14-14-1-213-eddd0d", position = "大模型算法工程师" },
+  { title = "介绍一下强化学习中优势函数Advantage Functions？", slug = "2026-12-12-llm-4-4-1-10-3ff7ad", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -2016,11 +2078,6 @@ positions = [
   { name = "AI Agent 研发工程师", domain = "AI Agent", salary = "72-96", note = "业务问题定义与归因 · Agent 架构设计与核心闭环工程 · 评测与观测体系 · 性能成本与稳定性治理（45-60K/" },
 ]
 questions = [
-  { title = "Data Augmentation commonly used in", slug = "2026-12-12-dl500-22-22-1-41-30ff03", position = "机器学习算法工程师" },
-  { title = "深度学习中常用的数据增强方法？", slug = "2026-12-12-dl500-3-3-1-43-6c4784", position = "机器学习算法工程师" },
-  { title = "什么是 LLM Agent？", slug = "2026-12-12-llm-26-26-1-2-3203cf", position = "大模型算法工程师" },
-  { title = "Self-RAG 的创新点是什么？", slug = "2026-12-12-llm-6-6-1-147-293eac", position = "大模型算法工程师" },
-  { title = "Self-RAG：如何让大模型对召回结果进行筛选？", slug = "2026-12-12-llm-6-6-1-48-b2a485", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -2055,6 +2112,7 @@ neighbors = ["cot", "react", "struct-out", "prompt-eng", "decode-strategy", "ref
 positions = [
 ]
 questions = [
+  { title = "什么是人机交互系统？", slug = "2026-12-12-dl500-18-18-1-2-728df1", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -2066,7 +2124,6 @@ positions = [
   { name = "AI Agent 研发工程师", domain = "AI Agent", salary = "72-96", note = "业务问题定义与归因 · Agent 架构设计与核心闭环工程 · 评测与观测体系 · 性能成本与稳定性治理（45-60K/" },
 ]
 questions = [
-  { title = "How to choose a deep learning deve", slug = "2026-12-12-dl500-22-22-1-3-f8e7ec", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -2077,6 +2134,9 @@ positions = [
   { name = "工具协议工程师", domain = "AI Agent", salary = "40-75", note = "MCP/A2A/Function Calling 接口集成 · MCP Server 开发 · OpenAPI/JSON" },
 ]
 questions = [
+  { title = "Caffe的特点是什么？", slug = "2026-12-12-dl500-12-12-1-10-8f8fe1", position = "机器学习算法工程师" },
+  { title = "LangChain 中 Agents and Toolkits 是什", slug = "2026-12-12-llm-6-6-1-162-bd200f", position = "大模型算法工程师" },
+  { title = "介绍一下工具使用（tool use）？", slug = "2026-12-12-llm-6-6-1-178-7596a5", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -2109,11 +2169,11 @@ positions = [
   { name = "AI Agent 研发工程师", domain = "AI Agent", salary = "72-96", note = "业务问题定义与归因 · Agent 架构设计与核心闭环工程 · 评测与观测体系 · 性能成本与稳定性治理（45-60K/" },
 ]
 questions = [
+  { title = "什么是HyDE", slug = "2026-12-12-alg-3-3-1-3-3fe6a7", position = "算法工程师" },
   { title = "HyDE的作用", slug = "2026-12-12-alg-3-3-1-4-066b3c", position = "算法工程师" },
-  { title = "什么是Re-Ranking", slug = "2026-12-12-alg-3-3-1-6-29a569", position = "算法工程师" },
-  { title = "Re-Ranking的方法", slug = "2026-12-12-alg-3-3-1-7-136b89", position = "算法工程师" },
+  { title = "什么是向量数据库", slug = "2026-12-12-alg-3-3-1-5-71dd05", position = "算法工程师" },
+  { title = "如何在写专利前进行适当检索？", slug = "2026-12-12-dl500-19-19-1-14-c239e8", position = "机器学习算法工程师" },
   { title = "如何解决mode collapsing？", slug = "2026-12-12-dl500-7-7-1-7-9946ad", position = "机器学习算法工程师" },
-  { title = "如何评价 RAG 项目效果的好坏", slug = "2026-12-12-llm-14-14-1-224-d4c062", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -2317,6 +2377,11 @@ positions = [
   { name = "机器人数据工程师", domain = "具身智能", salary = "40-70", note = "遥操作采集与数据管线 · 演示数据增广 · 仿真合成数据 · 具身数据质量评估与跨本体混训（具身数据 JD）" },
 ]
 questions = [
+  { title = "问题7. **了解数据挖掘的方法嘛？**", slug = "2026-12-12-alg-2-2-1-15-7df09a", position = "算法工程师" },
+  { title = "模型和算法的作用", slug = "2026-12-12-alg-4-4-1-7-089082", position = "算法工程师" },
+  { title = "如何快速构建有效初始模型？", slug = "2026-12-12-dl500-13-13-1-18-d9c2ae", position = "机器学习算法工程师" },
+  { title = "如何通过模型重新观察数据？", slug = "2026-12-12-dl500-13-13-1-19-861ef2", position = "机器学习算法工程师" },
+  { title = "如何调试模型？", slug = "2026-12-12-dl500-14-14-1-5-744c29", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -2325,6 +2390,8 @@ neighbors = ["pt-amp", "tf-pos", "tokenization", "lm-objective", "llm", "vlm", "
 positions = [
 ]
 questions = [
+  { title = "涌现能力是啥原因？", slug = "2026-12-12-llm-1-1-1-4-babfb2", position = "大模型算法工程师" },
+  { title = "如何定义和理解大模型中的“涌现能力”，并举例说明？", slug = "2026-12-12-llm-14-14-1-109-6283bd", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -2352,7 +2419,7 @@ questions = [
 
 [[link]]
 id = "edge-infer"
-neighbors = ["tf-attention", "onnx-trt", "vllm", "infer-kv", "spec-decode", "latency-tuning", "hf-stack", "ft-tools"]
+neighbors = ["tf-attention", "onnx-trt", "llm-deploy", "vllm", "infer-kv", "spec-decode", "latency-tuning", "hf-stack"]
 positions = [
   { name = "计算机视觉算法工程师", domain = "人工智能", salary = "28-56", note = "图像增强/分类/检测/OCR · 训练调优与压缩量化（猎聘 JD 20-40K·14薪）" },
   { name = "NLP 算法工程师", domain = "人工智能", salary = "35-56", note = "自然语言理解/语义检索 · 大模型微调与 Function Calling · 端侧部署（猎聘 JD 25-40K·14" },
@@ -2382,11 +2449,11 @@ neighbors = ["ml-linear", "metrics", "ml-tree", "ml-svm", "pgm-em", "ml-cluster"
 positions = [
 ]
 questions = [
-  { title = "问题7. **了解数据挖掘的方法嘛？**", slug = "2026-12-12-alg-2-2-1-15-7df09a", position = "算法工程师" },
+  { title = "如何考虑特征选择", slug = "2026-12-12-dl500-13-13-1-10-e2fb92", position = "机器学习算法工程师" },
   { title = "深度学习和机器学习有什么不同？", slug = "2026-12-12-dl500-3-3-1-6-5dfbd5", position = "机器学习算法工程师" },
   { title = "特征工程怎么做的？", slug = "2026-12-12-llm-14-14-1-106-e4e70e", position = "大模型算法工程师" },
-  { title = "深度学习与机器学习有什么区别？", slug = "2026-12-12-llm-14-14-1-205-4f3046", position = "大模型算法工程师" },
   { title = "特征工程怎么做的？.........................", slug = "2026-12-12-llm-14-14-1-65-f80ea3", position = "大模型算法工程师" },
+  { title = "特征工程的常用方法", slug = "2026-12-12-llm-14-14-1-96-1edb48", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -2395,6 +2462,10 @@ neighbors = ["ml-linear", "metrics", "ml-tree", "ml-svm", "pgm-em", "ml-cluster"
 positions = [
 ]
 questions = [
+  { title = "问题5. **怎么处理类别不平衡？**", slug = "2026-12-12-alg-2-2-1-13-f17f41", position = "算法工程师" },
+  { title = "问题1：如何解决类别极度不平衡的问题？", slug = "2026-12-12-alg-2-2-1-27-6990c3", position = "算法工程师" },
+  { title = "常见的类别不平衡问题解决方法", slug = "2026-12-12-dl500-2-2-1-29-5f6245", position = "机器学习算法工程师" },
+  { title = "怎么处理类别不平衡？", slug = "2026-12-12-llm-6-6-1-202-e3ec53", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -2404,6 +2475,11 @@ positions = [
   { name = "多模态算法工程师", domain = "人工智能", salary = "52.5-97.5", note = "CV+LLM 融合 · 多模态大模型/Agent · 数据闭环与场景泛化（猎聘 JD 35-65K·15薪）" },
 ]
 questions = [
+  { title = "如何改善 GAN 的性能", slug = "2026-12-12-dl500-14-14-1-15-0e6ccd", position = "机器学习算法工程师" },
+  { title = "如何通俗理解GAN？", slug = "2026-12-12-dl500-7-7-1-1-de1e12", position = "机器学习算法工程师" },
+  { title = "什么是VAE？", slug = "2026-12-12-dl500-7-7-1-11-95717f", position = "机器学习算法工程师" },
+  { title = "如何生成指定类型的图像——条件GAN", slug = "2026-12-12-dl500-7-7-1-12-2e2453", position = "机器学习算法工程师" },
+  { title = "如何理解GAN中的输入随机噪声？", slug = "2026-12-12-dl500-7-7-1-13-c9f9fb", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -2414,11 +2490,11 @@ positions = [
   { name = "多模态算法工程师", domain = "人工智能", salary = "52.5-97.5", note = "CV+LLM 融合 · 多模态大模型/Agent · 数据闭环与场景泛化（猎聘 JD 35-65K·15薪）" },
 ]
 questions = [
+  { title = "对比在SD模型中这两种流程的区别", slug = "2026-12-12-alg-1-1-1-2-401f96", position = "算法工程师" },
   { title = "**1. 什么是采样器？**", slug = "2026-12-12-alg-1-1-1-3-698532", position = "算法工程师" },
+  { title = "**Q3：哪个采样器最适合生成插画？**", slug = "2026-12-12-alg-1-1-1-6-f316a2", position = "算法工程师" },
   { title = "模型结构和原理", slug = "2026-12-12-alg-1-1-1-9-8e5bc5", position = "算法工程师" },
-  { title = "为什么需要AgentTuning？", slug = "2026-12-12-llm-20-20-1-4-49635d", position = "大模型算法工程师" },
-  { title = "LoRA 缺点是什么？", slug = "2026-12-12-llm-3-3-1-108-6f3550", position = "大模型算法工程师" },
-  { title = "Stable Diffusion里是如何用文本来控制生成的？", slug = "2026-12-12-llm-7-7-1-8-fdab04", position = "大模型算法工程师" },
+  { title = "举例常见几个数据不匹配的场景?", slug = "2026-12-12-dl500-13-13-1-21-36c12a", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -2432,18 +2508,19 @@ questions = [
 
 [[link]]
 id = "t2i"
-neighbors = ["vlm", "video-underst", "mm-fusion", "asr", "tts", "3d-gen", "3d-llm", "t2v"]
+neighbors = ["vlm", "video-underst", "mm-fusion", "asr", "tts", "3d-gen", "3d-llm", "controlnet"]
 positions = [
 ]
 questions = [
-  { title = "对比在SD模型中这两种流程的区别", slug = "2026-12-12-alg-1-1-1-2-401f96", position = "算法工程师" },
-  { title = "大模型连接真实世界的方法", slug = "2026-12-12-llm-20-20-1-11-9a2726", position = "大模型算法工程师" },
-  { title = "为什么需要AgentTuning？", slug = "2026-12-12-llm-20-20-1-4-49635d", position = "大模型算法工程师" },
+  { title = "**Q1：为什么DPM++采样器名称中有“2M”或“SDE”？**", slug = "2026-12-12-alg-1-1-1-4-0592e4", position = "算法工程师" },
+  { title = "**Q2：如何避免采样器导致的“面部扭曲”？**", slug = "2026-12-12-alg-1-1-1-5-a297fa", position = "算法工程师" },
+  { title = "如何生成高分辨率图像和高分辨率视频？", slug = "2026-12-12-dl500-7-7-1-18-dfa22c", position = "机器学习算法工程师" },
+  { title = "return max(min(int(*re.findall('^[", slug = "2026-12-12-llm-14-14-1-20-e3d999", position = "大模型算法工程师" },
 ]
 
 [[link]]
 id = "asr"
-neighbors = ["vlm", "video-underst", "mm-fusion", "t2i", "tts", "3d-gen", "3d-llm", "t2v"]
+neighbors = ["vlm", "video-underst", "mm-fusion", "t2i", "tts", "3d-gen", "3d-llm", "controlnet"]
 positions = [
   { name = "边缘模型部署工程师", domain = "大小模型", salary = "42-70", note = "端侧 LLM/VLM 部署 · 转换/量化/裁剪/推理加速 · 云边协同（猎聘 JD 30-50K·14薪）" },
   { name = "具身智能算法工程师", domain = "具身智能", salary = "80-128", note = "Embodied VLM/VLA/VLN/世界模型 · 训练微调部署" },
@@ -2460,7 +2537,7 @@ questions = [
 
 [[link]]
 id = "tts"
-neighbors = ["vlm", "video-underst", "mm-fusion", "t2i", "asr", "3d-gen", "3d-llm", "t2v"]
+neighbors = ["vlm", "video-underst", "mm-fusion", "t2i", "asr", "3d-gen", "3d-llm", "controlnet"]
 positions = [
   { name = "边缘模型部署工程师", domain = "大小模型", salary = "42-70", note = "端侧 LLM/VLM 部署 · 转换/量化/裁剪/推理加速 · 云边协同（猎聘 JD 30-50K·14薪）" },
   { name = "具身智能算法工程师", domain = "具身智能", salary = "80-128", note = "Embodied VLM/VLA/VLN/世界模型 · 训练微调部署" },
@@ -2469,7 +2546,6 @@ questions = [
   { title = "该题目旨在考察候选人对情感计算技术在实际场景中落地的理解能力，尤其是", slug = "2026-12-08-embodied-12-1-5", position = "具身智能算法工程师" },
   { title = "该题目考察候选人在多模态情感交互场景下的算法设计能力，重点关注情感表", slug = "2026-12-08-embodied-12-4-3", position = "具身智能算法工程师" },
   { title = "本题考察候选人对多模态信息融合的理解和实际应用能力。题目聚焦于语音、", slug = "2026-12-08-embodied-5-1-5", position = "具身智能算法工程师" },
-  { title = "下一个GPT是什么？", slug = "2026-12-12-llm-12-12-1-4-180ee9", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -2478,11 +2554,7 @@ neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "image-filter"
 positions = [
 ]
 questions = [
-  { title = "PDF的解析方法：", slug = "2026-12-12-alg-3-3-1-8-3fa1cf", position = "算法工程师" },
-  { title = "深度学习只是一种炒作，还是有真实的应用程序？", slug = "2026-12-12-llm-14-14-1-204-1e51d1", position = "大模型算法工程师" },
-  { title = "deepspeed 用过吗? 展开讲讲。", slug = "2026-12-12-llm-14-14-1-242-20f8c1", position = "大模型算法工程师" },
-  { title = "pdf解析有哪些方法，对应的区别是什么？", slug = "2026-12-12-llm-6-6-1-122-d06084", position = "大模型算法工程师" },
-  { title = "如何提取表格和图片中的数据？", slug = "2026-12-12-llm-6-6-1-128-ca70d9", position = "大模型算法工程师" },
+  { title = "问题8：介绍一下文本检测 EAST？", slug = "2026-12-12-alg-2-2-1-5-4dcb95", position = "算法工程师" },
 ]
 
 [[link]]
@@ -2491,7 +2563,6 @@ neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "image-filter"
 positions = [
 ]
 questions = [
-  { title = "下一个GPT是什么？", slug = "2026-12-12-llm-12-12-1-4-180ee9", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -2508,11 +2579,11 @@ neighbors = ["ml-cluster", "hmm", "dl-rnn", "tokenization", "nlp-cls", "sentimen
 positions = [
 ]
 questions = [
-  { title = "问题3. **自然语言处理有哪些任务？**", slug = "2026-12-12-alg-2-2-1-11-3da0c2", position = "算法工程师" },
-  { title = "bert和gpt有什么区别", slug = "2026-12-12-llm-1-1-1-10-9fc87f", position = "大模型算法工程师" },
-  { title = "讲讲Bart和Bert的区别？", slug = "2026-12-12-llm-1-1-1-13-712b84", position = "大模型算法工程师" },
-  { title = "Bert 模型适合做什么任务，不适合做什么任务？", slug = "2026-12-12-llm-14-14-1-75-8dec43", position = "大模型算法工程师" },
-  { title = "实验指标讲一下？", slug = "2026-12-12-llm-14-14-1-92-4310d9", position = "大模型算法工程师" },
+  { title = "问题1. **NLP中常见的分词方法有哪些？**", slug = "2026-12-12-alg-2-2-1-9-a95194", position = "算法工程师" },
+  { title = "CRF 的损失函数是什么？", slug = "2026-12-12-dlbook-1-1-1-24-13ebc9", position = "深度学习算法工程师" },
+  { title = "CRF 的损失函数是什么，具体怎么算？", slug = "2026-12-12-llm-14-14-1-16-cd2b5c", position = "大模型算法工程师" },
+  { title = "什么是中文分词？ 列举出几种你所知的分词方法", slug = "2026-12-12-llm-14-14-1-192-0b5a4f", position = "大模型算法工程师" },
+  { title = "CRF 的损失函数是什么，具体怎么算？...............", slug = "2026-12-12-llm-14-14-1-2-029468", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -2521,11 +2592,8 @@ neighbors = ["ml-cluster", "hmm", "dl-rnn", "tokenization", "nlp-cls", "sentimen
 positions = [
 ]
 questions = [
-  { title = "问题3. **自然语言处理有哪些任务？**", slug = "2026-12-12-alg-2-2-1-11-3da0c2", position = "算法工程师" },
-  { title = "RNNs在NLP中典型应用？", slug = "2026-12-12-dl500-6-6-1-13-66cf74", position = "机器学习算法工程师" },
-  { title = "图解RNN中的Attention机制", slug = "2026-12-12-dl500-6-6-1-2-558afe", position = "机器学习算法工程师" },
   { title = "什么是图像翻译？", slug = "2026-12-12-dl500-7-7-1-17-0de2bf", position = "机器学习算法工程师" },
-  { title = "文本生成的几大预训练任务？", slug = "2026-12-12-llm-1-1-1-11-6e3060", position = "大模型算法工程师" },
+  { title = "有监督的图像翻译的缺点？", slug = "2026-12-12-dl500-7-7-1-19-1c891b", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -2534,11 +2602,8 @@ neighbors = ["ml-cluster", "hmm", "dl-rnn", "tokenization", "nlp-cls", "sentimen
 positions = [
 ]
 questions = [
-  { title = "为什么没有Q-cache", slug = "2026-12-12-alg-3-3-1-10-8d8e38", position = "算法工程师" },
-  { title = "如何处理长难句？", slug = "2026-12-12-dl500-18-18-1-4-c29e54", position = "机器学习算法工程师" },
-  { title = "文本生成的几大预训练任务？", slug = "2026-12-12-llm-1-1-1-11-6e3060", position = "大模型算法工程师" },
-  { title = "相比较于llama而言，llama2有哪些改进，对于llama2是应", slug = "2026-12-12-llm-1-1-1-15-f1de84", position = "大模型算法工程师" },
-  { title = "指令微调工作流程及数据集构建方法", slug = "2026-12-12-llm-10-10-1-2-564890", position = "大模型算法工程师" },
+  { title = "如何申请软件（算法）专利（发明专利）？", slug = "2026-12-12-dl500-19-19-1-8-106a0c", position = "机器学习算法工程师" },
+  { title = "抽取式摘要和生成式摘要存在哪些问题？", slug = "2026-12-12-llm-6-6-1-209-10dd31", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -2547,7 +2612,6 @@ neighbors = ["ml-cluster", "hmm", "dl-rnn", "tokenization", "nlp-cls", "sentimen
 positions = [
 ]
 questions = [
-  { title = "什么情况用Bert模型，什么情况用LLaMA、ChatGLM类大模型", slug = "2026-12-12-llm-3-3-1-70-318164", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -2564,6 +2628,7 @@ neighbors = ["ml-cluster", "hmm", "dl-rnn", "tokenization", "nlp-cls", "sentimen
 positions = [
 ]
 questions = [
+  { title = "什么是指代消解？如何指代消解？", slug = "2026-12-12-dl500-18-18-1-5-65dac9", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -2585,11 +2650,6 @@ neighbors = ["python", "cpp", "java", "js-ts", "nodejs", "rust"]
 positions = [
 ]
 questions = [
-  { title = "为什么没有Q-cache", slug = "2026-12-12-alg-3-3-1-10-8d8e38", position = "算法工程师" },
-  { title = "流形学习方法", slug = "2026-12-12-dl500-11-11-1-12-4a83d0", position = "机器学习算法工程师" },
-  { title = "TensorFlow是什么？", slug = "2026-12-12-dl500-12-12-1-1-3a6766", position = "机器学习算法工程师" },
-  { title = "有哪些经典的网络模型值得我们去学习的？", slug = "2026-12-12-dl500-12-12-1-14-586ce9", position = "机器学习算法工程师" },
-  { title = "Pytorch 与 tensorflow 之间的差异在哪里？", slug = "2026-12-12-dl500-12-12-1-7-0a8fd6", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -2598,11 +2658,6 @@ neighbors = ["python", "cpp", "go-lang", "js-ts", "nodejs", "rust"]
 positions = [
 ]
 questions = [
-  { title = "为什么没有Q-cache", slug = "2026-12-12-alg-3-3-1-10-8d8e38", position = "算法工程师" },
-  { title = "Jenkins的作用", slug = "2026-12-12-alg-5-5-1-18-e52b9d", position = "算法工程师" },
-  { title = "Python 中的封装机制", slug = "2026-12-12-alg-7-7-1-9-91d19e", position = "算法工程师" },
-  { title = "如何申请软件著作权？", slug = "2026-12-12-dl500-19-19-1-9-3cab4e", position = "机器学习算法工程师" },
-  { title = "选择哪些工具/语言构建深度学习模型？", slug = "2026-12-12-llm-14-14-1-207-1a5a83", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -2626,11 +2681,11 @@ positions = [
   { name = "大模型预训练工程师", domain = "大小模型", salary = "75-105", note = "数据/训练/post-training 工程链路 · 多机多卡稳定训练与训推一致性（猎聘 JD 50-70K·15薪）" },
 ]
 questions = [
-  { title = "真正实现方法", slug = "2026-12-12-alg-1-1-1-1-84f36e", position = "算法工程师" },
-  { title = "SimM方法", slug = "2026-12-12-alg-1-1-1-11-6b036b", position = "算法工程师" },
-  { title = "**Q1：为什么DPM++采样器名称中有“2M”或“SDE”？**", slug = "2026-12-12-alg-1-1-1-4-0592e4", position = "算法工程师" },
-  { title = "**Q2：如何避免采样器导致的“面部扭曲”？**", slug = "2026-12-12-alg-1-1-1-5-a297fa", position = "算法工程师" },
-  { title = "**Q3：哪个采样器最适合生成插画？**", slug = "2026-12-12-alg-1-1-1-6-f316a2", position = "算法工程师" },
+  { title = "DataLoader读取数据流程", slug = "2026-12-12-alg-6-6-1-23-578dee", position = "算法工程师" },
+  { title = "TensorFlow是什么？", slug = "2026-12-12-dl500-12-12-1-1-3a6766", position = "机器学习算法工程师" },
+  { title = "Caffe架构是怎样的？", slug = "2026-12-12-dl500-12-12-1-12-5a7fab", position = "机器学习算法工程师" },
+  { title = "Caffe的有哪些接口？", slug = "2026-12-12-dl500-12-12-1-13-ea522c", position = "机器学习算法工程师" },
+  { title = "TensorFlow的设计理念是什么？", slug = "2026-12-12-dl500-12-12-1-2-f36460", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -2639,11 +2694,6 @@ neighbors = ["ml-cluster", "hmm", "dl-rnn", "tokenization", "nlp-cls", "sentimen
 positions = [
 ]
 questions = [
-  { title = "汉字与英文单词的区别", slug = "2026-12-12-llm-20-20-1-3-0f2779", position = "大模型算法工程师" },
-  { title = "使用 LoRA 对大模型进行高效参数微调，如何进行存储？", slug = "2026-12-12-llm-3-3-1-123-f6334a", position = "大模型算法工程师" },
-  { title = "huggingface大模型如何加载多个LoRA并随时切换？", slug = "2026-12-12-llm-3-3-1-125-42ab8a", position = "大模型算法工程师" },
-  { title = "是否可以结合其他库使用？", slug = "2026-12-12-llm-3-3-1-77-906190", position = "大模型算法工程师" },
-  { title = "为什么需要 vLLM ?", slug = "2026-12-12-llm-5-5-1-28-807f10", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -2705,7 +2755,6 @@ neighbors = ["ad-hw", "ros2", "v2x", "multisensor-calib", "ad-safety", "rt-pipel
 positions = [
 ]
 questions = [
-  { title = "**如何选择聚类算法？**", slug = "2026-12-12-alg-4-4-1-14-e0f95f", position = "算法工程师" },
 ]
 
 [[link]]
@@ -2715,8 +2764,6 @@ positions = [
   { name = "具身智能大模型算法专家", domain = "具身智能", salary = "75-120", note = "VLA/世界模型体系设计 · Sim2Real/具身 RL · 从 0 到 1 搭建" },
 ]
 questions = [
-  { title = "强化学习和非监督式学习的区别：", slug = "2026-12-12-dl500-10-10-1-4-92ddb4", position = "机器学习算法工程师" },
-  { title = "如何解决训练样本少的问题", slug = "2026-12-12-dl500-13-13-1-1-df3048", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -2733,6 +2780,7 @@ neighbors = ["sft", "lora", "rlhf", "dpo", "grpo", "model-merge", "forgetting", 
 positions = [
 ]
 questions = [
+  { title = "Self-Instruct 处理思路？", slug = "2026-12-12-llm-3-3-1-21-3a0855", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -2779,7 +2827,7 @@ questions = [
 
 [[link]]
 id = "3d-gen"
-neighbors = ["vlm", "video-underst", "mm-fusion", "t2i", "asr", "tts", "3d-llm", "t2v"]
+neighbors = ["vlm", "video-underst", "mm-fusion", "t2i", "asr", "tts", "3d-llm", "controlnet"]
 positions = [
   { name = "机器人感知算法工程师", domain = "具身智能", salary = "50-85", note = "6D 位姿估计与场景理解 · 点云处理 · 本体感知融合 · 深度估计与视觉伺服（具身感知 JD）" },
 ]
@@ -2788,7 +2836,7 @@ questions = [
 
 [[link]]
 id = "3d-llm"
-neighbors = ["vlm", "video-underst", "mm-fusion", "t2i", "asr", "tts", "3d-gen", "t2v"]
+neighbors = ["vlm", "video-underst", "mm-fusion", "t2i", "asr", "tts", "3d-gen", "controlnet"]
 positions = [
 ]
 questions = [
@@ -2847,10 +2895,11 @@ neighbors = ["ml-linear", "metrics", "ml-tree", "ml-svm", "pgm-em", "ml-cluster"
 positions = [
 ]
 questions = [
-  { title = "RAG 与 SFT 各适合解决什么问题，如何配合？", slug = "2026-12-13-llm-supp-6-2-1", position = "大模型算法工程师" },
-  { title = "什么是查询转换（Query Transformation）？", slug = "2026-12-13-llm-supp-6-2-2", position = "大模型算法工程师" },
-  { title = "RAG 检索召回率低如何系统排查和优化？", slug = "2026-12-13-llm-supp-6-2-3", position = "大模型算法工程师" },
-  { title = "如何缓解大模型的幻觉？", slug = "2026-12-13-llm-supp-6-2-4", position = "大模型算法工程师" },
+  { title = "问题3：推荐系统中，相比于余弦相似度，是否可以用欧几里得距离判断相似", slug = "2026-12-12-alg-2-2-1-20-fc1cf9", position = "算法工程师" },
+  { title = "问题9：推荐系统中，如何进行负采样？", slug = "2026-12-12-alg-2-2-1-26-09e63b", position = "算法工程师" },
+  { title = "什么是个性化推荐系统？", slug = "2026-12-12-dl500-18-18-1-11-b4eeb6", position = "机器学习算法工程师" },
+  { title = "如何设计个性化推荐系统的推荐引擎架构？", slug = "2026-12-12-dl500-18-18-1-12-9837a7", position = "机器学习算法工程师" },
+  { title = "如何评价个性化推荐系统的效果？", slug = "2026-12-12-dl500-18-18-1-13-691d62", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -2915,6 +2964,8 @@ neighbors = ["ml-linear", "metrics", "ml-tree", "ml-svm", "pgm-em", "ml-cluster"
 positions = [
 ]
 questions = [
+  { title = "解释 prefix LM 和 causal LM 的区别，并给出实际", slug = "2026-12-12-llm-14-14-1-108-e01cf7", position = "大模型算法工程师" },
+  { title = "prefix LM 和 causal LM 区别是什么？", slug = "2026-12-12-llm-14-14-1-218-c305f6", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -2923,6 +2974,11 @@ neighbors = ["onnx-trt", "edge-infer", "hf-stack", "ft-tools", "vllm", "mlops"]
 positions = [
 ]
 questions = [
+  { title = "LangChain Agent 是如何工作和使用？", slug = "2026-12-12-llm-14-14-1-139-27d59c", position = "大模型算法工程师" },
+  { title = "LangChain 如何链接多个组件处理⼀个特定的下游任务？", slug = "2026-12-12-llm-14-14-1-188-5f712b", position = "大模型算法工程师" },
+  { title = "LangChain 的常用模块有哪些？", slug = "2026-12-12-llm-14-14-1-229-29030c", position = "大模型算法工程师" },
+  { title = "LangChainAgents的设计理念与工作原理", slug = "2026-12-12-llm-20-20-1-6-52dee8", position = "大模型算法工程师" },
+  { title = "基于 langchain 的 CharacterTextSplitt", slug = "2026-12-12-llm-6-6-1-137-59aba3", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -2947,6 +3003,11 @@ neighbors = ["sft", "lora", "rlhf", "dpo", "grpo", "model-merge", "forgetting", 
 positions = [
 ]
 questions = [
+  { title = "P-tuning原理", slug = "2026-12-12-alg-3-3-1-17-7e8c4b", position = "算法工程师" },
+  { title = "为什么需要 P-tuning？", slug = "2026-12-12-llm-3-3-1-133-027dfd", position = "大模型算法工程师" },
+  { title = "P-tuning 思路是什么？", slug = "2026-12-12-llm-3-3-1-134-7d3f63", position = "大模型算法工程师" },
+  { title = "P-tuning 优点是什么？", slug = "2026-12-12-llm-3-3-1-135-bb03c0", position = "大模型算法工程师" },
+  { title = "P-tuning 缺点是什么？", slug = "2026-12-12-llm-3-3-1-136-e669ef", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -2971,6 +3032,11 @@ neighbors = ["dp-rl", "bandit", "rl-mdp", "rl-pg", "rl-ppo", "dqn", "sac", "a2c"
 positions = [
 ]
 questions = [
+  { title = "介绍Sarsa算法", slug = "2026-12-12-dlbook-1-1-1-10-6c7a47", position = "深度学习算法工程师" },
+  { title = "Sarsa 和 Q-Learning区别", slug = "2026-12-12-dlbook-1-1-1-11-a7e0a1", position = "深度学习算法工程师" },
+  { title = "介绍Q-Learning", slug = "2026-12-12-dlbook-1-1-1-6-1e7c2e", position = "深度学习算法工程师" },
+  { title = "How Does Data Bias Influence Learn", slug = "2026-12-12-llm-8-8-1-6-7d1bcc", position = "大模型算法工程师" },
+  { title = "Does Training Order Influence Memo", slug = "2026-12-12-llm-8-8-1-7-74ddfb", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -3019,6 +3085,7 @@ neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "image-filter"
 positions = [
 ]
 questions = [
+  { title = "什么是实时流计算？", slug = "2026-12-12-dl500-17-17-1-2-30d009", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -3027,6 +3094,11 @@ neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "image-filter"
 positions = [
 ]
 questions = [
+  { title = "什么是H.264", slug = "2026-12-12-alg-5-5-1-10-90c531", position = "算法工程师" },
+  { title = "Base64 编码的原理", slug = "2026-12-12-alg-5-5-1-14-65a52e", position = "算法工程师" },
+  { title = "为什么需要编码", slug = "2026-12-12-alg-8-8-1-6-1fee92", position = "算法工程师" },
+  { title = "图像分割算法分类？", slug = "2026-12-12-dl500-9-9-1-1-aa4cd0", position = "机器学习算法工程师" },
+  { title = "FCN改变了什么?", slug = "2026-12-12-dl500-9-9-1-3-194a69", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -3035,6 +3107,57 @@ neighbors = ["dp-rl", "bandit", "rl-mdp", "rl-pg", "rl-ppo", "dqn", "sac", "a2c"
 positions = [
 ]
 questions = [
+]
+
+[[link]]
+id = "face-recog"
+neighbors = ["cv-det", "cv-seg", "cv-track", "cv-feature", "vit", "image-filter", "template-matching", "edge-detection"]
+positions = [
+]
+questions = [
+  { title = "目前主要有人脸检测方法分类？", slug = "2026-12-12-dl500-8-8-1-5-a98a5d", position = "机器学习算法工程师" },
+  { title = "如何检测图片中不同大小的人脸？", slug = "2026-12-12-dl500-8-8-1-6-13dcc5", position = "机器学习算法工程师" },
+  { title = "如何设定算法检测最小人脸尺寸?", slug = "2026-12-12-dl500-8-8-1-7-342ae6", position = "机器学习算法工程师" },
+  { title = "如何定位人脸的位置？", slug = "2026-12-12-dl500-8-8-1-8-b16858", position = "机器学习算法工程师" },
+  { title = "如何通过一个人脸的多个框确定最终人脸框位置？", slug = "2026-12-12-dl500-8-8-1-9-dd352f", position = "机器学习算法工程师" },
+]
+
+[[link]]
+id = "controlnet"
+neighbors = ["vlm", "video-underst", "mm-fusion", "t2i", "asr", "tts", "3d-gen", "3d-llm"]
+positions = [
+]
+questions = [
+  { title = "数据集生成流程", slug = "2026-12-12-alg-1-1-1-8-022a7a", position = "算法工程师" },
+]
+
+[[link]]
+id = "video-edit"
+neighbors = ["vlm", "video-underst", "mm-fusion", "t2i", "asr", "tts", "3d-gen", "3d-llm"]
+positions = [
+]
+questions = [
+]
+
+[[link]]
+id = "avatar-gen"
+neighbors = ["vlm", "video-underst", "mm-fusion", "t2i", "asr", "tts", "3d-gen", "3d-llm"]
+positions = [
+]
+questions = [
+]
+
+[[link]]
+id = "llm-deploy"
+neighbors = ["tf-attention", "onnx-trt", "edge-infer", "vllm", "infer-kv", "spec-decode", "latency-tuning"]
+positions = [
+]
+questions = [
+  { title = "什么是YUV", slug = "2026-12-12-alg-5-5-1-12-6bed96", position = "算法工程师" },
+  { title = "batching的原理", slug = "2026-12-12-alg-5-5-1-5-191e5e", position = "算法工程师" },
+  { title = "示例：完整流程", slug = "2026-12-12-alg-5-5-1-6-7d9d27", position = "算法工程师" },
+  { title = "SwiftInfer 优点是什么？", slug = "2026-12-12-llm-5-5-1-20-2ba57d", position = "大模型算法工程师" },
+  { title = "vLLM 用于大模型并行推理加速存在什么问题？", slug = "2026-12-12-llm-5-5-1-21-dc0c0e", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -3152,7 +3275,7 @@ questions = [
 
 [[link]]
 id = "vllm"
-neighbors = ["tf-attention", "onnx-trt", "edge-infer", "infer-kv", "spec-decode", "latency-tuning", "sft", "rlhf"]
+neighbors = ["tf-attention", "onnx-trt", "edge-infer", "llm-deploy", "infer-kv", "spec-decode", "latency-tuning", "sft"]
 positions = [
   { name = "NLP 算法工程师", domain = "人工智能", salary = "35-56", note = "自然语言理解/语义检索 · 大模型微调与 Function Calling · 端侧部署（猎聘 JD 25-40K·14" },
   { name = "AI 工程化工程师", domain = "人工智能", salary = "14-35", note = "推理框架选型与调优 · MCP 网关/沙箱 · CI/CD 与可观测（猎聘 JD 10-25K·14薪）" },
@@ -3161,14 +3284,11 @@ positions = [
   { name = "AI Agent 研发工程师", domain = "AI Agent", salary = "72-96", note = "业务问题定义与归因 · Agent 架构设计与核心闭环工程 · 评测与观测体系 · 性能成本与稳定性治理（45-60K/" },
 ]
 questions = [
-  { title = "什么是投机解码（Speculative Decoding），为什么无", slug = "2026-12-13-llm-supp-5-2-1", position = "大模型算法工程师" },
-  { title = "如何估算 7B 模型 4K 序列的 KV Cache 显存？", slug = "2026-12-13-llm-supp-5-2-4", position = "大模型算法工程师" },
-  { title = "StreamingLLM 为什么能实现无限长流式生成？", slug = "2026-12-13-llm-supp-5-2-5", position = "大模型算法工程师" },
 ]
 
 [[link]]
 id = "infer-kv"
-neighbors = ["tf-attention", "onnx-trt", "edge-infer", "vllm", "spec-decode", "latency-tuning", "vecdb", "memory"]
+neighbors = ["tf-attention", "onnx-trt", "edge-infer", "llm-deploy", "vllm", "spec-decode", "latency-tuning", "vecdb"]
 positions = [
   { name = "AI 工程化工程师", domain = "人工智能", salary = "14-35", note = "推理框架选型与调优 · MCP 网关/沙箱 · CI/CD 与可观测（猎聘 JD 10-25K·14薪）" },
   { name = "大模型预训练工程师", domain = "大小模型", salary = "75-105", note = "数据/训练/post-training 工程链路 · 多机多卡稳定训练与训推一致性（猎聘 JD 50-70K·15薪）" },
@@ -3177,11 +3297,11 @@ positions = [
   { name = "AI Agent 研发工程师", domain = "AI Agent", salary = "72-96", note = "业务问题定义与归因 · Agent 架构设计与核心闭环工程 · 评测与观测体系 · 性能成本与稳定性治理（45-60K/" },
 ]
 questions = [
-  { title = "为什么要使用Page-Attention", slug = "2026-12-12-alg-5-5-1-1-ee48f5", position = "算法工程师" },
-  { title = "Page-Attention原理", slug = "2026-12-12-alg-5-5-1-2-1b446f", position = "算法工程师" },
-  { title = "什么是 prefix LLM 和 casual LLM", slug = "2026-12-12-llm-14-14-1-236-cb9728", position = "大模型算法工程师" },
-  { title = "如何对继续预训练数据预处理？", slug = "2026-12-12-llm-3-3-1-24-cf9fad", position = "大模型算法工程师" },
-  { title = "对预训练模型进行指令微调数据如何处理？", slug = "2026-12-12-llm-3-3-1-74-acc6d0", position = "大模型算法工程师" },
+  { title = "为什么没有Q-cache", slug = "2026-12-12-alg-3-3-1-10-8d8e38", position = "算法工程师" },
+  { title = "什么是kv-cache", slug = "2026-12-12-alg-3-3-1-9-11455c", position = "算法工程师" },
+  { title = "稀疏注意力机制", slug = "2026-12-12-alg-6-6-1-11-1d6a62", position = "算法工程师" },
+  { title = "介绍一下 Multi-Query Attention？", slug = "2026-12-12-llm-2-2-1-4-03e0a5", position = "大模型算法工程师" },
+  { title = "对比一下 Multi-head Attention 和 Multi-", slug = "2026-12-12-llm-2-2-1-5-11abf1", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -3191,9 +3311,9 @@ positions = [
 ]
 questions = [
   { title = "问题3：讲一讲多目标优化，MMoE 怎么设计？如果权重为 1,0,0", slug = "2026-12-12-alg-2-2-1-8-566b58", position = "算法工程师" },
-  { title = "如何让大模型处理更长的文本？", slug = "2026-12-12-llm-3-3-1-72-ed72e2", position = "大模型算法工程师" },
+  { title = "为什么需要 MOE（Mixture-of-Experts）？", slug = "2026-12-12-llm-6-6-1-182-a94cd2", position = "大模型算法工程师" },
   { title = "MOE（Mixture-of-Experts）的思路是什么样的？", slug = "2026-12-12-llm-6-6-1-183-c1faf3", position = "大模型算法工程师" },
-  { title = "MOE + 数据并行?", slug = "2026-12-12-llm-6-6-1-185-cbc69c", position = "大模型算法工程师" },
+  { title = "MOE + 模型并行?", slug = "2026-12-12-llm-6-6-1-186-098777", position = "大模型算法工程师" },
   { title = "MoE大模型具备哪些优势？", slug = "2026-12-12-llm-6-6-1-187-b48b0f", position = "大模型算法工程师" },
 ]
 
@@ -3203,11 +3323,11 @@ neighbors = ["pt-amp", "tf-pos", "tokenization", "lm-objective", "llm", "vlm", "
 positions = [
 ]
 questions = [
-  { title = "旋转位置编码的本质和计算流程", slug = "2026-12-12-alg-3-3-1-11-af49cc", position = "算法工程师" },
-  { title = "Bert中的transformer和原生的transformer有什", slug = "2026-12-12-llm-14-14-1-165-1a4aa4", position = "大模型算法工程师" },
-  { title = "推导一下旋转位置编码 RoPE ？", slug = "2026-12-12-llm-2-2-1-23-6fc470", position = "大模型算法工程师" },
-  { title = "ALiBi (Attention with Linear Biase", slug = "2026-12-12-llm-2-2-1-31-a7ad27", position = "大模型算法工程师" },
-  { title = "如何通过查询重写和扩展提升 RAG 效果?", slug = "2026-12-12-llm-6-6-1-58-aee668", position = "大模型算法工程师" },
+  { title = "How to choose a deep learning deve", slug = "2026-12-12-dl500-22-22-1-3-f8e7ec", position = "机器学习算法工程师" },
+  { title = "如何选择深度学习开发平台？", slug = "2026-12-12-dl500-3-3-1-3-37da09", position = "机器学习算法工程师" },
+  { title = "什么是长度外推问题？", slug = "2026-12-12-llm-2-2-1-26-0f8e82", position = "大模型算法工程师" },
+  { title = "长度外推问题的解决方法有哪些？", slug = "2026-12-12-llm-2-2-1-27-e68a23", position = "大模型算法工程师" },
+  { title = "为什么需要 StreamingLLM？", slug = "2026-12-12-llm-5-5-1-15-d7102e", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -3245,7 +3365,6 @@ neighbors = ["cot", "react", "struct-out", "prompt-eng", "decode-strategy", "ref
 positions = [
 ]
 questions = [
-  { title = "强化学习和监督式学习的区别：", slug = "2026-12-12-dl500-10-10-1-3-05ecac", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -3406,10 +3525,7 @@ positions = [
   { name = "高性能计算工程师", domain = "工具平台", salary = "52.5-97.5", note = "LLM 推理引擎优化 · CUDA/Triton 算子 · 分布式与量化加速（猎聘 JD 35-65K·15薪）" },
 ]
 questions = [
-  { title = "部署技术和优化方法", slug = "2026-12-12-llm-10-10-1-1-fa15ae", position = "大模型算法工程师" },
-  { title = "FasterTransformer 核心是什么？", slug = "2026-12-12-llm-5-5-1-43-a8a15a", position = "大模型算法工程师" },
-  { title = "什么是 LightLLM ？", slug = "2026-12-12-llm-5-5-1-46-8a21c3", position = "大模型算法工程师" },
-  { title = "LightLLM 性能表现介绍？", slug = "2026-12-12-llm-5-5-1-49-48eaff", position = "大模型算法工程师" },
+  { title = "**为什么需要自定义算子？**", slug = "2026-12-12-alg-5-5-1-21-e7c490", position = "算法工程师" },
 ]
 
 [[link]]
@@ -3581,11 +3697,6 @@ positions = [
   { name = "工具协议工程师", domain = "AI Agent", salary = "40-75", note = "MCP/A2A/Function Calling 接口集成 · MCP Server 开发 · OpenAPI/JSON" },
 ]
 questions = [
-  { title = "LangChain Agent 是如何工作和使用？", slug = "2026-12-12-llm-14-14-1-139-27d59c", position = "大模型算法工程师" },
-  { title = "如何迭代优化 Prompt Itrative @邹雨衡", slug = "2026-12-12-llm-15-15-1-1-8ea602", position = "大模型算法工程师" },
-  { title = "大模型连接真实世界的方法", slug = "2026-12-12-llm-20-20-1-11-9a2726", position = "大模型算法工程师" },
-  { title = "LangChainAgents的设计理念与工作原理", slug = "2026-12-12-llm-20-20-1-6-52dee8", position = "大模型算法工程师" },
-  { title = "为什么Agent需要设计工作流?", slug = "2026-12-12-llm-20-20-1-7-5499e1", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -3611,11 +3722,6 @@ neighbors = ["vecdb", "memory", "rag", "ctx-window", "lt-memory", "infer-kv", "c
 positions = [
 ]
 questions = [
-  { title = "为什么没有Q-cache", slug = "2026-12-12-alg-3-3-1-10-8d8e38", position = "算法工程师" },
-  { title = "如何设计人机交互系统的问答引擎算法架构？", slug = "2026-12-12-dl500-18-18-1-3-e51118", position = "机器学习算法工程师" },
-  { title = "TelcoGPT如何构建？ ....................", slug = "2026-12-12-llm-12-12-1-2-fedb8c", position = "大模型算法工程师" },
-  { title = "解释模型决策过程：为了满足合规性要求，可以对模型的决策过程进行解释和", slug = "2026-12-12-llm-14-14-1-220-51ecf9", position = "大模型算法工程师" },
-  { title = "自己是否适合独立开发？", slug = "2026-12-12-llm-20-20-1-1-5d789f", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -3701,6 +3807,11 @@ positions = [
   { name = "AI Agent 研发工程师", domain = "AI Agent", salary = "72-96", note = "业务问题定义与归因 · Agent 架构设计与核心闭环工程 · 评测与观测体系 · 性能成本与稳定性治理（45-60K/" },
 ]
 questions = [
+  { title = "幻觉一定是有害的吗？", slug = "2026-12-12-llm-5-5-1-64-30c913", position = "大模型算法工程师" },
+  { title = "幻觉有哪些不同类型？", slug = "2026-12-12-llm-5-5-1-65-b8ef6c", position = "大模型算法工程师" },
+  { title = "如何度量幻觉？", slug = "2026-12-12-llm-5-5-1-66-91c475", position = "大模型算法工程师" },
+  { title = "何为 Faithfulness and Factualness？", slug = "2026-12-12-llm-5-5-1-69-e3fc34", position = "大模型算法工程师" },
+  { title = "针对不同任务，幻觉的定义有何差异？", slug = "2026-12-12-llm-5-5-1-70-76a073", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -3714,12 +3825,11 @@ questions = [
 
 [[link]]
 id = "spec-decode"
-neighbors = ["tf-attention", "onnx-trt", "edge-infer", "vllm", "infer-kv", "latency-tuning", "sft", "rlhf"]
+neighbors = ["tf-attention", "onnx-trt", "edge-infer", "llm-deploy", "vllm", "infer-kv", "latency-tuning", "sft"]
 positions = [
 ]
 questions = [
   { title = "什么是投机解码（Speculative Decoding），为什么无", slug = "2026-12-13-llm-supp-5-2-1", position = "大模型算法工程师" },
-  { title = "解码策略：temperature、top-k、top-p 分别起什么", slug = "2026-12-13-llm-supp-5-2-3", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -3769,10 +3879,6 @@ neighbors = ["llm", "vlm", "vla", "il", "dp", "act", "dagger", "vla-frontier"]
 positions = [
 ]
 questions = [
-  { title = "什么是回环检测？", slug = "2026-12-12-dlbook-1-1-1-1-f9749c", position = "深度学习算法工程师" },
-  { title = "为什么会出现 LLMs 复读机问题？", slug = "2026-12-12-llm-3-3-1-67-a9e54a", position = "大模型算法工程师" },
-  { title = "什么是 bitsandbytes?", slug = "2026-12-12-llm-5-5-1-52-ccbe8b", position = "大模型算法工程师" },
-  { title = "GPT3、LLAMA的Layer Normalization 的区别", slug = "2026-12-12-llm-7-7-1-20-d76d24", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -3899,7 +4005,6 @@ positions = [
   { name = "机器人数据工程师", domain = "具身智能", salary = "40-70", note = "遥操作采集与数据管线 · 演示数据增广 · 仿真合成数据 · 具身数据质量评估与跨本体混训（具身数据 JD）" },
 ]
 questions = [
-  { title = "RAG 检索召回率低如何系统排查和优化？", slug = "2026-12-13-llm-supp-6-2-3", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -3954,8 +4059,6 @@ positions = [
   { name = "多模态算法工程师", domain = "人工智能", salary = "52.5-97.5", note = "CV+LLM 融合 · 多模态大模型/Agent · 数据闭环与场景泛化（猎聘 JD 35-65K·15薪）" },
 ]
 questions = [
-  { title = "困惑度（PPL）与交叉熵的关系是什么？", slug = "2026-12-13-llm-supp-1-2-2", position = "大模型算法工程师" },
-  { title = "大模型怎么评测？有哪些评估方法和工具？", slug = "2026-12-13-llm-supp-6-2-5", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -4159,7 +4262,7 @@ questions = [
 
 [[link]]
 id = "latency-tuning"
-neighbors = ["tf-attention", "onnx-trt", "edge-infer", "vllm", "infer-kv", "spec-decode"]
+neighbors = ["tf-attention", "onnx-trt", "edge-infer", "llm-deploy", "vllm", "infer-kv", "spec-decode"]
 positions = [
   { name = "具身智能算法工程师", domain = "具身智能", salary = "80-128", note = "Embodied VLM/VLA/VLN/世界模型 · 训练微调部署" },
   { name = "具身算法工程师（VLA）", domain = "具身智能", salary = "52-91", note = "端到端 VLA 训练/推理框架 · 机械臂压缩部署" },
@@ -4205,6 +4308,11 @@ positions = [
   { name = "Agent 平台工程师", domain = "AI Agent", salary = "50-90", note = "多智能体平台与基建 · 主从编排/共享黑板/子Agent派发 · 工具路由与并行调用 · Agent Harness 与" },
 ]
 questions = [
+  { title = "为什么需要对软件（算法）进行保护？", slug = "2026-12-12-dl500-19-19-1-1-8aa38e", position = "机器学习算法工程师" },
+  { title = "学习率的作用", slug = "2026-12-12-dl500-3-3-1-40-1be6a7", position = "机器学习算法工程师" },
+  { title = "对比学习负样本是否重要？负样本构造成本过高应该怎么解", slug = "2026-12-12-llm-1-1-1-46-755adc", position = "大模型算法工程师" },
+  { title = "如何运⽤⼤语⾔模型（How）", slug = "2026-12-12-llm-12-12-1-5-4b4f91", position = "大模型算法工程师" },
+  { title = "如何在大模型训练中解决计算资源和成本问题？", slug = "2026-12-12-llm-14-14-1-119-3bef3d", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -4214,9 +4322,8 @@ positions = [
   { name = "机器学习算法工程师", domain = "人工智能", salary = "42-70", note = "经典 ML 建模与特征工程 · NLP/扩散/GNN 与系统化实验复现（猎聘 JD 30-50K·14薪）" },
 ]
 questions = [
-  { title = "问题5：yolov5 相比于之前增加的特性有哪些？", slug = "2026-12-12-alg-2-2-1-2-4ce5c0", position = "算法工程师" },
   { title = "什么是AutoML？", slug = "2026-12-12-dl500-14-14-1-16-164721", position = "机器学习算法工程师" },
-  { title = "选择哪些工具/语言构建深度学习模型？", slug = "2026-12-12-llm-14-14-1-207-1a5a83", position = "大模型算法工程师" },
+  { title = "什么是神经网络架构搜索（NAS）", slug = "2026-12-12-dl500-14-14-1-18-05a9b3", position = "机器学习算法工程师" },
 ]
 
 [[link]]
@@ -4241,7 +4348,6 @@ neighbors = ["ml-linear", "metrics", "ml-tree", "ml-svm", "pgm-em", "ml-cluster"
 positions = [
 ]
 questions = [
-  { title = "在大模型开发中，如何处理数据隐私和安全问题？", slug = "2026-12-12-llm-14-14-1-137-46777d", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -4250,8 +4356,6 @@ neighbors = ["vlm", "video-underst", "mm-fusion", "t2i", "asr", "tts", "3d-gen",
 positions = [
 ]
 questions = [
-  { title = "如何生成高分辨率图像和高分辨率视频？", slug = "2026-12-12-dl500-7-7-1-18-dfa22c", position = "机器学习算法工程师" },
-  { title = "下一个GPT是什么？", slug = "2026-12-12-llm-12-12-1-4-180ee9", position = "大模型算法工程师" },
   { title = "原生的视频生成方法", slug = "2026-12-12-llm-20-20-1-5-8ba23a", position = "大模型算法工程师" },
 ]
 
@@ -4305,8 +4409,6 @@ neighbors = ["python", "cpp", "go-lang", "java", "js-ts", "nodejs"]
 positions = [
 ]
 questions = [
-  { title = "介绍一下 Text generation inference？", slug = "2026-12-12-llm-5-5-1-37-e27a1a", position = "大模型算法工程师" },
-  { title = "Text generation inference 的缺点有哪些？", slug = "2026-12-12-llm-5-5-1-40-797b7f", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -4344,6 +4446,7 @@ neighbors = ["norm", "activation", "pt-autograd", "pt-data", "dl-cnn", "dl-rnn",
 positions = [
 ]
 questions = [
+  { title = "https://modelscope.cn/models?name=", slug = "2026-12-12-llm-9-9-1-2-f92bd1", position = "大模型算法工程师" },
 ]
 
 [[link]]
@@ -4487,7 +4590,6 @@ neighbors = ["func-call", "embedding", "vecdb", "rerank", "prompt-eng", "decode-
 positions = [
 ]
 questions = [
-  { title = "RAG 与 SFT 各适合解决什么问题，如何配合？", slug = "2026-12-13-llm-supp-6-2-1", position = "大模型算法工程师" },
 ]
 
 [[link]]

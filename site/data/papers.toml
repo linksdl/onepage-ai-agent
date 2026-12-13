@@ -795,6 +795,102 @@ link = "https://arxiv.org/abs/1011.0686"
 summary = "Sequential prediction problems such as imitation learning, where future observations depend on previous predictions (actions), violate the common i.i.d. assumptions made in statist"
 tags = ["vla"]
 
+[[paper]]
+abbr = "arxiv:1503.03832"
+title = "FaceNet: A Unified Embedding for Face Recognition and Clustering"
+title_zh = "—"
+date = "2015-03-12"
+source = "技能正文引用"
+authors = "Florian Schroff、Dmitry Kalenichenko、James Philbin"
+org = "—"
+link = "https://arxiv.org/abs/1503.03832"
+summary = "Despite significant recent advances in the field of face recognition, implementing face verification and recognition efficiently at scale presents serious chall"
+tags = ["face-recog"]
+
+[[paper]]
+abbr = "arxiv:1801.07698"
+title = "ArcFace: Additive Angular Margin Loss for Deep Face Recognition"
+title_zh = "—"
+date = "2018-01-23"
+source = "技能正文引用"
+authors = "Jiankang Deng、Jia Guo、Jing Yang 等"
+org = "—"
+link = "https://arxiv.org/abs/1801.07698"
+summary = "Recently, a popular line of research in face recognition is adopting margins in the well-established softmax loss function to maximize class separability. In th"
+tags = ["face-recog"]
+
+[[paper]]
+abbr = "arxiv:2302.05543"
+title = "Adding Conditional Control to Text-to-Image Diffusion Models"
+title_zh = "—"
+date = "2023-02-10"
+source = "技能正文引用"
+authors = "Lvmin Zhang、Anyi Rao、Maneesh Agrawala"
+org = "—"
+link = "https://arxiv.org/abs/2302.05543"
+summary = "We present ControlNet, a neural network architecture to add spatial conditioning controls to large, pretrained text-to-image diffusion models. ControlNet locks"
+tags = ["controlnet"]
+
+[[paper]]
+abbr = "arxiv:2309.06180"
+title = "Efficient Memory Management for Large Language Model Serving with PagedAttention"
+title_zh = "—"
+date = "2023-09-12"
+source = "技能正文引用"
+authors = "Woosuk Kwon、Zhuohan Li、Siyuan Zhuang 等"
+org = "—"
+link = "https://arxiv.org/abs/2309.06180"
+summary = "High throughput serving of large language models (LLMs) requires batching sufficiently many requests at a time. However, existing systems struggle because the k"
+tags = ["llm-deploy"]
+
+[[paper]]
+abbr = "arxiv:2211.12194"
+title = "SadTalker: Learning Realistic 3D Motion Coefficients for Stylized Audio-Driven Single Image Talking Face Animation"
+title_zh = "—"
+date = "2022-11-22"
+source = "技能正文引用"
+authors = "Wenxuan Zhang、Xiaodong Cun、Xuan Wang 等"
+org = "—"
+link = "https://arxiv.org/abs/2211.12194"
+summary = "Generating talking head videos through a face image and a piece of speech audio still contains many challenges. ie, unnatural head movement, distorted expressio"
+tags = ["avatar-gen"]
+
+[[paper]]
+abbr = "arxiv:2309.03897"
+title = "ProPainter: Improving Propagation and Transformer for Video Inpainting"
+title_zh = "—"
+date = "2023-09-07"
+source = "技能正文引用"
+authors = "Shangchen Zhou、Chongyi Li、Kelvin C. K. Chan 等"
+org = "—"
+link = "https://arxiv.org/abs/2309.03897"
+summary = "Flow-based propagation and spatiotemporal Transformer are two mainstream mechanisms in video inpainting (VI). Despite the effectiveness of these components, the"
+tags = ["video-edit"]
+
+[[paper]]
+abbr = "arxiv:2407.07111"
+title = "Diffusion Model-Based Video Editing: A Survey"
+title_zh = "—"
+date = "2024-06-26"
+source = "技能正文引用"
+authors = "Wenhao Sun、Rong-Cheng Tu、Jingyi Liao 等"
+org = "—"
+link = "https://arxiv.org/abs/2407.07111"
+summary = "The rapid development of diffusion models (DMs) has significantly advanced image and video applications, making \"what you want is what you see\" a reality. Among"
+tags = ["video-edit"]
+
+[[paper]]
+abbr = "arxiv:1911.02685"
+title = "A Comprehensive Survey on Transfer Learning"
+title_zh = "—"
+date = "2019-11-07"
+source = "技能正文引用"
+authors = "Fuzhen Zhuang、Zhiyuan Qi、Keyu Duan 等"
+org = "—"
+link = "https://arxiv.org/abs/1911.02685"
+summary = "Transfer learning aims at improving the performance of target learners on target domains by transferring the knowledge contained in different but related source"
+tags = ["transfer-learning"]
+
 # ---- 标签分组（预计算）：id = 技能点 id 或自由标签；命中技能点时带
 #      skill=技能名/level=等级/domain=首领域/color=领域主题色（可省）；
 #      papers = 组内论文简写（=上方 [[paper]].abbr）；组序 = 篇数降序→id 字典序
@@ -844,6 +940,15 @@ count = 2
 papers = ["arxiv:1506.02438", "arxiv:1502.05477"]
 
 [[tag]]
+id = "face-recog"
+skill = "人脸识别与分析"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+count = 2
+papers = ["arxiv:1503.03832", "arxiv:1801.07698"]
+
+[[tag]]
 id = "ff-3d"
 skill = "前馈几何基础模型"
 level = "高阶"
@@ -871,6 +976,15 @@ count = 2
 papers = ["arxiv:1506.02438", "arxiv:1502.05477"]
 
 [[tag]]
+id = "video-edit"
+skill = "视频编辑"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+count = 2
+papers = ["arxiv:2309.03897", "arxiv:2407.07111"]
+
+[[tag]]
 id = "agent-skills"
 skill = "Agent Skills"
 level = "进阶"
@@ -880,6 +994,15 @@ count = 1
 papers = ["Voyager"]
 
 [[tag]]
+id = "avatar-gen"
+skill = "数字人生成"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+count = 1
+papers = ["arxiv:2211.12194"]
+
+[[tag]]
 id = "code-as-action"
 skill = "代码即行动"
 level = "进阶"
@@ -887,6 +1010,15 @@ domain = "AI Agent"
 color = "#f472b6"
 count = 1
 papers = ["Voyager"]
+
+[[tag]]
+id = "controlnet"
+skill = "可控图像生成（ControlNet 类）"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+count = 1
+papers = ["arxiv:2302.05543"]
 
 [[tag]]
 id = "depth-est"
@@ -934,6 +1066,15 @@ count = 1
 papers = ["arxiv:2511.07820"]
 
 [[tag]]
+id = "llm-deploy"
+skill = "大模型推理框架与部署"
+level = "进阶"
+domain = "大小模型"
+color = "#a78bfa"
+count = 1
+papers = ["arxiv:2309.06180"]
+
+[[tag]]
 id = "pointcloud"
 skill = "点云处理与学习"
 level = "进阶"
@@ -950,6 +1091,15 @@ domain = "AI Agent"
 color = "#f472b6"
 count = 1
 papers = ["ReAct"]
+
+[[tag]]
+id = "transfer-learning"
+skill = "迁移学习"
+level = "基础"
+domain = "人工智能"
+color = "#38bdf8"
+count = 1
+papers = ["arxiv:1911.02685"]
 
 [[tag]]
 id = "vlm"
