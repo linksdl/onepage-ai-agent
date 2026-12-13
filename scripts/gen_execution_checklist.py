@@ -75,7 +75,6 @@ def main():
           "动手学强化学习": ["hrl", "hrl-code"], "动手学计算机视觉": ["hcv"], "动手学自然语言处理": ["hnlp"],
           "动手学深度学习": ["wu-dl"], "动手学数据结构与算法": ["hods-code"]}
     pending_courses = [
-        ("《强化学习》RLbook2020", "RL Books/RLbook2020.pdf", "未处理"),
         ("自动驾驶课程库", "AutoDrive/*", "未处理"),
         ("深蓝学院 /具身课程讲义", "PhyAI-shenlan 与 PhyAIs/*", "未处理"),
     ]
@@ -139,6 +138,11 @@ def main():
     dl_st = "已完成" if dl_done >= dl_total else "进行中"
     dl_note = f"正文块 {mk.get('dl-notes', 0)} 个（{dl_done}/{dl_total} 章，PDF 文本抽取，公式为线性化文本）；重跑只校验落点 |" if dl_done >= dl_total else f"正文块 {mk.get('dl-notes', 0)} 个（已迁移 {dl_done}/{dl_total} 章） |"
     L.append(f"| 《深度学习》花书（原理与代码实现） | {dl_total} | {dl_st} | {dl_note}")
+    # Sutton & Barto《Reinforcement Learning: An Introduction》2nd ed.（本地 RL Books/RLbook2020.pdf，17 章）
+    rl_done = mk.get("rl-book", 0)
+    rl_st = "已完成" if rl_done >= 17 else "进行中"
+    rl_note = f"正文块 {rl_done} 个（{rl_done}/17 章，英文全文 PDF 抽取，数学字形已映射、公式为线性化文本）；重跑只校验落点 |" if rl_done >= 17 else f"正文块 {rl_done} 个（已迁移 {rl_done}/17 章） |"
+    L.append(f"| 《强化学习》Sutton & Barto 第二版 | 17 | {rl_st} | {rl_note}")
     for name, path, note in pending_courses:
         L.append(f"| {name} | — | 未完成 | {note}（`{path}`） |")
     L += ["", "## B · 面试题 → 面试导航", "", "| 题库 | 题数 | 已挂技能点 | 状态 |", "|---|---|---|---|"]
