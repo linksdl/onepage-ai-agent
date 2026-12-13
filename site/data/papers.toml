@@ -891,6 +891,42 @@ link = "https://arxiv.org/abs/1911.02685"
 summary = "Transfer learning aims at improving the performance of target learners on target domains by transferring the knowledge contained in different but related source"
 tags = ["transfer-learning"]
 
+[[paper]]
+abbr = "GAIL"
+title = "Generative Adversarial Imitation Learning"
+title_zh = "生成对抗模仿学习"
+date = "2016-06-10"
+source = "技能正文引用"
+authors = "Jonathan Ho、Stefano Ermon"
+org = "—"
+link = "https://arxiv.org/abs/1606.03476"
+summary = "把模仿学习表述为占用度量匹配，用判别器区分专家与策略轨迹并对抗训练，直接从示范中学策略而无需手工奖励；GAIL 算法原始论文"
+tags = ["gail", "il"]
+
+[[paper]]
+abbr = "AIRL"
+title = "Learning Robust Rewards with Adversarial Inverse Reinforcement Learning"
+title_zh = "用对抗逆强化学习学习鲁棒奖励"
+date = "2017-10-30"
+source = "技能正文引用"
+authors = "Justin Fu、Katie Luo、Sergey Levine"
+org = "—"
+link = "https://arxiv.org/abs/1710.11248"
+summary = "提出对抗逆强化学习，从专家示范中恢复可迁移的鲁棒奖励函数，解决奖励随环境动态变化而失效的问题；与 GAIL 同属对抗式模仿学习"
+tags = ["gail", "il"]
+
+[[paper]]
+abbr = "Imitation Survey"
+title = "A Survey of Imitation Learning: Algorithms, Recent Developments, and Challenges"
+title_zh = "模仿学习综述：算法、近期进展与挑战"
+date = "2023-09-05"
+source = "技能正文引用"
+authors = "Maryam Zare、Parham M. Kebria、Abbas Khosravi、Saeid Nahavandi"
+org = "—"
+link = "https://arxiv.org/abs/2309.02473"
+summary = "系统综述模仿学习算法、近期进展与挑战，覆盖行为克隆、逆强化学习与对抗式方法等主线，适合建立模仿学习全景认知"
+tags = ["gail", "il"]
+
 # ---- 标签分组（预计算）：id = 技能点 id 或自由标签；命中技能点时带
 #      skill=技能名/level=等级/domain=首领域/color=领域主题色（可省）；
 #      papers = 组内论文简写（=上方 [[paper]].abbr）；组序 = 篇数降序→id 字典序
@@ -929,6 +965,24 @@ domain = "人工智能"
 color = "#38bdf8"
 count = 6
 papers = ["arxiv:2410.19113", "arxiv:2302.02948", "arxiv:1812.05905", "arxiv:1802.09477", "arxiv:1509.06461", "arxiv:1509.02971"]
+
+[[tag]]
+id = "gail"
+skill = "GAIL"
+level = "高阶"
+domain = "具身智能"
+color = "#00ff9d"
+count = 3
+papers = ["GAIL", "AIRL", "Imitation Survey"]
+
+[[tag]]
+id = "il"
+skill = "模仿学习"
+level = "进阶"
+domain = "具身智能"
+color = "#00ff9d"
+count = 3
+papers = ["GAIL", "AIRL", "Imitation Survey"]
 
 [[tag]]
 id = "a2c"

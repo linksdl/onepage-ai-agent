@@ -38,29 +38,59 @@ def mark_of(key):
     return f"<!-- course-full-migration:d2l:{key} -->"
 
 
+# 公开站（zh.d2l.ai）已下线的图：改用站内静态副本（随正文一起部署到 site/static/img/d2l/）
+IMG_FALLBACK = {
+    "blocks.svg", "cat-dog-pixels.png", "residual-block.svg", "resnet-block.svg", "resnet18.svg",
+}
+CITE_RE = re.compile(r':cite:`([A-Za-z0-9.]+?)(?:\*\d*)?`')
+
+
+def _cite(mm):
+    """文献引用键 He.Zhang.Ren.ea.2016 → He 等（2016）。"""
+    parts = mm.group(1).split('.')
+    year = parts[-1] if re.match(r'\d{4}', parts[-1]) else ''
+    who = parts[0] + (' 等' if len(parts) > 2 else '')
+    return f"{who}（{year}）" if year else who
+
+
 def adapt(raw):
-    """结构适配：锚点标签 / 图片地址 / tab 指令 / 代码围栏 / 标题降级。正文一字不改。"""
+    """结构适配：锚点标签 / 图片地址 / tab 指令 / 交叉引用 / 代码围栏 / 标题降级。正文一字不改。"""
     out, in_code = [], False
     for ln in raw.splitlines():
         s = ln.strip()
-        if not in_code and re.match(r'^:{1,2}(label|eqlabel|cite):', s):
-            continue                                      # 内部锚点，无正文含义
-        m = re.match(r'^```{[^}]*\.(\w+)[^}]*}\s*$', s)   # ```{.python .input} → ```python
-        if m:
-            out.append('```' + m.group(1)); in_code = True; continue
-        if s.startswith('```') or s.startswith('~~~'):
-            in_code = not in_code
-            out.append(ln); continue
         if in_code:
+            out.append(ln)
+            if s.startswith('```') or s.startswith('~~~'):
+                in_code = False
+            continue
+        if re.match(r'^:{1,2}(label|eqlabel):', s):
+            continue                                      # 内部锚点，无正文含义
+        m = re.match(r'^(`{3,}|~{3,})\s*\{(.*)\}\s*$', s)   # ```{.python .input} → ```python
+        if m:
+            langs = [c[1:] for c in m.group(2).split() if c.startswith('.') and c[1:] not in ('input', 'numberLines')]
+            out.append(m.group(1)[0] * 3 + (langs[0] if langs else 'python')); in_code = True; continue
+        if s.startswith('```') or s.startswith('~~~'):
+            in_code = True
             out.append(ln); continue
-        # 图片：相对路径 → 公开站地址；去掉 d2l 专属宽度指令
-        ln = re.sub(r'(\]\()\.\./img/', lambda mm: mm.group(1) + IMG_URL, ln)
+        # 图片：公开站地址；公开站已下线的图用站内静态副本；去掉宽度指令
+        def _img(mm):
+            name = mm.group(2)
+            url = f"/img/d2l/{name}" if name in IMG_FALLBACK else IMG_URL + name
+            return mm.group(1) + url
+        ln = re.sub(r'(\]\()\.\./img/([^)\s]+)', _img, ln)
         ln = re.sub(r'\s+:width:`[^`]*`\s*$', '', ln)
         m = re.match(r'^:begin_tab:`([a-z, ]+)`\s*$', s)   # 多框架 tab → 可见的框架标识
         if m:
             out.append(f"**〔{m.group(1).strip()}〕**"); continue
         if s == ':end_tab:':
             continue
+        # 交叉引用：图/表/公式指向本页对象；章节引用指向本教材其它章节
+        ln = re.sub(r':eqref:`[^`]*`', '上式', ln)
+        ln = re.sub(r':numref:`eq_[-\w]+`', '上式', ln)
+        ln = re.sub(r':numref:`(?:fig|tab)_[-\w]+`', '下图', ln)
+        ln = re.sub(r':numref:`(?:sec|subsec|chap)_[-\w]+`', '相关章节', ln)
+        ln = re.sub(r':numref:`[-\w]+`', '下图', ln)
+        ln = CITE_RE.sub(_cite, ln)
         if re.match(r'^#\s', ln):                         # 章节一级标题 → 节标题已表达
             continue
         m = re.match(r'^(#{2,5})(\s)', ln)
@@ -80,7 +110,7 @@ def migrate(key, rel):
     mt = re.search(r'(?m)^#\s+(.+?)\s*$', raw)
     title = mt.group(1).strip() if mt else key
     t = adapt(raw)
-    for bad in ('/Users/', 'shengdaolin', 'Techs/', '../img/', ':begin_tab:', ':end_tab:', ':label:', '{.input}'):
+    for bad in ('/Users/', 'shengdaolin', 'Techs/', '../img/', ':begin_tab:', ':end_tab:', ':label:', '{.input}', ':numref:', ':cite:', '../img/'):
         if bad in t:
             return None, f"结构适配残留 {bad}，拒绝迁移"
     return f"{mark_of(key)}\n## {title}\n\n{t}\n", None
@@ -93,15 +123,18 @@ def apply(sid, sec, key):
     t = open(p, encoding='utf-8').read()
     start = t.find(mark_of(key))
     if start >= 0:                                       # 幂等：替换本章节已有的整节
-        nxt = re.compile(r'(?m)^<!-- course-full-migration:|^## ').search(t, start + len(mark_of(key)))
+        head_end = t.index('\n', start) + 1          # 跳过本节自己的节标题行
+        nxt = re.compile(r'(?m)^<!-- course-full-migration:|^## ').search(t, t.index('\n', head_end) + 1)
         end = nxt.start() if nxt else len(t)
-        new = t[:start] + sec + '\n' + t[end:].lstrip('\n')
+        new = t[:start] + sec + '\n' + t[end:]
     else:
         m = RES_HEADS.search(t)
         if m:
             new = t[:m.start()] + sec + '\n' + t[m.start():]
         else:
             new = t.rstrip('\n') + '\n\n' + sec
+    if new == t:                                         # 内容未变：不动版本号
+        return True, "内容一致，跳过"
     new = re.sub(r'(?m)^version = \d+',
                  lambda mm: f"version = {int(mm.group().split('=')[1]) + 1}", new, count=1)
     today = datetime.date.today().isoformat()

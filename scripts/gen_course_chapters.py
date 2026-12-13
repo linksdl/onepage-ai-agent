@@ -40,7 +40,7 @@ def main():
 
     text = SRC.read_text(encoding="utf-8")
     body = text.split("## 映射表", 1)[1] if "## 映射表" in text else text
-    rows: list[tuple[str, int, str, list[str]]] = []
+    rows: list[tuple[str, str | int, str, list[str]]] = []
     for line in body.splitlines():
         line = line.strip()
         if not line.startswith("|"):
@@ -49,10 +49,9 @@ def main():
         if len(cells) < 4 or cells[0] in ("课程", "---") or set(cells[0]) <= set("-: "):
             continue
         course, ch, title, skills_cell = cells[0], cells[1], cells[2], cells[3]
-        try:
-            ch_no = int(ch)
-        except ValueError:
+        if not re.fullmatch(r"\d+(?:\.\d+)?", ch):   # 整数章号或「章.节」编号（如 2.5）
             continue
+        ch_no: str | int = int(ch) if "." not in ch else ch
         skills = [m.group(1) for m in re.finditer(r"`([a-z0-9-]+)`", skills_cell)]
         rows.append((course, ch_no, title, skills))
 
@@ -63,8 +62,8 @@ def main():
         for sid in skills:
             if sid not in skill_ids:
                 errs.append(f"[{course} 第{ch_no}章] 引用不存在的技能点：{sid}")
-    seen: set[tuple[str, int]] = set()
-    for course, ch_no, _, _ in rows:
+    seen: set[tuple[str, str | int]] = set()
+    for course, ch_no, _, _ in sorted(rows, key=lambda r: (r[0], [int(x) for x in str(r[1]).split('.')])):
         if (course, ch_no) in seen:
             errs.append(f"课程「{course}」章号重复：第{ch_no}章")
         seen.add((course, ch_no))
@@ -74,7 +73,7 @@ def main():
         raise SystemExit(f"校验未通过，共 {len(errs)} 处错误——未生成 {OUT}")
 
     # 按课程分组，课程内按章号升序
-    courses: dict[str, list[tuple[int, str, list[str]]]] = {}
+    courses: dict[str, list[tuple[str | int, str, list[str]]]] = {}
     for course, ch_no, title, skills in rows:
         courses.setdefault(course, []).append((ch_no, title, skills))
 
@@ -86,7 +85,7 @@ def main():
         L.append("")
         for ch_no, title, skills in sorted(chs):
             L.append("[[course.chapters]]")
-            L.append(f"no = {ch_no}")
+            L.append(f"no = {ch_no}" if isinstance(ch_no, int) else f"no = \"{ch_no}\"")
             L.append(f'title = "{esc(title)}"')
             arr = ", ".join(f'"{s}"' for s in skills)
             L.append(f"skills = [{arr}]")

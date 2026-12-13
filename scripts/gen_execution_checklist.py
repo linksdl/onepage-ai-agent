@@ -75,7 +75,6 @@ def main():
           "动手学强化学习": ["hrl", "hrl-code"], "动手学计算机视觉": ["hcv"], "动手学自然语言处理": ["hnlp"],
           "动手学深度学习": ["wu-dl"]}
     pending_courses = [
-        ("《动手学深度学习》李沐版", "AI Basics/Dive_Into_Deep_Learning-Pytorch/Version2/d2l-zh-master", "课程库最大缺口，尚未 1:1 进技能正文"),
         ("《深度学习》花书 12 章 PDF", "AI Basics/DeepLearning-master", "已读，未 1:1 进技能正文"),
         ("《强化学习》RLbook2020", "RL Books/RLbook2020.pdf", "未处理"),
         ("吴恩达 LLM 系列课程", "Learning/LLMs-Interview/课程 与 LLMs/llm-cookbook", "未进技能正文"),
@@ -111,6 +110,14 @@ def main():
             L.append(f"| {c} | {len(v)} | 已完成 | 正文块 {sum(mk[k] for k in keys)} 个；重跑只校验落点 |")
         else:
             L.append(f"| {c} | {len(v)} | 未完成 | 只有课程映射，正文未迁移 |")
+    # 李沐《动手学深度学习》：按正文里的 d2l 小节标记计进度（分母 = 课程小节 md 数，不含 index/_origin）
+    d2l_total = 0
+    for dp, dn, fn in os.walk(os.path.join("/Users/shengdaolin/Techs", "AI Basics/Dive_Into_Deep_Learning-Pytorch/Version2/d2l-zh-master/d2l-zh-master")):
+        if os.sep + "img" in dp:
+            continue
+        d2l_total += sum(1 for f in fn if f.endswith(".md") and not f.startswith("index") and not f.endswith("_origin.md"))
+    d2l_done = sum(v for k, v in mk.items() if k == "d2l")
+    L.append(f"| 《动手学深度学习》李沐版 | {d2l_total} | 进行中 | 正文块 {d2l_done} 个（已迁移 {d2l_done}/{d2l_total} 节，其余待后续批次） |")
     for name, path, note in pending_courses:
         L.append(f"| {name} | — | 未完成 | {note}（`{path}`） |")
     L += ["", "## B · 面试题 → 面试导航", "", "| 题库 | 题数 | 已挂技能点 | 状态 |", "|---|---|---|---|"]

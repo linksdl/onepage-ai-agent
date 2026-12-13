@@ -836,3 +836,57 @@ skills = ["embedding"]
 no = 16
 title = "序列模型与注意力机制"
 skills = ["tf-attention"]
+
+[[course]]
+name = "动手学深度学习（李沐版）"
+chapter_count = 10
+
+[[course.chapters]]
+no = "2.1"
+title = "数据操作"
+skills = ["numpy"]
+
+[[course.chapters]]
+no = "2.2"
+title = "数据预处理"
+skills = ["pandas"]
+
+[[course.chapters]]
+no = "2.4"
+title = "微积分"
+skills = ["math-calc"]
+
+[[course.chapters]]
+no = "2.5"
+title = "自动微分"
+skills = ["pt-autograd"]
+
+[[course.chapters]]
+no = "2.6"
+title = "概率"
+skills = ["math-prob"]
+
+[[course.chapters]]
+no = "3.5"
+title = "图像分类数据集"
+skills = ["pt-data"]
+
+[[course.chapters]]
+no = "4.1"
+title = "层和块"
+skills = ["pytorch"]
+
+[[course.chapters]]
+no = "4.5"
+title = "读写文件"
+skills = ["pytorch"]
+
+[[course.chapters]]
+no = "7.5"
+title = "批量规范化"
+skills = ["norm"]
+
+[[course.chapters]]
+no = "7.6"
+title = "残差网络（ResNet）"
+skills = ["residual"]

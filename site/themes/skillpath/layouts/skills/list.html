@@ -103,7 +103,7 @@
     <ol class="tb-chapters">
       {{ range $ch := $c.chapters }}
       <li class="tb-chapter">
-        <span class="tb-no">第 {{ $ch.no }} 章</span>
+        <span class="tb-no">{{ if in (string $ch.no) "." }}§{{ $ch.no }}{{ else }}第 {{ $ch.no }} 章{{ end }}</span>
         <span class="tb-title">{{ $ch.title }}</span>
         <span class="tb-skills">
           {{ range $sid := $ch.skills }}{{ with index $skills $sid }}

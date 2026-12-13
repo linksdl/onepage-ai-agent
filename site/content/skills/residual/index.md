@@ -6,8 +6,8 @@ level = "基础"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 22:13"
-version = 3
+updated_at = "2026-12-13 22:20"
+version = 4
 description = "残差连接：用捷径把输入直接加到输出上，为梯度开一条高速路，让上百层网络可训练。含残差块公式与梯度推导、退化问题、Bottleneck/Pre-Activation 结构、与 LayerNorm 残差流的关系（Pre/Post-Norm）、DenseNet 密集连接对比。"
 math = true
 +++
@@ -110,9 +110,9 @@ $$f^*_\mathcal{F} := \mathop{\mathrm{argmin}}_f L(\mathbf{X}, \mathbf{y}, f) \te
 换句话说，我们预计$f^*_{\mathcal{F}'}$比$f^*_{\mathcal{F}}$“更近似”。
 然而，如果$\mathcal{F} \not\subseteq \mathcal{F}'$，则无法保证新的体系“更近似”。
 事实上，$f^*_{\mathcal{F}'}$可能更糟：
-如 :numref:`fig_functionclasses`所示，对于非嵌套函数（non-nested function）类，较复杂的函数类并不总是向“真”函数$f^*$靠拢（复杂度由$\mathcal{F}_1$向$\mathcal{F}_6$递增）。
-在 :numref:`fig_functionclasses`的左边，虽然$\mathcal{F}_3$比$\mathcal{F}_1$更接近$f^*$，但$\mathcal{F}_6$却离的更远了。
-相反对于 :numref:`fig_functionclasses`右侧的嵌套函数（nested function）类$\mathcal{F}_1 \subseteq \ldots \subseteq \mathcal{F}_6$，我们可以避免上述问题。
+如 下图所示，对于非嵌套函数（non-nested function）类，较复杂的函数类并不总是向“真”函数$f^*$靠拢（复杂度由$\mathcal{F}_1$向$\mathcal{F}_6$递增）。
+在 下图的左边，虽然$\mathcal{F}_3$比$\mathcal{F}_1$更接近$f^*$，但$\mathcal{F}_6$却离的更远了。
+相反对于 下图右侧的嵌套函数（nested function）类$\mathcal{F}_1 \subseteq \ldots \subseteq \mathcal{F}_6$，我们可以避免上述问题。
 
 ![对于非嵌套函数类，较复杂（由较大区域表示）的函数类不能保证更接近“真”函数（ $f^*$ ）。这种现象在嵌套函数类中不会发生。](https://zh.d2l.ai/img/functionclasses.svg)
 
@@ -120,7 +120,7 @@ $$f^*_\mathcal{F} := \mathop{\mathrm{argmin}}_f L(\mathbf{X}, \mathbf{y}, f) \te
 对于深度神经网络，如果我们能将新添加的层训练成*恒等映射*（identity function）$f(\mathbf{x}) = \mathbf{x}$，新模型和原模型将同样有效。
 同时，由于新模型可能得出更优的解来拟合训练数据集，因此添加层似乎更容易降低训练误差。
 
-针对这一问题，何恺明等人提出了*残差网络*（ResNet） :cite:`He.Zhang.Ren.ea.2016`。
+针对这一问题，何恺明等人提出了*残差网络*（ResNet） He 等（2016）。
 它在2015年的ImageNet图像识别挑战赛夺魁，并深刻影响了后来的深度神经网络的设计。
 残差网络的核心思想是：每个附加层都应该更容易地包含原始函数作为其元素之一。
 于是，*残差块*（residual blocks）便诞生了，这个设计对如何建立深层神经网络产生了深远的影响。
@@ -128,15 +128,15 @@ $$f^*_\mathcal{F} := \mathop{\mathrm{argmin}}_f L(\mathbf{X}, \mathbf{y}, f) \te
 
 ### (**残差块**)
 
-让我们聚焦于神经网络局部：如图 :numref:`fig_residual_block`所示，假设我们的原始输入为$x$，而希望学出的理想映射为$f(\mathbf{x})$（作为 :numref:`fig_residual_block`上方激活函数的输入）。
- :numref:`fig_residual_block`左图虚线框中的部分需要直接拟合出该映射$f(\mathbf{x})$，而右图虚线框中的部分则需要拟合出残差映射$f(\mathbf{x}) - \mathbf{x}$。
+让我们聚焦于神经网络局部：如图 下图所示，假设我们的原始输入为$x$，而希望学出的理想映射为$f(\mathbf{x})$（作为 下图上方激活函数的输入）。
+ 下图左图虚线框中的部分需要直接拟合出该映射$f(\mathbf{x})$，而右图虚线框中的部分则需要拟合出残差映射$f(\mathbf{x}) - \mathbf{x}$。
 残差映射在现实中往往更容易优化。
-以本节开头提到的恒等映射作为我们希望学出的理想映射$f(\mathbf{x})$，我们只需将 :numref:`fig_residual_block`中右图虚线框内上方的加权运算（如仿射）的权重和偏置参数设成0，那么$f(\mathbf{x})$即为恒等映射。
+以本节开头提到的恒等映射作为我们希望学出的理想映射$f(\mathbf{x})$，我们只需将 下图中右图虚线框内上方的加权运算（如仿射）的权重和偏置参数设成0，那么$f(\mathbf{x})$即为恒等映射。
 实际中，当理想映射$f(\mathbf{x})$极接近于恒等映射时，残差映射也易于捕捉恒等映射的细微波动。
- :numref:`fig_residual_block`右图是ResNet的基础架构--*残差块*（residual block）。
+ 下图右图是ResNet的基础架构--*残差块*（residual block）。
 在残差块中，输入可通过跨层数据线路更快地向前传播。
 
-![一个正常块（左图）和一个残差块（右图）。](https://zh.d2l.ai/img/residual-block.svg)
+![一个正常块（左图）和一个残差块（右图）。](/img/d2l/residual-block.svg)
 
 ResNet沿用了VGG完整的$3\times 3$卷积层设计。
 残差块里首先有2个有相同输出通道数的$3\times 3$卷积层。
@@ -146,7 +146,7 @@ ResNet沿用了VGG完整的$3\times 3$卷积层设计。
 如果想改变通道数，就需要引入一个额外的$1\times 1$卷积层来将输入变换成需要的形状后再做相加运算。
 残差块的实现如下：
 
-```input
+```python
 from d2l import mxnet as d2l
 from mxnet import np, npx
 from mxnet.gluon import nn
@@ -174,7 +174,7 @@ class Residual(nn.Block):  #@save
         return npx.relu(Y + X)
 ```
 
-```input
+```python
 #@tab pytorch
 from d2l import torch as d2l
 import torch
@@ -206,7 +206,7 @@ class Residual(nn.Module):  #@save
         return F.relu(Y)
 ```
 
-```input
+```python
 #@tab tensorflow
 from d2l import tensorflow as d2l
 import tensorflow as tf
@@ -234,7 +234,7 @@ class Residual(tf.keras.Model):  #@save
         return tf.keras.activations.relu(Y)
 ```
 
-```input
+```python
 #@tab paddle
 from d2l import paddle as d2l
 import warnings
@@ -269,22 +269,22 @@ class Residual(nn.Layer):  #@save
         return F.relu(Y)
 ```
 
-如 :numref:`fig_resnet_block`所示，此代码生成两种类型的网络：
+如 下图所示，此代码生成两种类型的网络：
 一种是当`use_1x1conv=False`时，应用ReLU非线性函数之前，将输入添加到输出。
 另一种是当`use_1x1conv=True`时，添加通过$1 \times 1$卷积调整通道和分辨率。
 
-![包含以及不包含 $1 \times 1$ 卷积层的残差块。](https://zh.d2l.ai/img/resnet-block.svg)
+![包含以及不包含 $1 \times 1$ 卷积层的残差块。](/img/d2l/resnet-block.svg)
 
 下面我们来查看[**输入和输出形状一致**]的情况。
 
-```input
+```python
 blk = Residual(3)
 blk.initialize()
 X = np.random.uniform(size=(4, 3, 6, 6))
 blk(X).shape
 ```
 
-```input
+```python
 #@tab pytorch
 blk = Residual(3,3)
 X = torch.rand(4, 3, 6, 6)
@@ -292,7 +292,7 @@ Y = blk(X)
 Y.shape
 ```
 
-```input
+```python
 #@tab tensorflow
 blk = Residual(3)
 X = tf.random.uniform((4, 6, 6, 3))
@@ -300,7 +300,7 @@ Y = blk(X)
 Y.shape
 ```
 
-```input
+```python
 #@tab paddle
 blk = Residual(3, 3)
 X = paddle.rand([4, 3, 6, 6])
@@ -310,25 +310,25 @@ Y.shape
 
 我们也可以在[**增加输出通道数的同时，减半输出的高和宽**]。
 
-```input
+```python
 blk = Residual(6, use_1x1conv=True, strides=2)
 blk.initialize()
 blk(X).shape
 ```
 
-```input
+```python
 #@tab pytorch
 blk = Residual(3,6, use_1x1conv=True, strides=2)
 blk(X).shape
 ```
 
-```input
+```python
 #@tab tensorflow
 blk = Residual(6, use_1x1conv=True, strides=2)
 blk(X).shape
 ```
 
-```input
+```python
 #@tab paddle
 blk = Residual(3, 6, use_1x1conv=True, strides=2)
 blk(X).shape
@@ -340,21 +340,21 @@ ResNet的前两层跟之前介绍的GoogLeNet中的一样：
 在输出通道数为64、步幅为2的$7 \times 7$卷积层后，接步幅为2的$3 \times 3$的最大汇聚层。
 不同之处在于ResNet每个卷积层后增加了批量规范化层。
 
-```input
+```python
 net = nn.Sequential()
 net.add(nn.Conv2D(64, kernel_size=7, strides=2, padding=3),
         nn.BatchNorm(), nn.Activation('relu'),
         nn.MaxPool2D(pool_size=3, strides=2, padding=1))
 ```
 
-```input
+```python
 #@tab pytorch
 b1 = nn.Sequential(nn.Conv2d(1, 64, kernel_size=7, stride=2, padding=3),
                    nn.BatchNorm2d(64), nn.ReLU(),
                    nn.MaxPool2d(kernel_size=3, stride=2, padding=1))
 ```
 
-```input
+```python
 #@tab tensorflow
 b1 = tf.keras.models.Sequential([
     tf.keras.layers.Conv2D(64, kernel_size=7, strides=2, padding='same'),
@@ -363,7 +363,7 @@ b1 = tf.keras.models.Sequential([
     tf.keras.layers.MaxPool2D(pool_size=3, strides=2, padding='same')])
 ```
 
-```input
+```python
 #@tab paddle
 b1 = nn.Sequential(nn.Conv2D(1, 64, kernel_size=7, stride=2, padding=3),
                    nn.BatchNorm2D(64), nn.ReLU(),
@@ -378,7 +378,7 @@ ResNet则使用4个由残差块组成的模块，每个模块使用若干个同�
 
 下面我们来实现这个模块。注意，我们对第一个模块做了特别处理。
 
-```input
+```python
 def resnet_block(num_channels, num_residuals, first_block=False):
     blk = nn.Sequential()
     for i in range(num_residuals):
@@ -389,7 +389,7 @@ def resnet_block(num_channels, num_residuals, first_block=False):
     return blk
 ```
 
-```input
+```python
 #@tab pytorch
 def resnet_block(input_channels, num_channels, num_residuals,
                  first_block=False):
@@ -403,7 +403,7 @@ def resnet_block(input_channels, num_channels, num_residuals,
     return blk
 ```
 
-```input
+```python
 #@tab tensorflow
 class ResnetBlock(tf.keras.layers.Layer):
     def __init__(self, num_channels, num_residuals, first_block=False,
@@ -423,7 +423,7 @@ class ResnetBlock(tf.keras.layers.Layer):
         return X
 ```
 
-```input
+```python
 #@tab paddle
 def resnet_block(input_channels, num_channels, num_residuals,
                  first_block=False):
@@ -440,14 +440,14 @@ def resnet_block(input_channels, num_channels, num_residuals,
 
 接着在ResNet加入所有残差块，这里每个模块使用2个残差块。
 
-```input
+```python
 net.add(resnet_block(64, 2, first_block=True),
         resnet_block(128, 2),
         resnet_block(256, 2),
         resnet_block(512, 2))
 ```
 
-```input
+```python
 #@tab pytorch, paddle
 b2 = nn.Sequential(*resnet_block(64, 64, 2, first_block=True))
 b3 = nn.Sequential(*resnet_block(64, 128, 2))
@@ -455,7 +455,7 @@ b4 = nn.Sequential(*resnet_block(128, 256, 2))
 b5 = nn.Sequential(*resnet_block(256, 512, 2))
 ```
 
-```input
+```python
 #@tab tensorflow
 b2 = ResnetBlock(64, 2, first_block=True)
 b3 = ResnetBlock(128, 2)
@@ -465,18 +465,18 @@ b5 = ResnetBlock(512, 2)
 
 最后，与GoogLeNet一样，在ResNet中加入全局平均汇聚层，以及全连接层输出。
 
-```input
+```python
 net.add(nn.GlobalAvgPool2D(), nn.Dense(10))
 ```
 
-```input
+```python
 #@tab pytorch
 net = nn.Sequential(b1, b2, b3, b4, b5,
                     nn.AdaptiveAvgPool2d((1,1)),
                     nn.Flatten(), nn.Linear(512, 10))
 ```
 
-```input
+```python
 #@tab tensorflow
 # 回想之前我们定义一个函数，以便用它在tf.distribute.MirroredStrategy的范围，
 # 来利用各种计算资源，例如gpu。另外，尽管我们已经创建了b1、b2、b3、b4、b5，
@@ -498,7 +498,7 @@ def net():
         tf.keras.layers.Dense(units=10)])
 ```
 
-```input
+```python
 #@tab paddle
 net = nn.Sequential(b1, b2, b3, b4, b5, 
                     nn.AdaptiveAvgPool2D((1, 1)),
@@ -510,14 +510,14 @@ net = nn.Sequential(b1, b2, b3, b4, b5,
 因此，这种模型通常被称为ResNet-18。
 通过配置不同的通道数和模块里的残差块数可以得到不同的ResNet模型，例如更深的含152层的ResNet-152。
 虽然ResNet的主体架构跟GoogLeNet类似，但ResNet架构更简单，修改也更方便。这些因素都导致了ResNet迅速被广泛使用。
- :numref:`fig_resnet18`描述了完整的ResNet-18。
+ 下图描述了完整的ResNet-18。
 
-![ResNet-18 架构](https://zh.d2l.ai/img/resnet18.svg)
+![ResNet-18 架构](/img/d2l/resnet18.svg)
 
 在训练ResNet之前，让我们[**观察一下ResNet中不同模块的输入形状是如何变化的**]。
 在之前所有架构中，分辨率降低，通道数量增加，直到全局平均汇聚层聚集所有特征。
 
-```input
+```python
 X = np.random.uniform(size=(1, 1, 224, 224))
 net.initialize()
 for layer in net:
@@ -525,7 +525,7 @@ for layer in net:
     print(layer.name, 'output shape:\t', X.shape)
 ```
 
-```input
+```python
 #@tab pytorch
 X = torch.rand(size=(1, 1, 224, 224))
 for layer in net:
@@ -533,7 +533,7 @@ for layer in net:
     print(layer.__class__.__name__,'output shape:\t', X.shape)
 ```
 
-```input
+```python
 #@tab tensorflow
 X = tf.random.uniform(shape=(1, 224, 224, 1))
 for layer in net().layers:
@@ -541,7 +541,7 @@ for layer in net().layers:
     print(layer.__class__.__name__,'output shape:\t', X.shape)
 ```
 
-```input
+```python
 #@tab paddle
 X = paddle.rand(shape=(1, 1, 224, 224))
 for layer in net:
@@ -553,7 +553,7 @@ for layer in net:
 
 同之前一样，我们在Fashion-MNIST数据集上训练ResNet。
 
-```input
+```python
 #@tab all
 lr, num_epochs, batch_size = 0.05, 10, 256
 train_iter, test_iter = d2l.load_data_fashion_mnist(batch_size, resize=96)
@@ -569,10 +569,10 @@ d2l.train_ch6(net, train_iter, test_iter, num_epochs, lr, d2l.try_gpu())
 
 ### 练习
 
-1.  :numref:`fig_inception`中的Inception块与残差块之间的主要区别是什么？在删除了Inception块中的一些路径之后，它们是如何相互关联的？
-1. 参考ResNet论文 :cite:`He.Zhang.Ren.ea.2016`中的表1，以实现不同的变体。
+1.  下图中的Inception块与残差块之间的主要区别是什么？在删除了Inception块中的一些路径之后，它们是如何相互关联的？
+1. 参考ResNet论文 He 等（2016）中的表1，以实现不同的变体。
 1. 对于更深层次的网络，ResNet引入了“bottleneck”架构来降低模型复杂性。请试着去实现它。
-1. 在ResNet的后续版本中，作者将“卷积层、批量规范化层和激活层”架构更改为“批量规范化层、激活层和卷积层”架构。请尝试做这个改进。详见 :cite:`He.Zhang.Ren.ea.2016*1`中的图1。
+1. 在ResNet的后续版本中，作者将“卷积层、批量规范化层和激活层”架构更改为“批量规范化层、激活层和卷积层”架构。请尝试做这个改进。详见 He 等（2016）中的图1。
 1. 为什么即使函数类是嵌套的，我们仍然要限制增加函数的复杂性呢？
 
 **〔mxnet〕**

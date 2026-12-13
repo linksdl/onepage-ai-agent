@@ -1059,6 +1059,69 @@ level = "基础"
 domain = "人工智能"
 color = "#38bdf8"
 
+[[resource.skill]]
+id = "numpy"
+name = "NumPy"
+level = "基础"
+domain = "工具平台"
+color = "#facc15"
+
+[[resource.skill]]
+id = "pandas"
+name = "Pandas"
+level = "基础"
+domain = "工具平台"
+color = "#facc15"
+
+[[resource.skill]]
+id = "math-calc"
+name = "多元微积分"
+level = "入门"
+domain = "算法基础"
+color = "#60a5fa"
+
+[[resource.skill]]
+id = "pt-autograd"
+name = "PyTorch autograd"
+level = "基础"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "math-prob"
+name = "概率与统计"
+level = "入门"
+domain = "算法基础"
+color = "#60a5fa"
+
+[[resource.skill]]
+id = "pytorch"
+name = "PyTorch"
+level = "进阶"
+domain = "工具平台"
+color = "#facc15"
+
+[[resource.skill]]
+id = "pt-data"
+name = "DataLoader"
+level = "基础"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "norm"
+name = "归一化层"
+level = "入门"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "residual"
+name = "残差连接"
+level = "基础"
+domain = "人工智能"
+color = "#38bdf8"
+
 
 [[resource]]
 id = "cs224n"
@@ -2797,6 +2860,7 @@ link = "https://huggingface.co/learn/agents-course"
 
 [[skill_resource]]
 id = "gail"
+paper = ["GAIL", "AIRL", "Imitation Survey"]
 [[skill_resource.res]]
 name = "动手学强化学习"
 type = "课程"
@@ -2920,6 +2984,7 @@ link = "https://github.com/NVlabs/GR00T-WholeBodyControl"
 
 [[skill_resource]]
 id = "il"
+paper = ["GAIL", "AIRL", "Imitation Survey"]
 [[skill_resource.res]]
 name = "动手学强化学习"
 type = "课程"
@@ -3044,6 +3109,20 @@ type = "课程"
 link = "https://github.com/boyu-ai/Hands-on-RL"
 
 [[skill_resource]]
+id = "math-calc"
+[[skill_resource.res]]
+name = "动手学深度学习"
+type = "课程"
+link = "https://d2l.ai"
+
+[[skill_resource]]
+id = "math-prob"
+[[skill_resource.res]]
+name = "动手学深度学习"
+type = "课程"
+link = "https://d2l.ai"
+
+[[skill_resource]]
 id = "mc-td"
 [[skill_resource.res]]
 name = "动手学强化学习"
@@ -3154,6 +3233,20 @@ type = "课程"
 link = "https://github.com/boyu-ai/Hands-on-NLP"
 
 [[skill_resource]]
+id = "norm"
+[[skill_resource.res]]
+name = "动手学深度学习"
+type = "课程"
+link = "https://d2l.ai"
+
+[[skill_resource]]
+id = "numpy"
+[[skill_resource.res]]
+name = "动手学深度学习"
+type = "课程"
+link = "https://d2l.ai"
+
+[[skill_resource]]
 id = "offline-rl"
 [[skill_resource.res]]
 name = "动手学强化学习"
@@ -3184,6 +3277,13 @@ link = "https://pages.cs.wisc.edu/~remzi/OSTEP/"
 name = "Python multiprocessing 文档"
 type = "文档"
 link = "https://docs.python.org/3/library/multiprocessing.html"
+
+[[skill_resource]]
+id = "pandas"
+[[skill_resource.res]]
+name = "动手学深度学习"
+type = "课程"
+link = "https://d2l.ai"
 
 [[skill_resource]]
 id = "path-planning"
@@ -3219,6 +3319,20 @@ type = "开源项目"
 link = "https://github.com/NVlabs/FoundationPose"
 
 [[skill_resource]]
+id = "pt-autograd"
+[[skill_resource.res]]
+name = "动手学深度学习"
+type = "课程"
+link = "https://d2l.ai"
+
+[[skill_resource]]
+id = "pt-data"
+[[skill_resource.res]]
+name = "动手学深度学习"
+type = "课程"
+link = "https://d2l.ai"
+
+[[skill_resource]]
 id = "python"
 [[skill_resource.res]]
 name = "Python工程实践指南"
@@ -3231,6 +3345,10 @@ id = "pytorch"
 name = "PyTorch 官方文档"
 type = "文档"
 link = "https://pytorch.org/docs/stable/"
+[[skill_resource.res]]
+name = "动手学深度学习"
+type = "课程"
+link = "https://d2l.ai"
 [[skill_resource.res]]
 name = "Neural Networks: Zero to Hero"
 type = "视频"
@@ -3273,6 +3391,13 @@ link = "https://tingdeliu.github.io/AI-Agent-Survey/"
 name = "HF Agents Course"
 type = "课程"
 link = "https://huggingface.co/learn/agents-course"
+
+[[skill_resource]]
+id = "residual"
+[[skill_resource.res]]
+name = "动手学深度学习"
+type = "课程"
+link = "https://d2l.ai"
 
 [[skill_resource]]
 id = "rl-mdp"

@@ -18,7 +18,7 @@
 | 内容简介 | 2-3 句：问题 + 方法 + 关键结果 |
 | 领域标签 | 技能点 id（分号分隔）——页面据此直达技能墙对应技能；无贴切技能时可用自由标签 |
 
-当前共 **65** 篇（种子数据，待 alphaxiv 等信息源持续投喂扩充）。
+当前共 **68** 篇（种子数据，待 alphaxiv 等信息源持续投喂扩充）。
 
 ## 论文清单
 
@@ -99,3 +99,6 @@
 | arxiv:2309.03897 | ProPainter: Improving Propagation and Transformer for Video Inpainting | — | 2023-09-07 | 技能正文引用 | Shangchen Zhou、Chongyi Li、Kelvin C. K. Chan 等 | — | https://arxiv.org/abs/2309.03897 | — | — | Flow-based propagation and spatiotemporal Transformer are two mainstream mechanisms in video inpainting (VI). Despite the effectiveness of these components, the | video-edit |
 | arxiv:2407.07111 | Diffusion Model-Based Video Editing: A Survey | — | 2024-06-26 | 技能正文引用 | Wenhao Sun、Rong-Cheng Tu、Jingyi Liao 等 | — | https://arxiv.org/abs/2407.07111 | — | — | The rapid development of diffusion models (DMs) has significantly advanced image and video applications, making "what you want is what you see" a reality. Among | video-edit |
 | arxiv:1911.02685 | A Comprehensive Survey on Transfer Learning | — | 2019-11-07 | 技能正文引用 | Fuzhen Zhuang、Zhiyuan Qi、Keyu Duan 等 | — | https://arxiv.org/abs/1911.02685 | — | — | Transfer learning aims at improving the performance of target learners on target domains by transferring the knowledge contained in different but related source | transfer-learning |
+| GAIL | Generative Adversarial Imitation Learning | 生成对抗模仿学习 | 2016-06-10 | 技能正文引用 | Jonathan Ho、Stefano Ermon | — | https://arxiv.org/abs/1606.03476 | — | — | 把模仿学习表述为占用度量匹配，用判别器区分专家与策略轨迹并对抗训练，直接从示范中学策略而无需手工奖励；GAIL 算法原始论文 | gail;il |
+| AIRL | Learning Robust Rewards with Adversarial Inverse Reinforcement Learning | 用对抗逆强化学习学习鲁棒奖励 | 2017-10-30 | 技能正文引用 | Justin Fu、Katie Luo、Sergey Levine | — | https://arxiv.org/abs/1710.11248 | — | — | 提出对抗逆强化学习，从专家示范中恢复可迁移的鲁棒奖励函数，解决奖励随环境动态变化而失效的问题；与 GAIL 同属对抗式模仿学习 | gail;il |
+| Imitation Survey | A Survey of Imitation Learning: Algorithms, Recent Developments, and Challenges | 模仿学习综述：算法、近期进展与挑战 | 2023-09-05 | 技能正文引用 | Maryam Zare、Parham M. Kebria、Abbas Khosravi、Saeid Nahavandi | — | https://arxiv.org/abs/2309.02473 | — | — | 系统综述模仿学习算法、近期进展与挑战，覆盖行为克隆、逆强化学习与对抗式方法等主线，适合建立模仿学习全景认知 | gail;il |

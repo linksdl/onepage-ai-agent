@@ -78,7 +78,7 @@
 | ad-benchmark | 自动驾驶Benchmark | 专栏 | — | 研究系列 · 工程实践：自动驾驶 Benchmark（占位，待补一手链接） | — |
 | ros2-survey | ROS/ROS2核心架构指南 | 专栏 | https://tingdeliu.github.io/ROS2-Survey/ | 研究系列 · 工程实践：ROS2 架构指南 | ros2 |
 | python-eng-survey | Python工程实践指南 | 专栏 | https://tingdeliu.github.io/Python-Engineering-Survey/ | 研究系列 · 工程实践：Python 工程指南 | python |
-| d2l | 动手学深度学习 | 课程 | https://d2l.ai | 李沐等编著免费开源教材，Transformer 完整章节与 PyTorch 实现（中文版 zh.d2l.ai） | transformer;dl-cnn;dl-rnn;dl-train |
+| d2l | 动手学深度学习 | 课程 | https://d2l.ai | 李沐等编著免费开源教材，Transformer 完整章节与 PyTorch 实现（中文版 zh.d2l.ai） | transformer;dl-cnn;dl-rnn;dl-train;numpy;pandas;math-calc;pt-autograd;math-prob;pytorch;pt-data;norm;residual |
 | cs224n | Stanford CS224N | 课程 | https://web.stanford.edu/class/cs224n/ | NLP 深度学习课程，涵盖 Transformer 原理与应用 | transformer;tokenization |
 | cs25 | Stanford CS25 | 课程 | https://web.stanford.edu/class/cs25/ | Transformers United：Transformer 各领域应用专题课 | transformer |
 | karpathy-z2h | Neural Networks: Zero to Hero | 视频 | https://karpathy.ai/zero-to-hero.html | Karpathy YouTube 系列，从零实现 GPT/nanoGPT | transformer;pytorch |
