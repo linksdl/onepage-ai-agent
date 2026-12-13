@@ -1984,7 +1984,7 @@
       "removed_wrong": [],
       "note": "求近义词和类比词：词向量余弦相似度、词类比(word2vec king-queen)。已被 embedding 覆盖，代码实战跳过。"
     },
-    "深度学习面试宝典::SLAM.md": {
+    "深度学习面试宝典::docs/SLAM.md": {
       "verified_skills": [
         "slam",
         "cv-feature"
@@ -1995,7 +1995,7 @@
       "removed_wrong": [],
       "note": "SLAM面试30题（回环检测/图优化/GN与LM/Ceres/卡尔曼粒子滤波/紧耦合松耦合/室内vs车载/地图点/鲁棒核）。slam.md原为空壳609B——用文档题目+领域知识填充为完整正文。"
     },
-    "深度学习面试宝典::传统图像处理.md": {
+    "深度学习面试宝典::docs/传统图像处理.md": {
       "verified_skills": [
         "cv-feature"
       ],
@@ -2005,7 +2005,7 @@
       "removed_wrong": [],
       "note": "传统图像处理知识点大纲（颜色空间/高斯滤波/形态学/插值/几何变换/Sobel/Canny/Hough/HOG/SIFT/SURF/ORB/LBP/相机标定/BA）。cv-feature.md原空壳732B——填充为系统正文。"
     },
-    "深度学习面试宝典::其它.md": {
+    "深度学习面试宝典::docs/其它.md": {
       "verified_skills": [
         "linux"
       ],
@@ -2013,13 +2013,13 @@
       "removed_wrong": [],
       "note": "计算机网络/OS/Linux基础面试题（TCP/UDP/三次握手/进程线程/虚拟内存/epoll/死锁）。属通用CS基础，非AI技能栈主线，linux.md已占坑，跳过不新建。"
     },
-    "深度学习面试宝典::学习资料.md": {
+    "深度学习面试宝典::docs/学习资料.md": {
       "verified_skills": [],
       "corrected": [],
       "removed_wrong": [],
       "note": "学习资源GitHub链接列表，无知识点，跳过。"
     },
-    "深度学习面试宝典::强化学习.md": {
+    "深度学习面试宝典::docs/强化学习.md": {
       "verified_skills": [
         "rl-mdp",
         "dqn",
@@ -2031,7 +2031,7 @@
       "removed_wrong": [],
       "note": "RL面试30题（贝尔曼方程/MC/TD/Q-Learning/DQN tricks/PPO/TRPO/DDPG/A3C/Sarsa/value vs policy based）。均已被现有RL技能覆盖，跳过。"
     },
-    "深度学习面试宝典::推荐算法.md": {
+    "深度学习面试宝典::docs/推荐算法.md": {
       "verified_skills": [
         "rec-system"
       ],
@@ -2039,7 +2039,7 @@
       "removed_wrong": [],
       "note": "推荐算法面试题，本批已新建 rec-system.md（MF/FM/AutoRec/CTR），覆盖，跳过。"
     },
-    "深度学习面试宝典::数学.md": {
+    "深度学习面试宝典::docs/数学.md": {
       "verified_skills": [
         "math-linear",
         "math-prob",
@@ -2049,7 +2049,7 @@
       "removed_wrong": [],
       "note": "数学基础（线性代数等）面试题，已被 math-linear/math-prob/math-calc 覆盖，跳过。"
     },
-    "深度学习面试宝典::数据结构与算法.md": {
+    "深度学习面试宝典::docs/数据结构与算法.md": {
       "verified_skills": [
         "algo-dp",
         "algo-greedy",
@@ -2059,7 +2059,7 @@
       "removed_wrong": [],
       "note": "数据结构与算法面试63题（链表/树/排序/DP/贪心等），已被算法技能覆盖，跳过。"
     },
-    "深度学习面试宝典::机器学习.md": {
+    "深度学习面试宝典::docs/机器学习.md": {
       "verified_skills": [
         "ml-linear",
         "ml-tree",
@@ -2072,7 +2072,7 @@
       "removed_wrong": [],
       "note": "机器学习面试142题（回归/树模型/SVM/聚类/评估/正则化等），已被机器学习各技能覆盖，跳过。"
     },
-    "深度学习面试宝典::深度学习.md": {
+    "深度学习面试宝典::docs/深度学习.md": {
       "verified_skills": [
         "dl-cnn",
         "dl-rnn",
@@ -2085,7 +2085,7 @@
       "removed_wrong": [],
       "note": "深度学习面试134题（CNN/RNN/注意力/优化器/归一化/激活等），已被深度学习各技能覆盖，跳过。"
     },
-    "深度学习面试宝典::深度学习框架.md": {
+    "深度学习面试宝典::docs/深度学习框架.md": {
       "verified_skills": [
         "pytorch"
       ],
@@ -2093,7 +2093,7 @@
       "removed_wrong": [],
       "note": "框架使用面试题，已被 pytorch 技能覆盖，跳过。"
     },
-    "深度学习面试宝典::编程语言.md": {
+    "深度学习面试宝典::docs/编程语言.md": {
       "verified_skills": [
         "python",
         "cpp-perf"
@@ -2102,13 +2102,13 @@
       "removed_wrong": [],
       "note": "编程语言（Python/C++）面试83题，已被 python/cpp-perf 覆盖，跳过。"
     },
-    "深度学习面试宝典::自我介绍.md": {
+    "深度学习面试宝典::docs/自我介绍.md": {
       "verified_skills": [],
       "corrected": [],
       "removed_wrong": [],
       "note": "自我介绍模板，非技能内容，跳过。"
     },
-    "深度学习面试宝典::自然语言处理.md": {
+    "深度学习面试宝典::docs/自然语言处理.md": {
       "verified_skills": [
         "nlp-cls",
         "embedding",
@@ -2120,7 +2120,7 @@
       "removed_wrong": [],
       "note": "NLP面试48题（词向量/分类/序列标注/翻译等），已被NLP各技能覆盖，跳过。"
     },
-    "深度学习面试宝典::计算机视觉.md": {
+    "深度学习面试宝典::docs/计算机视觉.md": {
       "verified_skills": [
         "cv-det",
         "cv-seg",
@@ -2132,17 +2132,341 @@
       "removed_wrong": [],
       "note": "CV面试59题（检测/分割/跟踪/特征/ViT等），已被CV各技能覆盖，跳过。"
     },
-    "深度学习面试宝典::面试技巧.md": {
+    "深度学习面试宝典::docs/面试技巧.md": {
       "verified_skills": [],
       "corrected": [],
       "removed_wrong": [],
       "note": "空文件（34B），无内容，跳过。"
     },
-    "深度学习面试宝典::面试经验.md": {
+    "深度学习面试宝典::docs/面试经验.md": {
       "verified_skills": [],
       "corrected": [],
       "removed_wrong": [],
       "note": "面试经验/面经叙述，非技能知识点，跳过。"
+    },
+    "动手学机器学习::机器学习-吴恩达/Coursera-ML-AndrewNg-Notes-master/markdown/1.CS229-LinearAlgebra.md": {
+      "verified_skills": [
+        "math-linear"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "CS229线性代数复习：矩阵/向量/特征值/SVD/伪逆，已被 math-linear 覆盖，跳过。"
+    },
+    "动手学机器学习::机器学习-吴恩达/Coursera-ML-AndrewNg-Notes-master/markdown/2.CS229-Prob.md": {
+      "verified_skills": [
+        "math-prob"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "CS229概率论复习：概率/分布/期望/方差/最大似然，已被 math-prob 覆盖，跳过。"
+    },
+    "动手学机器学习::机器学习-吴恩达/Coursera-ML-AndrewNg-Notes-master/markdown/week1.md": {
+      "verified_skills": [
+        "ml-linear",
+        "loss-func"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "吴恩达ML课程 线性回归/梯度下降/Jupyter，已被现有技能覆盖，代码/推导跳过。"
+    },
+    "动手学机器学习::机器学习-吴恩达/Coursera-ML-AndrewNg-Notes-master/markdown/week2.md": {
+      "verified_skills": [
+        "ml-linear"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "吴恩达ML课程 多变量线性回归/正规方程/特征缩放，已被现有技能覆盖，代码/推导跳过。"
+    },
+    "动手学机器学习::机器学习-吴恩达/Coursera-ML-AndrewNg-Notes-master/markdown/week3.md": {
+      "verified_skills": [
+        "ml-linear"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "吴恩达ML课程 逻辑回归/决策边界/交叉熵，已被现有技能覆盖，代码/推导跳过。"
+    },
+    "动手学机器学习::机器学习-吴恩达/Coursera-ML-AndrewNg-Notes-master/markdown/week4.md": {
+      "verified_skills": [
+        "ml-linear",
+        "feat-eng"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "吴恩达ML课程 神经网络表示/非线性假设/前向传播，已被现有技能覆盖，代码/推导跳过。"
+    },
+    "动手学机器学习::机器学习-吴恩达/Coursera-ML-AndrewNg-Notes-master/markdown/week5.md": {
+      "verified_skills": [
+        "pt-autograd",
+        "dl-train"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "吴恩达ML课程 神经网络代价函数/反向传播/梯度检验，已被现有技能覆盖，代码/推导跳过。"
+    },
+    "动手学机器学习::机器学习-吴恩达/Coursera-ML-AndrewNg-Notes-master/markdown/week6.md": {
+      "verified_skills": [
+        "dl-train",
+        "metrics"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "吴恩达ML课程 学习曲线/偏差方差/正则化/诊断，已被现有技能覆盖，代码/推导跳过。"
+    },
+    "动手学机器学习::机器学习-吴恩达/Coursera-ML-AndrewNg-Notes-master/markdown/week7.md": {
+      "verified_skills": [
+        "dl-train",
+        "loss-func"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "吴恩达ML课程 ML系统设计/误差分析/查准率查全率，已被现有技能覆盖，代码/推导跳过。"
+    },
+    "动手学机器学习::机器学习-吴恩达/Coursera-ML-AndrewNg-Notes-master/markdown/week8.md": {
+      "verified_skills": [
+        "ml-cluster",
+        "feat-eng"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "吴恩达ML课程 KMeans/PCA/无监督学习，已被现有技能覆盖，代码/推导跳过。"
+    },
+    "动手学机器学习::机器学习-吴恩达/Coursera-ML-AndrewNg-Notes-master/markdown/week9.md": {
+      "verified_skills": [
+        "ml-linear",
+        "anomaly"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "吴恩达ML课程 异常检测/高斯分布/推荐系统，已被现有技能覆盖，代码/推导跳过。"
+    },
+    "动手学机器学习::机器学习-吴恩达/Coursera-ML-AndrewNg-Notes-master/markdown/week10.md": {
+      "verified_skills": [
+        "dl-train"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "吴恩达ML课程 大规模机器学习/随机梯度/MapReduce，已被现有技能覆盖，代码/推导跳过。"
+    },
+    "动手学机器学习::机器学习（西瓜书）/pumpkin-book-master/docs/chapter1/chapter1.md": {
+      "verified_skills": [
+        "ml-linear",
+        "ml-tree",
+        "ml-svm",
+        "ml-cluster"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "西瓜书第1章（机器学习理论：模型评估/线性模型/决策树/神经网络/SVM/聚类/集成/降维等），已被对应技能覆盖，跳过。"
+    },
+    "动手学机器学习::机器学习（西瓜书）/pumpkin-book-master/docs/chapter2/chapter2.md": {
+      "verified_skills": [
+        "ml-linear",
+        "ml-tree",
+        "ml-svm",
+        "ml-cluster"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "西瓜书第2章（机器学习理论：模型评估/线性模型/决策树/神经网络/SVM/聚类/集成/降维等），已被对应技能覆盖，跳过。"
+    },
+    "动手学机器学习::机器学习（西瓜书）/pumpkin-book-master/docs/chapter3/chapter3.md": {
+      "verified_skills": [
+        "ml-linear",
+        "ml-tree",
+        "ml-svm",
+        "ml-cluster"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "西瓜书第3章（机器学习理论：模型评估/线性模型/决策树/神经网络/SVM/聚类/集成/降维等），已被对应技能覆盖，跳过。"
+    },
+    "动手学机器学习::机器学习（西瓜书）/pumpkin-book-master/docs/chapter4/chapter4.md": {
+      "verified_skills": [
+        "ml-linear",
+        "ml-tree",
+        "ml-svm",
+        "ml-cluster"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "西瓜书第4章（机器学习理论：模型评估/线性模型/决策树/神经网络/SVM/聚类/集成/降维等），已被对应技能覆盖，跳过。"
+    },
+    "动手学机器学习::机器学习（西瓜书）/pumpkin-book-master/docs/chapter5/chapter5.md": {
+      "verified_skills": [
+        "ml-linear",
+        "ml-tree",
+        "ml-svm",
+        "ml-cluster"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "西瓜书第5章（机器学习理论：模型评估/线性模型/决策树/神经网络/SVM/聚类/集成/降维等），已被对应技能覆盖，跳过。"
+    },
+    "动手学机器学习::机器学习（西瓜书）/pumpkin-book-master/docs/chapter6/chapter6.md": {
+      "verified_skills": [
+        "ml-linear",
+        "ml-tree",
+        "ml-svm",
+        "ml-cluster"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "西瓜书第6章（机器学习理论：模型评估/线性模型/决策树/神经网络/SVM/聚类/集成/降维等），已被对应技能覆盖，跳过。"
+    },
+    "动手学机器学习::机器学习（西瓜书）/pumpkin-book-master/docs/chapter7/chapter7.md": {
+      "verified_skills": [
+        "ml-linear",
+        "ml-tree",
+        "ml-svm",
+        "ml-cluster"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "西瓜书第7章（机器学习理论：模型评估/线性模型/决策树/神经网络/SVM/聚类/集成/降维等），已被对应技能覆盖，跳过。"
+    },
+    "动手学机器学习::机器学习（西瓜书）/pumpkin-book-master/docs/chapter8/chapter8.md": {
+      "verified_skills": [
+        "ml-linear",
+        "ml-tree",
+        "ml-svm",
+        "ml-cluster"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "西瓜书第8章（机器学习理论：模型评估/线性模型/决策树/神经网络/SVM/聚类/集成/降维等），已被对应技能覆盖，跳过。"
+    },
+    "动手学机器学习::机器学习（西瓜书）/pumpkin-book-master/docs/chapter9/chapter9.md": {
+      "verified_skills": [
+        "ml-linear",
+        "ml-tree",
+        "ml-svm",
+        "ml-cluster"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "西瓜书第9章（机器学习理论：模型评估/线性模型/决策树/神经网络/SVM/聚类/集成/降维等），已被对应技能覆盖，跳过。"
+    },
+    "动手学机器学习::机器学习（西瓜书）/pumpkin-book-master/docs/chapter10/chapter10.md": {
+      "verified_skills": [
+        "ml-linear",
+        "ml-tree",
+        "ml-svm",
+        "ml-cluster"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "西瓜书第10章（机器学习理论：模型评估/线性模型/决策树/神经网络/SVM/聚类/集成/降维等），已被对应技能覆盖，跳过。"
+    },
+    "动手学机器学习::机器学习（西瓜书）/pumpkin-book-master/docs/chapter11/chapter11.md": {
+      "verified_skills": [
+        "ml-linear",
+        "ml-tree",
+        "ml-svm",
+        "ml-cluster"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "西瓜书第11章（机器学习理论：模型评估/线性模型/决策树/神经网络/SVM/聚类/集成/降维等），已被对应技能覆盖，跳过。"
+    },
+    "动手学机器学习::机器学习（西瓜书）/pumpkin-book-master/docs/chapter12/chapter12.md": {
+      "verified_skills": [
+        "ml-linear",
+        "ml-tree",
+        "ml-svm",
+        "ml-cluster"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "西瓜书第12章（机器学习理论：模型评估/线性模型/决策树/神经网络/SVM/聚类/集成/降维等），已被对应技能覆盖，跳过。"
+    },
+    "动手学机器学习::机器学习（西瓜书）/pumpkin-book-master/docs/chapter13/chapter13.md": {
+      "verified_skills": [
+        "ml-linear",
+        "ml-tree",
+        "ml-svm",
+        "ml-cluster"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "西瓜书第13章（机器学习理论：模型评估/线性模型/决策树/神经网络/SVM/聚类/集成/降维等），已被对应技能覆盖，跳过。"
+    },
+    "动手学机器学习::机器学习（西瓜书）/pumpkin-book-master/docs/chapter14/chapter14.md": {
+      "verified_skills": [
+        "ml-linear",
+        "ml-tree",
+        "ml-svm",
+        "ml-cluster"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "西瓜书第14章（机器学习理论：模型评估/线性模型/决策树/神经网络/SVM/聚类/集成/降维等），已被对应技能覆盖，跳过。"
+    },
+    "动手学机器学习::机器学习（西瓜书）/pumpkin-book-master/docs/chapter15/chapter15.md": {
+      "verified_skills": [
+        "ml-linear",
+        "ml-tree",
+        "ml-svm",
+        "ml-cluster"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "西瓜书第15章（机器学习理论：模型评估/线性模型/决策树/神经网络/SVM/聚类/集成/降维等），已被对应技能覆盖，跳过。"
+    },
+    "动手学机器学习::机器学习（西瓜书）/pumpkin-book-master/docs/chapter16/chapter16.md": {
+      "verified_skills": [
+        "ml-linear",
+        "ml-tree",
+        "ml-svm",
+        "ml-cluster"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "西瓜书第16章（机器学习理论：模型评估/线性模型/决策树/神经网络/SVM/聚类/集成/降维等），已被对应技能覆盖，跳过。"
+    },
+    "动手学机器学习::机器学习-吴恩达/Coursera-ML-AndrewNg-Notes-master/markdown/SUMMARY.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "目录/导航/法语重复副本/勘误，无实质知识内容，跳过。"
+    },
+    "动手学机器学习::机器学习（西瓜书）/pumpkin-book-master/README_french.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "目录/导航/法语重复副本/勘误，无实质知识内容，跳过。"
+    },
+    "动手学机器学习::机器学习（西瓜书）/pumpkin-book-master/docs/_sidebar.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "目录/导航/法语重复副本/勘误，无实质知识内容，跳过。"
+    },
+    "动手学机器学习::机器学习（西瓜书）/pumpkin-book-master/docs/chapter1/chapter1_FR.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "目录/导航/法语重复副本/勘误，无实质知识内容，跳过。"
+    },
+    "动手学机器学习::机器学习（西瓜书）/pumpkin-book-master/docs/chapter2/chapter2_FR.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "目录/导航/法语重复副本/勘误，无实质知识内容，跳过。"
+    },
+    "动手学机器学习::机器学习（西瓜书）/pumpkin-book-master/docs/errata.md": {
+      "verified_skills": [],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "目录/导航/法语重复副本/勘误，无实质知识内容，跳过。"
+    },
+    "动手学机器学习::机器学习-吴恩达/Coursera-ML-AndrewNg-Notes-master/markdown/math.md": {
+      "verified_skills": [
+        "math-linear",
+        "math-prob"
+      ],
+      "corrected": [],
+      "removed_wrong": [],
+      "note": "数学基础笔记，已被 math-linear/math-prob 覆盖，跳过。"
     }
   }
 }
