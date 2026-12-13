@@ -5,9 +5,9 @@ skill_id = "ro-control"
 level = "进阶"
 status = "planned"
 date = "2026-12-13"
-updated = "2026-12-13"
-updated_at = "2026-12-13 22:32"
-version = 7
+updated = "2026-12-14"
+updated_at = "2026-12-14 00:15"
+version = 11
 description = "机器人控制：计算力矩法、阻抗/导纳控制、LQR、自适应控制与 Lyapunov 稳定性。"
 math = true
 +++
@@ -453,3 +453,609 @@ $$d_{des}=d_0+T\cdot v$$
 ### 关联技能点
 
 → `ad-filter`、`slam`、`safety-layer`、`ad-hw`、`ad-percep-lib`、`mpc`
+
+<!-- course-full-migration:autodrive:规划控制理论-实战课程-261cabc9 -->
+## 深蓝学院 / 自动驾驶之心课程讲义 · 20230718-规划控制理论&实战课程-ok · 第四章 常用控制算法
+
+Path/Trajectory Tracking Methods in
+Autonomous Driving
+自动驾驶之心
+
+Outline
+自动驾驶之心
+• Geometric-based Path Tracking Methods
+• Pure Pursuit
+• Stanley
+• PID (Proportional-Integral-Derivative)
+• Linear Quadratic Regulator (LQR)
+• Case Study : LQR-based Path Tracking
+• Model Predictive Control (MPC)
+• Case Study : MPC-based Trajectory Tracking
+
+Geometric-based Path Tracking Methods
+自动驾驶之心
+
+Base Idea
+自动驾驶之心
+• Geometric-based methods exploit geometric relationships between
+the vehicle and the path resulting in control law solutions to the path
+tracking problem.
+• These methods often make use of a look ahead distance to measure
+error ahead of the vehicle.
+• The goal of the algorithm is to find out what the front wheel angle is at
+each moment.
+
+Geometric Vehicle Model
+自动驾驶之心
+• Simplify the four wheel car by combining the two front
+wheels together and the two rear wheels together to
+form a two wheeled model.
+• R is the radius of the circle that the rear axle will travel
+along at the given steering angle.
+• This model approximates the motion of a car reasonably
+well at low speeds and moderate steering angles.
+Kinematic bicycle model
+System state equation :
+
+Pure Pursuit
+自动驾驶之心
+Pure Pursuit geometry
+• The goal point (gx, gy) is determined from a look-ahead
+distance ld from the current rear axle position to the
+desired path.
+• The pure pursuit method geometrically calculates the
+curvature of a circular arc that connects the rear axle
+location to a goal point on the path.
+
+Pure Pursuit
+自动驾驶之心
+Pure Pursuit geometry
+• α is the angle between the vehicle’s heading vector and
+the look-ahead vector
+• Using the simple geometric bicycle model, the steering
+angle can be written as :
+• the pure pursuit control law is given as :
+
+Pure Pursuit
+自动驾驶之心
+Pure Pursuit geometry
+• the pure pursuit control law :
+• this control law can be gained by defining a new variable cross track
+error eld to be the lateral distance between the heading vector and
+the goal point.
+• pure pursuit is a proportional controller of the steering angle operating
+on a cross track error some look-ahead distance in front of the vehicle
+and having a gain of 2/ld 2.
+
+Pure Pursuit
+自动驾驶之心
+Pure Pursuit geometry
+• In practice, the gain (look-ahead distance) is independently tuned
+to be stable at several constant speeds, resulting in ld better
+being assigned as a function of vehicle speed.
+
+Pure Pursuit
+自动驾驶之心
+Snider J M. Automatic steering methods for autonomous automobile path tracking[J]. Robotics Institute, Pittsburgh, PA, Tech. Rep. CMU-RITR-09-08, 2009.
+
+Stanley Method
+自动驾驶之心
+• The Stanley method was proposed by DARPA Grand
+Challenge Team of Stanford University.
+• Use the center of the front axle as the reference point.
+• Consider both heading error and position error relative to the
+closest point of the path.
+Stanley: The Robot that Won the DARPA Grand Challenge
+
+Stanley Method
+自动驾驶之心
+Stanley method geometry
+• The Stanley method is a nonlinear feedback function of
+the cross track error efa, measured from the center of the
+front axle to the nearest path point (cx, cy) .
+• θ is the heading of the vehicle and θp is the heading of the
+path at (cx, cy)
+Thrun S, Montemerlo M, Dahlkamp H, et al. Stanley: The robot that won the DARPA Grand Challenge[J]. Journal of field Robotics, 2006, 23(9): 661-692.
+
+自动驾驶之心
+Snider J M. Automatic steering methods for autonomous automobile path tracking[J]. Robotics Institute, Pittsburgh, PA, Tech. Rep. CMU-RITR-09-08, 2009.
+Stanley Method
+
+Proportional-Integral-Derivative Controller
+自动驾驶之心
+
+PID Controller
+自动驾驶之心
+A block diagram of a PID controller in a feedback loop
+• The controller attempts to minimize the error over time by adjustment of a control variable u(t)
+• The overall control function :
+
+自动驾驶之心
+The performance of the controller given different Kp params
+• Proportional term
+• The proportional term produces an output value that is
+proportional to the current error value e(t). Kp called the
+proportional gain constant.
+• If the proportional gain is too high, the system can become
+unstable.
+• If the proportional gain is too low, the control action may be
+too small when responding to system disturbances.
+PID Controller
+
+自动驾驶之心
+The performance of the controller given different Ki params
+• Integral term
+• Because a non-zero error is required to drive it, a proportional
+controller generally operates with a steady-state error.
+• The steady-state error is the difference between the desired
+final output and the actual one.
+• The integral term tracks the cumulative error. the accumulated
+error is multiplied by the integral gain Ki and added to the
+controller output.
+• If the integral gain is too high, it can cause overshoot the
+reference value.
+PID Controller
+
+自动驾驶之心
+The performance of the controller given different Kd params
+• Derivative term
+• The derivative of the error is calculated by determining the
+slope of the error over time. multiply this rate of change by
+the derivative gain Kd and added to the controller output.
+• Derivative term estimates the future trend of error based
+on the current rate of change.
+• The more rapid the error change, the greater the damping
+effect. It improves the settling time and stability of the
+system.
+PID Controller
+
+自动驾驶之心
+Effects of varying PID parameters
+PID Controller
+
+Linear Quadratic Regulator (LQR)
+自动驾驶之心
+
+自动驾驶之心
+• LQR (Linear Quadratic Regulator), is a method of designing State Variable Feedback
+(SVFB) controller.
+• The Linear Quadratic Regulator (LQR) is a full state feedback optimal control law that
+minimizes a quadratic cost function to regulate the control of linear system.
+LQR Basis
+• An optimal control at each time-stamp can be achieved (assuming infinite control horizon)
+with the following formula:
+
+自动驾驶之心
+• Suppose we select:
+LQR Basis
+• The LQR control law :
+• P is found by solving the Algebraic Riccati Equation (ARE) :
+https://lewisgroup.uta.edu/Lectures/lqr.pdf
+• Linear Quadratic(LQ) problem formulation :
+
+自动驾驶之心
+• The design procedure for finding the LQR feedback K is :
+• Select design parameter matrices Q and R.
+• Solve the algebraic Riccati equation for P.
+• Find the SVFB u = −K ∙ x, where K = R−1BTP
+Solve LQR
+• Some commonly used tools for solving LQR
+• MATLAB
+• https://www.mathworks.com/help/control/ref/lti.lqr.html
+• PYTHON
+• https://web.math.princeton.edu/~cwrowley/python-control/generated/control.lqr.html
+
+自动驾驶之心
+• Bicycle model
+Case Study
+• LQR-based Path Tracking
+Kinematic bicycle model
+Gu T. Improved trajectory planning for on-road self-driving vehicles via combined graph search, optimization & topology analysis[D]. Carnegie Mellon University.
+
+自动驾驶之心
+Case Study
+• LQR-based Path Tracking
+• The lateral offset d is :
+• Taking the derivative of each dimension of x, and
+substitute the bicycle model into it.
+• For lateral control, define the state vector as :
+
+自动驾驶之心
+Case Study
+• LQR-based Path Tracking
+• To construct the linear state equation, some assumptions
+need to be made.
+• assuming θ∗ − θ is small
+• assuming small steering angle δ
+
+自动驾驶之心
+Case Study
+• LQR-based Path Tracking
+• The LQR-based path tracking formulation
+
+自动驾驶之心
+Case Study
+• LQR-based Speed Tracking
+• The LQR-based speed tracking formulation
+Gu T. Improved trajectory planning for on-road self-driving vehicles via combined graph search, optimization & topology analysis[D]. Carnegie Mellon University.
+
+自动驾驶之心
+Case Study
+• LQR-based Trajectory Tracking
+LQR-based trajectory tracking for smooth and aggressive trajectories.
+
+Model Predictive Control (MPC)
+自动驾驶之心
+
+自动驾驶之心
+• Model predictive control (MPC) is an optimal control technique in which the calculated control actions
+minimize a cost function for a constrained dynamical system over a finite, receding, horizon.
+MPC Basis
+• Model : given the dynamic system model.
+• Prediction : predict future states.
+• Control : generate the optimal policy.
+
+自动驾驶之心
+• Objective that is minimized
+• Error to reference, Energy, ...
+• System model to predict system states
+• Linear, Nonlinear, ...
+• Constraints that need to be satisfied
+• Controls, States, Linear, Nonlinear, ...
+MPC Basis
+• Mathematical Formulation
+
+自动驾驶之心
+• At each time step, compute control by solving an open-loop optimization problem for the prediction horizon.
+• Apply the first value of the computed control sequence.
+• At the next time step, get the system state and re-compute.
+MPC Basis
+A discrete MPC scheme.
+
+自动驾驶之心
+• MPC and LQR are both expressions of optimal control, with different schemes of
+setting up optimization costs.
+• LQR optimizes across the entire time window (horizon) whereas MPC optimizes in
+a receding time window.
+• LQR has better global stability properties, but MPC often has more locally optimal.
+• MPC makes no assumptions about linearity, it can handle hard linear/nonlinear
+constraints as well as migration of a nonlinear system away from its linearized
+operating point, both of which are major drawbacks to LQR.
+MPC vs LQR
+MPC LQR
+
+自动驾驶之心
+MPC Controller in Autonomous Driving
+• System Model
+xk+1 = xk + vkcosθk ∗ ∆t
+yk+1 = yk + vksinθk ∗ ∆t
+θk+1 = θk + vktanδk/L ∗ ∆t
+vk+1 = vk + ak ∗ ∆t
+xk+1
+yk+1
+θk+1
+vk+1
+= f(
+xk
+yk
+θk
+vk
+, ak δk )
+x
+u
+
+自动驾驶之心
+• Given the planned trajectory and current state of vehicle, generate reference
+states within prediction horizon.
+MPC Controller in Autonomous Driving
+• Generate Reference States
+
+自动驾驶之心
+MPC Controller in Autonomous Driving
+• Mathematical Formulation
+J = min
+x,u
+෍
+i=0
+N−1
+q x, u + qN x, u
+s. t. x0 = init_state
+xk+1 = f xk, uk k = 0, ... , N − 1
+xmin ≤ xk ≤ xmax k = 0, ... , N
+umin ≤ uk ≤ umax k = 0, ... , N − 1
+g x, u ≤ 0
+xo
+x1
+x2
+x3
+x4
+x5
+refo
+u4
+u3
+u2
+u1
+uo
+ref1
+ref5
+ref4
+ref3
+ref2
+ref states
+mpc traj
+applied control
+
+自动驾驶之心
+MPC Controller in Autonomous Driving
+Cost Function Design
+position x error qx_err = ෍
+i=0
+N
+xi − ref_xi 2
+position y error qy_err = ෍
+i=0
+N
+yi − ref_yi 2
+heading error qθ_err = ෍
+i=0
+N
+θi − ref_θi 2
+velocity error qv_err = ෍
+i=0
+N
+vi − ref_vi 2
+steering angle qsteer = ෍
+i=0
+N−1
+δi 2
+acceleration qacc = ෍
+i=0
+N−1
+ai2
+steering rate qdelta_steer = ෍
+i=0
+N−2
+δi+1 − δi 2
+jerk qdelta_acc = ෍
+i=0
+N−2
+ai+1 − ai 2
+Tracking Error Cost Smoothness Cost
+
+自动驾驶之心
+MPC Controller in Autonomous Driving
+Constraints Design
+• Bicycle model dynamic constraints :
+xk+1 = xk + vkcosθk ∗ ∆t
+yk+1 = yk + vksinθk ∗ ∆t
+θk+1 = θk + vktanδk/L ∗ ∆t
+vk+1 = vk + ak ∗ ∆t
+• Initial state constraints :
+x0 = initial_x
+y0 = initial_y
+θ0 = initial_θ
+v0 = initial_v
+
+自动驾驶之心
+MPC Controller in Autonomous Driving
+Constraints Design
+• State/Control boundary constraints:
+min_v ≤ vk ≤ max _v
+min_a ≤ ak ≤ max _a
+min_δ ≤ δk ≤ max _δ
+min_ ሶδ ∗ ∆t ≤ δk+1 − δk ≤ max _ ሶδ ∗ ∆t
+min_jerk ∗ ∆t ≤ ak+1 − ak ≤ max _jerk ∗ ∆t
+
+自动驾驶之心
+MPC Controller in Autonomous Driving
+
+自动驾驶之心
+CasADi Introduction
+https://web.casadi.org/
+
+自动驾驶之心
+CasADi Introduction
+https://web.casadi.org/blog/opti/
+• Easy NLP modeling in CasADi with Opti
+
+References
+1. Snider J M. Automatic steering methods for autonomous automobile path tracking[J]. Robotics Institute, Pittsburgh, PA,
+Tech. Rep. CMU-RITR-09-08, 2009.
+2. Thrun S, Montemerlo M, Dahlkamp H, et al. Stanley: The robot that won the DARPA Grand Challenge[J]. Journal of field
+Robotics, 2006, 23(9): 661-692.
+3. https://en.wikipedia.org/wiki/Proportional%E2%80%93integral%E2%80%93derivative_controller
+4. https://www.mathworks.com/discovery/optimal-control.html
+5. https://lewisgroup.uta.edu/Lectures/lqr.pdf
+6. Gu T. Improved trajectory planning for on-road self-driving vehicles via combined graph search, optimization & topology
+analysis[D]. Carnegie Mellon University, 2017.
+7. Zak S H. An introduction to model-based predictive control (mpc)[J]. lecture notes on ECE680, Purdue University, 2017.
+8. https://en.wikipedia.org/wiki/Model_predictive_control
+9. https://optimization.cbe.cornell.edu/index.php?title=Model_predictive_control
+10. https://ceid.utsa.edu/ataha/wp-content/uploads/sites/38/2017/10/MPC_Intro.pdf
+11. https://web.casadi.org/
+自动驾驶之心
+
+Thanks
+
+<!-- course-full-migration:phyai:15-工业机器人控制课程-276473d8 -->
+## 深蓝学院 / 自动驾驶之心课程讲义 · 15-工业机器人控制课程 · 第十二讲_非线性系统控制-6.7 (1)
+
+工业机器人控制
+宾夕法尼亚大学博士生
+刘 超主讲人
+——第十二讲:非线性系统控制
+
+1. 回顾
+线性系统控制
+• 几种稳定
+• 基于模型的控制
+• 非线性→线性
+• 动力学模型 mm ̈xx tt + bb ̇xx tt + kkxx(tt) = uu
+• 轨迹跟踪 xxdes(tt)
+• uu = mm ̈xxdes tt + KKppee tt + KKdd ̇ee tt + bb ̇xx tt + kkxx(tt)
+• ̈ee + KKdd ̇ee + KKppee = 0
+
+2. 机械臂位置控制
+• 动力学模型 MM qq ̈qq + CC qq, ̇qq ̇qq + NN qq = ττ
+• 控制
+• 系统输入 ττ
+• 轨迹跟踪 qqdes(tt)
+• 误差 ee tt = qqdes tt − qq(tt)
+• ττ = MM(qq) ̈qqdes tt + KKppee tt + KKdd ̇ee tt + CC(qq, ̇qq) ̇qq tt + NN qq MM qq 正定
+• ττ = MM(qq) ̈qqdes tt + KKppee tt + KKdd ̇ee tt + KKii ∫0
+tt
+ee ττ ddττ + CC(qq, ̇qq) ̇qq tt + NN qq
+• 使qqdes tt = qqdes,那么 ̈qqdes tt = ̇qqdes tt = 0
+ττ = KKppee tt + KKdd (− ̇qq) + NN qq 定点位置伺服控制
+Computed Torque Control
+NN(qq, ̇qq) 考虑关节处所受外力
+
+直流有刷电机
+2. 机械臂位置控制
++
+−
+VV+
+VV−
+VVcommand
+
+线性时不变自治系统 (LTI Autonomous System)
+• ̇xx = AAxx, xx ∈ Rnn AA ∈ Rnn×nn
+• 局部稳定也是全局稳定
+• 渐进稳定 ⟺ AA特征值的实部均为负数
+非线性系统
+• ̇xx = ff(xx), xx ∈ Rnn ff: Rnn → Rnn
+• 对平衡点 xx∗ = 0 进行线性化
+• ̇xx = �∂∂∂∂ ∂∂∂∂ ∂∂=0 xx = AAxx
+• AA特征值都在左半复平面, xx∗ = 0是局部渐进稳定
+• AA某个特征值在右半复平面, xx∗ = 0不稳定
+3. 李雅普诺夫稳定性原理
+
+• Locally positive definite functions (lpdf)
+• VV: Rnn → R
+• If for some εε > 0 and some continuous, strictly increasing function αα: R+ → R,
+VV 0, tt = 0 and VV(xx, tt) ≥ αα( xx ) ∀xx ∈ BBεε ∀tt ≥ 0
+• BBεε = xx ∈ Rnn| xx < εε a ball of size εε around the origin
+• VV 连续可微
+1. VV 0 = 0
+2. VV xx > 0 ∀xx ∈ BBεε and xx ≠ 0 e.g. VV xx = 1 − cos(xx)
+• If VV xx ≥ 0, positive semi-definite function (psdf)
+• Positive definite functions (pdf)
+• VV: Rnn × R+ → R is a lpdf
+• αα(pp) → ∞ aaaa pp → ∞
+• e.g. VV xx = 1 2 xx2
+• (Locally) Negative (semi-)definite functions ( (l)n(s)df )
+3. 李雅普诺夫稳定性原理
+
+李雅普诺夫定理
+• ̇xx = ff(xx) xx ∈ Rnn ff: Rnn → Rnn ff 0 = 0 平衡点
+• DD ⊂ Rnn domain containing the equilibrium point
+• pdf VV: DD → R such that ̇VV is nsdf in DD
+then equilibrium point is stable (Lyapunov) 李雅普诺夫稳定
+• ̇VV is ndf ( ̇−VV is pdf)
+then equilibrium point is asymptotically stable in DD 局部渐进稳定
+3. 李雅普诺夫稳定性原理
+DD = Rnn
+Globally asymptotically stable 全局渐进稳定
+构造Lyapunov is hard! Very hard!
+
+李雅普诺夫定理
+3. 李雅普诺夫稳定性原理
+xx = 0 全局渐进稳定 xx = 0 渐进稳定
+
+3. 李雅普诺夫稳定性原理
+拉萨尔不变性原理 (LaSalle’s Invariance Principle)
+• ̇xx = ff(xx) xx ∈ Rnn ff: Rnn → Rnn ff 0 = 0
+• VV: DD ⊂ Rnn → R
+• VV 0 = 0
+• VV > 0 ∀xx ∈ DD\ 0
+• ̇VV ≤ 0 ∀xx ∈ DD
+• SS ⊆ DD ∀xx ∈ EE, ̇VV = 0
+then Every solution in DD will converge to SS --- the largest invariant set
+• If SS = 0 , 那么 xx∗ = 0 渐进稳定
+pdf 正定函数
+
+3. 李雅普诺夫稳定性原理
+AA
+线性系统
+渐进稳定,也是指数稳定
+
+3. 李雅普诺夫稳定性原理
+不是lndf
+Large invariant set SS 只包括了平衡点 xx = 0 渐进稳定
+
+3. 李雅普诺夫稳定性原理
+Computed torque
+• ττ = MM(qq) ̈qqdes tt + KKppee tt + KKdd ̇ee tt + CC(qq, ̇qq) ̇qq tt + NN qq
+• Convert a nonlinear system into a linear system ̈ee + KKdd ̇ee + KKppee = 0
+PD control
+• Design a linear controller based on the system linearization
+• Locally stable
+• Could be proved to be global stability by constructing a Lyapunov function
+• ττ = KKppee tt + KKdd ̇ee tt
+
+3. 李雅普诺夫稳定性原理
+PD control
+• Design a linear controller based on the system linearization
+• Locally stable
+• Could be proved to be global stability by constructing a Lyapunov function
+• ττ = KKppee tt + KKdd ̇ee tt
+• If ̇qqdes ≡ 0, MM qq ̈qq + CC qq, ̇qq ̇qq + KKdd ̇qq + KKpp qq − qqdes = 0
+Skew symmetric
+0Lyapunov + LaSalle’s
+nsdf
+pdf
+qq = 0 稳定 渐进稳定关心原点处
+
+3. 李雅普诺夫稳定性原理
+PD control
+• Design a linear controller based on the system linearization
+• Locally stable
+• Could be proved to be global stability by constructing a Lyapunov function
+• ττ = KKppee tt + KKdd ̇ee tt
+• If ̇qqdes ≡ 0, MM qq ̈qq + CC qq, ̇qq ̇qq + KKdd ̇qq + KKpp qq − qqdes = 0
+then qq = qqdes 全局渐进稳定
+• Trajectory tracking – augmented PD control law
+ττ = MM qq ̈qqdes + CC qq, ̇qq ̇qqdes + NN qq, ̇qq + KKppee tt + KKdd ̇ee tt
+在某个状态附近线性化,但是轨迹未必在这个点附近,因此KKpp和KKdd未必始终合适
+
+4. 工作空间控制
+Trajectory tracking control
+• Computed torque
+ττ = MM(qq) ̈qqdes tt + KKppee tt + KKdd ̇ee tt + CC(qq, ̇qq) ̇qq tt + NN qq
+• Augmented PD control law
+ττ = MM qq ̈qqdes + CC qq, ̇qq ̇qqdes + NN qq, ̇qq + KKppee tt + KKdd ̇ee tt
+• Track 关节变量
+• 比如控制机械臂的每个关节变量
+• 直接以工作空间的视角来控制
+• 比如直接控制手爪在空间中的位置
+
+4. 工作空间控制
+动力学方程
+• MM qq ̈qq + CC qq, ̇qq ̇qq + NN qq, ̇qq = ττ
+• ̇xx = JJ(qq) ̇qq 雅各比矩阵
+• ̇qq = JJ−1 ̇xx ̈qq = JJ−1 ̈xx + dd ddtt (JJ−1) ̇xx
+• MM qq JJ−1 ̈xx + MM qq dd ddtt JJ−1 + CC(qq, ̇qq)JJ−1 ̇xx + NN qq, ̇qq = ττ
+• (JJT)−1MM qq JJ−1 ̈xx + (JJT)−1 MM qq dd ddtt JJ−1 + CC(qq, ̇qq)JJ−1 ̇xx + (JJT)−1NN qq, ̇qq = (JJT)−1ττ
+�MM ̃CC �NN FF
+�MM qq ̈xx + ̃CC qq, ̇qq ̇xx + �NN qq, ̇qq = FF
+
+4. 工作空间控制
+�MM qq ̈xx + ̃CC qq, ̇qq ̇xx + �NN qq, ̇qq = FF
+• �MM(qq) symmetric and positive definite
+• ̇�MM − 2 ̃CC ∈ Rnn×nn is a skew-symmetric matrix
+Computed torque
+Augmented PD control
+
+4. 工作空间控制
+�MM qq ̈xx + ̃CC qq, ̇qq ̇xx + �NN qq, ̇qq = FF
+• �MM(qq) symmetric and positive definite
+• ̇�MM − 2 ̃CC ∈ Rnn×nn is a skew-symmetric matrix
+Computed torque
+Augmented PD control
+
+6. 总结
+Lyapunov Control
+
+感谢聆听
+Thanks for Listening
+

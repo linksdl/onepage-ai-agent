@@ -5,9 +5,9 @@ skill_id = "embodied-world-model"
 level = "进阶"
 status = "planned"
 date = "2026-12-13"
-updated = "2026-12-13"
-updated_at = "2026-12-13 17:53"
-version = 6
+updated = "2026-12-14"
+updated_at = "2026-12-14 00:15"
+version = 11
 description = "具身世界模型：潜在动态模型、Dreamer 潜想象、序列决策与观测模型、视频预测规划、世界模型中的 KL 散度与奖励预测，含公式、对比表、代码与面试追问链。"
 math = true
 +++
@@ -395,4 +395,1565 @@ $$
 ---
 
 *文中标为“教学抽象”的公式不代表具体模型公开的逐项实现。*
+
+<!-- course-full-migration:phyai:具身世界模型算法与实战教程-80c54c6a -->
+## 深蓝学院 / 自动驾驶之心课程讲义 · 20260320-具身世界模型算法与实战教程 · 第三章_笔记
+
+具身世界模型—第三章
+主  讲:王逸奇
+公众号:具身智能之心
+
+Dreamer
+D
+具身智能之心
+www.zdjszx.com
+Dream to Control: Learning Behaviors by Latent Imagination
+
+Dreamer
+D
+具身智能之心
+www.zdjszx.com
+Dream to Control: Learning Behaviors by Latent Imagination
+这里的距离为: KL散度
+
+Dreamer
+D
+具身智能之心
+www.zdjszx.com
+MASTERING ATARI WITH DISCRETE WORLD MODELS
+
+Dreamer
+D
+具身智能之心
+www.zdjszx.com
+Dreamerv2的z的最终维度为: 32x32=1024
+MASTERING ATARI WITH DISCRETE WORLD MODELS
+
+Dreamer
+D
+具身智能之心
+www.zdjszx.com
+Dreamerv2的如何梯度下降?
+MASTERING ATARI WITH DISCRETE WORLD MODELS
+
+Dreamer
+D
+具身智能之心
+www.zdjszx.com
+MASTERING ATARI WITH DISCRETE WORLD MODELS
+
+Dreamer
+D
+具身智能之心
+www.zdjszx.com
+MASTERING ATARI WITH DISCRETE WORLD MODELS
+
+Dreamer
+D
+具身智能之心
+www.zdjszx.com
+MASTERING ATARI WITH DISCRETE WORLD MODELS
+
+Dreamer
+D
+具身智能之心
+www.zdjszx.com
+MASTERING ATARI WITH DISCRETE WORLD MODELS
+
+Dreamer
+D
+具身智能之心
+www.zdjszx.com
+MASTERING ATARI WITH DISCRETE WORLD MODELS
+
+Dreamer
+D
+具身智能之心
+www.zdjszx.com
+MASTERING ATARI WITH DISCRETE WORLD MODELS
+
+Dreamer
+D
+具身智能之心
+www.zdjszx.com
+Dream to Control: Learning Behaviors by Latent Imagination
+
+Dreamer
+D
+具身智能之心
+www.zdjszx.com
+
+Dreamer
+D
+具身智能之心
+www.zdjszx.com
+
+Dreamer
+D
+具身智能之心
+www.zdjszx.com
+Training Agents Inside of Scalable World Models
+
+Dreamer
+D
+具身智能之心
+www.zdjszx.com
+Training Agents Inside of Scalable World Models
+
+Dreamer
+D
+具身智能之心
+www.zdjszx.com
+Training Agents Inside of Scalable World Models
+
+Genie
+D
+具身智能之心
+www.zdjszx.com
+Genie: Generative Interactive Environments
+
+Genie
+D
+具身智能之心
+www.zdjszx.com
+Genie: Generative Interactive Environments
+
+Genie
+Latent Action Model (LAM): 从视频中提取动作标签。
+LAM的编码器抽取动作, 解码器在编码器学完后抛弃。
+LAM提取的动作是离散的。
+• 基于Vector-Quantize(VQ)层。
+具身智能之心
+www.zdjszx.com
+Genie: Generative Interactive Environments
+
+Genie
+Latent Action Model (LAM): 从视频中提取动作标签。
+具身智能之心
+www.zdjszx.com
+Neural Discrete Representation Learning
+
+Genie
+Latent Action Model (LAM): 从视频中提取动作标签。
+具身智能之心
+www.zdjszx.com
+Neural Discrete Representation Learning
+
+Genie
+Latent Action Model (LAM): 从视频中提取动作标签。
+LAM的编码器抽取动作, 解码器在编码器学完后抛弃。
+LAM提取的动作是离散的。
+• 基于Vector-Quantize(VQ)层。
+• 限制动作的数量,比如 |A|=8。
+具身智能之心
+www.zdjszx.com
+Genie: Generative Interactive Environments
+
+Genie
+La
+具身智能之心
+www.zdjszx.com
+Genie: Generative Interactive Environments
+
+Genie
+La
+具身智能之心
+www.zdjszx.com
+Genie: Generative Interactive Environments
+
+Genie
+La
+具身智能之心
+www.zdjszx.com
+Genie: Generative Interactive Environments
+
+Genie
+La
+具身智能之心
+www.zdjszx.com
+Genie: Generative Interactive Environments
+
+Genie
+La
+具身智能之心
+www.zdjszx.com
+Genie: Generative Interactive Environments
+
+具身智能之心
+打造行业领先的
+技术与产业交流平台
+公众号
+干货每日放送
+B站
+不定期直播
++
+最新视频
+开源知识库社区
+全栈、开源具身知识分享
+视频号
+技术视频一站式分享
+小红书
+行业最新动态分享
+知识星球
+海量图文教程和
+PAPER
+分享
+
+<!-- course-full-migration:phyai:具身世界模型算法与实战教程-412009b1 -->
+## 深蓝学院 / 自动驾驶之心课程讲义 · 20260320-具身世界模型算法与实战教程 · 第二章
+
+具身世界模型—第二章
+主 讲:王逸奇
+公众号:具身智能之心
+
+序列决策
+术语:
+st   在t时刻, 环境与智能体的状态。 st ∈ S。
+at   在t时刻, 智能体的动作。 at ∈ A。
+rt   在t时刻, 智能体得到的奖励。 rt ∈ R。
+st+1~p(∙| st , at) 系统转变动力学
+具身智能之心
+www.zdjszx.com
+
+序列决策
+术语:
+xt   在t时刻, 智能体对环境的观测。 xt ∈ X
+st   在t时刻, 环境与智能体的状态。 st ∈ S。
+at   在t时刻, 智能体的动作。 at ∈ A。
+rt   在t时刻, 智能体得到的奖励。 rt ∈ R。
+st+1~p(∙| st , at) 系统转变动力学
+xt~h(∙| st)  观测模型。
+具身智能之心
+www.zdjszx.com
+
+序列决策
+术语:
+xt   在t时刻, 智能体对环境的观测。 xt ∈ X
+st   在t时刻, 环境与智能体的状态。 st ∈ S。
+at   在t时刻, 智能体的动作。 at ∈ A。
+rt   在t时刻, 智能体得到的奖励。 rt ∈ R。
+st+1~p(∙| st , at) 系统转变动力学
+xt~h(∙| st)  观测模型。
+具身智能之心
+www.zdjszx.com
+
+序列决策
+术语:
+st   在t时刻, 环境与智能体的状态。 st ∈ S。
+at   在t时刻, 智能体的动作。 at ∈ A。
+rt   在t时刻, 智能体得到的奖励。 rt ∈ R。
+st+1~p(∙| st , at) 系统转变动力学。
+T   范围, 0≤t ≤ T。
+γ   折扣因子。
+具身智能之心
+www.zdjszx.com
+
+序列决策—模仿学习
+模仿学习(Imitation Learning)
+• 收集专家数据(状态st/观测xt ,动作at ,奖励rt )。
+• 学习策略模型:at~π (∙|st) (MDP) 或 at~π (∙|xt) (POMDP)
+模仿学习: 高维观测(图片)→动作。
+监督学习:高维输入(图片)→类别。
+区别?模仿学习应用与序列决策,容易受分布漂移影响。
+具身智能之心
+www.zdjszx.com
+
+序列决策—模仿学习
+分布飘移(distribution shift):模型训练数据分布与模型部署时的数据分布存在
+差异, 导致性能下降。
+具身智能之心
+www.zdjszx.com
+
+序列决策—模仿学习
+分布飘移(distribution shift):模型训练数据分布与模型部署时的数据分布存在
+差异, 导致性能下降。
+在序列决策类型的任务上, 分布漂移会随着之前的错误扩大。
+具身智能之心
+www.zdjszx.com
+
+序列决策—模仿学习
+分布飘移(distribution shift):模型训练数据分布与模型部署时的数据分布存在
+差异, 导致性能下降。
+在序列决策类型的任务上, 分布漂移会随着之前的错误扩大。
+具身智能之心
+www.zdjszx.com
+
+序列决策—模仿学习
+分布飘移(distribution shift):模型训练数据分布与模型部署时的数据分布存在
+差异, 导致性能下降。
+模仿学习的分布漂移, 会随着之前的错误扩大。
+• 由于模仿学习往往只使用专家数据, 缺乏从之前的错误中恢复的能力。
+如何避免?
+• 收集从错误中恢复的数据(数据增强, Dagger算法)。
+• 更好的模型(更少的错误, 扩散策略模型)。
+• 模拟错误(世界模型)。
+具身智能之心
+www.zdjszx.com
+
+序列决策—模仿学习
+具身智能之心
+www.zdjszx.com
+
+序列决策—模仿学习
+分布飘移(distribution shift):模型训练数据分布与模型部署时的数据分布存在
+差异, 导致性能下降。
+模仿学习的分布漂移, 会随着之前的错误扩大。
+• 由于模仿学习往往只使用专家数据, 缺乏从之前的错误中恢复的能力。
+如何避免?
+• 收集从错误中恢复的数据(数据增强, Dagger算法)。
+• 更好的模型(更少的错误, 扩散策略模型)。
+• 模拟错误(世界模型)。
+具身智能之心
+www.zdjszx.com
+
+序列决策—模仿学习
+具身智能之心
+www.zdjszx.com
+扩散模型
+https://erdem.pl/2023/11/step-by-step-visual-introduction-to-diffusion-models
+
+序列决策—模仿学习
+具身智能之心
+www.zdjszx.com
+扩散模型
+https://erdem.pl/2023/11/step-by-step-visual-introduction-to-diffusion-models
+
+序列决策—模仿学习
+具身智能之心
+www.zdjszx.com
+扩散模型
+https://erdem.pl/2023/11/step-by-step-visual-introduction-to-diffusion-models
+
+序列决策—模仿学习
+具身智能之心
+www.zdjszx.com
+扩散模型
+https://erdem.pl/2023/11/step-by-step-visual-introduction-to-diffusion-models
+
+序列决策—模仿学习
+具身智能之心
+www.zdjszx.com
+扩散模型
+https://erdem.pl/2023/11/step-by-step-visual-introduction-to-diffusion-models
+
+序列决策—模仿学习
+具身智能之心
+www.zdjszx.com
+扩散模型
+https://erdem.pl/2023/11/step-by-step-visual-introduction-to-diffusion-models
+
+序列决策—模仿学习
+具身智能之心
+www.zdjszx.com
+扩散模型
+https://erdem.pl/2023/11/step-by-step-visual-introduction-to-diffusion-models
+
+序列决策—模仿学习
+具身智能之心
+www.zdjszx.com
+扩散模型
+https://erdem.pl/2023/11/step-by-step-visual-introduction-to-diffusion-models
+
+序列决策—模仿学习
+具身智能之心
+www.zdjszx.com
+扩散策略模型
+• 通过去噪, 把任意时刻标准正态分布中采样的噪声变成动作。
+• at:t+h~π (∙|st)。
+• 预测一小段动作at:t+h也可以被称作plan (计划)。
+
+序列决策—模仿学习
+具身智能之心
+www.zdjszx.com
+扩散策略模型
+Diffusion Policy
+
+序列决策—模仿学习
+具身智能之心
+www.zdjszx.com
+Diffuser(基于轨迹的扩散模型)
+• 通过去噪, 将从标准正态分布中采样的噪声轨迹变成轨迹(状态+动作)。
+Planning with Diffusion For Flexible Behavior Synthesis
+
+序列决策—模仿学习
+分布飘移(distribution shift):模型训练数据分布与模型部署时的数据分布存在
+差异, 导致性能下降。
+模仿学习的分布漂移, 会随着之前的错误扩大。
+• 由于模仿学习往往只使用专家数据, 缺乏从之前的错误中恢复的能力。
+如何避免?
+• 收集从错误中恢复的数据(数据增强, Dagger算法)。
+• 更好的模型(更少的错误, 扩散策略模型)。
+• 模拟错误(世界模型)。
+具身智能之心
+www.zdjszx.com
+
+序列决策—模仿学习
+具身智能之心
+www.zdjszx.com
+Diffuser(基于轨迹的扩散模型)
+• 通过去噪, 将从标准正态分布中采样的噪声轨迹变成轨迹(状态+动作)。
+
+序列决策—强化学习
+具身智能之心
+www.zdjszx.com
+Diffuser(基于轨迹的扩散模型)
+• 通过去噪, 将从标准正态分布中采样的噪声轨迹变成轨迹(状态+动作)。
+
+序列决策—强化学习
+具身智能之心
+www.zdjszx.com
+Diffuser(基于轨迹的扩散模型)
+• 通过去噪, 将从标准正态分布中采样的噪声轨迹变成轨迹(状态+动作)。
+
+序列决策—强化学习
+具身智能之心
+www.zdjszx.com
+Diffuser(基于轨迹的扩散模型)
+• 通过去噪, 将从标准正态分布中采样的噪声轨迹变成轨迹(状态+动作)。
+
+序列决策—强化学习
+具身智能之心
+www.zdjszx.com
+Diffuser(基于轨迹的扩散模型)
+• 通过去噪, 将从标准正态分布中采样的噪声轨迹变成轨迹(状态+动作)。
+
+序列决策—强化学习
+具身智能之心
+www.zdjszx.com
+Diffuser(基于轨迹的扩散模型)
+• 通过去噪, 将从标准正态分布中采样的噪声轨迹变成轨迹(状态+动作)。
+
+序列决策—强化学习
+具身智能之心
+www.zdjszx.com
+Diffuser(基于轨迹的扩散模型)
+• 通过去噪, 将从标准正态分布中采样的噪声轨迹变成轨迹(状态+动作)。
+
+序列决策—强化学习
+具身智能之心
+www.zdjszx.com
+
+序列决策—强化学习
+具身智能之心
+www.zdjszx.com
+
+序列决策—强化学习
+具身智能之心
+www.zdjszx.com
+
+序列决策—强化学习
+具身智能之心
+www.zdjszx.com
+
+序列决策—强化学习
+具身智能之心
+www.zdjszx.com
+
+序列决策—强化学习
+具身智能之心
+www.zdjszx.com
+
+序列决策—强化学习
+具身智能之心
+www.zdjszx.com
+P一般接近1, 比如p=0.99.
+(控制目标模型更新速度慢一点)
+
+序列决策—强化学习
+具身智能之心
+www.zdjszx.com
+
+序列决策—强化学习
+具身智能之心
+www.zdjszx.com
+
+序列决策—强化学习
+具身智能之心
+www.zdjszx.com
+
+序列决策—强化学习
+具身智能之心
+www.zdjszx.com
+
+序列决策—强化学习
+具身智能之心
+www.zdjszx.com
+
+序列决策—强化学习
+具身智能之心
+www.zdjszx.com
+
+序列决策—强化学习
+具身智能之心
+www.zdjszx.com
+
+序列决策—控制
+具身智能之心
+www.zdjszx.com
+
+序列决策—控制
+具身智能之心
+www.zdjszx.com
+
+序列决策—控制
+具身智能之心
+www.zdjszx.com
+
+序列决策—控制
+具身智能之心
+www.zdjszx.com
+
+序列决策—控制
+具身智能之心
+www.zdjszx.com
+
+序列决策—总结
+具身智能之心
+www.zdjszx.com
+
+具身智能之心
+打造行业领先的
+技术与产业交流平台
+公众号
+干货每日放送
+B站
+不定期直播
++
+最新视频
+开源知识库社区
+全栈、开源具身知识分享
+视频号
+技术视频一站式分享
+小红书
+行业最新动态分享
+知识星球
+海量图文教程和
+PAPER
+分享
+
+<!-- course-full-migration:phyai:具身世界模型算法与实战教程-3b62df8e -->
+## 深蓝学院 / 自动驾驶之心课程讲义 · 20260320-具身世界模型算法与实战教程 · 第五章_笔记
+
+具身世界模型—第五章
+主 讲:王逸奇
+公众号:具身智能之心
+
+自监督学习与世界模型
+世界模型
+• (状态)表征学习。
+• (基于状态的)动力学模型。
+具身智能之心
+www.zdjszx.com
+
+自监督学习与世界模型
+世界模型
+• (状态)表征学习。
+• (基于状态的)动力学模型。
+简单
+具身智能之心
+www.zdjszx.com
+
+自监督学习与世界模型
+世界模型
+• (状态)表征学习。
+• (基于状态的)动力学模型。
+简单     难
+具身智能之心
+www.zdjszx.com
+
+自监督学习与世界模型
+世界模型
+• (状态)表征学习。
+• (基于状态的)动力学模型。
+监督学习: 数据 → 标注
+自监督学习: 数据 → 伪标注(来自数据本身)
+• 通过预测数据本身的构造,来理解数据。
+具身智能之心
+www.zdjszx.com
+
+自监督学习与世界模型
+世界模型
+• (状态)表征学习。
+• (基于状态的)动力学模型。
+监督学习: 数据 → 标注
+自监督学习: 数据 → 伪标注(来自数据本身)
+• 通过预测数据本身的构造,来理解数据。
+• 从海量数据中学习可迁移的表征。
+基于自监督学习的表征,打造世界模型!
+具身智能之心
+www.zdjszx.com
+
+自监督学习与世界模型
+自监督学习: 通过预测数据本身的构造,来理解数据, 学习表征。
+BERT
+具身智能之心
+www.zdjszx.com
+Ref: https://www.geeksforgeeks.org/machine-learning/understanding-bert-nlp/
+
+自监督学习与世界模型
+自监督学习: 通过预测数据本身的构造,来理解数据, 学习表征。
+MAE
+具身智能之心
+www.zdjszx.com
+Ref: Masked Autoencoders Are Scalable Vision Learners
+
+自监督学习与世界模型
+自监督学习: 通过预测数据本身的构造,来理解数据, 学习表征。
+DINO
+具身智能之心
+www.zdjszx.com
+Ref: Emerging Properties in Self-Supervised Vision Transformers
+
+自监督学习与世界模型
+自监督学习: 通过预测数据本身的构造,来理解数据, 学习表征。
+DINO
+具身智能之心
+www.zdjszx.com
+Ref: Emerging Properties in Self-Supervised Vision Transformers
+
+自监督学习与世界模型
+自监督学习: 通过预测数据本身的构造,来理解数据, 学习表征。
+DINOv2
+具身智能之心
+www.zdjszx.com
+Ref: DINOv2: Learning Robust Visual Features without Supervision
+
+自监督学习与世界模型
+自监督学习: 通过预测数据本身的构造,来理解数据, 学习表征。
+DINOv2
+具身智能之心
+www.zdjszx.com
+Ref: IMAGE BERT PRE-TRAINING WITH ONLINE TOKENIZER
+
+自监督学习与世界模型
+DINO-WM: 1) 基于DINOv2提取状态表征, 2) 动力学模型。
+具身智能之心
+www.zdjszx.com
+Ref: DINO-WM: World Models on Pre-trained Visual Features enable Zero-shot Planning
+
+自监督学习与世界模型
+DINO-WM: 1) 基于DINOv2提取状态表征, 2) 动力学模型。
+具身智能之心
+www.zdjszx.com
+Ref: DINO-WM: World Models on Pre-trained Visual Features enable Zero-shot Planning
+
+自监督学习与世界模型
+DINO-WM: 1) 基于DINOv2提取状态表征, 2) 动力学模型。
+如何提取动作? 交叉熵规划算法
+具身智能之心
+www.zdjszx.com
+Ref: DINO-WM: World Models on Pre-trained Visual Features enable Zero-shot Planning
+
+自监督学习与世界模型
+DINO-WM: 1) 基于DINOv2提取状态表征, 2) 动力学模型。
+如何提取动作? 交叉熵规划算法
+具身智能之心
+www.zdjszx.com
+Ref: DINO-WM: World Models on Pre-trained Visual Features enable Zero-shot Planning
+
+自监督学习与世界模型
+DINO-WM利用自监督学习大幅简化训练:
+Dreamer:
+TD-MPC:
+具身智能之心
+www.zdjszx.com
+Ref:
+
+自监督学习与世界模型
+DINO-WM利用自监督学习大幅简化训练:
+Dreamer:
+TD-MPC:
+具身智能之心
+www.zdjszx.com
+Ref:
+
+自监督学习与世界模型
+DINO-WM利用自监督学习大幅简化训练:
+Dreamer:
+TD-MPC:
+具身智能之心
+www.zdjszx.com
+Ref:
+
+自监督学习与世界模型
+V-JEPA2
+具身智能之心
+www.zdjszx.com
+Ref: V-JEPA2: Self-Supervised Video Models Enable Understanding, Prediction and Planning
+
+自监督学习与世界模型
+V-JEPA
+具身智能之心
+www.zdjszx.com
+Ref: Revisiting Feature Prediction for Learning Visual Representations from Video
+
+自监督学习与世界模型
+V-JEPA
+具身智能之心
+www.zdjszx.com
+Ref: Revisiting Feature Prediction for Learning Visual Representations from Video
+
+自监督学习与世界模型
+V-JEPA2
+具身智能之心
+www.zdjszx.com
+Ref: V-JEPA2: Self-Supervised Video Models Enable Understanding, Prediction and Planning
+
+自监督学习与世界模型
+V-JEPA2
+具身智能之心
+www.zdjszx.com
+Ref: V-JEPA2: Self-Supervised Video Models Enable Understanding, Prediction and Planning
+
+自监督学习与世界模型
+V-JEPA2
+具身智能之心
+www.zdjszx.com
+Ref: V-JEPA2: Self-Supervised Video Models Enable Understanding, Prediction and Planning
+
+自监督学习与世界模型
+V-JEPA2
+具身智能之心
+www.zdjszx.com
+Ref: V-JEPA2: Self-Supervised Video Models Enable Understanding, Prediction and Planning
+
+自监督学习与世界模型
+V-JEPA2
+具身智能之心
+www.zdjszx.com
+Ref: V-JEPA2: Self-Supervised Video Models Enable Understanding, Prediction and Planning
+
+自监督学习与世界模型
+V-JEPA2: Droid数据集微调, 零样本实验。
+具身智能之心
+www.zdjszx.com
+Ref: V-JEPA2: Self-Supervised Video Models Enable Understanding, Prediction and Planning
+
+自监督学习与世界模型
+V-JEPA2: Droid数据集微调, 零样本实验。
+具身智能之心
+www.zdjszx.com
+Ref: V-JEPA2: Self-Supervised Video Models Enable Understanding, Prediction and Planning
+
+自监督学习与世界模型
+V-JEPA2: Droid数据集微调, 零样本实验。
+具身智能之心
+www.zdjszx.com
+Ref: V-JEPA2: Self-Supervised Video Models Enable Understanding, Prediction and Planning
+
+自监督学习与世界模型
+V-JEPA2 → V-JEPA2.1
+具身智能之心
+www.zdjszx.com
+Ref: V-JEPA2.1: Unlocking Dense Features in Video Self-Supervised Learning
+
+自监督学习与世界模型
+V-JEPA2 → V-JEPA2.1
+• 更密集的预测
+具身智能之心
+www.zdjszx.com
+Ref: V-JEPA2.1: Unlocking Dense Features in Video Self-Supervised Learning
+
+自监督学习与世界模型
+V-JEPA2 → V-JEPA2.1
+• 更密集的预测。
+• 更深的监督
+具身智能之心
+www.zdjszx.com
+Ref: V-JEPA2.1: Unlocking Dense Features in Video Self-Supervised Learning
+
+自监督学习与世界模型
+V-JEPA2 → V-JEPA2.1
+• 更密集的预测。
+• 更深的监督。
+• 多模态编码。
+具身智能之心
+www.zdjszx.com
+Ref: V-JEPA2.1: Unlocking Dense Features in Video Self-Supervised Learning
+
+自监督学习与世界模型
+V-JEPA2 → V-JEPA2.1
+• 更密集的预测。
+• 更深的监督。
+• 多模态编码。
+• 更多数据。
+具身智能之心
+www.zdjszx.com
+Ref: V-JEPA2.1: Unlocking Dense Features in Video Self-Supervised Learning
+
+自监督学习与世界模型
+V-JEPA2 → V-JEPA2.1
+具身智能之心
+www.zdjszx.com
+Ref: V-JEPA2.1: Unlocking Dense Features in Video Self-Supervised Learning
+
+自监督学习与世界模型
+V-JEPA2 → V-JEPA2.1
+具身智能之心
+www.zdjszx.com
+Ref: V-JEPA2.1: Unlocking Dense Features in Video Self-Supervised Learning
+
+可扩展性
+当我们提供更多的数据,可以得到更好的具身智能吗?
+具身智能之心
+www.zdjszx.com
+Ref:
+
+可扩展性
+当我们提供更多的数据,可以得到更好的具身智能吗?
+具身智能之心
+www.zdjszx.com
+Ref: GR00T
+
+可扩展性
+当我们提供更多的数据,可以得到更好的具身智能吗?
+具身智能之心
+www.zdjszx.com
+Ref: GR00T
+
+可扩展性
+当我们提供更多的数据,可以得到更好的具身智能吗?
+具身智能之心
+www.zdjszx.com
+Ref: GR00T
+
+可扩展性
+当我们提供更多的数据,可以得到更好的具身智能吗?
+具身智能之心
+www.zdjszx.com
+Ref: GR00T
+
+可扩展性
+当我们提供更多的数据,可以得到更好的具身智能吗?
+来自不同的实体的数据有实体差异(embodiment gaps)。
+具身智能之心
+www.zdjszx.com
+Ref: Open X-Embodiment: Robotic Learning Datasets and RT-X Models
+
+可扩展性
+当我们提供更多的数据,可以得到更好的具身智能吗?
+来自不同的实体的数据有实体差异(embodiment gaps)。
+具身智能之心
+www.zdjszx.com
+Ref: EpicKitchen
+EK100: 100小时人类视频
+
+可扩展性
+当我们提供更多的数据,可以得到更好的具身智能吗?
+来自不同的实体的数据有实体差异(embodiment gaps)。
+具身智能之心
+www.zdjszx.com
+Ref: Ego4D
+Ego4D: 3670小时人类视频
+
+可扩展性
+当我们提供更多的数据,可以得到更好的具身智能吗?
+来自不同的实体的数据有实体差异(embodiment gaps)。
+具身智能之心
+www.zdjszx.com
+Ref:
+
+可扩展性
+当我们提供更多的数据,可以得到更好的具身智能吗?
+来自不同的实体的数据有实体差异(embodiment gaps)。
+具身智能之心
+www.zdjszx.com
+Ref:
+
+可扩展性
+当我们提供更多的数据,可以得到更好的具身智能吗?
+来自不同的实体的数据有实体差异(embodiment gaps)。
+具身智能之心
+www.zdjszx.com
+Ref:
+
+可扩展性
+在多实体数据上(预)训练 → 有实体依赖的模型。
+新实体?可能需要大量数据来微调模型。
+具身智能之心
+www.zdjszx.com
+Ref:
+
+可扩展性
+在多实体数据上(预)训练 → 有实体依赖的模型。
+新实体?可能需要大量数据来微调模型。
+如果在预训练时降低模型对实体的依赖, 就能更好的适应新实体!
+具身智能之心
+www.zdjszx.com
+Ref:
+
+可扩展性
+在多实体数据上(预)训练 → 有实体依赖的模型。
+新实体?可能需要大量数据来微调模型。
+如果在预训练时降低模型对实体的依赖, 就能更好的适应新实体!
+具身智能之心
+www.zdjszx.com
+Ref:
+
+可扩展性
+光流(Optical Flow): 连续图像帧中物体、表面或边缘因运动而引起的像素移
+动矢量场,反映物体或相机的真实运动轨迹。
+具身智能之心
+www.zdjszx.com
+Ref: GMFlow
+
+可扩展性
+光流(Optical Flow)即视觉动作。
+光流使不同的实体(机器人, 人类)共享相同的动作空间!
+具身智能之心
+www.zdjszx.com
+Ref: Latent Policy Steering with Embodiment-Agnostic Pretrained World Models
+
+可扩展性
+通过与世界模型的端到端训练, 将光流(2个通道的照片)压缩为向量。
+• 去除噪音。
+• 去除冗余信息 (实体/物体的具体形状等)。
+具身智能之心
+www.zdjszx.com
+Ref: Latent Policy Steering with Embodiment-Agnostic Pretrained World Models
+
+可扩展性
+Latent Policy Steering (LPS):
+1) 不依赖实体的世界模型预训练
+具身智能之心
+www.zdjszx.com
+Ref: Latent Policy Steering with Embodiment-Agnostic Pretrained World Models
+
+可扩展性
+Latent Policy Steering (LPS):
+1) 不依赖实体的世界模型预训练, 2)目标实体微调
+具身智能之心
+www.zdjszx.com
+Ref: Latent Policy Steering with Embodiment-Agnostic Pretrained World Models
+
+可扩展性
+Latent Policy Steering (LPS):
+1) 不依赖实体的世界模型预训练, 2)目标实体微调, 3) 部署。
+具身智能之心
+www.zdjszx.com
+Ref: Latent Policy Steering with Embodiment-Agnostic Pretrained World Models
+
+可扩展性
+Latent Policy Steering (LPS)的部署:
+1) 针对目标实体, 收集一个专家数据集。
+2) 用模仿学习训练扩散策略模型。
+3) 世界模型对专家数据集微调。
+• 丢弃光流, 使用机器人动作。
+• 训练健壮的价值函数。
+具身智能之心
+www.zdjszx.com
+Ref: Latent Policy Steering with Embodiment-Agnostic Pretrained World Models
+LPS推理过程:
+1) 从策略模型采样N个样本。
+2) 通过世界模型和价值函数评价样本。
+3) 执行最好的样本。
+
+可扩展性
+依赖与不依赖实体的预训练对性能的影响?
+具身智能之心
+www.zdjszx.com
+Ref: Latent Policy Steering with Embodiment-Agnostic Pretrained World Models
+
+可扩展性
+依赖与不依赖实体的预训练对性能的影响?
+具身智能之心
+www.zdjszx.com
+Ref: Latent Policy Steering with Embodiment-Agnostic Pretrained World Models
+
+可扩展性
+可扩展性:
+• 更多实体→更多数据→更好的模型/性能。
+具身智能之心
+www.zdjszx.com
+Ref: Latent Policy Steering with Embodiment-Agnostic Pretrained World Models
+
+可扩展性
+世界模型+价值函数展示纠错。
+具身智能之心
+www.zdjszx.com
+Ref: Latent Policy Steering with Embodiment-Agnostic Pretrained World Models
+
+可扩展性
+光流的优点:
+• 计算简单。
+• 不同实体共享。
+光流的缺陷:
+• 仅适用于固定视角。
+• 相同实体在不同视角下呈现不同的光流。
+具身智能之心
+www.zdjszx.com
+Ref: Latent Policy Steering with Embodiment-Agnostic Pretrained World Models
+
+可扩展性
+不同动作对扩展性的影响。
+具身智能之心
+www.zdjszx.com
+Ref: Latent Policy Steering with Embodiment-Agnostic Pretrained World Models
+性质 \ 种类 普通动作 潜动作 光流
+计算/学习难度 无 难 (需要训练) 简单
+实体共享 否 是 是
+一致性 是 否 否
+意义 明确 (位移旋转) 不明确 (VQ-VAE) 明确 (矢量场)
+
+可扩展性
+如何利用无动作标注的视频?
+具身智能之心
+www.zdjszx.com
+Ref: Latent Policy Steering with Embodiment-Agnostic Pretrained World Models
+
+可扩展性
+Unified World Model (UWM)。
+具身智能之心
+www.zdjszx.com
+Ref: Unified World Models: Coupling Video and Action Diffusion for Pretraining on Large Robotic Datasets
+
+可扩展性
+Unified World Model (UWM)。
+具身智能之心
+www.zdjszx.com
+Ref: Unified World Models: Coupling Video and Action Diffusion for Pretraining on Large Robotic Datasets
+
+可扩展性
+Unified World Model (UWM)。
+具身智能之心
+www.zdjszx.com
+Ref: Unified World Models: Coupling Video and Action Diffusion for Pretraining on Large Robotic Datasets
+
+可扩展性
+Unified World Model (UWM)。
+具身智能之心
+www.zdjszx.com
+Ref: Unified World Models: Coupling Video and Action Diffusion for Pretraining on Large Robotic Datasets
+
+可扩展性
+Unified World Model (UWM)。
+具身智能之心
+www.zdjszx.com
+Ref: Unified World Models: Coupling Video and Action Diffusion for Pretraining on Large Robotic Datasets
+
+可扩展性
+Unified World Model (UWM)。
+具身智能之心
+www.zdjszx.com
+Ref: Unified World Models: Coupling Video and Action Diffusion for Pretraining on Large Robotic Datasets
+
+可扩展性
+Unified World Model (UWM)。
+具身智能之心
+www.zdjszx.com
+Ref: Unified World Models: Coupling Video and Action Diffusion for Pretraining on Large Robotic Datasets
+
+可扩展性
+Unified World Model (UWM)。
+具身智能之心
+www.zdjszx.com
+Ref: Unified World Models: Coupling Video and Action Diffusion for Pretraining on Large Robotic Datasets
+
+可扩展性
+Unified World Model (UWM)。
+具身智能之心
+www.zdjszx.com
+Ref: Unified World Models: Coupling Video and Action Diffusion for Pretraining on Large Robotic Datasets
+
+可扩展性
+Unified World Model (UWM)。
+具身智能之心
+www.zdjszx.com
+Ref: Unified World Models: Coupling Video and Action Diffusion for Pretraining on Large Robotic Datasets
+
+可扩展性
+Unified World Model (UWM)。
+具身智能之心
+www.zdjszx.com
+Ref: Unified World Models: Coupling Video and Action Diffusion for Pretraining on Large Robotic Datasets
+
+可扩展性
+Unified World Model (UWM)。
+具身智能之心
+www.zdjszx.com
+Ref: Unified World Models: Coupling Video and Action Diffusion for Pretraining on Large Robotic Datasets
+ID:
+OOD:
+
+可扩展性
+Unified World Model (UWM)。
+具身智能之心
+www.zdjszx.com
+Ref: Unified World Models: Coupling Video and Action Diffusion for Pretraining on Large Robotic Datasets
+
+可扩展性
+Unified World Model (UWM)。
+• 统一训练方式: 扩散。
+• 灵活利用有/无动作标签的数据。
+• 数据↑ → 模型性能↑ 。
+UWM部署时是以策略模型的形式部署的。
+• 与视频预测相关的任务更像是辅助损失(auxiliary loss)。
+具身智能之心
+www.zdjszx.com
+Ref: Unified World Models: Coupling Video and Action Diffusion for Pretraining on Large Robotic Datasets
+
+可扩展性
+Unified World Model (UWM)。
+• 统一训练方式: 扩散。
+• 灵活利用有/无动作标签的数据。
+• 数据↑ → 模型性能↑ 。
+UWM部署时是以策略模型的形式部署的。
+• 与视频预测相关的任务更像是辅助损失(auxiliary loss)。
+DreamZero:
+• 部署时: 即预测视频也预测动作。
+• 策略学习=视频预测 + 逆动力学预测。
+具身智能之心
+www.zdjszx.com
+Ref: World Action Models are Zero-shot Policies
+
+可扩展性
+DreamZero:
+具身智能之心
+www.zdjszx.com
+Ref: World Action Models are Zero-shot Policies
+
+可扩展性
+DreamZero:
+具身智能之心
+www.zdjszx.com
+Ref: World Action Models are Zero-shot Policies
+
+可扩展性
+DreamZero:
+具身智能之心
+www.zdjszx.com
+Ref: World Action Models are Zero-shot Policies
+k 为一段动作的时间点, zk, ak共享tk ∈[0, 1] (流匹配的时间参数)。
+
+可扩展性
+DreamZero:
+具身智能之心
+www.zdjszx.com
+Ref: World Action Models are Zero-shot Policies
+
+可扩展性
+DreamZero:
+具身智能之心
+www.zdjszx.com
+Ref: World Action Models are Zero-shot Policies
+
+可扩展性
+DreamZero:
+具身智能之心
+www.zdjszx.com
+Ref: World Action Models are Zero-shot Policies
+
+可扩展性
+DreamZero:
+具身智能之心
+www.zdjszx.com
+Ref: World Action Models are Zero-shot Policies
+
+可扩展性
+DreamZero:
+具身智能之心
+www.zdjszx.com
+Ref: World Action Models are Zero-shot Policies
+
+可扩展性
+DreamZero:
+具身智能之心
+www.zdjszx.com
+Ref: World Action Models are Zero-shot Policies
+
+可扩展性
+DreamZero:
+具身智能之心
+www.zdjszx.com
+Ref: World Action Models are Zero-shot Policies
+
+可扩展性
+DreamZero:
+具身智能之心
+www.zdjszx.com
+Ref: World Action Models are Zero-shot Policies
+
+可扩展性
+DreamZero:
+学习策略:学习视频预测+学习逆动力学。
+具身智能之心
+www.zdjszx.com
+Ref: World Action Models are Zero-shot Policies
+
+可扩展性
+DreamZero:
+学习策略:学习视频预测+学习逆动力学。
+利用视频生成模型作为先验, “简化”策略学习!
+具身智能之心
+www.zdjszx.com
+Ref: World Action Models are Zero-shot Policies
+
+可扩展性
+DreamZero:
+学习策略:学习视频预测+学习逆动力学。
+利用视频生成模型作为先验, “简化”策略学习!
+缺点:
+• 视频包含大量与动作执行无关的细节。
+• 视频预测错 → 动作错。
+• 效率。
+具身智能之心
+www.zdjszx.com
+Ref: World Action Models are Zero-shot Policies
+
+具身智能之心
+打造行业领先的
+技术与产业交流平台
+公众号
+干货每日放送
+B站
+不定期直播
++
+最新视频
+开源知识库社区
+全栈、开源具身知识分享
+视频号
+技术视频一站式分享
+小红书
+行业最新动态分享
+知识星球
+海量图文教程和
+PAPER
+分享
+
+<!-- course-full-migration:phyai:具身世界模型算法与实战教程-7d4ab0af -->
+## 深蓝学院 / 自动驾驶之心课程讲义 · 20260320-具身世界模型算法与实战教程 · 第四章_笔记
+
+具身世界模型—第四章
+主 讲:王逸奇
+公众号:具身智能之心
+
+VLA
+D
+具身智能之心
+www.zdjszx.com
+
+VLA
+D
+具身智能之心
+www.zdjszx.com
+BC-Z: Zero-Shot Task Generalization with Robotic Imitation Learning
+
+VLA
+D
+具身智能之心
+www.zdjszx.com
+BC-Z: Zero-Shot Task Generalization with Robotic Imitation Learning
+
+VLA
+D
+具身智能之心
+www.zdjszx.com
+BC-Z: Zero-Shot Task Generalization with Robotic Imitation Learning
+
+VLA
+D
+具身智能之心
+www.zdjszx.com
+RT-1: Robotics Transformer for real-world control at scale
+
+VLA
+D
+具身智能之心
+www.zdjszx.com
+RT-1: Robotics Transformer for real-world control at scale
+
+VLA
+D
+具身智能之心
+www.zdjszx.com
+RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control
+
+VLA
+D
+具身智能之心
+www.zdjszx.com
+RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control
+
+VLA
+D
+具身智能之心
+www.zdjszx.com
+RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control
+
+VLA
+D
+具身智能之心
+www.zdjszx.com
+RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control
+
+VLA
+D
+具身智能之心
+www.zdjszx.com
+Open X-Embodiment: Robotic Learning Datasets and RT-X Models
+
+VLA
+D
+具身智能之心
+www.zdjszx.com
+Open X-Embodiment: Robotic Learning Datasets and RT-X Models
+
+VLA
+D
+具身智能之心
+www.zdjszx.com
+Open X-Embodiment: Robotic Learning Datasets and RT-X Models
+
+VLA
+D
+具身智能之心
+www.zdjszx.com
+OpenVLA: An Open-Source Vision-Language-Action Model
+
+VLA
+D
+具身智能之心
+www.zdjszx.com
+OpenVLA: An Open-Source Vision-Language-Action Model
+
+VLA
+D
+具身智能之心
+www.zdjszx.com
+π0.5 : a Vision-Language-Action Model with Open-World Generalization
+
+VLA
+D
+具身智能之心
+www.zdjszx.com
+π0.5 : a Vision-Language-Action Model with Open-World Generalization
+
+VLA
+D
+具身智能之心
+www.zdjszx.com
+π0.5 : a Vision-Language-Action Model with Open-World Generalization
+
+世界模型—推理规划
+D
+具身智能之心
+www.zdjszx.com
+Ref:
+
+世界模型—推理规划
+D
+具身智能之心
+www.zdjszx.com
+Ref: Temporal Difference Learning for Model Predictive Control
+
+世界模型—推理规划
+D
+具身智能之心
+www.zdjszx.com
+Ref:
+
+世界模型—推理规划
+D
+具身智能之心
+www.zdjszx.com
+Ref: Temporal Difference Learning for Model Predictive Control
+
+世界模型—推理规划
+D
+具身智能之心
+www.zdjszx.com
+Ref: Temporal Difference Learning for Model Predictive Control
+
+世界模型—推理规划
+D
+具身智能之心
+www.zdjszx.com
+Ref: Temporal Difference Learning for Model Predictive Control
+
+世界模型—推理规划
+D
+具身智能之心
+www.zdjszx.com
+Ref: Temporal Difference Learning for Model Predictive Control
+
+世界模型—推理规划
+D
+具身智能之心
+www.zdjszx.com
+Ref: Temporal Difference Learning for Model Predictive Control
+
+世界模型—推理规划
+TD-MPC的推理过程
+具身智能之心
+www.zdjszx.com
+Ref: Temporal Difference Learning for Model Predictive Control
+
+世界模型—推理规划
+D
+具身智能之心
+www.zdjszx.com
+Ref: Scalable, Robust World Models for Continuous Control
+
+世界模型—推理规划
+D
+具身智能之心
+www.zdjszx.com
+Ref: Scalable, Robust World Models for Continuous Control
+
+世界模型—推理规划
+D
+具身智能之心
+www.zdjszx.com
+Ref: Scalable, Robust World Models for Continuous Control
+
+世界模型—推理规划
+D
+具身智能之心
+www.zdjszx.com
+Ref: Scalable, Robust World Models for Continuous Control
+
+世界模型—推理规划
+D
+具身智能之心
+www.zdjszx.com
+
+世界模型—推理规划
+D
+具身智能之心
+www.zdjszx.com
+Ref:
+
+世界模型—推理规划
+D
+具身智能之心
+www.zdjszx.com
+Ref:
+
+世界模型—推理规划
+D
+具身智能之心
+www.zdjszx.com
+Ref: Steering Your Generalists: Improving Robotic Foundation Models via Value Guidance
+
+世界模型—推理规划
+D
+具身智能之心
+www.zdjszx.com
+Ref: Steering Your Generalists: Improving Robotic Foundation Models via Value Guidance
+
+世界模型—推理规划
+D
+具身智能之心
+www.zdjszx.com
+Ref: Steering Your Generalists: Improving Robotic Foundation Models via Value Guidance
+
+世界模型—推理规划
+D
+具身智能之心
+www.zdjszx.com
+Ref: From Foresight to Forethought: VLM-In-the-Loop Policy Steering via Latent Alignment
+
+世界模型—推理规划
+D
+具身智能之心
+www.zdjszx.com
+Ref: From Foresight to Forethought: VLM-In-the-Loop Policy Steering via Latent Alignment
+
+世界模型—推理规划
+D
+具身智能之心
+www.zdjszx.com
+Ref: Latent Policy Steering with Embodiment-Agnostic Pretrained World Models
+
+世界模型—推理规划
+D
+具身智能之心
+www.zdjszx.com
+Ref: Latent Policy Steering with Embodiment-Agnostic Pretrained World Models
+
+世界模型—推理规划
+D
+具身智能之心
+www.zdjszx.com
+Ref: Latent Policy Steering with Embodiment-Agnostic Pretrained World Models
+
+世界模型—推理规划
+D
+具身智能之心
+www.zdjszx.com
+Ref: Latent Policy Steering with Embodiment-Agnostic Pretrained World Models
+
+世界模型—推理规划
+D
+具身智能之心
+www.zdjszx.com
+Ref: Latent Policy Steering with Embodiment-Agnostic Pretrained World Models
+
+世界模型—推理规划
+D
+具身智能之心
+www.zdjszx.com
+Ref:
+
+世界模型—推理规划
+D
+具身智能之心
+www.zdjszx.com
+Ref: A Smooth Sea Never Made a Skilled SAILOR: Robust Imitation via Learning to Search
+
+世界模型—推理规划
+D
+具身智能之心
+www.zdjszx.com
+Ref: A Smooth Sea Never Made a Skilled SAILOR: Robust Imitation via Learning to Search
+
+世界模型—推理规划
+D
+具身智能之心
+www.zdjszx.com
+Ref: A Smooth Sea Never Made a Skilled SAILOR: Robust Imitation via Learning to Search
+
+世界模型—推理规划
+D
+具身智能之心
+www.zdjszx.com
+Ref: A Smooth Sea Never Made a Skilled SAILOR: Robust Imitation via Learning to Search
+
+世界模型—推理规划
+D
+具身智能之心
+www.zdjszx.com
+Ref: A Smooth Sea Never Made a Skilled SAILOR: Robust Imitation via Learning to Search
+
+世界模型—推理规划
+D
+具身智能之心
+www.zdjszx.com
+Ref: A Smooth Sea Never Made a Skilled SAILOR: Robust Imitation via Learning to Search
+
+世界模型—推理规划
+D
+具身智能之心
+www.zdjszx.com
+Ref: A Smooth Sea Never Made a Skilled SAILOR: Robust Imitation via Learning to Search
+
+具身智能之心
+打造行业领先的
+技术与产业交流平台
+公众号
+干货每日放送
+B站
+不定期直播
++
+最新视频
+开源知识库社区
+全栈、开源具身知识分享
+视频号
+技术视频一站式分享
+小红书
+行业最新动态分享
+知识星球
+海量图文教程和
+PAPER
+分享
 

@@ -4,10 +4,10 @@ title = "自动驾驶概述"
 skill_id = "ad-overview"
 level = "基础"
 status = "learning"
-date = "2026-11-26"
-updated = "2026-11-26"
-updated_at = "2026-12-13 22:32"
-version = 1
+date = "2026-12-13"
+updated = "2026-12-14"
+updated_at = "2026-12-14 00:09"
+version = 3
 description = "自动驾驶入门知识框架：SAE 分级、传感器硬件、感知/定位/预测/规划/控制全栈、仿真数据集、端到端、V2X 与功能安全"
 math = false
 +++
@@ -501,6 +501,583 @@ V2X（Vehicle-to-Everything）是指车辆与一切事物的通信，包括：
 **下一步建议**：掌握本文核心概念后，可继续深入中级级别的专题文档——如 BEV 感知专题、端到端规划专题、VLA 驾驶模型专题等。每个专题将在入门基础上进行更深度的技术剖析和前沿追踪。
 
 > 本文中引用的外部课程 / 开源项目 / 文档等一手资源，已收录进站内「资源导航」页（`/resources`），技能文档页的「参考资源」区会自动展示与本文关联的条目。
+
+<!-- course-full-migration:autodrive:规划控制理论-实战课程-278d39fe -->
+## 深蓝学院 / 自动驾驶之心课程讲义 · 20230718-规划控制理论&实战课程-ok · 第一章 课程导论
+
+Planning and Control for Autonomous Driving
+自动驾驶之心
+
+Outline
+• Autonomous Driving System Introduction
+• Planning and Control Module Introduction
+• Architecture
+• Definition of Coordinate System : Cartesian or Frenet?
+• Planning Framework : Decoupling or Coupling?
+• Course Outline Introduction
+自动驾驶之心
+
+Autonomous Driving System Introduction
+自动驾驶之心
+
+Autonomous Driving Applications
+Robotaxi
+Autonomous Delivery
+Robotruck
+Advanced Driver Assistance Systems
+自动驾驶之心
+
+https://www.autoware.org
+Autonomous Driving Software System
+自动驾驶之心
+
+Urban Autonomous Driving
+https://www.youtube.com/@Waymo/videos
+自动驾驶之心
+
+Planning and Control Module Introduction
+自动驾驶之心
+
+Planning and Control Architecture
+Paden B, Čáp M, Yong S Z, et al. A survey of motion planning and control techniques for self-driving urban vehicles.
+自动驾驶之心
+
+Planning and Control Objective
+• Planning
+• Safety : collision-free with static obstacles(curb, traffic cone, ...) and
+traffic participants(vehicle, bicycle, pedestrian, ...).
+• Comfortable : the output trajectory is sufficiently smooth.
+• Dynamic feasibility : can be executed by the controller.
+• Control
+• Tracking Accuracy : minimize tracking error.
+• Stability : control commands are smoothness.
+• Robustness : ability to resist external interference.
+自动驾驶之心
+
+Cartesian Frame Frenet Frame
+Definition of Coordinate System : Cartesian or Frenet?
+自动驾驶之心
+
+Cartesian Frame
+Definition of Coordinate System : Cartesian or Frenet?
+Zhang Y, Sun H, Zhou J, et al. Optimal vehicle path planning using quadratic optimization for baidu apollo open platform.
+• The key idea is to transform the motion planning problem
+from map frame to Frenet frame.
+• The vehicle motion in map frame is decoupled into two
+independent 1-dimensional movements.
+• longitudinal movement : along the guide line.
+• lateral movement : orthogonally to the guide line.
+• Need a smooth guide line.
+自动驾驶之心
+
+Pros:
+• Make it easier to understand the scene, because most vehicles
+travel along the centerline of the road.
+Frenet Frame Overview
+自动驾驶之心
+
+Cons:
+• Need a highly smooth reference line (curvature continuity).
+• Curvature has a complicated expression in the Frenet frame, making it
+inefficient to impose curvature constraints.
+• Vehicle Shape Distortion, it is difficult to perform accurate collision detection.
+Frenet Frame Overview
+自动驾驶之心
+
+Planning Algorithm Framework : Decoupling or Coupling?
+• It has high complexity to directly planning in spatio-temporal space
+using search, sampling, optimization methods.
+• Decoupling Planning Framework
+• Longitudinal-lateral Decomposition
+• Path-speed Decomposition
+• Coupling Planning Framework
+自动驾驶之心
+
+Decoupling Planning Strategy
+• longitudinal-lateral decomposition
+• Using quintic polynomials to represent longitudinal
+and lateral movement.
+• Combining lateral and longitudinal trajectories.
+• Choosing the best strategy.
+Generation of lateral movement
+Generation of longitudinal movement
+Resulting trajectory set in global coordinates
+Werling M, Ziegler J, Kammel S, et al. Optimal trajectory generation for dynamic street scenarios in a frenet frame
+自动驾驶之心
+
+Decoupling Planning Strategy
+• path-speed decomposition
+Fan H, Zhu F, Liu C, et al. Baidu apollo em motion planner
+• Projection
+• Project obstacles to the lane Frenet frame.
+• Decision
+• Use DP to firstly obtain a rough solution,
+which can provide obstacle decisions.
+(nudge, yield and overtake).
+• Planning
+• Use QP-based optimization to generate
+smooth profile.
+自动驾驶之心
+
+Decoupling Planning Strategy
+• path-speed decomposition
+Fan H, Zhu F, Liu C, et al. Baidu apollo em motion planner
+自动驾驶之心
+
+Behavior Planning:
+• Behavior planning targets at discovering diverse tactical
+maneuvers (lane keep, lane change, nudge, overtake,
+yield, ...).
+Motion Planning:
+• Motion planning is for generating a local smooth and
+safe trajectory within the corresponding spatio-temporal
+space.
+Coupling Planning Strategy
+Ding W, Zhang L, Chen J, et al. Epsilon: An efficient planning system for automated vehicles in highly interactive environments
+自动驾驶之心
+
+Course Outline Introduction
+自动驾驶之心
+
+Course Outline
+Chapter 2, Section 1
+• Search-based methods
+• Path Finding Problem Overview
+• Graph Basic
+• Graph Search Methods
+• Breadth First Search (BFS)
+• Dijkstra Algorithm
+• A* Algorithm
+• Dynamic Programming
+自动驾驶之心
+
+Chapter 2, Section 2
+• Sampling-based methods
+• Sampling-based Planning Overview
+• Probabilistic Roadmap (PRM)
+• Rapidly-exploring Random Tree (RRT)
+• Optimal Rapidly-exploring Random Tree (RRT*)
+• Case Study
+• CL-RRT (MIT’s method for the 2007 DARPA
+Urban Challenge)
+Course Outline
+自动驾驶之心
+
+Chapter 2, Section 3
+• Kinematics-based methods
+• Bicycle Model
+• Motion Primitive Generation
+• Dubins Path and Reeds Shepp Path
+• Polynomial Curve
+• Spiral Curve
+• Case Study
+• Forward Kinematics Method: Hybrid A*
+• Inverse kinematics Method: State Lattice Planning
+• Comparison of Forward and Inverse Kinematics Methods
+Course Outline
+自动驾驶之心
+
+Chapter 2, Section 4
+• Optimization-based methods
+• Fundamentals of Numerical Optimization
+• Case Study
+• Path Optimization in Frenet Frame
+• State Conversion between Frenet Frame
+and Cartesian Frame
+• Problem Formulation
+Course Outline
+自动驾驶之心
+
+Chapter 3
+• Planning Algorithm Framework
+• Decoupling Strategy
+• Path Planning
+• Speed Planning
+• Coupling Strategy
+• Behavior Planning
+• Trajectory Planning
+Course Outline
+自动驾驶之心
+
+Chapter 4
+• Controller
+• Geometric-based Path Tracking Method
+• Pure Pursuit
+• Stanley
+• PID
+• Linear Quadratic Regulator (LQR)
+• Case Study: LQR-based Trajectory Tracking
+• Model Predictive Control (MPC)
+• Case Study: MPC-based Trajectory Tracking
+Course Outline
+自动驾驶之心
+
+Chapter 5
+• PNC Challenges
+• Planning under uncertainty
+• Data-driven Methods
+• Learning-based Planning
+• Imitation Learning
+• Reinforcement Learning
+• Hybrid Approaches
+Course Outline
+自动驾驶之心
+
+References
+1. https://www.autoware.org.
+2. Paden B, Čáp M, Yong S Z, et al. A survey of motion planning and control techniques for self-driving
+urban vehicles[J]. IEEE Transactions on intelligent vehicles, 2016, 1(1): 33-55.
+3. Peng B, Yu D, Zhou H, et al. A motion planning method for automated vehicles in dynamic traffic
+scenarios[J]. Symmetry, 2022, 14(2): 208.
+4. Zhang Y, Sun H, Zhou J, et al. Optimal vehicle path planning using quadratic optimization for baidu apollo
+open platform[C]//2020 IEEE Intelligent Vehicles Symposium (IV). IEEE, 2020: 978-984.
+5. Werling M, Ziegler J, Kammel S, et al. Optimal trajectory generation for dynamic street scenarios in a
+frenet frame[C]//2010 IEEE International Conference on Robotics and Automation. IEEE, 2010: 987-993.
+6. Fan H, Zhu F, Liu C, et al. Baidu apollo em motion planner[J]. arXiv preprint arXiv:1807.08048, 2018.
+7. Ding W, Zhang L, Chen J, et al. Epsilon: An efficient planning system for automated vehicles in highly
+interactive environments[J]. IEEE Transactions on Robotics, 2021, 38(2): 1118-1138.
+自动驾驶之心
+
+Thanks
+自动驾驶之心
+
+<!-- course-full-migration:autodrive:深蓝学院-规划控制实战-6bf42148 -->
+## 深蓝学院 / 自动驾驶之心课程讲义 · 深蓝学院-规划控制实战-ok · L1 Introduction
+
+Autonomous Vehicle
+Planning and Control
+Wu Ning
+
+What’s Autonomous Vehicle?
+
+What’s Autonomous Vehicle?
+
+What are the different levels in
+Autonomous Vehicle?
+
+SAE autonomous level
+Level Short name Details and example product
+Level 0 No control The automated system issues warnings and may momentarily intervene but has no sustained vehicle control.
+Level 1 Hands on The driver and the automated system share control of the vehicle. Example: Cruise control, ACC, LKA
+Level 2 Hands off
+The automated system takes full control of the vehicle: accelerating, braking, and steering.
+The driver must monitor the driving and be prepared to intervene immediately at any time if
+the automated system fails to respond properly. Example: "Super-Cruise" in the Cadillac CT6
+by General Motors or Ford's F-150 BlueCruise.
+Level 3 Eye off The driver can safely turn their attention away from the driving tasks, e.g. the driver can text or watch a film.
+Level 4 Mind off self-driving is supported only in limited spatial areas (geofenced) or under special circumstances.
+Level 5 Fully auto No human intervention is required at all. An example would be a robotic vehicle that works on all kinds of surfaces, all over the world, all year around, in all weather conditions.
+
+SAE autonomous level
+LEVEL 0
+NO
+AUTOMATION
+LEVEL 1
+DRIVER
+ASSISTANCE
+LEVEL 2
+PARTIAL
+AUTOMATION
+LEVEL 3
+CONDITIONAL
+AUTOMATION
+LEVEL 4
+HIGH
+AUTOMATION
+LEVEL 5
+FULL
+AUTOMATION
+
+SAE autonomous level
+Level 3: The driver can safely turn their attention away from the driving tasks, e.g. the
+driver can text or watch a film. Like co-driver that will alert you in an orderly fashion when it
+is your turn to drive.
+Achieved: The vehicle will handle situations that call for an immediate response, like
+emergency braking.
+Limitation: The driver must still be prepared to intervene within some limited time,
+specified by the manufacturer, when called upon by the vehicle to do so.
+Example: a Traffic Jam Pilot
+CONDITIONAL
+AUTOMATION
+LEVEL 3
+
+SAE autonomous level
+Level 4: the driver may safely go to sleep or leave the driver's seat.
+Achieved: As level 3, but no driver attention is ever required for safety under
+certain condition.
+Limitation: self-driving is supported only in limited spatial areas (geofenced) or
+under special circumstances. Outside of these areas or circumstances, the vehicle
+must be able to safely abort the trip, e.g. slow down and park the car, if the driver does
+not retake control.
+Example: a robotic taxi or a robotic delivery service that covers selected locations
+in an area, at a specific time and quantities
+HIGH
+AUTOMATION
+LEVEL 4
+
+SAE autonomous level
+Level 5: No limitation!
+This is the dream of autonomous driving!
+LEVEL 5
+FULL
+AUTOMATION
+
+Operational Design Domain (ODD)
+“Operation conditions under which a given driving automation system or feature thereof is
+specifically designed to function, including, but not limited to, environmental, geographical, and
+time-of-day restrictions, and/or the requisite presence or absence of certain traffic or roadway
+characteristics“
+- SAE J3016 (2018)
+
+Operational Design Domain (ODD)
+ODD
+Scenery Environment condition Dynamic Element
+● Zones
+● Drivable area
+● Junctions
+● Special structures
+● Fixed road structures
+● Temp road structures
+● Traffic
+● Subject vehicle
+● Weather
+● Particulates
+● illumination
+● Connectivity
+
+General Architecture of Autonomous Vehicle
+Destination
+Sensors
+Steering
+Throttle
+
+Localization Key components in Autonomous Vehicle
+Goal: Estimates position and orientation of car relative to map; Used by Planner/Controller to follow path
+Input:
+● Map,
+● GPS (inaccurate),
+● Motion sensors: odometry: (speedometer, IMU)
+(error accumulation),
+● LiDAR (Particle and Kalman filters),
+Output:
+● Vehicle position/orientation.
+Bad localization =
+reroute/ replan
+Bad localization = swerve into other
+objects
+
+Mapping/HD map Key components in Autonomous Vehicle
+HD map issues: expensive (annotation and maintenance)
+Goal: Give planer, perception location based Pre-information:
+Input: Map annotation
+Output:
+Main object types:
+● Generic Area
+● Intersections
+● Road block (and RB connectors)
+● Lane (and road/lane dividers, lane edges)
+● Baseline path
+“Add-on” objects types:
+● Crosswalk
+● Stop line (various types)
+● Precedence Areas
+● Traffic Lights
+● Walkways
+● Parking Area
+● Slow zones*
+
+Perception Key components in Autonomous Vehicle
+Goal: Understand the world around the vehicle, and classify objects in the environment;
+Input:
+(Map), Sensor data:
+● LiDAR
+● Radar
+● Camera ..
+Output:
+Information about the objects in the environment:
+position, classification, speed and other information.
+
+Prediction Key components in Autonomous Vehicle
+Goal: A system attempts to understand the intents of agents in the environment.
+Input:
+output- Information about the objects in the environment:
+pos, classification and speed;
+Output:
+Future behaviors for agents; (trajectory + probabilities)
+
+Goal: Provide the controller the safest, correct, predictable and comfortable navigation.
+Planner Key components in Autonomous Vehicle
+Input:
+● Perception: provide us the perceived actual dynamic state of
+the environment
+● Map: provide the prior information
+● Localization: provide the current state estimate of the ego
+vehicle
+Output:
+● Controller: provide a feasible path and bounds (lateral and
+longitudinal) for the vehicle to track and stay within.
+● Perception: sometimes provide the area affecting our
+assessment of behaviors.
+
+Goal: To accurately execute the Planner's requested plan by understanding the vehicle's dynamic state, and
+actuating it (e.g., throttle, brake, steering, gear, ...). Optimize for passenger comfort within the bounds of the
+Planner's requested plan.
+Input:
+● Planner
+● Localization
+Output:
+Trajectory, steering, speed or throttle/brake
+Controller Key components in Autonomous Vehicle
+
+What’s PnC (Planning and Control) in Autonomous Vehicle?
+
+Basic Planning Control Architecture
+● Classical decompose approaches:
+○ Breakdown into long, medium, short term horizons
+○ Breakdown of spatial path vs velocity planning
+○ Homotopy search vs optimization
+● Common DARPA urban challenge 2007 structure
+Mission/
+Route Planning
+Behavior Planner/
+Decision making
+Motion planning/
+Local planner Motion Control Vehicle
+
+Mission/Route Planning
+Goal: Find preferred route (or routes) over the road network
+Input: Start, goal (pick-up/drop-off location), graph, cost function
+Output: sequence of lanes/road segments (route)
+Common Tech Approach: Graph search (Dijkstra, A*, et al)
+Many algorithms shared with local planning methods.
+• could plan for lane/connector route rather than
+laneGroup/intersection
+• Cost function could penalize lane changes, turns (left or right), narrow
+lanes, etc.
+Mission/
+Route Planning
+Behavior Planner/
+Decision making
+Motion planning/
+Local planner Motion Control Vehicle
+
+Behavioral Decision Making
+Goal: Determine high level actions: Eg. change lane now or later, stick to left or right lane, stop/go for
+crosswalk intersection
+Input: Planner, localization, Map, Traffic rules, human experience
+Output: Planner high level decision
+Common Tech Approach:
+● Finite State Machine
+● Rule based approach: Minimum Violation Planning
+● Formal Methods (STL, LTL, process algebra, μ-calculus,...)
+● Markov Decision Process
+Mission/
+Route Planning
+Behavior Planner/
+Decision making
+Motion planning/
+Local planner Motion Control Vehicle
+
+Motion planning/Local Planning
+Goal: Find higher precision “good” (near optimal wrt cost function) path to execute
+Input: Perception, Map, localization
+Output: Planed reference path, Trajectory (with speed), Homotopy Space
+Common Tech Approach:
+- Searching based Methods
+- Stochastic Sampling Methods
+- MPC
+Mission/
+Route Planning
+Behavior Planner/
+Decision making
+Motion planning/
+Local planner Motion Control Vehicle
+
+Basic Planning Architecture
+3 Tier Plan: Mission, Behavior, Local Planner
+(Common used in DARPA Urban Challenge 2007).
+● Local Planner – Choose finer precision paths,
+actions to reach goal and avoid obstacles
+● Behavioral Planner – Decision making to interact
+with others and follow rules (discrete choices)
+● Mission Planner – Set high level goals, i.e., pick-
+up/drop-off tasks, route choice
+Mission/
+Route Planning
+Behavior Planner/
+Decision making
+Motion planning/
+Local planner Motion Control Vehicle
+
+Motion Control
+Goal: Track the “best“ Trajectory
+Input: Planner, localization
+Output: Steering, Throttle, Brake
+Common Tech Approach: PID, Stanley, Pure pursuit, LQR, MPC
+Mission/
+Route Planning
+Behavior Planner/
+Decision making
+Motion planning/
+Local planner Motion Control Vehicle
+
+Course structure
+
+Course Structure
+From developer point of view (low level to high level);
+a. How to control the vehicle;
+b. How to generate an optimal trajectory;
+c. How to generate a path
+d. How to choose the best route
+● Philosophy: from control to planning
+a. Good control is the foundation;
+b. Get better understanding of vehicle;
+Philosophy of course design
+
+Course Structure
+● Model:
+○ Vehicle Geometric model
+○ Linear kinematic/dynamic vehicle model
+○ Nonlinear bicycle vehicle model
+● Control theory
+○ Classical control theory
+○ Modern control theory
+● Actual Application
+○ Cruise control; ACC (Adaptive cruise control); ABS(Anti-lock brake system)...
+○ Trajectory tracking
+○ Trajectory optimization
+Structure of this course: Control
+
+Course Structure
+Introduce the problem first, then we will explain the basic theory. And how to use the algorithm to
+solve the actual problem.
+3 Tier Mission, Behavior, Local Planner (Common used in DARPA Urban Challenge 2007).
+● Local Planner – Choose finer precision paths, actions to reach goal and avoid obstacles
+● Behavioral Planner – Decision making to interact with others and follow rules (discrete choices)
+● Mission Planner – Set high level goals, i.e., pick-up/drop-off tasks, route choice
+Structure of this course: Planning
+
+Course Structure
+1. General architecture of autonomous vehicle planning control
+2. Vehicle Longitudinal control
+3. Vehicle Lateral Control based on Vehicle Geometric Model
+4. Vehicle Lateral Control based on Linear Vehicle Dynamics Model
+5. Vehicle motion control based on MPC
+6. Local Motion Planning
+7. Behavior planning
+8. Mission Planning
+Structure of this course: sessions
+
+Course Structure
+Structure of this course: Project
+1. ACC design in Vehicle Longitudinal control
+2. Trajectory Tracking by using Vehicle Geometric Model
+3. Trajectory Tracking by using Linear Vehicle Dynamics Model
+4. Trajectory Tracking by using nonlinear Vehicle Dynamics Mode + different method comparison
+5. Path planning in the pre-defined scenarios
+6. Route Planning in the pre-defined scenarios
+
+Thanks for Listening
 
 ## 推荐学习资源
 

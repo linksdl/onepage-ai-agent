@@ -5,9 +5,9 @@ skill_id = "cuda"
 level = "基础"
 status = "planned"
 date = "2026-12-13"
-updated = "2026-12-13"
-updated_at = "2026-12-13 23:50"
-version = 4
+updated = "2026-12-14"
+updated_at = "2026-12-14 00:15"
+version = 10
 description = "CUDA 编程：线程层次（thread/block/grid）、内存模型与访存优化、核函数编写、流与异步、Nsight 调优，含代码与面试追问链。"
 math = false
 +++
@@ -367,6 +367,3967 @@ GPU供应商通常每一到两年发布一代，例如2017年发布的GTX 1000�
 * 使用云进行大型部署。
 * 高密度服务器可能不与所有GPU兼容。在购买之前，请检查一下机械和散热规格。
 * 为提高效率，请使用FP16或更低的精度。
+
+<!-- course-full-migration:autodrive:CUDA与TensorRT部署实战课程-62cecbee -->
+## 深蓝学院 / 自动驾驶之心课程讲义 · 20230715-CUDA与TensorRT部署实战课程 · 第一章 并行处理、GPU体系架构与课程简介
+
+CHAPTER 0
+课程介绍
+主  讲:韩君
+单 位:早稻田大学
+公众号:自动驾驶之心
+
+自动驾驶之心
+全栈知识矩阵
+公众号
+干货每日放送
+B站
+不定期直播
++
+最新视频
+知识星球
+海量
+图文教程和
+P
+aper
+分享
+视频号
+技术视频一站式分享
+
+个人简介
+韩君
+- 2022年在早稻田大学取得Ph.D.
+- Program logic and mathematical verification
+- Computer architecture and memory optimization
+- Program parallelization, automatic parallelizing compiler
+- High performance computing
+- 2022~ now
+- 在日本某自动驾驶头部企业从事深度学习研发
+- Multitask training (2D/3D detection, depth, flow, tracking... )
+- Deep learning model optimization and deployment
+- Active learning, Pseudo labeling
+- Apollo, Autoware
+- 早稻田大学研究员,讲师
+- Transformer accelerator的研发
+
+课程框架
+Chapter 1: 并行处理与GPU体系架构
+• 1.1 并行处理简介
+• 串行处理与并行处理的区别
+• 并行处理的概念
+• 常见的并行处理
+• 1.2 GPU并行处理
+• GPU与CPU并行处理的一同
+• CPU的优化方式
+• GPU的特点
+• 1.3 环境搭建
+• CUDA, cuDNN, TensorRT的版本选择
+• 通过docker与Dockerfile进行环境搭建
+• vscode与neovim编辑器的环境搭建
+
+课程框架
+Chapter 2: CUDA编程入门
+• 2.1 CUDA中的线程与线程束
+• 执行第一个CUDA程序
+• 理解CUDA中的Grid和Block的概念
+• 理解.cu和.cpp的相互引用以及如何构建Makefile
+• 2.2 使用CUDA进行矩阵乘法的加速
+• GPU对矩阵乘法的加速
+• 使用Error handler进行快速的错误排查
+• 获取GPU硬件信息
+
+课程框架
+Chapter 2: CUDA编程入门
+• 2.3 共享内存以及Bank Conflict
+• 学习如何使用共享内存
+• 理解何时发生bank conflict以及其缓解策略
+• 2.4 双线性插值的计算
+• 双线性插值的算法介绍
+• 如何使用CUDA进行加速以及
+• 其他加速技巧
+• 2.5 Stream与Event
+• CUDA编程中多流的概念
+• 使用Event的一些方式
+
+课程框架
+Chapter 3: TensorRT基础入门
+• 3.1 TensorRT简介
+• TensorRT的工作流、优化极限介绍
+• 其他DNN优化编译器介绍
+• 3.2 TensorRT应用场景
+• TensorRT优化的意义
+• TensorRT的部署常用方法
+• 3.3 TensorRT内部的优化模块
+• Layer fusion, Kernel autotuning, quantization介绍
+• 3.4 分析如何生成TensorRT推理引擎
+• trtexec介绍
+• PyTorch -> ONNX -> TRT的模型转换
+• 使用nsys以及trtexec的日志学习TensorRT的优化
+
+课程框架
+Chapter 4: TensorRT模型部署优化
+• 4.1 模型部署的基础知识
+• FLOPS与TOPS与FLOPs
+• Roofline model与计算密度
+• FP32/FP16/FP8/INT8/INT4的介绍
+• 4.2 模型部署的几大误区
+• FLOPS并不能衡量模型性能
+• 不能完全依靠TensorRT
+• CUDA Core与Tensor Core的区别
+• 1x1 conv和 depthwise conv的部署缺点
+• concat和shortcut对memory的不友好
+
+课程框架
+Chapter 4: TensorRT模型部署优化
+• 4.3 模型部署优化 – 量化
+• 量化的基本概念以及优缺点
+• 学习PTQ和QAT的区别
+• 分析QDQ节点在TensorRT中的优化
+• 学习Per-channel和Per-tensor量化
+• 学习常见的量化技巧
+• 浅谈TensorRT以外的量化方式
+• 4.4 模型部署优化 – 剪枝
+• 学习模型剪枝的基本概念
+• 学习Channel pruning与Filter pruning
+• 学习常见的剪枝技巧
+• 分析剪枝过程所产生的额外的overhead,以及什么情况适用剪枝
+
+课程框架
+Chapter 5: 实战: TensorRT API的基本使用
+• 5.1 使用TensorRT API生成推理引擎
+• 学习TensorRT sample里的MNIST的推理过程
+• 加载ONNX模型并比较PyTorch的结果
+• 打印TRT优化后的网络结构与精度
+• 以resnet/vgg为例,分析QAT/PTQ的TRT底层优化
+• 使用nsight进行模型的详细性能分析
+• 学习使用polygraphy分析模型
+• 5.2 使用TensorRT对模型进行优化
+• 分析不同量化策略的影响
+• 查看nsight中kernel函数的技巧
+• 构建self-attention模块并使用TRT加速
+• 手动实现一个高效的softmax插件的几种方案
+
+课程框架
+Chapter 6: 实战: 部署分类器(CNN与Transformer的比较)
+• 6.1 经典分类器的部署以及优化
+• CNN (ResNet, VGG, EfficientNet, EfficientNetV2, ConvNeXt)
+• Transformer (ViT, DeepViT, Swin Transformer, )
+• CNN + Transformer (CvT, PiT, MobileViT, Cross-ViT)
+• 6.2 模型瓶颈分析
+• 分析影响计算密度的因素
+• 分析感受野和kernel size的关系
+• 深入理解attention并优化
+• 6.3 Transformer部署优化
+• Overlapping patch embedding
+• layerNorm -> BatchNorm
+• Faster QKV generation
+• Optimzied Softmax
+
+课程框架
+Chapter 7: 实战: 部署YOLOv8
+• 7.1 YOLOv8的ONNX模型分析
+• YOLOv8的模型结构以及ONNX分析,导出方式
+• 7.2 YOLOv8的部署-检测
+• 创建builder并序列化引擎
+• 实现目标检测与分割的基本infer
+• 7.3 前处理/后处理优化
+• Crop & Resize优化 (CUDA加速)
+• Sigmoid优化 (CPU转GPU)
+• NMS计算加速 (CUDA加速)
+• 使用Halide实现自动并行优化
+• 前后处理部分转到DNN优化
+• 使用Look up table进行优化
+
+课程框架
+Chapter 7: 实战: 部署YOLOv8
+• 7.4 YOLOv8的量化
+• PTQ量化与calibration
+• QAT量化分析
+• 7.5 浅谈multi-task模型的异步执行优化
+• 分析Multi-task的部署
+• 分析如何高效的实现multi-task模型的多线程部署
+
+课程框架
+Chapter 8: 实战: 部署BEVFusion模型
+• 8.4 分析BEVFusion模型架构
+• BEVFusion简介
+• 分析Camera backbone与融合部分
+• 学习针对LiDAR点云的3D Sparse Convolution Network的加速
+• 融合部分Camera + LiDAR的DNN
+• 分析BEVFusion的head部分
+• 8.4 NVIDIA-AI-IOT的CUDA-BEVFusion的代码分析
+• 环境搭建与部署测试
+• 代码流程的注释介绍
+• 学习RAII接口与模块化的封装技巧
+• 学习模型各个模块的拼接方式
+• 学习前/后处理的优化方式
+• 分析目前在INT8下的bottleneck
+
+课程框架
+Chapter 8~: (计划中...)
+• ch.9   开源项目学习之 - tensorRT_Pro
+• ch.10 开源项目学习之 - tensorrtx
+• ch.11 开源项目学习之 – lightNet-TRT
+• ch.12 详解TensorRT plugin
+• ch.13 针对Point cloud的CUDA加速
+• ch.14 TVM介绍
+• ch.15 Edge device: Jetson Orin上部署以及高效使用DLA
+
+Thank you !!
+
+CHAPTER1
+并行处理与GPU体系架构
+主  讲:韩君
+单 位:早稻田大学
+公众号:自动驾驶之心
+
+主要内容
+1 并行处理简介
+2 GPU并行处理
+3 CUDA, CUDNN, TENSOR, NEOVIM环境搭建
+
+并行处理简介01
+Goal: 理解并行处理的基本概念,理解SIMD, 以及编程中常见的并行处理方式
+
+串行处理与并行处理的区别
+Sequential processing(串行)
+- 指令/代码块依次执行
+- 前一条指令执行结束以后才能执行下一条语句
+- 一般来说,当程序有数据依赖or分支等这些情况下需要串行
+data dependency
+(BB2中的a依赖BB1中的a)
+branch
+(COND3执行完了以后才能知
+道是执行BB4还是BB5)
+(扩展)data dependency的种类
+- Flow dependency
+- Anti dependency
+- Output dependency
+- Control dependency
+
+串行处理与并行处理的区别
+Sequential processing(串行)
+- 使用场景:
+- 复杂的逻辑计算(比如:操作系统)
+Statement 1 Statement 2 Statement 3 Statement 4
+太慢了!
+Statement i
+赋值语句 (a = b)
+条件语句 (if – then – else)
+循环语句 (for, while)
+I/O (print)
+...
+Statement 5
+statement 2 依赖 statement 1
+statement 5 依赖 statement 4
+statement 3 是一个 循环,跟所有的statement没有任何关系
+有四个core可以使用
+时钟周期
+- statement 1, statement 2: 5 cycles
+- statement 4, statement 5: 8 cycles
+- statement 3: 20 cycles
+46 cycles
+
+串行处理与并行处理的区别 • statement 2 依赖 statement 1 • statement 5 依赖 statement 4
+• statement 3 是一个 循环,跟所有的statement没有任何关系
+• 有四个core可以使用
+Statement 1 Statement 2 Statement 3 Statement 4 Statement 5
+Statement 1 Statement 2
+Statement 4 Statement 5
+Statement 3
+46 cycles
+20 cycles
+
+串行处理与并行处理的区别 • statement 2 依赖 statement 1
+• statement 5 依赖 statement 4
+• statement 3 是一个 循环,跟所有的statement没有任何关系
+• 有四个core可以使用
+• statement3的循环可以分割成多个子代码执行(每个子代码快 5cycles)
+Statement 1 Statement 2
+Statement 4 Statement 5
+Statement 3
+20 cycles
+Statement 1 Statement 2
+Statement 4 Statement 5
+16 cycles
+Statement
+3-1
+Statement
+3-2
+Statement
+3-3
+Statement
+3-4
+
+串行处理与并行处理的区别 • statement 2 依赖 statement 1
+• statement 5 依赖 statement 4
+• statement 3 是一个 循环,跟所有的statement没有任何关系
+• 有四个core可以使用
+• statement 3 的循环可以分割成多个子代码执行(每个子代码快 5cycles)
+• statement 5 可以在 statement 4 彻底执行结束前就知道所依赖的结果了
+Statement 1 Statement 2
+Statement 4 Statement 5
+16 cycles
+Statement
+3-1
+Statement
+3-2
+Statement
+3-3
+Statement
+3-4
+Statement 1 Statement 2
+Statement 4
+Statement 5
+14 cycles
+( 8 + 8 - 2)
+Statement
+3-1
+Statement
+3-2
+Statement
+3-3
+Statement
+3-4
+
+串行处理与并行处理的区别
+• 回顾一下,我们在这里都做了哪些事情
+• 把没有数据依赖的代码分配到各个core各自执行 (schedule, 调度)
+• 把一个大的loop循环给分割成多个小代码,分配到各个core执行(loop
+optimization)
+• 在一个指令彻底执行完以前,如果已经得到了想要得到的数据,可以提前执行下
+一个指令(pipeling, 流水线)
+• 我们管这一系列的行为,称作parallelization (并行化)。我们得到的可以充分利用多
+核多线程的程序叫做parallelized program(并行程序)
+
+并行执行
+Parallel processing(并行)
+- 指令/代码块同时执行
+- 充分利用multi-core(多核)的特性,多个core一起去完成一个或多个任务
+- 使用场景:科学计算,图像处理,深度学习等等
+Multi-core processor[1]
+[1]Multicore Processing
+
+并行执行
+Parallel processing(并行)
+- Loop parallelization
+- 大部分消耗时间长的程序中,要不然就是在I/O上的内存读写消耗时间上长,要不然
+就是在loop上。针对loop的并行优化是很重要的一个优化策略
+- 在图像处理/深度学习中很多地方都是用到了循环
+- 比如说:pre/post process (前处理后处理)
+- resize, crop, blur, bgr2rgb, rgb2gray, dbscan, findCounters
+- 在比如说:DNN中的卷积(convolution layer)以及全连接层(Fully connected
+layer)
+
+并行执行
+Parallel processing(并行)
+- Loop parallelization
+Reordering(*)Default ordering(*) Vectorization Tiling
+Tiling in parallel
+(*)请注意,不同编程语言的默认的ordering是不同的。这里举几个例子:
+• row major: C/C++/Objective-C, Pascal, C#
+• column major: Fortran, OpenGL, MATLAB, R, Julia 所以不同语言的reordering效果会不同。这里建议大家测试一下
+
+并行执行
+[1]Bilinear interpolation
+[2]A guide to convolution arithmetic for deep learning
+[3]Fully Connected Layer vs. Convolutional Layer: Explained
+Bilinear interpolation[1]
+(双线性插值)
+Convolution layer[2]
+(卷积层)
+Fully connected layer[3]
+(全连接层)
+Parallel processing(并行)
+- Image processing and DNN
+
+容易混淆的几个概念
+- “并行”与“并发”的区别
+- 并行(parallel)
+- 物理意义上同时执行
+- 并发(concurrent)
+- 逻辑意义上同时执行
+concurrency (并发)
+Parallel (并行)
+
+容易混淆的几个概念
+- “进程”与“线程”的关系
+- 线程是进程的子集。一个进程可以有多个线程
+- “多核”与“加速比”的关系
+- 双核的加速不一定就是两倍
+- 8核的加速比有时会差于4核
+
+常见的并行处理
+• 自古以来的非常非常热门的课题
+• 编译器自动化并行优化
+• GCC, LLVM, TVM, ...
+• 针对For循环的并行优化
+• tile, fuse, split, vectorization, ...
+• 计算图优化
+• CFG, HTG, MTG, ...
+• 数据流
+• Dataflow compiler
+• Dataflow architecture
+• Polyhedral
+• Polyhedral compiler
+• HPC
+• High performance computing
+• ...
+
+常见的并行处理
+• SIMD
+• Single Instruction Multiple Data
+A1
+A2
+A3
+A4
+B1
+B2
+B3
+B4
+C1
+C2
+C3
+C4
+x
+x
+x
+x
+=
+=
+=
+=
+取指,读取数据,计算,写回数据
+取指,读取数据,计算,写回数据
+取指,读取数据,计算,写回数据
+取指,读取数据,计算,写回数据
+(同样的操作要做四次,是不是很麻烦?)
+
+常见的并行处理
+• SIMD
+• Single Instruction Multiple Data
+A1
+A2
+A3
+A4
+B1
+B2
+B3
+B4
+C1
+C2
+C3
+C4
+x
+x
+x
+x
+=
+=
+=
+=
+A1
+A2
+A3
+A4
+B1
+B2
+B3
+B4
+C1
+C2
+C3
+C4
+x
+x
+x
+x
+=
+=
+=
+=
+取指,读取数据,计算,写回数据
+(一次就okay了!)
+Scalar Operation SIMD Operation
+
+常见的并行处理
+[1]Bilinear interpolation
+[2]A guide to convolution arithmetic for deep learning
+[3]Fully Connected Layer vs. Convolutional Layer: Explained
+Bilinear interpolation[1]
+(双线性插值)
+Convolution layer[2]
+(卷积层)
+Fully connected layer[3]
+(全连接层)
+Parallel processing(并行)
+- Image processing and DNN
+
+常见的并行处理
+在cuda编程与TensorRT中,以及NVIDIA中的tensor core的设计理念中都存在着SIMD(*)
+(*)准确来说,CUDA编程中是使用的是SIMT(Single Instruction Multiple Thread),跟SIMD很相像,是SIMD的高级版。这个会在之后详
+细讲
+
+常见的并行处理
+其他比较常见的并行处理方式(这里以在模型部署中比较常见的方法为举例)
+CPU上的并行处理
+• OpenMP
+• pthread
+• MPI
+• Halide
+(应用场景:图像预处理/后处理,Multi-task模型)
+GPU上的并行处理
+• CUDA programming
+(应用场景:DNN优化)
+Heterogeneous Multicore Processor (异构架构)[1]
+[1]Multicore Processing
+
+GPU并行处理02
+Goal: 理解CPU和GPU并行处理上的不同,以及影响并行处理的基本因素
+
+这个小节会涉及到的关键字
+lantency:
+• 完成一个指令所需要的时间
+memory latency:
+• CPU/GPU从memory获取数据所需要的等待时间
+• CPU并行处理的优化的主要方向
+throughput(吞吐量):
+• 单位时间内可以执行的指令数
+• GPU并行处理的优化的主要方向
+Multi-threading:
+• 多线程处理
+
+CPU与GPU在并行处理的优化方向
+CPU:
+• 目标在于减少memory latency
+GPU:
+• 目标在于提高throughput
+
+CPU与GPU在并行处理的优化方向
+memory latency是什么?
+读取数据 读取数据 读取数据计算 计算
+读取数据 读取数据计算
+cache hit
+cache miss
+计算
+计算
+memory access
+
+CPU与GPU在并行处理的优化方向
+[1]About memory hierarchy
+[1]
+越往下走,
+memory越远离处理器
+memory空间越大,
+访问memory的速度越慢,
+memory价格越便宜
+越往上走,
+memory越靠近处理器
+memory空间越小,
+访问memory的速度越快,
+memory价格越贵
+
+CPU与GPU在并行处理的优化方向
+memory latency是什么?
+读取数据 读取数据 读取数据计算 计算
+读取数据 读取数据计算
+cache hit
+cache miss
+计算
+计算
+如果数据不在cache里,那么就需要往下级
+memory中寻找数据,然而访问下级memory是很
+耗时的
+memory access
+这个时候,CPU core由于没有数据,所以
+在等待数据的到来。这个状态叫做stall
+
+CPU与GPU在并行处理的优化方向
+"Locality is efficiency, Efficiency is power, Power is performance, Performance is King", Bill Dally
+[1]Latency number every programmer should know
+L1 cache: 0.5 ns
+L2 cache: 7 ns
+Main memory: 100 ns
+不同memory在latency上的比较[1]
+
+CPU与GPU在并行处理的优化方向
+CPU是如何进行优化的?
+• Pipeline
+• cache hierarchy
+• Pre-fetch
+• Branch-prediction
+• Multi-threading
+
+CPU与GPU在并行处理的优化方向
+CPU是如何进行优化的?
+• Pipeline (流水线执行)
+• 提高throughput的一种优化
+IF ID OF EX WB
+• IF: Instruction fetch
+• 把指令从memory中取出来
+• ID: Instruction decode
+• 把取出来的指令给解码成机器可以识别的信号
+• OF: Operand fetch
+• 把数据从memory中取出来放到register中
+• EX: Execution
+• 使用ALU(负责运算的unit)来进行计算
+• WB: write back
+• 把计算完的结果写回register
+CPU instruction pipeline(CPU流水线执行)
+
+CPU与GPU在并行处理的优化方向
+CPU是如何进行优化的?
+• Pipeline (流水线执行)
+• 提高throughput的一种优化
+IF ID OF EX WB
+CPU instruction pipeline(CPU流水线执行)
+IF ID OF EX WB
+指令1 指令2
+
+CPU与GPU在并行处理的优化方向
+CPU是如何进行优化的?
+• Pipeline (流水线执行)
+• 提高throughput的一种优化
+IF ID OF EX WB
+IF ID OF EX WB
+IF ID OF EX WB
+IF ID OF EX WB
+CPU instruction pipeline(CPU流水线执行)
+指令1
+指令2
+指令3
+指令4
+
+CPU与GPU在并行处理的优化方向
+[1]Lab4: Caching
+[2]Memory part 2: CPU caches
+CPU是如何进行优化的?
+• cache hierarchy (多级缓存)
+• 减少memory latency的一种优化
+[2]without cache hierarchy
+[2]with cache hierarchy
+(扩展)
+• L1: 逻辑核独占
+• L2: 物理核独占
+• L3: 所有物理核共享
+[2]Cache hierarchy
+
+CPU与GPU在并行处理的优化方向
+CPU是如何进行优化的?
+• Pre-fetch
+• 减少memory latency的一种优化
+读取数据A 读取数据B计算A 计算B
+without pre-fetch
+读取数据A
+读取数据B
+计算A 计算B
+with pre-fetch
+如果预先知道计算A结束后就执行计算B的
+话,可以预先(pre)把计算B所需要的指令和
+数据取出来(fetch),放入到cache中
+(hiding memory latency)
+Q:当程序中出现
+branch的话,如
+何进行pre-fetch?
+
+CPU与GPU在并行处理的优化方向
+CPU是如何进行优化的?
+• Branch-prediction(分支预测)
+• 简单来说,就是根据以往的branch得走向,去预测下一次branch的走向
+IF ID OF EX WB
+IF ID OF EX WB
+IF ID OF EX WB
+IF ID OF EX WB
+CPU instruction pipeline(CPU流水线执行)
+指令1
+指令2
+指令3
+指令4
+IF IF IF
+IF IF IF
+IF IF IF
+
+CPU与GPU在并行处理的优化方向
+CPU是如何进行优化的?
+• Branch-prediction(分支预测)
+• 简单来说,就是根据以往的branch得走向,去预测(*)下一次branch的走向
+CPU instruction pipeline(CPU流水线执行)
+IF ID OF EX WB
+IF ID OF EX WB
+IF ID OF EX WB
+IF ID OF EX WB
+指令1
+指令2
+指令3
+指令4
+因为以往一直都是true,所以预测下一次
+循环也是true,那么先把数据取出来进行
+pipeline。如果预测失败,rollback回去就
+好了
+(*)CPU硬件上有专门负责分
+支预测的Unit
+
+CPU与GPU在并行处理的优化方向
+CPU是如何进行优化的?
+• Multi-threading
+• 充分利用计算资源的一种技术
+• 让因为数据依赖或者cache miss而stall的core去做一些其他的事情
+• 提高throughput的一种技术
+IF ID OF EX WB
+IF ID OF EX WB
+指令1
+指令2
+IF ID OF EX WB
+IF ID OF EX WB
+指令1
+指令2OF OF
+指令1与指令2没有data dependency
+指令1与指令2有data dependency
+
+CPU与GPU在并行处理的优化方向
+CPU是如何进行优化的?
+• Multi-threading
+• 充分利用计算资源的一种技术
+• 让因为数据依赖或者cache miss而stall的core去做一些其他的事情
+• 提高throughput的一种技术
+IF ID OF EX WB
+IF ID OF EX WB
+指令1
+指令2
+指令1与指令2有data dependency
+(由于存在stall,所以可以让它去做一些其他的指令)
+IF ID OF EX WB 指令3
+IF ID OF EX WB 指令4
+
+CPU与GPU在并行处理的优化方向
+CPU是如何进行优化的?
+• 减少memory latency
+• cache hierarchy
+• pre-fetch
+• branch prediction
+• 提高throuphput
+• pipeline
+• multi-threading
+But...
+由于CPU处理的大多数都是一些复杂逻辑的计算,有大量的分支以及难以预测的分支方向,所以增加core的数
+量,增加线程数而带来的throughput的收益往往并不是那么高
+So ...
+去掉复杂的逻辑计算,去掉分支,把大量的简单运算放在一起的话,是不是就可以最大化的提高throughput呢?
+答案是yes,这个就是GPU所做的事情。
+
+CPU与GPU在并行处理的优化方向
+GPU的特点
+• multi-threading技术
+• 大量的core,可以支持大量的线程
+• CPU并行处理的threads数量规模:数十个
+• GPU并行处理的threads数量规模:数千个
+• 每一个core负责的运算逻辑十分simple
+• CUDA core:
+• D = A * B + C
+• Tensor core:
+• 4x4x4的matrix calculation
+• D = A * B + C
+[1]Understanding GPU Architecture: GPU Characteristics
+[2]NVIDIA CUDA Cores Explained: How are they different?
+[3]Programming Tensor Cores in CUDA 9
+CPU体系架构与GPU体系架构的不同[1]
+CUDA core[2]
+Tensor core[3]
+
+CPU与GPU在并行处理的优化方向
+GPU的特点
+• SIMT
+• 类似于SIMD的一种概念
+• 将一条指令分给大量的thread去执行
+• thread间的调度是由warp来负责管理
+• GPU体系架构中有一个warp schedular(*),专门负责管理线程调度的
+SISD
+(Single Instruction Single Data)
+SIMD
+(Single Instruction Multiple Data)
+SIMT
+(Single Instruction Multiple Thread)
+warp (32 threads)
+(*)Warp schedular是GPU体系
+架构中特有的概念,CPU中
+没有这个
+
+CPU与GPU在并行处理的优化方向
+GPU的特点
+• 由于throughput非常的高,所以相比与CPU,cache miss所产生的latency对性能的影响比较小
+• GPU主要负责的任务是大规模计算(图像处理、深度学习等等),所以一旦fetch好了数据以后,就会一直连续
+处理,并且很少cache miss
+Convolution layer[1]
+[1]A guide to convolution arithmetic for deep learning
+
+Summary
+CPU与GPU的分工不同
+• CPU:
+• 适合复杂逻辑的运算
+• 优化方向在于减少memory latency
+• 相关的技术有,cache hierarchy, pre-fetch, branch-prediction, multi-threading
+• 不同于GPU,CPU硬件上有复杂的分支预测器去实现branch-prediction
+• 由于CPU经常处理复杂的逻辑,过大的增大core的数量并不能很好的提高throughput
+• GPU:
+• 适合简单单一的大规模运算。比如说科学计算,图像处理,深度学习等等
+• 优化方向在于提高throughput
+• 相关的技术有,multi-threading,warp schedular
+• 不同于CPU,GPU硬件上有复杂的warp schedular去实现多线程的multi-threading
+• 由于GPU经常处理大规模运算,所以在throughput很高的情况下,GPU内部的memory latency上带来的性
+能损失不是那么明显
+• 然而CPU和GPU间通信时所产生的memory latency需要重视
+
+环境搭建03
+Goal: 理解CUDA, cuDNN, TensorRT的版本选择, 以及如何使用docker
+
+本课程的环境配置
+windows用户
+(推荐使用windows
+terminal + wsl2)
+mac用户
+(推荐使用iterm2)
+编辑器推荐vscode或
+者neovim
+server推荐使用
+ubuntu22.04 + docker
+
+host端环境配置
+mac用户
+(推荐使用iterm2)
+安装iTerm2
+安装Nerd Font
+
+server端环境配置(without docker)
+server推荐使用ubuntu22.04
+整体的流程(TensorRT, CUDA, cuDNN篇)
+1. 配置openssh-server
+2. 检查是否有GPU
+3. 查看linux系统的版本
+4. 根据需求寻找TensorRT版本
+5. 从TensorRT官方的release note寻找对应的CUDA和cuDNN版本
+6. 安装CUDA (注意,这里建议从官方提供的脚本安装,不要apt-get)
+7. 安装cuDNN (看官方的文档)
+8. 配置TensorRT的路径
+9. 参考opencv官方文档安装opencv4.5.2
+10. 安装其他便于开发的软件包 (P.8)
+
+server端环境配置(with docker)
+整体的流程(dockerfile篇)
+1. 根据官方文档安装NVIDIA Container toolkit
+2. 启动一个container查看nvidia-smi的运行状况
+3. 从NVIDIA NGC中的官方release note寻找对应版本
+4. 根据需求自行创建dockerfile
+1. 配置opencv (P.6)
+2. 配置openssh-server (P.6)
+3. 创建用户组
+4. 配置工作目录
+5. 安装其他便于开发的软件包 (P.8)
+
+server端环境配置(with/without docker, optional)
+整体的流程(提高开发效率篇)
+1. 安装fish shell
+2. 安装fisher进行fish包的管理
+3. 使用z进行目录的高速跳转
+4. 安装exa
+5. 使用peco快速寻找history以及git版本
+6. ssh远程linux是转发X11使用GUI
+7. 安装图片浏览器从终端打开图片
+8. 安装tmux进行多window多session的管理
+9. miniconda的安装进行python环境的隔离
+10. 安装netron进行DNN网络架构图的分析
+
+编辑器环境配置(windows/mac/linux host端)
+整体的流程(VS Code编辑器篇)
+1. 创建compile_commands.json
+2. 安装必要的插件
+3. 设置c_cpp_properties.json
+4. 设置tasks.json
+5. 设置launch.json
+6. 设置setting.json
+
+编辑器环境配置(linux server端)
+整体的流程(neovim编辑器篇, optional)
+1. neovim的安装
+2. lunarvim编辑器的安装
+3. 使用lsp signature进行neovim补全信息的提示
+4. 设置lsp server进行编程语言的自动补全
+5. 安装trouble.nvim进行代码的diagnostics
+6. 安装markdown preview进行远程实时编辑markdown
+7. 开启端口允许远程访问markdown preview
+8. 通过DAP在neovim中进行C/C++/Python的Debug
+9. 扩展neovim的DAP进行GUI上的Debug操作
+10. 可以参考的C/C++的DAP环境配置
+11. 设置lsp diagnostics的error/warning信息的提示方式
+12. 对python lsp server进行python错误显示的级别设定
+13. 设置.clangd进行C/C++, CUDA代码实现/声明/使用跳转
+
+<!-- course-full-migration:autodrive:CUDA与TensorRT部署实战课程-fc328f15 -->
+## 深蓝学院 / 自动驾驶之心课程讲义 · 20230715-CUDA与TensorRT部署实战课程 · 第二章 CUDA编程入门
+
+CHAPTER2
+CUDA编程入门
+主  讲:韩君
+单 位:早稻田大学
+公众号:自动驾驶之心
+
+主要内容
+1 CUDA中的线程与线程束
+2
+3 共享内存以及BANK CONFLICT
+4
+使用CUDA进行预处理/后处理5
+STREAM和EVENT
+使用CUDA进行MATMUL计算
+
+CUDA中的线程与
+线程束
+01
+Goal: 理解在CUDA中一维二维三维的grid, block的写法,以及遍历thread的方法
+
+执行一下我们的第一个CUDA程序
+2.1-dim_and_index
+(先不要管compile_commands.json,这
+个是neovim下进行c++函数定义声明调
+用跳转的东西。类似与.vscode)
+先不要用make,直接手敲一下nvcc指令。
+(nvcc是cuda的编译器,定位和gcc, g++是一样的)
+执行结果的一部分
+(这个是显示一个核函数的grid和block信息的一个程序)
+
+执行一下我们的第一个CUDA程序
+跟以往的c/c++程序中不一样的几个点
+- 文件的后缀名是.cu
+- <<<>>>的出现
+- __global__
+
+执行一下我们的第一个CUDA程序
+Makefile
+(各种变量的声明,比如说编译器,flags等等)
+Makefile
+(目标和对应的依赖关系,make all, make update, make show...)
+Makefile
+(使用nvcc对.cu程序进行编译)
+
+CUDA中的grid和block
+[1]Thread and block heuristrics in CUDA programming
+CUDA编程中的grid和block的概念[1]
+启动一个kernel的时候需要指定grid和block
+
+CUDA中的grid和block
+[1]Thread and block heuristrics in CUDA programming
+一般来说:
+• 一个kernel对应一个grid
+• 一个grid可以有多个block,一维~三维
+• 一个block可以有多个thread,一维~三维
+
+block和thread的遍历(traverse)
+block 0 block 1
+thread0 thread1 thread2 thread3 thread0 thread1 thread2 thread3
+
+block和thread的遍历(traverse)
+可以按照各个维度进行遍历。(各个维度上的索引)
+• blockIdx.z, blockIdx.y, blockIdx.x
+• threadIdx.z, threadIdx.y, threadIdx.x
+
+block和thread的遍历(traverse)
+可以按照各个维度进行遍历。(一维索引)
+• blockIdx.z, blockIdx.y, blockIdx.x
+• threadIdx.z, threadIdx.y, threadIdx.x
+• gridDim.z, gridDim.y, gridDim.x
+• blockDim.z, blockDim.y, blockDim.x
+先遍历z方向
+(每一个z方向都有blockDim.x * blockDim.y的thread)
+先遍历y方向
+(每一个y方向都有blockDim.x的thread)
+先遍历x方向
+(threadIdx就是这个thread在当前block下的索引)
+z
+x
+y
+
+block和thread的遍历(traverse) z
+x
+y
+同样的,我们也可以在grid维度下寻找对
+应的thread。可以感觉到,在grid中按照
+这样的方式寻找thread的一维地址有点麻
+烦
+
+block和thread的遍历(traverse, cord) z
+x
+y
+一般来说推荐这样寻找坐标。使用CUDA
+在图像中进行寻找坐标的时候推荐这么使
+用
+
+.cu和.cpp相互引用
+以及Makefile
+01
+Goal: 理解.cu和.cpp中相互引用时的注意事项,理解Makefile的写法
+
+执行一下我们的第二个CUDA程序
+2.2-cpp_cuda_interactive
+(先不要管compile_commands.json,这
+个是neovim下进行c++函数定义声明调
+用跳转的东西。类似与.vscode)
+执行trt-cuda的一部分结果
+(这个是显示一个核函数的grid和block信息的一个程序)
+
+执行一下我们的第二个CUDA程序
+main.cpp
+print_index.cu
+(具体的核函数的实现部分)
+print_index.cu
+(给cpp文件提供了一个接口,用来间接执行cuda核函数)
+
+执行一下我们的第二个CUDA程序
+main.cpp print_index.cu
+(具体的核函数的实现部分)
+我们不能够从main.cpp中直接调用cuda语法<<<>>>,<<<>>>是nvcc(cuda编译器)才可以识别的语法,g++不可以
+
+执行一下我们的第二个CUDA程序
+在这个案例中,.cu中提供给.cpp的接口函数定义在了.hpp中,这样可以在make的时候通过头文件找到函数的声明
+当然,我们也可以把.hpp中函数的声明直接写在.cpp中,这样可以把这个.hpp删掉,让目录结构更简单一点。有兴趣的同
+学可以试一下
+print_index.hpp
+
+执行一下我们的第二个CUDA程序
+print_index.cu
+有心的同学已经注意到,这里有一个cudaDeviceSynchronize()
+synchronize的中文是“同步”
+这个语句的意思就是host和device的同步。也就是cpu和gpu执行的同步
+因为kernel函数的执行默认是异步的。所以需要cudaDeviceSynchroize()来强制性的让kernel函数的结果执行结
+束之后host再执行下一步。
+CUDA_CHECK是一种CUDA程序的排查错误的手段。error handler
+有关错误排查后面仔细会讲。
+
+Makefile添加的部分
+Makefile
+Makefile
+添加了一些对.cpp文件的变量
+添加了一些对.cpp文件的编译
+
+初步计算matmul02
+Goal: 理解使用cuda进行矩阵乘法的加速方法,tile的用意
+
+执行一下我们的第三个CUDA程序
+2.3-matmul-basic
+(先不要管compile_commands.json,这
+个是neovim下进行c++函数定义声明调
+用跳转的东西。类似与.vscode)
+make之后执行trt-cuda的一部分结果
+(这个是显示对于矩阵乘法的cpu和gpu的运行时间)
+
+执行一下我们的第三个CUDA程序
+main.cpp
+(创建了一个1024x1024大小的矩阵,初
+始化,计算,以及验证)
+matmul_gpu_basic.cu
+(接口的实现。分配grid, block的大小,分配device上的空间)
+matmul_gpu_basic.cu
+(核函数的实现)
+
+执行一下我们的第三个CUDA程序
+Makefile
+(因为文件变多了,我们希望能够在编
+译的过程中建立依赖关系,这样当有
+文件修改了,make的时候只会重新编
+译修改了的文件,参考[1])
+新添加的东西
+utils.cpp
+(矩阵的初始化,比较,打印等等。如果想调试的话可以把
+范围改小一点)
+[1]https://github.com/shouxieai/tensorRT_Pro/blob/main/Makefile
+
+执行一下我们的第三个CUDA程序
+新添加的东西
+timer.hpp
+(一个计时器的实现,需要注意的是这个实现不能够十分精
+准的测量gpu的消耗时间。之后的案例会解释为什么)
+
+host端与device端的数据传输
+CPU(host)端
+• 分配host与device端的内存空间
+• 将数据传送到GPU
+• 配置核函数的参数
+• grid dim
+• block dim
+• shared memory size
+• stream
+• 启动核函数
+• 将数据从GPU传入回来
+GPU(device)端
+• 根据配置的参数启动核函数
+• 多个thread并行计算
+• cudaMalloc (在device端分配空间),是一种cuda runtime api(*)
+• cudaMallocHost (在host端的pinned memory上分配空间)
+• cudaMemcpy (以同步的方式,将数据在host->device, device->device, device->host进行传输)
+• cudaMemcpyAsync (以异步的方式,进行数据传输)
+(*)这些以cuda*开头的api一般被称作cuda runtime api,以CU*开头的api被称作cuda
+driver api。cuda runtime api对底层的操作做好的封装便于使用,包括
+• implicit initialization (隐式初始化)
+• context management (上下文管理)
+• module management (模块管理)
+cuda各类api以及libraries的层级关系[1]
+[1]CUDA software stack (NVIDIA, 2007)
+
+CUDA Core的矩阵乘法计算
+A(4 x 8)
+B(8 x 4)
+C(4 x 4)
+使用CUDA Core
+计算 C = A * B
+
+A(4 x 8)
+B(8 x 4)
+C(4 x 4)
+使用CUDA Core
+计算 C = A * B
+CUDA Core的矩阵乘法计算
+
+a(0,0) a(0,1) a(0,2) a(0,3) a(0,4) a(0,5) a(0,6) a(0,7)
+b(0,0)
+b(1,0)
+b(2,0)
+b(3,0)
+b(4,0)
+b(5,0)
+b(6,0)
+b(7,0)
+c(0,0)
+c(0, 0)
+= a(0, 0) * b (0, 0)
++ a(0, 1) * b (1, 0)
++ a(0, 2) * b (2, 0)
++ a(0, 3) * b (3, 0)
++ a(0, 4) * b (4, 0)
++ a(0, 5) * b (5, 0)
++ a(0, 6) * b (6, 0)
++ a(0, 7) * b (7, 0)
+需要8次FMA(*),所以需要
+8个clk才可以完成一个
+c(0,0)
+A(4 x 8)
+B(8 x 4)
+C(4 x 4)
+使用CUDA Core
+计算 C = A * B
+CUDA Core的矩阵乘法计算
+(*)FMA: Fused Multiply-Add
+
+CUDA Core vs Tensor Core
+A(4 x 8)
+B(8 x 4)
+C(4 x 4)
+使用CUDA Core
+计算 C = A * B
+要如果所有的thread依次
+执行的话,要完成4 x 8与
+8x 4 的计算,需要 8 * 16
+= 128个clk才可以完成
+
+a(0,0) a(0,1) a(0,2) a(0,3) a(0,4) a(0,5) a(0,6) a(0,7)
+b(0,0)
+b(1,0)
+b(2,0)
+b(3,0)
+b(4,0)
+b(5,0)
+b(6,0)
+b(7,0)
+c(0,0) c(0,1) c(0,2) c(0,3)
+c(1,0) c(1,1) c(1,2) c(1,3)
+c(2,0) c(2,1) c(2,2) c(2,3)
+c(3,0) c(3,1) c(3,2) c(3,3)
+c(0, 0)
+= a(0, 0) * b (0, 0)
++ a(0, 1) * b (1, 0)
++ a(0, 2) * b (2, 0)
++ a(0, 3) * b (3, 0)
++ a(0, 4) * b (4, 0)
++ a(0, 5) * b (5, 0)
++ a(0, 6) * b (6, 0)
++ a(0, 7) * b (7, 0)
+A(4 x 8)
+B(8 x 4)
+C(4 x 4)
+使用CUDA Core
+计算 C = A * B
+CUDA Core的矩阵乘法计算
+要如果我们分配16个
+thread,每一个thread负
+责c中的一个元素...
+
+A(4 x 8)
+B(8 x 4)
+C(4 x 4)
+使用CUDA Core
+计算 C = A * B
+所有的thread一起同时执
+行的话,要完成4 x 8与 8x
+4 的计算,和一个1x8与
+8x1的计算所需要的时间是
+一样的。8个clk就可以完成
+了
+CUDA Core的矩阵乘法计算
+
+A(8 x 16)
+B(16 x 8)
+C(8 x 8)
+CUDA Core的矩阵乘法计算
+对于8x8的c,我们可以尝试这么切分:
+blockDim(4, 4)
+gridDim(2, 2)
+
+A(8 x 16)
+B(16 x 8)
+C(8 x 8)
+CUDA Core的矩阵乘法计算
+对于8x8的c,我们可以尝试这么切分:
+blockDim(4, 4)
+gridDim(2, 2)
+
+A(8 x 16)
+B(16 x 8)
+C(8 x 8)
+CUDA Core的矩阵乘法计算
+对于8x8的c,我们可以尝试这么切分:
+blockDim(4, 4)
+gridDim(2, 2)
+
+A(8 x 16)
+B(16 x 8)
+C(8 x 8)
+CUDA Core的矩阵乘法计算
+对于8x8的c,我们也可以尝试这么切分:
+blockDim(8, 8)
+gridDim(1, 1)
+
+A(8 x 16)
+B(16 x 8)
+C(8 x 8)
+CUDA Core的矩阵乘法计算
+对于8x8的c,我们也可以尝试这么切分:
+blockDim(8, 8)
+gridDim(1, 1)
+CUDA中有个规定,就是一个block中可以分配的
+thread的数量最大是1,024个线程。如果大于
+1,024会显示配置错误
+
+CUDA中的error
+handler
+02
+Goal: 养成使用cuda的error handler进行良好的编程习惯
+
+2.4-error-handler
+(先不要管compile_commands.json,这
+个是neovim下进行c++函数定义声明调
+用跳转的东西。类似与.vscode)
+make之后执行trt-cuda的一部分结果
+(这里显示了当cuda配置错误的时候显示的错误提示信息)
+执行一下我们的第四个CUDA程序
+
+执行一下我们的第四个CUDA程序
+utils.hpp
+(这里添加了两个宏定义,一个是对
+cuda runtime api使用的error handling,
+一个是对最近的核函数的error handling)
+新添加的东西
+matmul_gpu_basic.cu
+(对于每一个cuda runtime api的时候都
+进行了错误检查,以及kernel执行结束
+以后对kernel进行错误排查)
+
+为什么需要有error handler
+没有error handling的时候
+有error handling的时候
+我们人为的设定了一个错误。block里面的thread数量是64*64 = 4,096
+
+为什么需要有error handler
+一般来说,我们习惯把cuda的error handler定义成宏。因为这样可以避免在执行的时候发生调用error handler
+而引起的overhead。
+• __FILE__: 编译器内部定义的一个宏。表示的是当前文件的文件名
+• __LINE__: 编译器内部定义的一个宏。表示的是当前文件的行
+一个良好的cuda编程习惯里,我们习惯在调用一个cuda runtime api时,我们就用error handler进行包装。这样
+可以方便我们排查错误的来源
+
+为什么需要有error handler
+两者差别在于错误是否传播。
+对于不可恢复的错误(*),如果发生了错误的话并且不把系统的状态进行reset的话,错误会一直传播下去,导致后面的即便正
+确的api使用也会产生同样的错误。
+一般来说我们可以将错误分为:
+• synchronous/asynchronous error
+• sticky/non-sticky error
+(*)“不可恢复的(non-recoverable/sticky)”,一般指的是核函
+数内部的执行错误,比较典型的例子就是内存访问越界。
+相比之下,比如像block size以及shared memory size这种配
+置错误,是属于”可恢复的(recoverable/non-sticky)”错误
+[1]NVIDIA, cuda toolkit documentation(cuda v12.2.0)
+NVIDIA官方对于两者的区别的解释[1]
+
+获取GPU的硬件信息02
+Goal: 学习如何使用cuda runtime api显示GPU硬件信息,
+以及理解GPU硬件信息的重要性
+
+2.5-device-info
+(先不要管compile_commands.json,这
+个是neovim下进行c++函数定义声明调
+用跳转的东西。类似与.vscode)
+make之后执行trt-cuda的一部分结果
+(这里显示了GPU当前的各种硬件信息)
+执行一下我们的第五个CUDA程序
+
+main.cpp
+(这里展示了一些比较重要的device info,比如说shared memory大小,
+SM数量,thread per block的最大值,
+还有很多其他的没有展示。建议大家去自行调查和使用一下)
+执行一下我们的第五个CUDA程序
+
+utils.hpp
+(把打印日志的方法定义成了一个宏,方便使用)
+__VA_ARGS__:编译器内部的定义的一个
+宏。表示的是变参。配合vsnprintf可以讲
+LOG中的变参信息存入到msg的这个buffer
+中。最终在一起打印出来
+执行一下我们的第五个CUDA程序
+新添加的东西
+
+为什么要注意硬件信息
+我们需要知道我们的GPU的compute capability。nvcc的参数中有时会需要
+
+为什么要注意硬件信息
+我们需要知道我们在启动核函数的时候,配置信息的规定都有哪些
+shared memory的使用对cuda程序的加速很重要。
+当我们在使用shared memory是需要知道它的大小上限是多少。
+这里需要注意的是,我们其实是可以调整shared memory和L1 cache在缓存中的空间。
+warp scheduler是cuda中对大量thread的一个调度器。
+我们需要知道一个warp是由多少个thread组成的
+
+为什么要注意硬件信息
+当我们在进行性能调优的时候,内存的大小和内存的带宽是我们需要考虑的一个很重要的因素。结合
+roofline model(后面的章节会讲),我们需要寻找想要隐藏memory的数据传输所造成的overhead,需要多少
+的计算量和计算效率
+[1]Roofline Performance Model
+
+Nsight system and
+Nsight compute03
+Goal: 学习如何使用NVIDIA提供的Profiling tool进行性能分析
+
+今天我们使用两个非常重要的软件(Nsight systems)
+
+今天我们使用两个非常重要的软件(Nsight Compute)
+
+比较常用的分析
+e.g. 对kernel执行和memory进行timeline分
+析,尝试寻找是否可以优化
+• 隐藏memory access
+• 多流调度
+• 删除冗长的memory access
+• 融合kernel减少kernel launch的overhead
+• CPU与GPU的overlapping
+e.g. 分析DRAM以及PCIe带宽的使用率
+• 可以从中分析到哪些带宽没有被充分利
+用,从而进行优化
+e.g. 分析SM中warp的占有率
+• 可以从中知道一个SM中资源是否被用
+满
+
+比较常用的分析
+e.g. roofline analysis
+对核函数进行roofline analysis,
+并且根据base line进行优化比较
+e.g. occupancy analysis
+对核函数的各个指标进
+行估算一个warp的占有
+率的变化
+baseline: matmulKernel<<<(256,256,1), (4,4,1)>>>
+current:   matmulKernel<<<(64, 64, 1), (16, 16, 1)>>>
+
+e.g. memory bindwidth analysis
+针对核函数中对各个memory的数
+据传输的带宽进行分析。可以比较
+好的理解memory架构
+e.g. shared memory analysis
+针对核函数中对shared memory访
+问以及使用效率的分析
+比较常用的分析
+
+如何使用(推荐使用ssh远程)
+方法一:在host端使用Nsight进行ssh远程profiling
+方法二:在remote端使用Nsight进行直接profiling
+方法三:在remote端通过CUI获取statistics之后传输到
+host端进行查看(*)
+方法四:在remote端直接使用CUI进行分析(*)
+(*)主要用在当host端的nsight不能够直接ssh到
+target device情况下使用。比如说Jetson的profiling
+
+两者的不同
+Nsight systems
+• 偏重于可视化application的整体的profiling以及各个细节指标,比如说
+• PCIe bindwidth
+• DRAM bindwidth
+• SM Warp occupancy
+• 所有核函数的调度信息
+• 所有核函数的执行时间,以及占用整体时间的比例
+• 多个Stream之间的调度信息
+• 同一个stream中的多个队列的调度信息
+• CPU和GPU之间的数据传输耗时
+• Application整体上的各个核函数以及操作的消耗时间排序
+• 捕捉同一个stream中的多个event
+• 整体上会提供一些比较全面的信息,我们一般会从这里得到很多信息进而进行优化
+
+两者的不同
+Nsight compute
+• 偏重于可视化每一个CUDA kernel的profiling以及各个细节指标,比如说
+• SM中计算吞吐量
+• L1 cache数据传输吞吐量
+• L2 cache数据传输吞吐量
+• DRAM数据传输吞吐量
+• 当前核函数属于计算密集型还是访存密集型
+• Roofline model分析
+• 核函数中的L1 cache的cache hit几率, cache miss几率的多少
+• 核函数中各个代码部分的延迟
+• 精确到代码部分进行highlight
+• 核函数的load bandwidth, store bandwith, load次数, store次数
+• L1 cache/shared memory, L2 cache, global memory中的memory access scheduling
+• 设置baseline,来进行核函数的优化前后的效率对比
+• 整体上能够得到一个针对某一个kernel的非常精确的profiling,源码级别的性能捕捉,以及优化推荐
+• (个人经验而言,NVIDIA在这些profiling tool上非常的下功夫,使用过其他SDK的人通过对比会深有感触)
+
+shared memory03
+Goal: 理解如何使用shared memory,为什么使用shared memory会有加速效果
+以及在shared memory中使用动态/静态变量的注意事项
+
+2.7-matmul-shared-memory
+(先不要管compile_commands.json,这
+个是neovim下进行c++函数定义声明调
+用跳转的东西。类似与.vscode)
+make之后执行trt-cuda的一部分结果
+(这里显示了对于一个4096x4096大小的矩阵进行mamtul时,
+使用shared memory的加速效果比较)
+执行一下我们的第七个CUDA程序
+
+main.cpp
+(使用cuda以<<<256, 16>>>的大小执行matmul的三种不同方式)
+• 普通的不使用shared memory
+• 使用shared memory,并使用静态变量
+• 使用shared memory,并使用动态变量
+执行一下我们的第六个CUDA程序
+
+执行一下我们的第六个CUDA程序
+新添加的东西
+timer.hpp timer.cpp
+为了实现更加精准的kernel测速,这里采用了event进行标记。
+event中文名字叫做”事件”,可以用来标记cuda的stream中某一个执行点。一般用在多个stream同步或者监听某个stream的
+执行(有关stream和event,在之后的案例中会细讲)
+
+执行一下我们的第六个CUDA程序
+新添加的东西
+matmul_gpu_shared.cu
+(使用静态共享变量)
+matmul_gpu_shared.cu
+(使用动态共享变量)
+
+CUDA Core的矩阵乘法计算
+A(4 x 8)
+B(8 x 4)
+C(4 x 4)
+使用CUDA Core
+计算 C = A * B
+
+a(0,0) a(0,1) a(0,2) a(0,3) a(0,4) a(0,5) a(0,6) a(0,7)
+b(0,0)
+b(1,0)
+b(2,0)
+b(3,0)
+b(4,0)
+b(5,0)
+b(6,0)
+b(7,0)
+c(0,0) c(0,1) c(0,2) c(0,3)
+c(1,0) c(1,1) c(1,2) c(1,3)
+c(2,0) c(2,1) c(2,2) c(2,3)
+c(3,0) c(3,1) c(3,2) c(3,3)
+c(0, 0)
+= a(0, 0) * b (0, 0)
++ a(0, 1) * b (1, 0)
++ a(0, 2) * b (2, 0)
++ a(0, 3) * b (3, 0)
++ a(0, 4) * b (4, 0)
++ a(0, 5) * b (5, 0)
++ a(0, 6) * b (6, 0)
++ a(0, 7) * b (7, 0)
+A(4 x 8)
+B(8 x 4)
+C(4 x 4)
+使用CUDA Core
+计算 C = A * B
+CUDA Core的矩阵乘法计算
+要如果我们分配16个
+thread,每一个thread负
+责c中的一个元素...
+
+A(4 x 8)
+B(8 x 4)
+C(4 x 4)
+使用CUDA Core
+计算 C = A * B
+所有的thread一起同时执
+行的话,要完成4 x 8与 8x
+4 的计算,和一个1x8与
+8x1的计算所需要的时间是
+一样的。8个clk就可以完成
+了
+CUDA Core的矩阵乘法计算
+
+a(0,0) a(0,1) a(0,2) a(0,3) a(0,4) a(0,5) a(0,6) a(0,7)
+b(0,0)
+b(1,0)
+b(2,0)
+b(3,0)
+b(4,0)
+b(5,0)
+b(6,0)
+b(7,0)
+c(0,0) c(0,1) c(0,2) c(0,3)
+c(1,0) c(1,1) c(1,2) c(1,3)
+c(2,0) c(2,1) c(2,2) c(2,3)
+c(3,0) c(3,1) c(3,2) c(3,3)
+A(4 x 8)
+B(8 x 4)
+C(4 x 4)
+使用CUDA Core
+计算 C = A * B
+CUDA Core的矩阵乘法计算
+
+a(0,0) a(0,1) a(0,2) a(0,3) a(0,4) a(0,5) a(0,6) a(0,7)
+b(0,0) b(0,1)
+b(1,0) b(1,1)
+b(2,0) b(2,1)
+b(3,0) b(3,1)
+b(4,0) b(4,1)
+b(5,0) b(5,1)
+b(6,0) b(6,1)
+b(7,0) b(7,1)
+c(0,0) c(0,1) c(0,2) c(0,3)
+c(1,0) c(1,1) c(1,2) c(1,3)
+c(2,0) c(2,1) c(2,2) c(2,3)
+c(3,0) c(3,1) c(3,2) c(3,3)
+A(4 x 8)
+B(8 x 4)
+C(4 x 4)
+使用CUDA Core
+计算 C = A * B
+CUDA Core的矩阵乘法计算
+从global memory中重复
+的去loadA的同一块空间
+
+a(0,0) a(0,1) a(0,2) a(0,3) a(0,4) a(0,5) a(0,6) a(0,7)
+b(0,0) b(0,1) b(0,2)
+b(1,0) b(1,1) b(1,2)
+b(2,0) b(2,1) b(2,2)
+b(3,0) b(3,1) b(3,2)
+b(4,0) b(4,1) b(4,2)
+b(5,0) b(5,1) b(5,2)
+b(6,0) b(6,1) b(6,2)
+b(7,0) b(7,1) b(7,2)
+c(0,0) c(0,1) c(0,2) c(0,3)
+c(1,0) c(1,1) c(1,2) c(1,3)
+c(2,0) c(2,1) c(2,2) c(2,3)
+c(3,0) c(3,1) c(3,2) c(3,3)
+A(4 x 8)
+B(8 x 4)
+C(4 x 4)
+使用CUDA Core
+计算 C = A * B
+CUDA Core的矩阵乘法计算
+从global memory中重复
+的去loadA的同一块空间
+
+a(0,0) a(0,1) a(0,2) a(0,3) a(0,4) a(0,5) a(0,6) a(0,7)
+b(0,0) b(0,1) b(0,2) b(0,3)
+b(1,0) b(1,1) b(1,2) b(1,3)
+b(2,0) b(2,1) b(2,2) b(2,3)
+b(3,0) b(3,1) b(3,2) b(3,3)
+b(4,0) b(4,1) b(4,2) b(4,3)
+b(5,0) b(5,1) b(5,2) b(5,3)
+b(6,0) b(6,1) b(6,2) b(6,3)
+b(7,0) b(7,1) b(7,2) b(7,3)
+c(0,0) c(0,1) c(0,2) c(0,3)
+c(1,0) c(1,1) c(1,2) c(1,3)
+c(2,0) c(2,1) c(2,2) c(2,3)
+c(3,0) c(3,1) c(3,2) c(3,3)
+A(4 x 8)
+B(8 x 4)
+C(4 x 4)
+使用CUDA Core
+计算 C = A * B
+CUDA Core的矩阵乘法计算
+从global memory中重复
+的去loadA的同一块空间
+
+a(0,0) a(0,1) a(0,2) a(0,3) a(0,4) a(0,5) a(0,6) a(0,7)
+b(0,0)
+b(1,0)
+b(2,0)
+b(3,0)
+b(4,0)
+b(5,0)
+b(6,0)
+b(7,0)
+c(0,0) c(0,1) c(0,2) c(0,3)
+c(1,0) c(1,1) c(1,2) c(1,3)
+c(2,0) c(2,1) c(2,2) c(2,3)
+c(3,0) c(3,1) c(3,2) c(3,3)
+A(4 x 8)
+B(8 x 4)
+C(4 x 4)
+使用CUDA Core
+计算 C = A * B
+CUDA Core的矩阵乘法计算
+
+a(0,0) a(0,1) a(0,2) a(0,3) a(0,4) a(0,5) a(0,6) a(0,7)
+a(1,0) a(1,1) a(1,2) a(1,3) a(1,4) a(1,5) a(1,6) a(1,7)
+b(0,0)
+b(1,0)
+b(2,0)
+b(3,0)
+b(4,0)
+b(5,0)
+b(6,0)
+b(7,0)
+c(0,0) c(0,1) c(0,2) c(0,3)
+c(1,0) c(1,1) c(1,2) c(1,3)
+c(2,0) c(2,1) c(2,2) c(2,3)
+c(3,0) c(3,1) c(3,2) c(3,3)
+A(4 x 8)
+B(8 x 4)
+C(4 x 4)
+使用CUDA Core
+计算 C = A * B
+CUDA Core的矩阵乘法计算
+从global memory中重复
+的去loadB的同一块空间
+
+a(0,0) a(0,1) a(0,2) a(0,3) a(0,4) a(0,5) a(0,6) a(0,7)
+a(1,0) a(1,1) a(1,2) a(1,3) a(1,4) a(1,5) a(1,6) a(1,7)
+a(2,0) a(2,1) a(2,2) a(2,3) a(2,4) a(2,5) a(2,6) a(2,7)
+b(0,0)
+b(1,0)
+b(2,0)
+b(3,0)
+b(4,0)
+b(5,0)
+b(6,0)
+b(7,0)
+c(0,0) c(0,1) c(0,2) c(0,3)
+c(1,0) c(1,1) c(1,2) c(1,3)
+c(2,0) c(2,1) c(2,2) c(2,3)
+c(3,0) c(3,1) c(3,2) c(3,3)
+A(4 x 8)
+B(8 x 4)
+C(4 x 4)
+使用CUDA Core
+计算 C = A * B
+CUDA Core的矩阵乘法计算
+从global memory中重复
+的去loadB的同一块空间
+
+a(0,0) a(0,1) a(0,2) a(0,3) a(0,4) a(0,5) a(0,6) a(0,7)
+a(1,0) a(1,1) a(1,2) a(1,3) a(1,4) a(1,5) a(1,6) a(1,7)
+a(2,0) a(2,1) a(2,2) a(2,3) a(2,4) a(2,5) a(2,6) a(2,7)
+a(2,0) a(2,1) a(2,2) a(2,3) a(2,4) a(2,5) a(2,6) a(2,7)
+b(0,0)
+b(1,0)
+b(2,0)
+b(3,0)
+b(4,0)
+b(5,0)
+b(6,0)
+b(7,0)
+c(0,0) c(0,1) c(0,2) c(0,3)
+c(1,0) c(1,1) c(1,2) c(1,3)
+c(2,0) c(2,1) c(2,2) c(2,3)
+c(3,0) c(3,1) c(3,2) c(3,3)
+A(4 x 8)
+B(8 x 4)
+C(4 x 4)
+使用CUDA Core
+计算 C = A * B
+CUDA Core的矩阵乘法计算
+思考:这个过程是否存在冗长的操作?如果有怎么办?
+从global memory中重复
+的去loadB的同一块空间
+
+a(0,0) a(0,1) a(0,2) a(0,3) a(0,4) a(0,5) a(0,6) a(0,7)
+a(1,0) a(1,1) a(1,2) a(1,3) a(1,4) a(1,5) a(1,6) a(1,7)
+a(2,0) a(2,1) a(2,2) a(2,3) a(2,4) a(2,5) a(2,6) a(2,7)
+a(2,0) a(2,1) a(2,2) a(2,3) a(2,4) a(2,5) a(2,6) a(2,7)
+b(0,0)
+b(1,0)
+b(2,0)
+b(3,0)
+b(4,0)
+b(5,0)
+b(6,0)
+b(7,0)
+c(0,0) c(0,1) c(0,2) c(0,3)
+c(1,0) c(1,1) c(1,2) c(1,3)
+c(2,0) c(2,1) c(2,2) c(2,3)
+c(3,0) c(3,1) c(3,2) c(3,3)
+A(4 x 8)
+B(8 x 4)
+C(4 x 4)
+使用CUDA Core
+计算 C = A * B
+CUDA Core的矩阵乘法计算
+一直访问glogal memory的话有点慢
+如果数据可以在多次被复用的话,可以把他们放在可以
+快速访问的shared memory中
+从global memory中重复
+的去loadB的同一块空间
+
+Shared memory vs Global memory
+Shared memory: on-chip memory
+Global memory:  off-chip memory (DRAM)
+L1/L2 cache和shared memory都是属于on-chip memory,memory
+load/store的overhead会比较小,是可以高速访问的memory
+Global memory的延迟是最高的,我们一般在cudaMalloc时都是在global
+memory上进行访问的
+[1]NVIDIA Ampere Architecture In-Depth
+
+Shared memory vs Global memory
+[1]Is Data Placement Optimization Still Relevant On Newer GPUs, SC’18
+不同架构的不同memory的bandwidth的不同[1]
+
+Shared memory vs Global memory
+register:                  线程独享,访问最快大小最小,on-chip
+L1 cache:              SM内共享, on-chip
+shared memory:     SM内共享, on-chip
+L2 cache:                SM间共享, on-chip
+local memory:        线程独享,寄存器不足的时候使用,off-chip
+Global memory:     设备内所有线程共享, off-chip
+constant memory:  只读内存,用与避免线程独数据冲突,off-chip
+texture memory:    只读内存,tex可以实现硬件插值, off-chip
+
+CUDA Core的矩阵乘法计算
+matmul_gpu_basic.cu
+(不使用shared memory)
+matmul_gpu_shared.cu
+(使用shared memory)
+两者主要在遍历M(A), 和N(B)的方式不同
+
+a(0,0) a(0,1) a(0,2) a(0,3) a(0,4) a(0,5) a(0,6) a(0,7)
+a(1,0) a(1,1) a(1,2) a(1,3) a(1,4) a(1,5) a(1,6) a(1,7)
+a(2,0) a(2,1) a(2,2) a(2,3) a(2,4) a(2,5) a(2,6) a(2,7)
+a(3,0) a(3,1) a(3,2) a(3,3) a(3,4) a(3,5) a(3,6) a(3,7)
+b(0,0) b(0,1) b(0,2) b(0,3)
+b(1,0) b(1,1) b(1,2) b(1,3)
+b(2,0) b(2,1) b(2,2) b(2,3)
+b(3,0) b(3,1) b(3,2) b(3,3)
+b(4,0) b(4,1) b(4,2) b(4,3)
+b(5,0) b(5,1) b(5,2) b(5,3)
+b(6,0) b(6,1) b(6,2) b(6,3)
+b(7,0) b(7,1) b(7,2) b(7,3)
+c(0,0) c(0,1) c(0,2) c(0,3)
+c(1,0) c(1,1) c(1,2) c(1,3)
+c(2,0) c(2,1) c(2,2) c(2,3)
+c(3,0) c(3,1) c(3,2) c(3,3)
+A(4 x 8)
+B(8 x 4)
+C(4 x 4)
+CUDA Core的矩阵乘法计算
+
+a(0,0) a(0,1) a(0,2) a(0,3) a(0,4) a(0,5) a(0,6) a(0,7)
+a(1,0) a(1,1) a(1,2) a(1,3) a(1,4) a(1,5) a(1,6) a(1,7)
+a(2,0) a(2,1) a(2,2) a(2,3) a(2,4) a(2,5) a(2,6) a(2,7)
+a(3,0) a(3,1) a(3,2) a(3,3) a(3,4) a(3,5) a(3,6) a(3,7)
+b(0,0) b(0,1) b(0,2) b(0,3)
+b(1,0) b(1,1) b(1,2) b(1,3)
+b(2,0) b(2,1) b(2,2) b(2,3)
+b(3,0) b(3,1) b(3,2) b(3,3)
+b(4,0) b(4,1) b(4,2) b(4,3)
+b(5,0) b(5,1) b(5,2) b(5,3)
+b(6,0) b(6,1) b(6,2) b(6,3)
+b(7,0) b(7,1) b(7,2) b(7,3)
+c(0,0) c(0,1) c(0,2) c(0,3)
+c(1,0) c(1,1) c(1,2) c(1,3)
+c(2,0) c(2,1) c(2,2) c(2,3)
+c(3,0) c(3,1) c(3,2) c(3,3)
+A(4 x 8)
+B(8 x 4)
+C(4 x 4)
+CUDA Core的矩阵乘法计算
+
+a(0,0) a(0,1) a(0,2) a(0,3) a(0,4) a(0,5) a(0,6) a(0,7)
+a(1,0) a(1,1) a(1,2) a(1,3) a(1,4) a(1,5) a(1,6) a(1,7)
+a(2,0) a(2,1) a(2,2) a(2,3) a(2,4) a(2,5) a(2,6) a(2,7)
+a(3,0) a(3,1) a(3,2) a(3,3) a(3,4) a(3,5) a(3,6) a(3,7)
+b(0,0) b(0,1) b(0,2) b(0,3)
+b(1,0) b(1,1) b(1,2) b(1,3)
+b(2,0) b(2,1) b(2,2) b(2,3)
+b(3,0) b(3,1) b(3,2) b(3,3)
+b(4,0) b(4,1) b(4,2) b(4,3)
+b(5,0) b(5,1) b(5,2) b(5,3)
+b(6,0) b(6,1) b(6,2) b(6,3)
+b(7,0) b(7,1) b(7,2) b(7,3)
+c(0,0) c(0,1) c(0,2) c(0,3)
+c(1,0) c(1,1) c(1,2) c(1,3)
+c(2,0) c(2,1) c(2,2) c(2,3)
+c(3,0) c(3,1) c(3,2) c(3,3)
+A(4 x 8)
+B(8 x 4)
+C(4 x 4)
+CUDA Core的矩阵乘法计算
+
+CUDA Core的矩阵乘法计算
+如果使用动态共享变量,方法流程跟静态是
+一样的,但需要注意几个点:
+• 动态申请的时候需要是一维的
+• 动态申请的变量地址都是一样的
+使用动态共享变量速度会慢一点
+
+bank conflict03
+Goal: 理解什么在shared memory中的bank是什么,
+什么时候会发生bank conflict,以及如何减缓bank conflict
+
+2.8-bank-conflict
+(先不要管compile_commands.json,这
+个是neovim下进行c++函数定义声明调
+用跳转的东西。类似与.vscode)
+make之后执行trt-cuda的一部分结果
+(这里显示了使用shared memory中没有bank conflict和有
+bank conflict时的速度差异)
+执行一下我们的第八个CUDA程序
+
+matmul_gpu_bank_conflict.cu (左:静态, 右: 动态)
+(在matmul的过程中,矩阵的遍历方式从行优先转为列优先。从而
+人为的让matmul的过程发生bank conflict)
+执行一下我们的第七个CUDA程序
+
+matmul_gpu_bank_conflict_pad.cu (左:静态, 右: 动态)
+(通过在shared memory申请内存时人为的进行padding,从而防止bank conflict发生)
+执行一下我们的第七个CUDA程序
+
+shared memory中存放数据的特殊方式
+回顾一下:
+在cuda编程中,32个threads组成一个warp,一
+般程序在执行的时候是以warp为单位去执行,
+也就是说每32个threads一起执行同一个指令
+[1]CUDA – Streaming Multiprocessors
+
+shared memory中存放数据的特殊方式
+[1]avoiding bank conflicts in shared memory
+[2]Shared Memory Banks and Conflicts
+所以,为了能够高效的访存,shared memory中也对应了分成了32个存储体。我们称之为
+“bank”,分别对应warp中32个线程
+bank的宽度,代表的是一个bank所存储的数据的大小宽度。
+• 可以是4个字节(32 bit,  单精度浮点数)
+• 也可以是8个字节(64bit,双精度浮点数)
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+thread bank
+(*)由于PPT空间有限,
+这个图以16个bank为例子
+
+shared memory中存放数据的特殊方式
+每31个bank,就会进行一次stride。
+比如说bank的宽度是4字节。我们在shared memory中申请了float A[256]大小的空间,那么
+A[0], A[1], ..., A[31]分别在bank0, bank1, ..., bank31中
+A[32], A[33], ..., A[63]也分在了bank0, bank1, ..., bank31中
+所以A[0], A[32]是共享同一个bank的
+[1]avoiding bank conflicts in shared memory
+[2]Shared Memory Banks and Conflicts
+
+bank conflict
+[1]avoiding bankconflicts in shared memory
+[2]Shared Memory Banks and Conflicts
+一个很理想的情况就是,32个thread,分别访问shared memory中的32个不同的bank
+没有bank conflict,一个memory周期完成所有的memory read/write
+(row major/行优先矩阵访问)
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+thread bank
+
+bank conflict
+[1]avoiding bankconflicts in shared memory
+[2]Shared Memory Banks and Conflicts
+一个最不理想的情况就是,32个thread,访问shared memory中的同一个bank
+bank conflict最大化,需要32个memory周期才能完成所有的memory read/write
+(column major列优先矩阵访问)
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+thread bank
+
+使用padding缓解bank conflict
+0 1 2 3 4 5 6 7
+0 1 2 3 4 5 6 7
+0 1 2 3 4 5 6 7
+0 1 2 3 4 5 6 7
+0 1 2 3 4 5 6 7
+0 1 2 3 4 5 6 7
+0 1 2 3 4 5 6 7
+0 1 2 3 4 5 6 7
+0 1 2 3 4 5 6 7 -
+0 1 2 3 4 5 6 7 -
+0 1 2 3 4 5 6 7 -
+0 1 2 3 4 5 6 7 -
+0 1 2 3 4 5 6 7 -
+0 1 2 3 4 5 6 7 -
+0 1 2 3 4 5 6 7 -
+0 1 2 3 4 5 6 7 -
+为了方便解释,这里使用了8个bank一次stride进行举例。
+在实际CUDA设计时,依然是32个bank一次stride
+发生bank conflict 申请shared memory的时候多添加一列
+thread0 thread1 thread2 thread3 thread4 thread5 thread6 thread7
+padding
+
+使用padding缓解bank conflict
+0 1 2 3 4 5 6 7 -
+0 1 2 3 4 5 6 7 -
+0 1 2 3 4 5 6 7 -
+0 1 2 3 4 5 6 7 -
+0 1 2 3 4 5 6 7 -
+0 1 2 3 4 5 6 7 -
+0 1 2 3 4 5 6 7 -
+0 1 2 3 4 5 6 7 -
+为了方便解释,这里使用了8个bank一次stride进行举例。
+在实际CUDA设计时,依然是32个bank一次stride
+发生bank conflict 每8个bank进行一次stride,所以最终memory的布局发生改变
+thread0 thread1 thread2 thread3 thread4 thread5 thread6 thread7
+更改布局
+0 1 2 3 4 5 6 7
+- 0 1 2 3 4 5 6
+7 - 0 1 2 3 4 5
+6 7 - 0 1 2 3 4
+5 6 7 - 0 1 2 3
+4 5 6 7 - 0 1 2
+3 4 5 6 7 - 0 1
+2 3 4 5 6 7 - 0
+1 2 3 4 5 6 7 -
+thread0 thread1 thread2 thread3 thread4 thread5 thread6 thread7
+
+Stream and Event04
+Goal: 理解什么是stream,cuda编程中的显示隐式同步,
+以及如何利用多流进行隐藏访存和核函数执行延迟的调度
+
+2.9-stream-and-event
+make之后执行trt-cuda的一部分结果
+(这里显示了单流以及多流的实验结果,可以根据block
+size, grid size进行内部修改)
+执行一下我们的第九个CUDA程序
+
+执行一下我们的第九个CUDA程序
+为了能够平衡mempry以及kernel的执
+行,这里在kernel内部设定了等待
+多流进行异步的计算流程
+
+执行一下我们的第九个CUDA程序
+添加了一个GELU的CUDA实现,为后面
+课程中搭建Plugin做铺垫
+
+Stream是什么
+“A sequence of operation that execute in issue-order in GPU”
+同一个流的执行顺序和各个kernel以及mempry operation的启动的顺序是一致的
+但是,只要资源没有被占用,不同流之间的执行是可以overlap的。
+• PCIe是共享的,所以memcpy只能够在同一个时间执行一个
+• SM计算资源是有限的,所以如果计算资源占满了,多流和单流是差不多的
+
+Stream是什么
+默认流
+• 当我们不指定核函数以及memcpy的流式,cuda会使用默认流(default stream)
+[1]NVIDIA: Stream and concurrency webinar
+HtoD和DtoH是在同一
+个stream中的不同队
+列
+
+Stream是什么
+显示的指定流进行操作
+• 当我们显式的指定流的时候,核函数是可能overlap
+[1]NVIDIA: Stream and concurrency webinar
+计算资源没有被占满的时候计算资源被占满的时候
+
+Streams实验(单流vs多流)
+使用nsight进行单流多流的分析(左:单流, 右: 多流)
+(这个时候grid, block都很小,GPU上有空余的资源,所以多流有效)
+5 steams: 2.32x speedup
+
+使用nsight进行单流多流的分析(左:单流, 右: 多流)
+(同理,扩大了block size可以让warp的填充率提升,但计算资源还是有很多,所以速度跟刚才是一样的)
+Streams实验(单流vs多流)
+5 steams: 2.25x speedup
+
+使用nsight进行单流多流的分析(左:单流, 右: 多流)
+(同理,扩大了block size可以让warp的填充率提升,资源占有率继续提升)
+Streams实验(单流vs多流)
+5 steams: 2.47x speedup
+
+使用nsight进行单流多流的分析(左:单流, 右: 多流)
+(当计算资源已经占满的时候,核函数不能够在overlapping了,只能够一个一个的等)
+Streams实验(单流vs多流)
+5 steams: 1.33x speedup
+
+如何隐藏延迟(memory)
+H2D1
+H2D2
+KERNEL1
+D2H1
+D2H2
+H2D1
+H2D2
+KERNEL1
+D2H1
+D2H2
+H2D1
+H2D2
+KERNEL1
+D2H1
+D2H2 H2D1
+H2D2
+KERNEL1
+D2H1
+D2H2
+方案1
+(按照正常的方式去调度)
+方案1
+(把D2H2放在最一开始issue,可以减少
+D2H Queue的等待时间)
+Memcpy HtoD队列
+Memcpy DtoH队列
+
+如何隐藏延迟(kernel)
+KernelA1
+KernelB1
+KernelA2
+KernelB2
+KernelA1
+KernelB1 KernelA2
+KernelB2
+KernelA1
+KernelB1
+KernelA2
+KernelB2
+KernelA1
+KernelB1
+KernelA2
+KernelB2
+KernelA1
+KernelB1
+KernelB2
+KernelA2
+KernelA1
+KernelB1
+KernelB2
+KernelA2
+KernelA1
+KernelB1
+KernelB2
+KernelA2
+KernelA1
+KernelB1
+KernelB2
+KernelA2
+KernelA1
+KernelB1
+KernelB2
+KernelA2
+KernelA1
+KernelB1
+KernelB2
+KernelA2
+方案1
+(按照正常的方式去调度)
+方案2
+(在KernelA1执行等待时launchKernelA2)
+方案1
+(按照正常的方式去调度)
+方案3
+(在KernelA1执行等待的时候启动A2)
+方案2
+(A2先执行完发现可以启动B2)
+
+如何隐藏延迟(kernel + memory)
+H2D1
+H2D2
+H2D3
+KERNEL1
+KERNEL2
+KERNEL3
+D2H1
+D2H2
+D2H3
+H2D1
+KERNEL1
+D2H1
+H2D2
+KERNEL2
+D2H2
+H2D3
+KERNEL3
+D20H3
+哪个好?
+
+如何隐藏延迟(kernel + memory)
+H2D1
+H2D2
+H2D3
+KERNEL1
+KERNEL2
+KERNEL3
+D2H1
+D2H2
+D2H3
+H2D1
+KERNEL1
+D2H1
+H2D2
+KERNEL2
+D2H2
+H2D3
+KERNEL3
+D20H3
+H2D1
+H2D2
+H2D3
+KERNEL1
+KERNEL2
+KERNEL3
+D2H1
+D2H2
+D2H3
+H2D1
+H2D2
+H2D3
+KERNEL1
+KERNEL2
+KERNEL3
+D2H1
+D2H2
+D2H3
+
+bilinear interpolation
+的cuda实现
+05
+Goal: 理解如何使用cuda进行opencv的图像处理的加速,
+理解双线性插值进行图像大小调整的算法流程
+
+2.10-bilinear-interpolation make之后执行trt-cuda的一部分结果
+(这里显示了使用shared memory中没有bank conflict和有
+bank conflict时的速度差异)
+执行一下我们的第十个CUDA程序
+fox.png
+fox_resized_blinear_gpu.png
+fox_resized_blinear_letterbox_
+gpu.png
+fox_resized_blinear_letterbox_
+center_gpu.png
+
+执行一下我们的第八个CUDA程序
+preprocess.cpp
+(bilinear resize的opencv实现)
+preprocess.cpp
+(bilinear resize的cuda实现(接口部分))
+
+Bilinear interpolation
+中文叫做”双线性插值”,是一种对图像进行缩放/放大的一种计算方法。opencv默认的resize方式
+1000 x 600 256 x 256
+src
+_height
+tar_width
+src_width
+tar
+_height
+
+Bilinear interpolation
+中文叫做”双线性插值”,是一种对图像进行缩放/放大的一种计算方法。opencv默认的resize方式
+1000 x 600 256 x 256
+src
+_height
+tar_width
+src_width
+tar
+_height
+
+Bilinear interpolation
+中文叫做”双线性插值”,是一种对图像进行缩放/放大的一种计算方法。opencv默认的resize方式
+1000 x 600
+src
+_height
+src_width
+
+Bilinear interpolation
+中文叫做”双线性插值”,是一种对图像进行缩放/放大的一种计算方法。
+opencv默认的resize方式
+a00 a01
+a10 a11
+(200.14, 100.11)
+(200, 100) (200, 101)
+(201, 101)(201, 100)
+tttttt 70 63
+=
+ssttss 100 200 ∗ ttaa +
+ssttss 101 200 ∗ ttaa +
+ssttss 100 201 ∗ ttaa +
+ssttss 101 201 ∗ ttaa
+(62, 70)
+
+letter box
+如果我们想要缩放后依然保持比例的话,我们对宽和高的缩放比保持一致就可以了
+1000 x 600 256 x 256
+src
+_height
+tar_width
+src_width
+tar
+_height
+max(ssttss_wwwwwwttw tttttt_wwwwwwttw , ssttss_weewweewtt tttttt_weewweewtt)
+min(tttttt_wwwwwwttw ssttss_wwwwwwttw , tttttt_weewweewtt ssttss_weewweewtt)
+
+letter box(center)
+一般来说,在进行缩放以后我们希望让图像居中,所以需要让图像的中心坐
+标shift一定的像素
+256 x 256
+tar_width
+tar
+_height
+256 x 256
+256 x 256
+
+BGR2RGB
+opencv读取完图片以后,默认的格式是BGR的。如果要将读取的图片传给DNN进行推理的话,我们需要将channel
+的方向改变一下。在CUDA中可以这么更改:
+其实,如果需要的话,我们也可以在BGR2RGB的同时,实现BHWC2BCHW的转变。类似于PyTorch中的transpose
+
+最终的实现效果
+可以看到,不同于opencv,在CUDA编程
+中我们可以把很多操作放在一起写。这
+样可以避免多次调用kernel,同时可以实
+现内存复用,这样可以提高效率。
+比如说这一核函数实现了:
+bilinear interpolation
++ BGR2RGB
++ shift
+这里其实也将可以将这一系列操作写成
+一个affine transformation(仿射变换),这
+个在之后的案例中会讲到
+通过cuda可以达到65倍的加速
+
+<!-- course-full-migration:phyai:21-CUDA入门与深度神经网络加速-cdfe056e -->
+## 深蓝学院 / 自动驾驶之心课程讲义 · 21-CUDA入门与深度神经网络加速 · CUDA C编程及GPU基本知识
+
+CUDA C编程
+及GPU基本知识
+
+课程目标
+理论部分
+学习认识GPU以及如何使用CUDA
+如何编程和维护
+技能部分
+并行计算的基本准则和样式
+并行处理器特征和限制
+使用方法
+
+CPU和GPU架构
+CPU
+延迟导向内核
+Chip
+Compute Unit
+Cache/Local Mem
+Registers
+SIMD
+Unit
+Threading
+Chip
+Core
+Local Cache
+Registers
+SIMD Unit
+Control
+GPU
+吞吐导向内核
+补充:显卡、GPU和CUDA的联系
+参考资料 https://blog.csdn.net/wu_nan_nan/article/details/45603299
+
+CPUs: 延迟导向设计
+内存大
+• 多级缓存结构提高访存速度
+控制复杂
+• 分支预测机制
+• 流水线数据前送
+运算单元强大
+• 整型浮点型复杂运算速度快
+
+缓存小
+• 提高内存吞吐
+控制简单
+• 没有分支预测
+• 没有数据转发
+精简运算单元
+• 多长延时流水线以实现高吞吐量
+• 需要大量线程来容忍延迟
+GPUs: 吞吐导向设计
+补充:显存与内存的联系
+显存其实和内存一样,也是用来暂存资料的存储空间,不过显存是帮GPU存储的,而内存是帮CPU存储的。
+
+GPU&CPU特点
+CPUs: 连续计算部分,延迟优先
+• CPU比 GPU ,单条复杂指令延迟快10倍以上
+GPUs: 并行计算部分,吞吐优先
+• GPU比 CPU ,单位时间内执行指令数量10倍以上
+
+计算密集:数值计算的比例要远大于内存操作,因此内存访问的延时可以被计算掩盖。
+数据并行: 大任务可以拆解为执行相同指令的小任务,因此对复杂流程控制的需求较低。
+GPU编程:什么样的问题适合GPU
+
+CPU
+(1)流水线前传机制
+通过调研计算机体系结构的书籍,深入理解流水线前传机制,以及该机制如何使CPU的效率显著增加的。
+(2)CPU的三级缓存
+CPU中有L1 Cache(一级缓存)、L2 Cache(二级缓存)、L3 Cache(三级缓存)共3级缓存,这3级缓存的特点是什么,哪些
+内容适合放在哪一级别的缓存上。
+(3)什么样的问题适合GPU
+思考自己日常编程解决的任务中,哪些适合交给GPU处理。
+作业 1.1
+
+GPU编程与CUDA
+CUDA(Compute Unified Device Architecture),由英伟达公司2007年开始推出,初衷是为GPU增加一个易用的编程
+接口,让开发者无需学习复杂的着色语言或者图形处理原语。
+OpenCL(Open Computing Languge)是2008年发布的异构平台并行编程的开放标准,也是一个编程框架。OpenCL
+相比CUDA,支持的平台更多,除了GPU还支持CPU、DSP、FPGA等设备。
+
+void GPUkernel(float* A, float* B, float* C, int n)
+{
+1. // Allocate device memory for A, B, and C
+// copy A and B to device memory
+2. // Kernel launch code – to have the device
+// to perform the actual vector addition
+3. // copy C from the device memory
+// Free device vectors
+}
+CPU
+Host Memory
+GPU
+Part 2
+Device Memory
+Part 1
+Part 3
+CUDA编程并行计算整体流程
+
+• Device=GPU
+• Host=CPU
+• Kernel=GPU上运行的函数
+CUDA编程术语:硬件
+
+• CUDA中的内存模型分为以下几个层次:
+• 每个线程处理器(SP)都用自己的registers(寄存器)
+• 每个SP都有自己的local memory(局部内存),register和local memory只能被线程自己访问
+• 每个多核处理器(SM)内都有自己的shared memory(共享内存),shared memory 可以被线程块内所有线
+程访问
+• 一个GPU的所有SM共有一块global memory(全局内存),不同线程块的线程都可使用
+CUDA编程术语:内存模型
+
+• CUDA中的内存模型分为以下几个层次:
+• 线程处理器(SP)对应线程(thread)
+• 多核处理器(SM)对应线程块(thread block)
+• 设备端(device)对应线程块组合体(grid)
+• 一个kernel其实由一个grid来执行
+• 一个kernel一次只能在一个GPU上执行
+CUDA编程术语:软件
+
+线程块:可扩展的集合体
+将线程数组分成多个块
+• 块内的线程通过共享内存、原子操作和屏障同步进行协作( shared memory, atomic operations and barrier
+synchronization )
+• 不同块中的线程不能协作
+i = blockIdx.x * blockDim.x +
+threadIdx.x;
+C_d[i] = A_d[i] + B_d[i];
+...
+0 1 2 254 255
+...
+
+网格(grid):并行线程块组合
+CUDA 核函数由线程网格(数组)执行
+– 每个线程都有一个索引,用于计算内存地址和做出控制决策
+i = blockIdx.x * blockDim.x +
+threadIdx.x;
+C_d[i] = A_d[i] + B_d[i];
+...
+0 1 2 254 255
+Thread Block 0
+...
+1 2 254 255
+Thread Block 1
+0
+i = blockIdx.x * blockDim.x +
+threadIdx.x;
+C_d[i] = A_d[i] + B_d[i];
+...
+1 2 254 255
+Thread Block N-1
+0
+i = blockIdx.x * blockDim.x +
+threadIdx.x;
+C_d[i] = A_d[i] + B_d[i];
+...
+...... ...
+
+Host
+Kernel
+1
+Kernel
+2
+Device
+Grid 1
+Block
+(0, 0)
+Block
+(1, 0)
+Block
+(0, 1)
+Block
+(1, 1)
+Grid 2
+Courtesy: NDVIA
+Block (1,  1)
+T h r ea d
+(0,1,0)
+T h r ea d
+(1,1,0)
+T h r ea d
+(2,1,0)
+T h r ea d
+(3,1,0)
+T h r ea d
+(0,0,0)
+T h r ea d
+(1,0,0)
+T h r ea d
+(2,0,0)
+T h r ea d
+(3,0,0)
+(0,0,1) (1,0,1) (2,0,1) (3,0,1)
+线程块id&线程id:定位独立线程的门牌号
+每个线程使用索引来决定要处理的数据
+– blockIdx: 1D, 2D, or 3D
+– threadIdx: 1D, 2D, or 3D
+
+• dim3 dimGrid(M, N);
+• dim3 dimBlock(P, Q, S);
+• threadId.x = blockIdx.x*blockDim.x+
+threadIdx.x;
+• threadId.y = blockIdx.y*blockDim.y+
+threadIdx.y;
+Host
+Kernel
+1
+Kernel
+2
+Device
+Grid 1
+Block
+(0, 0)
+Block
+(1, 0)
+Block
+(0, 1)
+Block
+(1, 1)
+Grid 2
+Courtesy: NDVIA
+Block (1,  1)
+T h r ea d
+(0,1,0)
+T h r ea d
+(1,1,0)
+T h r ea d
+(2,1,0)
+T h r ea d
+(3,1,0)
+T h r ea d
+(0,0,0)
+T h r ea d
+(1,0,0)
+T h r ea d
+(2,0,0)
+T h r ea d
+(3,0,0)
+(0,0,1) (1,0,1) (2,0,1) (3,0,1)
+线程id计算
+
+• SM采用的SIMT(Single-Instruction, Multiple-Thread,单指令多线程)架构,warp(线程束)是最基本的执行单元,一个
+warp包含32个并行thread,这些thread以不同数据资源执行相同的指令。warp本质上是线程在GPU上运行的最小单
+元。
+• 当一个kernel被执行时,grid中的线程块被分配到SM上,一个线程块的thread只能在一个SM上调度,SM一般可以
+调度多个线程块,大量的thread可能被分到不同的SM上。每个thread拥有它自己的程序计数器和状态寄存器,并
+且用该线程自己的数据执行指令,这就是所谓的Single Instruction Multiple Thread(SIMT)。
+• 由于warp的大小为32,所以block所含的thread的大小一般要设置为32的倍数。
+线程束( warp )
+thread
+Warp
+(包含32个并行thread)
+Block
+(此处block包含128个并行thread)
+Grid
+
+Host
+Kernel
+1
+Kernel
+2
+Device
+Grid 1
+Block
+(0, 0)
+Block
+(1, 0)
+Block
+(0, 1)
+Block
+(1, 1)
+Grid 2
+Courtesy: NDVIA
+Block (1,  1)
+T h r ea d
+(0,1,0)
+T h r ea d
+(1,1,0)
+T h r ea d
+(2,1,0)
+T h r ea d
+(3,1,0)
+T h r ea d
+(0,0,0)
+T h r ea d
+(1,0,0)
+T h r ea d
+(2,0,0)
+T h r ea d
+(3,0,0)
+(0,0,1) (1,0,1) (2,0,1) (3,0,1)
+GPU
+(1)线程束warp
+GPU的控制单元与计算单元是如何结合的,或者说warp
+线程束是如何在软件和硬件端被执行的,为什么说线程
+束是执行核函数的最基本单元。
+作业 1.2
+(2)线程ID
+计算下图中Thread(3,0,0)的线程ID。
+
+并行计算实例:向量相加
+A[0]vector  A
+vector  B
+vector  C
+A[1] A[2] A[3] A[4] A[N-1]
+B[0] B[1] B[2] B[3]
+...
+B[4] ... B[N-1]
+C[0] C[1] C[2] C[3] C[4] C[N-1]...
++ + + + + +
+
+并行计算实例:向量相加
+// Compute vector sum C = A+B
+void vecAdd(float* A, float* B, float* C, int n)
+{
+for (i = 0, i < n, i++)
+C[i] = A[i] + B[i];
+}
+int main()
+{
+// Memory allocation for A_h, B_h, and C_h
+// I/O to read A_h and B_h, N elements
+...
+vecAdd(A_h, B_h, C_h, N);
+}
+CPU中数组相加
+
+并行计算实例:向量相加
+#include <cuda.h>
+void vecAdd(float* A, float* B, float* C, int n)
+{
+int size = n* sizeof(float);
+float* A_d, B_d, C_d;
+...
+1. // Allocate device memory for A, B, and C
+// copy A and B to device memory
+2. // Kernel launch code – to have the device
+// to perform the actual vector addition
+3. // copy C from the device memory
+// Free device vectors
+}
+CPU
+Host Memory
+GPU
+Part 2
+Device Memory
+Part 1
+Part 3
+
+并行计算实例:向量相加
+设备端代码:
+• 读写线程寄存器
+• 读写Grid中全局内存
+• 读写block中共享内存
+主机端代码:
+• Grid中全局内存拷贝转移
+(Device) Grid
+Global
+Memory
+Block (0, 0)
+Thread (0, 0)
+Registers
+Thread (1, 0)
+Registers
+Block (1, 0)
+Thread (0, 0)
+Registers
+Thread (1, 0)
+Registers
+Host
+
+并行计算实例:向量相加
+cudaMalloc( )
+• cudaError_t cudaMalloc (void **devPtr, size_t size)
+• 在设备全局内存中分配对象
+• 两个参数
+• 地址
+• 申请内存大小
+cudaFree( )
+• cudaError_t cudaFree ( void* devPtr )
+• 从设备全局内存中释放对象
+• 指向释放对象的指针
+(Device) Grid
+Global
+Memory
+Block (0, 0)
+Thread (0, 0)
+Registers
+Thread (1, 0)
+Registers
+Block (1, 0)
+Thread (0, 0)
+Registers
+Thread (1, 0)
+Registers
+Host
+
+并行计算实例:向量相加
+cudaMemcpy( )
+• cudaError_t cudaMemcpy (void *dst, const void *src, size_t count, cudaMemcpyKind kind)
+• 内存数据复制传递
+• 目前支持的四种选项
+• cudaMemcpyHostToDevice
+• cudaMemcpyDeviceToHost
+• cudaMemcpyDeviceToDevice
+• cudaMemcpyDefault
+• 调用cudaMemcpy( )传输内存是同步的
+Host
+(Device) Grid
+Global
+Memory
+Block (0, 0)
+Thread (0, 0)
+Registers
+Thread (1, 0)
+Registers
+Block (1, 0)
+Thread (0, 0)
+Registers
+Thread (1, 0)
+Registers
+
+并行计算实例:向量相加
+void vecAdd(float* A, float* B, float* C, int n)
+{
+int size = n * sizeof(float);
+float* A_d, *B_d, *C_d;
+1. // Transfer A and B to device memory
+cudaMalloc((void **) &A_d, size);
+cudaMemcpy(A_d, A, size, cudaMemcpyHostToDevice);
+cudaMalloc((void **) &B_d, size);
+cudaMemcpy(B_d, B, size, cudaMemcpyHostToDevice);
+// Allocate device memory for
+cudaMalloc((void **) &C_d, size);
+2.   // Kernel invocation code – to be shown later
+...
+3.    // Transfer C from device to host
+cudaMemcpy(C, C_d, size, cudaMemcpyDeviceToHost);
+// Free device memory for A, B, C
+cudaFree(A_d); cudaFree(B_d); cudaFree (C_d);
+}
+CPU
+Host Memory
+GPU
+Part 2
+Device Memory
+Part 1
+Part 3
+
+并行计算实例:向量相加
+A[0]vector  A
+vector  B
+vector  C
+A[1] A[2] A[3] A[4] A[N-1]
+B[0] B[1] B[2] B[3]
+...
+B[4] ... B[N-1]
+C[0] C[1] C[2] C[3] C[4] C[N-1]...
++ + + + + +
+
+并行计算实例:向量相加
+核函数调用
+• 在GPU上执行的函数。
+• 一般通过标识符__global__修饰。
+• 调用通过<<<参数1,参数2>>>,用于说明内核函数中的线程数量,以及线程是如何组织的。
+• 以网格(Grid)的形式组织,每个线程格由若干个线程块(block)组成,而每个线程块又由若干个线程
+(thread)组成。
+• 调用时必须声明内核函数的执行参数。
+• 在编程时,必须先为kernel函数中用到的数组或变量分配好足够的空间,再调用kernel函数,否则在GPU计算
+时会发生错误。
+
+CUDA编程标识符号
+__global__ 标志核函数
+• 核函数必须返回 void
+__device__ & __host__ 可以一起用
+hosthost__host__ float HostFunc()
+hostdevice__global__ void  KernelFunc()
+devicedevice__device__ float DeviceFunc()
+被调用地点工作地点
+
+并行计算实例:向量相加
+// Compute vector sum C = A+B
+// Each thread performs one pair-wise addition
+__global__
+void vecAddKernel(float* A_d, float* B_d, float* C_d, int n)
+{
+int i = threadIdx.x + blockDim.x * blockIdx.x;
+if(i<n) C_d[i] = A_d[i] + B_d[i];
+}
+int vectAdd(float* A, float* B, float* C, int n)
+{
+// A_d, B_d, C_d allocations and copies omitted
+// Run ceil(n/256) blocks of 256 threads each
+vecAddKernel<<<ceil(n/256), 256>>>(A_d, B_d, C_d, n);
+}
+Device Code
+Host Code
+GPU中thread id
+可类比CPU中数组位置
+
+并行计算实例:向量相加
+__global__
+void vecAddKernel(float *A_d,
+float *B_d, float *C_d, int n)
+{
+int i = blockIdx.x * blockDim.x
++ threadIdx.x;
+if( i<n ) C_d[i] = A_d[i]+B_d[i];
+}
+__host__
+Void vecAdd()
+{
+dim3 DimGrid = (ceil(n/256),1,1);
+dim3 DimBlock = (256,1,1);
+vecAddKernel<<<DimGrid,DimBlock>>>
+(A_d,B_d,C_d,n);
+}
+Kernel
+Blk 0
+Blk N-1
+• • •
+GPU
+M0
+RAM
+Mk• • •
+Schedule onto multiprocessors
+
+CUDA编程流程
+带有 CUDA 扩展的集成 C 程序
+NVCC编译器
+主机端 C 编译器/链接器
+主机端代码 设备端代码
+设备端即时编译器
+异构计算平台
+CPUs, GPUs
+
+参考资料
+1. D. Kirk and W. Hwu, “Programming Massively Parallel Processors – A Hands-on Approach, Second Edition”
+2. CUDA by example, Sanders and Kandrot
+3. Nvidia CUDA C Programming Guide
+https://docs.nvidia.com/cuda/cuda-c-programming-guide/
+4. CS/EE217 GPU Architecture and Programming
+
+感谢聆听
+Thanks for Listening
+
+<!-- course-full-migration:phyai:21-CUDA入门与深度神经网络加速-e0922e6a -->
+## 深蓝学院 / 自动驾驶之心课程讲义 · 21-CUDA入门与深度神经网络加速 · ：【】矩阵乘法（新）
+
+CUDA C编程:
+矩阵乘法
+
+2
+理论部分
+进一步认识GPU并行原理
+技能部分
+基本并行的矩阵乘法实现
+进阶版矩阵乘法实现
+课程目标
+
+A[0]vector  A
+vector  B
+vector  C
+A[1] A[2] A[3] A[4] A[N-1]
+B[0] B[1] B[2] B[3]
+...
+B[4] ... B[N-1]
+C[0] C[1] C[2] C[3] C[4] C[N-1]...
++ + + + + +
+并行计算实例:向量相加
+
+// Compute vector sum C = A+B
+// Each thread performs one pair-wise addition
+__global__
+void vecAddKernel(float* A_d, float* B_d, float* C_d, int n)
+{
+int i = threadIdx.x + blockDim.x * blockIdx.x;
+if(i<n) C_d[i] = A_d[i] + B_d[i];
+}
+int vectAdd(float* A, float* B, float* C, int n)
+{
+// A_d, B_d, C_d allocations and copies omitted
+// Run ceil(n/256) blocks of 256 threads each
+vecAddKernel<<<ceil(n/256), 256>>>(A_d, B_d, C_d, n);
+}
+Device Code
+Host Code
+并行计算实例:向量相加
+
+int vecAdd(float* A, float* B, float* C, int n)
+{
+// A_d, B_d, C_d allocations and copies omitted
+// Run ceil(n/256) blocks of 256 threads each
+dim3 DimGrid(n/256, 1, 1);
+if (n%256) DimGrid.x++;
+dim3 DimBlock(256, 1, 1);
+vecAddKernnel<<<DimGrid,DimBlock>>>(A_d, B_d, C_d, n);
+}
+并行计算实例:向量相加
+
+C = A * B (A[m,k], B[k, n ], C[m, n])
+一个线程负责计算C中的一个元素
+矩阵乘法
+
+// Matrix multiplication on the (CPU) host
+void main(){
+define A, B, C
+for i = 0 to M-1 do
+for j = 0 to N-1 do
+/* compute element C(i,j) */
+for k = 0 to K-1 do
+C(i,j) <= C(i,j) + A(i,k) * B(k,j)
+end
+end
+end
+}
+矩阵乘法:CPU实现
+
+void main(){
+define A_cpu, B_cpu, C_cpu in the CPU memory
+define A_gpu, B_gpu, C_gpu in the GPU memory
+memcopy A_cpu to A_gpu
+memcopy B_cpu to B_gpu
+dim3 dimBlock(16, 16)
+dim3 dimGrid(N/dimBlock.x, M/dimBlock.y)
+matrixMul<<<dimGrid, dimBlock>>>(A_gpu,B_gpu,C_gpu,K)
+memcopy C_gpu to C_cpu
+}
+核心核函数
+矩阵乘法:CPU实现
+
+__global__ void matrixMul(A_gpu,B_gpu,C_gpu,K){
+temp <= 0
+i <= blockIdx.y * blockDim.y + threadIdx.y // Row i of matrix C
+j <= blockIdx.x * blockDim.x + threadIdx.x // Column j of matrix C
+for k = 0 to K-1 do
+accu <= accu + A_gpu(i,k) * B_gpu(k,j)
+end
+C_gpu(i,j) <= accu
+}
+矩阵乘法:CPU实现(核函数)
+
+C = A * B (A[m,k], B[k, n ], C[m, n])
+• 一个线程负责计算C中的一个元素
+• A中的每一行从全局内存中载入N次
+• B中的每一列从全局内存中载入M次
+矩阵乘法
+
+• C = AB ([m*k],[k*n])的矩阵乘法运算,每个线程都要读取A的一整行和B的一整列。A矩
+阵中的每个点需要被读N次,B矩阵中的每个点需要被读M次。
+• 可以将多次访问的数据放到共享内存中,减少重复读取的次数,并充分利用共享内存
+的延迟低的优势。
+矩阵乘法
+
+• 每个线程读写速度对比:
+• 各自线程寄存器(~1 周期)
+• 线程块共享内存(~5 周期)
+• Grid全局内存(~500 周期)
+• Grid常量内存(~5 周期)
+CUDA内存读写速度
+Grid
+Global Memory
+Block (0, 0)
+Shared Memory
+Thread (0, 0)
+Registers
+Thread (1, 0)
+Registers
+Block (1, 0)
+Shared Memory
+Thread (0, 0)
+Registers
+Thread (1, 0)
+Registers
+Host
+Constant Memory
+
+• 一种特殊类型的内存,其内容在源代码中被显式声明和使用
+• 位于处理器中
+• 以更高的速度访问(延迟&吞吐)
+• 仍然被内存访问指令访问
+• 在计算机体系结构中通常称为暂存存储器
+• 共享内存特点
+• 读取速度等同于缓存,在很多显卡上,缓存和共享内存使用的是同一块硬
+件,并且可以配置大小
+• 共享内存属于线程块,可以被一个线程块内的所有线程访问
+• 共享内存的两种申请空间方式,静态申请和动态申请
+• 共享内存的大小只有几十K,过度使用共享内存会降低程序的并行性
+Grid
+Global Memory
+Block (0, 0)
+Shared Memory
+Thread (0, 0)
+Registers
+Thread (1, 0)
+Registers
+Block (1, 0)
+Shared Memory
+Thread (0, 0)
+Registers
+Thread (1, 0)
+Registers
+Host
+Constant Memory
+CUDA中的共享内存
+
+1.申请
+• __shared__关键字
+• 静态申请
+• 动态申请
+2.使用
+• 将每个线程从全局索引位置读取元素,将它存储到共享内存之中。
+• 注意数据存在着交叉,应该将边界上的数据拷贝进来。
+• 块内线程同步: __syncthreads()。
+CUDA中的共享内存使用方法
+
+• __syncthreads()是cuda的内建函数,用于块内线程通信。
+• 可以到达__syncthreads()的线程同步,而不是等待块内所有其他线程再同步。
+__share__ val[];
+if(index < n) {
+if(tid condition) {
+do something with val;
+}
+__syncthreads();
+do something with val;
+__syncthreads();
+}
+__syncthreads()线程同步函数使用方法
+
+共享内存大小明确:
+__global__ void staticReverse(int *d, int n) {
+__shared__ int s[64];
+int t = threadIdx.x;
+int tr = n-t-1;
+s[t] = d[t];
+__syncthreads();
+d[t] = s[tr];
+}
+staticReverse<<<1,n>>>(d_d, n);
+申请共享内存的两种方式:静态方式
+
+申请共享内存的两种方式:动态方式
+共享内存大小不明确:
+__global__ void dynamicReverse(int *d, int n) {
+extern __shared__ int s[];
+int t = threadIdx.x;
+int tr = n-t-1;
+s[t] = d[t];
+__syncthreads();
+d[t] = s[tr];
+}
+dynamicReverse<<<1,n,n*sizeof(int)>>>(d_d, n);
+
+• 每个输入元素被WIDTH个线程读取
+• 将每个元素加载到共享内存中并让多个线程使用
+本地版本以减少内存带宽
+M
+N
+P
+WIDTHWIDTH
+WIDTH WIDTH
+ty
+tx
+思路:使用共享内存复用全局内存数据
+
+将内核的执行分解为多个阶段,使每个阶段的
+数据访问集中在一个子集上(tile) of Md and Nd
+Md
+Nd
+Pd
+Pdsub
+TILE_WIDTH
+WIDTHWIDTH
+TILE_WIDTHTILE_WIDTH
+bx
+tx
+01 TILE_WIDTH-12
+0 1 2
+by ty 210
+TILE_WIDTH-1
+2
+1
+0
+TILE_WIDTHTILE_WIDTHTILE_WIDTHE
+WIDTH WIDTH
+平铺矩阵乘法
+
+• CUDA中同步的API
+• __syncthreads()
+• 同一线程块中所有线程必须到达运行 __synctrheads()之后才可以做其余操作
+• 最适合用于协调平铺算法
+• 确保加载平铺矩阵块中的所有元素
+• 确保平铺矩阵块中的所有元素都被使用
+平铺矩阵同步
+
+• 第一个平铺矩阵元素
+• M[Row][tx]
+• N[ty][Col]
+• 下一个平铺矩阵元素
+• M[Row][1*TILE_WIDTH+tx]
+• N[1*TILE_WIDTH+ty][Col]
+Md
+Nd
+Pd
+Pdsub
+TILE_WIDTH
+WIDTHWIDTH
+TILE_WIDTHTILE_WIDTH
+bx
+tx
+01 TILE_WIDTH-12
+0 1 2
+by ty
+2
+1
+0
+TILE_WIDTH-1
+2
+1
+0
+TILE_WIDTHTILE_WIDTHTILE_WIDTHE
+WIDTH WIDTHbx
+by
+m
+k
+k
+平铺矩阵读取
+
+__global__ void matrixMul(A_gpu,B_gpu,C_gpu,K){
+__shared__ float A_tile(blockDim.y, blockDim.x)
+__shared__ float B_tile(blockDim.x, blockDim.y)
+accu <= 0
+// core part /* Accumulate C tile by tile. */
+// Row i of matrix C
+i <= blockIdx.y * blockDim.y + threadIdx.y
+// Column j of matrix C
+j <= blockIdx.x * blockDim.x + threadIdx.x
+// Store accumulated value to C(i,j)
+C_gpu(i,j) <= accu
+}
+平铺矩阵乘法核函数
+
+/* Accumulate C tile by tile. */
+for tileIdx = 0 to (K/blockDim.x - 1) do
+/* Load one tile of A and one tile of B into shared mem */
+i <= blockIdx.y * blockDim.y + threadIdx.y // Row i of matrix A
+j <= tileIdx * blockDim.x + threadIdx.x // Column j of matrix A
+A_tile(threadIdx.y, threadIdx.x) <= A_gpu(i,j) // Load A(i,j) to shared mem
+B_tile(threadIdx.x, threadIdx.y) <= B_gpu(j,i) // Load B(j,i) to shared mem
+__sync() // Synchronize before computation
+/* Accumulate one tile of C from tiles of A and B in shared mem */
+for k = 0 to threadDim.x do
+accu <= accu + A_tile(threadIdx.y,k) * B_tile(k,threadIdx.x)
+end
+__sync()
+end
+平铺矩阵乘法核函数(伪代码)
+
+64*64 512*512
+CPU
+GPU ori(P40)
+GPU tiled(P40)
+时间对比
+
+感谢聆听
+Thanks for Listening
+
+<!-- course-full-migration:phyai:21-CUDA入门与深度神经网络加速-fc45be29 -->
+## 深蓝学院 / 自动驾驶之心课程讲义 · 21-CUDA入门与深度神经网络加速 · ：【】CUDA C编程：cuda stream and envet
+
+CUDA Stream和Event
+
+课程目标
+理论部分
+学习使用CUDA Stream和Event
+学习使用NVVP工具
+技能部分
+CUDA Stream和Event的使用技巧和经验
+NVVP的使用技巧和经验
+
+CUDA Stream
+CUDA stream是GPU上task 的执行队列,所有CUDA操作(kernel,内存拷贝等)都是在stream上执行的。
+CUDA stream有两种
+• 隐式流,又叫默认流,NULL流
+所有的CUDA操作默认运行在隐式流里。隐式流里的GPU task和CPU端计算是同步的。
+举例:nn = 1这行代码,必须等上面三行都执行完,才会执行它。
+cpu
+stream
+kernel
+顺序的,同步的执行
+
+CUDA Stream
+CUDA stream是GPU上task 的执行队列,所有CUDA操作(kernel,内存拷贝等)都是在stream上执行的。
+CUDA stream有两种
+• 显式流:显式申请的流
+显式流里的GPU task和CPU端计算是异步的。不同显式流内的GPU task执行也是异步的。
+cpu
+stream
+并行的,异步的执行
+
+CUDA Stream API
+• 定义
+cudaStream_t stream;
+• 创建
+cudaStreamCreate(&stream);
+• 数据传输
+cudaMemcpyAsync(dst, src, size, type, stream)
+• kernel在流中执行
+kernel_name<<<grid, block, sharedMemSize, stream>>>(argument list);
+• 同步和查询
+cudaError_t cudaStreamSynchronize(cudaStream_t stream)
+cudaError_t cudaStreamQuery(cudaStream_t stream);
+• 销毁
+cudaError_t cudaStreamDestroy(cudaStream_t stream);
+
+CUDA Stream demo
+定义
+cudaStream_t stream;
+
+CUDA Stream demo
+创建
+cudaStreamCreate(&stream);
+
+CUDA Stream demo
+数据传输
+cudaMemcpyAsync(dst, src, size, type, stream)
+
+CUDA Stream demo
+kernel在流中执行
+kernel_name<<<grid, block, sharedMemSize, stream>>>();
+
+CUDA Stream demo
+同步
+cudaError_t cudaStreamSynchronize(cudaStream_t stream)
+
+CUDA Stream demo
+销毁
+cudaError_t cudaStreamDestroy(cudaStream_t stream);
+
+CUDA Stream 优点
+• CPU计算和kernel计算并行
+• CPU计算和数据传输并行
+• 数据传输和kernel计算并行
+• kernel计算并行
+
+CUDA Stream 优点
+• CPU计算和kernel计算并行
+• CPU计算和数据传输并行
+• 数据传输和kernel计算并行
+• kernel计算并行
+强调知识点
+显式流里的GPU task与CPU端 task 的执行是异步的,使用stream一定要注意同步!
+cudaStreamSynchronize() 同步一个流
+cudaDeviceSynchronize() 同步该设备上的所有流
+cudaStreamQuery()             查询一个流任务是否完成
+
+CUDA Stream-数据传输和GPU计算重叠 demo
+Serial
+CUDA stream
+Serial
+CUDA stream
+Tips:数据量和计算量要足够大
+
+CUDA Stream-数据传输和GPU计算重叠
+Serial
+CUDA stream
+H2D 和 D2H 为什么没有重叠?它们已经在不同stream上了。
+因为CPU和GPU的数据传输是经过PCIe总线的,PCIe上的操作是顺序的。
+带有双工PCIe总线的设备可以重叠两个数据传输,但它们必须在不同的流和不同的方向上。
+
+GPU 算力 3.5 及以上,即Kepler架构及以上
+API
+cudaError_t cudaStreamCreateWithPriority(cudaStream_t* pStream, unsigned int flags, int
+priority);
+cudaError_t cudaDeviceGetStreamPriorityRange(int *leastPriority,
+int *greatestPriority);
+• 只对kernel有效
+• 较低的整数值表示较高的流优先级。
+CUDA Stream 优先级
+
+多流为什么会有效,流越多越好么?
+一、PCIe总线传输速度慢,是瓶颈,会导致传输数据的时候GPU处于空闲等待状态。
+多流可以实现数据传输与kernel计算的并行。
+二、一个kernel往往用不了整个GPU的算力。多流可以让多个kernel同时计算,充分利用GPU算力。
+三、不是流越多越好。GPU内可同时并行执行的流数量是有限的。
+CUDA加速,kernel合并,将小任务合并成大任务,更有效。
+CUDA Stream 为什么有效?
+
+CUDA加速,kernel合并,将小任务合并成大任务,更有效。
+为什么?
+CUDA Stream 为什么有效?
+思考: GPU kernel耗时最大在哪里?
+计算密集型:耗时在计算,一次访存,数十次甚至上百次计算
+访存密集型:耗时在访存,一次访存,几次计算
+
+CUDA加速,kernel合并,将小任务合并成大任务,更有效。
+CUDA Stream 为什么有效?
+思考: GPU kernel耗时最大在哪里?
+计算密集型:耗时在计算,一次访存,数十次甚至上百次计算
+访存密集型:耗时在访存,一次访存,几次计算
+GPU一般处理简单可并行计算,大部分kernel都是访存密集型
+
+CUDA加速,kernel合并,将小任务合并成大任务,更有效。
+CUDA Stream 为什么有效?
+向量AA、BB、CC,大小都为nn。
+AA ∗ BB = DD; AA ∗ CC = EE; EE + DD = OO;
+
+CUDA加速,kernel合并,将小任务合并成大任务,更有效。
+CUDA Stream 为什么有效?
+默认方案
+A * B = D A * C = E E + D = O
+多流方案
+A * B = D
+A * C = E E + D = O
+同步
+访问两次A,一次B,一次C,
+两次E,两次D,一次O
+共9次读写
+三次计算
+向量AA、BB、CC,大小都为nn。
+AA ∗ BB = DD; AA ∗ CC = EE; EE + DD = OO;
+
+CUDA加速,kernel合并,将小任务合并成大任务,更有效。
+CUDA Stream 为什么有效?
+默认方案
+A * B = D A * C = E E + D = O
+多流方案
+A * B = D
+A * C = E E + D = O
+同步
+A * B  + A * C = O;
+合并成一个kernel方案
+访问两次A,一次B,一次C,
+两次E,两次D,一次O
+共9次读写
+三次计算
+访问一次A,一次B,一次C,
+一次O
+共4次读写
+三次计算
+向量AA、BB、CC,大小都为nn。
+AA ∗ BB = DD; AA ∗ CC = EE; EE + DD = OO;
+
+https://developer.nvidia.com/blog/gpu-pro-tip-cuda-7-streams-simplify-concurrency/
+nvcc ./stream_test.cu -o stream_legacy
+CUDA Stream 默认流的表现
+
+https://developer.nvidia.com/blog/gpu-pro-tip-cuda-7-streams-simplify-concurrency/
+nvcc ./stream_test.cu -o stream_legacy
+CUDA Stream 默认流的表现
+期望运行结果
+
+单线程内,默认流的执行是同步的,显式流的执行是异步的
+https://developer.nvidia.com/blog/gpu-pro-tip-cuda-7-streams-simplify-concurrency/
+nvcc ./stream_test.cu -o stream_legacy
+CUDA Stream 默认流的表现
+实际运行结果
+
+单线程内,编译加上--default-stream per-thread 后
+默认流的执行是异步的,显式流的执行是异步的
+https://developer.nvidia.com/blog/gpu-pro-tip-cuda-7-streams-simplify-concurrency/
+nvcc --default-stream per-thread ./stream_test.cu -o stream_per-thread
+CUDA Stream 默认流的表现
+
+多线程下,默认流的表现是什么呢?是一个默认流还是多个默认流?
+https://developer.nvidia.com/blog/gpu-pro-tip-cuda-7-streams-simplify-concurrency/
+nvcc --default-stream per-thread ./pthread_test.cu -o pthreads_per_thread
+nvcc ./pthread_test.cu -o pthreads_legacy
+默认多线程共享一个默认流
+每个线程都有一个默认流
+CUDA Stream 默认流的表现
+
+CUDA Event API
+CUDA Event,在stream中插入一个事件,类似于打一个标记位,用来记录stream是否执行到
+当前位置。Event有两个状态,已被执行和未被执行。
+• 定义
+cudaEvent_t event
+• 创建
+cudaError_t cudaEventCreate(cudaEvent_t* event);
+• 插入流中
+cudaError_t cudaEventRecord(cudaEvent_t event, cudaStream_t stream = 0);
+• 销毁
+cudaError_t cudaEventDestroy(cudaEvent_t event);
+• 同步和查询
+cudaError_t cudaEventSynchronize(cudaEvent_t event);
+cudaError_t cudaEventQuery(cudaEvent_t event);
+• 进阶同步函数
+cudaError_t cudaStreamWaitEvent(cudaStream_t stream, cudaEvent_t event);
+
+最常用的用法是测时间
+CUDA Event
+
+CUDA中的显式同步按粒度可以分为四类
+• device synchronize  影响很大
+cpu
+stream1
+stream2
+stream3
+kernel
+kernel lanch
+CUDA 同步操作
+cpu
+stream1
+stream2
+stream3
+kernel
+cudaDeviceSynchronize
+
+CUDA中的显式同步按粒度可以分为四类
+• device synchronize  影响很大
+cudaDeviceSynchronize
+cpu
+stream1
+stream2
+stream3
+cpu
+stream1
+stream2
+stream3
+kernel
+cudaDeviceSynchronize
+CUDA 同步操作
+cpu
+stream1
+stream2
+stream3
+kernel
+kernel lanch
+
+CUDA中的显式同步按粒度可以分为四类
+• device synchronize  影响很大
+• stream synchronize 影响单个流和CPU
+CUDA 同步操作
+cpu
+stream1
+stream2
+stream3
+kernel
+kernel lanch
+
+CUDA中的显式同步按粒度可以分为四类
+• device synchronize  影响很大
+• stream synchronize 影响单个流和CPU
+CUDA 同步操作
+cpu
+stream1
+stream2
+stream3
+kernel
+cudaStreamSynchronize stream3
+
+CUDA中的显式同步按粒度可以分为四类
+• device synchronize  影响很大
+• stream synchronize 影响单个流和CPU
+cudaStreamSynchronize stream3
+cpu
+stream1
+stream2
+stream3
+CUDA 同步操作
+cpu
+stream1
+stream2
+stream3
+kernel
+cudaStreamSynchronize stream3
+
+CUDA中的显式同步按粒度可以分为四类
+• device synchronize  影响很大
+• stream synchronize 影响单个流和CPU
+• event synchronize 影响CPU,更细粒度的同步
+cudaEventSynchronize
+cpu
+stream
+insert event1 in
+stream
+lanch stream
+CUDA 同步操作
+
+CUDA中的显式同步按粒度可以分为四类
+• device synchronize  影响很大
+• stream synchronize 影响单个流和CPU
+• event synchronize 影响CPU,更细粒度的同步
+cudaEventSynchronize
+cpu
+stream
+insert event1 in
+stream
+lanch stream event
+CUDA 同步操作
+
+CUDA中的显式同步按粒度可以分为四类
+• device synchronize  影响很大
+• stream synchronize 影响单个流和CPU
+• event synchronize 影响CPU,更细粒度的同步
+• synchronizing across streams using an event
+CUDA 同步操作
+
+cudaError_t cudaStreamWaitEvent(cudaStream_t stream, cudaEvent_t event);
+该函数会指定该stream等待特定的event,该event可以关联到相同或者不同的stream
+Stream2会等待stream1中的event完成后继续执行。
+CUDA 同步操作
+
+NVIDIA Visual Profiler(NVVP)是NVIDIA推出的跨平台的CUDA程序性能分析工具。
+• 随CUDA安装,不需要额外安装。
+• 可自定义配置+图形化界面,可以快速找到程序中的性能瓶颈。
+• 以时间线的形式展示CPU和GPU操作。
+• 可以查看数据传输和kernel的各种软件参数(速度,kernel启动时间等)和硬件参数(L1 cache命中率等)。
+NVVP
+
+图形化界面用法
+Windows linux通用
+• 打开nvvp
+• File->New Session
+• 在File里选择CUDA程序bin
+• 选择执行
+NVVP基本用法
+
+Linux命令行用法
+1. nvprof ./cuda_bin
+2. nvprof -o cuda_bin.nvvp ./cuda_bin
+将cuda_bin.nvvp传回windows,使用NVVP打开
+3.使用 nvprof 进行远程分析
+NVVP基本用法
+
+感谢聆听
+Thanks for Listening
+
+<!-- course-full-migration:phyai:21-CUDA入门与深度神经网络加速-a16f955f -->
+## 深蓝学院 / 自动驾驶之心课程讲义 · 21-CUDA入门与深度神经网络加速 · 1：【】CUDA C编程：卷积实现与cudnn、cublas
+
+CUDA C编程:
+cublas与cudnn介绍与使用
+
+2
+理论部分
+进一步认识GPU并行原理
+技能部分
+Cublas常用函数
+Cudnn常用函数
+课程目标
+
+Md
+Nd
+Pd
+Pdsub
+TILE_WIDTH
+WIDTHWIDTH
+TILE_WIDTHTILE_WIDTH
+bx
+tx
+01 TILE_WIDTH-12
+0 1 2
+by ty
+210
+TILE_WIDTH-1
+2
+1
+0
+TILE_WIDTHTILE_WIDTHTILE_WIDTHE
+WIDTH WIDTHbx
+by
+m
+k
+k
+并行计算实例:矩阵乘法
+
+for tileIdx = 0 to (K/blockDim.x - 1) do
+/* Load one tile of A and one tile of B into shared mem */
+i <= blockIdx.y * blockDim.y + threadIdx.y // Row i of matrix A
+j <= tileIdx * blockDim.x + threadIdx.x // Column j of matrix A
+A_tile(threadIdx.y, threadIdx.x) <= A_gpu(i,j) // Load A(i,j) to shared mem
+B_tile(threadIdx.x, threadIdx.y) <= B_gpu(j,i) // Load B(j,i) to shared mem
+__sync() // Synchronize before computation
+/* Accumulate one tile of C from tiles of A and B in shared mem */
+for k = 0 to threadDim.x do
+accu <= accu + A_tile(threadIdx.y,k) * B_tile(k,threadIdx.x)
+end
+__sync()
+end
+平铺矩阵乘法核函数(伪代码)
+
+• cuBLAS背景:是一个BLAS的实现,允许用户使用NVIDIA的GPU的计算资源。使用cuBLAS 的时候,应用程
+序应该分配矩阵或向量所需的GPU内存空间,并加载数据,调用所需的cuBLAS函数,然后从GPU的内存空
+间上传计算结果至主机,cuBLAS API也提供一些帮助函数来写或者读取数据从GPU中。
+• 列优先的数组,索引以1为基准
+• 头文件 include "cublas_v2.h“
+• 三类函数(向量标量、向量矩阵、矩阵矩阵)
+• 学习网站: https://docs.nvidia.com/cuda/cublas/index.html
+Cublas实现矩阵乘法
+• 30个数:12, 9, 8, 23, 3, 40, 60, 9, 6, 8, 29, 87, 0, 2, 3, 8, 4, 0, 9, 5, 7, 3, 0, 6, 56, 43, 11, 31, 89, 40
+12 9 8
+40 60 9
+29 87 0
+23
+6
+2
+3
+8
+3
+8 4 0
+7 3 0
+43 11 31
+9 5
+6 56
+89 40
+12 60 0
+9 9 2
+8 6 3
+9
+5
+7
+56
+43
+11
+23 8 8
+3 29 4
+40 87 0
+3 31
+0 89
+6 40
+主机端: cuBLAS:
+
+• ...// 准备 A, B, C 以及使用的线程网格、线程块的尺寸
+• // 创建句柄
+• cublasHandle_t handle;
+• cublasCreate(&handle);
+• // 调用计算函数
+• cublasSgemm(handle, CUBLAS_OP_N, CUBLAS_OP_N, m, n, k, &alpha, *B, n, *A, k, &beta, *C, n);
+• // 销毁句柄
+• cublasDestroy(handle);
+• ...// 回收计算结果,顺序可以和销毁句柄交换
+Cublas实现矩阵乘法
+
+cuBLAS 辅助函数
+• 句柄管理函数cublasCreate( ), cublasDestroy( )
+• cublasStatus_t cublasCreate(cublasHandle_t *handle)
+• cublasStatus_t cublasDestroy(cublasHandle_t handle)
+• 初始化CUBLAS库,并为保存CUBLAS库上下文创建一个句柄。 它在主机和设备上分配硬件资源,并且
+在进行任何其他CUBLAS库调用时必须使用它。 CUBLAS库上下文绑定到当前CUDA设备。要在多个设
+备上使用该库, 需要为每个设备创建一个CUBLAS句柄。
+• 创建句柄的函数 cublasCreate( ) 会返回一个 cublasStatus_t 类型的值,用来判断句柄是否创建成功
+• 流管理函数cublasSetStream(), cublasGetStream()
+• cublasStatus_t cublasSetStream(cublasHandle_t handle, cudaStream_t streamId)
+• cublasStatus_t cublasGetStream(cublasHandle_t handle, cudaStream_t *streamId)
+Cublas实现矩阵乘法
+
+• cublasStatus_t cublasIsamax(cublasHandle_t handle, int n, const float *x, int incx, int *result)
+• cublasStatus_t cublasIsamin(cublasHandle_t handle, int n, const float *x, int incx, int *result)
+• 实现功能: result = max/min( x )
+• 参数意义
+• Incx:x的存储间隔
+Cublas level1函数:标量
+
+• cublasStatus_t cublasSgemv(cublasHandle_t handle, cublasOperation_t trans,
+int m, int n, const float *alpha, const float *A, int lda, const float *x, int incx, const float
+*beta, float *y, int incy)
+• 实现功能: y = alpha * op ( A ) * x + beta * y
+• 参数意义
+• Lda:A的leading dimension,若转置按行优先,则leading dimension为A的列数
+• Incx/incy:x/y的存储间隔
+Cublas level2函数:矩阵向量
+
+• cublasStatus_t cublasSgemm(cublasHandle_t handle,
+cublasOperation_t transa, cublasOperation_t transb,
+int m, int n, int k,
+const float *alpha, const float *A, int lda, const float *B, int ldb,
+const float *beta, float*C, int ldc)
+• 实现功能: C = alpha * op ( A ) * op ( B ) + beta * C
+• 参数意义
+• alpha和beta是标量, A B C是以列优先存储的矩阵
+• 如果 transa的参数是CUBLAS_OP_N 则op(A) = A ,如果是CUBLAS_OP_T 则op(A)=A的转置
+• 如果 transb的参数是CUBLAS_OP_N 则op(B) = B ,如果是CUBLAS_OP_T 则op(B)=B的转置
+• Lda/Ldb:A/B的leading dimension,若转置按行优先,则leading dimension为A/B的列数
+• Ldc:C的leading dimension,C矩阵一定按列优先,则leading dimension为C的行数
+Cublas level3函数:矩阵矩阵
+
+float *d_A, *d_B, *d_C;
+unsigned int size_C = ms.wc * ms.hc;
+unsigned int mem_size_C = sizeof(float) * size_C;
+float *h_CUBLAS = (float *) malloc(mem_size_C);
+cudaMalloc((void **) &d_A, mem_size_A);
+cudaMalloc((void **) &d_B, mem_size_B);
+cudaMemcpy(d_A, h_A, mem_size_A, cudaMemcpyHostToDevice);
+cudaMemcpy(d_B, h_B, mem_size_B, cudaMemcpyHostToDevice);
+cudaMalloc((void **) &d_C, mem_size_C);
+dim3 threads(1,1);
+dim3 grid(1,1);
+Cublas实现矩阵乘法
+
+//cuBLAS代码
+const float alpha = 1.0f;
+const float beta  = 0.0f;
+int m = A.row, n = B.col, k = A.col;
+cublasHandle_t handle;
+cublasCreate(&handle);
+cublasSgemm(handle, CUBLAS_OP_N, CUBLAS_OP_N, n, m, k, &alpha, d_B, n,
+d_A, k, &beta, d_C, n);//C=AB->C_T=B_T*A_T
+cublasDestroy(handle);
+cudaMemcpy(h_CUBLAS, d_C, mem_size_C, cudaMemcpyDeviceToHost);
+Cublas实现矩阵乘法
+
+• cublasStatus_t cublasSgemmBatched(cublasHandle_t handle,
+cublasOperation_t transa, cublasOperation_t transb,
+int m, int n, int k,
+const float *alpha, const float*Aarray[], int lda,
+const float *Barray[], int ldb, const float *beta,
+float*Carray[], int ldc,
+int batchCount)
+• 实现功能: C[i] = alpha * op ( A[i] ) * op ( B[i] ) + beta * C[i]
+• 参数意义
+• Lda/Ldb:A/B的leading dimension,若转置按行优先,则leading dimension为A/B的列数
+• Ldc:C的leading dimension,C矩阵一定按列优先,则leading dimension为C的行数
+• Batchcount:批处理数量
+Cublas实现矩阵乘法
+
+• cublasStatus_t cublasSgemmStridedBatched(cublasHandle_t handle,
+cublasOperation_t transa, cublasOperation_t transb,
+int m, int n, int k,
+const float *alpha, const float *A, int lda, long long int strideA,
+const float  *B, int ldb, long long int  strideB, const float *beta,
+float *C, int ldc, long long int strideC,
+int batchCount)
+• 实现功能: C +i*strideC= alpha * op ( A+i*strideA) * op ( B +i*strideB) + beta * (C +i*strideC)
+• 参数意义
+• alpha和beta是标量, A B C是以列优先存储的矩阵
+• 如果 transa的参数是CUBLAS_OP_N 则op(A) = A ,如果是CUBLAS_OP_T 则op(A)=A的转置
+• 如果 transb的参数是CUBLAS_OP_N 则op(B) = B ,如果是CUBLAS_OP_T 则op(B)=B的转置
+Cublas实现矩阵乘法
+
+• cublasStatus_t cublasGemmEx(cublasHandle_t handle,
+cublasOperation_t transa, cublasOperation_t transb,
+int m, int n, int k,
+const void *alpha, const void *A, cudaDataType_t Atype, int lda,
+const void *B, cudaDataType_t Btype, int ldb, const void *beta,
+void *C, cudaDataType_t Ctype, int ldc, cudaDataType_t computeType,
+cublasGemmAlgo_t algo)
+• 实现功能: C = alpha * op ( A ) * op ( B ) + beta * C
+• 参数意义
+• alpha和beta是标量, A B C是以列优先存储的矩阵
+• 如果 transa的参数是CUBLAS_OP_N 则op(A) = A ,如果是CUBLAS_OP_T 则op(A)=A的转置
+• 如果 transb的参数是CUBLAS_OP_N 则op(B) = B ,如果是CUBLAS_OP_T 则op(B)=B的转置
+Cublas实现矩阵乘法
+
+• cublasStatus_t cublasGemmEx(cublasHandle_t handle,
+cublasOperation_t transa, cublasOperation_t transb,
+int m, int n, int k,
+const void *alpha, const void *A, cudaDataType_t Atype, int lda,
+const void *B, cudaDataType_t Btype, int ldb, const void *beta,
+void *C, cudaDataType_t Ctype, int ldc, cudaDataType_t computeType,
+cublasGemmAlgo_t algo)
+• 实现功能: C = alpha * op ( A ) * op ( B ) + beta * C
+• 参数意义
+• alpha和beta是标量, A B C是以列优先存储的矩阵
+• 如果 transa的参数是CUBLAS_OP_N 则op(A) = A ,如果是CUBLAS_OP_T 则op(A)=A的转置
+• 如果 transb的参数是CUBLAS_OP_N 则op(B) = B ,如果是CUBLAS_OP_T 则op(B)=B的转置
+Cublas实现矩阵乘法
+
+(f∗g)(m,n)
+= �
+kk=0
+2
+�
+h=0
+2
+ff h, kk gg(mm − h, nn − kk)
+https://mlnotebook.github.io/post/CNN1/
+卷积、常量内存与cudnn
+
+• NVIDIA cuDNN是用于深度神经网络的GPU加速库。它强调性能、易用性和低内存开销
+• NVIDIA cuDNN可以集成到更高级别的机器学习框架中
+• 常用神经网络组件
+• 常用语前向后向卷积网络
+• 前像后向pooling
+• 前向后向softmax
+• 前向后向神经元激活
+• Rectified linear (ReLU)、Hyperbolic tangent (TANH)
+• Tensor transformation functions
+• LRN, LCN and batch normalization forward and backward
+• 头文件 include "cudnn.h“
+• 学习网站: https://docs.nvidia.com/deeplearning/cudnn/
+Cudnn实现卷积神经网络
+
+创建cuDNN句柄
+• cudnnStatus_t cudnnCreate(cudnnHandle_t *handle)
+以Host方式调用在Device上运行的函数
+• 比如卷积运算:cudnnConvolutionForward等
+释放cuDNN句柄
+• cudnnStatus_t cudnnDestroy(cudnnHandle_t handle)
+将CUDA流设置&返回成cudnn句柄
+• cudnnStatus_t cudnnSetStream( cudnnHandle_t handle, cudaStream_t streamId)
+• cudnnStatus_t cudnnGetStream( cudnnHandle_t handle, cudaStream_t *streamId)
+Cudnn实现卷积神经网络
+
+#include <iostream>
+#include <cudnn.h>
+int main(int argc, const char **argv){
+cudnnStatus_t cudnn_re;
+cudnnHandle_t h_cudnn;
+cudnn_re = cudnnCreate(&h_cudnn);
+if(cudnn_re != CUDNN_STATUS_SUCCESS){
+std::cout << "创建cuDNN上下文失败!" << std::endl;
+}
+// =========================================cudnn操作
+// 释放cuDNN
+cudnnDestroy(h_cudnn);
+}
+Cudnn实现卷积神经网络
+
+cudnnStatus_t cudnnConvolutionForward(
+cudnnHandle_t handle,
+const void                         *alpha,
+const cudnnTensorDescriptor_t xDesc,
+const void                         *x,
+const cudnnFilterDescriptor_t wDesc,
+const void                         *w,
+const cudnnConvolutionDescriptor_t convDesc,
+cudnnConvolutionFwdAlgo_t algo,
+void                               *workSpace,
+size_t workSpaceSizeInBytes,
+const void                         *beta,
+const cudnnTensorDescriptor_t yDesc,
+void                               *y)
+Cudnn实现卷积神经网络
+
+void cudnn_conv(){
+cudnnStatus_t status; cudnnHandle_t h_cudnn; cudnnCreate(&h_cudnn);
+cudnnTensorDescriptor_t ts_in, ts_out; // 1. 定义一个张量对象
+status = cudnnCreateTensorDescriptor(&ts_in); // 2. 创建输入张量
+if(CUDNN_STATUS_SUCCESS == status){ std::cout << “创建输入张量成功!” << std::endl; }
+status = cudnnSetTensor4dDescriptor(// 3. 设置输入张量数据
+ts_in,                            // 张量对象
+CUDNN_TENSOR_NHWC,                // 张量的数据布局
+CUDNN_DATA_FLOAT,                 // 张量的数据类型
+1,                                // 图像数量
+3,                                // 图像通道
+1080,                             // 图像高度
+1920                              // 图像宽度);
+if(CUDNN_STATUS_SUCCESS == status) std::cout << "创建输出张量成功!" << std::endl;
+Cudnn实现卷积神经网络
+
+cudnnCreateTensorDescriptor(&ts_out); // 设置输出张量
+status = cudnnSetTensor4dDescriptor(ts_out, CUDNN_TENSOR_NHWC, CUDNN_DATA_FLOAT, 1, 3, 1080,
+1920);
+cudnnFilterDescriptor_t kernel;
+cudnnCreateFilterDescriptor(&kernel); // 创建卷积核
+status = cudnnSetFilter4dDescriptor(kernel, CUDNN_DATA_FLOAT, CUDNN_TENSOR_NHWC, 3, 3, 3, 3);
+cudnnConvolutionDescriptor_t conv; // 创建卷积
+status = cudnnCreateConvolutionDescriptor(&conv); // 设置卷积
+status = cudnnSetConvolution2dDescriptor(conv, 1, 1, 1, 1, 1, 1, CUDNN_CROSS_CORRELATION,
+CUDNN_DATA_FLOAT);
+cudnnConvolutionFwdAlgo_t algo;
+status = cudnnGetConvolutionForwardAlgorithm(h_cudnn, ts_in, kernel, conv, ts_out,
+CUDNN_CONVOLUTION_FWD_PREFER_FASTEST, 0, &algo); // 设置算法
+Cudnn实现卷积神经网络
+
+cudnnCreateTensorDescriptor(&ts_out); // 设置输出张量
+status = cudnnSetTensor4dDescriptor(ts_out, CUDNN_TENSOR_NHWC, CUDNN_DATA_FLOAT, 1, 3, 1080,
+1920);
+cudnnFilterDescriptor_t kernel;
+cudnnCreateFilterDescriptor(&kernel); // 创建卷积核
+status = cudnnSetFilter4dDescriptor(kernel, CUDNN_DATA_FLOAT, CUDNN_TENSOR_NHWC, 3, 3, 3, 3);
+cudnnConvolutionDescriptor_t conv; // 创建卷积
+status = cudnnCreateConvolutionDescriptor(&conv); // 设置卷积
+status = cudnnSetConvolution2dDescriptor(conv, 1, 1, 1, 1, 1, 1, CUDNN_CROSS_CORRELATION,
+CUDNN_DATA_FLOAT);
+cudnnConvolutionFwdAlgo_t algo;
+status = cudnnGetConvolutionForwardAlgorithm(h_cudnn, ts_in, kernel, conv, ts_out,
+CUDNN_CONVOLUTION_FWD_PREFER_FASTEST, 0, &algo); // 设置算法
+Cudnn实现卷积神经网络
+
+size_t workspace_size = 0;
+status = cudnnGetConvolutionForwardWorkspaceSize(h_cudnn, ts_in, kernel, conv, ts_out, algo,
+&workspace_size);
+void * workspace;
+cudaMalloc(&workspace, workspace_size);
+float alpha = 1.0f; float beta  = -100.0f;
+status =  cudnnConvolutionForward(// 卷积执行
+h_cudnn, &alpha, ts_in,
+img_gpu,                      // 输入
+kernel,
+kernel_gpu,                      // 核
+conv, algo, workspace, workspace_size, &beta,
+ts_out, conv_gpu // 输出
+);
+cudnnDestroy(h_cudnn);
+}
+Cudnn实现卷积神经网络
+
+cudnnStatus_t cudnnRNNForward(
+cudnnHandle_t handle, cudnnRNNDescriptor_t rnnDesc, cudnnForwardMode_t fwdMode,
+const int32_t devSeqLengths[],
+cudnnRNNDataDescriptor_t xDesc, const void *x,
+cudnnRNNDataDescriptor_t yDesc, void *y,
+cudnnTensorDescriptor_t hDesc,
+const void *hx, void *hy,
+cudnnTensorDescriptor_t cDesc,
+const void *cx, void *cy,
+size_t weightSpaceSize, const void *weightSpace, size_t workSpaceSize, void *workSpace,
+size_t reserveSpaceSize, void *reserveSpace);
+Cudnn实现递归神经网络
+
+Softmax
+cudnnStatus_t cudnnActivationForward( cudnnHandle_t handle, cudnnActivationDescriptor_t
+activationDesc, const void *alpha, const cudnnTensorDescriptor_t xDesc, const void *x,
+const void *beta, const cudnnTensorDescriptor_t yDesc, void *y)
+Batchnorm
+cudnnStatus_t cudnnBatchNormalizationForwardInference( cudnnHandle_t handle,
+cudnnBatchNormMode_t mode, const void *alpha, const void *beta, const
+cudnnTensorDescriptor_t xDesc, const void *x, const cudnnTensorDescriptor_t yDesc, void
+*y, const cudnnTensorDescriptor_t bnScaleBiasMeanVarDesc, const void *bnScale, const
+void *bnBias, const void *estimatedMean, const void *estimatedVariance, double epsilon)
+Cudnn实现不同激活函数
+
+28
+理论部分
+进一步认识GPU并行原理
+技能部分
+Cublas常用函数
+Cudnn常用函数
+课程目标
+
+感谢聆听
+Thanks for Listening
 
 ## 推荐学习资源
 

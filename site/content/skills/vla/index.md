@@ -5,9 +5,9 @@ skill_id = "vla"
 level = "进阶"
 status = "learning"
 date = "2026-12-13"
-updated = "2026-12-13"
-updated_at = "2026-12-13 17:53"
-version = 6
+updated = "2026-12-14"
+updated_at = "2026-12-14 00:15"
+version = 20
 description = "VLA 视觉-语言-动作模型：把预训练 VLM 的视觉语义能力迁移为机器人动作策略。含 RT-1/RT-2/OpenVLA/π0 技术路线对比、动作专家与动作分块、flow matching 生成动作、残差 VLA（冻结骨干 + RL 残差修正）、效率优化与工程要点。"
 math = true
 +++
@@ -660,4 +660,2693 @@ $$
 - **[R6] WBC 代码库：** [NVlabs/GR00T-WholeBodyControl](https://github.com/NVlabs/GR00T-WholeBodyControl)
 
 *整理日期：2026 年 10 月 16 日。本文的尺寸、频率与模型版本针对上述公开实现，不代表所有人形机器人系统的统一标准。*
+
+<!-- course-full-migration:phyai:具身智能VLA算法与实战教程-995c6138 -->
+## 深蓝学院 / 自动驾驶之心课程讲义 · 20250120-具身智能VLA算法与实战教程（视频+答疑）-ok · 0 第一章 VLA基础介绍
+
+具身智能视觉语言动作VLA
+主  讲:Perry老师
+公众号:具身智能之心
+
+主要内容
+1 VLA模型概述
+2 VLA的数据基础1--仿真环境
+3 VLA的数据基础2--真实数据集
+4 VLA的评测指标与部署相关
+
+VLA模型概
+述
+01
+
+VLA模型概述
+具身智能之心
+www.zdjszx.com
+传统感知智能系统 感知决策一体化具身智能系统
+将 通用人工智能从数字世界拓展到物理世界
+传统机器人决策系统背景
+V+L
+A
+VLA
+
+VLA模型概述
+具身智能之心
+www.zdjszx.com
+工业
+进展
+银河通用
+宇树 傅立叶
+在工业界上已经出现了大量的机
+器人初创公司,收获了大量的融
+资,将当前的VLA技术应用到商业
+落地场景里面
+
+VLA模型概述
+具身智能之心
+www.zdjszx.com
+学术
+进展
+在学术上已经应用于机械臂、
+四足机器人和人形机器人等
+多种平台
+
+VLA模型概述
+具身智能之心
+www.zdjszx.com
+Ma, Y., Song, Z., Zhuang, Y., Hao, J., & King, I. (2024). A Survey on Vision-Language-Action Models for
+Embodied AI. ArXiv, abs/2405.14093.
+VLA是具身智能领域的新范式,从给定的语言指令和视觉信号,直接生成出机器人可执行的动作。
+定义
+
+VLA模型概述
+具身智能之心
+www.zdjszx.com
+整体
+流程
+
+VLA模型概述
+具身智能之心
+www.zdjszx.com
+Ma, Y., Song, Z., Zhuang, Y., Hao, J., & King, I. (2024). A Survey on Vision-Language-Action Models for
+Embodied AI. ArXiv, abs/2405.14093.
+得益于当前的视觉语言模型和动作模型的快速发展,为VLA模型的构建提供了很好的技术基础
+主体
+要素
+V
+L
+A
+
+VLA模型概述
+具身智能之心
+www.zdjszx.com
+要素
+V
+基础视觉框架 大规模视觉基座模型
+多模态大模型
+
+VLA模型概述
+具身智能之心
+www.zdjszx.com
+要素
+L
+大模型技术持续发展
+
+VLA模型概述
+具身智能之心
+www.zdjszx.com
+要素
+A
+Diffusion Policy
+ACT
+Visualmotor policy的基石工作提供了基础
+
+VLA模型概述
+具身智能之心
+www.zdjszx.com
+Ma, Y., Song, Z., Zhuang, Y., Hao, J., & King, I. (2024). A Survey on Vision-Language-Action Models for
+Embodied AI. ArXiv, abs/2405.14093.
+进而形成了当前的两类通用VLA方案:
+工业界常用的分层方案 和 学术界的端到端方案
+现有
+方案
+工业方案(Figure等)
+学术方案(Deepmind等)
+
+VLA模型概述
+具身智能之心
+www.zdjszx.com
+进而形成了当前的两类通用VLA方案:
+工业界常用的分层方案 和 学术界的端到端方案
+工业
+方案
+工业分层方案(Figure)
+感知决策独立训练,
+分层调用
+感知没有赋能决策端的训练
+过程,
+最终的决策只能是技能库中
+已有的动作的组合
+
+VLA模型概述
+具身智能之心
+www.zdjszx.com
+Padalkar, Abhishek et al. “Open X-Embodiment: Robotic Learning Datasets and RT-X Models.” ArXiv
+abs/2310.08864 (2023).
+进而形成了当前的两类通用VLA方案:
+工业界常用的分层方案 和 学术界的端到端方案
+学术
+方案
+学术端到端方案(Deepmind)
+感知决策端到端训练,
+一步生成
+我们希望能够利用V和L的
+充分研究基础,去赋能A的
+生成。因而在本课程我们
+主要关注这类方案
+
+VLA模型概述
+具身智能之心
+www.zdjszx.com
+分类
+1. 隐式端到端VLA 2. 显式端到端VLA
+
+VLA模型概述
+具身智能之心
+www.zdjszx.com
+分类
+3. 分层端到端VLA
+4. 其他特定需求的端到端VLA
+
+VLA的数据基础1--仿真环境
+具身智能之心
+www.zdjszx.com
+适用
+构型
+RoboCasa
+GR-Scenes
+全构型
+机械臂
+habitat isacgym
+轮式/足式
+
+VLA的数据基础1--仿真环境
+具身智能之心
+www.zdjszx.com
+渲染
+引擎
+Zhou, Hongkuan et al. “Bridging Language and Action: A Survey of Language-
+Conditioned Robot Manipulation.” (2023).
+
+VLA的数据基础1--仿真环境
+具身智能之心
+www.zdjszx.com
+仿真
+环境
+Ma, Y., Song, Z., Zhuang, Y., Hao, J., & King, I. (2024). A Survey on Vision-
+Language-Action Models for Embodied AI. ArXiv, abs/2405.14093.
+
+VLA的数据基础1--仿真环境
+具身智能之心
+www.zdjszx.com
+渲染
+引擎
+PyBullet 基于著名的开源物理引擎 bullet 开发,
+封装成了 Python 的一个模块,用于机器人仿真
+和学习。
+PyBullet 支持加载 URDF、SDF、MJCF 等多种机
+器人描述文件,并提供正/逆向运动学、正/逆
+向动力学、碰撞检测、射线相交查询等功能。
+除此之外,还提供了不少机器人的例程和实用
+的调试工具(滑动条、按钮、文本)等。
+仿真环境
+
+VLA的数据基础1--仿真环境
+具身智能之心
+www.zdjszx.com
+渲染
+引擎
+Mujoco 是旨在促进机器人、生物力学、图形和
+动画等需要快速准确模拟领域研究和开发的物
+理引擎,常来作为连续空间强化学习算法的基
+准测试环境。它是一系列环境的集合(共有 20
+个子环境),常用的子环境有 Ant, Half Cheetah,
+Hopper, Huanmoid, Walker2D等等,下图所示为
+其中 Hopper 游戏。
+仿真环境
+
+VLA的数据基础1--仿真环境
+具身智能之心
+www.zdjszx.com
+渲染
+引擎
+CoppeliaSim(原V-REP)是一款强大的3D机器人
+仿真软件,它为用户提供了一个直观的图形化
+界面来设计、测试和优化机器人行为。
+COLOSSEUM
+仿真环境
+
+VLA的数据基础1--仿真环境
+具身智能之心
+www.zdjszx.com
+渲染
+引擎
+SAPIEN是一款先进的物理模拟器,支持强化学习
+和机器人技术,提供了纯Python接口。它能够模
+拟机器人、刚体及关节对象,并支持多种视觉
+效果如深度图、法线图等。
+Maniskill系列
+Robotwin系列
+仿真环境
+
+VLA的数据基础1--仿真环境
+具身智能之心
+www.zdjszx.com
+渲染
+引擎
+Isaac Sim/Gym 是 NVIDIA Omniverse 平台的分布
+式模拟器,提供了针对机器人模拟的强大功能
+,并与现有的 ROS 和 ROS2 兼容,能够通过
+ROS/ROS2 进行与仿真相关的操作。
+仿真环境
+
+VLA的数据基础2--真实数据集
+具身智能之心
+www.zdjszx.com
+数据
+构成
+Open X-Embodiment
+RH-20T
+
+VLA的数据基础2--真实数据集
+具身智能之心
+www.zdjszx.com
+数据
+量级
+Open X-Embodiment
+RH-20T
+
+VLA的数据基础2--真实数据集
+具身智能之心
+www.zdjszx.com
+数据
+处理
+Open X-Embodiment
+RDT
+参考RDT,HPT,Octo的工作即可
+https://github.com/thu-ml/RoboticsDiffusionTransformer
+https://github.com/liruiw/HPT
+https://github.com/octo-models/octo
+Octo
+
+VLA的数据基础2--真实数据集
+具身智能之心
+www.zdjszx.com
+数据
+处理
+RH20T
+利用好RH20T的API
+https://github.com/rh20t/rh20t_api
+
+VLA的评测指标与部署相关
+具身智能之心
+www.zdjszx.com
+测评
+指标
+SR
+不同于传统CV任务,VLA的核心指标只有成功率success rate(SR)
+以下四个方面,基本上概括了SR考量的不同维度
+
+VLA的评测指标与部署相关
+具身智能之心
+www.zdjszx.com
+测评
+指标
+SR
+不同于传统CV任务,VLA的核心指标只有成功率success rate(SR)
+但是考虑到对于任务的不同需求,进而又产生了一些新的指标
+Avg.Len
+长时任务中
+平均执行
+轨迹长度
+
+VLA的评测指标与部署相关
+具身智能之心
+www.zdjszx.com
+测评
+指标
+SR
+不同于传统CV任务,VLA的核心指标只有成功率success rate(SR)
+但是考虑到对于任务的不同需求,进而又产生了一些新的指标
+PSNR/FVD
+显式VLA中
+对于Goal
+生成质量
+的指标
+
+VLA的评测指标与部署相关
+具身智能之心
+www.zdjszx.com
+测评
+指标
+SR
+不同于传统CV任务,VLA的核心指标只有成功率success rate(SR)
+但是考虑到对于任务的不同需求,进而又产生了一些新的指标
+Inference
+Time
+执行时间/
+频率
+
+VLA评测指标与部署相关
+具身智能之心
+www.zdjszx.com
+部署
+相关
+遥操作数据采集
+pre-train模型微调
+机器设备的准备
+(相机,控制系统)
+
+学后收货
+具身智能之心
+www.zdjszx.com
+• 能够掌握VLA模型的基本原理和实际应用;
+• 能够理解如何将视觉、语言和行动结合,以提升机器人系统的智能化水平;
+• 获得实用的技能,包括模型训练、数据处理和多任务学习的基本方法;
+• 无论是工程落地还是科学研究都能有所收获;
+• 学习课程后,达到1-2年左右VLA从业经验;
+
+适合人群
+具身智能之心
+www.zdjszx.com
+• VLA领域的从业人员,需要进一步进阶提升;
+• 从事具身智能研究的本科、硕士、博士生;
+• 希望从传统计算机视觉(CV)或自动驾驶领域转行进入具身智能的专业人士;
+• 对具身智能领域感兴趣的其他人员;
+
+具身智能之心
+打造行业领先的技术与产业交流平台
+公众号
+干货每日放送
+B站
+不定期直播
++
+最新视频
+知识星球
+海量图文教程和
+PAPER
+分享
+视频号
+技术视频一站式分享
+
+<!-- course-full-migration:phyai:具身智能VLA算法与实战教程-a2535fe3 -->
+## 深蓝学院 / 自动驾驶之心课程讲义 · 20250120-具身智能VLA算法与实战教程（视频+答疑）-ok · 1&2.2
+
+第二章 隐式端到端VLA
+
+端到端VLA的分类
+Openvla
+Pi 0
+Octo RDT
+市面上有这么多VLA
+没有一个系统的分类
+初学者的难题
+
+端到端VLA的分类
+市面上有这么多VLA
+没有一个系统的分类
+初学者的难题
+抛弃掉一切模型架构上的差异,我们从模型功能上进行分类
+???1. 黑盒
+2. 可解释
+明确生成了未来机械臂如何运动的图像
+
+端到端VLA的分类
+市面上有这么多VLA
+没有一个系统的分类
+初学者的难题
+抛弃掉一切模型架构上的差异,我们从模型功能上进行分类
+???1.
+2.
+明确生成了未来机械臂如何运动的图像
+???
+显式
+隐式
+3.      至于分层端到端后面再给大家讲,防止引发混淆
+
+2.1 隐式端到端VLA基础模块介绍
+• 2.1.1 视觉特征提取模块
+• 2.1.2 视觉语言的联合特征学习
+• 2.1.3 视觉语言动作的联合训练
+V
+V+L
+V+L+A
+
+2.1.1 视觉特征提取模块 (V)
+对于机器人任务
+一般怎么编码视觉信息?
+1. 特征提取器的选择
+通常情况
+Diffusion Policy的选择
+ACT的选择
+在没有特殊需求的情况下,ResNet-18就足够满足需求了
+
+2.1.1 视觉特征提取模块 (V)
+对于机器人任务
+一般怎么编码视觉信息?
+1. 特征提取器的选择
+预训练模型
+VC-1
+R3M
+Voltron
+Theia [CORL24]
+
+2.1.1 视觉特征提取模块 (V)
+对于机器人任务
+一般怎么编码视觉信息?
+1. 特征提取器的选择
+预训练模型
+ResNets-18
+Voltron & Perceiver
+
+2.1.1 视觉特征提取模块 (V)
+对于机器人任务
+一般怎么编码视觉信息?
+1. 特征提取器的选择
+预训练模型
+ResNets-18
+Voltron & Perceiver
+提一嘴Perceiver
+核心:使用交叉注意力的
+方式将token减少
+
+2.1.1 视觉特征提取模块 (V)
+对于机器人任务
+一般怎么编码视觉信息?
+1. 特征提取器的选择
+预训练模型
+ResNets-18
+Voltron & Perceiver
+ResNets-18的输
+出是1维向量
+Voltron等模型输
+出都是Ntoken,
+即N个向量
+因此往往需要利
+用下采样的方式
+去减少token,
+Perceiver结构是
+最常见的一种
+
+2.1.1 视觉特征提取模块 (V)
+对于机器人任务
+一般怎么编码视觉信息?
+1. 特征提取器的选择
+追求速度
+RT-1严选
+处理多帧
+
+2.1.1 视觉特征提取模块 (V)
+对于机器人任务
+一般怎么编码视觉信息?
+1. 特征提取器的选择
+为了用大模型
+CLIP SigLIP
+
+2.1.1 视觉特征提取模块 (V)
+对于机器人任务
+一般怎么编码视觉信息?
+1. 特征提取器的选择
+为了和文本好对齐
+
+2.1.1 视觉特征提取模块 (V)
+对于机器人任务
+一般怎么编码视觉信息?
+1. 通常情况: ResNet-18
+2. 预训练模型: R3M, VC-1, Voltron, Theia
+3. 追求速度: Efficienet
+4. 为了和文本好对齐: CLIP
+5. 为了用大模型: CLIP, SigLIP
+1. 特征提取器的选择
+
+2.1.2 视觉语言的联合特征学习 (V+L)
+对于机器人任务
+如何处理同时处理
+视觉和文本信息呢?
+1. 小模型的选择
+FiLM
+FiLM层:特征线性调制层
+
+2.1.2 视觉语言的联合特征学习 (V+L)
+对于机器人任务
+如何处理同时处理
+视觉和文本信息呢?
+1. 小模型的选择
+FiLM
+FiLM层:特征线性调制层
+核心:用网络学一个仿射变换
+
+2.1.2 视觉语言的联合特征学习 (V+L)
+对于机器人任务
+如何处理同时处理
+视觉和文本信息呢?
+1. 小模型的选择
+FiLM
+语言向量作为输入,学习放射变化的参数,自适
+应调整视觉特征哪一块部分和文本是对应的
+
+2.1.2 视觉语言的联合特征学习 (V+L)
+对于机器人任务
+如何处理同时处理
+视觉和文本信息呢?
+1. 小模型的选择
+依旧可以用Perceiver结构
+GNFactor
+核心还是利用交叉注意力机制+
+Learnable query features
+
+2.1.2 视觉语言的联合特征学习 (V+L)
+对于机器人任务
+如何处理同时处理
+视觉和文本信息呢?
+1. 小模型的选择
+依旧可以用Perceiver结构 Manigaussian
+核心还是利用交叉注意力机制+
+Learnable query features
+
+2.1.2 视觉语言的联合特征学习 (V+L)
+对于机器人任务
+如何处理同时处理
+视觉和文本信息呢?
+2. 大模型的选择
+MLLM基座
+MLLM模型的
+视觉语言能力
+本来就具备
+? 但是哪个大
+模型好用呢
+
+2.1.2 视觉语言的联合特征学习 (V+L)
+对于机器人任务
+如何处理同时处理
+视觉和文本信息呢?
+2. 大模型的选择
+MLLM基座
+MLLM模型的
+视觉语言能力
+本来就具备
+? 但是哪个大
+模型好用呢
+https://arxiv.org/pdf/2412.14058
+Paligemma!!!!!
+值得一提的是,Pi0的基座模型也是这个
+
+2.1.2 视觉语言的联合特征学习 (V+L)
+对于机器人任务
+如何处理同时处理
+视觉和文本信息呢?
+2. 大模型的选择
+MLLM基座
+MLLM模型的
+视觉语言能力
+本来就具备
+? 但是哪个大
+模型好用呢
+https://arxiv.org/pdf/2412.14058
+Paligemma!!!!!
+值得一提的是,Pi0的基座模型也是这个
+得益于Gemma的效果,且模型量级更小
+
+2.1.2 视觉语言的联合特征学习 (V+L)
+对于机器人任务
+如何处理同时处理
+视觉和文本信息呢?
+1. 小模型的选择:FiLM, Perceiver
+2. 大模型的选择:  Paligemma
+
+2.1.3 视觉语言动作的联合训练 (V+L+A)
+对于机器人任务
+如何得到
+VL--A的映射呢?
+找到V中对action 有用
+的区域
+这就是 端到端VLA要做的事情,不过可以给大家一个直观的感受
+https://arxiv.org/pdf/2312.12444
+WHAT MAKES PRE-TRAINED VISUAL
+REPRESENTATIONS SUCCESSFUL FOR ROBUST
+MANIPULATION?
+
+2.2 隐式端到端VLA的方案分类
+• 2.2.1 模型大小:大模型/小模型VLA
+• 2.2.2 架构差异:Transformer-based/Diffusion-based
+• 2.2.3 新的工作:架构思路逐渐趋同
+
+2.2.1 大模型/小模型VLA
+为什么要根据
+模型大小去区分?
+泛化性和通用性有差距
+1B 以上 1B 以下
+OpenVLA/RT-2
+Pi0
+RDT
+Octo
+MDT
+Roboflamnigo
+RT-1
+
+2.2.2 Transformer-based/Diffusion-based&Flow-based
+为什么要根据
+模型架构去区分?
+架构的优化机制不同
+Transformer-based Diffusion-based&Flow-based
+OpenVLA/RT-2
+RDT
+Octo
+MDT
+Roboflamnigo
+RT-1
+Pi0
+
+2.2.3 新的工作:架构思路逐渐趋同
+为什么要根据
+模型架构去区分?
+架构的优化机制不同
+但是目前的趋势是架构
+逐渐趋同
+CogACT
+Pi0
+
+2.2.3 新的工作:架构思路逐渐趋同
+为什么要根据
+模型架构去区分?
+架构的优化机制不同
+但是目前的趋势是架构
+逐渐趋同
+Diff-VLA
+https://diffusion-vla.github.io/
+
+2.2.3 新的工作:架构思路逐渐趋同
+为什么要根据
+模型架构去区分?
+架构的优化机制不同
+但是目前的趋势是架构
+逐渐趋同
+https://arxiv.org/pdf/2412.14803
+VPP
+
+2.2.3 新的工作:架构思路逐渐趋同
+为什么要根据
+模型架构去区分?
+架构的优化机制不同
+但是目前的趋势是架构
+逐渐趋同
+Moto
+https://chenyi99.github.io/moto/
+
+2.2.3 新的工作:架构思路逐渐趋同
+为什么要根据
+模型架构去区分?
+架构的优化机制不同
+但是目前的趋势是架构
+逐渐趋同
+https://chenyi99.github.io/moto/
+提特征 + policy head (yyds!)
+
+<!-- course-full-migration:phyai:具身智能VLA算法与实战教程-b0c38648 -->
+## 深蓝学院 / 自动驾驶之心课程讲义 · 20250120-具身智能VLA算法与实战教程（视频+答疑）-ok · 3
+
+2.3 RT-1算法详解
+主  讲:Perry老师
+公众号:具身智能之心
+
+主要内容
+1 算法动机&开创性思路
+2 主体结构
+3 损失函数
+4 性能对比
+
+算法动机&
+开创性思路01
+
+RT-1的背景
+具身智能之心
+www.zdjszx.com
+在VLA之前,大家一般只关注 policy [注意没有s]
+Motivati
+on
+
+RT-1的背景
+具身智能之心
+www.zdjszx.com
+即使多任务的学习其实也只是觉得,表征统一就行,
+每个任务就用一个各自的Policy head 就行了
+Motivati
+on
+
+RT-1的背景
+具身智能之心
+www.zdjszx.com
+这种搞法的背景是什么呢?
+Parameter-Efficient Finetuning (PEFT)
+Motivati
+on
+
+RT-1的背景
+具身智能之心
+www.zdjszx.com
+核心是什么呢?
+不想管 下游head   !!!!!!!!!!!!
+Motivati
+on
+
+RT-1的背景
+具身智能之心
+www.zdjszx.com
+在VLA之前,大家一般只关注 policy [注意没有s]
+policy 在大家看来,不需要通用,一个任务一个head 就行
+Motivati
+on
+
+RT-1的背景
+具身智能之心
+www.zdjszx.com
+其实也是和文本模态的发展有关联
+一直到22年,CLIP和文本结合的工作还在各大小领域发顶会
+Motivati
+on
+
+RT-1的背景
+具身智能之心
+www.zdjszx.com
+可是,机器人任务这么多, 每个任务训练一个policy 太过cost
+且泛化性其实很差
+Motivati
+on
+能不能训练一个policys呢?
+这就是VLA的一切来源
+
+RT-1的背景
+具身智能之心
+www.zdjszx.com
+Motivati
+on
+另外一个问题,数据太少了
+(和Vision,Language相比)
+❌
+
+RT-1的背景
+具身智能之心
+www.zdjszx.com
+Motivation
+1. 先前的工作只是关注 policy, 而不是 policys
+2. 先前的工作没有能够支撑训练policys的数据
+❌
+
+RT-1的背景
+具身智能之心
+www.zdjszx.com
+Motivation
+1. 先前的工作只是关注 policy, 而不是 policys
+2. 先前的工作没有能够支撑训练policys的数据
+❌
+训练一个能够完成多任务的policys
+花钱采数据!
+
+主体结构02
+
+RT-1的主体结构
+具身智能之心
+www.zdjszx.com
+问题
+定义
+the policy π is presented with a language instruction        and an initial image observation
+=
+
+RT-1的主体结构
+具身智能之心
+www.zdjszx.com
+关键词
+三个关键词:
+1. FiLM
+2. TokenLearner
+3. Transformer
+感知
+压缩
+动作生成
+
+RT-1的主体结构:感知
+具身智能之心
+www.zdjszx.com
+背景
+语言指令被编码为一个512维度的向量
+每一帧图像挨个过一个 EfficientNet-B3,
+最后一层
+
+RT-1的主体结构:感知
+具身智能之心
+www.zdjszx.com
+FiLM
+FiLM层:特征线性调制层
+核心:用网络学一个仿射变换
+
+RT-1的主体结构:感知
+具身智能之心
+www.zdjszx.com
+V+L
+每一帧图像挨个过一个 EfficientNet-B3,
+每一层输出一个 feature map
+��
+�=  f (��)
+�=h(��)
+𝐹𝑖(��,��)= (1+�)��+�
+公式略有不同
+
+RT-1的主体结构:感知
+具身智能之心
+www.zdjszx.com
+V+L
+每一帧图像挨个过一个 EfficientNet-B3,
+每一层输出一个 feature map
+��
+�=  f (��)
+�=h(��)
+𝐹𝑖(��,��)= (1+�)��+�
+公式略有不同
+
+RT-1的主体结构:压缩
+具身智能之心
+www.zdjszx.com
+压缩
+
+RT-1的主体结构:压缩
+具身智能之心
+www.zdjszx.com
+压缩
+
+RT-1的主体结构:压缩
+具身智能之心
+www.zdjszx.com
+压缩
+每一帧输出为 [8, 512]
+6帧就是 [48, 512 ]
+
+RT-1的主体结构:动作生成
+具身智能之心
+www.zdjszx.com
+Decoder-
+only
+动作本身是离散的
+怎么去当作token呢?
+
+RT-1的主体结构:动作生成
+具身智能之心
+www.zdjszx.com
+Decoder-
+only
+动作本身是离散的
+怎么去当作token呢?
+x = 0.9      x最小值: 0.1  x最大值:1.3
+token过程: (x -  x最小值)/(x最大值 - x最小值)= 0.666667
+假设整个动作空间为 256, 则 256* 0.66667= 170.667 ~= 171
+
+RT-1的主体结构:动作生成
+具身智能之心
+www.zdjszx.com
+Decoder-
+only
+动作本身是离散的
+怎么去当作token呢?
+action=171     x最小值: 0.1  x最大值:1.3; 假设整个动作空间为 256
+detoken过程: 171/256 *(x最大值 - x最小值)+ 最小值 = 0.9015925
+
+RT-1的主体结构:动作生成
+具身智能之心
+www.zdjszx.com
+Decoder-
+only
+Softargmax
+其实很多工作里面已经有这种做法的影子,不过一般做法都是离散变连续
+
+RT-1的主体结构:动作生成
+具身智能之心
+www.zdjszx.com
+Decoder-
+only
+Softargmax
+其实很多工作里面已经有这种做法的影子,不过一般做法都是离散变连续
+
+损失函数03
+
+RT-1的损失函数
+具身智能之心
+www.zdjszx.com
+CE loss
+
+RT-1的损失函数
+具身智能之心
+www.zdjszx.com
+CE loss
+
+RT-1的损失函数
+具身智能之心
+www.zdjszx.com
+CE loss
+
+性能对比04
+
+RT-1的性能对比
+具身智能之心
+www.zdjszx.com
+泛化性;
+异构data;
+长时任务;
+数据质量和多样性;
+自己采集的数据
+
+RT-1的性能对比:泛化性
+具身智能之心
+www.zdjszx.com
+1. Overall performance across seen tasks
+2. generalization to unseen tasks
+3. robustness to distractors and backgrounds.
+
+RT-1的性能对比:泛化性
+具身智能之心
+www.zdjszx.com
+对于泛化性的定义非常清晰,后续对大家写文章很重要
+
+RT-1的性能对比:异构data
+具身智能之心
+www.zdjszx.com
+仿真+真实 没有用;真实对仿真有帮助
+
+RT-1的性能对比:异构data
+具身智能之心
+www.zdjszx.com
+跨构型的有效性
+
+RT-1的性能对比:长时任务
+具身智能之心
+www.zdjszx.com
+执行时间更长,意味着执行的任务更多了
+
+RT-1的性能对比:数据数量&多样性
+具身智能之心
+www.zdjszx.com
+数量越多,多样性越多,效果越好
+
+RT-1的性能对比:数据质量&多样性
+具身智能之心
+www.zdjszx.com
+执行时间更长,意味着执行的任务更多了
+
+RT-1的性能对比:定性分析
+具身智能之心
+www.zdjszx.com
+
+公众号
+B站
+知识星球
+视频号
+
+<!-- course-full-migration:phyai:具身智能VLA算法与实战教程-81fa3850 -->
+## 深蓝学院 / 自动驾驶之心课程讲义 · 20250120-具身智能VLA算法与实战教程（视频+答疑）-ok · 4
+
+2.4 Roboflamnigo算法详解
+主  讲:Perry老师
+公众号:具身智能之心
+
+主要内容
+1 算法动机&开创性思路
+2 主体结构
+3 损失函数
+4 性能对比
+
+算法动机&
+开创性思路01
+
+Roboflamnigo的背景
+具身智能之心
+www.zdjszx.com
+Motivati
+on
+
+Roboflamnigo的背景
+具身智能之心
+www.zdjszx.com
+Motivati
+on
+只训练policy;
+且vision encoder
+一般都用机器人预训练模型
+方式1
+
+Roboflamnigo的背景
+具身智能之心
+www.zdjszx.com
+Motivati
+on
+唯一不同点:
+文本指令是大模型拆解出来的
+方式2
+
+Roboflamnigo的背景
+具身智能之心
+www.zdjszx.com
+Motivati
+on
+RT-2 的方式: 机器人、视觉的数据一起训练
+方式3
+
+Roboflamnigo的背景
+具身智能之心
+www.zdjszx.com
+Motivati
+on
+和方式3 有什么区别吗????
+We seek a straightforward way of making use of existing
+vision-language models (VLMs) with simple fine-tuning on
+robotics data
+
+主体结构02
+
+Roboflamnigo的主体结构
+具身智能之心
+www.zdjszx.com
+问题
+定义
+
+Roboflamnigo的主体结构
+具身智能之心
+www.zdjszx.com
+关键词
+三个关键词:
+1. Resampler
+2. Cross-attention
+3. LSTM
+压缩
+感知
+动作生成
+
+Roboflamnigo的主体结构:压缩
+具身智能之心
+www.zdjszx.com
+Open
+flamnigo
+
+Roboflamnigo的主体结构:压缩
+具身智能之心
+www.zdjszx.com
+Open
+flamnigo
+
+Roboflamnigo的主体结构
+具身智能之心
+www.zdjszx.com
+Robo
+flamnig
+o
+
+Roboflamnigo的主体结构:感知
+具身智能之心
+www.zdjszx.com
+Open
+flamnigo
+
+Roboflamnigo的主体结构:感知
+具身智能之心
+www.zdjszx.com
+Robo
+flamnigo
+
+Roboflamnigo的主体结构:动作生成
+具身智能之心
+www.zdjszx.com
+Open
+flamnigo
+
+损失函数03
+
+Roboflamnigo的损失函数
+具身智能之心
+www.zdjszx.com
+CE loss
++
+MSE loss
+pose 连续, gripper 离散
+且这些action在算loss前就已经归一化到(-1,1)
+
+性能对比04
+
+Roboflamnigo的性能对比
+具身智能之心
+www.zdjszx.com
+有效性
+泛化性
+消融实验
+CALVIN
+
+Roboflamnigo的性能对比:有效性
+具身智能之心
+www.zdjszx.com
+
+Roboflamnigo的性能对比:泛化性
+具身智能之心
+www.zdjszx.com
+
+Roboflamnigo的性能对比:消融实验
+具身智能之心
+www.zdjszx.com
+是否和
+VQA数据
+联合训练?
+
+RT-1的性能对比:定性分析
+具身智能之心
+www.zdjszx.com
+
+公众号
+B站
+知识星球
+视频号
+
+<!-- course-full-migration:phyai:具身智能VLA算法与实战教程-8b354ee3 -->
+## 深蓝学院 / 自动驾驶之心课程讲义 · 20250120-具身智能VLA算法与实战教程（视频+答疑）-ok · 5 RT-2&OpenVLA算法详解
+
+2.5 RT-2/OpenVLA算法详解
+主  讲:Perry老师
+公众号:具身智能之心
+
+主要内容
+1 算法动机&开创性思路
+2 主体结构
+3 损失函数
+4 性能对比
+
+算法动机&
+开创性思路01
+
+RT-2/OpenVLA的背景
+具身智能之心
+www.zdjszx.com
+Motivati
+on
+RT-2的base基座大模型 OpenVLA的base基座大模型
+闭源 开源
+VLM模型的进展
+
+RT-2/OpenVLA的背景
+具身智能之心
+www.zdjszx.com
+Motivati
+on
+VLA小模型不足以满足泛化性的要求
+
+RT-2/OpenVLA的背景
+具身智能之心
+www.zdjszx.com
+Motivati
+on
+开创者
+第一个开源的,
+但是实现方式和RT-2不一样
+第一个
+实现方式和RT-2一样的开源
+
+主体结构02
+
+RT2的主体结构
+具身智能之心
+www.zdjszx.com
+问题
+定义
+给定问题(Language),观测(Observation),生成最后能够让
+机器人可执行的动作(Action)
+
+RT2的主体结构
+具身智能之心
+www.zdjszx.com
+问题
+定义
+给定问题(Language),观测(Observation),生成最后能够让
+机器人可执行的动作(Action)
+Q1 关于动作:
+A1 机械臂的末端点
+(End of Effect)
+xyz移动和
+rpy旋转
+Q2 为什么只到末端点
+就可以了呢?
+A2 机械臂的控制算法已经
+很成熟
+
+RT2的主体结构
+具身智能之心
+www.zdjszx.com
+问题
+定义
+给定问题(Language),观测(Observation),生成最后能够让
+机器人可执行的动作(Action)
+Q3 大模型怎么就能生成
+Action了呢:
+A3 本质上是通过在
+机器人数据集上
+训练
+改变了词表的分布
+
+RT2的主体结构
+具身智能之心
+www.zdjszx.com
+在机器人
+数据集上
+训练
+改变了词
+表的分布
+1. LLM在做什么事情?
+Next token prediction!
+1.1 搞清楚 tokenlizer
+分词
+tokenlizer
+词表总长度
+特征维度4096
+101
+4096
+lm_head
+词表总长度
+Softmax+ 取概率最大
+值的那个index
+
+RT2的主体结构
+具身智能之心
+www.zdjszx.com
+在机器人
+数据集上
+训练
+改变了词
+表的分布
+1. RT-2在做什么事情?
+举其中一个词表为例
+1.1 PALI-X
+词表总长度
+特征维度4096
+101
+PALI-X的词表里面就有0-999的数字,
+因此,RT-2直接将
+数字额外得添加了一层机器人动作的
+语义
+word embedding 在这个过程中需要更新
+
+RT2的主体结构
+具身智能之心
+www.zdjszx.com
+在机器人
+数据集上
+训练
+改变了词
+表的分布
+1. RT-2在做什么事情?
+举其中一个词表为例
+1.2 PALI-E
+词表总长度
+特征维度4096
+101
+PALM-E的词表里面就有0-9的数字,
+因此,RT-2直接将
+使用频率最少的字符额外得添加了一
+层机器人动作的语义
+word embedding 在这个过程中需要更新
+
+RT2的主体结构
+具身智能之心
+www.zdjszx.com
+如何
+改变了词
+表的分布
+2. 参考VQA的设计思路
+tokenlizer tokenlizer tokenlizer
+Casual Attention
++ Cross Entropy
+
+RT2的主体结构
+具身智能之心
+www.zdjszx.com
+如何
+改变了词
+表的分布
+3. 终止条件的设定
+
+RT2的主体结构
+具身智能之心
+www.zdjszx.com
+如何
+改变了词
+表的分布
+4. 输出的限制
+训练阶段
+测试阶段
+让过了softmax之后,除了0-255那几维
+以外的部分,概率数值很低
+
+RT2的主体结构
+具身智能之心
+www.zdjszx.com
+如何
+改变了词
+表的分布
+4. Co-finetuing
+技术细节: 在dataloder的实现过程中,保证不同数据集
+来源的采样比例是近似1:1就行
+
+OpenVLA的主体结构
+具身智能之心
+www.zdjszx.com
+Open-VLA
+有什么不
+同呢?
+1. 语言基座和视觉基座模型不一样
+
+OpenVLA的主体结构
+具身智能之心
+www.zdjszx.com
+Open-VLA
+有什么不
+同呢?
+2. 训练数据不太一样
+
+OpenVLA的主体结构
+具身智能之心
+www.zdjszx.com
+Open-VLA
+有什么不
+同呢?
+3. tokenlizer的方式略有不同
+通过这种方式去避免 action tokenlizer 划分时候的由于某个过大
+的数值,导致整个token的分布不均匀
+
+损失函数03
+
+RT2的损失函数
+具身智能之心
+www.zdjszx.com
+如何
+改变了词
+表的分布
+2. 参考VQA的设计思路
+tokenlizer tokenlizer tokenlizer
+Casual Attention
++ Cross Entropy
+
+性能对比04
+
+RT-2的性能对比
+具身智能之心
+www.zdjszx.com
+Baseline的选取
+VC-1,R3M的
+设计
+都是和RT-1一致的
+
+RT-2的性能对比
+具身智能之心
+www.zdjszx.com
+实验场景
+谷歌自己的
+真机场景
+
+RT-2的性能对比
+具身智能之心
+www.zdjszx.com
+实验场景
+谷歌自己的
+真机场景
+Language Table
+虚拟场景
+
+RT-2的性能对比
+具身智能之心
+www.zdjszx.com
+细节:
+
+RT-2的性能对比
+具身智能之心
+www.zdjszx.com
+泛化:
+
+RT-2的性能对比
+具身智能之心
+www.zdjszx.com
+CoT能力:
+也为下面的RT-H 做了个铺垫
+RT-H: Action Hierarchies Using Language
+
+Open-VLA的性能对比
+具身智能之心
+www.zdjszx.com
+CoT能力:
+
+Open-VLA的性能对比
+具身智能之心
+www.zdjszx.com
+Bridge Data
+和Google Robot:
+
+Open-VLA的性能对比
+具身智能之心
+www.zdjszx.com
+其他构型
+上:
+
+Open-VLA的性能对比
+具身智能之心
+www.zdjszx.com
+训练方案:
+
+Open-VLA的性能对比
+具身智能之心
+www.zdjszx.com
+测试方案:
+
+公众号
+B站
+知识星球
+视频号
+
+<!-- course-full-migration:phyai:具身智能VLA算法与实战教程-840dd7ff -->
+## 深蓝学院 / 自动驾驶之心课程讲义 · 20250120-具身智能VLA算法与实战教程（视频+答疑）-ok · 6 MDT算法详解
+
+2.6 MDT算法详解
+主  讲:Perry老师
+公众号:具身智能之心
+
+主要内容
+1 算法动机&开创性思路
+2 主体结构
+3 损失函数
+4 性能对比
+
+算法动机&
+开创性思路01
+
+MDT的背景
+具身智能之心
+www.zdjszx.com
+Motivati
+on
+VLA 工作中目前来讲最有意思的一篇工作,关注的是这样一个问题:
+什么叫少量语言标注呢?这就需要回到CALVIN这个数据集的构建过程
+
+MDT的背景
+具身智能之心
+www.zdjszx.com
+Motivati
+on
+什么叫少量语言标注呢?这就需要回到CALVIN这个数据集的构建过程
+只有1%的数据有语言标注通过VR头显的方式采集数据
+
+MDT的背景
+具身智能之心
+www.zdjszx.com
+Motivati
+on
+只有1%的数据有语言标注
+意味着只有 1% 的数据被用来训练 VLA 的模型了
+如何使用剩下的99%Play data?
+
+主体结构02
+
+MDT的主体结构
+具身智能之心
+www.zdjszx.com
+问题
+定义
+把VLA 中的L重新定义为了Goal
+
+MDT的主体结构
+具身智能之心
+www.zdjszx.com
+为什么
+也要这
+么做?
+在语言标注很少的情况下,
+换了一个处理问题的思路
+1. 把所有的语言换成Goal图片
+[假设1] 语言指令本身也是Goal的一个
+表示,因此,选择未来的图片作为Goal
+没有问题
+2. 对于有语言标注的数据,额外引入
+了一个文本指令和goal 图片的对齐loss,
+由于文本和 goal 图片都可以过一个clip,
+因此对齐就相对比较容易
+问题的核心其实就是右边的两句话,在理解右边的话的基础上,我们继续模型的细节
+
+MDT的主体结构
+具身智能之心
+www.zdjszx.com
+编码器
+不知道大家是否熟悉
+绿色的部分
+2.1&2.2的时候就
+已经和大家讲过
+这里的操作了
+红色部分
+为了方便对齐,
+只用了CLIP的encoder
+ResNet
+Voltron & Perceiver
+
+MDT的主体结构
+具身智能之心
+www.zdjszx.com
+编码器
+Voltron
+
+MDT的主体结构
+具身智能之心
+www.zdjszx.com
+Multimodal
+Encoder
+这个玩意儿是为了干啥列?
+
+MDT的主体结构
+具身智能之心
+www.zdjszx.com
+Multimodal
+Encoder
+1. 额外引入一个decoder,
+2. 预测未来三帧的重建误差
+
+MDT的主体结构
+具身智能之心
+www.zdjszx.com
+Multimodal
+Encoder
+这个玩意儿是为了干啥列?
+
+MDT的主体结构
+具身智能之心
+www.zdjszx.com
+Multimodal
+Encoder
+用了对比学习的损失
+
+MDT的主体结构
+具身智能之心
+www.zdjszx.com
+Multimodal
+Encoder
+用了对比学习的损失
+
+MDT的主体结构
+具身智能之心
+www.zdjszx.com
+GPT
+Diffusion
+Policy
+Goal + State Action noise
+AdaLN block
+
+MDT的主体结构
+具身智能之心
+www.zdjszx.com
+GPT
+Diffusion
+Policy
+AdaLN block
+Scaling Diffusion Policy in Transformer to 1 Billion Parameters for Robotic Manipulation
+
+损失函数03
+
+MDT的损失函数
+具身智能之心
+www.zdjszx.com
+
+性能对比04
+
+MDT的性能对比
+具身智能之心
+www.zdjszx.com
+实验环境
+
+MDT的性能对比
+具身智能之心
+www.zdjszx.com
+LIBERO
+
+MDT的性能对比
+具身智能之心
+www.zdjszx.com
+CALVIN
+
+MDT的性能对比
+具身智能之心
+www.zdjszx.com
+Real World
+
+MDT的未来改进1:
+具身智能之心
+www.zdjszx.com
+对齐是有问题的,会存在不同的语言
+指令的Goal是一致的
+
+MDT的未来改进2:
+具身智能之心
+www.zdjszx.com
+在ABC-D的任务上的剧烈性能下降,虽然MDT这种做法非常有价值,但是如何把这种价值
+的泛化性做上去也是一个很值得关注的点
+
+公众号
+B站
+知识星球
+视频号
+
+<!-- course-full-migration:phyai:具身智能VLA算法与实战教程-3a7b494b -->
+## 深蓝学院 / 自动驾驶之心课程讲义 · 20250120-具身智能VLA算法与实战教程（视频+答疑）-ok · 7 RDT算法详解
+
+2.7 RDT算法详解
+主  讲:Perry老师
+公众号:具身智能之心
+
+主要内容
+1 算法动机&开创性思路
+2 主体结构
+3 损失函数
+4 性能对比
+
+算法动机&
+开创性思路01
+
+RDT的背景
+具身智能之心
+www.zdjszx.com
+Motivati
+on
+1.  双臂机械臂的action的多峰
+
+RDT的背景
+具身智能之心
+www.zdjszx.com
+Motivati
+on
+2.  大数据集里面没有双臂的数据
+
+RDT的背景
+具身智能之心
+www.zdjszx.com
+Motivati
+on
+3.  异构的工作开始走向舞台
+Scaling Proprioceptive-Visual Learning with Heterogeneous
+Pre-trained Transformers
+One Policy to Run Them All: an End-to-end Learning
+Approach to Multi-Embodiment Locomotion
+
+主体结构02
+
+RDT的主体结构
+具身智能之心
+www.zdjszx.com
+问题
+定义
+
+RDT的主体结构
+具身智能之心
+www.zdjszx.com
+问题
+定义
+Data
+Scarcity
+
+RDT的主体结构
+具身智能之心
+www.zdjszx.com
+问题
+定义
+
+RDT的主体结构
+具身智能之心
+www.zdjszx.com
+Input
+
+RDT的主体结构
+具身智能之心
+www.zdjszx.com
+Input
+
+RDT的主体结构
+具身智能之心
+www.zdjszx.com
+Archite
+ctur
+
+RDT的主体结构
+具身智能之心
+www.zdjszx.com
+Archite
+ctur
+QKNorm
+
+RDT的主体结构
+具身智能之心
+www.zdjszx.com
+Archite
+ctur
+RMSNorm
+LayerNorm 改变信号的幅度信息
+这种对幅度的改变破坏了时序中关键的趋势信息
+RDT是绝对值位控
+
+RDT的主体结构
+具身智能之心
+www.zdjszx.com
+Archite
+ctur
+MLP 而不是单一线性层
+
+RDT的主体结构
+具身智能之心
+www.zdjszx.com
+Archite
+ctur
+AIC
+
+RDT的主体结构
+具身智能之心
+www.zdjszx.com
+United
+Space
+
+RDT的主体结构
+具身智能之心
+www.zdjszx.com
+Data
+
+RDT的主体结构
+具身智能之心
+www.zdjszx.com
+Data
+
+损失函数03
+
+RDT的损失函数
+具身智能之心
+www.zdjszx.com
+和Diffusion工作
+loss一致
+
+性能对比04
+
+RDT的性能对比
+具身智能之心
+www.zdjszx.com
+实验环境
+
+RDT的性能对比
+具身智能之心
+www.zdjszx.com
+实验设定
+Q1: Can RDT zero-shot generalize to unseen objects and scenes?
+Q2: How effective is RDT's zero-shot instruction-following capability for
+unseen modalities?
+Q3: Can RDT facilitate few-shot learning for previously unseen skills?
+Q4: Is RDT capable of completing tasks that require delicate operations?
+Q5: Are large model sizes, extensive data, and diffusion modeling helpful
+for RDT's performance?
+泛化性
+泛化性
+few-shot skill学习
+更精细任务
+scaling的能力
+
+RDT的性能对比
+具身智能之心
+www.zdjszx.com
+实验设定
+Q1: Can RDT zero-shot generalize to unseen objects and scenes?
+
+RDT的性能对比
+具身智能之心
+www.zdjszx.com
+实验设定
+Q2: How effective is RDT's zero-shot instruction-following
+capability for unseen modalities?
+
+RDT的性能对比
+具身智能之心
+www.zdjszx.com
+实验设定
+Q3: Can RDT facilitate few-shot learning for previously unseen
+skills?
+
+RDT的性能对比
+具身智能之心
+www.zdjszx.com
+实验设定
+Q4: Is RDT capable of completing tasks that require delicate
+operations?
+
+RDT的性能对比
+具身智能之心
+www.zdjszx.com
+实验设定
+Q5: Are large model sizes, extensive data, and diffusion
+modeling helpful for RDT's performance?
+
+公众号
+B站
+知识星球
+视频号
+
+<!-- course-full-migration:phyai:具身智能VLA算法与实战教程-77328297 -->
+## 深蓝学院 / 自动驾驶之心课程讲义 · 20250120-具身智能VLA算法与实战教程（视频+答疑）-ok · 1&3.2
+
+3.1 显式端到端VLA
+主  讲:Perry老师
+公众号:具身智能之心
+
+主要内容
+1 视频生成GOAL
+2 基于GOAL的逆运动学求解
+
+视频生成GOAL01
+
+视频生成Goal
+具身智能之心
+www.zdjszx.com
+市面上有这么多VLA
+没有一个系统的分类
+初学者的难题
+抛弃掉一切模型架构上的差异,我们从模型功能上进行分类
+???1. 黑盒
+2. 可解释
+明确生成了未来机械臂如何运动的图像
+
+视频生成Goal
+具身智能之心
+www.zdjszx.com
+市面上有这么多VLA
+没有一个系统的分类
+初学者的难题
+抛弃掉一切模型架构上的差异,我们从模型功能上进行分类
+???1.
+2.
+明确生成了未来机械臂如何运动的图像
+???
+显式
+隐式
+3.      至于分层端到端后面再给大家讲,防止引发混淆
+
+视频生成Goal
+具身智能之心
+www.zdjszx.com
+明确生成了未来机械臂如何运动的图像
+???
+显式
+从控制的
+角度理解
+
+视频生成Goal
+具身智能之心
+www.zdjszx.com
+明确生成了未来机械臂如何运动的图像
+???
+显式
+Sora
+
+基于Goal的
+逆运动学求解01
+
+逆运动学
+具身智能之心
+www.zdjszx.com
+明确生成了未来机械臂如何运动的图像
+???
+显式
+逆向运动学
+
+3.2 UniPi: 开山之作
+主  讲:Perry老师
+公众号:具身智能之心
+
+主要内容
+1 算法动机&开创性思路
+2 主体结构
+3 损失函数
+4 性能对比
+
+算法动机&
+开创性思路01
+
+UniPi的背景
+具身智能之心
+www.zdjszx.com
+
+UniPi的背景
+具身智能之心
+www.zdjszx.com
+Motivation
+
+UniPi的背景
+具身智能之心
+www.zdjszx.com
+General
+Purpose
+!!!!
+
+主体结构02
+
+UniPi的结构
+具身智能之心
+www.zdjszx.com
+Definition
+
+UniPi的结构
+具身智能之心
+www.zdjszx.com
+Video
+Generation
+
+UniPi的结构
+具身智能之心
+www.zdjszx.com
+Video
+Generatio
+n
+把第一帧也作为显示的条件
+
+UniPi的结构
+具身智能之心
+www.zdjszx.com
+Video
+Generatio
+n
+保证时序的平滑
+
+UniPi的结构
+具身智能之心
+www.zdjszx.com
+IDM
+
+UniPi的结构
+具身智能之心
+www.zdjszx.com
+IDM
+!!!! 重点
+用于训练Inverse Dynamics的是GT而不是生成的图
+像
+
+性能对比04
+
+UniPi的性能对比
+具身智能之心
+www.zdjszx.com
+环境
+
+UniPi的性能对比
+具身智能之心
+www.zdjszx.com
+Seen/
+Unseen比
+较
+
+UniPi的性能对比
+具身智能之心
+www.zdjszx.com
+多任务
+
+UniPi的性能对比
+具身智能之心
+www.zdjszx.com
+Abaltion
+
+UniPi的性能对比
+具身智能之心
+www.zdjszx.com
+多任务
+
+UniPi的性能对比
+具身智能之心
+www.zdjszx.com
+对于新环
+境的适应
+能力
+&
+生成质量
+
+具身智能之心
+打造行业领先的技术与产业交流平台
+公众号
+干货每日放送
+B站
+不定期直播
++
+最新视频
+知识星球
+海量图文教程和
+PAPER
+分享
+视频号
+技术视频一站式分享
+
+<!-- course-full-migration:phyai:具身智能VLA算法与实战教程-53e5c0d7 -->
+## 深蓝学院 / 自动驾驶之心课程讲义 · 20250120-具身智能VLA算法与实战教程（视频+答疑）-ok · 3 Robodreamer算法详解
+
+3.3 Robodreamer: 组合泛化
+主  讲:Perry老师
+公众号:具身智能之心
+
+主要内容
+1 算法动机&开创性思路
+2 主体结构
+3 损失函数
+4 性能对比
+
+算法动机&
+开创性思路01
+
+Robodreamer的背景
+具身智能之心
+www.zdjszx.com
+ICML24
+
+Robodreamer的背景
+具身智能之心
+www.zdjszx.com
+ICML24
+通过组合的方式学会泛化
+为什么?
+
+Robodreamer的背景
+具身智能之心
+www.zdjszx.com
+ICML24
+通过组合的方式学会泛化
+为什么?
+https://www.roboticsproceedings.org/rss20/p013.pdf
+
+Robodreamer的背景
+具身智能之心
+www.zdjszx.com
+ICML24
+通过组合的方式学会泛化
+通过什么角度呢?
+Diffusion
+Model
+语言的指令 容易 让生成的视频 出错
+
+Robodreamer的背景
+具身智能之心
+www.zdjszx.com
+ICML24
+通过组合的方式学会泛化
+通过什么角度呢?
+Diffusion
+Model
+语言的指令 容易 让生成的视频 出错
+https://arxiv.org/pdf/2312.11598
+类似的工作
+
+主体结构02
+
+RoboDreamer的结构
+具身智能之心
+www.zdjszx.com
+Definition
+1. 语言上:根据语法规则解耦
+2. 视觉上:多模态
+
+RoboDreamer的结构
+具身智能之心
+www.zdjszx.com
+Text Parser Compositional Generation Multi-modal Composition
+
+RoboDreamer的结构
+具身智能之心
+www.zdjszx.com
+Text Parser
+问题
+方案
+
+RoboDreamer的结构
+具身智能之心
+www.zdjszx.com
+Compositional Generation
+训了多个denoise的网络
+
+RoboDreamer的结构
+具身智能之心
+www.zdjszx.com
+Compositional Generation
+
+RoboDreamer的结构
+具身智能之心
+www.zdjszx.com
+Compositional Generation
+
+RoboDreamer的结构
+具身智能之心
+www.zdjszx.com
+Multi-modal Composition
+处理额外的多模态的输入
+
+性能对比04
+
+RoboDreamer的性能对比
+具身智能之心
+www.zdjszx.com
+1. 整个框架的zero-shot能力如何?
+2. 组合泛化到底有没有用?
+3. 用在机器人上怎么样?
+
+RoboDreamer的性能对比
+具身智能之心
+www.zdjszx.com
+1. 整个框架的zero-shot能力如何?
+2. 组合泛化到底有没有用?
+
+RoboDreamer的性能对比
+具身智能之心
+www.zdjszx.com
+1. 整个框架的zero-shot能力如何?
+2. 组合泛化到底有没有用?
+
+RoboDreamer的性能对比
+具身智能之心
+www.zdjszx.com
+1. 整个框架的zero-shot能力如何?
+2. 组合泛化到底有没有用?
+
+RoboDreamer的性能对比
+具身智能之心
+www.zdjszx.com
+1. 整个框架的zero-shot能力如何?
+2. 组合泛化到底有没有用?
+
+RoboDreamer的性能对比
+具身智能之心
+www.zdjszx.com
+3. 用在机器人上怎么样?
+
+RoboDreamer有什么问题?
+具身智能之心
+www.zdjszx.com
+将规则引入VLA?
+目的是要泛化
+但是 有很多局限性
+1. 能不能把显式的规则变成隐式的?
+2. 如何帮助VLA模型学会推理,meta-learning?
+
+具身智能之心
+打造行业领先的技术与产业交流平台
+公众号
+干货每日放送
+B站
+不定期直播
++
+最新视频
+知识星球
+海量图文教程和
+PAPER
+分享
+视频号
+技术视频一站式分享
+
+<!-- course-full-migration:phyai:具身智能VLA算法与实战教程-e12a9bbd -->
+## 深蓝学院 / 自动驾驶之心课程讲义 · 20250120-具身智能VLA算法与实战教程（视频+答疑）-ok · 1&4.2
+
+4.1 分层端到端VLA
+主  讲:Perry老师
+公众号:具身智能之心
+
+分层端到端VLA
+具身智能之心
+www.zdjszx.com
+Helix
+我们为什么要
+双层架构?
+1. S1 泛化性太差;
+2. S2推理时间太长
+
+分层端到端VLA
+具身智能之心
+www.zdjszx.com
+Helix
+我们为什么要
+双层架构?
+1. S1 泛化性太差
+2. S2推理时间太长
+
+分层端到端VLA
+具身智能之心
+www.zdjszx.com
+Helix
+双层架构和pi0
+有什么不同?
+
+4.2 LCB算法
+主  讲:Perry老师
+公众号:具身智能之心
+
+主要内容
+1 算法动机&开创性思路
+2 主体结构
+3 损失函数
+4 性能对比
+
+算法动机&
+开创性思路01
+
+LCB的背景
+具身智能之心
+www.zdjszx.com
+
+LCB的背景
+具身智能之心
+www.zdjszx.com
+对比
+
+LCB的背景
+具身智能之心
+www.zdjszx.com
+前期的相关工作
+LISA
+
+主体结构02
+
+LCB的主体结构
+具身智能之心
+www.zdjszx.com
+Data Collection:
+Chat-like
+
+LCB的主体结构
+具身智能之心
+www.zdjszx.com
+Data Collection:
+Chat-like
+
+LCB的主体结构
+具身智能之心
+www.zdjszx.com
+Data Collection:
+Reasoning
+
+LCB的主体结构
+具身智能之心
+www.zdjszx.com
+Data Collection:
+Long-horizon
+
+LCB的主体结构
+具身智能之心
+www.zdjszx.com
+
+LCB的主体结构
+具身智能之心
+www.zdjszx.com
+
+损失函数03
+
+LCB的损失函数
+具身智能之心
+www.zdjszx.com
+核心
+
+性能对比04
+
+LCB的性能对比
+具身智能之心
+www.zdjszx.com
+
+LCB的性能对比
+具身智能之心
+www.zdjszx.com
+
+LCB的性能对比
+具身智能之心
+www.zdjszx.com
+
+具身智能之心
+打造行业领先的技术与产业交流平台
+公众号
+干货每日放送
+B站
+不定期直播
++
+最新视频
+知识星球
+海量图文教程和
+PAPER
+分享
+视频号
+技术视频一站式分享
+
+<!-- course-full-migration:phyai:具身智能VLA算法与实战教程-b1a4b352 -->
+## 深蓝学院 / 自动驾驶之心课程讲义 · 20250120-具身智能VLA算法与实战教程（视频+答疑）-ok · 3 Robodual算法详解
+
+4.3 Robodual算法详解
+主  讲:Perry老师
+公众号:具身智能之心
+
+主要内容
+1 算法动机&开创性思路
+2 主体结构
+3 损失函数
+4 性能对比
+
+算法动机&
+开创性思路01
+
+Robodual的背景
+具身智能之心
+www.zdjszx.com
+
+Robodual的背景
+具身智能之心
+www.zdjszx.com
+LCB HiRT
+
+Robodual的背景
+具身智能之心
+www.zdjszx.com
+LCB
+上下层的衔接是
+通过 迫使VLM输出的ACT token
+和下游小模型的clip loss 实现上下游的
+协同
+
+Robodual的背景
+具身智能之心
+www.zdjszx.com
+HiRT
+上下层的衔接是
+通过 VLM的buffer 和当前观测RGB
+的相似程度衔接
+
+Robodual的背景
+具身智能之心
+www.zdjszx.com
+HiRT
+上下层的衔接是
+用OpenVLA作为 backbone,
+将openvla的输出的crose action也作为
+了condition,去衔接上下层
+
+主体结构02
+
+Robodual的主体结构
+具身智能之心
+www.zdjszx.com
+
+Robodual的主体结构
+具身智能之心
+www.zdjszx.com
+
+Robodual的主体结构
+具身智能之心
+www.zdjszx.com
+
+Robodual的主体结构
+具身智能之心
+www.zdjszx.com
+
+Robodual的主体结构
+具身智能之心
+www.zdjszx.com
+
+Robodual的主体结构
+具身智能之心
+www.zdjszx.com
+
+损失函数03
+
+Robodual的主体结构
+具身智能之心
+www.zdjszx.com
+
+Robodual的主体结构
+具身智能之心
+www.zdjszx.com
+
+性能对比04
+
+Robodual的性能对比
+具身智能之心
+www.zdjszx.com
+CALVIN
+
+Robodual的性能对比
+具身智能之心
+www.zdjszx.com
+Real-World
+1) position variation,
+2) visual distractions,
+3) unseen background
+4) novel objects.
+
+Robodual的性能对比
+具身智能之心
+www.zdjszx.com
+Training Efficiency
+
+具身智能之心
+打造行业领先的技术与产业交流平台
+公众号
+干货每日放送
+B站
+不定期直播
++
+最新视频
+知识星球
+海量图文教程和
+PAPER
+分享
+视频号
+技术视频一站式分享
+
+<!-- course-full-migration:phyai:具身智能VLA算法与实战教程-ec4960ba -->
+## 深蓝学院 / 自动驾驶之心课程讲义 · 20250120-具身智能VLA算法与实战教程（视频+答疑）-ok · 4 Pi0-CogACT算法详解
+
+4.4 Pi0/CogACT算法详解
+主  讲:Perry老师
+公众号:具身智能之心
+
+主要内容
+1 算法动机&开创性思路
+2 主体结构
+3 损失函数
+4 性能对比
+
+算法动机01
+
+Pi0的动机
+具身智能之心
+www.zdjszx.com
+3个核心
+1. 大的数据
+2. 合理的模型架构
+3. 合理的训练策略
+
+主体结构02
+
+Pi0的主体结构
+具身智能之心
+www.zdjszx.com
+架构
+MoE
+用两个专家实现 大脑 + 小脑的结合
+
+Pi0的主体结构
+具身智能之心
+www.zdjszx.com
+架构
+MoE
+用两个专家实现 大脑 + 小脑的结合
+在处理文本和图像 token 时,用的是原模型的参数;
+在处理 action token 时,则用新初始化的 action expert 的参数;
+
+Pi0的主体结构
+具身智能之心
+www.zdjszx.com
+架构
+MoE
+不同expert之间相当于是 causal attention
+用两个专家实现 大脑 + 小脑的结合
+
+Pi0的主体结构
+具身智能之心
+www.zdjszx.com
+架构
+MoE
+用两个专家实现 大脑 + 小脑的结合
+
+Pi0的主体结构
+具身智能之心
+www.zdjszx.com
+训练策略
+Pre-
+training
++
+Post-
+training
+
+Pi0的主体结构
+具身智能之心
+www.zdjszx.com
+训练策略
+Pre-
+training
++
+Post-
+training
+
+Pi0的主体结构
+具身智能之心
+www.zdjszx.com
+额外的case:
+Long-
+horizon
+
+Pi0的主体结构
+具身智能之心
+www.zdjszx.com
+推理
+
+性能对比04
+
+pi0的性能对比
+具身智能之心
+www.zdjszx.com
+
+pi0的性能对比
+具身智能之心
+www.zdjszx.com
+
+pi0的性能对比
+具身智能之心
+www.zdjszx.com
+
+pi0的性能对比
+具身智能之心
+www.zdjszx.com
+
+CogACT
+具身智能之心
+www.zdjszx.com
+
+CogACT
+具身智能之心
+www.zdjszx.com
+
+具身智能之心
+打造行业领先的技术与产业交流平台
+公众号
+干货每日放送
+B站
+不定期直播
++
+最新视频
+知识星球
+海量图文教程和
+PAPER
+分享
+视频号
+技术视频一站式分享
+
+<!-- course-full-migration:phyai:具身智能VLA算法与实战教程-95273938 -->
+## 深蓝学院 / 自动驾驶之心课程讲义 · 20250120-具身智能VLA算法与实战教程（视频+答疑）-ok · 1 VLA其他重要需求
+
+5.1 VLA其他重要需求
+主  讲:Perry老师
+公众号:具身智能之心
+
+主要内容
+1 是否支持3D特征
+2 是否支持跨构型泛化
+3 是否需要引入中间表征
+
+现有的架构
+具身智能之心
+www.zdjszx.com
+输入还可以更多?
+机械臂构型不一样怎么办?
+
+是否支持3D特征
+具身智能之心
+www.zdjszx.com
+3D Diffusion Policy:
+Generalizable Visuomotor Policy Learning via Simple 3D Representations
+
+是否支持3D特征
+具身智能之心
+www.zdjszx.com
+RoboUniView: Visual-Language Model with Unified
+View Representation for Robotic Manipulation
+
+是否支持3D特征
+具身智能之心
+www.zdjszx.com
+
+是否支持3D特征
+具身智能之心
+www.zdjszx.com
+Closed-Loop Visuomotor Control with Generative Expectation for Robotic
+Manipulation
+
+是否支持3D特征
+具身智能之心
+www.zdjszx.com
+SpatialVLA: Exploring Spatial Representations
+for Visual-Language-Action Mode
+
+是否支持3D特征
+具身智能之心
+www.zdjszx.com
+PointVLA: Injecting the 3D World into Vision-Language-Action Models
+
+是否支持跨构型泛化
+具身智能之心
+www.zdjszx.com
+
+是否支持跨构型泛化
+具身智能之心
+www.zdjszx.com
+
+是否需要引入中间表征
+具身智能之心
+www.zdjszx.com
+Any-point Trajectory Modeling for Policy Learning
+
+是否需要引入中间表征
+具身智能之心
+www.zdjszx.com
+Flow as the Cross-Domain Manipulation Interface
+
+是否需要引入中间表征
+具身智能之心
+www.zdjszx.com
+Gen2Act: Human Video Generation in Novel Scenarios enables
+Generalizable Robot Manipulation
+
+是否需要引入中间表征
+具身智能之心
+www.zdjszx.com
+General Flow as Foundation Affordance for Scalable
+Robot Learning
+
+是否需要引入中间表征
+具身智能之心
+www.zdjszx.com
+Motion Before Action: Diffusing Object Motion
+as Manipulation Condition
+
+是否需要引入中间表征
+具身智能之心
+www.zdjszx.com
+Diffusion Trajectory-guided Policy for Long-horizon
+Robot Manipulation
+
+More?
+具身智能之心
+www.zdjszx.com
+更加长时的任务?
+BOSS: Benchmark for Observation Space Shift in Long-Horizon Task
+
+More?
+具身智能之心
+www.zdjszx.com
+Reflective Planning: Vision-Language Models for Multi-Stage Long-Horizon Robotic Manipulation
+需要推理?
+
+具身智能之心
+打造行业领先的技术与产业交流平台
+公众号
+干货每日放送
+B站
+不定期直播
++
+最新视频
+知识星球
+海量图文教程和
+PAPER
+分享
+视频号
+技术视频一站式分享
 

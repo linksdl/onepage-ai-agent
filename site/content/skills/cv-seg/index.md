@@ -5,9 +5,9 @@ skill_id = "cv-seg"
 level = "基础"
 status = "learning"
 date = "2026-12-13"
-updated = "2026-12-13"
-updated_at = "2026-12-13 23:50"
-version = 10
+updated = "2026-12-14"
+updated_at = "2026-12-14 00:09"
+version = 16
 description = "图像分割：传统方法（KMeans 聚类分割、归一化图切割 N-cut）与深度学习方法（语义/实例/全景分割、转置卷积、FCN、U-Net），延伸到 Mask R-CNN、DeepLab 与 Segment Anything(SAM)。以动手学计算机视觉/深度学习分割章节为主体，含公式、图、代码与面试追问链。"
 math = true
 +++
@@ -1346,6 +1346,2296 @@ d2l.show_images(imgs[::3] + imgs[1::3] + imgs[2::3], 3, n, scale=2);
 
 **〔paddle〕**
 [Discussions](https://discuss.d2l.ai/t/11811)
+
+<!-- course-full-migration:autodrive:首个基于Transformer的分割检测+视觉大模型视频课程-f1e1b2c2 -->
+## 深蓝学院 / 自动驾驶之心课程讲义 · 20230908-首个基于Transformer的分割检测+视觉大模型视频课程 · 第七章 课程作业解答
+
+主  讲:Tiger
+公众号:自动驾驶之心
+基于Transformer的分割检测与视觉大模型
+第七讲: 课程练习题与项目作业
+
+目录
+自动驾驶之心
+1, 课堂问题解答。
+2, 课程作业的任务要求。
+3, 课程作业的代码解答。
+
+目录
+自动驾驶之心
+1, 课堂问题解答。
+2, 课程作业的任务要求。
+3, 课程作业的代码解答。
+
+课程作业答案
+自动驾驶之心
+1,简要介绍RCNN系列方法和Query-Based Transformer方
+法,在检测和分割任务上,有哪些相同点与不同点。
+- 相同点:框架,输出
+- 不同点:anchor的设计,object query,端到端输出。
+
+课程作业答案
+自动驾驶之心
+2,Deformable DETR中提出的Deformable Attention 和
+Transformer的Self-Attention的区别和联系。
+- Q,K,V 的定义。
+- Deformable Attention 中的Offset的预测,以及多尺度的输出。
+- Sparse and Dense。
+
+课程作业答案
+自动驾驶之心
+3,Mask2Former 是从DETR框架扩展来的,其主要改进的点在哪里。
+- 改进的Masked Cross Attention。
+- Pixel Decoder。
+- 去掉了额外的box head。
+-更多的工程优化细节。
+
+课程作业答案
+自动驾驶之心
+4,相对于RCNN-based方法,使用Query Based Video Instance Segmentation的优
+势是什么?
+-输出分辨率
+-预训练模型
+-直接用object query做匹配
+
+课程作业答案
+自动驾驶之心
+5,简要介绍DETR的工作原理,以及object query的意义和优化方法。
+- 基础知识,面试必备
+
+课程作业答案
+自动驾驶之心
+6,简要介绍Sparse RCNN 中的提出的Dynamic Convolution 和 Cross Attention的联系与区别。
+- 本质上是类似的,但是Dynamic Convolution 比CA 更细粒度一些。
+- 公式上的不同。
+
+课程作业答案
+自动驾驶之心
+7,介绍Open Vocabulary Object Detection 的定义与意义。
+定义:注意与open-set/zero-shot的区别。
+意义:增加识别的范围。
+参考文献:https://arxiv.org/pdf/2306.15880.pdf
+
+课程作业答案
+自动驾驶之心
+8,介绍CLIP的损失函数以及CLIP的用法。如何使用CLIP模
+型来实现Open Vocabulary Detection 和 Segmentation。
+CLIP:对比损失函数。
+CLIP 用到Det和Seg的关键:如何更好地对齐VLM的文本特征空间与图像特征空间。
+
+课程作业答案
+自动驾驶之心
+9,介绍SAM的模型的基本原理 以及 SAM 可行应用场景有哪些。
+1, Promptable Transformer Decoder
+2, 应用场景:医疗图像,遥感图像,视频分析
+
+课程作业答案
+自动驾驶之心
+10,简单总结下基于Transformer的Referring Segmentation的基本框架。
+1, Two-stream Framework.
+2, Encoder Fusion.
+3, Language-aware vision feature fusion.
+
+目录
+自动驾驶之心
+1, 课堂问题解答。
+2, 课程作业的任务要求。
+3, 课程作业的代码解答。
+
+课程作业的任务要求
+自动驾驶之心
+课程作业任务要求:
+1,使用mmdet-3.1.0 的框架复现YOSO 论文(CVPR-22)
+2,使用YOSO的模型,参考Tube-Link (ICCV-23)论文的开源代码,将其扩展到
+Video Instance Segmentation 任务上。
+
+课程作业的任务要求
+自动驾驶之心
+1,轻量级的全景分割/实例分割模型。
+2,使用K-Net的思路,使用轻量级的
+cross-attention head 去更新对应的
+query。
+3,在实时的全景分割任务上取得领
+先的效果。
+
+课程作业的任务要求
+自动驾驶之心
+
+课程作业的任务要求
+自动驾驶之心
+Tube-Link: A Flexible Cross Tube Framework for Universal Video Segmentation, ICCV-2023
+
+课程作业的任务要求
+自动驾驶之心
+复现论文的Tips
+-尝试单步调试原始论文代码(YOSO),Detectron2 的代码。
+-学习自己的代码框架(mmdet),理解代码框架的输入与输出。
+-对齐不同代码库的API。
+-对齐两个不同代码库的损失函数,以及模型结构。
+-对齐测试函数。
+
+目录
+自动驾驶之心
+1, 课堂问题解答。
+2, 课程作业的任务要求。
+3, 课程作业的代码解答。
+
+自动驾驶与计算机视觉
+日常干货分享
+加入自动驾驶之心知识星球,
+获取更多硬核干货
+
+<!-- course-full-migration:autodrive:首个基于Transformer的分割检测+视觉大模型视频课程-b7cc4356 -->
+## 深蓝学院 / 自动驾驶之心课程讲义 · 20230908-首个基于Transformer的分割检测+视觉大模型视频课程 · 第3节 基于Transformer 的分割与检测方法
+
+主 讲:Tiger
+公众号:自动驾驶之心
+基于Transformer的分割检测与视觉大模型
+第三讲: 基于Transformer的分割检测方法
+
+自动驾驶之心
+全栈知识矩阵
+公众号
+干货每日放送
+B站
+不定期直播
++
+最新视频
+知识星球
+海量图文教程和
+P
+aper
+分享
+视频号
+技术视频一站式分享
+
+Outline
+1,背景介绍
+2,基于Transformer的检测与分割框架的总体架构设计 (重点)
+3,基于Transformer的检测方法介绍 (重点)
+4,基于Transformer的语义/实例/全景分割方法介绍 (重点)
+5,总结与代码实战 (重点)
+自动驾驶之心
+
+Goal Of This Lecture
+1,理解和掌握基于Transformer的目标检测算法。(重点)
+2,理解和掌握基于Transformer的语义分割算法。(重点)
+3,理解和掌握基于Transformer的实例分割算法。(重点)
+4,理解和掌握基于Transformer的全景分割算法。(重点)
+5,系统总结与梳理常用的检测和分割方法的设计技巧。
+自动驾驶之心
+
+Outline
+1,背景介绍
+2,基于Transformer的检测与分割框架的总体架构设计 (重点)
+3,基于Transformer的检测方法介绍 (重点)
+4,基于Transformer的语义/实例/全景分割方法介绍 (重点)
+5,总结与代码实战 (重点)
+自动驾驶之心
+
+背景介绍
+自动驾驶之心
+优点:
+1. 纯Transformer的架构
+2. 很容易增大模型的容量。
+3. 相比于CNN,其效果更强。
+缺点:
+1. 计算代价大.
+2. 需要数据多.
+3. 需要更强的优化器以及数据增强.
+An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale, ICLR-2021
+
+背景介绍
+自动驾驶之心Pyramid Vision Transformer: A Versatile Backbone for Dense Prediction without Convolutions ICCV-2021
+1,首次提出了Pyramid Transformer的架构和概念
+示意图。
+2,提出了Spatial-Reduction Attention 模块来进一
+步地减少计算的量。
+3,标准化了后续的基于Pyramid Backbone的工作
+(实验设计和骨干网络设计)。
+
+背景介绍
+自动驾驶之心Pyramid Vision Transformer: A Versatile Backbone for Dense Prediction without Convolutions ICCV-2021
+
+背景介绍
+自动驾驶之心Swin Transformer: Hierarchical Vision Transformer using Shifted Windows, ICCV-2021
+1,Pyramid 结构(层次结构)
+2,提出了Shift Window Attention (减小计算量的同时提升了
+上下文建模的能力)
+
+背景介绍
+自动驾驶之心Swin Transformer: Hierarchical Vision Transformer using Shifted Windows, ICCV-2021
+
+背景介绍
+自动驾驶之心
+优点:
+1, 简单,不需要anchor。
+2, 使用二部图匹配来进行端到端的训练。
+3,  可以扩展到全景分割的框架。
+缺点:
+1, 需要更长的时间才能收敛。
+2, 训练分割模型是两阶段训练的策略。
+3, 性能上和anchor-based的方法还有不少差距。
+End-to-End Object Detection with Transformers ECCV-2020
+
+基于Transformer的检测与分割框架的总体架构设计
+自动驾驶之心
+1, Modeling Global Context.  -> Transformer 中的Self-Attention Layers
+2, Modeling Instance Mask Representation. -> 直接作用与object query 上
+3, Modeling Mask-Fusion For Panoptic Segmentation. -> 在Transformer的Decoder段直接融
+合Thing 和Stuff 的信息。
+4, Encoder-Decoder Architecture.  -> 沿用到了Transformer的框架中,多了object query。
+5, Proposal Network Design. -> 直接用Transformer Decoder + object query 替代掉
+6, One to Many Label Assignment. -> 使用了One to One Label Assignment + 二部图匹配的
+策略
+
+基于Transformer的检测与分割框架的总体架构设计
+自动驾驶之心
+The Meta-Architecture Components:
+1, Backbone(骨干网络) and Neck (FPN)-> feature extraction.
+2, Object query to represent each instance. (Query的实例化表示)
+3, Decoder for query and feature interaction. (Query和特征在Decoder端的交互)
+.
+1. Transformer-Based Visual Segmentation: A Survey,
+arxiv, 2023.
+
+基于Transformer的检测与分割框架的总体架构设计
+自动驾驶之心
+4, Cascaded architecture to refine query feature. (级联的检测框架)
+5, Pure mask classification loss or With Box Loss. (损失函数均以优化query为目标)
+6, Simple extension for video segmentation via carrying out cross-attention between multiple frames
+and the same queries. (很容易扩展到Video或者多模态任务)
+1. Transformer-Based Visual Segmentation: A Survey,
+arxiv, 2023.
+
+Outline
+1,背景介绍
+2,基于Transformer的检测与分割框架的总体架构设计 (重点)
+3,基于Transformer的检测方法介绍 (重点)
+4,基于Transformer的语义/实例/全景分割方法介绍 (重点)
+5,总结与代码实战 (重点)
+自动驾驶之心
+
+Deformable DETR
+自动驾驶之心
+研究动机:
+1,DETR训练收敛较慢问题。(500 epochs to converge)
+2,DETR的单一特征尺度问题,导致小目标检测效果变差。
+3,Cross Attention的计算复杂度较高,尤其对于高分辨率
+的特征图,因此直接使用FPN结构会造成巨大的计算复杂
+度。
+
+Deformable DETR
+自动驾驶之心
+Deformable DETR
+1,Deformable Attention.
+2,Multi-Scale Deformable Attention in Encoder
+and Decoder.
+3,A simple and effective iterative bounding box
+refinement module.
+
+Deformable DETR
+自动驾驶之心
+Deformable Attention Module
+Reference Point:参考点
+输出的attention map
+
+Deformable DETR
+自动驾驶之心
+Multi-scale Deformable Attention Module
+Deformable Transformer Encoder
+Deformable Transformer Decoder
+适用于多尺度的Deformable Attention 模块
+
+Deformable DETR
+自动驾驶之心
+额外的一些改进策略
+Iterative Bounding Box Refinement
+Two-Stage Deformable DETR
+each decoder layer refines the bounding boxes based on
+the predictions from the previous layer.
+1, Deformable DETR for generating region proposals
+as the first stage. (remove the decoder and
+form an encoder-only Deformable DETR)
+2, These proposal will be seen as object queries in
+anther
+Decoder for further refinement.
+训练的损失函数和DETR一样
+
+Deformable DETR
+自动驾驶之心
+
+Deformable DETR
+自动驾驶之心
+
+Sparse R-CNN
+自动驾驶之心
+研究动机:
+1. DETR 虽然简单,但训练收敛较慢问题。(500 epochs to converge)
+2. RCNN 系列训练收敛快,但是还是有不少精细化的设计。
+
+Sparse R-CNN
+自动驾驶之心
+1,可学习的框设计,Learnable proposal box.
+2,可学习的区域特征, Learnable proposal feature.
+3,动态交互的头部,Dynamic instance interactive
+head.
+类似于RPN,用于初始化目标的位置
+类似于Object Query,用于表征每个检测的实例
+类似于Cross Attention,用于更新Object Query
+
+Sparse R-CNN
+自动驾驶之心
+动态交互式的预测头部
+1,使用RoI的特征和proposal 特征 作为Dynamic
+Conventions的输入。
+2,用RoI的特征来加权 proposal 特征的。
+3,后续每个object feats 仍然经过了Self Attention 建模
+全局的信息交互。
+
+Sparse R-CNN
+自动驾驶之心
+
+Sparse R-CNN
+自动驾驶之心
+
+Cond-DETR
+自动驾驶之心
+研究动机:
+1,可视化实验发现cross attention中的每个 head 的 spatial attention map 都在尝试找物体的一个
+extremity 区域。
+2, 尝试DETR decoder cross-attention 的功能进行解耦,提出了conditional spatial embedding。
+
+Cond-DETR
+自动驾驶之心
+如何产生Conditional Query?
+1,learn the reference point as a parameter for each candidate
+box prediction
+2,or generate it from the corresponding object query.
+Conditional  DETR Decoder
+1,增加额外的spatial embedding,和content query embedding一起组合成
+为了conditional query embedding。
+2,spatial embedding 是由reference point (用于回顾box)和 content
+query embedding 一起产生。
+
+Cond-DETR
+自动驾驶之心
+
+DAB-DETR
+自动驾驶之心
+研究动机
+1,Object Query含义并不清楚,不可解释性质。
+2,DETR的模型收敛慢。
+
+DAB-DETR
+自动驾驶之心
+1,传统两阶段检测器中的anchor box可以引入到模型中作
+为位置先验。
+2,使得Object Query有了可解释性,为模型提供了位置先
+验,加速收敛。
+3,anchor box中的位置信息可以用来调制注意力图,并且
+采用逐层更新的策略。
+
+Hybrid-DETR
+自动驾驶之心
+研究动机:
+1,One-to-many 检测器的特征判别能力很强 (Fig-2 和 Fig-3)。
+2,如何把One-to-many 检测器和现有的Transformer-based 的检测器结合?
+
+Hybrid-DETR
+自动驾驶之心
+Collaborative Hybrid Assignments Training 训练策略
+增加额外的One-to-Many的检测头部来进一步的提升网络的判别能力。
+
+Hybrid-DETR
+自动驾驶之心
+1,在不同的baseline上都可以稳定提升。
+2,在很强的baseline上能取得STOA的效果。
+
+Group-DETR
+自动驾驶之心
+
+Outline
+1,背景介绍
+2,基于Transformer的检测与分割框架的总体架构设计 (重点)
+3,基于Transformer的检测方法介绍 (重点)
+4,基于Transformer的语义/实例/全景分割方法介绍 (重点)
+5,总结与代码实战 (重点)
+自动驾驶之心
+
+SETR
+自动驾驶之心
+研究动机和方法
+1,第一个尝试用ViT结构来做语义分割的
+论文。
+2,提了两种不同的简单有效的融合多尺
+度特征的方式。
+3,在多个语义分割数据集上取得了领先
+的效果。
+
+SETR
+自动驾驶之心
+
+Query Inst
+自动驾驶之心
+研究动机:
+1,如何把query-based的检测器扩展到实例
+分割任务上。
+2,如何建模实例分割的mask 表征?
+3,如何把先前的Cascaded 实例分割框架和
+Query-based detector 结合?
+
+Query Inst
+自动驾驶之心
+1,使用Dynamic Conv 把instance
+query和实例分割的RoI-based mask
+head 结合起来。
+2,使用shared Object Query 来表征实
+例分割掩码和实例的检测框。
+
+Query Inst
+自动驾驶之心
+
+SOLQ
+自动驾驶之心
+研究动机:
+1,如何更好扩展 DETR-based的 Instance
+Segmentation?
+2,探索使用Mask Encoding 的可能性。
+方法:
+1,直接去把query embedding 编码到一个向
+量上,使得这个向量去编码mask信息
+2,测试阶段可以直接用学好的字典去解码。
+3,论文探索了多个不同的编解码的方式。
+
+SOLQ
+自动驾驶之心
+
+Max-Deeplab
+自动驾驶之心
+研究动机:
+1,简化Panoptic Segmentation的
+流程。
+2,Fig.2 指出了目前两个不同的全
+景分割的方法潜在存在的问题。
+3,能否设计一个比DETR更简单的
+框架。
+
+Max-Deeplab
+自动驾驶之心
+方法总结:
+1,Dual-path transformer: 双路的Transformer 结构。
+2,Stacked decoder: 堆叠式的解码器
+P2M Attention / M2P Attention / M2M Attention
+3,Pure-Mask Output heads: 直接输出Mask,作为损失函数。
+4,Auxiliary losses: 辅助损失函数
+4.1: Instance discrimination loss
+4.2: Semantic segmentation
+4.3: Mask-ID cross-entropy loss
+
+Max-Deeplab
+自动驾驶之心
+
+Max-Deeplab
+自动驾驶之心
+
+MaskFormer
+自动驾驶之心
+研究动机:
+1,重新思考语义/全景分割问题
+2,是否Pure Mask的监督就能训练好DETR-based 的分
+割算法。
+3,Query-based 的语义分割方法能否战胜FCN-based
+的密集预测方法。
+
+MaskFormer
+自动驾驶之心
+方法:
+1,修改DETR;去掉复杂的FPN
+Decoder,增加了一个Pixel Decoder。
+2,直接使用Mask Loss,去掉了复杂
+的Box Loss。
+3,直接把object query embedding 与
+高分辨率的特征做内积输出对应的分
+割掩码。
+
+MaskFormer
+自动驾驶之心
+
+MaskFormer
+自动驾驶之心
+
+K-Net
+自动驾驶之心
+研究动机:
+1,如何构建一个Universal 的分割框架,
+能同时做三个不同的分割任务,并且可以
+去掉预测框?
+2,如何用统一的方式表征不同的分割任
+务?
+3,如何在建模全景分割的时候可以使得
+Thing和Stuff 可以互相促进?
+
+K-Net
+自动驾驶之心
+方法:
+1,Initial Kernel From FPN prediction kernel.
+2,Group Feature Assembling / Adaptive Feature Update/ Kernel Interaction.
+3,Cascaded Architecture with Pure Mask-based Hungarian Assignment.
+
+K-Net
+自动驾驶之心
+
+K-Net
+自动驾驶之心
+
+Mask2Former
+自动驾驶之心
+研究出发点:
+1, 探索是否存在一个Universal的框架可以使得各个分割任务上取
+得最好的效果。
+2, 探索一些优化的工程技巧来把性能进一步地提升。
+
+Mask2Former
+自动驾驶之心
+具体的方法:
+1,Masked attention: 使用Masked Attention 使得训练的时候attention 更关注于前景目标上。
+2,High-resolution features:使用高分辨特征来出最终掩码,使用多尺度的特征做Cross Attention。
+3,Improving training efficiency:使用点监督的方式来优化训练时的显存。
+
+Mask2Former
+自动驾驶之心
+
+Mask2Former
+自动驾驶之心
+
+Mask2Former
+自动驾驶之心
+
+kMax-Deeplab
+自动驾驶之心
+研究动机:
+1,使用K-Means的思想来替代掉Cross Attention。
+2,提出先聚类,在过self-attention的Cross Attention 设
+计。
+
+kMax-Deeplab
+自动驾驶之心
+方法:
+1,类似于Mask2Former的设计。
+2,axial block 作为 enhanced pixel
+decoder。
+
+kMax-Deeplab
+自动驾驶之心
+
+kMax-Deeplab
+自动驾驶之心
+
+Outline
+1,背景介绍
+2,基于Transformer的检测与分割框架的总体架构设计 (重点)
+3,基于Transformer的检测方法介绍 (重点)
+4,基于Transformer的语义/实例/全景分割方法介绍 (重点)
+5,总结与代码实战 (重点)
+自动驾驶之心
+
+总结
+自动驾驶之心
+Detection
+1,Deformable DETR: Deformable Transformers for End-to-End Object Detection
+(Sparse key and value feature sampling)
+2,Sparse R-CNN: End-to-End Object Detection with Learnable Proposals
+(Use RoI feature to refine Query)
+3,Conditional DETR for Fast Training Convergence
+(Add positional information into query)
+4,DAB-DETR: Dynamic Anchor Boxes are Better Queries for DETR
+(Add box information into query)
+5,DETRs with Collaborative Hybrid Assignments Training
+(Add one to many assignment for better feature localization)
+
+总结
+自动驾驶之心
+Segmentation
+1, MaX-DeepLab: End-to-End Panoptic Segmentation with Mask Transformers
+(First direct mask prediction with two-path transformer)
+2, MaskFormer: Per-Pixel Classification is Not All You Need for Semantic Segmentation
+(Pure mask classification loss is good enough)
+3, K-Net: Towards Unified Image Segmentation
+(Unified kernel updating and interaction for three different image segmentation)
+4, Masked-attention Mask Transformer for Universal Image Segmentation
+(Universal MaskFormer using mask cross attention)
+5, kMaX-DeepLab: k-Means Mask Transformer
+(K-mean operation to replace cross attention in maskformer)
+
+代码实战
+自动驾驶之心
+1, Conditional DETR for Fast Training Convergence
+2, Sparse R-CNN: End-to-End Object Detection with Learnable Proposals
+3, K-Net: Towards Unified Image Segmentation
+4, Masked-attention Mask Transformer for Universal Image Segmentation
+5, kMaX-DeepLab: k-Means Mask Transformer
+Talk is Cheap, Show me the Code ! ! !
+
+自动驾驶与计算机视觉
+日常干货分享
+加入自动驾驶之心知识星球,
+获取更多硬核干货
+公众号
+知识星球
+70
+
+<!-- course-full-migration:autodrive:首个基于Transformer的分割检测+视觉大模型视频课程-a24955a1 -->
+## 深蓝学院 / 自动驾驶之心课程讲义 · 20230908-首个基于Transformer的分割检测+视觉大模型视频课程 · 第2节 基于Deep Learning的视觉分割与检测方法
+
+主 讲:Tiger
+公众号:自动驾驶之心
+基于Transformer的分割检测与视觉大模型
+第二讲: 基于 Deep Learning 的视觉分割与检测方法
+
+自动驾驶之心
+全栈知识矩阵
+公众号
+干货每日放送
+B站
+不定期直播
++
+最新视频
+知识星球
+海量图文教程和
+P
+aper
+分享
+视频号
+技术视频一站式分享
+
+Outline
+1,两阶段检测与分割算法
+2,单阶段检测与分割算法
+3,语义分割算法
+4,全景分割算法
+5,点云分割算法
+自动驾驶之心
+
+Goal Of This Lecture
+1,理解和掌握基础的目标检测算法。(重点)
+2,理解和掌握基础的语义分割算法。(重点)
+3,理解和掌握基础的实例分割算法。(重点)
+4,理解和掌握基础的点云分割算法。(重点)
+5,系统总结与梳理Transformer之前的一些常用分割方法。
+自动驾驶之心
+
+Outline
+1,两阶段检测与实例分割算法
+2,单阶段检测与实例分割算法
+3,语义分割算法
+4,全景分割算法
+5,点云分割算法
+自动驾驶之心
+
+两阶段检测与实例分割算法
+自动驾驶之心Pics from cs148
+1, Ross Girshick The King of Object Detection.
+2, Main developer for two-stage object detection.
+3, We also review several representative improvements.
+
+两阶段检测与实例分割算法
+自动驾驶之心
+Object Detection what objects are in the image and where are they
+Next Slides are from Ross Talk in CVPR and cs148
+A Unified Perspective For R-CNN and Its Variants.
+
+两阶段检测与实例分割算法
+自动驾驶之心
+
+两阶段检测与实例分割算法
+自动驾驶之心
+A Unified Perspective For R-CNN and Its Variants.
+
+两阶段检测与实例分割算法
+自动驾驶之心
+A Unified Perspective For R-CNN and Its Variants.
+
+两阶段检测与实例分割算法
+自动驾驶之心
+A Unified Perspective For R-CNN and Its Variants.
+
+两阶段检测与实例分割算法
+自动驾驶之心
+A Unified Perspective For R-CNN and Its Variants.
+
+两阶段检测与实例分割算法
+自动驾驶之心
+A Unified Perspective For R-CNN and Its Variants.
+1. 里程碑式的设计。
+2. 极大缩短了Selective Search 等
+方法的时间
+
+两阶段检测与实例分割算法
+自动驾驶之心
+A Unified Perspective For R-CNN and Its Variants.
+
+两阶段检测与实例分割算法
+自动驾驶之心
+A Unified Perspective For R-CNN and Its Variants.
+
+两阶段检测与实例分割算法
+自动驾驶之心
+A Unified Perspective For R-CNN and Its Variants.
+
+两阶段检测与实例分割算法
+自动驾驶之心
+A Unified Perspective For R-CNN and Its Variants.
+
+两阶段检测与实例分割算法
+自动驾驶之心
+A Unified Perspective For R-CNN and Its Variants.
+
+自动驾驶之心
+A Unified Perspective For R-CNN and Its Variants.  两阶段检测与实例分割算法
+
+自动驾驶之心
+A Unified Perspective For R-CNN and Its Variants.  两阶段检测与实例分割算法
+
+自动驾驶之心
+A Unified Perspective For R-CNN and Its Variants.  两阶段检测与实例分割算法
+
+自动驾驶之心
+A Unified Perspective For R-CNN and Its Variants.  两阶段检测与实例分割算法
+
+自动驾驶之心
+A Unified Perspective For R-CNN and Its Variants.  两阶段检测与实例分割算法
+
+自动驾驶之心
+A Unified Perspective For R-CNN and Its Variants.  两阶段检测与实例分割算法
+
+自动驾驶之心
+A Unified Perspective For R-CNN and Its Variants.  两阶段检测与实例分割算法
+
+自动驾驶之心
+A Unified Perspective For R-CNN and Its Variants.
+Faster R-CNN
+Region Proposal Network (RPN): Faster R-CNN introduced a new component known as the Region Proposal Network (RPN) that shares full-image
+convolutional features with the detection network, thus enabling nearly cost-free region proposals. An RPN is a fully convolutional network that
+simultaneously predicts object bounds and objectness scores at each position.
+Shared Computation: By sharing the convolution computation between the region proposal task and the object detection task, Faster R-CNN
+significantly improved the speed of the object detection pipeline.
+Speed and Accuracy: Faster R-CNN provides a balance between speed and accuracy. While it's not as fast as some models like YOLO or SSD, it often has
+higher precision, making it a popular choice when accuracy is a priority.
+Anchor Boxes: Faster R-CNN introduced the concept of 'anchors'. An anchor is a box associated with each sliding window of the image, and at each
+position, the model predicts multiple region proposals by adjusting the anchor boxes.
+两阶段检测与实例分割算法
+
+自动驾驶之心
+A Unified Perspective For R-CNN and Its Variants.
+Mask R-CNN
+Mask Branch: Mask R-CNN introduces an additional parallel branch that outputs a binary mask for each RoI. This is in addition to the bounding box and
+class label predictions that Faster R-CNN already does. This allows Mask R-CNN to effectively do instance segmentation, distinguishing individual objects
+within instances of the same class.
+RoIAlign Layer: A significant contribution of Mask R-CNN is the RoIAlign layer, which addresses an issue with the RoIPool operation used in Faster R-
+CNN. RoIPool can cause misalignments between the extracted features and the input RoIs due to the quantization into discrete spatial bins. RoIAlign fixes
+this by removing the harsh quantization, using bilinear interpolation instead to compute the exact values of the input features at four regularly sampled
+locations in each RoI bin, and aggregating the result with max or average pooling.
+Decoupled Class and Mask Prediction: Mask R-CNN decouples bounding box and mask prediction. Unlike methods that predict segmentation masks in
+the space of bounding box proposals, Mask R-CNN predicts masks in the pixel space of the entire image, avoiding the competition among classes.
+Generalization: The framework is general and flexible. It's not just limited to object instance segmentation, but can also be used for person keypoint
+detection, 3D object detection, and other tasks that involve predicting a complex output.
+两阶段检测与实例分割算法
+
+自动驾驶之心
+两阶段检测与实例分割算法
+How to improve the two stage detection and instance segmentation?
+如何提升两阶段检测与分割模型的准确度呢?
+1, Cascade R-CNN: Delving into High Quality Object Detection, CVPR-2018
+2, Path Aggregation Network for Instance Segmentation, CVPR-2018
+3, Hybrid task cascade for instance segmentation, CVPR-2019
+
+自动驾驶之心
+Cascade R-CNN: Delving into High Quality Object Detection
+Multi-Stage Object Detection: arrange multiple object detection stages sequentially, where each stage is trained with progressively more strict IoU
+thresholds to improve the quality of the proposals. This makes the model robust against harder positive/negative samples.
+Training Strategy: Each stage of the cascade is trained in sequence, with the output of each stage used as the input for the next. This allows each stage to
+handle a narrower range of IoU overlaps, making the training process easier and improving the quality of the final predictions.
+Resampling Strategy: The cascade structure also naturally addresses the class imbalance issue, a common problem in object detection. Each stage
+operates on a refined set of proposals, which reduces the background samples and makes the training set more balanced.
+Performance: Cascade R-CNN has demonstrated significant improvements in detection performance, especially in terms of the quality of the bounding
+boxes (often measured in terms of the mean average precision at higher IoU thresholds).
+两阶段检测与实例分割算法
+
+自动驾驶之心
+两阶段检测与实例分割算法 Path Aggregation Network for Instance Segmentation
+Bottom-up Path Augmentation: Unlike traditional methods that only use a top-down pathway for feature aggregation,
+PANet introduces a bottom-up path augmentation that enables the top-layer features to gather information from lower-
+level features. This addresses a common weakness in pyramid feature networks, where high-level features can lack spatial
+detail. The bottom-up path is intended to help retain low-level spatial information.
+Adaptive Feature Pooling: PANet introduces an adaptive feature pooling layer, which pulls features from all pyramid levels
+to use for predicting the category and box location for each region of interest. This effectively integrates context
+information of different scales.
+Fully-Connected Fusion: PANet proposes a fully-connected operation to replace the element-wise addition in FPN for
+fusing features of different scales. This operation takes feature map
+
+自动驾驶之心
+Hybrid task cascade for instance segmentation
+两阶段检测与实例分割算法
+Multi-stage Cascading: Similar to Cascade R-CNN, HTC applies a multi-stage process where each stage addresses a
+specific task of instance segmentation. The stages are organized in increasing order of complexity, starting with
+bounding box detection, then object classification, and finally mask prediction.
+Inter-task Dependencies: HTC explicitly models the inter-task dependencies, like the relationship between object
+detection and mask prediction, across stages in the cascade. Information from earlier stages is utilized to help in the
+tasks of later stages, thereby improving overall performance.
+
+两阶段检测与实例分割算法
+自动驾驶之心
+Hybrid task cascade for instance segmentation
+
+Outline
+1,两阶段检测与实例分割算法
+2,单阶段检测与实例分割算法
+3,语义分割算法
+4,全景分割算法
+5,点云分割算法
+自动驾驶之心
+
+单阶段检测与实例分割算法
+自动驾驶之心
+- YOLO is still actively studied right now
+- Not the focus of this course.
+
+单阶段检测与实例分割算法
+自动驾驶之心
+Addressing Class Imbalance: In many object detection tasks, the dataset can be highly
+imbalanced, i.e., the number of background samples (or easy negatives) can greatly outnumber
+the positive samples. This imbalance can result in the classifier being overwhelmed by the large
+number of easy negatives and thus perform poorly on the smaller number of positives.
+Focal Loss Function: The Focal Loss function is designed to add a weighting factor to the cross-
+entropy loss to decrease the loss contribution from easy negatives while increasing the
+importance of correcting misclassified positives. It introduces a modulating factor to the
+standard cross-entropy criterion, with the effect of down-weighting the loss assigned to well-
+classified examples. This allows the model to focus more on hard, misclassified examples.
+
+单阶段检测与实例分割算法
+自动驾驶之心
+RetinaNet: a single-stage object detector that uses Focal Loss. RetinaNet
+employs a Feature Pyramid Network (FPN) backbone and a two-subnet fully
+convolutional network, one subnet for classifying anchor boxes and another
+for adjusting their locations.
+
+单阶段检测与实例分割算法
+自动驾驶之心
+FCOS: Fully Convolutional One-Stage Object
+Detection
+No Anchor Boxes: One of the most significant aspects of FCOS is that it does away with the need for anchor boxes, which are a central
+component of many popular detectors like Faster R-CNN, YOLO, and SSD. Anchor boxes are predefined shapes that the model uses as
+reference points for predicting the presence of objects. The need for careful selection and tuning of these anchor boxes can complicate
+the training process.
+Fully Convolutional Design: FCOS maintains a fully convolutional design, with no separate subnets for different tasks as seen in some
+other detectors. This design makes FCOS simpler and more straightforward to implement and understand.
+Bounding Box Definition: Instead of using anchor boxes, FCOS defines a bounding box based on the distance from each location to the
+four sides of the object. Each location on the feature maps predicts a bounding box by learning these four distances.
+
+单阶段检测与实例分割算法
+自动驾驶之心
+FCOS: Fully Convolutional One-Stage Object
+Detection
+Centerness Measure: FCOS introduces a 'centerness' measure to down-
+weight the impact of object locations away from the center. This reduces the
+possibility of assigning one object to multiple locations and helps the model
+to focus more on the central area of objects.
+Performance: Despite its simplicity, FCOS performs competitively with other
+state-of-the-art two-stage methods on the COCO benchmark.
+
+单阶段检测与实例分割算法
+自动驾驶之心
+How to extend single stage detector for instance segmentation?
+1, YOLACT Real-time Instance Segmentation, ICCV-2019
+2, Mask Encoding for Single Shot Instance Segmentation, CVPR-2020
+3, SOLO: Segmenting Objects by Locations, ECCV-2020
+4, Conditional Convolutions for Instance Segmentation, ECCV-2020
+
+单阶段检测与实例分割算法
+自动驾驶之心
+YOLACT Real-time Instance Segmentation
+Speed and Efficiency: The biggest selling point of YOLACT is its speed. By changing the way instance segmentation is
+traditionally handled, YOLACT is able to achieve real-time speeds, which is a significant advantage in many practical
+applications, including autonomous driving, robotics, and video analysis.
+Direct Mask Prediction: Unlike traditional instance segmentation approaches, which often involve predicting masks on
+regions of interest and then stitching them together, YOLACT directly predicts a set of prototype masks in a fully
+convolutional manner and then linearly combines these masks using per-instance mask coefficients to produce
+instance-specific masks. This approach simplifies the instance segmentation process and contributes to the speed and
+efficiency of the model.
+Separate Prediction Branches: The model contains separate branches for predicting bounding boxes, class, and mask
+coefficients, and these predictions are made in parallel
+
+单阶段检测与实例分割算法
+自动驾驶之心
+Mask Encoding for Single Shot Instance Segmentation
+Problem with Traditional Methods: Traditional instance segmentation methods usually employ a two-stage process, where the
+first stage is object detection and the second stage is binary mask prediction. This two-stage process can be computationally
+expensive and less efficient.
+Mask Encoding: The authors propose a method where an instance mask is encoded as a compact code vector, which can be
+directly predicted in a single-stage framework. The original mask can then be reconstructed from the code.
+Code Prediction: The authors propose a simple yet effective scheme for code prediction. It transforms mask prediction into a
+regression problem, which can be solved by an end-to-end trainable network.
+
+单阶段检测与实例分割算法
+自动驾驶之心
+SOLO: Segmenting Objects by Locations
+Simplicity and Directness: Unlike traditional instance segmentation methods which require predicting masks on
+regions of interest (RoIs) or use anchor boxes, SOLO directly predicts the category and instance mask at each
+location on a feature map, thereby simplifying the process and eliminating the need for RoIs or anchor boxes.
+Matrix Representation: SOLO uses a matrix representation for instances, where instance masks are represented
+as a matrix form in the spatial dimension of feature maps, and each instance corresponds to a single column in
+the matrix.
+Category and Instance Branches: The model uses separate branches for predicting category and instance
+information, with each location on the feature maps associated with a fixed learned mask prototype.
+
+单阶段检测与实例分割算法
+自动驾驶之心
+Conditional Convolutions for Instance Segmentation
+Conditional Convolution: CondInst introduces the concept of conditional convolutions, where the convolutional filters are not fixed but
+rather conditioned on each instance's specific features. This allows the model to generate unique, instance-specific filters for predicting
+instance masks, which can effectively address the problem of overlap and interference between instances.
+Dynamic Head: CondInst employs a dynamic head that can generate weights for the convolution kernels according to the location-specific
+instance features. This is an improvement over static heads used in traditional methods where the weights are shared across different
+locations.
+Simplicity and Efficiency: The approach proposed in CondInst simplifies instance segmentation by directly predicting instance masks
+without the need for proposals or ROI cropping operations, making it more efficient than many traditional instance segmentation methods.
+
+Outline
+1,两阶段检测与实例分割算法
+2,单阶段检测与实例分割算法
+3,语义分割算法
+4,全景分割算法
+5,点云分割算法
+自动驾驶之心
+
+自动驾驶之心
+语义分割 Semantic Segmentation:
+1. classifies each pixel in an image into a certain class
+2. not only distinguishes the objects in an image but also
+understands the boundaries of these objects at the pixel
+level
+3. instances of the same class of objects are not individually
+labeled.
+4. a dense prediction problem.
+语义分割算法
+
+语义分割算法
+自动驾驶之心
+DeepLab: Semantic Image Segmentation with Deep Convolutional Nets, Atrous Convolution,
+and Fully Connected CRFs
+Deep Convolutional Nets: DeepLab uses deep CNNs, which have shown remarkable
+performance in tasks such as image classification. The use of these deep nets allows for
+learning complex features from input images.
+Atrous Convolution: Also known as dilated convolution, atrous convolution allows the
+model to control the resolution of feature responses computed by deep CNNs. This is
+particularly useful for tasks such as semantic image segmentation where detailed
+information at the pixel level is required.
+Fully Connected Conditional Random Fields (CRFs): DeepLab uses fully connected CRFs
+as a post-processing step. These CRFs help to refine the segmentation results, especially
+around object boundaries. They can model the fine-grained structure of the image and
+improve localization performance.
+
+语义分割算法
+自动驾驶之心
+Encoder-Decoder with Atrous Separable Convolution for Semantic Image Segmentation
+Encoder-Decoder Structure: DeepLabV3+ incorporates an encoder-decoder structure. The encoder module encodes multi-scale
+contextual information, while the decoder module refines the segmentation results to recover the object boundaries. This combination
+enables precise segmentation while maintaining high-level context.
+Atrous Convolution: DeepLabV3+ uses atrous convolution (also known as dilated convolution) to explicitly control the resolution of
+features in the encoder module, allowing it to work effectively with images of different scales.
+Atrous Spatial Pyramid Pooling (ASPP): DeepLabV3+ uses ASPP at the output of the encoder to capture multi-scale context. ASPP
+incorporates parallel atrous convolutional layers with different rates, allowing the model to capture a wide range of information.
+Xception Architecture: The Xception model, which is an extension of the Inception
+
+语义分割算法
+自动驾驶之心
+Encoder-Decoder with Atrous Separable Convolution for Semantic Image Segmentation
+
+语义分割算法
+自动驾驶之心
+Pyramid Scene Parsing Network
+Pyramid Pooling Module: The core of PSPNet is the Pyramid Pooling Module. This module applies pooling operations at different scales and then
+concatenates the output. This method effectively captures global context information and aggregates different region-based context.
+Auxiliary Loss: PSPNet uses an auxiliary loss during training, which is applied at an intermediate layer of the network. This helps to improve the learning
+process and overall performance.
+High-Level Feature Representation: PSPNet is built on top of a backbone deep convolutional neural network, like ResNet, to obtain high-level feature
+representation. The Pyramid Pooling Module is attached to the last layer of the backbone network to take full advantage of its learned features.
+
+语义分割算法
+自动驾驶之心
+Pyramid Scene Parsing Network
+
+语义分割算法
+自动驾驶之心
+ICNet for Real-Time Semantic Segmentation on High-Resolution Images
+Cascade Feature Fusion (CFF): ICNet uses CFF to combine features at various resolutions. By using CFF, the model can effectively leverage multi-
+resolution features.
+Spatial Pyramid Pooling (SPP): ICNet incorporates SPP to extract multi-scale features. The SPP module extracts features at different scales and
+concatenates them together to provide a more comprehensive understanding of the image.
+Efficiency: ICNet is designed with efficiency in mind. The model is designed to process most of the image at a low resolution while maintaining
+high-level semantics in high-resolution, reducing computational cost and making it suitable for real-time applications.
+
+语义分割算法
+自动驾驶之心
+Dual Pathway Architecture: The BiSeNet model uses a unique dual-pathway architecture. One path is designed for obtaining rich
+semantic information, while the other is for fast low-level pixel information. The integration of these two paths allows for an excellent
+trade-off between speed and accuracy.
+Detail Branch and Context Branch: The dual pathway architecture consists of a detail branch, which captures detailed low-level
+information, and a context branch, which captures high-level semantic information. The fusion of these two branches allows BiSeNet to
+achieve precise segmentation.
+Feature Fusion Module: This module combines features from both branches, ensuring that the network has access to both high-level
+and low-level information when making predictions.
+Guided Aggregation Layer: This layer guides the feature aggregation to further enhance the performance of the model.
+BiSeNet: Bilateral Segmentation Network for Real-time Semantic Segmentation
+
+语义分割算法
+自动驾驶之心
+BiSeNet: Bilateral Segmentation Network for Real-time Semantic Segmentation
+
+Outline
+1,两阶段检测与实例分割算法
+2,单阶段检测与实例分割算法
+3,语义分割算法
+4,全景分割算法
+5,点云分割算法
+自动驾驶之心
+
+全景分割算法
+自动驾驶之心
+全景分割 Panoptic Segmentation:
+1. combines semantic segmentation and instance segmentation
+to provide a comprehensive understanding of the scene.
+2. labeling each pixel with a class label and an instance label.
+3. panoptic segmentation assigns a semantic label (e.g., "car," "tree," "road") and differentiates multiple instances
+of the same class (e.g., Car 1, Car 2). This means all pixels are assigned a class label, and pixels belonging to
+"thing" classes (objects that are countable, like people, cars, etc.) are additionally distinguished into different
+instances.
+4. "panoptic" refers to "seeing everything," reflecting the aim of this task to integrate the strengths of both
+semantic segmentation (which deals well with "stuff" classes, like sky, road, grass, etc.) that are amorphous and
+uncountable, and instance segmentation (which handles "thing" classes well) that are countable.
+
+全景分割算法
+自动驾驶之心
+Panoptic Feature Pyramid Networks
+Single Network Backbone: Panoptic FPN uses a unified network structure, leveraging a shared backbone, for both semantic and
+instance segmentation. This significantly reduces the complexity and computational overhead usually involved in dealing with two
+separate tasks.
+Sharing Parameters: Panoptic FPN shares parameters between the semantic segmentation and instance segmentation tasks, making
+the model simpler and more efficient.
+Heuristic Combination: The final panoptic segmentation results are obtained by combining the instance and semantic segmentation
+results using a simple heuristic. This straightforward approach effectively addresses the problem of overlapping instances and class
+labels.
+
+全景分割算法
+自动驾驶之心
+Unified Architecture: UPSNet proposes a unified model to tackle both semantic segmentation and instance segmentation within the same network,
+enabling better integration and performance for panoptic segmentation.
+Panoptic Head: UPSNet introduces a unique panoptic head that predicts both semantic and instance segmentation. This head is designed to learn the
+complex relationships between semantic and instance segmentation tasks.
+Parameter-Free Instance-to-Panoptic Fusion: UPSNet introduces a novel, parameter-free module that fuses the instance and semantic segmentation
+predictions. This fusion ensures a proper combination of both tasks and helps to reduce conflicts between them.
+UPSNet: A Unified Panoptic Segmentation Network
+
+全景分割算法
+自动驾驶之心
+Attention-guided Unified Network for Panoptic
+Segmentation
+Unified Architecture: The model is designed to tackle both semantic and instance
+segmentation tasks within the same network. This unification allows for a more effective
+learning of the complex relationships between the two tasks.
+Attention Module: The network incorporates an attention module, which is designed to guide
+the process of fusing the instance and semantic segmentation results. The attention module
+provides a soft weighting scheme that assists the network in focusing on critical areas and
+making more accurate predictions.
+Consistent Representation: To reduce the discrepancy between the two tasks, the network
+uses a consistent representation for instance and semantic segmentation tasks. This
+representation aids in learning shared features and improves the overall performance.
+
+全景分割算法
+自动驾驶之心
+Panoptic-DeepLab: A Simple, Strong, and Fast Baseline for Bottom-Up Panoptic
+Segmentation
+Single Model Achieves Strong Performance: Panoptic-DeepLab introduces a single, unified model that performs both semantic
+segmentation and instance segmentation. This simplifies the architecture compared to previous methods that needed separate models or
+branches.
+Dual-ASPP and Dual-Decoder: The model uses dual atrous spatial pyramid pooling (ASPP) and dual-decoder. One ASPP and decoder is
+for semantic segmentation, and the other for instance segmentation. This design provides multi-level features beneficial for both tasks.
+Pixel-Assignment Head: This is a novel module that assigns pixels to instances, used for separating instances in the 'stuff' regions.
+Simplicity and Efficiency: Despite its powerful performance, Panoptic-DeepLab has a relatively simple structure, which makes it easy to
+understand and implement. Moreover, it's computationally efficient, making it suitable for practical applications.
+
+全景分割算法
+自动驾驶之心
+Panoptic-DeepLab: A Simple, Strong, and Fast Baseline for Bottom-Up Panoptic
+Segmentation
+
+Outline
+1,两阶段检测与实例分割算法
+2,单阶段检测与实例分割算法
+3,语义分割算法
+4,全景分割算法
+5,点云分割算法
+自动驾驶之心
+
+点云分割算法
+自动驾驶之心
+PointNet: Deep Learning on Point Sets for 3D Classification and
+Segmentation
+Directly Processes Point Clouds: PointNet takes raw point clouds as inputs, which is a departure from traditional methods that usually convert
+point clouds into other representations like voxel grids or multi-view images.
+Symmetry Function: PointNet utilizes a symmetric function (max pooling operation) to ensure that the output of the network remains the same
+irrespective of the order of the points in the input point cloud. This is crucial because point clouds are inherently orderless.
+Joint Alignment Network: The model uses a spatial transformer network (STN) to learn an affine transformation of the input points, making it
+invariant to rotations and translations.
+Classification and Segmentation: PointNet can perform both 3D classification tasks (predicting a single label for the whole point cloud) and 3D
+segmentation tasks (predicting a label for each point).
+
+点云分割算法
+自动驾驶之心
+PointWeb: Enhancing Local Neighborhood Features for Point Cloud Processing
+Augmented Local Context: Unlike PointNet, which operates on each point independently, PointWeb augments the local context of each point by
+exploring the relationships between neighboring points. This design helps capture local geometric structures, leading to better feature representations.
+Adaptive PointWeb: PointWeb utilizes an adaptive module to construct a feature enhancing structure that explicitly models the pairwise correlations
+among local points. This approach enhances the discriminative power of point features and provides more robust point cloud representations.
+Maintains Permutation Invariance: Like PointNet, PointWeb also ensures permutation invariance by incorporating a symmetric function (max pooling
+operation), as the order of points in the input point cloud is irrelevant.
+
+点云分割算法
+自动驾驶之心
+PointGroup: Dual-Set Point Grouping for 3D Instance
+Segmentation
+Dual-Set Point Grouping: The primary innovation in PointGroup is the dual-set point grouping strategy. It groups the points based on semantic
+labels and instance labels, respectively, allowing it to capture both the semantic and instance information.
+Score-Based Grouping Criterion: PointGroup introduces a novel score-based criterion for the grouping operation, which measures the
+confidence of a point belonging to a specific instance. This score guides the grouping process and helps distinguish between different instances.
+Grouping and Ungrouping Operations: These operations help refine the instance prediction iteratively. The grouping operation clusters points
+with high scores, while the ungrouping operation removes points with low scores from the clusters. This iterative refinement enhances the quality
+of instance segmentation.
+
+点云分割算法
+自动驾驶之心
+Cylindrical Projection: The authors propose to convert the point clouds into a cylindrical representation to better capture the geometry of
+urban environments, which often feature vertical structures like buildings, poles, and trees.
+Asymmetrical 3D Convolution: The convolution operation in this network is not identical in all dimensions. The authors design it in such a way
+that it captures the inherent asymmetry in the data due to the cylindrical projection.
+Multi-Task Learning: The proposed network is designed for multi-task learning. It can perform several perception tasks simultaneously, like
+semantic segmentation, object detection, and instance segmentation.
+High Efficiency: Despite the sophisticated design, the network architecture is highly efficient and can process large-scale 3D point clouds at a
+high frame rate, making it suitable for real-time applications like autonomous driving.
+Cylindrical and Asymmetrical 3D Convolution Networks for LiDAR-based
+Perception
+
+总结: Relationship with Transformer-based Approaches
+自动驾驶之心
+1, Modeling Global Context.
+2, Modeling Instance Mask Representation.
+3, Modeling Mask-Fusion For Panoptic Segmentation.
+4, Encoder-Decoder Architecture.
+5, Proposal Network Design.
+6, One to Many Label Assignment.
+
+自动驾驶与计算机视觉
+日常干货分享
+加入自动驾驶之心知识星球,
+获取更多硬核干货
+公众号
+知识星球
+67
+
+<!-- course-full-migration:autodrive:首个基于Transformer的分割检测+视觉大模型视频课程-c4e2d76e -->
+## 深蓝学院 / 自动驾驶之心课程讲义 · 20230908-首个基于Transformer的分割检测+视觉大模型视频课程 · 五、 分割方法在大模型与开放场景中的应用
+
+主  讲:Tiger
+公众号:自动驾驶之心
+基于Transformer的分割检测与视觉大模型
+第五讲: 分割方法在大模型与开放场景中的应用
+
+公众号
+B站
+知识星球
+视频号
+
+Outline
+1,背景知识介绍
+2,视觉基础模型介绍 (重点)
+3,开放式词汇的目标检测与分割(重点)
+4,视觉的上下文学习(重点)
+5,总结与代码实战(重点)
+自动驾驶之心
+
+Goal Of This Course
+1,了解和掌握视觉基础模型/开放式词汇学习的基本概念、定义。
+2,了解和掌握通用视觉基础大模型,骨干网络设计。
+3,了解和掌握分割检测的基础模型与大模型。
+4,了解和掌握开放式词汇学习在分割与检测中的应用。
+5,了解和掌握视觉上下文学习模型的实现。
+自动驾驶之心
+
+Outline
+1,背景知识介绍
+2,视觉基础模型介绍 (重点)
+3,开放式词汇的目标检测与分割(重点)
+4,视觉的上下文学习(重点)
+5,总结与代码实战(重点)
+自动驾驶之心
+
+背景知识介绍
+自动驾驶之心
+问题的概念与定义
+1,视觉基础模型-Visual Foundation Model
+如何高效地训练视觉基础模型,MIM(Mask Image Modeling),MPM (Mask Point
+Modeling)
+2,Visual Prompting 技术
+视觉上下文学习,根据实际的提示词来进行对于任务的输出。
+3,视觉语言模型-Vision Language Model,(VLM)
+结合海量的视觉文本对,同时训练视觉模型和语言模型。
+4,开放词汇学习-Open Vocabulary Learning
+结合VLM模型以及大量的视觉文本对,进行开放式的场景理解(目标检测,语义分割等等)
+
+背景知识介绍
+自动驾驶之心
+
+背景知识介绍
+自动驾驶之心
+
+背景知识介绍
+自动驾驶之心
+
+背景知识介绍
+自动驾驶之心
+https://kaiyangzhou.github.io/
+Prompting 技术首先在NLP里面的
+Language Model 出现。
+通过给不同的提升(prompt),使得同
+一个模型可以执行不同的任务。
+
+背景知识介绍
+自动驾驶之心
+
+背景知识介绍
+自动驾驶之心
+Foundational Models Defining a New Era in Vision: A Survey and Outlook
+
+背景知识介绍
+自动驾驶之心
+Old days: one model for one purpose
+Now: one model for multiple purposes
+https://kaiyangzhou.github.io/
+不同任务有不同的模型
+多个任务共享同一个模型
+
+背景知识介绍
+自动驾驶之心
+CLIP: Contrastive Language-Image Pre-training
+对比式学习方法:CLIP采用了一种对比式学习的方法,通过将来自不同模态(图像和文本)的数据样本
+进行比较,来学习图像和文本之间的相似性和差异性。这种方法使模型能够学习到丰富的语义关系。
+大规模数据集:CLIP使用了大量的文本和图像数据,从互联网上采集而来,这使得模型可以在更广泛的
+语境中学习语义关系。
+多任务预训练:CLIP采用多个任务进行预训练,这些任务涵盖了图像和文本之间的不同关系,例如图像
+分类、文本分类等,从而使模型学习到更多的语义表示。
+零样本学习:CLIP的一个重要特点是可以进行零样本学习,即在没有见过的图像和文本组合上也能进行
+准确的推理。
+
+背景知识介绍
+自动驾驶之心
+Great Zero-shot Ability!!
+
+背景知识介绍
+自动驾驶之心
+Zero-Shot Object Detection
+Base Class:These classes’ labels and boxes are used in
+training.
+Novel Class:These classes’ labels and boxes are not
+seen during the training.
+Zero-shot Classification: Semantic Word Embeddings / Attributes
+1, Statically Assigned Background (SB) Based Zero-Shot Detection
+2, Latent Assignment Based (LAB) Zero-Shot Detection
+
+背景知识介绍
+自动驾驶之心
+研究动机
+1, 提出了Open Vocabulary Object Detection
+的概念。
+2, 提出了一种Grounding的预训练方法,把
+novel class的信息在视觉特征上进行对齐。
+3,在COCO-zero shot的测试集合上取得了
+显著的提升。
+Towards Open Vocabulary Learning: A Survey
+
+背景知识介绍
+自动驾驶之心
+方法介绍:
+1,学习视觉与语言特征的对齐:使用多模态预训练的
+方法把视觉特征和语言特征做对齐。
+2,使用Base类的数据进行训练一个检测器。
+3,使用Base和Novel类的embedding一起进行测试。
+
+背景知识介绍
+自动驾驶之心
+实验对比:
+相比于之前Zero-Shot Detection的工作,Open Vocabulary Detection的结果有显著的提升。
+
+背景知识介绍
+自动驾驶之心
+1, 首个探索把CLIP的知识蒸馏到
+下游检测器上的工作。
+2, 探索了不同的蒸馏策略,并构
+建了新的open vocabulary的训练
+设置条件。
+
+背景知识介绍
+自动驾驶之心
+
+背景知识介绍
+自动驾驶之心
+
+背景知识介绍
+自动驾驶之心
+研究动机
+1, 提出了Visual Prompting 的概念。
+2, 提出了使用Image Inpainting的策略来做不同任务。
+3, 构建了新的数据集,并使用基于MAE模型的策略直接回
+归原始的图像表征。
+
+背景知识介绍
+自动驾驶之心
+
+背景知识介绍
+自动驾驶之心
+
+Outline
+1,背景知识介绍
+2,视觉基础模型介绍 (重点)
+3,开放式词汇的目标检测与分割(重点)
+4,视觉的上下文学习(重点)
+5,总结与代码实战(重点)
+自动驾驶之心
+
+视觉基础模型介绍
+自动驾驶之心
+1,Vision Transformer Pre-Training
+2,Visual Prompt Tuning
+3,SAM:Segment Anything
+
+视觉基础模型介绍
+自动驾驶之心
+研究动机:
+1,使用原始的ViT 模型来探究Mask Image Modeling 在大
+规模数据预训练上的效果。
+2,研究发现使用75% masking的策略 也能取得比较好的
+预训练效果。
+3,原始的ViT 本身就是一个可以扩展的视觉大模型。
+
+视觉基础模型介绍
+自动驾驶之心
+
+视觉基础模型介绍
+自动驾驶之心
+
+视觉基础模型介绍
+自动驾驶之心
+研究动机:
+1,不同于其他的MIM做法,本论文仔细探索了不同的
+reconstruction target的对于预训练模型的影响。
+2,本论文发现使用HOG特征作为reconstruction target可以获得
+更好的下游任务结果。
+
+视觉基础模型介绍
+自动驾驶之心
+
+视觉基础模型介绍
+自动驾驶之心
+
+视觉基础模型介绍
+自动驾驶之心
+研究动机:
+1,使用CLIP的特征作为reconstruction的target就能取得很好的结果。
+(simply using
+image-text aligned vision features as
+the prediction targets in MIM scales up well and achieves
+satisfactory performances on a broad range of downstream
+benchmarks)
+2,论文进行了大量的实验来验证这种预训练的有效性,包括各种下
+游任务上表现。
+
+视觉基础模型介绍
+自动驾驶之心
+
+视觉基础模型介绍
+自动驾驶之心
+Fine-tuning:
+Huge Cost For Many Researchers
+Prompt Engineering:
+Hard to find a good prompt
+
+视觉基础模型介绍
+自动驾驶之心
+具体实现:
+1,插入一个learnable的token,进行joint tuning。
+2,在多个下游的数据集上取得比CLIP显著提升的效果。
+
+视觉基础模型介绍
+自动驾驶之心
+
+视觉基础模型介绍
+自动驾驶之心
+
+视觉基础模型介绍
+自动驾驶之心
+相比于COOP,增加了基于图像的先验
+
+视觉基础模型介绍
+自动驾驶之心
+
+视觉基础模型介绍
+自动驾驶之心
+
+视觉基础模型介绍
+自动驾驶之心
+
+视觉基础模型介绍
+自动驾驶之心
+
+视觉基础模型介绍
+自动驾驶之心
+
+视觉基础模型介绍
+自动驾驶之心
+Mask Decoder:
+类似于Max-Deeplab Decoder的设计。
+其输入是不同的形式Prompt:
+ponts,box,text
+
+视觉基础模型介绍
+自动驾驶之心
+
+视觉基础模型介绍
+自动驾驶之心
+
+Outline
+1,背景知识介绍
+2,视觉基础模型介绍 (重点)
+3,开放式词汇的目标检测与分割(重点)
+4,视觉的上下文学习(重点)
+5,总结与代码实战(重点)
+自动驾驶之心
+
+开放式词汇的目标检测与分割
+自动驾驶之心
+Towards Open Vocabulary Learning: A Survey-arxiv
+1,Open Vocabulary Learning 相关的工作在近期的研究中属于热点问题。
+2,在Detection/Segmentation/video/3D 任务上均有不少论文。
+
+开放式词汇的目标检测与分割
+自动驾驶之心
+研究动机:
+1,提出了使用图像分类数据集来增强Open Vocabulary Learning 并取得不错的效果。
+2,提出了一种简单使用伪标签的策略来训练分类头部。
+
+开放式词汇的目标检测与分割
+自动驾驶之心
+
+开放式词汇的目标检测与分割
+自动驾驶之心
+
+开放式词汇的目标检测与分割
+自动驾驶之心
+研究动机:
+1,通过可视化CLIP的特征,发现CLIP的视觉特征本身就
+有聚类的效果。
+2,可以直接使用冻住的CLIP的特征,做Open Vocabulary
+Detection。
+
+开放式词汇的目标检测与分割
+自动驾驶之心
+方法:
+1,训练使用冻住的CLIP特征,同时训练RPN,RoI
+head 等不同的组件。
+2,测试的时候使用几何平均的方式把CLIP的视觉特
+征和CLIP文本特征直接对齐,并融合两个不同支路
+的分割结果。
+
+开放式词汇的目标检测与分割
+自动驾驶之心
+
+开放式词汇的目标检测与分割
+自动驾驶之心
+研究动机:
+1,探索Diffusion Model 在 open vocabulary panoptic
+segmentation上的应用效果。
+2,提出了一种Frozen的DM+Mask2Former Head的结构
+同时探索Grounding 能力和Open Vocabulary Proposal
+Generation 的能力。
+3,测试时同时融合CLIP视觉特征和学习到的query
+embedding的特征。
+
+开放式词汇的目标检测与分割
+自动驾驶之心
+
+开放式词汇的目标检测与分割
+自动驾驶之心
+
+开放式词汇的目标检测与分割
+自动驾驶之心
+
+开放式词汇的目标检测与分割
+自动驾驶之心
+
+开放式词汇的目标检测与分割
+自动驾驶之心
+https://arxiv.org/abs/2306.15880
+
+开放式词汇的目标检测与分割
+自动驾驶之心
+https://arxiv.org/abs/2306.15880
+A Good Survey:Towards Open Vocabulary Learning: A Survey
+https://arxiv.org/abs/2306.15880
+
+Outline
+1,背景知识介绍
+2,视觉基础模型介绍 (重点)
+3,开放式词汇的目标检测与分割(重点)
+4,视觉的上下文学习(重点)
+5,总结与代码实战(重点)
+自动驾驶之心
+
+视觉的上下文学习
+自动驾驶之心
+研究动机:
+1,第一把Visual In Context Learning 在多个不同任
+务的数据集上做work的论文。
+2,采用Mask Image Modeling的策略去联合学习一
+个大模型结构,可以做到根据输入的图像和任务输
+出的结果,来得到对应的任务输出。
+3,在多个不同的任务的数据集上进行联合训练,在
+多个数据集取得了比其他大模型更好的结果。
+
+视觉的上下文学习
+自动驾驶之心
+1, The first real in-context learning for 2D dense prediction tasks by
+formulating the in-context learning as painting color on each pixel.
+2, The key design is MIM and output color encoding for each task.
+2.1, depth prediction: linear transform: [0, 10] -> [0, 255] , three
+same channels images.
+2.2, semantic seg: represent L classes as a 3-digit number with b-
+base system.
+2.3, keypoint detection: two channel as classification as semantic
+seg and one channel as class-agnostic point localization. (Top-down
+pose setting)
+2.4, panoptic segmentation:
+instance seg: Follow SOLO, divide the image into 16×20×20
+blocks, assign the instance id by matching the center.
+2.5, image restoration: no changes.
+
+视觉的上下文学习
+自动驾驶之心
+Architecture:
+1, ViT-Large. (MAE pretrained model)
+2, Loss: smooth L-1 loss.
+3, Trained on 8x8 A100 GPUs.
+
+视觉的上下文学习
+自动驾驶之心
+1, Based on Painter with more focus on universal few shot
+segmentation in a more generative and scale-up manner. (提出了两
+个不同的改进方法:In-context coloring和Context ensemble)
+2, In-context coloring:  propose a random coloring scheme. The
+same color refers to either the same category or the same instance.
+3, Context ensemble: ensemble more images/features to improve the
+ability of in-context learning.
+4, In-context tuning:
+initialize a learnable image tensor as the input context.
+
+视觉的上下文学习
+自动驾驶之心
+1, In-context coloring:  propose a random coloring scheme. The same color
+refers to either the same category or the same instance.
+2, Context ensemble: ensemble more images/features to improve the ability
+of in-context learning.
+
+视觉的上下文学习
+自动驾驶之心
+
+视觉的上下文学习
+自动驾驶之心
+研究动机:
+1,第一个探索视觉上下文学习在点云数据上应用。
+2,构建了一个新的数据集,并指定了多个不同的点云任务:
+分割,去噪,旋转等等。
+3,提出了一种Joint Sampling 模块来弥补直接使用Mask
+Point Modeling 导致的信息泄露问题。
+
+视觉的上下文学习
+自动驾驶之心
+
+Outline
+1,背景知识介绍
+2,视觉基础模型介绍 (重点)
+3,开放式词汇的目标检测与分割(重点)
+4,视觉的上下文学习(重点)
+5,总结与代码实战(重点)
+自动驾驶之心
+
+总结与代码实战
+自动驾驶之心
+1, Large Vision Model:
+2, Visual Language Model:
+3, Open Vocabulary Object Detection / Segmentation:
+4, Visual Prompting / Visual In-context Learning:
+
+总结与代码实战
+自动驾驶之心
+1, Prompt Learning for Vision-Language Models, CVPR-2022
+2, Images Speak in Images: A Generalist Painter for In-Context Visual Learning, CVPR-2023
+3, Segment Anything, ICCV-2023
+4, Open-Vocabulary Panoptic Segmentation with Text-to-Image Diffusion Models, CVPR-2023
+5, Masked Autoencoders Are Scalable Vision Learners, CVPR-2022
+Talk is Cheap, Show me the Code ! ! !
+
+总结与代码实战
+自动驾驶之心
+推荐阅读:
+1, On the Opportunities and Risks of Foundation Models.
+2, Visual Prompting in CVPR-23 workshop. https://prompting-in-vision.github.io/.
+3, A Survey on In-context Learning.
+4, Foundational Models Defining a New Era in Vision: A Survey and Outlook
+
+自动驾驶与计算机视觉
+日常干货分享
+加入自动驾驶之心知识星球,
+获取更多硬核干货
+公众号
+知识星球
+77
+
+<!-- course-full-migration:autodrive:首个基于Transformer的分割检测+视觉大模型视频课程-33b740c7 -->
+## 深蓝学院 / 自动驾驶之心课程讲义 · 20230908-首个基于Transformer的分割检测+视觉大模型视频课程 · 第六讲 三维视觉与自动驾驶场景中的应用
+
+主  讲:Tiger
+公众号:自动驾驶之心
+基于Transformer的分割检测与视觉大模型
+第六讲: 三维视觉与自动驾驶场景中的应用
+
+公众号
+B站
+知识星球
+视频号
+
+Outline
+1,背景知识介绍(重点)
+2,基于Transformer的点云分割(重点)
+3,基于Transformer的点云补全方法
+4,基于Transformer的占据网络预测
+自动驾驶之心
+
+Goal of this course
+1,理解和掌握基于Transformer的点云分割网络常用方法 (重点)
+2,理解和掌握基于Transformer的点云补全网络常用方法
+3,理解和掌握基于Transformer的占有网络常用方法
+自动驾驶之心
+由于这个方向比较新,目前的研究的内容不多,本讲主要以论文带读为主,不再进行论文的代码实战。
+
+Outline
+1,背景知识介绍(重点)
+2,基于Transformer的点云分割(重点)
+3,基于Transformer的点云补全方法
+4,基于Transformer的占据网络预测
+自动驾驶之心
+
+背景知识介绍
+自动驾驶之心
+1,基于Transformer的点云预训练方法
+1.1 监督学习:直接设计新的self-attention 模块通过搭建网络的方式来进行监督学习。
+1.2 无监督学习:使用Mask Point Modeling的方式来进行重构点云的方式进行预训练。
+2,基于Transformer的点云分割任务基础框架
+1,直接把上诉的backbone扩展到室内场景。
+2,采用类似于Query-based Detection/Segmentation的方法,类似的Meta-Architecture。
+
+背景知识介绍
+自动驾驶之心
+1,提出了一种针对点云数据的新型的Self-Attention算子。
+2,基于新提出的算子,搭建了Point Transformer结构。
+3,在多个点云的场景理解的数据集上取得了SOTA的结果。
+
+背景知识介绍
+自动驾驶之心
+
+背景知识介绍
+自动驾驶之心
+在多个点云分类与点云分割
+数据集上取得了领先的效果。
+
+背景知识介绍
+自动驾驶之心
+与Point Transformer属于同时期的工作,也提出了一种基于Transformer的Point Cloud
+Network 并在 多个任务上取得了领先的效果。
+
+背景知识介绍
+自动驾驶之心
+1, positional embedding is discarded in the encoder.
+2, Classification: feed the global feature two cascaded feed-forward neural networks LBRs (combining Linear,
+BatchNorm (BN) and ReLU layers).
+3, Segmentation / Normal Estimation: combine point feature and global feature for dense prediction.
+
+背景知识介绍
+自动驾驶之心
+Offset-Attention: 基于Self-Attention的改进模块,计算了经过SA之后的特征差值。
+PointNet++
+Neighbor Embedding Architecture:
+a local neighbor aggregation strategy
+
+背景知识介绍
+自动驾驶之心
+
+背景知识介绍
+自动驾驶之心
+1, 第一个提出了Masked Point Modeling (MPM) 并在
+点云的预训练上取得了不错的效果。
+2,使用dVAE的方法把点云encode到visual token上,并
+使用Transformer Encoder 去直接预测masked的token。
+3,提出了Point Patch Mixing策略,并在出了Mask Point
+Prediction 的同时在加上一个额外的Contrastive的损失函数。
+
+背景知识介绍
+自动驾驶之心
+
+背景知识介绍
+自动驾驶之心
+
+背景知识介绍
+自动驾驶之心
+
+背景知识介绍
+自动驾驶之心
+1,基于MAE的思路,该论文首次把MPM做的比较简单有效。
+2,使用邻近点采样的策略,把整个patch的embedding送入
+到Transformer里面去学习。
+3,在多个下游任务上取得了领先的效果。
+
+背景知识介绍
+自动驾驶之心
+1,和Point Bert 一样,使用Farthest Point
+Sampling (FPS) 和 K-Nearest Neighborhood
+(KNN) 对点进行采样。
+2,Masking的策略和MAE 类似,也是使用了很高
+比例的掩码策略。
+3,损失函数使用L2 Chamfer Distance。
+4,整个Transformer的架构是standard
+Transformers。
+
+背景知识介绍
+自动驾驶之心
+
+背景知识介绍
+自动驾驶之心
+Depth aware Video Panoptic Segmentation (DVPS)
+A Unified Task for Depth Prediction + Panoptic Segmentation in Video
+The method should output Depth + Track id+ Segmentation Class for each Pixel in video clip
+Metric:
+DSTQ: Depth aware STQ
+DQ(Depth Quality) * SQ(Segmentation Quality)  * AQ(Association Quality)
+DVPQ: Depth aware VPQ: Depth Weighted version of VPQ
+
+背景知识介绍
+自动驾驶之心
+(1) monocular depth estimation
+(2)  video panoptic segmentation
+STOA results on VPS datasets
+
+背景知识介绍
+自动驾驶之心
+PolyphonicFormer: End-to-End Unified Query Modeling
+Unified Query Modeling for
+both Depth and  Panoptic
+(Things and Stuff)
+1, Backbone Feature Extractor
+2, Panoptic Path
+3, Depth Path
+4,  Panoptic Path in next frame for
+tracking.
+1,第一个统一的DVPS框架。
+2,使用每个query预测出来的Mask去同时更新query 特征以及 depth的特征。
+3,显示地把每个segmentation的query和depth的query融合一起。
+
+背景知识介绍
+自动驾驶之心
+Yuan, Li, Yang, Cheng, Zhang, Tong, Zhang and Tao, “PolyphonicFormer: Unified Query Learning for Depth-aware Video Panoptic Segmentation
+”
+Winner of the ICCV-2021 Semantic KITTI DVPS Challenge
+
+Outline
+1,背景知识介绍(重点)
+2,基于Transformer的点云分割(重点)
+3,基于Transformer的点云补全方法
+4,基于Transformer的占据网络预测
+自动驾驶之心
+
+基于Transformer的点云分割
+自动驾驶之心
+1,受到图像的Swin Transformer的Window Attention的启发,本文提
+出了基于3D window attention的Stratified Window Attention。
+2,提出了可学习的Downsample和Upsample layer 用于更好地融合不
+同尺度的特征。
+3,提出了Contextual Relative Position Encoding,用于更好地编码
+Window内部的位置信息。
+
+基于Transformer的点云分割
+自动驾驶之心
+
+基于Transformer的点云分割
+自动驾驶之心
+三个不同的点云语义分割数据
+集取得了领先的效果。
+在两个不同的点云数据集上验证了实验模块
+的有效性。
+
+基于Transformer的点云分割
+自动驾驶之心
+
+基于Transformer的点云分割
+自动驾驶之心
+采用类似于Mask2Former中的masked attention的做法。
+
+基于Transformer的点云分割
+自动驾驶之心
+主要贡献点:
+- Query-based 3D instance segmenter.
+- Compute similarity scores between individual instance
+features and all point features in the point cloud.
+
+基于Transformer的点云分割
+自动驾驶之心
+
+Outline
+1,背景知识介绍(重点)
+2,基于Transformer的点云分割(重点)
+3,基于Transformer的点云补全方法
+4,基于Transformer的占据网络预测
+自动驾驶之心
+
+基于Transformer的点云补全方法
+自动驾驶之心
+VoxFormer: Sparse Voxel Transformer for Camera-based
+3D Semantic Scene Completion
+
+基于Transformer的占据网络预测
+自动驾驶之心
+
+基于Transformer的点云补全方法
+自动驾驶之心
+Symphonize 3D Semantic Scene Completion with
+Contextual Instance Queries
+
+基于Transformer的点云补全方法
+自动驾驶之心
+
+基于Transformer的点云补全方法
+自动驾驶之心
+
+总结
+自动驾驶之心
+推荐阅读:
+1,3D Vision with Transformers: A Survey
+2,https://github.com/JeffWang987/OpenOccupancy OpenOccupancy: A Large
+Scale Benchmark for Surrounding Semantic Occupancy Perception
+
+自动驾驶与计算机视觉
+日常干货分享
+加入自动驾驶之心知识星球,
+获取更多硬核干货
+公众号
+知识星球
+40
+
+<!-- course-full-migration:autodrive:首个基于Transformer的分割检测+视觉大模型视频课程-4449c8cd -->
+## 深蓝学院 / 自动驾驶之心课程讲义 · 20230908-首个基于Transformer的分割检测+视觉大模型视频课程 · 四、Transformer分割在少样本视频多模态场景中的应用
+
+主  讲:Tiger
+公众号:自动驾驶之心
+基于Transformer的分割检测与视觉大模型
+第四讲: Transformer分割在少样本/视频/多模态场景中的应用
+
+自动驾驶之心
+全栈知识矩阵
+自动驾驶之心,专注自动驾驶与
+AI
+公众号
+干货每日放送
+B站
+不定期直播
++
+最新视频
+知识星球
+海量图文教程和
+P
+aper
+分享
+视频号
+技术视频一站式分享
+
+Outline
+1,背景知识介绍。
+2,基于Transformer的少样本分割和检测。
+3,基于Transformer的视频分割和跟踪。(重点)
+4,基于Transformer 的多模态分割任务。(重点)
+5,代码实战。(重点)
+自动驾驶之心
+
+Goal Of This Course
+1,了解少样本分割、视频分割、Referring 分割的定义和指标
+2,理解和掌握Transformer在少样本检测与分割任务的常用方法。(重点)
+3,理解和掌握Transformer在视频分割任务上的常用算法。(重点)
+4,理解和掌握Transformer在Referring 分割任务上的常用算法。(重点)
+5,理解和掌握代表性的一些方法的实现细节。
+自动驾驶之心
+
+Outline
+1,背景知识介绍。
+2,基于Transformer的少样本分割和检测。
+3,基于Transformer的视频分割和跟踪。(重点)
+4,基于Transformer 的多模态分割任务。(重点)
+5,代码实战。(重点)
+自动驾驶之心
+
+背景知识介绍
+自动驾驶之心
+Few Shot Object Detection /Instance Segmentation / Semantic Segmentation
+少样本检测 (few shot object detection):
+1,探索Learning to learn的能力,即使用少量的样本也能使得检测
+器/分割器快速适应于新的场景。
+2,如图-1所示,少样本的检测的重点是关注于第二个阶段。
+3,如何在第二个阶段快速地学习到新类别的知识是目前该领域的
+研究重点。
+For Support Images
+N way K-shot,N 是类别,K是每个support 样本中的个数。
+
+背景知识介绍
+自动驾驶之心
+基于Meta Learning 的Few Shot Object Detection 方法
+
+背景知识介绍
+自动驾驶之心
+基于Transfer Learning的Few Shot Object Detection 方法
+
+背景知识介绍
+自动驾驶之心
+基于Transfer Learning的Few Shot Object Detection 方法
+
+背景知识介绍
+自动驾驶之心
+少样本分割:Few Shot Segmentation
+
+背景知识介绍
+自动驾驶之心
+Prior Guided Feature Enrichment Network for Few-Shot Segmentation
+
+背景知识介绍
+自动驾驶之心
+视频语义分割 Video Semantic Segmentation:
+1. classifies each pixel in an image into a certain class along the video.
+2. explore the temporal segmentation consistency.
+视频实例分割 Video Instance Segmentation:
+1. Segment and track foreground object in pixel level.
+2. explore the temporal consistency and instance ID consistency.
+3. more complex than image instance segmentation because it needs to handle object motion,
+changes in appearance, occlusions, and the temporal consistency of labels across frames.
+4. algorithm also needs to associate the segmented instances in the current frame with those in
+the previous frames to maintain their identities.
+
+背景知识介绍
+自动驾驶之心
+视频全景分割 Video Panoptic Segmentation
+1. identify and classify every pixel in every frame of a video sequence and maintain the identities of
+instances (individual objects) across the different frames.
+2. is a complex task due to the need to handle motion, changes in appearance, occlusions, and maintaining
+temporal consistency of labels across frames.
+.
+
+背景知识介绍
+自动驾驶之心
+Mask Track R-CNN
+1,扩展Mask-RCNN到Video领域。
+2,对每个RoI 单独加一个Tracking Head来
+学习每个实例的判别信息。
+
+背景知识介绍
+自动驾驶之心
+Mask Propagation:
+1, 使用DCN + instance-wised Attention 融合每帧的特征。
+2, 使用了High Resolution Refinement 模型进一步 产生更加细粒度的掩码。
+
+背景知识介绍
+自动驾驶之心
+1,Video Panoptic Quality:VPQ:把PQ扩展到Spatial Temporal 维度。
+2,VPSNet:
+1,Top-Down 全景分割框架。
+2,增加了额外的光流网络来融合多帧信息。
+3,增加了额外的基于注意力机制来进一步提升模型的性能。
+
+背景知识介绍
+自动驾驶之心
+
+背景知识介绍
+自动驾驶之心
+核心贡献:
+1,重新思考了VPS任务的指标,本文提出了一个解释性更强的指标。
+STQ。
+2,增加了两个更加专注于Tracking的数据集:KITTI-STEP和MOT-STEP。
+
+背景知识介绍
+自动驾驶之心
+
+背景知识介绍
+自动驾驶之心
+核心贡献:
+1,提出了一个更大更通用的视频全景分割数
+据集,VIPSeg。
+2,提出了一种基于Kernel的Spatial Temporal
+VPS 模型。
+
+背景知识介绍
+自动驾驶之心
+具体做法:
+1,修改Panoptic FCN 网络,使其可以适用于多帧视频输入与输出。
+2,前后两帧的Tracking 采用计算 Thing Kernel 的相似性来进行 instance id 的
+传播。
+
+Outline
+1,背景知识介绍。
+2,基于Transformer的少样本分割和检测。
+3,基于Transformer的视频分割和跟踪。(重点)
+4,基于Transformer 的多模态分割任务。(重点)
+5,代码实战。(重点)
+自动驾驶之心
+
+基于Transformer的少样本分割和检测
+自动驾驶之心
+1,Meta-DETR: Image-Level Few-Shot Detection with Inter-Class Correlation Exploitation-PAMI-2022
+2,Few-Shot Segmentation via Cycle-Consistent Transformer-NeurIPS-2021
+3,Mask Matching Transformer for Few-Shot Segmentation-NeurIPS-2022
+
+基于Transformer的少样本分割和检测
+自动驾驶之心
+1,首个探索DETR-like的检测器在Few Shot Object Detection上的工作。
+2,相比于之前CNN based 使用检测框做support example,这个工作直接使
+用全图的support 图像 来增强 query image 的特征。
+
+基于Transformer的少样本分割和检测
+自动驾驶之心
+CAM:
+1, Feature Extraction: A Shared Multi-Head Self-Attention and RoI
+Align, (using generated class agnostic boxes).
+2, Feature Matching:  Eq-1 and Eq-2.
+3, Encoding Matching:  add position information into the query
+
+基于Transformer的少样本分割和检测
+自动驾驶之心
+
+基于Transformer的少样本分割和检测
+自动驾驶之心
+1, 系统地回顾了现有的few shot segmentation的方法,并提出了一种使得query 和 support
+image 分割效果可以同时(cycle-consistent)获得增益的策略。
+2, 使用了Transformer 架构来增强query 和support 图像特效的匹配准确度。
+
+基于Transformer的少样本分割和检测
+自动驾驶之心
+
+基于Transformer的少样本分割和检测
+自动驾驶之心
+
+基于Transformer的少样本分割和检测
+自动驾驶之心
+研究动机:
+1, 尝试解耦 分割任务和匹配任务,进而把Few Shot
+Segmentation 和Query-based 的 Segmentation 方
+法结合。
+2, 把基于特征匹配的方法建模成为基于Mask
+Proposal 匹配的方法。
+
+基于Transformer的少样本分割和检测
+自动驾驶之心
+1. MaskFormer as Strong Baseline。
+2. 提出Cross Align 方法来把Query Image 中
+的Mask Proposal 和 Support Image 的特征
+进行匹配。
+
+基于Transformer的少样本分割和检测
+自动驾驶之心
+
+Outline
+1,背景知识介绍。
+2,基于Transformer的少样本分割和检测。
+3,基于Transformer的视频分割和跟踪。(重点)
+4,基于Transformer 的多模态分割任务。(重点)
+5,代码实战。(重点)
+自动驾驶之心
+
+基于Transformer的视频分割和跟踪
+自动驾驶之心
+研究动机:
+1,先前的VIS 方法流程复杂并且繁琐,能否有一种
+更加简单的解法做VIS?
+2,使用Transformer 编解码结构+Object Query 是
+否能可以简化VIS过程。
+3,使用Object Query 去代表一个在较短的帧内部
+已经Tracked的实例。
+
+基于Transformer的视频分割和跟踪
+自动驾驶之心
+设计方法:
+1,spatial-temporal transformer
+encoder.
+2,shared query decoder.
+3,post-process with instance
+sequence segmentation via 3D
+conv
+
+基于Transformer的视频分割和跟踪
+自动驾驶之心
+VisTR 开启了使用Transformer结构做视频分割的
+后续一系列的工作。
+很多基于Transformer的VIS 工作都采用了一个
+object query 共享多帧特征的输入。
+
+基于Transformer的视频分割和跟踪
+自动驾驶之心
+1, Joint spatiotemporal masked attention.
+2, Joint spatiotemporal mask prediction.
+
+基于Transformer的视频分割和跟踪
+自动驾驶之心
+The problems of current Video Panoptic Segmentation (VPS):
+1. Complex and  hand-crafted Pipeline for VPS.
+2. Need the post process or offline tracking.
+3. Need optical flow learning and warping.
+4. Tackle the segmentation and tracking with specific task head.
+研究动机:使用Kernel-based 方法来做VPS 任务
+
+基于Transformer的视频分割和跟踪
+自动驾驶之心
+作者发现直接用Kernel based的方法(K-Net)中的Kernel
+去做Tracking 效果就很好
+
+基于Transformer的视频分割和跟踪
+自动驾驶之心
+➢ Learning the Kernel Association Embedding
+We propose to learn the kernel association embedding on thing kernels.
+v kernels in key frame are matched with k kernels (k+ positative,
+k− negative) in reference frames via  a  temporal contrastive loss
+
+基于Transformer的视频分割和跟踪
+自动驾驶之心
+➢ Learning to Link Kernels.
+We force to link the kernels along tracking heads for thing
+kernel via MSHA to learn the correspondence within thing kernels.
+➢ Learning to Fuse Kernels.
+We propose to fuse the kernel at the last stage of K-Net via
+kernel update to improve temporal segmentation consistency.
+
+基于Transformer的视频分割和跟踪
+自动驾驶之心
+New state-of-the art results on VPS datasets. Table.2 and Table.3
+Best performance and GFlops Trade-off
+on KITTI-STEP (a) and Cityscapes VPS (b).
+
+基于Transformer的视频分割和跟踪
+自动驾驶之心
+Visual Results of Video K-Net on Youtube-VIS-2019 validation set.
+Top: input images. Bottom: Predicted Mask.
+The same color represents the same instance
+Considerable results on VSS and VIS datasets. (Table-4 on VSPW and Table-5 on YouTube-VIS)
+
+基于Transformer的视频分割和跟踪
+自动驾驶之心
+
+基于Transformer的视频分割和跟踪
+自动驾驶之心
+The problems of Video Segmentation Tasks:
+不同的视频分割方法通常使用不同的算法和架构。
+Current Video Segmentation Tasks. (from A Survey on Deep Learning Technique for Video Segmentation)
+Tubeformer:尝试使用同一个网络结构来解决不同的视频分割任务。
+
+基于Transformer的视频分割和跟踪
+自动驾驶之心
+提出了Hierarchical dual-path transformer Block:
+1. latent dual-path transformer:
+2. global dual-path transformer:
+
+基于Transformer的视频分割和跟踪
+自动驾驶之心
+
+基于Transformer的视频分割和跟踪
+自动驾驶之心
+
+基于Transformer的视频分割和跟踪
+自动驾驶之心
+1,统一了online和semi-line的视频分割方法。
+2,提出了cross tube的对比学习损失,使得跟踪更一致。
+3,在多个不同的视频分割任务上取得了领先效果。
+
+Outline
+1,背景知识介绍。
+2,基于Transformer的少样本分割和检测。
+3,基于Transformer的视频分割和跟踪。(重点)
+4,基于Transformer 的多模态分割任务。(重点)
+5,代码实战。(重点)
+自动驾驶之心
+
+基于Transformer 的多模态分割
+自动驾驶之心
+Referring Expression Segmentation:
+aims to generate a segmentation mask for the object described by a given language expression
+Referring Video Object Segmentation:
+segment a specific object in a video sequence given a natural language description. This task builds upon video object segmentation but introduces an
+additional language reference to precisely identify the object of interest.
+
+基于Transformer 的多模态分割
+自动驾驶之心
+方法:
+1,采用Encoder Fusing的策略,但是使
+用了Vision Transformer作为骨干网络。
+2,使用Two-Stream + pixel gated 融合
+的方式进而增强多模态的特征表达。
+
+基于Transformer 的多模态分割
+自动驾驶之心
+
+基于Transformer 的多模态分割
+自动驾驶之心
+研究动机:
+1,如何简化先前的两阶段的Referring Video 分割方法。
+2,如何使用query based video segmentation方法和Referring 分
+割方法想结合。
+3,如何建模更好的时序特征和语言特征的对齐。
+
+基于Transformer 的多模态分割
+自动驾驶之心
+
+基于Transformer 的多模态分割
+自动驾驶之心
+
+代码实战
+自动驾驶之心
+1,End-to-End Video Instance Segmentation with Transformers-CVPR-2021
+2,Video K-Net: A Simple, Strong, and Unified Baseline for Video Segmentation-CVPR-2022
+3,Mask2Former-VIS, arxiv
+4,LAVT: Language-Aware Vision Transformer for Referring Image Segmentation-CVPR-2022
+Talk is Cheap, Show me the Code ! ! !
+
+自动驾驶与计算机视觉
+日常干货分享
+加入自动驾驶之心知识星球,
+获取更多硬核干货
+公众号
+知识星球
+自动驾驶与
+AI
+全栈技术学习
++
+领域大咖交流
++
+职位内推! 58
 
 ## 推荐学习资源
 

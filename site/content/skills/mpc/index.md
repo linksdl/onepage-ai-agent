@@ -5,9 +5,9 @@ skill_id = "mpc"
 level = "进阶"
 status = "planned"
 date = "2026-12-13"
-updated = "2026-12-13"
-updated_at = "2026-12-13 20:55"
-version = 4
+updated = "2026-12-14"
+updated_at = "2026-12-14 00:09"
+version = 5
 description = "滚动时域优化、约束处理、OSQP/QP 求解器"
 math = false
 +++
@@ -915,6 +915,1081 @@ plt.show()
 ```
 
 <!-- course-full-migration:hrl-code:lesson16:end -->
+
+<!-- course-full-migration:autodrive:深蓝学院-规划控制实战-ad3a46a3 -->
+## 深蓝学院 / 自动驾驶之心课程讲义 · 深蓝学院-规划控制实战-ok · L5 MPC
+
+Autonomous Vehicle
+Planning and Control
+Wu Ning
+
+Session 5
+Vehicle Model Predictive Controller
+
+Outline
+Model predictive controller
+• MPC main concept
+• MPC VS classical control
+• MPC formulation
+• Linear MPC non-constraint case
+• Linear MPC constraint case
+• Nonlinear MPC
+MPC based vehicle motion control
+• Curvilinear Model
+• Objective function
+• Constraint generation
+• Horizon length
+• MPC solver
+How to make MPC run faster
+
+Model Predictive Control
+Main concept
+Part I
+
+MPC = Model Predictive Control, also known as
+• MHC = Moving Horizon Control
+• RHC = Receding Horizon Control
+• DMC = Dynamical Matrix Control
+• GPC = Generalized Predictive Control
+Control algorithms based on
+• Receding horizon approach
+• Constrained optimization
+Model Predictive Control
+
+Constraints in Control
+All physical systems have constraints:
+• Physical constraints, e.g. actuator limits
+• Performance constraints, e.g. overshoot
+• Safety constraints, e.g. temperature/pressure limits
+Optimal operating points are often near constraints.
+Classical control methods:
+• Ad hoc constraint management
+• Set point sufficiently far from constraints
+• Suboptimal plant operation
+Predictive control:
+• Constraints included in the design
+• Set point optimal
+• Optimal plant operation
+
+Objective:
+• Minimize lap time
+Constraints:
+• Avoid other cars
+• Stay on road
+• Don’t skid
+• Limited acceleration
+Model Predictive Control Main Concept: Why MPC?
+
+Objective:
+• Minimize lap time
+Problem:
+What to do if something unexpected happens?
+• We didn’t see a car around the corner!
+• Must introduce feedback
+Process:
+• Obtain series of planned control actions
+• Apply first control action
+• Repeat the planning procedure
+Model Predictive Control Main Concept : Why MPC?
+
+Model Predictive Control: Simple Case study
+xxkk+1= ff xxkk , uukk
+yykk= h xxkk , uukk
+{yyppkk+1|kk, yyppkk+2|kk , ... , yyppkk+pp|kk}
+UUkk ≜ uukk|kk, uukk+1|kk, ... , uukk+pp−1|kk
+rrkk+1 , rrkk+2, ... , rrkk+pp
+JJ yykk , UUkk = �
+ii=kk+1
+kk+pp
+rrii − yyppii|kk
+2
+Assume we have a system
+The predicted output yypp:
+The optimal input UUkk:
+The reference rrkk:
+The cost function:
+uu(kk)
+uu(kk + 1)
+kk kk + 1 kk + mm kk + pp
+kk + 1 + ppkk + 1 + mmkk + 2kk + 1
+UUkk
+UUkk+1
+yypp|kk
+yypp|kk+1
+
+UUkk ∗ ≜ uukk|kk ∗ , uukk+1|kk ∗ , ... , uukk+pp−1|kk ∗
+Optimal problem can be described as
+min
+UUkk
+JJ yykk, UU
+xxkk+1= ff xxkk , uukk
+yykk= h xxkk , uukk
+ss. tt.
+uummiimm ≤ uukk+ii|kk ≤ uummaaaa, i = 0,1, ... , p − 1
+yymmiimm ≤ yykk+ii|kk ≤ yymmaaaa, i = 0,1, ... , p.
+UUkk ∗ = arg min UUkk JJ yykk, UUkk
+Model Predictive Control: Simple Case study
+uu(kk)
+uu(kk + 1)
+kk kk + 1 kk + mm kk + pp
+kk + 1 + ppkk + 1 + mmkk + 2kk + 1
+UUkk
+UUkk+1
+yypp|kk
+yypp|kk+1
+
+Can we use all the elements in UUkk ∗ = arg min UUkk JJ yykk, UUkk ?
+No, only the first one.
+• External disturbance and model-plan
+mismatch
+• Limited horizon length
+MPC process:
+1. Predict the system future state;
+2. Find the optimal solution;
+3. Use the first optimal solution to the system
+Model Predictive Control: Simple Case study
+uu(kk)
+uu(kk + 1)
+kk kk + 1 kk + mm kk + pp
+kk + 1 + ppkk + 1 + mmkk + 2kk + 1
+UUkk
+UUkk+1
+yypp|kk
+yypp|kk+1
+
+Model Predictive Control Main Structure
++
+- Optimizer
+future error
+Model
+current inputs
+Reference
+trajectory
+Predicted Outputs
+(states)
+Cost function Constraints Past Inputs & States
+
+Model Predictive Control
+Formulation
+
+Linear MPC – Unconstrained Case
+• Linear system: �xxkk+1 = AAxxkk + BBuukk yykk = CCxxkk
+• Relation between input and states:
+• Forward simulation as matrix equation:
+xxkk = AAkkxx0 + �
+jj=0
+kk−1
+AAjjBBuukk−1−jj
+xx1
+xx2
+⋮
+xxNN−1
+xxNN
+=
+BB 00 ⋯ 00
+AABB BB ⋯ 00
+⋮ ⋮ ⋱ ⋮
+AANN−11BB AANN−22BB ⋯ BB
+uu0
+uu1
+⋮
+uuNN−1
++
+AA
+AA2
+⋮
+AANN
+xx0
+
+Linear MPC – Unconstrained Case
+• Quadratic costs:
+• Goal: find the best control sequence uu0:NN−1 ∗ that minimizes JJ
+JJ = xxNN TT PPxxNN + �
+kk=0
+NN−1
+xxkk TTQQxxkk + uukk TTRRuukk
+Positive semi-definite
+PP = PPTT ≻ 0
+QQ = QQTT ≻ 0
+RR = RRTT ≻ 0
+JJ = xx0 TTQQxx0 +
+xx1
+xx2
+⋮
+xxNN−1
+xxNN
+TT QQ 00 00 ⋯ 00
+00 QQ 00 ⋯ 00
+⋮ ⋮ ⋱ ⋮ ⋮
+00 ⋯ 00 QQ 00
+00 00 ⋯ 00 PP
+xx11
+xx22
+⋮
+xxNN−11
+xxNN
++
+uu0
+uu1
+⋮
+uuNN−1
+TT RR 00 ⋯ 00
+00 RR ⋯ 00
+⋮ ⋮ ⋱ ⋮
+00 ⋯ 00 RR
+uu0
+uu1
+⋮
+uuNN−1
+Recall LQR cost function
+
+Linear MPC – Unconstrained Case
+JJ(zz, xx0 ) = xx0 TTQQxx0 +
+xx1
+xx2
+⋮
+xxNN−1
+xxNN
+TT QQ 00 00 ⋯ 00
+00 QQ 00 ⋯ 00
+⋮ ⋮ ⋱ ⋮ ⋮
+00 ⋯ 00 QQ 00
+00 00 ⋯ 00 PP
+xx11
+xx22
+⋮
+xxNN−11
+xxNN
++
+uu0
+uu1
+⋮
+uuNN−1
+TT RR 00 ⋯ 00
+00 RR ⋯ 00
+⋮ ⋮ ⋱ ⋮
+00 ⋯ 00 RR
+uu0
+uu1
+⋮
+uuNN−1
+�QQ �RR
+xx1
+xx2
+⋮
+xxNN−1
+xxNN
+=
+BB 00 ⋯ 00
+AABB BB ⋯ 00
+⋮ ⋮ ⋱ ⋮
+AANN−11BB AANN−22BB ⋯ BB
+uu0
+uu1
+⋮
+uuNN−1
++
+AA
+AA2
+⋮
+AANN
+xx0
+�SS zz �TT
+JJ(zz, xx0 ) = SSzz + TTxx0
+TT
+QQ SSzz + TTxx0 + zzTTRRzz + xx0 TTQQxx0
+=
+1
+2 zzTT2 RR + SS TT QQ SS zz + xx0 T 2TT TT QQ SSzz + 1 2 xx0 TT 2 QQ + TT TT QQ TT xx0
+HH FF EE
+
+Linear MPC – Unconstrained Case
+JJ(zz, xx0 ) = 1 2 zzTTHHzz + xx0 TTFFzz + 1 2 xx0 TTEExx0
+• Condensed form of MPC:
+The optimum is obtained by zeroing the gradient
+zz =
+uu0
+uu1
+⋮
+uuNN−1
+∇zzJJ zz, xx0 = HHzz + FFTTxx0 = 0  zz∗ = −HH−1FFTTxx0 (“batch” solution)
+Wang, Yang, and Stephen Boyd. "Fast model predictive control using online optimization." IEEE Transactions on control systems technology 18.2 (2009): 267-278.
+unconstrained linear MPC = linear state-feedback!
+JJ(zz, xx0 ) =
+1
+2 zzTT2 RR + SS TT QQ SS zz + xx0 TT 2TT TT QQ SSzz + 1 2 xx0 TT 2 QQ + TT TT QQ TT xx0
+HH FF EE
+
+Linear MPC – Unconstrained Case
+zz =
+uu0
+uu1
+⋮
+uuNN−1
+xx1
+⋮
+xxNN
+• Non-condensed form of MPC:
+• Keep also xx1, ... , xxNN as optimization variables
+• Equality constraints
+More variables and constraints but very sparse
+Wang, Yang, and Stephen Boyd. "Fast model predictive control using online optimization." IEEE Transactions on control systems technology 18.2 (2009): 267-278.
+xxkk+1 = AAxxkk + BBuukk
+JJ(zz, xx0 ) = xx0 TTQQxx0 +
+uu0
+uu1
+⋮
+xxNN−1
+xxNN
+TT RR 00 00 ⋯ 00
+00 RR 00 ⋯ 00
+⋮ ⋮ ⋱ ⋮ ⋮
+00 ⋯ 00 QQ 00
+00 00 ⋯ 00 PP
+uu00
+uu11
+⋮
+xxNN−11
+xxNN
+
+MPC and Linear Quadratic Regulator (LQR)
+• “Batch” solution: zz∗ = −HH−1FFTTxx0
+• Analytically
+• Still requires to invert a large  matrix HH−1
+• Bellman’s principle of optimality A  ...  B   ...  C
+" An optimal policy has the property that, regardless of the decisions taken to enter a particular state, the
+remaining decisions made for leaving that stage must constitute an optimal policy."
+• Dynamic programming LQR
+• Exploiting the sequential structure of the problem
+
+MPC and Linear Quadratic Regulator (LQR)
+Dynamic programming LQR
+• Exploiting the sequential structure of the problem
+• Bellman’s principle of optimality
+JJ = xxNN TT PPxxNN + �
+kk=0
+NN−1
+xxkk TTQQxxkk + uukk TTRRuukk
+xx0 TTQQxx0 → ⋯ → xxkk TTQQxxkk → ⋯ → xxNN TT PPxxNN
+uu0 ∗ uukk ∗... ... uuNN−1 ∗zz∗
+
+Dynamic programming LQR
+• Break up the problem into sub-smaller problems
+uuNN−1 xxNN−1 = arg min uuNN−1 xxNN−1 TT QQxxNN−1 + uuNN−1 TT RRuuNN−1 + JJNN ∗ (AAxxNN−1 + BBuuNN−1)
+JJNN ∗ xxNN ≜ xxNN TT PPxxNN
+immediate cost cost-to-go
+= arg min
+uuNN−1
+xxNN−1 TT AATTPPAA + QQ xxNN−1 + uuNN−1 TT BBTTPPBB + RR uuNN−1 + 2xxNN−1 TT AATTPPBBuuNN−1
+const.
+JJ = xxNN TT PPxxNN + �
+kk=0
+NN−1
+xxkk TTQQxxkk + uukk TTRRuukk
+JJNN−1 xxNN−1 ≜ xxNN−1 TT QQxxNN−1 + uuNN−1 TT RRuuNN−1 + JJNN ∗ xxNN
+xxNN = AAxxNN−1 + BBuuNN−1
+2 BBTTPPBB + RR uuNN−1 ∗ + 2BBTTPPAAxxNN−1 = 0Zeroing the gradient:
+uuNN−1 ∗ xxNN−1 = KKxxNN−1 KK = − BBTTPPBB + RR −1BBTTPPAA
+MPC and Linear Quadratic Regulator (LQR)
+
+Dynamic programming LQR
+• Recursively solve the tail problems
+JJ = xxNN TT PPxxNN + �
+kk=0
+NN−1
+xxkk TTQQxxkk + uukk TTRRuukk
+JJNN−1 xxNN−1 = xxNN−1 TT AATTPPAA + QQ xxNN−1 + uuNN−1 TT BBTTPPBB + RR uuNN−1 + 2xxNN−1 TT AATTPPBBuuNN−1
+uuNN−1 ∗ xxNN−1 = KKxxNN−1 KK = − BBTTPPBB + RR −1BBTTPPAA
+JJNN−1 ∗ xxNN−1 = xxNN−1 TT AATTPPAA + QQ + AATTPPBBKK xxNN−1
+JJNN−2 xxNN−2 ≜ xxNN−2 TT QQxxNN−2 + uuNN−2 TT RRuuNN−2 + JJNN−1 ∗ xxNN−1
+...
+PP = AA′PPAA + QQ − AA′PPBB BBTTPPBB + RR −1BBTTPPAA
+JJNN ∗ xxNN ≜ xxNN TT PPxxNN
+Algebraic Riccati Equationuu0 ∗ xx0 = KKxx0
+MPC and Linear Quadratic Regulator (LQR)
+
+MPC and Linear Quadratic Regulator (LQR)
+Dynamic programming LQR
+• Consider again the MPC cost function
+• Update matrix PP and terminal gain KK iteratively
+KK = − BBTTPPBB + RR −11 BBTTPPAA
+PP = AATTPPAA + QQ + AATTPPBBKK
+min
+zz
+xxNN TT PPxxNN + �
+kk=0
+NN−1
+xxkk TTQQxxkk + uukk TTRRuukk
+(unconstrained) MPC = LQR for any choice of the prediction horizon NN
+ Linear complexity in horizon NN
+zz∗ = −HH−1FFTTxx0
+“Batch” solution
+OO(NN3) complexity
+uu0 ∗ xx0 = KKxx0
+...
+
+Constrained Linear MPC
+Convert the problem to
+Quadratic Programming (QP)
+min
+zz
+1
+2 zzTTHHzz + xx0 TTFFzz
+s. t. GGzz ≤ WW + SSxx0
+(quadratic objective)
+(linear constraints)
+• Popular noncommercial QP solvers
+• OOQP, OSQP, qpOASES, ECOS (SOCP)
+• Popular Commercial QP solvers
+• GUROBI, MOSEK (LPs, QPs, SOCPs, SDPs and MIPs ... )
+JJ(zz, xx0 ) = 1 2 zzTTHHzz + xx0 TTFFzz + 1 2 xx0 TTEExx0
+
+Constrained Linear MPC
+Initialize (xx0, uu0)
+Given Ref trajectory (rrkk/xxddddsskk ) and measure state (feedback xxkk/yykk)
+Covert the problem to QP
+Controller failure Is there a solution?
+Solve QP problem
+Obtain incremental control input: ∆uu kk ... ... ... ...
+Apply control input:uu kk = uu kk − 1 + ∆uu kk
+No
+Yes
+
+Constrained Linear MPC
+Approaches of solving a QP problem:
+• Interior-point method
+• More general
+• Active-set methods
+• Only inequal constraint
+Feasible
+region
+
+• Constrained (non)linear finite horizon discrete time case
+• No closed form solution, must be solved numerically
+inequality constraints
+equality constraints
+xx ∈ XX,
+min
+UU≜ uukk|kk,uukk+1|kk,...
+JJ xxkk, UU = �
+kk=0
+NN−1
+JJ (xxkk , uukk)
+ss. tt. xxkk+1 = ff xxkk, uukk ,
+cckk xxkk , uukk ≤ 0,
+uu ∈ UU,
+hkk xxkk , uukk = 0,
+Nonlinear process model
+State constraints
+input constraints
+Constrained Nonlinear MPC
+
+Vehicle Motion Control
+Part II
+
+Vehicle Motion Control: Architecture
+30
+• The presented MPC framework performs iterative trajectory optimization over a finite time
+horizon.
+• A motion model of the vehicle as process model, allows MPC to understand evolution of the
+vehicle state.
+• Planner’s bounds are encoded by constraints.
+• The objective function shapes desired driving behavior in the most fundamental way possible.
+Model Predictive
+Controller
+Low Level
+Controller
+States (measured or estimated)
+Throttle/
+Braking
+Steer torque
+Predicted
+trajectory
+Optimal control
+horizon
+Reference velocity
++ constraints
+Reference Path
+Motion
+Planner
+
+Vehicle Motion Control: Output
+31
+● MPC outputs a finite optimal control horizon
+corresponding to the optimal trajectory for every
+control iteration.
+● In the specific implementation of MPC, the control
+horizon is available up to its second derivatives.
+○ Speed -> acceleration -> jerk
+○ Steering angle -> steering rate -> steering
+acceleration
+Model Predictive
+Controller
+Low Level
+Controller
+States (measured or estimated)
+Throttle/
+Braking
+Steer torque
+Predicted
+trajectory
+Optimal control
+horizon
+Reference velocity
++ constraints
+Reference Path
+Motion
+Planner
+
+• Model – used to propagate the system to predict the future information
+• Cost function – Minimize
+• Deviation from desired trajectory
+• Minimization of control command magnitude, etc.
+• Constraints – subject to
+• Longitudinal and later dynamic models
+• Tire force limits,etc.
+• Can incorporate low level controller, adding constraints for:
+• Engine map
+• Full dynamic vehicle model
+• Actuator models
+• Tire force models
+Vehicle Motion Control: Model Predictive Controller
+
+Vehicle Motion Control
+Model
+
+Kinematic Bicycle Model
+̇xx = vvaa cos ψψ − vvyy sin(ψψ)
+̇yy = vvaa sin ψψ + vvyy cos(ψψ)
+̇φφ = rr
+̇vvaa = 1 mm FFrr,aa − FFff,yy sin δδ + mmvvyyrr
+̇vvyy = 1 mm (FFrr,yy + FFff,yy cos δδ − mmvvaarr)
+̇rr = 1 IIzz (FFff,yyllff cos δδ − FFrr,yyllrr)
+Dynamic Bicycle Model
+vs. AccuracySimplicity
+ψψ
+ψψ
+̇ppaa = vv cos(ψψ)
+̇ppyy = vv sin(ψψ)
+̇ψψ = vv LL tan(δδ)
+̇vv = aa
+Vehicle Model (review)
+rr
+rr
+ψψ
+PP(ppaa, ppyy)
+
+Curvilinear Coordinates Vehicle Model
+A. Rucco, G. Notarstefano and J. Hauser, "An Efficient Minimum-Time Trajectory Generation Strategy for Two-Track Car Vehicles," in IEEE Transactions on Control Systems Technology, vol. 23,
+no. 4, pp. 1505-1519, July 2015, doi: 10.1109/TCST.2014.2377777.
+The state and input variables are the optimization variables of MPC
+State Variables:
+xx =
+ss
+nnμμ
+vv
+aa
+δδ
+̇δδ
+Input variable:
+uu = uujjddrrkk uu ̈δδ
+Progress
+Lateral error
+Local heading
+Velocity
+Acceleration in projected driving  direction
+Steering angle
+Steering rate
+Jerk
+Steering accel
+Curvilinear coordination model is an efficient model to consider both longitudinal and lateral motion.
+
+Curvilinear Coordinates Vehicle Model
+The so called arc velocity ̇ss gives a way of describing the vehicles motion along a reference trajectory parameterized by ss.
+Vehicle speed along ss:
+vvss = vvaaccccssμμ − vvyysinμμ = RR − nn ̇φφss
+�vvss = RR − nn ̇φφss
+̇ss = RR ̇φφss ⇒ ̇ss = RR RR − nn vvaaccccssμμ − vvyysinμμ
+�
+̇ss = RR RR − nn vvaaccccssμμ − vvyysinμμ
+κκ = 1 RR ⇒ ̇ss = vvaaccccssμμ − vvyysinμμ 1 − nnκκ
+̇ss =
+vvaaccccssμμ − vvyysinμμ
+1 − nnκκ
+vvaa = vvccccssββ
+vvyy = vvssvvnnββ
+⇒ ̇ss = vvccccssββccccssμμ − vvssvvnnββssvvnnμμ 1 − nnκκ = vvccccss(ββ + μμ) 1 − nnκκ
+̇nn = vvaassvvnnμμ + vvyyccccssμμ = vvccccssββssvvnnμμ + vvssvvnnββccccssμμ = vvssvvnn ββ + μμ
+̇μμ = rr − ̇φφss = vv RRvv − κκ vvccccss ββ + μμ 1 − nnκκ = vvssvvnnββ llrr − κκ vvccccss ββ + μμ 1 − nnκκ
+
+R
+G
+A
+B
+Curvilinear Coordinates Vehicle Model
+The motion model is a discretized kinematic bicycle model in curvilinear coordinates.
+J. Kong, M. Pfeiffer, G. Schildbach and F. Borrelli, "Kinematic and dynamic vehicle models for autonomous driving control design," 2015 IEEE Intelligent Vehicles Symposium
+(IV), Seoul, 2015, pp. 1094-1099, doi: 10.1109/IVS.2015.7225830.
+where ββ = tan−1( llrr
+llrr+llff
+tan(δδff))is slip angle
+llff : length from front of the car to CoG
+llrr: length from rear  of the car to CoG
+̇xx =
+̇ss
+̇nn
+̇μμ
+̇vv
+̇aa
+̇δδ
+̈δδ
+=
+vvccccss(μμ + ββ)
+1 − nnκ
+vvssvvnn(μμ + ββ)
+vv
+llrr
+sin ββ − κ vvccccss(μμ + ββ) 1 − nnκ
+aa
+uujjddrrkk
+̇δδ
+uu ̈δδ
+ssvvnnββ = llrr
+RR ∴ RR = llrr ssvvnnββ
+llff
+sin(δδff − ββ) = RR sin(ππ 2 − δδff )
+llff
+sin δδffccccssββ − ccccss δδff ssvvnnββ = llrr ccccss δδffssvvnnββ
+llff
+tan δδff − ttaannββ = llrr ttaannββ
+
+Vehicle model choice for MPC
+Fast
+- Linear
+- Kinematics
+- Decoupled
+Accuracy
+- Nonlinearity
+- Dynamics
+- Coupled
+
+Vehicle Motion Control
+Objective/Cost function
+
+Vehicle Motion Control: Objective/Cost function
+The objective function is our main mechanism to shape driving behavior.
+The objective function has different types of components:
+• Tracking objectives (Reference from planner)
+• Comfort objectives (Comfortability of vehicle motion, perceived danger)
+• Safety objectives (Constraint violation)
+Different weights can be applied to separate cost terms in order to favor a certain trade-off.
+JJ = wwtt � JJttrraattkkiimmtt + wwtt � JJttccmmffccrrtt +wwss � JJssaaffddttyy
+where
+wwtt is the weight for tracking cost,
+wwtt is the weight for comfort cost,
+wwss is the weight for safety cost.
+
+vv
+ββ
+Vehicle Motion Control: Tracking Objective/Cost function
+Tracking objective function:
+• follow the planner path
+• follow the “speed profile”
+JJttrraattkkiimmtt = ww ̇ss � ̇ss − ̇ssrrddff
+2
++ wwmm � nn2 + wwμμ � μμ + ββ 2
+where
+ww ̇ss is the weight for minimizing the longitudinal speed tracking error,
+wwmm is the weight for minimizing the lateral error,
+wwμμ is the weight for minimizing the heading error.
+
+Vehicle Motion Control: Comfort Objective/Cost function
+The comfort objective function:
+JJttccmmffccrrtt = wwjjxx � jjaa2 + wwaaxx � aaaa2 + wwaayy � aayy2 + ww ̇δδ � ̇δδ + ww ̈δδ � ̈δδ2
+Where wwjjxx is the weight for minimizing the longitudinal jerk,
+wwaaxx is the weight for minimizing the longitudinal acceleration,
+wwaayy is the weight for minimizing the lateral acceleration,
+ww ̇δδ is the weight for minimizing the steering rate,
+ww ̈δδ is the weight for minimizing the steering acceleration.
+
+Vehicle Motion Control: Safety Objective
+• Input constraints are dictated by physical constraints on the actuators and are usually “hard”.
+• State/output constraints arise from practical restrictions on the allowed operating range and are
+rarely hard.
+• Hard state/output constraints always lead to complications in the controller implementation,
+• Feasible operating regime is constrained even for stable systems,
+• Controller patches must be implemented to generate reasonable control action when
+measured/estimated states move outside feasible range because of disturbances or noise.
+• In industrial implementations, typically, state constraints are softened.
+Safety cost: constraint violation            Soft Constraints: Motivation
+
+Vehicle Motion Control: Safety Objective
+• Slack variables (λλkk) are, just like states and inputs, free variables the optimizer can alter and
+soften the constraint.
+• Violating constraints is not cheap and should be penalized accordingly.
+xx ∈ XX,
+min
+UU≜ uukk|kk,uukk+1|kk,...
+JJ xxkk, UU = �
+kk=0
+NN−1
+JJssttaattdd (xxkk, uukk)
+ss. tt. xxkk+1 = ff xxkk , uukk ,
+cckk xxkk , uukk ≤ 0,
+uu ∈ UU.
+cckk xxkk , uukk, λλkk ≤ 0,
+min
+UU≜ uukk|kk,uukk+1|kk,...
+JJ xxkk, UU = �
+kk=0
+NN−1
+JJssttaattdd (xxkk, uukk, λλkk)
+ss. tt. xxkk+1 = ff xxkk , uukk ,
+xx ∈ XX,
+uu ∈ UU,
+λλ ∈ Λ.
+Original problem: “Softened” problem:
+
+Vehicle Motion Control: Safety Objective/Cost function
+The safety objective function:
+Can use the constraint violation => slack to estimate
+JJssaaffddttyy = λλssccfftt TT EEλλssccfftt + �HHλλhaarrdd
+with EE = ddvvaadd(wwλλnn,ssssffss , wwλλvv,ssssffss , wwλλaa,ssssffss ), �HH = [wwλλnn , wwλλaa , wwλλss ].
+λλssccfftt =
+λλmm,ssccfftt
+λλvv,ssccfftt
+λλaa,ssccfftt
+λλhaarrdd =
+λλmm
+λλaa
+λλss
+Lateral error violation
+speed violation
+acceleration violation
+
+Vehicle Motion Control: Objective/Cost function
+The full objective function:
+JJttrraattkkiimmtt = ww ̇ss � ̇ss − ̇ssrrddff + wwmm � nn2 + wwμμ � μμ + ββ 2
+JJttccmmffccrrtt = wwjjxx � jjaa2 + wwaaxx � aaaa2 + wwaayy � aayy2 + ww ̇δδ � ̇δδ + ww ̈δδ � ̈δδ2
+JJssaaffddttyy = λλssccfftt TT EEλλssccfftt + �HHλλhaarrdd
+Is that enough?
+
+Vehicle Motion Control: Terminal cost and constraint
+What can go wrong with “standard-finite-horizon” MPC?
+• No feasibility guarantee, i.e., the MPC problem may not have a solution.
+Example: inclusion of some “hard-to-achieve” constraints.
+• No stability guarantee, i.e., trajectories may not converge to the origin.
+Example: short horizon.
+How to solve?
+→ Introduce terminal cost and constraint to explicitly ensure feasibility and stability.
+
+Vehicle Motion Control: Terminal Objective/Cost function
+• The terminal cost is the cost imposed on the final stage of the finite prediction horizon and is
+generally different from regular stage objectives.
+• Aim to improve closed loop stability and overall cost by designing a terminal cost that accounts
+for the lack of an infinite optimization horizon.
+• In many cases, nonlinear MPC does not need a terminal cost and/or constraint for closed loop
+stability, but this is generally hard to prove.
+cckk xxkk , uukk, λλkk ≤ 0,
+min
+UU≜ uukk|kk,uukk+1|kk,...
+JJ xxkk, UU = �
+kk=0
+NN−1
+JJssttaattdd (xxkk, uukk, λλkk) + JJttddrrmmiimmaall (xxNN)
+ss. tt. xxkk+1 = ff xxkk , uukk ,
+xx ∈ XX,
+uu ∈ UU,
+λλ ∈ Λ.
+
+Vehicle Motion Control: Terminal cost
+Choice of Terminal Set and Cost:
+• Terminal constraint provides a sufficient condition for stability.
+• In practise: Enlarge horizon and check stability by sampling.
+• For small horizon length NN, terminal constraint can be chosen as 0 for simplest choice but small
+RoA (region of attraction).
+• For large horizon length NN, RoA approaches maximum control invariant set.
+• RoA without terminal constraint maybe larger than for MPC with terminal constraint but
+characterization of RoA extremely difficult.
+
+Vehicle Motion Control: Objective/Cost function
+• The terminal cost imposes a high cost on not being aligned with the reference path (direction of
+movement) in the final stage.
+• The terminal objective “ensures” that we are following the reference path closely enough to act
+on information beyond the control horizon.
+
+Vehicle Motion Control
+Inequality constraints and slack
+
+Linear state and input inequality constraints
+General nonlinear inequality constraints
+Collision constraint derived from hard upper speed bound.
+Speed constraint derived from soft upper speed bound.
+Spatial soft/hard tube constraints imposed on car footprint.
+Combined acceleration constraint on hard bounds.
+Acceleration constraint on comfort bounds.
+Speed dependent steering rate constraint.
+Vehicle Motion Control: Inequality constraints
+
+Vehicle Motion Control: Inequality constraints and slack
+• The hard speed constraint is integrated to obtain a station constraint, representing a collision constraint.
+For the hard bound, a station constraint is preferred, since speed constraint violation introduces integrated
+station error. This approach of obtaining the station constraint is not ideal since it does not guarantee the
+original speed constraint to be satisfied. Preferably, MPC receives the true station constraints imposed by
+the environment.
+State Variables:
+xx =
+ss
+nn
+μμ
+vv
+aa
+δδ
+̇δδ
+Input variable:
+uu = uujjddrrkk uu ̈δδ
+
+Vehicle Motion Control: Inequality constraints and slack
+Constraints are modeled such that they allow for slack at a certain cost.
+vv − λλ ≤ vvmmaaaa
+The existence of slack variables is motivated by:
+• Due to suddenly changing environments/constraints, being outside of the feasible
+region is inevitable.
+• When entering the infeasible region is the only option, we still want MPC to succeed in
+finding a solution that makes a trade-off in constraint violations.
+• Slack helps the solver converge when initialized outside of the feasible region.
+State Variables:
+xx =
+ss
+nn
+μμ
+vv
+aa
+δδ
+̇δδ
+Input variable:
+uu = uujjddrrkk uu ̈δδ
+
+Vehicle Motion Control: Inequality constraints and slack
+Spatial tube constraints
+Lateral position and shift of corners due to
+rotation of the car wrt the reference path Width of the tube at the corners
+State Variables:
+xx =
+ss
+nn
+μμ
+vv
+aa
+δδ
+̇δδ
+Input variable:
+uu = uujjddrrkk uu ̈δδ
+
+Max Acceleration constraint:
+• Vehicle dynamics are naturally defined in total accelerations
+(lateral and longitudinal combined).
+• An elliptical constraint is formulated to capture the constraint
+on total accelerations.
+Vehicle Motion Control: Inequality constraints and slack
+State Variables:
+xx =
+ss
+nn
+μμ
+vv
+aa
+δδ
+̇δδ
+Input variable:
+uu = uujjddrrkk uu ̈δδ
+
+Comfort acceleration constraint
+• Accelerations in the driving direction within comfortable bounds should be free to execute.
+• Accelerations beyond comfort level are penalized with a soft bound on forward and backward
+accelerations individually.
+Vehicle Motion Control: Inequality constraints and slack
+State Variables:
+xx =
+ss
+nn
+μμ
+vv
+aa
+δδ
+̇δδ
+Input variable:
+uu = uujjddrrkk uu ̈δδ
+
+Process model
+min
+UU≜ uukk|kk,uukk+1|kk,...
+JJ xxkk, UU = �
+kk=0
+NN−1
+JJssttaattdd (xxkk, uukk, λλkk) + JJttddrrmmiimmaall (xxNN)
+ss. tt. xxkk+1 = ff xxkk , uukk ,
+cckk xxkk , uukk, λλkk ≤ 0,
+xx ∈ XX,
+uu ∈ UU,
+λλ ∈ Λ.
+Model Predictive Control Formulation: Summary
+MPC solves the following Optimal Control Problem for every control iteration
+● MPC aims to find an optimal solution over a finite discrete (time) horizon of NN steps.
+Objective
+Inequality constraints
+State constraints
+Actuation limits
+Optimal sequence control actions
+State Variables:
+xx =
+ss
+nn
+μμ
+vv
+aa
+δδ
+̇δδ
+Input variable:
+uu = uujjddrrkk uu ̈δδ
+
+Vehicle Motion Control
+MPC solver
+
+Different MPC solvers
+60
+Software Year Target License
+ACADO Codegen 2009 NMPC LGPL v3
+qpOASES 2006 QP LGPL v2.1
+FORCES 2011 QP, QCQP proprietary
+FORCES NLP 2017 NMPC proprietary
+OSQP 2017 QP Apache v2.0
+acados 2018 NMPC 2-clause BSD
+
+Vehicle Motion Control
+How to improve the computation time?
+Part III
+
+MPC complexity
+MPC QP Problem
+(QP: Quadratic Programming)
+• Number of states
+• Number of constraints
+• Length of the horizon
+MPC complexity
+min
+zz
+1
+2 zzTTHHzz + xx0 TT FFzz
+s. t. GGzz ≤ WW + SSxx0
+
+MPC complexity
+Autonomous vehicle application
+• Fast and real time: sampling time is in milliseconds scale
+• Limited memory: cost of vehicle
+How to make MPC faster?
+• Reduce model order
+• Shorter horizon
+• Reduced Number of constraints
+• Lower Precision Operations and data representation
+Any systematic method?
+• Explicit MPC
+
+Explicit MPC
+Can we implement constrained linear MPC without an online QP solver?
+• Online optimization: given xx tt , solve the problem at each time step tt
+(the control law uu = uu0 ∗ xx is implicitly defined by the QP solver)
+• Offline optimization: solve the QP in advance for all xx tt in a given range to find the control law
+uu = uu0 ∗ xx explicity
+ Multi-parametric Quadratic Programming (mpQP)
+ Quadratic Programming (QP)
+
+Explicit MPC
+Example
+JJ∗ xx = min
+zz
+JJ zz, xx = 1 2 zz2
+s. t. zz ≤ 1 + 3xx
+Borrelli, Francesco, Alberto Bemporad, and Manfred Morari. Predictive control for linear and hybrid systems. Cambridge University Press, 2017.
+KKT condition:
+zz + λλ = 0
+λλ(zz − 3xx − 1) = 0
+λλ ≥ 0
+zz − 3xx − 1 ≤ 0
+It can be proved that the multiparametric solution of a strictly convex QP is continuous and
+piecewise affine.
+− 1 3
+
+Explicit MPC
+
+Explicit MPC
+The number of regions is (usually) exponential with the number of possible combinations of active
+constraints.
+Borrelli, Francesco, Alberto Bemporad, and Manfred Morari. Predictive control for linear and hybrid systems. Cambridge University Press, 2017.
+Too many regions make explicit MPC less attractive, due to memory (storage of polyhedra) and
+throughput requirements (time to locate xx0).
+?
+
+Vehicle Motion Control
+A simple example
+
+Process model
+min
+UU≜ uukk|kk,uukk+1|kk,...
+JJ xxkk, UU = �
+kk=0
+NN−1
+JJssttaattdd (xxkk, uukk, λλkk) + JJttddrrmmiimmaall (xxNN)
+ss. tt. xxkk+1 = ff xxkk , uukk ,
+cckk xxkk , uukk, λλkk ≤ 0,
+xx ∈ XX,
+uu ∈ UU,
+λλ ∈ Λ.
+Model Predictive Control: A simple example (Formulation)
+MPC solves the following Optimal Control Problem for every control iteration
+● MPC aims to find an optimal solution over a finite discrete (time) horizon of NN steps.
+Objective
+Inequality constraints
+State constraints
+Actuation limits
+Optimal sequence control actions
+
+̇xx = vvaa cos ψψ − vvyy sin(ψψ)
+̇yy = vvaa sin ψψ + vvyy cos(ψψ)
+mm ̇vvaa = mmvvyyrr + FFrr,aa − FFff,yy sin δδ
+mm ̇vvyy = FFrr,yy + FFff,yy cos δδ − mmvvaarr
+IIzz ̇rr = FFff,yyllff cos δδ − FFrr,yyllrr
+Linear Dynamic Bicycle Model:
+Trade off between model accuracy and solve time
+rr
+ψψ
+Model Predictive Control: A simple example (Model)
+Recall tire force FFyyff = 2ccff(δδ − θθvvff)
+FFyyrr = 2ccrr(−θθvvrr)
+
+The objective function is our main mechanism to shape driving behavior.
+The objective function has different types of components:
+• Tracking objectives (Reference from planner)
+• Comfort objectives (Comfortability of vehicle motion, perceived danger)
+Different weights can be applied to separate cost terms in order to favor a certain trade-off.
+JJ = wwtt � JJttrraattkkiimmtt + wwtt � JJttccmmffccrrtt
+where
+wwtt is the weight for tracking cost,
+wwtt is the weight for comfort cost,
+Model Predictive Control: A simple example (Objective/Cost function)
+ppccssvvccnn eerrrrccrr, eepp + vveellccccvvttyy eerrrrccrr, eevv + heeaaddvvnndd eerrrrccrr, eeφφ ccccnnttrrccll vvnnppuutt: sstteeeerrvvnndd, δδ, ̇δδ + aacccceell, aa, ̇aa
+
+Advantages of MPC
+• Straightforward formulation
+• Explicitly handles constraints
+• Applicable to linear or nonlinear models
+Disadvantages of MPC
+• Computationally expensive
+• May or may not be stable
+• May or may not be feasible
+Model Predictive Control: Summary
+
+Thanks for Listening
 
 ## 推荐学习资源
 

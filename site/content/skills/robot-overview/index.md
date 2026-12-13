@@ -5,9 +5,9 @@ skill_id = "robot-overview"
 level = "基础"
 status = "learning"
 date = "2026-12-13"
-updated = "2026-12-13"
-updated_at = "2026-12-13 17:53"
-version = 6
+updated = "2026-12-14"
+updated_at = "2026-12-14 00:15"
+version = 9
 description = "感知-决策-执行闭环、机器人分类、五大子系统与四大坐标系。"
 math = true
 +++
@@ -564,4 +564,372 @@ F --> G
 - [F14](https://github.com/roboterax/Fast-RUA/blob/main/docs/real_robot.md) Fast-RUA：FR3 部署.
 - [F15](https://github.com/roboterax/Fast-RUA/tree/main/harness/src/rua_harness/real/franka) Fast-RUA：FR3 适配.
 - [F16](https://arxiv.org/html/2612.06021v1) Fast-RUA：论文.
+
+<!-- course-full-migration:phyai:具身智能算法与实战课程-362adf73 -->
+## 深蓝学院 / 自动驾驶之心课程讲义 · 20241101-具身智能算法与实战课程-ok · Open-TeleVision 遥操源码复现与模型训练
+
+主讲人:
+ROBOTS AND EMBODIED ARTIFICIAL INTELLIGENCE
+具身智能
+求知AI——你的AI求职、科研助手!
+
+课程介绍
+本课程为讲解目前机器人模仿学习采集数据过程中广泛使用的遥操
+作技术。通过本课程你将:
+1.了解到目前主流的遥操作方案
+2.基于复现开源项目Open-TeleVision了解实战中的工程经验
+3.了解一种基于MR技术的统一人形机器人遥操作解决方案
+本课程提供代码和资料,主要有目前主流的遥操作方案相关论文与
+代码,以及Open-TeleVision开源项目复现中缺少的数据采集与模型部
+署到实物部分代码参考
+希望通过本课程的学习,都能够将遥操作技术应用到自己正在研究
+/研发的项目或者机器人实物当中
+
+1
+2
+3
+4
+目
+录
+遥操作方案
+Open-TeleVision中的遥操作
+Open-TeleVision复现
+UHR-T应用
+
+1  课程简介
+
+课程简介
+个人介绍
+爱搞机器人的常义:
+本科就读机械电子工程专业,在校期间学习机器人相关技术,参与RoboMaster、数学建模等赛事并获奖,申请实用
+新型专利2项。曾就职于九号机器人有限公司,任嵌入式软件工程师,负责电机控制相关嵌入式软件研发。后就职于
+XX机器人有限公司,任软件工程师,负责机器人电控、通信系统等相关软件研发工作。目前就职于XX机器人有限公
+司,任软件工程师,负责机器人应用软件、具身智能等研发工作。
+本节课为求知AI遥操作课程系列第三节,主要内容为Open-Television的复现
+课程介绍
+
+2  课程
+
+Open-Television环境配置
+创建并配置tv虚拟环境
+conda create -n tv
+python=3.8
+conda activate tv
+cd TeleVision
+pip install -r
+requirements.txt
+cd act/detr
+pip install -e .
+下载并安装Isaac Gym
+tv的仿真是在Isaac Gym中搭建的,如果需要运行它的遥操作仿真,请下载Isaac Gym,或遵循以下命令行进行安装配置:
+wget https://developer.nvidia.com/isaac-gym-preview-4
+# tar -xzf filename.tar.gz -C /path/to/directory
+cd isaacgym
+conda activate tv
+cd isaacgym/python
+pip install -e .
+# 安装完进行测试
+cd isaacgym/python/examples
+python joint_monkey.py
+这里需要注意python版本问题,因为后续很多包的依赖问题
+已在下面环境中实现过
+Ubuntu20.04 + Python3.8 实现数据采集、处理,模型训练与部
+署
+Nvidia Origin Ubuntu22.04 + Python3.10 实现部署
+
+Open-Television环境配置
+配置ZED相机ZED SDK
+官网ZED SDK 4.2 - Download | Stereolabs
+下载电脑环境所对应的版本
+chmod +x
+ZED_SDK_Ubuntu20_cuda11.8_v4.1.3.zstd.run
+./ZED_SDK_Ubuntu20_cuda11.8_v4.1.3.zstd.run
+给tv环境装上ZED的Python API
+conda activate tv
+cd /usr/local/zed/
+python get_python_api.py
+# 如果出现numpy不兼容问题,重新安装dex-retargeting,或者不用tv的遥操的话不用安装dex-retargeting
+pip install dex-retargeting
+这里实际在安装SDK时可以直接按照提示选择安装python api,不过要注意当前虚拟环境
+这里需要注意安装过程中不要选安装Cuda,会替换默认的cuda环境
+实际也没必要,用自己安装的就行
+Ubuntu20.04 + Python3.8 + ZED
+Nvidia Origin Ubuntu22.04 + Python3.10 + ZED
+
+Open-Television环境配置
+配置Apple Vision Pro
+因为买不起Vision Pro 且使用的Pico在webxr上不支持手势追踪,打开仿真手只能移动,手指没动静,所以这一块自行按照作者提示完成
+主要要注意webxr默认需要https,所以需要自签名证书或者使用反向代理服务将https代理到内部http,这一块有问题可以交
+流
+
+使用ACT策略和开源数据集训练模型
+cd TeleVision
+conda activate tv
+cd act
+python imitate_episodes.py --policy_class ACT --kl_weight 10 --chunk_size 60 --hidden_dim 512 --batch_size 45 --dim_feedforward
+3200 --num_epochs 50000 --lr 5e-5 --seed 0 --taskid 00 --exptid 01-sample-expt
+保存指定checkpoint。
+cd TeleVision
+conda activate tv
+cd act
+python imitate_episodes.py --policy_class ACT --kl_weight 10 --chunk_size 60 --hidden_dim 512 --batch_size 45 --dim_feedforward
+3200 --num_epochs 50000 --lr 5e-5 --seed 0 --taskid 00 --exptid 01-sample-expt \
+--save_jit --resume_ckpt 25000
+Open-Television训练复现
+前往谷歌盘下载数据集。将recordings数据集放置在data/目录
+下
+
+Open-Television仿真复现
+使用作者开源的数据集作为输入来可视化经过训练的策略
+cd TeleVision
+conda activate tv
+cd scripts
+python deploy_sim.py --taskid 00 --exptid 01 --resume_ckpt 25000
+
+Open-Television部署复现
+部署到自己的机器人上:
+通过Open-TeleVision仓库的资料和网络上的资料,可以实现开源数据集的训练与仿真部署实验。
+但作者并未发布机器人本体相关代码,所以需要自己分析如何迁移。
+下面将从下面几方面来分析如何迁移:
+1.数据集分析
+2.数据集采集
+3.机器人部署
+其中数据处理和模型训练参照之前用开源的数据集即可
+数据采集 数据处理 模型训练 模型部署
+
+Open-Television部署复现
+1.数据集分析:
+数据集中包含两类文件,svo是zed相机存储录制文件的后缀,hdf5保存的是操作时的电机数据。svo文件可以使用
+zed相机官方的工具ZED Explorer查看,linux和win都有。hdf5文件可以使用HDFView软件查看,免费,vscode
+插件H5Web也可以使用,文件不超过1GB。
+
+Open-Television部署复现
+1.数据集分析:
+使用ZED Explorer查看数据集当中的.svo文件。这里需要注意的是录制的时候保存的是2560x720分辨率,后续
+训练所使用的数据是从左右中心,上下底边裁剪的两张640x480的图片,图中红框所示。
+
+Open-Television部署复现
+1.数据集分析:
+使用HDFView软件查看原始hdf5文件,其中joint_pos和qpos用于后续训练,timestamp用于数据合并时与摄像头画面对齐。
+
+Open-Television部署复现
+1.数据集分析:
+使用脚本将摄像头画面和电机数据合并。python post_process.py
+
+Open-Television部署复现
+1.数据集分析:
+使用HDFView软件查看合并后的hdf5文件。后续用于训练的只有双目图像和电机数据,cmds没用上,不确定是否有其他用处,
+实测数据处理时删除此项无影响。可能在原版ACT中有用。
+
+Open-Television部署复现
+1.数据集分析:
+上面是迁移到其他机器人时候的合并后数据集。综上,迁移到其他机器人上时,只需要采集双目图像和电机数据就可以用于训练,
+需要注意的是时间戳的对齐问题。也可以用普通的双目相机。
+
+Open-Television部署复现
+1.数据集采集:
+在录制画面的时候,同时记录电机数据就可以了。这里为了后续不报错,填充了不必要的数据。时间戳数据保存的是从zed相机
+获取拿到画面的时间戳。录制好数据集(得到svo和hdf文件)后正常进行处理,训练即可。
+
+Open-Television部署复现
+1.机器人部署:
+部署到其他机器人,参考deploy_sim脚本修改,使用实时的相机画面和电机数据即可。这里获取相机画面,实时电机数据,传
+入模型进行推理,得到动作数据,通过lcm发送给机器人执行。
+
+Open-Television部署复现
+其它补充:
+这里推荐一个好用的通信框架LCM,从MIT四足机器人中了解到的。轻量级的通信框架,不依赖ros其他功能包,只是用来信息
+传递还是不错的框架,用于机器人的控制还是不错的选择。还有自带的数据可视化界面,lcm-spy工具。
+
+3  总结
+
+课程总结与展望
+局限性:
+1 系统当前缺少重新标记专家数据的功能,这对提高成功率非常有帮助
+2 未来工作可以扩展到利用机器人所有自由度的移动版本
+迁移部署:
+只需要能够同时采集图像和电机数据即可完成迁移部署
+数据采集的方式可以是遥操或者示教,或者其它能让机器人完成操作的方式
+下一节内容为构建一个遥操作系统的实战讲解
+
+感谢观看!
+求知AI——你的AI求职、科研助手!
+
+<!-- course-full-migration:phyai:具身智能算法与实战课程-f7107c43 -->
+## 深蓝学院 / 自动驾驶之心课程讲义 · 20241101-具身智能算法与实战课程-ok · 遥操作课程-完结
+
+主讲人:
+ROBOTS AND EMBODIED ARTIFICIAL INTELLIGENCE
+具身智能
+求知AI——你的AI求职、科研助手!
+
+课程介绍
+本课程为讲解目前机器人模仿学习采集数据过程中广泛使用的遥操
+作技术。通过本课程你将:
+1.了解到目前主流的遥操作方案
+2.基于复现开源项目Open-TeleVision了解实战中的工程经验
+3.了解一种基于MR技术的统一人形机器人遥操作解决方案
+本课程提供代码和资料,主要有目前主流的遥操作方案相关论文与
+代码,以及Open-TeleVision开源项目复现中缺少的数据采集与模型部
+署到实物部分代码参考
+希望通过本课程的学习,都能够将遥操作技术应用到自己正在研究
+/研发的项目或者机器人实物当中
+
+1
+2
+3
+4
+目
+录
+遥操作方案
+Open-TeleVision中的遥操作
+Open-TeleVision复现
+UHR-T应用
+
+1  课程简介
+
+课程简介
+个人介绍
+爱搞机器人的常义:
+本科就读机械电子工程专业,在校期间学习机器人相关技术,参与RoboMaster、数学建模等赛事并获奖,申请实用
+新型专利2项。曾就职于九号机器人有限公司,任嵌入式软件工程师,负责电机控制相关嵌入式软件研发。后就职于
+XX机器人有限公司,任软件工程师,负责机器人电控、通信系统等相关软件研发工作。目前就职于XX机器人有限公
+司,任软件工程师,负责机器人应用软件、具身智能等研发工作。
+本节课为求知AI遥操作课程系列第四节,主要内容为构建一个统一人形机器人遥操作系统——UHR-T
+课程介绍
+
+2  课程
+
+UHR-T 方案选型
+整体方案
+根据前三节的内容分析,综合考虑下来,决定使用VR设备来完成遥操作系统。本系统使用低成本的VR设备实现机器人的全身遥操
+作
+为了达到通用的目的,提出了一种基于3DSkeleton构建数字人体中间层的方案
+VR设备首先控制数字人体中间层,再通过重映射到机器人的数字孪生体,进而控制机器人
+关于数字人体中间层,参考了目前主流的rig方案,决定采用24个驱动点的方
+案
+苹果的rig Pico的rig
+
+UHR-T 方案选型
+整体方案
+数字人体中间层重映射到机器人实物上,也有很多相关的研究
+
+UHR-T 方案选型
+硬件方案
+综合成本以及开发便利性综合考虑,选择国产Pico系列。由于有别的用途,选择了Pico4Pro,实际可以选择更便宜的系
+列
+
+UHR-T 方案选型
+软件方案
+软件开发选择Unity平台,使用C#开发。pico官方提供SDK以及详尽的文档和丰富的参考案例
+
+UHR-T 方案分析
+pico 服务器(解算功能) 机器人实物
+仿真平台
+系统框架
+
+UHR-T 原理讲解
+全身重映射方案
+拿到全身动捕数据,然后经过重映射算法转换成电机角度,直接控制机器人,这里说明前4个自由度的一种解法
+
+UHR-T 原理讲解
+末端位姿方案
+直接将拿到到手部位姿经过一定比例缩放(绝对)或者计算相对运动,然后通过逆运动学来控制机器人
+
+UHR-T 方案开发
+根据前面的分析,首先要拿到人体全身动捕数据或者手部末端位姿(VR手柄数据)
+下面先进行VR端开发,官方参考资料PICO 开发者平台
+public Transform bodytrackers;
+private int bodytrackingSum = 24;
+void Start()
+{
+for (int i = 0; i < bodytrackingSum; i++)
+{
+GameObject ga = GameObject.CreatePrimitive(PrimitiveType.Cube);
+ga.transform.parent = bodytrackers;
+ga.transform.localScale = Vector3.one * 0f;
+}
+}
+void Update()
+{
+// 获取当前的追踪模式
+MotionTrackerMode trackingMode = PXR_MotionTracking.GetMotionTrackerMode();
+// 更新人体追踪位姿数据
+if (trackingMode == MotionTrackerMode.BodyTracking)
+{
+// 获取各个身体节点的位置和方向数据
+int ret = PXR_MotionTracking.GetBodyTrackingData(ref bdi, ref bd);
+for (int i = 0; i < bodytrackingSum ; i++)
+{
+bodytrackers.GetChild(i).position = new Vector3((float)bd.roleDatas[i].localPose.PosX, (float)bd.roleDatas[i].localPose.PosY, (float)bd.roleDatas[i].localPose.PosZ);
+bodytrackers.GetChild(i).rotation = new Quaternion((float)bd.roleDatas[i].localPose.RotQx, (float)bd.roleDatas[i].localPose.RotQy, (float)bd.roleDatas[i].localPose.RotQz,
+(float)bd.roleDatas[i].localPose.RotQw);
+bodytrackers.GetChild(i).localScale = Vector3.one * 0.1f;
+}
+}
+}
+public enum BodyTrackerRole {
+Pelvis = 0,  // 骨盆
+LEFT_HIP = 1,  // 左侧臀部
+RIGHT_HIP = 2,  // 右侧臀部
+SPINE1 = 3,  // 脊柱
+LEFT_KNEE = 4,  // 左腿膝盖
+RIGHT_KNEE = 5,  // 右腿膝
+盖
+SPINE2 = 6,  // 脊柱
+LEFT_ANKLE = 7,  // 左脚踝
+RIGHT_ANKLE = 8,  // 右脚
+踝
+SPINE3 = 9,  // 脊柱
+LEFT_FOOT = 10,  // 左脚
+RIGHT_FOOT = 11,  // 右脚
+NECK = 12,  // 颈部
+LEFT_COLLAR = 13,  // 左侧
+锁骨
+RIGHT_COLLAR = 14,  // 右
+侧锁骨
+HEAD = 15,  // 头部
+LEFT_SHOULDER = 16,  //
+左肩膀
+RIGHT_SHOULDER = 17,  //
+右肩膀
+LEFT_ELBOW = 18,  // 左手
+肘
+RIGHT_ELBOW = 19,  // 右手
+肘
+LEFT_WRIST = 20,  // 左手腕
+RIGHT_WRIST = 21,  // 右手
+腕
+LEFT_HAND = 22,  // 左手
+RIGHT_HAND = 23  // 右手
+}
+
+UHR-T 方案开发
+通过通信程序拿到全身数据,构造所需的向量
+获取节点位置
+构造所需的向量
+
+UHR-T 方案开发
+通过前一步构造的向量,结合之前的原理分析,解算成控制机器人所需要的角度
+
+UHR-T 方案开发
+通过前一步构造的向量,结合之前的原理分析,解算成控制机器人所需要的角度
+
+UHR-T 方案开发
+根据解算出来的角度,经过对齐零点后发送给机器人控制端,完成实时遥操作机器人
+Pico采集数据 数据处理 机器人实物
+
+3  总结
+
+课程总结与展望
+本节内容为构建一个遥操作系统的实战讲解
+目前讲解了手臂4自由度的原理与软件开发部分内容,进一步拓展到7自由度乃至
+全身的遥操开发可以参考本项目和目前的很多开源项目
+通过前面的四节内容,我们完成了
+1.了解目前主流的遥操作方案
+2.复现开源项目Open-TeleVision
+3.实现一种基于MR技术的统一人形机器人遥操作方案
+
+感谢观看!
+求知AI——你的AI求职、科研助手!
 
