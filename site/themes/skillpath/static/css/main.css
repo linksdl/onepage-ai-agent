@@ -2878,3 +2878,26 @@ html[data-docstyle="plain"] .kg-salary { color: var(--c-text-muted); }
   .route-arrow { padding: 0 5px; }
   .route-node { padding: 7px 9px; }
 }
+
+/* 2026-12-13：首页「最近更新 · 技能」横向卡片墙 */
+.home-recent { margin: 26px 0 34px; }
+.rc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.rc-card {
+  display: flex; align-items: center; gap: 12px;
+  padding: 13px 15px; border: 1px solid var(--c-border);
+  transition: transform .14s ease, border-color .14s ease;
+}
+.rc-card:hover { transform: translateY(-2px); border-color: var(--hud-cyan); text-decoration: none; }
+.rc-idx {
+  flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font: 0.72rem var(--font-mono); color: var(--hud-cyan);
+  border: 1px solid var(--c-border); background: var(--c-accent-soft);
+}
+.rc-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+.rc-name { font-weight: 600; color: var(--c-text); font-size: 0.95rem; }
+.rc-desc { font-size: 0.75rem; color: var(--c-text-muted); line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rc-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; flex-shrink: 0; }
+.rc-lv { font-size: 0.66rem; padding: 2px 7px; border: 1px solid var(--c-border); border-radius: 10px; }
+.rc-date { font: 0.66rem var(--font-mono); color: var(--c-text-muted); }
+@media (max-width: 640px) { .rc-grid { grid-template-columns: 1fr; } }
