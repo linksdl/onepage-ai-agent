@@ -166,6 +166,14 @@ status = "planned"
 subdomains = ["深度学习"]
 
 [[skill]]
+id = "sql"
+name = "SQL"
+note = "SELECT/JOIN/GROUP BY、窗口函数、索引与执行计划、事务与隔离级别"
+level = "入门"
+status = "planned"
+subdomains = ["工具使用"]
+
+[[skill]]
 id = "linux"
 name = "Linux"
 note = "文件系统与权限、进程管理、系统服务、性能排查"
@@ -344,7 +352,7 @@ subdomains = ["自然语言处理", "深度学习"]
 [[skill]]
 id = "transformer"
 name = "Transformer"
-note = "三谱系架构（Encoder-only/Decoder-only/Enc-Dec）、残差+Pre-Norm 骨架、FFN/SwiGLU 知识存储、MoE 混合专家、Teacher Forcing、BERT/GPT/ViT 谱系、nanoGPT 最小实现（注意力见 tf-attention、位置编码见 tf-pos）"
+note = "三谱系架构（Encoder-only/Decoder-only/Enc-Dec）、残差+Pre-Norm 骨架、FFN/SwiGLU 知识存储、Teacher Forcing、BERT/GPT/ViT 谱系、nanoGPT 最小实现（注意力见 tf-attention、位置编码见 tf-pos）"
 level = "基础"
 status = "planned"
 subdomains = ["深度学习"]
@@ -471,11 +479,11 @@ subdomains = ["数学与控制"]
 
 [[skill]]
 id = "ad-geo"
-name = "三维几何与旋转表示"
-note = "SO(3)/SE(3)、欧拉角/四元数、李代数扰动模型、变换链"
+name = "三维几何与李群李代数"
+note = "SO(3)/SE(3)、欧拉角/四元数、hat/vee、指数对数映射（Rodrigues）、伴随表示与扰动模型、变换链"
 level = "基础"
 status = "learning"
-subdomains = ["数学与控制"]
+subdomains = ["数学与控制", "机器人数学"]
 
 [[skill]]
 id = "ad-control"
@@ -540,14 +548,6 @@ note = "图搜索（Dijkstra/A*/D*）、采样规划（RRT/RRT*/PRM）、反应�
 level = "基础"
 status = "planned"
 subdomains = ["规划与控制", "动作空间与控制"]
-
-[[skill]]
-id = "ro-lie"
-name = "李群与李代数"
-note = "SO(3)/SE(3)、hat/vee、指数/对数映射（Rodrigues）、伴随表示"
-level = "基础"
-status = "learning"
-subdomains = ["机器人数学"]
 
 [[skill]]
 id = "ro-kin"
@@ -686,6 +686,22 @@ status = "planned"
 subdomains = ["机器学习"]
 
 [[skill]]
+id = "sklearn"
+name = "scikit-learn"
+note = "Pipeline 与列变换、交叉验证与网格搜索、特征工程、常用 estimator 选型"
+level = "基础"
+status = "planned"
+subdomains = ["工具使用"]
+
+[[skill]]
+id = "spark"
+name = "Spark / Hadoop 大数据处理"
+note = "Spark SQL/DataFrame、宽窄依赖与 shuffle、Spark 调优、Hadoop/Hive 生态"
+level = "基础"
+status = "planned"
+subdomains = ["工具使用"]
+
+[[skill]]
 id = "distribution-shift"
 name = "分布偏移与域适应"
 note = "协变量/标签/概念偏移、经验风险 vs 真实风险、重要性加权、在线学习与反馈循环"
@@ -807,8 +823,8 @@ subdomains = ["强化学习"]
 
 [[skill]]
 id = "tuning"
-name = "训练调参与诊断"
-note = "loss 看诊：过拟合、梯度爆炸、学习率策略"
+name = "训练调参与稳定性诊断"
+note = "loss 看诊：过拟合/梯度爆炸/学习率策略；loss spike、梯度裁剪、QK-Norm/QK-Clip、Adam β2=0.95、自动回滚"
 level = "进阶"
 status = "planned"
 subdomains = ["工程优化"]
@@ -824,7 +840,7 @@ subdomains = ["后训练与对齐", "工程与部署"]
 [[skill]]
 id = "lora"
 name = "LoRA / QLoRA"
-note = "低秩分解、秩选择、QLoRA 量化基座、AdaLoRA SVD 动态分配秩、DoRA 幅值+方向分解、Prefix/Adapter/Prompt Tuning/P-Tuning v2/(IA)³ PEFT 谱系（参数效率 100%→0.01%）、全线性层覆盖、learns less/forgets less"
+note = "低秩分解、秩选择、QLoRA 量化基座、AdaLoRA SVD 动态分配秩、DoRA 幅值+方向分解、PiSSA/S-LoRA（非低秩 PEFT 见 peft-adapter）、全线性层覆盖、learns less/forgets less"
 level = "进阶"
 status = "planned"
 subdomains = ["后训练与对齐", "轻量化与压缩"]
@@ -1319,16 +1335,8 @@ subdomains = ["系统与部署"]
 
 [[skill]]
 id = "reflection"
-name = "Reflection"
-note = "生成-评审-修正循环、批评信号设计"
-level = "进阶"
-status = "planned"
-subdomains = ["模型与推理"]
-
-[[skill]]
-id = "reflexion"
-name = "Reflexion"
-note = "语言化经验、失败轨迹反馈与再尝试、Actor/Evaluator/Self-Reflection 三角分工、无梯度语言强化学习"
+name = "Reflection / Reflexion"
+note = "生成-评审-修正循环、批评信号设计；Reflexion 的语言化经验、Actor/Evaluator/Self-Reflection 三角、无梯度语言强化学习"
 level = "进阶"
 status = "planned"
 subdomains = ["模型与推理"]
@@ -1938,7 +1946,7 @@ subdomains = ["物理AI 数据工厂"]
 [[skill]]
 id = "rec-system"
 name = "推荐系统"
-note = "MF(user/item偏置)、FM(二阶交叉线性复杂度)、AutoRec、CTR预估"
+note = "MF(user/item偏置)、FM(二阶交叉线性复杂度)、AutoRec、CTR预估；Wide&Deep/DeepFM 特征交叉、MMOE/ESMM/PLE 多目标建模"
 level = "进阶"
 status = "planned"
 subdomains = ["机器学习"]
@@ -2000,6 +2008,46 @@ status = "planned"
 subdomains = ["模型与学习范式", "世界基座模型"]
 
 [[skill]]
+id = "causal-infer"
+name = "因果推断"
+note = "潜在结果框架、DID/合成控制/PSM/IV、uplift modeling、混淆与选择偏差"
+level = "进阶"
+status = "planned"
+subdomains = ["机器学习"]
+
+[[skill]]
+id = "langchain"
+name = "LangChain"
+note = "模型链 Chains、基于文档问答 RAG、Agent、记忆与工具调用、LCEL 组合"
+level = "进阶"
+status = "planned"
+subdomains = ["大模型工具链"]
+
+[[skill]]
+id = "feature-store"
+name = "特征存储与数据版本"
+note = "Feature Store（Feast）、数据版本（DVC/Delta）、实验追踪（MLflow/W&B）、训练服务一致性"
+level = "进阶"
+status = "planned"
+subdomains = ["AI 工程化"]
+
+[[skill]]
+id = "time-series"
+name = "时间序列分析"
+note = "趋势/季节/平稳性、ARIMA/Prophet、时序交叉验证、Marketing Mix Modeling"
+level = "进阶"
+status = "planned"
+subdomains = ["机器学习"]
+
+[[skill]]
+id = "peft-adapter"
+name = "Adapter / Prefix / Prompt 微调"
+note = "Adapter、Prefix/Prompt Tuning、P-Tuning v2、(IA)³ 等非低秩 PEFT 谱系及其与 LoRA 的取舍"
+level = "进阶"
+status = "planned"
+subdomains = ["后训练与对齐"]
+
+[[skill]]
 id = "e2e-vla"
 name = "端到端 VLA 自驾"
 note = "感知到控制一体化、UniAD/VAD/UAD、模块化 vs 完全端到端、驾驶 VLA 与世界模型路线、数据与闭环评测"
@@ -2041,8 +2089,8 @@ subdomains = ["数学基础"]
 
 [[skill]]
 id = "dist-train"
-name = "分布式训练"
-note = "数据/模型/流水线并行（DDP/FSDP/DeepSpeed）、显存与通信优化"
+name = "分布式训练与框架"
+note = "数据/模型/流水线并行（DDP/FSDP/DeepSpeed/Megatron）、ZeRO、显存账本与通信优化、流水线气泡调度"
 level = "高阶"
 status = "planned"
 subdomains = ["预训练", "工程优化"]
@@ -2752,14 +2800,6 @@ status = "planned"
 subdomains = ["系统与工程", "部署与共设计"]
 
 [[skill]]
-id = "ota-fleet"
-name = "OTA"
-note = "车队学习：影子模式、数据回流与持续迭代"
-level = "高阶"
-status = "planned"
-subdomains = ["系统与工程"]
-
-[[skill]]
 id = "ad-guardrail"
 name = "驾驶安全护栏"
 note = "RSS 责任敏感安全、规则兜底与降级"
@@ -2782,22 +2822,6 @@ note = "人机共驾、接管请求设计（TOR）"
 level = "高阶"
 status = "planned"
 subdomains = ["评测与安全"]
-
-[[skill]]
-id = "train-framework"
-name = "训练框架"
-note = "Megatron-LM/DeepSpeed、ZeRO 与流水线并行"
-level = "高阶"
-status = "planned"
-subdomains = ["预训练", "大模型工具链"]
-
-[[skill]]
-id = "train-stability"
-name = "训练稳定性"
-note = "loss spike 处理、梯度裁剪、QK-Norm/QK-Clip、Adam β2=0.95、自动回滚"
-level = "高阶"
-status = "planned"
-subdomains = ["预训练"]
 
 [[skill]]
 id = "cpt"
@@ -2922,7 +2946,7 @@ subdomains = ["计算机视觉"]
 [[skill]]
 id = "mlops"
 name = "MLOps"
-note = "MLflow/W&B、训练-注册-部署管线"
+note = "MLflow/W&B、训练-注册-部署管线、实验追踪与数据版本（详见 feature-store）"
 level = "高阶"
 status = "planned"
 subdomains = ["AI 工程化", "大模型工具链"]
@@ -3006,6 +3030,14 @@ note = "DUSt3R/VGGT 点图前馈（相机/深度/点图/轨迹一次输出）、
 level = "高阶"
 status = "planned"
 subdomains = ["感知与表征", "计算机视觉"]
+
+[[skill]]
+id = "responsible-ai"
+name = "负责任 AI 与治理"
+note = "公平性与偏见、可解释性、隐私与合规、AI 治理框架、模型卡与审计"
+level = "高阶"
+status = "planned"
+subdomains = ["质量与安全"]
 
 [[skill]]
 id = "wfm"
@@ -3122,10 +3154,10 @@ subdomains = ["工具与协议"]
 [[skill]]
 id = "data-loop"
 name = "数据闭环体系"
-note = "挖掘-标注-训练-回归的自动化流水线、CVAT/Scale 标注平台；部署回流→自进化飞轮"
+note = "挖掘-标注-训练-回归自动化流水线、CVAT/Scale；影子模式、数据回流与持续迭代（OTA）、自进化飞轮"
 level = "资深"
 status = "planned"
-subdomains = ["数据与仿真", "AI 工程化", "物理AI 数据工厂"]
+subdomains = ["数据与仿真", "AI 工程化", "物理AI 数据工厂", "系统与工程"]
 
 [[skill]]
 id = "production"
@@ -3468,28 +3500,28 @@ name = "人工智能"
 prefix = "算法"
 note = "算法工程师的地基：经典机器学习方法与深度学习训练工程。"
 color = "#38bdf8"
-skills = ["ml-linear", "metrics", "norm", "activation", "pt-autograd", "pt-data", "ml-tree", "ml-svm", "pgm-em", "ml-cluster", "knn", "naive-bayes", "hmm", "dl-cnn", "dl-rnn", "transformer", "dl-train", "cv-det", "cv-seg", "cv-track", "cv-feature", "tf-attention", "tf-pos", "tokenization", "vit", "nlp-cls", "sentiment", "loss-func", "residual", "init", "data-aug", "distribution-shift", "rl-mdp", "rl-pg", "rl-ppo", "embedding", "vlm", "nerf", "gs", "pointcloud", "video-underst", "dqn", "sac", "a2c", "dialog-mgmt", "pose-6d", "depth-est", "mm-fusion", "feat-eng", "imbalanced", "gan-vae", "diffusion", "gnn", "t2i", "asr", "tts", "ocr", "img-edit", "bovw", "ner", "mt", "summ", "ie", "syn-parse", "coref", "eval-ml", "hf-stack", "rl-lib", "semi-sup", "sparse-reward", "3d-gen", "3d-llm", "rec-system", "quadruped-rl", "mc-td", "contrastive", "mask-recon", "moe", "rl-robot", "model-rl", "offline-rl", "marl", "flow-match", "kg", "safety-align", "automl", "meta-learn", "fed-learn", "t2v", "audio-lm", "omni", "open-vocab", "mlops", "model-monitor", "mamba", "ff-3d", "data-system", "data-loop"]
+skills = ["ml-linear", "metrics", "norm", "activation", "pt-autograd", "pt-data", "ml-tree", "ml-svm", "pgm-em", "ml-cluster", "knn", "naive-bayes", "hmm", "dl-cnn", "dl-rnn", "transformer", "dl-train", "cv-det", "cv-seg", "cv-track", "cv-feature", "tf-attention", "tf-pos", "tokenization", "vit", "nlp-cls", "sentiment", "loss-func", "residual", "init", "data-aug", "distribution-shift", "rl-mdp", "rl-pg", "rl-ppo", "embedding", "vlm", "nerf", "gs", "pointcloud", "video-underst", "dqn", "sac", "a2c", "dialog-mgmt", "pose-6d", "depth-est", "mm-fusion", "feat-eng", "imbalanced", "gan-vae", "diffusion", "gnn", "t2i", "asr", "tts", "ocr", "img-edit", "bovw", "ner", "mt", "summ", "ie", "syn-parse", "coref", "eval-ml", "hf-stack", "rl-lib", "semi-sup", "sparse-reward", "3d-gen", "3d-llm", "rec-system", "quadruped-rl", "causal-infer", "feature-store", "time-series", "mc-td", "contrastive", "mask-recon", "moe", "rl-robot", "model-rl", "offline-rl", "marl", "flow-match", "kg", "safety-align", "automl", "meta-learn", "fed-learn", "t2v", "audio-lm", "omni", "open-vocab", "mlops", "model-monitor", "mamba", "ff-3d", "data-system", "data-loop"]
 
 [[domain]]
 name = "大小模型"
 prefix = "大模型"
 note = "从 Transformer 到 LLM/VLM 全链路：微调对齐、推理服务化与落地。"
 color = "#a78bfa"
-skills = ["pt-amp", "tf-attention", "tf-pos", "tokenization", "lm-objective", "func-call", "sft", "lora", "rlhf", "dpo", "embedding", "vecdb", "rerank", "prompt-eng", "decode-strategy", "llm-eval", "llm", "vlm", "onnx-trt", "grpo", "rag", "data-pipeline", "scaling-law", "model-merge", "slm", "edge-infer", "semantic-cache", "forgetting", "sft-data", "deep-research", "dist-train", "quant", "prune", "distill", "vllm", "infer-kv", "moe", "long-ctx", "spec-decode", "model-routing", "train-framework", "train-stability", "cpt", "rlvr", "reasoning-train", "safety-align", "latency-tuning", "cascade", "cloud-edge", "cost-ctrl", "mu-param", "llm-system", "domain-llm", "agentops"]
+skills = ["pt-amp", "tf-attention", "tf-pos", "tokenization", "lm-objective", "func-call", "sft", "lora", "rlhf", "dpo", "embedding", "vecdb", "rerank", "prompt-eng", "decode-strategy", "llm-eval", "llm", "vlm", "onnx-trt", "grpo", "rag", "data-pipeline", "scaling-law", "model-merge", "slm", "edge-infer", "semantic-cache", "forgetting", "sft-data", "peft-adapter", "deep-research", "dist-train", "quant", "prune", "distill", "vllm", "infer-kv", "moe", "long-ctx", "spec-decode", "model-routing", "cpt", "rlvr", "reasoning-train", "safety-align", "latency-tuning", "cascade", "cloud-edge", "cost-ctrl", "mu-param", "llm-system", "domain-llm", "agentops"]
 
 [[domain]]
 name = "自动驾驶"
 prefix = "智能驾驶"
 note = "感知-预测-决策-规控全栈，端到端时代的旧艺与新艺。"
 color = "#ff9f43"
-skills = ["coord", "cv-det", "cv-seg", "cv-track", "ad-proc", "ad-geo", "ad-control", "ad-overview", "ad-hw", "ad-localization", "ad-datasets", "sensors", "bev", "path-planning", "ros2", "gazebo", "mujoco", "ad-filter", "ad-projgeo", "hd-map", "v2x", "det-3d", "mot", "occupancy", "traj-pred", "vla", "il", "nerf", "gs", "pointcloud", "mpc", "domain-rand", "isaac", "carla", "sapien", "genesis", "depth-est", "mm-fusion", "synthetic-data", "bench-embodied", "anomaly-det", "radar", "lane-det", "traffic-elem", "ad-percep-lib", "can-tools", "multisensor-calib", "vla-frontier", "e2e-vla", "ad-trajopt", "ad-safety", "e2e-ad", "world-model", "decision", "ilqr", "robust-ctrl", "sim2real", "safety-layer", "eval-protocol", "s2r-gap", "risk-pred", "hri-safety", "corner-case", "occ-flow", "behavior-pred", "pred-plan-joint", "closed-loop-eval", "driving-fm", "auto-labeling", "scenario-gen", "rt-pipeline", "ota-fleet", "ad-guardrail", "ad-interpret", "hmi", "data-loop", "production", "embodied-roadmap"]
+skills = ["coord", "cv-det", "cv-seg", "cv-track", "ad-proc", "ad-geo", "ad-control", "ad-overview", "ad-hw", "ad-localization", "ad-datasets", "sensors", "bev", "path-planning", "ros2", "gazebo", "mujoco", "ad-filter", "ad-projgeo", "hd-map", "v2x", "det-3d", "mot", "occupancy", "traj-pred", "vla", "il", "nerf", "gs", "pointcloud", "mpc", "domain-rand", "isaac", "carla", "sapien", "genesis", "depth-est", "mm-fusion", "synthetic-data", "bench-embodied", "anomaly-det", "radar", "lane-det", "traffic-elem", "ad-percep-lib", "can-tools", "multisensor-calib", "vla-frontier", "e2e-vla", "ad-trajopt", "ad-safety", "e2e-ad", "world-model", "decision", "ilqr", "robust-ctrl", "sim2real", "safety-layer", "eval-protocol", "s2r-gap", "risk-pred", "hri-safety", "corner-case", "occ-flow", "behavior-pred", "pred-plan-joint", "closed-loop-eval", "driving-fm", "auto-labeling", "scenario-gen", "rt-pipeline", "ad-guardrail", "ad-interpret", "hmi", "data-loop", "production", "embodied-roadmap"]
 
 [[domain]]
 name = "具身智能"
 prefix = "机器人"
 note = "机器人大模型时代：大脑/小脑/VLA + 机器人栈，大量复用其他领域技能点。"
 color = "#00ff9d"
-skills = ["kinematics", "cv-feature", "ad-datasets", "path-planning", "ro-lie", "ro-kin", "robot-overview", "ros2", "ipc", "gazebo", "mujoco", "rl-mdp", "rl-pg", "rl-ppo", "llm", "vlm", "occupancy", "ro-diffgeo", "ro-dyn", "ro-control", "slam", "manipulation", "mobile-robots", "vla", "il", "teleop", "geo-compute", "contact-mech", "nerf", "gs", "pointcloud", "mpc", "visual-servo", "zmp", "dqn", "sac", "a2c", "dp", "act", "dagger", "grasp-6dof", "tactile", "dexterous", "domain-rand", "sysid", "digital-twin", "isaac", "carla", "sapien", "genesis", "moveit", "ethercat", "pose-6d", "depth-est", "proprio-fusion", "mm-fusion", "synthetic-data", "demo-aug", "fault-recovery", "bench-embodied", "anomaly-det", "rl-lib", "robot-sdk", "jetson", "sparse-reward", "fault-tolerance", "3d-llm", "hand-eye-calib", "quadruped-rl", "humanoid-wholebody", "robot-numopt", "vla-frontier", "embodied-world-model", "mc-td", "vln", "wam", "ad-safety", "world-model", "ro-probopt", "rl-robot", "vla-efficient", "motion-control", "ilqr", "model-rl", "offline-rl", "marl", "gail", "flow-match", "artic-obj", "deformable", "retarget", "nav-manip", "humanoid", "sim2real", "rlhf-robot", "lam", "jepa", "embodied-scaling", "generalist-policy", "hier-policy", "ttc-action", "unified-action", "fast-token", "vis-token", "spatial-reason", "active-percep", "ego-data", "cross-embod", "data-quality", "human-video-pretrain", "rt-loop", "policy-iface", "safety-layer", "eval-protocol", "s2r-gap", "risk-pred", "hri-safety", "corner-case", "closed-loop-eval", "ad-guardrail", "ad-interpret", "hmi", "lerobot", "dyn-lib", "diffusion-rl", "vla-rl", "ff-3d", "embodied-data", "embodied-roadmap"]
+skills = ["kinematics", "cv-feature", "ad-geo", "ad-datasets", "path-planning", "ro-kin", "robot-overview", "ros2", "ipc", "gazebo", "mujoco", "rl-mdp", "rl-pg", "rl-ppo", "llm", "vlm", "occupancy", "ro-diffgeo", "ro-dyn", "ro-control", "slam", "manipulation", "mobile-robots", "vla", "il", "teleop", "geo-compute", "contact-mech", "nerf", "gs", "pointcloud", "mpc", "visual-servo", "zmp", "dqn", "sac", "a2c", "dp", "act", "dagger", "grasp-6dof", "tactile", "dexterous", "domain-rand", "sysid", "digital-twin", "isaac", "carla", "sapien", "genesis", "moveit", "ethercat", "pose-6d", "depth-est", "proprio-fusion", "mm-fusion", "synthetic-data", "demo-aug", "fault-recovery", "bench-embodied", "anomaly-det", "rl-lib", "robot-sdk", "jetson", "sparse-reward", "fault-tolerance", "3d-llm", "hand-eye-calib", "quadruped-rl", "humanoid-wholebody", "robot-numopt", "vla-frontier", "embodied-world-model", "mc-td", "vln", "wam", "ad-safety", "world-model", "ro-probopt", "rl-robot", "vla-efficient", "motion-control", "ilqr", "model-rl", "offline-rl", "marl", "gail", "flow-match", "artic-obj", "deformable", "retarget", "nav-manip", "humanoid", "sim2real", "rlhf-robot", "lam", "jepa", "embodied-scaling", "generalist-policy", "hier-policy", "ttc-action", "unified-action", "fast-token", "vis-token", "spatial-reason", "active-percep", "ego-data", "cross-embod", "data-quality", "human-video-pretrain", "rt-loop", "policy-iface", "safety-layer", "eval-protocol", "s2r-gap", "risk-pred", "hri-safety", "corner-case", "closed-loop-eval", "ad-guardrail", "ad-interpret", "hmi", "lerobot", "dyn-lib", "diffusion-rl", "vla-rl", "ff-3d", "embodied-data", "embodied-roadmap"]
 
 [[domain]]
 name = "物理 AI"
@@ -3503,14 +3535,14 @@ name = "AI Agent"
 prefix = "Agent"
 note = "让模型长出手和脚：工具调用、编排与多智能体系统。"
 color = "#f472b6"
-skills = ["cot", "react", "struct-out", "func-call", "mcp", "openapi", "sft", "rlhf", "dpo", "vecdb", "prompt-eng", "decode-strategy", "agent-framework", "memory", "multi-agent", "reflection", "reflexion", "tot", "planning", "dialog-mgmt", "agent-skills", "tool-routing", "parallel-call", "idempotency", "rag", "ctx-window", "lt-memory", "tracing", "hitl", "perm-tiers", "fault-tolerance", "harness", "code-as-action", "deep-research", "quant", "vllm", "infer-kv", "agent-eval", "rl-agent", "agent-safety", "think-budget", "a2a", "sandbox", "ctx-compress", "kg", "orchestrator", "pipeline-orch", "blackboard", "subagent-dispatch", "agent-handoff", "state-machine", "consensus", "guardrails", "hallucination", "injection-defense", "spec-decode", "model-routing", "observability", "ai-coding", "agent-product", "skill-eco", "agentops"]
+skills = ["cot", "react", "struct-out", "func-call", "mcp", "openapi", "sft", "rlhf", "dpo", "vecdb", "prompt-eng", "decode-strategy", "agent-framework", "memory", "multi-agent", "reflection", "tot", "planning", "dialog-mgmt", "agent-skills", "tool-routing", "parallel-call", "idempotency", "rag", "ctx-window", "lt-memory", "tracing", "hitl", "perm-tiers", "fault-tolerance", "harness", "code-as-action", "deep-research", "quant", "vllm", "infer-kv", "agent-eval", "rl-agent", "agent-safety", "think-budget", "a2a", "sandbox", "ctx-compress", "kg", "orchestrator", "pipeline-orch", "blackboard", "subagent-dispatch", "agent-handoff", "state-machine", "consensus", "guardrails", "hallucination", "injection-defense", "spec-decode", "model-routing", "observability", "ai-coding", "responsible-ai", "agent-product", "skill-eco", "agentops"]
 
 [[domain]]
 name = "工具平台"
 prefix = "工具"
 note = "JD 技能要求栏的工具层：编程语言、通用框架与各领域工具链，跨领域复用。"
 color = "#facc15"
-skills = ["linux", "shell", "git", "docker", "python", "cpp", "numpy", "pandas", "pt-amp", "mcp", "ad-hw", "ad-datasets", "ros2", "ipc", "cuda", "tensorflow", "scipy", "gazebo", "mujoco", "openapi", "cpp-perf", "pt-ckpt", "tuning", "vecdb", "agent-framework", "teleop", "simd", "onnx-trt", "jax", "nerf", "gs", "domain-rand", "digital-twin", "isaac", "carla", "sapien", "genesis", "moveit", "tracing", "edge-infer", "go-lang", "java", "js-ts", "pytorch", "hf-stack", "ft-tools", "agent-lowcode", "rl-lib", "robot-sdk", "jetson", "ad-percep-lib", "can-tools", "pbr", "sensor-sim", "hand-eye-calib", "nodejs", "dist-train", "quant", "prune", "distill", "vllm", "triton", "sim2real", "a2a", "observability", "ai-coding", "closed-loop-eval", "scenario-gen", "train-framework", "mlops", "rust", "k8s", "lerobot", "dyn-lib", "interactive-sim", "algo-arch"]
+skills = ["sql", "linux", "shell", "git", "docker", "python", "cpp", "numpy", "pandas", "pt-amp", "mcp", "ad-hw", "ad-datasets", "ros2", "ipc", "cuda", "tensorflow", "scipy", "gazebo", "mujoco", "openapi", "sklearn", "spark", "cpp-perf", "pt-ckpt", "tuning", "vecdb", "agent-framework", "teleop", "simd", "onnx-trt", "jax", "nerf", "gs", "domain-rand", "digital-twin", "isaac", "carla", "sapien", "genesis", "moveit", "tracing", "edge-infer", "go-lang", "java", "js-ts", "pytorch", "hf-stack", "ft-tools", "agent-lowcode", "rl-lib", "robot-sdk", "jetson", "ad-percep-lib", "can-tools", "pbr", "sensor-sim", "hand-eye-calib", "langchain", "nodejs", "dist-train", "quant", "prune", "distill", "vllm", "triton", "sim2real", "a2a", "observability", "ai-coding", "closed-loop-eval", "scenario-gen", "mlops", "rust", "k8s", "lerobot", "dyn-lib", "interactive-sim", "algo-arch"]
 
 [[domain]]
 name = "算法基础"

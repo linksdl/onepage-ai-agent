@@ -6,7 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 20:02"
 version = 2
 description = "继续预训练与持续学习：CPT 增量预训练、领域适配、防灾难性遗忘（回放/正则/隔离），含对比表与面试追问链。"
 math = false
@@ -18,7 +18,7 @@ math = false
 
 ## 技能概述
 
-Continue Pre-Training（CPT，继续预训练）指在一个已预训练好的模型上，用**新领域/新语言的语料**继续做语言建模训练，把通用模型适配到特定领域（医学、法律、代码、某语言）。它与 SFT（指令微调）不同：CPT 仍是**大规模无监督语料的语言建模**，目的是注入知识/适配分布，而非教格式。持续学习（continual learning）则关注**连续多个任务/数据流**下的适配，核心难题是**灾难性遗忘**——学新东西把旧能力忘了。对策包括回放、正则、参数隔离。它与微调（`ft-tools`）、训练框架（`train-framework`）、数据质量（`data-quality`）相关。
+Continue Pre-Training（CPT，继续预训练）指在一个已预训练好的模型上，用**新领域/新语言的语料**继续做语言建模训练，把通用模型适配到特定领域（医学、法律、代码、某语言）。它与 SFT（指令微调）不同：CPT 仍是**大规模无监督语料的语言建模**，目的是注入知识/适配分布，而非教格式。持续学习（continual learning）则关注**连续多个任务/数据流**下的适配，核心难题是**灾难性遗忘**——学新东西把旧能力忘了。对策包括回放、正则、参数隔离。它与微调（`ft-tools`）、训练框架（`dist-train`）、数据质量（`data-quality`）相关。
 
 主线：**CPT 流程 → 数据配比 → 灾难性遗忘 → 防遗忘策略 → 评测**。
 
@@ -85,5 +85,5 @@ flowchart TD
 
 ## 关联技能点
 
-→ `ft-tools`、`train-framework`、`data-quality`、`eval-protocol`、`llm-system`、`rl-agent`
+→ `ft-tools`、`dist-train`、`data-quality`、`eval-protocol`、`llm-system`、`rl-agent`
 

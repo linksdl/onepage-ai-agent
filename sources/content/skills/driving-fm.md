@@ -39,7 +39,7 @@ flowchart TD
 - **数据配比**：平衡城市/场景/任务分布，避免某些城市主导（见 `data-pipeline`、`cross-embod` 的配比思想）；
 - **统一表示**：多源传感器（多相机/LiDAR）对齐到统一 BEV/occupancy 表征（见 `bev`、`det-3d`）；
 - **预训练任务**：检测、跟踪、预测、occupancy、规划等多任务联合（见 `e2e-ad`、`occ-flow`）；
-- **算力挑战**：大规模训练需分布式框架（见 `train-framework`、`dist-train`）。
+- **算力挑战**：大规模训练需分布式框架（见 `dist-train`、`dist-train`）。
 
 ## 适配与泛化
 

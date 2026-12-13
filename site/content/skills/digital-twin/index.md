@@ -6,7 +6,7 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 20:02"
 version = 2
 description = "数字孪生：Real2Sim/Sim2Real 双向映射、本体孪生+世界孪生双轨（Cosmos 框架）、Omniverse 体系，含对比表与面试追问链。"
 math = false
@@ -62,7 +62,7 @@ Cosmos 框架把两者结合：本体孪生保证"机器人模型对"，世界�
 - **标定与校准**：本体参数（关节摩擦、传感器噪声）需系统辨识，定期校准；
 - **覆盖度**：世界孪生要覆盖足够多样的场景与长尾（见 `corner-case`）；
 - **验证**：用真机实验验证孪生预测与实际的偏差，迭代缩小 gap（见 `bench-embodied`、`closed-loop-eval`）；
-- **成本与规模**：高保真仿真算力大，需平衡（见 `train-framework`）。
+- **成本与规模**：高保真仿真算力大，需平衡（见 `dist-train`）。
 
 ## 面试追问链
 

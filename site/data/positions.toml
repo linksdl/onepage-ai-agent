@@ -51,7 +51,7 @@ salary_max = 35
 domain = "大小模型"
 name = "大模型预训练工程师"
 note = "数据/训练/post-training 工程链路 · 多机多卡稳定训练与训推一致性（猎聘 JD 50-70K·15薪）"
-skills = ["python", "pytorch", "transformer", "tf-attention", "dist-train", "data-pipeline", "train-stability", "model-monitor", "observability", "cost-ctrl", "vllm", "infer-kv", "eval-ml"]
+skills = ["python", "pytorch", "transformer", "tf-attention", "dist-train", "data-pipeline", "tuning", "model-monitor", "observability", "cost-ctrl", "vllm", "infer-kv", "eval-ml"]
 salary_min = 75
 salary_max = 105
 
@@ -291,7 +291,7 @@ salary_max = 96
 domain = "工具平台"
 name = "工具链开发工程师"
 note = "大模型工具链设计/调试/监控 · 分布式训练与显存优化（猎聘 JD 25-35K·15薪）"
-skills = ["cpp", "python", "pytorch", "dist-train", "vllm", "infer-kv", "quant", "triton", "observability", "pipeline-orch", "train-framework"]
+skills = ["cpp", "python", "pytorch", "dist-train", "vllm", "infer-kv", "quant", "triton", "observability", "pipeline-orch"]
 salary_min = 37.5
 salary_max = 52.5
 

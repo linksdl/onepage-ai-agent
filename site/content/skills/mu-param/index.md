@@ -6,7 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 20:02"
 version = 2
 description = "Maximal Update Parameterization（μP）：宽度相关的初始化与学习率缩放、μTransfer 小模型调参迁移大模型，含缩放规则、对比表与面试追问链。"
 math = true
@@ -77,5 +77,5 @@ def mup_lr(base_lr, width, is_matrix=True):
 
 ## 关联技能点
 
-→ `init`、`dl-opt`、`scaling-law`、`train-stability`、`pt-amp`、`tuning`
+→ `init`、`dl-opt`、`scaling-law`、`tuning`、`pt-amp`、`tuning`
 

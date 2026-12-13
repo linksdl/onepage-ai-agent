@@ -11,7 +11,7 @@ math = false
 
 ## 技能概述
 
-深度学习训练/推理涉及大量数值计算，**数值精度与稳定性**直接影响能否收敛、是否能部署。核心知识：**浮点格式**（FP32/FP16/BF16 的位数分配与动态范围）、**混合精度训练**与 **Loss Scaling**（防 FP16 梯度下溢）、**数值稳定技巧**（LogSumExp、softmax 稳定实现避免溢出）、**量化数学**（PTQ/QAT 把权重/激活映射到低比特定点数）。这与 `quantization`、`train-framework`、`edge-infer`、`dl-tensor` 紧密相关（见 `cpp` 的内存对齐、`simd`）。
+深度学习训练/推理涉及大量数值计算，**数值精度与稳定性**直接影响能否收敛、是否能部署。核心知识：**浮点格式**（FP32/FP16/BF16 的位数分配与动态范围）、**混合精度训练**与 **Loss Scaling**（防 FP16 梯度下溢）、**数值稳定技巧**（LogSumExp、softmax 稳定实现避免溢出）、**量化数学**（PTQ/QAT 把权重/激活映射到低比特定点数）。这与 `quantization`、`dist-train`、`edge-infer`、`dl-tensor` 紧密相关（见 `cpp` 的内存对齐、`simd`）。
 
 主线：**浮点格式 → 混合精度与 Loss Scaling → 数值稳定技巧 → 量化数学**。
 
@@ -40,7 +40,7 @@ flowchart TD
 
 ## 混合精度与 Loss Scaling
 
-- **混合精度训练**：权重存 FP32 主副本，前向/反向用 FP16/BF16，优化器更新 FP32 主权重——提速省显存又保精度（见 `train-framework`）；
+- **混合精度训练**：权重存 FP32 主副本，前向/反向用 FP16/BF16，优化器更新 FP32 主权重——提速省显存又保精度（见 `dist-train`）；
 - **Loss Scaling**：FP16 梯度很小易下溢为 0。把 loss 乘一个缩放因子 $S$（如 1024）→ 梯度放大 → 反向传播 → 更新前除以 S 还原。BF16 因动态范围大通常不需要。
 
 ## 数值稳定技巧
@@ -83,5 +83,5 @@ flowchart TD
 
 ## 关联技能点
 
-→ `dl-tensor`、`train-framework`、`edge-infer`、`llm-system`、`cpp`、`simd`
+→ `dl-tensor`、`dist-train`、`edge-infer`、`llm-system`、`cpp`、`simd`
 

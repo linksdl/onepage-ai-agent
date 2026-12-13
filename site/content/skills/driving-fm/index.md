@@ -6,7 +6,7 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 20:02"
 version = 2
 description = "驾驶基础模型：Driving Foundation Model、大规模多城预训练、统一多任务架构与场景泛化，含对比表与面试追问链。"
 math = false
@@ -46,7 +46,7 @@ flowchart TD
 - **数据配比**：平衡城市/场景/任务分布，避免某些城市主导（见 `data-pipeline`、`cross-embod` 的配比思想）；
 - **统一表示**：多源传感器（多相机/LiDAR）对齐到统一 BEV/occupancy 表征（见 `bev`、`det-3d`）；
 - **预训练任务**：检测、跟踪、预测、occupancy、规划等多任务联合（见 `e2e-ad`、`occ-flow`）；
-- **算力挑战**：大规模训练需分布式框架（见 `train-framework`、`dist-train`）。
+- **算力挑战**：大规模训练需分布式框架（见 `dist-train`、`dist-train`）。
 
 ## 适配与泛化
 

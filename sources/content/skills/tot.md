@@ -114,5 +114,5 @@ def tot_search(problem, breadth=3, depth=5, beam=3):
 
 ## 关联技能点
 
-→ `prompt-eng`、`reflexion`、`reasoning-train`、`llm-eval`、`agent-eval`、`think-budget`
+→ `prompt-eng`、`reflection`、`reasoning-train`、`llm-eval`、`agent-eval`、`think-budget`
 

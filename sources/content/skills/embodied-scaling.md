@@ -44,7 +44,7 @@ flowchart TD
 | --- | --- | --- |
 | 数据 | 海量文本易得 | 稀缺，靠仿真/视频/真机配比（见 `embodied-data`） |
 | 参数 | 越大越强 | 大模型 + 统一多任务（见 `openvla`、`vlm`） |
-| 算力 | 训练算力 | 训练 + 实时推理算力（见 `edge-infer`、`train-framework`） |
+| 算力 | 训练算力 | 训练 + 实时推理算力（见 `edge-infer`、`dist-train`） |
 
 **跨本体泛化**是具身 scaling 的核心检验：数据和参数扩大后，模型能否在**未见过的本体/任务/场景**上零/少样本成功（见 `cross-embod`、`bench-embodied`）。有初步证据表明大规模多本体数据 + 大模型能涌现一定的通用操作能力（如 OpenVLA、RT-2），但远不如语言模型成熟。
 

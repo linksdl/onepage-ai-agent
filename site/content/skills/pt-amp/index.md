@@ -6,7 +6,7 @@ level = "基础"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 20:02"
 version = 2
 description = "混合精度训练：FP16/BF16、GradScaler 与 loss scaling、梯度溢出处理、FP8 训练（E4M3/E5M2、细粒度分块缩放、DeepSeek-V3），含原理、对比表与面试追问链。"
 math = true
@@ -81,5 +81,5 @@ for x, y in loader:
 
 ## 关联技能点
 
-→ `dl-num`、`pt-data`、`pytorch`、`train-stability`、`quant`、`scaling-law`
+→ `dl-num`、`pt-data`、`pytorch`、`tuning`、`quant`、`scaling-law`
 

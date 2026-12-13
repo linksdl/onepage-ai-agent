@@ -6,7 +6,7 @@ level = "基础"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
+updated_at = "2026-12-13 20:02"
 version = 2
 description = "POE 旋量正运动学、逆运动学、空间/体雅可比、奇异性与可操作度。"
 math = true
@@ -128,5 +128,5 @@ def solve_ik(fk, jac, q0, T_goal, steps=100):
 
 ## 关联技能点
 
-→ `coord`、`ro-lie`、`ro-diffgeo`、`kinematics`、`ro-dyn`、`path-planning`
+→ `coord`、`ad-geo`、`ro-diffgeo`、`kinematics`、`ro-dyn`、`path-planning`
 
