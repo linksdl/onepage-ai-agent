@@ -1,0 +1,477 @@
+# 课程章节 ↔ 技能点映射（由 scripts/gen_course_chapters.py 从 sources/course_chapters.md 生成【勿手改】）
+# 忠实呈现本地课程知识库的系统化章节顺序；只含课程/章号/章名/技能 id，无本地痕迹。
+
+
+[[course]]
+name = "动手学机器学习"
+chapter_count = 15
+
+[[course.chapters]]
+no = 3
+title = "k 近邻算法"
+skills = ["knn"]
+
+[[course.chapters]]
+no = 4
+title = "线性回归"
+skills = ["ml-linear", "loss-func"]
+
+[[course.chapters]]
+no = 6
+title = "逻辑斯谛回归"
+skills = ["ml-linear"]
+
+[[course.chapters]]
+no = 7
+title = "双线性模型"
+skills = ["rec-system"]
+
+[[course.chapters]]
+no = 8
+title = "神经网络与多层感知机"
+skills = ["dl-tensor", "activation", "init", "dl-train"]
+
+[[course.chapters]]
+no = 9
+title = "卷积神经网络"
+skills = ["dl-cnn"]
+
+[[course.chapters]]
+no = 10
+title = "循环神经网络"
+skills = ["dl-rnn"]
+
+[[course.chapters]]
+no = 11
+title = "支持向量机"
+skills = ["ml-svm"]
+
+[[course.chapters]]
+no = 12
+title = "决策树"
+skills = ["ml-tree"]
+
+[[course.chapters]]
+no = 13
+title = "集成学习与梯度提升决策树"
+skills = ["ml-tree"]
+
+[[course.chapters]]
+no = 14
+title = "k 均值聚类"
+skills = ["ml-cluster"]
+
+[[course.chapters]]
+no = 15
+title = "主成分分析"
+skills = ["ml-cluster"]
+
+[[course.chapters]]
+no = 16
+title = "概率图模型"
+skills = ["pgm-em"]
+
+[[course.chapters]]
+no = 17
+title = "EM 算法"
+skills = ["pgm-em"]
+
+[[course.chapters]]
+no = 18
+title = "自动编码器"
+skills = ["gan-vae"]
+
+[[course]]
+name = "动手学自然语言处理"
+chapter_count = 12
+
+[[course.chapters]]
+no = 2
+title = "文本规范化"
+skills = ["tokenization"]
+
+[[course.chapters]]
+no = 3
+title = "文本表示"
+skills = ["embedding"]
+
+[[course.chapters]]
+no = 4
+title = "文本分类"
+skills = ["nlp-cls"]
+
+[[course.chapters]]
+no = 5
+title = "文本聚类"
+skills = ["ml-cluster"]
+
+[[course.chapters]]
+no = 6
+title = "语言模型"
+skills = ["lm-objective"]
+
+[[course.chapters]]
+no = 7
+title = "序列到序列模型"
+skills = ["dl-rnn", "mt"]
+
+[[course.chapters]]
+no = 8
+title = "预训练语言模型"
+skills = ["transformer", "hf-stack"]
+
+[[course.chapters]]
+no = 9
+title = "序列标注"
+skills = ["ner"]
+
+[[course.chapters]]
+no = 10
+title = "成分句法分析"
+skills = ["syn-parse"]
+
+[[course.chapters]]
+no = 11
+title = "依存句法分析"
+skills = ["syn-parse"]
+
+[[course.chapters]]
+no = 12
+title = "语义分析"
+skills = ["coref"]
+
+[[course.chapters]]
+no = 13
+title = "篇章分析"
+skills = ["coref"]
+
+[[course]]
+name = "动手学计算机视觉"
+chapter_count = 18
+
+[[course.chapters]]
+no = 2
+title = "卷积"
+skills = ["dl-cnn"]
+
+[[course.chapters]]
+no = 3
+title = "滤波"
+skills = ["cv-feature"]
+
+[[course.chapters]]
+no = 4
+title = "模版匹配"
+skills = ["cv-feature"]
+
+[[course.chapters]]
+no = 5
+title = "边缘检测"
+skills = ["cv-feature"]
+
+[[course.chapters]]
+no = 6
+title = "角点检测"
+skills = ["cv-feature"]
+
+[[course.chapters]]
+no = 7
+title = "特征检测"
+skills = ["cv-feature"]
+
+[[course.chapters]]
+no = 8
+title = "图像拼接"
+skills = ["cv-seg"]
+
+[[course.chapters]]
+no = 9
+title = "图像分割"
+skills = ["cv-seg"]
+
+[[course.chapters]]
+no = 10
+title = "图像分类"
+skills = ["bovw", "vit"]
+
+[[course.chapters]]
+no = 11
+title = "语义分割"
+skills = ["cv-seg"]
+
+[[course.chapters]]
+no = 12
+title = "目标检测"
+skills = ["cv-det"]
+
+[[course.chapters]]
+no = 13
+title = "实例分割"
+skills = ["cv-det"]
+
+[[course.chapters]]
+no = 14
+title = "人体姿态估计"
+skills = ["pose-6d"]
+
+[[course.chapters]]
+no = 15
+title = "动作识别"
+skills = ["video-underst"]
+
+[[course.chapters]]
+no = 16
+title = "照相机标定"
+skills = ["multisensor-calib"]
+
+[[course.chapters]]
+no = 17
+title = "光流和运动场"
+skills = ["depth-est", "occ-flow"]
+
+[[course.chapters]]
+no = 18
+title = "双目视觉"
+skills = ["depth-est"]
+
+[[course.chapters]]
+no = 19
+title = "三维重建"
+skills = ["3d-gen"]
+
+[[course]]
+name = "动手学强化学习"
+chapter_count = 20
+
+[[course.chapters]]
+no = 2
+title = "多臂老虎机问题"
+skills = ["rl-mdp"]
+
+[[course.chapters]]
+no = 3
+title = "马尔可夫决策过程"
+skills = ["rl-mdp"]
+
+[[course.chapters]]
+no = 4
+title = "动态规划算法"
+skills = ["rl-mdp"]
+
+[[course.chapters]]
+no = 5
+title = "时序差分算法"
+skills = ["mc-td"]
+
+[[course.chapters]]
+no = 6
+title = "Dyna-Q 算法"
+skills = ["mc-td"]
+
+[[course.chapters]]
+no = 7
+title = "DQN 算法"
+skills = ["dqn"]
+
+[[course.chapters]]
+no = 8
+title = "DQN 改进算法"
+skills = ["dqn"]
+
+[[course.chapters]]
+no = 9
+title = "策略梯度算法"
+skills = ["rl-pg"]
+
+[[course.chapters]]
+no = 10
+title = "Actor-Critic 算法"
+skills = ["a2c"]
+
+[[course.chapters]]
+no = 11
+title = "TRPO 算法"
+skills = ["rl-ppo"]
+
+[[course.chapters]]
+no = 12
+title = "PPO 算法"
+skills = ["rl-ppo"]
+
+[[course.chapters]]
+no = 13
+title = "DDPG 算法"
+skills = ["sac"]
+
+[[course.chapters]]
+no = 14
+title = "SAC 算法"
+skills = ["sac"]
+
+[[course.chapters]]
+no = 15
+title = "模仿学习"
+skills = ["il"]
+
+[[course.chapters]]
+no = 16
+title = "模型预测控制"
+skills = ["mpc"]
+
+[[course.chapters]]
+no = 17
+title = "基于模型的策略优化"
+skills = ["model-rl"]
+
+[[course.chapters]]
+no = 18
+title = "离线强化学习"
+skills = ["offline-rl"]
+
+[[course.chapters]]
+no = 19
+title = "目标导向的强化学习"
+skills = ["sparse-reward"]
+
+[[course.chapters]]
+no = 20
+title = "多智能体强化学习入门"
+skills = ["marl"]
+
+[[course.chapters]]
+no = 21
+title = "多智能体强化学习进阶"
+skills = ["marl"]
+
+[[course]]
+name = "动手学深度学习"
+chapter_count = 14
+
+[[course.chapters]]
+no = 1
+title = "预备知识"
+skills = ["numpy", "pandas", "math-linear"]
+
+[[course.chapters]]
+no = 2
+title = "线性神经网络"
+skills = ["ml-linear", "loss-func"]
+
+[[course.chapters]]
+no = 3
+title = "多层感知机"
+skills = ["dl-tensor", "activation", "init"]
+
+[[course.chapters]]
+no = 4
+title = "深度学习计算"
+skills = ["pt-autograd", "pt-data", "dl-train"]
+
+[[course.chapters]]
+no = 5
+title = "卷积神经网络"
+skills = ["dl-cnn"]
+
+[[course.chapters]]
+no = 6
+title = "现代卷积神经网络"
+skills = ["residual", "vit"]
+
+[[course.chapters]]
+no = 7
+title = "循环神经网络"
+skills = ["dl-rnn"]
+
+[[course.chapters]]
+no = 8
+title = "现代循环神经网络"
+skills = ["dl-rnn", "mt"]
+
+[[course.chapters]]
+no = 9
+title = "注意力机制"
+skills = ["tf-attention", "transformer"]
+
+[[course.chapters]]
+no = 10
+title = "优化算法"
+skills = ["dl-opt"]
+
+[[course.chapters]]
+no = 11
+title = "计算性能"
+skills = ["dist-train", "pt-amp"]
+
+[[course.chapters]]
+no = 12
+title = "计算机视觉"
+skills = ["cv-det", "bovw"]
+
+[[course.chapters]]
+no = 13
+title = "自然语言处理：预训练"
+skills = ["embedding", "lm-objective"]
+
+[[course.chapters]]
+no = 14
+title = "自然语言处理：应用"
+skills = ["sentiment", "nlp-cls"]
+
+[[course]]
+name = "动手学数据结构与算法"
+chapter_count = 11
+
+[[course.chapters]]
+no = 1
+title = "最大子序列和与算法分析"
+skills = ["algo-complexity"]
+
+[[course.chapters]]
+no = 2
+title = "线性表"
+skills = ["algo-array", "algo-list"]
+
+[[course.chapters]]
+no = 3
+title = "栈与队列"
+skills = ["algo-stack", "algo-hash"]
+
+[[course.chapters]]
+no = 4
+title = "树与二叉树"
+skills = ["algo-tree"]
+
+[[course.chapters]]
+no = 5
+title = "查找"
+skills = ["algo-search", "algo-adv"]
+
+[[course.chapters]]
+no = 6
+title = "高级查找树与散列"
+skills = ["algo-tree", "algo-hash"]
+
+[[course.chapters]]
+no = 7
+title = "排序"
+skills = ["algo-sort"]
+
+[[course.chapters]]
+no = 8
+title = "B 树与索引"
+skills = ["algo-tree"]
+
+[[course.chapters]]
+no = 9
+title = "图"
+skills = ["algo-graph"]
+
+[[course.chapters]]
+no = 10
+title = "图算法"
+skills = ["algo-graph", "algo-dp"]
+
+[[course.chapters]]
+no = 11
+title = "递归与回溯"
+skills = ["algo-backtrack", "algo-dp"]

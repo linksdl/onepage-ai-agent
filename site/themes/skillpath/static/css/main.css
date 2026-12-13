@@ -2879,6 +2879,31 @@ html[data-docstyle="plain"] .kg-salary { color: var(--c-text-muted); }
   .route-node { padding: 7px 9px; }
 }
 
+/* 2026-12-13：技能库「按教材」视图（Techs 课程章节 → 技能点映射） */
+.tb-block { --rc: #38bdf8; margin: 28px 0 40px; padding: 20px 22px 24px; border: 1px solid var(--c-border);
+  border-left: 3px solid var(--rc); border-radius: 12px; background: var(--c-bg-2); }
+.tb-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; }
+.tb-course { margin: 0; font-size: 1.06rem; font-weight: 600; color: var(--c-text); }
+.tb-count { font: 0.76rem var(--font-mono); color: var(--c-text-muted); }
+.tb-chapters { list-style: none; margin: 0; padding: 0; }
+.tb-chapter { display: flex; align-items: baseline; gap: 12px; padding: 9px 0;
+  border-top: 1px solid var(--c-border); }
+.tb-chapter:first-child { border-top: 0; }
+.tb-no { flex: 0 0 68px; font: 0.74rem var(--font-mono); color: var(--rc); white-space: nowrap; }
+.tb-title { flex: 0 0 168px; font-size: 0.88rem; color: var(--c-text); font-weight: 500; }
+.tb-skills { display: flex; flex-wrap: wrap; gap: 6px; flex: 1 1 auto; }
+.tb-skill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px;
+  border: 1px solid var(--c-border); border-radius: 7px; background: var(--c-panel-solid, var(--c-bg-2));
+  color: var(--c-text); text-decoration: none; font-size: 0.78rem; transition: border-color .12s ease; }
+.tb-skill:hover { border-color: var(--rc); text-decoration: none; }
+@media (max-width: 640px) {
+  .tb-block { padding: 16px 14px 20px; }
+  .tb-chapter { flex-wrap: wrap; gap: 4px 10px; }
+  .tb-no { flex-basis: 60px; }
+  .tb-title { flex-basis: auto; }
+  .tb-skills { flex-basis: 100%; }
+}
+
 /* 2026-12-13：首页「最近更新 · 技能」横向卡片墙 */
 .home-recent { margin: 26px 0 34px; }
 .rc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }

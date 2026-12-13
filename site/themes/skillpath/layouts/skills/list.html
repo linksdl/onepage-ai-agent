@@ -44,9 +44,10 @@
 {{ end }}
 {{ range $routes }}{{ range .skills }}{{ $inRoute = $inRoute | append . }}{{ end }}{{ end }}
 
-{{/* 三套体系切换 tab（内联 JS，无外部依赖） */}}
+{{/* 四套体系切换 tab（内联 JS，无外部依赖） */}}
 <div class="sk-view-tabs" role="tablist" aria-label="技能库视图">
-  <button class="sk-view-tab is-active" data-sk-view="course" role="tab" aria-selected="true" data-i18n>按课程</button>
+  <button class="sk-view-tab is-active" data-sk-view="course" role="tab" aria-selected="true" data-i18n>学习路线</button>
+  <button class="sk-view-tab" data-sk-view="textbook" role="tab" aria-selected="false" data-i18n>按教材</button>
   <button class="sk-view-tab" data-sk-view="domain" role="tab" aria-selected="false" data-i18n>按领域</button>
   <button class="sk-view-tab" data-sk-view="level" role="tab" aria-selected="false" data-i18n>由浅到深</button>
 </div>
@@ -88,6 +89,32 @@
   {{/* 学习路线线之外的技能（自动驾驶/机器人/大小模型/Agent/工程化等）不在此平铺，
        它们完整收录于「按领域」视图（8 大领域 × 子领域），保持课程视图清爽。
        深链 #sk-xxx 由页面底部脚本按锚点所在视图自动切换。 */}}
+</div>
+
+<!-- ============ 视图 1b：按教材（Techs 课程真实章节顺序 → 技能点映射） ============ -->
+<div class="sk-view sk-view-textbook" data-sk-panel="textbook" hidden>
+  <p class="route-intro" data-i18n>按动手学系列教材的章节顺序映射技能点——每章按课程教学先后排列，点技能进入讲解文档。章节结构系统化整理自课程目录，沿一本教材从入门走到应用。</p>
+  {{ range $ci, $c := hugo.Data.course_chapters.course }}
+  <section class="tb-block" style="--rc: {{ index $palette (mod $ci (len $palette)) }}" id="tb-{{ anchorize $c.name }}">
+    <div class="tb-head">
+      <h2 class="tb-course">{{ $c.name }}</h2>
+      <span class="tb-count">{{ $c.chapter_count }} 章</span>
+    </div>
+    <ol class="tb-chapters">
+      {{ range $ch := $c.chapters }}
+      <li class="tb-chapter">
+        <span class="tb-no">第 {{ $ch.no }} 章</span>
+        <span class="tb-title">{{ $ch.title }}</span>
+        <span class="tb-skills">
+          {{ range $sid := $ch.skills }}{{ with index $skills $sid }}
+          <a class="tb-skill st-{{ .status | default "planned" }}" href="{{ printf "/skills/%s" .id | relURL }}" id="sk-{{ .id }}" title="{{ .note }} · 等级：{{ .level }}">{{ .name }}<span class="sb-dot sb-{{ .status | default "planned" }}"></span></a>
+          {{ end }}{{ end }}
+        </span>
+      </li>
+      {{ end }}
+    </ol>
+  </section>
+  {{ end }}
 </div>
 
 <!-- ============ 视图 2：按领域（8 大领域 → 子领域，自动聚合） ============ -->

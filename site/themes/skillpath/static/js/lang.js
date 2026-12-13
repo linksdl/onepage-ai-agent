@@ -23,6 +23,11 @@
     "个领域": "Domains", "个子领域": "Subdomains", "个技能点": "Skill Points",
     /* 首页区块 */
     "学习路线": "Learning Tracks",
+    /* 技能库视图切换 */
+    "按教材": "By Textbook",
+    "按教材的章节顺序映射技能点——每章按课程教学先后排列，点技能进入讲解文档。章节结构系统化整理自课程目录，沿一本教材从入门走到应用。":
+      "Skills mapped in textbook chapter order — each chapter follows the course's teaching sequence; click a skill to open its doc. Chapter structure is systematized from course tables of contents.",
+    "按领域": "By Domain", "由浅到深": "Beginner → Advanced",
     "技能点亮矩阵": "Skill Matrix",
     "技能关系图谱": "Skill Graph", "研究 · 博客": "Research · Blog",
     "技能库导航": "Skill Library", "// 领域": "// Domains",

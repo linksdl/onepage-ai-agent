@@ -1421,7 +1421,13 @@ def main():
         subprocess.run([sys.executable, str(ROOT / "scripts" / "emit_skill_links.py")], check=True)
     except Exception as _e:
         print(f"[warn] skill_links.toml 生成失败：{_e}")
-    print(f"[ok] 已生成 skilltree / positions / research / papers / resources / interview_nav / skill_links 七个 toml"
+    # 课程章节↔技能映射（sources/course_chapters.md → site/data/course_chapters.toml）
+    try:
+        import subprocess
+        subprocess.run([sys.executable, str(ROOT / "scripts" / "gen_course_chapters.py")], check=True)
+    except Exception as _e:
+        print(f"[warn] course_chapters.toml 生成失败：{_e}")
+    print(f"[ok] 已生成 skilltree / positions / research / papers / resources / interview_nav / skill_links / course_chapters 八个 toml"
           f"+ 内容库发布副本（site/content/），请构建验证：cd site && hugo")
     archive()
 
