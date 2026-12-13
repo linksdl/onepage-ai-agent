@@ -177,6 +177,8 @@ v{version} + updated + 修订规则一句（partials/doc_meta.html）。
   实际改动的 sources/content/skills/<id>.md + site/content/skills/<id>/index.md
   + 对应 sources/history/ 快照；.workbuddy/ 绝不 add。
   坑：zsh 下 `for id in $str` 不按空格拆分，须用数组 `ids=(a b c)` 遍历。
+  **自动提交（用户 2026-12-13 再定，覆盖下文「需人确认」旧约定）**：完成一步/一批后
+  直接 commit+push，无需再等用户确认，也不要再问「要我提交吗」。
 - Hugo 二进制：`~/.go/bin/hugo`（软链 `~/.local/bin/hugo`，已在 PATH）
 - 若 hugo 丢失，重装方式：`mirrors.aliyun.com/golang` 下载 Go →
   `GOPROXY=https://goproxy.cn,direct go install github.com/gohugoio/hugo@latest`
@@ -568,8 +570,8 @@ sources/content/（内容库：技能讲解/论文精读/博客/研究/面试题
 - **校验发布前清洁度**（每次 sync 后必查）：
   `grep -rl '/Users/shengdaolin' site/content/ | wc -l` 必须为 0；
   `grep -rl 'source_file\|来自本地知识库' site/content/ | wc -l` 必须为 0。
-- **推送节奏**：用户明确不要一次性全推——每天/每次推一点，长期过程；commit/push
-  需人确认后再做。
+- **推送节奏**：用户明确不要一次性全推——每天/每次推一点，长期过程；
+  **commit/push 自动执行、无需人确认**（用户 2026-12-13 更新，见「网络与工具约束」节）。
 - **Techs 台账保留**：`sources/techs.md`（信息源清单）与
   `materials/techs/skill_source_map.json`（技能↔文档语义映射）作为**离线参考数据**
   保留，但不再用于向公开站注入内容。Techs 目录只读扫描、永不修改。
