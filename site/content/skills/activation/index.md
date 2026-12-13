@@ -182,3 +182,7 @@ class SwiGLU(nn.Module):
 - [Stanford CS231n 计算机视觉 —— 激活函数讲义](https://cs231n.stanford.edu/)
 - [PyTorch 官方文档 —— 激活函数模块](https://pytorch.org/docs/stable/nn.html#non-linear-activations-weighted-sum-nonlinearity)
 - [DeepLearning.AI 课程](https://www.deeplearning.ai/courses/)
+
+## 关联技能点
+
+→ `dl-cnn`、`dl-rnn`、`transformer`、`pt-autograd`、`norm`

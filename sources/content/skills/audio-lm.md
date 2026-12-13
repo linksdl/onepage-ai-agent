@@ -79,4 +79,5 @@ print("音频 token 化：波形 → 离散 token → LM 建模 → 生成 → �
 
 ## 关联技能点
 
-→ `asr`（语音识别）、`tts`（语音合成）、`omni`（全模态）、`embedding`（离散表征）、`distill`（codec 压缩）、`jetson`（端侧部署）
+→ `asr`、`tts`、`omni`、`embedding`、`distill`、`jetson`
+

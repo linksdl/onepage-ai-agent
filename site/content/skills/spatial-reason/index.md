@@ -116,4 +116,5 @@ def spatial_relation(objects, camera_pose, relation):
 
 ## 关联技能点
 
-→ `vlm`、`3d-llm`、`pointcloud`、`depth-est`、`bev`、`world-model`、`rlvr`、`llm-eval`
+→ `vlm`、`3d-llm`、`pointcloud`、`depth-est`、`bev`、`world-model`
+

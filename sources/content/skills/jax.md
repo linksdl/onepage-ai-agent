@@ -88,4 +88,5 @@ print(vec(jnp.arange(6).reshape(2,3), 2.0))
 
 ## 关联技能点
 
-→ `pytorch`（另一主流框架对比）、`pt-autograd`（自动微分原理）、`tensorflow`（XLA 同源）、`dist-train`（并行）、`dl-opt`（优化器）
+→ `pytorch`、`pt-autograd`、`tensorflow`、`dist-train`、`dl-opt`
+

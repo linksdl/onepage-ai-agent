@@ -82,4 +82,5 @@ flowchart TD
 
 ## 关联技能点
 
-`e2e-ad`（端到端自动驾驶）、`cosmos`（世界基座模型）、`scaling-law`（缩放定律）、`bev`（BEV 表征）、`det-3d`（3D 检测）、`ad-datasets`（数据集与仿真）、`closed-loop-eval`（闭环评估）、`cpt`（继续预训练）、`train-framework`（训练框架）。
+→ `e2e-ad`、`cosmos`、`scaling-law`、`bev`、`det-3d`、`ad-datasets`
+

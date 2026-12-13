@@ -94,4 +94,5 @@ async function chat(prompt: string): Promise<void> {
 
 ## 关联技能点
 
-→ `python`（后端主力对比）、`cpp-perf`（性能对比）、`agent-lowcode`（低代码前端）、`mcp`（TS 工具）、`llm-system`（API 服务）
+→ `python`、`cpp-perf`、`agent-lowcode`、`mcp`、`llm-system`
+

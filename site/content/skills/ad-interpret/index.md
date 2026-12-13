@@ -91,4 +91,5 @@ flowchart TD
 
 ## 关联技能点
 
-`ad-guardrail`（安全护栏）、`ad-safety`（功能安全与法规）、`eval-protocol`（评测协议）、`agent-eval`（Agent 评测）、`ad-datasets`（数据集与仿真）、`ad-percep-lib`（感知框架）、`tracing`（可观测性）。
+→ `ad-guardrail`、`ad-safety`、`eval-protocol`、`agent-eval`、`ad-datasets`、`ad-percep-lib`
+

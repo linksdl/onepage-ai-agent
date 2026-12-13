@@ -84,4 +84,5 @@ flowchart TD
 
 ## 关联技能点
 
-`cpt`（继续预训练）、`distill`（知识蒸馏）、`rl-agent`（RL for Agent）、`dpo`（直接偏好优化）、`ft-tools`（微调工具）、`eval-protocol`（评测协议）、`data-aug` 相关的 `demo-aug`（演示增广）、`dl-tensor`（LoRA 低秩）。
+→ `cpt`、`distill`、`rl-agent`、`dpo`、`ft-tools`、`eval-protocol`
+

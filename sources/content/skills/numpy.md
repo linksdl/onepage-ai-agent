@@ -109,3 +109,7 @@ print(np.shares_memory(X, c))           # False
 - [NumPy 官方文档](https://numpy.org/doc/stable/)
 - [动手学深度学习：数据操作（在线版）](https://zh.d2l.ai/chapter_preliminaries/ndarray.html)
 - [NumPy einsum 文档](https://numpy.org/doc/stable/reference/generated/numpy.einsum.html)
+
+## 关联技能点
+
+→ `linux`、`shell`、`python`、`docker`

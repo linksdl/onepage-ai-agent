@@ -121,4 +121,5 @@ def solve_ik(fk, jac, q0, T_goal, steps=100):
 
 ## 关联技能点
 
-→ `coord`、`ro-lie`、`ro-diffgeo`、`kinematics`、`ro-dyn`、`path-planning`、`retarget`、`grasp-6dof`
+→ `coord`、`ro-lie`、`ro-diffgeo`、`kinematics`、`ro-dyn`、`path-planning`
+

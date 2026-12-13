@@ -79,3 +79,7 @@ optimizer = AdamW(model.parameters(), lr=2e-5)
 - [Hugging Face NLP Course](https://huggingface.co/learn/nlp-course/)
 - [BERT 论文 (arXiv:1810.04805)](https://arxiv.org/abs/1810.04805)
 - [Stanford CS224n NLP](https://web.stanford.edu/class/cs224n/)
+
+## 关联技能点
+
+→ `tokenization`、`embedding`、`transformer`、`sentiment`、`llm`

@@ -77,4 +77,5 @@ einsum 用下标记号表达张量运算，避免繁琐的 reshape/transpose：
 
 ## 关联技能点
 
-`dl-num`（数值方法）、`quantization`（模型量化）、`ft-tools`（微调工具）、`cpt`（继续预训练）、`ml-math`（数学基础）、`linear-algebra`（线性代数）、`train-framework`（训练框架）、`attention`（注意力机制）。
+→ `dl-num`、`ft-tools`、`cpt`、`train-framework`
+

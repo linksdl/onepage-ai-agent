@@ -111,4 +111,5 @@ def mix_datasets(real, synthetic, ratio_by_bucket, rng):
 
 ## 关联技能点
 
-→ `data-pipeline`、`data-aug`、`scenario-gen`、`sft-data`、`sim2real`、`domain-rand`、`sensor-sim`、`data-quality`
+→ `data-pipeline`、`data-aug`、`scenario-gen`、`sft-data`、`sim2real`、`domain-rand`
+

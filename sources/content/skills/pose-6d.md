@@ -94,4 +94,5 @@ if ok:
 
 ## 关联技能点
 
-→ `ad-geo`（旋转与李群）、`cv-det`（检测基础）、`slam`（几何配准）、`robot-sdk`/`grasp`（抓取）、`cv-track`（跟踪）
+→ `ad-geo`、`cv-det`、`slam`、`robot-sdk`、`grasp-6dof`、`cv-track`
+

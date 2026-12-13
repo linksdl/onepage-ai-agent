@@ -143,4 +143,5 @@ L1 不可导，常用近端梯度或次梯度方法。
 
 ## 关联技能点
 
-`math-info`（信息论）、`algo-adv`（高级算法）、`ml-svm`（支持向量机）、`imbalanced`（不平衡学习）、`dl-tensor`（张量训练基础）、`eval-ml`（机器学习评测）、`ft-tools`（微调工具）。
+→ `math-info`、`algo-adv`、`ml-svm`、`imbalanced`、`dl-tensor`、`eval-ml`
+

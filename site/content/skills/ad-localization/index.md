@@ -88,4 +88,5 @@ GNSS 提供**全局绝对位置但低频/易丢**，IMU 提供**高频相对运�
 
 ## 关联技能点
 
-`slam`（SLAM）、`ad-filter`（状态估计）、`coord`（坐标变换）、`ad-projgeo`（射影几何）、`hd-map`（高精地图）、`radar`（毫米波雷达）、`ad-datasets`（数据集与仿真）。
+→ `slam`、`ad-filter`、`coord`、`ad-projgeo`、`hd-map`、`radar`
+

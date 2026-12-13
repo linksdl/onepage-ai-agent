@@ -94,4 +94,5 @@ print(proc.decode(out[0], skip_special_tokens=True))
 
 ## 关联技能点
 
-→ `vit`（视觉编码器）、`omni`（全模态）、`vla`（视觉语言动作）、`embedding`（CLIP 对齐）、`sft`/`dpo`（对齐训练）、`t2i`（图像生成对照）
+→ `vit`、`omni`、`vla`、`embedding`、`sft`、`dpo`
+

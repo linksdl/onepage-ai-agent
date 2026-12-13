@@ -79,4 +79,5 @@ flowchart TD
 
 ## 关联技能点
 
-`3d-llm`（三维场景语言模型）、`t2i`（文生图）、`t2v`（视频生成）、`vlm`（视觉语言模型）、`slam`（SLAM）、`simd`（仿真）、`domain-rand`（域随机化）、`cv-feature`（视觉特征）。
+→ `3d-llm`、`t2i`、`t2v`、`vlm`、`slam`、`simd`
+

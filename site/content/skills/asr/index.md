@@ -102,4 +102,5 @@ print(proc.batch_decode(ids, skip_special_tokens=True)[0])
 
 ## 关联技能点
 
-→ `audio-lm`（音频大模型）、`tts`（语音合成）、`omni`（全模态）、`tf-attention`（注意力机制）、`asr`→`data-aug`（音频增强）、`nlp-cls`（语言模型基础）
+→ `audio-lm`、`tts`、`omni`、`tf-attention`、`data-aug`、`nlp-cls`
+

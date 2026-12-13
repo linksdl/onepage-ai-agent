@@ -159,3 +159,7 @@ $$
 - [Hugging Face TRL SFT Trainer 文档](https://huggingface.co/docs/trl/sft_trainer)
 - [LoRA: Low-Rank Adaptation (arXiv:2106.09685)](https://arxiv.org/abs/2106.09685)
 - [A Theory on Adam Instability in Large-Scale Machine Learning](https://arxiv.org/abs/2402.03364)
+
+## 关联技能点
+
+→ `rlhf`、`dpo`、`safety-align`、`rlvr`

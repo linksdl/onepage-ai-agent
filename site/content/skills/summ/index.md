@@ -103,4 +103,5 @@ def extractive_summary(text, topk=3):
 
 ## 关联技能点
 
-→ `mt`（序列生成）、`tf-attention`（注意力）、`rag`（长文档检索）、`llm-eval`（评估）、`embedding`（句向量）、`ie`（信息抽取）
+→ `mt`、`tf-attention`、`rag`、`llm-eval`、`embedding`、`ie`
+

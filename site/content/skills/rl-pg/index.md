@@ -122,3 +122,7 @@ t=0
 
 - [PPO 论文 (arXiv:1707.06347)](https://arxiv.org/abs/1707.06347)
 - [Stable-Baselines3 文档](https://stable-baselines3.readthedocs.io/)
+
+## 关联技能点
+
+→ `rl-mdp`、`dqn`、`rl-ppo`、`sac`

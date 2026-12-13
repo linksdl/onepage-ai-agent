@@ -121,4 +121,5 @@ def train_objective(batch, model, mode):
 
 ## 关联技能点
 
-→ `wfm`、`wfm-posttrain`、`cosmos`、`world-model`、`video-tokenizer`、`video-curation`、`diffusion`、`scaling-law`
+→ `wfm`、`wfm-posttrain`、`cosmos`、`world-model`、`video-tokenizer`、`video-curation`
+

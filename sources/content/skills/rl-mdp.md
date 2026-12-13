@@ -136,4 +136,5 @@ def value_iteration(P, R, gamma=0.9, tol=1e-6):
 
 ## 关联技能点
 
-→ `rl-pg`、`dqn`、`a2c`、`rl-ppo`、`offline-rl`、`sparse-reward`、`decision`、`model-rl`、`world-model`、`math-prob`
+→ `rl-pg`、`dqn`、`a2c`、`rl-ppo`、`offline-rl`、`sparse-reward`
+

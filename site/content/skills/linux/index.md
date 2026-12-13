@@ -153,4 +153,5 @@ ping host
 
 ## 关联技能点
 
-`docker`（容器化）、`k8s`（容器编排）、`git`（版本控制）、`ipc`（进程间通信）、`java`（JVM 生态）、`tracing`（追踪）、`edge-infer`（边缘推理）。
+→ `docker`、`k8s`、`git`、`ipc`、`java`、`tracing`
+

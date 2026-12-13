@@ -83,4 +83,5 @@ Agent 的行为由多个部件共同决定，都要版本化：
 
 ## 关联技能点
 
-`agent-product`（Agent 产品架构）、`agent-eval`（Agent 评测）、`tracing`（可观测性）、`mlops`（MLOps）、`eval-protocol`（评测协议）、`cost-ctrl`（成本治理）、`agent-safety`（Agent 安全）。
+→ `agent-product`、`agent-eval`、`tracing`、`mlops`、`eval-protocol`、`cost-ctrl`
+

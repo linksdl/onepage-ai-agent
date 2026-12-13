@@ -106,4 +106,5 @@ def image_to_tokens(image, encoder, projector=None, quantizer=None):
 
 ## 关联技能点
 
-→ `cv-feature`、`vit`、`vlm`、`embedding`、`video-tokenizer`、`spatial-reason`、`visual-servo`
+→ `cv-feature`、`vit`、`vlm`、`embedding`、`video-tokenizer`、`spatial-reason`
+

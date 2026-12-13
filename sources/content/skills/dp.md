@@ -82,4 +82,5 @@ flowchart TD
 
 ## 关联技能点
 
-`diffusion-policy`（扩散策略）、`dl-gen`（生成模型数学）、`act`（动作分块）、`diffusion-rl`（扩散策略 RL 微调）、`il`（模仿学习）、`proprio-fusion`（本体感受融合）、`bench-embodied`（具身评测基准）、`deploy-codesign`（部署共设计）。
+→ `dl-gen`、`act`、`diffusion-rl`、`il`、`proprio-fusion`、`bench-embodied`
+

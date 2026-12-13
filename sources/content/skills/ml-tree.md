@@ -116,4 +116,5 @@ print(tree.score(Xte, yte), rf.score(Xte, yte), gb.score(Xte, yte))
 
 ## 关联技能点
 
-→ `ml-linear`（对比线性模型）、`ml-svm`（另一经典分类器）、`metrics`（AUC/准确率评估）、`feat-eng`（特征工程对树模型的影响）、`imbalanced`（不平衡下的集成策略）
+→ `ml-linear`、`ml-svm`、`metrics`、`feat-eng`、`imbalanced`
+

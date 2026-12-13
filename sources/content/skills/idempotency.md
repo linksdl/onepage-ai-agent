@@ -125,4 +125,5 @@ UNKNOWN 是最重要也最容易被忽略的状态：
 
 ## 关联技能点
 
-`harness`（Agent Harness 工程）、`fault-tolerance`（容错设计）、`fault-recovery`（故障恢复）、`hitl`（人工确认门）、`agentops`（Agent 运维）、`k8s`（容器编排）、`tracing`（追踪）。
+→ `harness`、`fault-tolerance`、`fault-recovery`、`hitl`、`agentops`、`k8s`
+

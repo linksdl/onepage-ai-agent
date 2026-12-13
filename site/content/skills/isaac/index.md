@@ -87,4 +87,5 @@ for step in range(max_steps):
 
 ## 关联技能点
 
-→ `carla`（自动驾驶仿真）、`rl-ppo`（RL 算法）、`lerobot`（真机学习）、`robot-sdk`（本体控制）、`jetson`（端侧部署）、`data-synth`（数据合成）
+→ `carla`、`rl-ppo`、`lerobot`、`robot-sdk`、`jetson`、`synthetic-data`
+

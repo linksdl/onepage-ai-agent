@@ -121,4 +121,5 @@ def train_step(env_factory, policy, rng):
 
 ## 关联技能点
 
-→ `domain-rand`、`sysid`、`s2r-gap`、`sensor-sim`、`physics-eval`、`mujoco`、`isaac`、`rl-robot`
+→ `domain-rand`、`sysid`、`s2r-gap`、`sensor-sim`、`physics-eval`、`mujoco`
+

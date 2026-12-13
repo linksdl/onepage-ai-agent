@@ -111,4 +111,5 @@ g = global_mean_pool(h, batch=torch.zeros(4, dtype=torch.long))  # [1,32]
 
 ## 关联技能点
 
-→ `kg`（知识图谱）、`transformer`（注意力机制）、`embedding`（表征学习）、`cv-det`（点云处理）、`diffusion`（图生成）
+→ `kg`、`transformer`、`embedding`、`cv-det`、`diffusion`
+

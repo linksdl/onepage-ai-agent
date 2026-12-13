@@ -115,3 +115,7 @@ q_proj = nn.Linear(512, 512)   # 再 reshape 成 [B, H, N, d_k]
 - [Attention Is All You Need (arXiv:1706.03762)](https://arxiv.org/abs/1706.03762)
 - [FlashAttention 论文 (arXiv:2205.14135)](https://arxiv.org/abs/2205.14135)
 - [GQA 论文 (arXiv:2305.13245)](https://arxiv.org/abs/2305.13245)
+
+## 关联技能点
+
+→ `tf-pos`、`dl-cnn`、`dl-rnn`、`transformer`、`pt-autograd`、`norm`

@@ -141,4 +141,5 @@ flowchart LR
 
 ## 关联技能点
 
-`docker`（容器化）、`k8s`（容器编排）、`mlops`（模型工程）、`tracing`（追踪）、`eval-protocol`（评测协议）、`harness`（Agent Harness 工程）。
+→ `docker`、`k8s`、`mlops`、`tracing`、`eval-protocol`、`harness`
+

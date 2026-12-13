@@ -141,4 +141,5 @@ HITL 应作为 Harness 的一种恢复/授权分支：
 
 ## 关联技能点
 
-`guardrails`（护栏设计）、`harness`（Agent Harness 工程）、`agent-safety`（Agent 安全）、`agent-handoff`（任务交接）、`hmi`（人机共驾）、`hri-safety`（人机协作安全）、`tracing`（追踪）、`eval-protocol`（评测协议）。
+→ `guardrails`、`harness`、`agent-safety`、`agent-handoff`、`hmi`、`hri-safety`
+

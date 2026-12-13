@@ -127,4 +127,5 @@ def advance(state, event, ctx):
 
 ## 关联技能点
 
-→ `agent-framework`、`agentops`、`subagent-dispatch`、`agent-handoff`、`pipeline-orch`、`orchestrator`、`react`、`reflexion`
+→ `agent-framework`、`agentops`、`subagent-dispatch`、`agent-handoff`、`pipeline-orch`、`orchestrator`
+

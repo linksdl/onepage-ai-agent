@@ -90,4 +90,5 @@ flowchart TD
 
 ## 关联技能点
 
-`fault-tolerance`（容错与故障恢复）、`agent-product`（Agent 产品架构）、`ad-guardrail`（安全护栏）、`tracing`（可观测性）、`a2a`（幂等交接）、`agent-handoff`（检查点恢复）、`latency-tuning`（限流）、`mlops`（运维）。
+→ `fault-tolerance`、`agent-product`、`ad-guardrail`、`tracing`、`a2a`、`agent-handoff`
+

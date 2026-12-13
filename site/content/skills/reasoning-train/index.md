@@ -134,4 +134,5 @@ def train_step(batch):
 
 ## 关联技能点
 
-→ `sft`、`sft-data`、`distill`、`rlvr`、`grpo`、`rlhf`、`llm-eval`、`safety-align`、`prompt-eng`、`scaling-law`
+→ `sft`、`sft-data`、`distill`、`rlvr`、`grpo`、`rlhf`
+

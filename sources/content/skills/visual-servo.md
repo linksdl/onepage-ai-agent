@@ -115,4 +115,5 @@ def ibvs_step(current_features, target_features, interaction_matrix, k=0.3):
 
 ## 关联技能点
 
-→ `cv-feature`、`coord`、`kinematics`、`ro-control`、`motion-control`、`grasp-6dof`、`sensors`、`active-percep`
+→ `cv-feature`、`coord`、`kinematics`、`ro-control`、`motion-control`、`grasp-6dof`
+

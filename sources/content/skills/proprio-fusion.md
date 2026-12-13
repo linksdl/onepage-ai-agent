@@ -95,4 +95,5 @@ def complementary(gyro, acc, dt, alpha=0.98, prev=None):
 
 ## 关联技能点
 
-→ `kalman`（滤波原理）、`ad-geo`（坐标变换）、`slam`（定位建图）、`robot-sdk`（本体控制）、`sensors`（传感器）、`ad-localization`（组合导航）
+→ `slam`、`ad-geo`、`robot-sdk`、`sensors`、`ad-localization`
+

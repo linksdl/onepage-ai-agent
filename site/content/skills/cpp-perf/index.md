@@ -105,4 +105,5 @@ void store(std::vector<Point>&& pts) { data_ = std::move(pts); }
 
 ## 关联技能点
 
-`simd`（向量化）、`cuda`（GPU 优化）、`triton`（kernel 优化）、`latency-tuning`（时延吞吐调优）、`edge-infer`（端侧推理）、`go-lang`（并发服务）、`pt-ckpt`（显存优化）。
+→ `simd`、`cuda`、`triton`、`latency-tuning`、`edge-infer`、`go-lang`
+

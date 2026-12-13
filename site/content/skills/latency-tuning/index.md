@@ -89,4 +89,5 @@ flowchart TD
 
 ## 关联技能点
 
-→ `llm-system`（推理系统）、`cost-ctrl`（成本治理）、`triton`（kernel 优化）、`quant`（量化）、`k8s`（部署伸缩）、`cuda`（GPU 优化）
+→ `llm-system`、`cost-ctrl`、`triton`、`quant`、`k8s`、`cuda`
+

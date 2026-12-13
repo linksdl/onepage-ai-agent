@@ -126,3 +126,7 @@ loss = -np.log(p[0, label])
 - [动手学深度学习：softmax 回归（在线版）](https://zh.d2l.ai/chapter_linear-networks/softmax-regression.html)
 - [Stanford CS229 机器学习](https://cs229.stanford.edu/)
 - [scikit-learn 官方文档](https://scikit-learn.org/stable/)
+
+## 关联技能点
+
+→ `math-prob`、`ml-svm`、`ml-tree`、`ml-cluster`、`metrics`

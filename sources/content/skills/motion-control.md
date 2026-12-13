@@ -79,4 +79,5 @@ def joint_pd_with_gravity(q, qd, q_des, qd_des, M, g, Kp, Kd):
 
 ## 关联技能点
 
-→ `ro-control`（机器人控制论）、`rt-loop`（实时控制回路）、`mpc`（模型预测控制）、`contact-mech`（接触力学）、`zmp`（双足平衡）、`humanoid-wholebody`（人形全身控制）、`safety-layer`（安全层）
+→ `ro-control`、`rt-loop`、`mpc`、`contact-mech`、`zmp`、`humanoid-wholebody`
+

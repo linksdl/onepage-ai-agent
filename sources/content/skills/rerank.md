@@ -111,4 +111,5 @@ def rerank(query, candidates, topn=8):
 
 ## 关联技能点
 
-→ `embedding`、`algo-search`、`llm-system`、`deep-research`、`data-pipeline`、`llm-eval`、`eval-ml`、`prompt-eng`
+→ `embedding`、`algo-search`、`llm-system`、`deep-research`、`data-pipeline`、`llm-eval`
+

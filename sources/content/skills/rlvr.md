@@ -118,4 +118,5 @@ def rlvr_step(policy, ref_policy, problems, group_size=8):
 
 ## 关联技能点
 
-→ `reasoning-train`、`grpo`、`rlhf`、`sft-data`、`distill`、`rl-ppo`、`llm-eval`、`agent-eval`、`safety-align`
+→ `reasoning-train`、`grpo`、`rlhf`、`sft-data`、`distill`、`rl-ppo`
+

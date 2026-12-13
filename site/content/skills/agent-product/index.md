@@ -94,4 +94,5 @@ Agent 成本来自：多轮 LLM token、工具/API 调用、长上下文。治�
 
 ## 关联技能点
 
-`agent-framework`（Agent 框架工程）、`agent-eval`（Agent 评测）、`agent-handoff`（任务交接）、`tracing`（可观测性）、`cost-ctrl`（成本治理）、`llm-system`（推理系统）、`eval-protocol`（评测协议）、`mlops`（MLOps）。
+→ `agent-framework`、`agent-eval`、`agent-handoff`、`tracing`、`cost-ctrl`、`llm-system`
+

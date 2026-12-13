@@ -124,4 +124,5 @@ def rrt_star(start, goal, sampler, steer, collision_free, near, n=5000):
 
 ## 关联技能点
 
-→ `math-opt`、`math-prob`、`slam`、`path-planning`、`planning`、`ad-trajopt`、`traj-pred`、`robot-numopt`、`occ-flow`
+→ `math-opt`、`math-prob`、`slam`、`path-planning`、`planning`、`ad-trajopt`
+

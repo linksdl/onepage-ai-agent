@@ -169,3 +169,7 @@ RAG 评测要分开看**检索**和**生成**两段，否则出了问题无法�
 - [RAG 原论文 (arXiv:2005.11401)](https://arxiv.org/abs/2005.11401)
 - [LlamaIndex 官方文档](https://docs.llamaindex.ai/)
 - [LangChain 官方文档](https://python.langchain.com/)
+
+## 关联技能点
+
+→ `embedding`、`vecdb`、`rerank`、`llm-system`、`llm-eval`、`prompt-eng`

@@ -93,4 +93,5 @@ def td3_bc_actor_loss(actor, q_net, s, a_data, lam=2.5):
 
 ## 关联技能点
 
-→ `dqn`/`sac`（在线 RL 对比）、`il`（模仿学习）、`rl-robot`（机器人应用）、`data-quality`（数据质量）、`rl-mdp`（基础）、`domain-rand`（对比）
+→ `dqn`、`sac`、`il`、`rl-robot`、`data-quality`、`rl-mdp`
+

@@ -93,4 +93,5 @@ flowchart TD
 
 ## 关联技能点
 
-`eval-protocol`（评测协议）、`cost-ctrl`（成本治理）、`latency-tuning`（时延吞吐调优）、`agent-product`（Agent 产品架构）、`agentops`（Agent 运维）、`scaling-law`（缩放定律）、`edge-infer`（端侧推理）、`quantization`（模型量化）。
+→ `eval-protocol`、`cost-ctrl`、`latency-tuning`、`agent-product`、`agentops`、`scaling-law`
+

@@ -78,4 +78,5 @@ LAM 的价值在于**把海量无标注视频变成可用的"动作监督"**，�
 
 ## 关联技能点
 
-`il`（模仿学习）、`diffusion-policy`（扩散策略）、`vlm`（视觉语言模型）、`t2v`（视频生成）、`rl-robot`（机器人 RL）、`domain-rand`（域随机化）、`offline-rl`（离线 RL）。
+→ `il`、`vlm`、`t2v`、`rl-robot`、`domain-rand`、`offline-rl`
+

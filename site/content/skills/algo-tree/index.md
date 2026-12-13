@@ -93,4 +93,5 @@ BST 性质：任一节点满足 `左子树所有值 < 根 < 右子树所有值`�
 
 ## 关联技能点
 
-`algo-stack`（堆/优先队列）、`algo-graph`（树与图）、`algo-adv`（平衡树/跳表对比）、`algo-sort`（堆排序）、`algo-search`（树的搜索）、`cpp-stl`（std::map/set）。
+→ `algo-stack`、`algo-graph`、`algo-adv`、`algo-sort`、`algo-search`
+

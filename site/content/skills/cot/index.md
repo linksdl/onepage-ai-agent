@@ -114,3 +114,7 @@ OpenAI o1、DeepSeek-R1 用强化学习（GRPO + 可验证奖励，RLVR）直接
 - [Self-Consistency 论文](https://arxiv.org/abs/2203.11171)
 - [Tree of Thoughts 论文](https://arxiv.org/abs/2305.10601)
 - [DeepSeek-R1 论文（训练层 CoT）](https://arxiv.org/abs/2501.12948)
+
+## 关联技能点
+
+→ `llm`、`prompt-eng`、`transformer`、`reasoning-train`、`tot`

@@ -80,4 +80,5 @@ flowchart TD
 
 ## 关联技能点
 
-`ad-percep-lib`（3D 感知框架）、`ad-filter`（状态估计）、`ad-control`（车辆控制）、`ad-hw`（计算平台）、`simd`（仿真）、`domain-rand`（域随机化）、`eval-protocol`（评测协议）、`data-quality`（数据质量）。
+→ `ad-percep-lib`、`ad-filter`、`ad-control`、`ad-hw`、`simd`、`domain-rand`
+

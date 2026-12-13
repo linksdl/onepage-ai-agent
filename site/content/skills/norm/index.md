@@ -148,3 +148,7 @@ class RMSNorm(nn.Module):
 - [RMSNorm 论文](https://arxiv.org/abs/1910.07467)
 - [On Layer Normalization in the Transformer Architecture（Pre-LN 分析）](https://arxiv.org/abs/2002.04745)
 - [动手学深度学习：批量归一化](https://zh.d2l.ai/chapter_convolutional-modern/batch-norm.html)
+
+## 关联技能点
+
+→ `dl-cnn`、`dl-rnn`、`transformer`、`pt-autograd`

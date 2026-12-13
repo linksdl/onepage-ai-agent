@@ -83,4 +83,5 @@ Cosmos 框架把两者结合：本体孪生保证"机器人模型对"，世界�
 
 ## 关联技能点
 
-`simd`（仿真）、`domain-rand`（域随机化）、`cosmos`（世界基座模型）、`isaac`（Isaac 仿真）、`3d-gen`（三维生成）、`contact-mech`（接触力学）、`corner-case`（长尾挖掘）、`closed-loop-eval`（闭环评估）。
+→ `simd`、`domain-rand`、`cosmos`、`isaac`、`3d-gen`、`contact-mech`
+

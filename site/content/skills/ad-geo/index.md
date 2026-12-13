@@ -114,4 +114,5 @@ dR = np.eye(3) + hat([0.01, 0, 0])               # 左扰动一阶近似
 
 ## 关联技能点
 
-→ `slam`（位姿图优化）、`kalman`（状态估计）、`sensors`（外参标定）、`pose-6d`（位姿估计）、`ad-localization`（自动驾驶定位）
+→ `slam`、`sensors`、`pose-6d`、`ad-localization`
+

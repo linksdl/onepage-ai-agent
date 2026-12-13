@@ -128,3 +128,7 @@ A_approx = (U[:, :k] * s[:k]) @ Vt[:k, :]
 - [动手学深度学习：线性代数（在线版）](https://zh.d2l.ai/chapter_preliminaries/linear-algebra.html)
 - [MIT OCW：线性代数 18.06](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/)
 - [DataCamp：奇异值分解（SVD）教程](https://datacamp.com/zh/tutorial/singular-value-decomposition)
+
+## 关联技能点
+
+→ `math-prob`、`math-opt`、`math-info`、`math-calc`

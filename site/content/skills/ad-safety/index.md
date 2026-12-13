@@ -90,4 +90,5 @@ L3+（有条件自动驾驶）要求系统在部分故障下仍能维持安全�
 
 ## 关联技能点
 
-`ad-guardrail`（安全护栏）、`ad-interpret`（可解释性与审计）、`ad-hw`（计算平台）、`eval-protocol`（评测协议）、`ad-datasets`（数据集与仿真）、`agent-eval`（Agent 评测）、`3d-llm`（场景记忆重验）。
+→ `ad-guardrail`、`ad-interpret`、`ad-hw`、`eval-protocol`、`ad-datasets`、`agent-eval`
+

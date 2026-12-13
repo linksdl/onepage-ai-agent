@@ -78,3 +78,4 @@ def check_permission(agent, action, resource):
 ## 关联技能点
 
 → `hitl`、`sandbox`、`injection-defense`、`guardrails`、`agent-safety`、`observability`
+

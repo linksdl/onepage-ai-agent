@@ -101,4 +101,5 @@ void add_avx(const float* a, const float* b, float* c, int n) {
 
 ## 关联技能点
 
-→ `jetson`（边缘部署）、`cuda`（GPU 并行对比）、`quant`（量化加速）、`simd`→`dl-opt`（推理优化）、`ad-control`（实时控制）
+→ `jetson`、`cuda`、`quant`、`dl-opt`、`ad-control`
+

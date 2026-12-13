@@ -143,3 +143,7 @@ print(flips.mean())                         # p 的 MLE
 - [动手学深度学习：概率（在线版）](https://zh.d2l.ai/chapter_preliminaries/probability.html)
 - [3Blue1Brown：概率论](https://www.3blue1brown.com/topics/probability)
 - [CMU 10-701 课件：MLE vs MAP](https://www.cs.cmu.edu/~aarti/Class/10701/slides/Lecture3.pdf)
+
+## 关联技能点
+
+→ `math-linear`、`math-opt`、`math-info`、`math-calc`

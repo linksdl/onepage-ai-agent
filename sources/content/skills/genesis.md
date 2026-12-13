@@ -99,4 +99,5 @@ flowchart TD
 
 ## 关联技能点
 
-`isaac`（Isaac 仿真）、`gazebo`（Gazebo 仿真）、`domain-rand`（域随机化）、`dist-train`（分布式训练）、`rl-lib`（强化学习库）、`simd`（并行计算）、`cosmos`（世界模型）、`embodied-data`（具身数据）。
+→ `isaac`、`gazebo`、`domain-rand`、`dist-train`、`rl-lib`、`simd`
+

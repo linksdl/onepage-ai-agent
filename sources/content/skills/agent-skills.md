@@ -98,4 +98,5 @@ flowchart TD
 
 ## 关联技能点
 
-`mcp`（工具协议）、`a2a`（协作协议）、`agent-framework`（Agent 框架工程）、`prompt-eng`（提示词工程）、`tool-use`（工具调用）、`agent-safety`（Agent 安全）、`agent-product`（Agent 产品架构）。
+→ `mcp`、`a2a`、`agent-framework`、`prompt-eng`、`agent-safety`、`agent-product`
+

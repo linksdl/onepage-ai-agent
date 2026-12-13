@@ -73,3 +73,4 @@ def should_upload(pred, human_action, confidence, rarity):
 ## 关联技能点
 
 → `data-pipeline`、`model-monitor`、`eval-protocol`、`auto-labeling`、`simd`、`scenario-gen`
+

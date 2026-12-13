@@ -114,3 +114,7 @@ flowchart LR
 - [MTEB 嵌入模型评测基准](https://github.com/embeddings-benchmark/mteb)
 - [Hugging Face Embedding 模型文档](https://huggingface.co/docs/transformers/model_doc/sentence_bert)
 - [RAG 权威综述](https://arxiv.org/abs/2312.10997)
+
+## 关联技能点
+
+→ `vecdb`、`rerank`、`llm-system`、`llm-eval`、`tokenization`、`transformer`

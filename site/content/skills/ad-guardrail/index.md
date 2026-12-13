@@ -94,4 +94,5 @@ RSS 由 Mobileye 提出，用五条形式化常识规则把"安全驾驶"变成�
 
 ## 关联技能点
 
-`ad-control`（车辆控制）、`ad-datasets`（数据集与仿真）、`ad-filter`（状态估计）、`ad-percep-lib`（感知框架）、`eval-protocol`（评测协议）、`3d-llm`（场景记忆重验）、`slam`（定位）。
+→ `ad-control`、`ad-datasets`、`ad-filter`、`ad-percep-lib`、`eval-protocol`、`3d-llm`
+

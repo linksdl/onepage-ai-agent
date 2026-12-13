@@ -105,4 +105,5 @@ def build_next(p):
 
 ## 关联技能点
 
-`algo-adv`（Trie/AC 自动机）、`algo-hash`（哈希函数）、`algo-dp`（回文 DP）、`algo-complexity`（复杂度分析）、`cpp-stl`（C++ 标准库）。
+→ `algo-adv`、`algo-hash`、`algo-dp`、`algo-complexity`
+

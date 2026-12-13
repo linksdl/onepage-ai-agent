@@ -79,4 +79,5 @@ if psi(baseline, current) > 0.25:
 
 ## 关联技能点
 
-→ `distribution-shift`（分布偏移理论）、`mlops`（MLOps 体系）、`data-quality`（数据质量）、`observability`（可观测性）、`eval-ml`（模型评测）、`model-routing`（降级链路）
+→ `distribution-shift`、`mlops`、`data-quality`、`observability`、`eval-ml`、`model-routing`
+

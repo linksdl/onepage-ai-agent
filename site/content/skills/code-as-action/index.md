@@ -94,4 +94,5 @@ Voyager（Minecraft 中的 Agent）关键机制：
 
 ## 关联技能点
 
-`agent-skills`（技能库）、`tool-use`（工具调用）、`ai-coding`（生成-验证闭环）、`agent-safety`（沙箱与权限）、`agent-framework`（编排）、`mcp`（工具协议）、`lam`（潜在动作模型）、`il`（模仿学习）。
+→ `agent-skills`、`ai-coding`、`agent-safety`、`agent-framework`、`mcp`、`lam`
+

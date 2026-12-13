@@ -105,4 +105,5 @@ for _ in range(max_iter):
 
 ## 关联技能点
 
-→ `math-opt`（凸优化基础）、`dl-matrixcalc`（矩阵微积分）、`ad-trajopt`（轨迹优化）、`ad-filter`（状态估计）、`slam`（SLAM 后端）、`ad-geo`（李群与旋转表示）
+→ `math-opt`、`dl-matrixcalc`、`ad-trajopt`、`ad-filter`、`slam`、`ad-geo`
+

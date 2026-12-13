@@ -108,4 +108,5 @@ flowchart TD
 
 ## 关联技能点
 
-`cosmos`（世界模型）、`genesis`（生成式仿真）、`driving-fm`（驾驶基础模型）、`domain-rand`（域随机化）、`rl-lib`（强化学习库）、`decision`（决策建模）、`eval-protocol`（评测协议）。
+→ `cosmos`、`genesis`、`driving-fm`、`domain-rand`、`rl-lib`、`decision`
+

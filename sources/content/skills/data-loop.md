@@ -80,4 +80,5 @@ flowchart TD
 
 ## 关联技能点
 
-`data-system`（数据方法论）、`corner-case`（长尾挖掘）、`auto-labeling`（自动标注）、`data-quality`（数据质量）、`mlops`（MLOps）、`eval-protocol`（评测协议）、`agentops`（Agent 运维）、`active-percep`（主动感知）、`distribution-shift`（分布偏移）。
+→ `data-system`、`corner-case`、`auto-labeling`、`data-quality`、`mlops`、`eval-protocol`
+

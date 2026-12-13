@@ -91,4 +91,5 @@ flowchart TD
 
 ## 关联技能点
 
-`simd`（仿真）、`domain-rand`（域随机化）、`eval-protocol`（评测协议）、`agent-eval`（Agent 评测）、`il`（模仿学习）、`diffusion-policy`（扩散策略）、`artic-obj`（铰接物体操作）、`closed-loop-eval`（闭环评估）。
+→ `simd`、`domain-rand`、`eval-protocol`、`agent-eval`、`il`、`artic-obj`
+

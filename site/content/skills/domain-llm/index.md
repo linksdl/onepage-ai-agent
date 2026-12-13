@@ -84,4 +84,5 @@ flowchart TD
 
 ## 关联技能点
 
-`data-system`（数据方法论）、`algo-arch`（算法选型）、`cpt`（继续预训练）、`ft-tools`（微调工具）、`llm-system`（检索增强）、`eval-protocol`（评测协议）、`agent-product`（Agent 产品架构）、`agentops`（Agent 运维）、`data-loop`（数据闭环）。
+→ `data-system`、`algo-arch`、`cpt`、`ft-tools`、`llm-system`、`eval-protocol`
+

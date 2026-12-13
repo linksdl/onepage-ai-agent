@@ -96,4 +96,5 @@ flowchart TD
 
 ## 关联技能点
 
-`algo-adv`（并查集/优先队列）、`algo-dp`（Floyd 的 DP 思想）、`algo-greedy`（MST 贪心）、`algo-search`（BFS/DFS）、`algo-complexity`（复杂度分析）、`gnn`（图神经网络）。
+→ `algo-adv`、`algo-dp`、`algo-greedy`、`algo-search`、`algo-complexity`、`gnn`
+

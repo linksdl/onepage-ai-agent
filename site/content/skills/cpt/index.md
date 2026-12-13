@@ -84,4 +84,5 @@ flowchart TD
 
 ## 关联技能点
 
-`ft-tools`（微调工具）、`train-framework`（训练框架）、`data-quality`（数据质量）、`eval-protocol`（评测协议）、`quantization`（量化）、`llm-system`（检索增强）、`rl-agent`（RL for Agent）、`scaling-law`（缩放定律）。
+→ `ft-tools`、`train-framework`、`data-quality`、`eval-protocol`、`llm-system`、`rl-agent`
+

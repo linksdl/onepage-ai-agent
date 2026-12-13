@@ -95,4 +95,5 @@ image = vae.decode(z / vae.config.scaling_factor).sample   # 解码成图
 
 ## 关联技能点
 
-→ `diffusion`（扩散原理）、`gan-vae`（VAE 压缩）、`omni`（多模态）、`t2v`（视频生成）、`lora`（风格微调）、`embedding`（CLIP 对齐）
+→ `diffusion`、`gan-vae`、`omni`、`t2v`、`lora`、`embedding`
+

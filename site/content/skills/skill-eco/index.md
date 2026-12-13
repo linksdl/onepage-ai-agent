@@ -144,4 +144,5 @@ def invoke_skill(registry, skill_id, inputs, user_scope):
 
 ## 关联技能点
 
-→ `agent-skills`、`a2a`、`agent-framework`、`agent-handoff`、`agentops`、`sandbox`、`python`、`git`
+→ `agent-skills`、`a2a`、`agent-framework`、`agent-handoff`、`agentops`、`sandbox`
+

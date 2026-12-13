@@ -97,3 +97,7 @@ def apply_rope(q, k, cos, sin):
 - [RoPE 论文 (arXiv:2104.09864)](https://arxiv.org/abs/2104.09864)
 - [ALiBi 论文 (arXiv:2108.12409)](https://arxiv.org/abs/2108.12409)
 - [Transformer 原论文 (arXiv:1706.03762)](https://arxiv.org/abs/1706.03762)
+
+## 关联技能点
+
+→ `dl-cnn`、`dl-rnn`、`transformer`、`pt-autograd`、`norm`

@@ -105,3 +105,7 @@ birnn = nn.GRU(100, 128, bidirectional=True, batch_first=True)
 - [《Deep Learning》第10章 序列建模](https://www.deeplearningbook.org/contents/rnn.html)
 - [LSTM 论文 (arXiv:1303.4503)](https://arxiv.org/abs/1303.4503)
 - [GRU 论文 (arXiv:1409.1259)](https://arxiv.org/abs/1409.1259)
+
+## 关联技能点
+
+→ `dl-cnn`、`transformer`、`pt-autograd`、`norm`

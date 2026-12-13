@@ -99,3 +99,7 @@ nn.init.orthogonal_(linear.weight)
 - [《Deep Learning》Goodfellow 等](https://www.deeplearningbook.org/)
 - [PyTorch 官方文档 —— nn.init](https://pytorch.org/docs/stable/nn.init.html)
 - [Stanford CS231n 计算机视觉](https://cs231n.stanford.edu/)
+
+## 关联技能点
+
+→ `activation`、`dl-cnn`、`dl-rnn`、`transformer`、`pt-autograd`、`norm`

@@ -95,4 +95,5 @@ def min_subarray_len(nums, target):
 
 ## 关联技能点
 
-`algo-complexity`（复杂度分析）、`algo-adv`（高级数据结构）、`algo-divide`（分治）、`algo-backtrack`（回溯）、`cpp-perf`（C++ 性能调优）、`cpp-stl`（C++ 标准库）。
+→ `algo-complexity`、`algo-adv`、`algo-divide`、`algo-backtrack`、`cpp-perf`
+

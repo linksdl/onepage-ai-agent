@@ -101,4 +101,5 @@ print("支持向量数:", clf.n_support_)   # 只有支持向量决定分界面
 
 ## 关联技能点
 
-→ `ml-linear`（线性分类器基础）、`norm`（L2 正则与间隔的关系）、`feat-eng`（特征缩放对 SVM 至关重要）、`ml-tree`（另一类经典分类器对比）
+→ `ml-linear`、`norm`、`feat-eng`、`ml-tree`
+

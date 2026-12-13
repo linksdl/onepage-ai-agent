@@ -125,4 +125,5 @@ def log_so3(R):
 
 ## 关联技能点
 
-→ `math-linear`、`coord`、`ro-diffgeo`、`ro-kin`、`slam`、`kinematics`、`ad-localization`、`robot-numopt`
+→ `math-linear`、`coord`、`ro-diffgeo`、`ro-kin`、`slam`、`kinematics`
+

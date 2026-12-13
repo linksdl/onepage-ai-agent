@@ -78,3 +78,4 @@ def magnitude_prune(model, sparsity=0.5):
 ## 关联技能点
 
 → `quant`、`distill`、`pt-amp`、`edge-infer`、`vllm`、`model-merge`
+

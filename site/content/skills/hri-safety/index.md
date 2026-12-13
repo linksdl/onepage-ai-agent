@@ -121,4 +121,5 @@ flowchart TD
 
 ## 关联技能点
 
-`hmi`（人机共驾）、`hitl`（人工确认门）、`guardrails`（护栏设计）、`grasp-6dof`（六自由度抓取）、`dexterous`（灵巧操作）、`humanoid`（人形机器人）、`ad-safety`（自动驾驶安全）、`eval-protocol`（评测协议）。
+→ `hmi`、`hitl`、`guardrails`、`grasp-6dof`、`dexterous`、`humanoid`
+

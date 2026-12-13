@@ -111,4 +111,5 @@ def traffic_light_state(detections, map_lights, pose, history):
 
 ## 关联技能点
 
-→ `ad-percep-lib`、`cv-track`、`hd-map`、`bev`、`lane-det`、`sensors`、`radar`、`traj-pred`、`ad-safety`、`data-quality`
+→ `ad-percep-lib`、`cv-track`、`hd-map`、`bev`、`lane-det`、`sensors`
+

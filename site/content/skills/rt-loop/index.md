@@ -129,4 +129,5 @@ def policy_loop(state, target_queue):
 
 ## 关联技能点
 
-→ `ros2`、`rt-pipeline`、`robot-overview`、`ro-control`、`safety-layer`、`latency-tuning`、`observability`、`policy-iface`
+→ `ros2`、`rt-pipeline`、`robot-overview`、`ro-control`、`safety-layer`、`latency-tuning`
+

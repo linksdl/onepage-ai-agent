@@ -116,4 +116,5 @@ def train_step_safe(model, batch, optimizer, scaler, max_grad_norm=1.0):
 
 ## 关联技能点
 
-→ `norm`、`init`、`dl-opt`、`pt-amp`、`mu-param`、`tuning`、`train-framework`、`eval-ml`、`quant`
+→ `norm`、`init`、`dl-opt`、`pt-amp`、`mu-param`、`tuning`
+

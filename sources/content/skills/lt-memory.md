@@ -113,4 +113,5 @@ flowchart TD
 
 ## 关联技能点
 
-`memory`（记忆系统）、`long-ctx`（长上下文）、`data-pipeline`（数据管线）、`hallucination`（幻觉抑制）、`agent-framework`（Agent 框架）、`eval-protocol`（评测协议）。
+→ `memory`、`long-ctx`、`data-pipeline`、`hallucination`、`agent-framework`、`eval-protocol`
+

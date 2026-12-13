@@ -83,4 +83,5 @@ RL 训练中 policy 要大量**生成采样**（rollout），这是瓶颈。用 
 
 ## 关联技能点
 
-→ `sft`（监督微调）、`rlhf`（RLHF）、`dpo`（偏好对齐）、`lora`（高效微调）、`hf-stack`（HF 生态）、`dist-train`（分布式）、`llm-system`（推理引擎）
+→ `sft`、`rlhf`、`dpo`、`lora`、`hf-stack`、`dist-train`
+

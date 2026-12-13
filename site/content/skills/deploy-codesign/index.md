@@ -87,4 +87,5 @@ flowchart TD
 
 ## 关联技能点
 
-`latency-tuning`（时延吞吐调优）、`edge-infer`（端侧推理）、`ad-hw`（计算平台）、`quantization`（模型量化）、`llm-system`（推理系统）、`algo-arch`（算法选型）、`tracing`（可观测性）、`ad-control`（车辆控制）。
+→ `latency-tuning`、`edge-infer`、`ad-hw`、`llm-system`、`algo-arch`、`tracing`
+

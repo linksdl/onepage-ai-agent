@@ -81,3 +81,7 @@ flowchart TD
 - [scikit-learn 模型评估指南](https://scikit-learn.org/stable/model_selection.html)
 - [Stanford CS229 课程资料](https://cs229.stanford.edu/)
 - [COCO 检测评估标准](https://cocodataset.org/#detection-eval)
+
+## 关联技能点
+
+→ `cv-det`、`dl-rnn`、`ml-linear`、`ml-svm`、`ml-tree`、`ml-cluster`

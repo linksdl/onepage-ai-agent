@@ -92,3 +92,4 @@ loss = bce_with_logits(occ_logits, occ_gt, pos_weight=fg_weight) + ce(sem_logits
 ## 关联技能点
 
 → `bev`、`det-3d`、`pointcloud`、`gs`、`traj-pred`、`sensors`
+

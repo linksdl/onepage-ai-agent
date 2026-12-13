@@ -90,4 +90,5 @@ def retrieve(query, k=5):
 
 ## 关联技能点
 
-→ `lt-memory`（跨会话持久记忆）、`ctx-window`（上下文窗口管理）、`rag`（检索增强）、`vecdb`（向量库）、`agent-framework`（Agent 框架）、`hallucination`（幻觉抑制）
+→ `lt-memory`、`ctx-window`、`rag`、`vecdb`、`agent-framework`、`hallucination`
+

@@ -89,4 +89,5 @@ flowchart TD
 
 ## 关联技能点
 
-`eval-protocol`（评测协议）、`agent-eval`（Agent 评测）、`data-system`（数据方法论）、`data-pipeline`（数据工程）、`algo-arch`（算法选型）、`ad-proc`（概率与统计）、`distribution-shift`（分布偏移）、`mlops`（MLOps）。
+→ `eval-protocol`、`agent-eval`、`data-system`、`data-pipeline`、`algo-arch`、`ad-proc`
+

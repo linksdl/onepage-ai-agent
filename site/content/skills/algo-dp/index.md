@@ -91,4 +91,5 @@ DP 适用：**最优子结构**（大问题最优由子问题最优构成）+ **
 
 ## 关联技能点
 
-`algo-complexity`（复杂度分析）、`algo-divide`（分治）、`algo-greedy`（贪心算法）、`algo-array`（数组与双指针）、`algo-graph`（图论）、`cpp-stl`（C++ 标准库）。
+→ `algo-complexity`、`algo-divide`、`algo-greedy`、`algo-array`、`algo-graph`
+

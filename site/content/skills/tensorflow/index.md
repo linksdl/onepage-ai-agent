@@ -109,4 +109,5 @@ open("model.tflite","wb").write(converter.convert())
 
 ## 关联技能点
 
-→ `jax`（XLA 同源）、`pytorch`（对比）、`quant`（量化部署）、`cuda`（GPU）、`jetson`/`simd`（端侧优化）、`mlops`（模型部署管线）
+→ `jax`、`pytorch`、`quant`、`cuda`、`jetson`、`simd`
+

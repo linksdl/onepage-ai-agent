@@ -113,4 +113,5 @@ def search(index, query_vec, k=50):
 
 ## 关联技能点
 
-→ `embedding`、`rerank`、`llm-system`、`data-pipeline`、`semantic-cache`、`quant`、`llm-eval`
+→ `embedding`、`rerank`、`llm-system`、`data-pipeline`、`semantic-cache`、`quant`
+

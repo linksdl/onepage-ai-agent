@@ -112,4 +112,5 @@ outputs = llm.generate(
 
 ## 关联技能点
 
-→ `llm-system`、`spec-decode`、`quant`、`onnx-trt`、`triton`、`edge-infer`、`llm`、`latency-tuning`
+→ `llm-system`、`spec-decode`、`quant`、`onnx-trt`、`triton`、`edge-infer`
+

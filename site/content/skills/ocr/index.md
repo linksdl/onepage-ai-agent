@@ -121,3 +121,7 @@ OCR 分检测、识别两阶段，指标也分开算：
 - [CTC 论文：Connectionist Temporal Classification](https://www.cs.toronto.edu/~graves/icml_2006.pdf)
 - [DBNet 论文：Real-time Scene Text Detection with Differentiable Binarization](https://arxiv.org/abs/1911.08947)
 - [EAST 论文：Efficient and Accurate Scene Text Detection](https://arxiv.org/abs/1704.03155)
+
+## 关联技能点
+
+→ `cv-feature`、`cv-det`、`cv-seg`、`cv-track`

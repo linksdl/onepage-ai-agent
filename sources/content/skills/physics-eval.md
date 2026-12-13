@@ -66,3 +66,4 @@ def physics_consistency_score(pred_frames, real_frames, detector):
 ## 关联技能点
 
 → `wfm`、`world-model`、`eval-protocol`、`video-tokenizer`、`video-curation`、`wm-rollout-drift`
+

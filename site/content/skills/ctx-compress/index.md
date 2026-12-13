@@ -85,4 +85,5 @@ flowchart TD
 
 ## 关联技能点
 
-`ctx-window`（上下文窗口管理）、`agent-handoff`（任务交接）、`prompt-eng`（提示词工程）、`tracing`（可观测性）、`agent-eval`（Agent 评测）、`llm-system`（推理系统）、`agent-framework`（Agent 框架工程）。
+→ `ctx-window`、`agent-handoff`、`prompt-eng`、`tracing`、`agent-eval`、`llm-system`
+

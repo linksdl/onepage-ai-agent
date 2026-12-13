@@ -122,4 +122,5 @@ flowchart TD
 
 ## 关联技能点
 
-`agent-safety`（Agent 安全）、`hitl`（人工确认门）、`harness`（Agent Harness 工程）、`hallucination`（幻觉抑制）、`tracing`（追踪）、`eval-protocol`（评测协议）、`prompt-eng`（提示工程）。
+→ `agent-safety`、`hitl`、`harness`、`hallucination`、`tracing`、`eval-protocol`
+

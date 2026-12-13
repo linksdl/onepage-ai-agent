@@ -111,4 +111,5 @@ flowchart TD
 
 ## 关联技能点
 
-→ `cv-det`（深度学习目标检测）、`slam`（特征匹配用于定位建图）、`data-aug`（几何变换增强）、`img-edit`（图像编辑）
+→ `cv-det`、`slam`、`data-aug`、`img-edit`
+

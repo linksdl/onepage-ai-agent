@@ -99,4 +99,5 @@ RETURN p.name, n.name;
 
 ## 关联技能点
 
-→ `ner`（实体识别）、`embedding`（知识图谱嵌入）、`rag`（GraphRAG 基础）、`gnn`（图神经网络）、`llm-system`（检索系统）
+→ `ner`、`embedding`、`rag`、`gnn`、`llm-system`
+

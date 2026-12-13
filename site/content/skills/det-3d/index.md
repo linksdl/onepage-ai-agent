@@ -82,4 +82,5 @@ flowchart TD
 
 ## 关联技能点
 
-`ad-percep-lib`（3D 感知框架）、`bev`（BEV 表征）、`depth-est`（深度估计）、`ad-projgeo`（射影几何）、`mm-fusion`（多模态融合）、`ad-datasets`（数据集）、`deploy-codesign`（部署共设计）、`coord`（坐标变换）。
+→ `ad-percep-lib`、`bev`、`depth-est`、`ad-projgeo`、`mm-fusion`、`ad-datasets`
+

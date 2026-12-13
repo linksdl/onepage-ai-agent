@@ -93,4 +93,5 @@ print("当前占用:", occ.sum(), "未来占用:", future_occ.sum())
 
 ## 关联技能点
 
-→ `bev`（鸟瞰表征）、`cv-det`（3D 检测）、`traj-pred`（轨迹预测）、`e2e-ad`（端到端驾驶）、`path-planning`（规划）、`cv-seg`（分割）
+→ `bev`、`cv-det`、`traj-pred`、`e2e-ad`、`path-planning`、`cv-seg`
+

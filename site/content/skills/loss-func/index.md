@@ -106,3 +106,7 @@ $$L=-\log\frac{\exp(q\cdot k_+/\tau)}{\sum_{i}\exp(q\cdot k_i/\tau)}$$
 - [PyTorch 官方文档 —— Loss functions](https://pytorch.org/docs/stable/nn.html#loss-functions)
 - [Focal Loss 论文 (arXiv:1708.02002)](https://arxiv.org/abs/1708.02002)
 - [SimCLR 论文 (arXiv:2002.05709)](https://arxiv.org/abs/2002.05709)
+
+## 关联技能点
+
+→ `ml-linear`、`math-prob`、`contrastive`、`dl-cnn`、`dl-rnn`、`transformer`

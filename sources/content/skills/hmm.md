@@ -145,4 +145,5 @@ EM 保证似然单调不降，但只保证局部最优；初始化、平滑项�
 
 ## 关联技能点
 
-`algo-dp`（动态规划）、`decision`（决策建模）、`eval-ml`（机器学习评测）、`data-quality`（数据质量）、`data-pipeline`（数据管线）、`traj-pred`（轨迹预测）、`anomaly-det`（异常检测）。
+→ `algo-dp`、`decision`、`eval-ml`、`data-quality`、`data-pipeline`、`traj-pred`
+

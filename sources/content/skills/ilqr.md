@@ -146,4 +146,5 @@ iLQR 是局部方法，初始轨迹质量非常关键。差初值可能收敛到
 
 ## 关联技能点
 
-`cost-ctrl`（最优控制）、`traj-pred`（轨迹预测）、`ad-trajopt`（自动驾驶轨迹优化）、`pose-6dof`（位姿估计）、`humanoid`（人形机器人）、`algo-adv`（高级算法）、`decision`（决策建模）。
+→ `cost-ctrl`、`traj-pred`、`ad-trajopt`、`humanoid`、`algo-adv`、`decision`
+

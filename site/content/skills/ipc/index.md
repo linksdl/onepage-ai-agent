@@ -136,4 +136,5 @@ ZeroMQ socket **不是线程安全的**。常见规则：
 
 ## 关联技能点
 
-`linux`（系统基础）、`simd`（并行计算）、`latency-tuning`（延迟优化）、`edge-infer`（边缘推理）、`policy-iface`（策略接口）、`robot-sdk`（机器人 SDK）、`idempotency`（幂等重试设计）。
+→ `linux`、`simd`、`latency-tuning`、`edge-infer`、`policy-iface`、`robot-sdk`
+

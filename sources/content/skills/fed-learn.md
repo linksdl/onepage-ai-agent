@@ -83,4 +83,5 @@ FedAvg（Federated Averaging）：协调方下发全局模型 → 各参与方�
 
 ## 关联技能点
 
-`dist-train`（分布式训练）、`data-system`（数据方法论）、`quantization`（更新压缩）、`ad-proc`（概率与差分隐私）、`ad-safety`（数据合规）、`agent-safety`（隐私与安全）、`algo-arch`（技术选型）、`eval-protocol`（评测协议）。
+→ `dist-train`、`data-system`、`ad-proc`、`ad-safety`、`agent-safety`、`algo-arch`
+

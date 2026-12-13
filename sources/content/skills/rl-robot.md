@@ -88,4 +88,5 @@ flowchart TD
 
 ## 关联技能点
 
-→ `isaac`（GPU 仿真）、`il`（模仿学习）、`rl-ppo`/`sac`（RL 算法）、`rl-lib`（框架）、`policy-iface`（安全接口）、`dyn-lib`（动力学）、`gazebo`（仿真）
+→ `isaac`、`il`、`rl-ppo`、`sac`、`rl-lib`、`policy-iface`
+

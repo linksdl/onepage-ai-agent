@@ -83,4 +83,5 @@ flowchart TD
 
 ## 关联技能点
 
-`slam`（SLAM）、`3d-gen`（三维生成）、`ad-datasets`（数据集与仿真）、`data-quality`（数据质量）、`auto-labeling`（自动标注）、`domain-rand`（域随机化）、`ad-guardrail`（安全护栏）、`rl-agent`（RL for Agent）。
+→ `slam`、`3d-gen`、`ad-datasets`、`data-quality`、`auto-labeling`、`domain-rand`
+

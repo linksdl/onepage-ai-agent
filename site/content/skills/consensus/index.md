@@ -90,4 +90,5 @@ flowchart TD
 
 ## 关联技能点
 
-`blackboard`（共享黑板协作）、`agent-framework`（Agent 框架工程）、`agent-eval`（Agent 评测）、`cascade`（置信度路由）、`eval-protocol`（评测协议）、`agent-safety`（Agent 安全）、`ad-interpret`（决策归因）、`moe`（混合专家）。
+→ `blackboard`、`agent-framework`、`agent-eval`、`cascade`、`eval-protocol`、`agent-safety`
+

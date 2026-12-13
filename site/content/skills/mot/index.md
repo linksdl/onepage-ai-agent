@@ -88,4 +88,5 @@ cost = motion_dist + 0.5 * appearance_dist
 
 ## 关联技能点
 
-→ `cv-track`（单目标跟踪）、`ad-filter`（卡尔曼滤波与状态估计）、`metrics`（MOTA/IDSW 指标）、`cv-det`（检测器）、`coord`（坐标变换）、`embedding`（ReID 特征学习）
+→ `cv-track`、`ad-filter`、`metrics`、`cv-det`、`coord`、`embedding`
+

@@ -143,4 +143,5 @@ def cached_answer(query, context, user_scope):
 
 ## 关联技能点
 
-→ `embedding`、`rerank`、`llm`、`llm-system`、`vllm`、`llm-eval`、`agentops`、`prompt-eng`、`data-pipeline`
+→ `embedding`、`rerank`、`llm`、`llm-system`、`vllm`、`llm-eval`
+

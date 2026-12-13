@@ -111,4 +111,5 @@ flowchart TD
 
 ## 关联技能点
 
-`ad-control`（自动驾驶控制）、`ad-safety`（自动驾驶安全）、`ad-guardrail`（驾驶护栏）、`hitl`（人工确认门）、`hri-safety`（人机共处安全）、`behavior-pred`（行为预测）、`eval-protocol`（评测协议）。
+→ `ad-control`、`ad-safety`、`ad-guardrail`、`hitl`、`hri-safety`、`behavior-pred`
+

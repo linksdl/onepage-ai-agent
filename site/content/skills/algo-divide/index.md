@@ -94,4 +94,5 @@ $$T(n)=T(n/2)+O(n) \Rightarrow O(n)\ \text{（平均）}$$
 
 ## 关联技能点
 
-`algo-complexity`（复杂度分析）、`algo-array`（数组与双指针）、`algo-backtrack`（回溯）、`algo-adv`（高级数据结构）、`cpp-stl`（C++ 标准库）。
+→ `algo-complexity`、`algo-array`、`algo-backtrack`、`algo-adv`
+

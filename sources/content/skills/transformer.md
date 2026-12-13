@@ -549,3 +549,7 @@ Attention 的本质是加权求和——根据 Query 和 Key 的相似度，对 
 - 夕小瑶的卖萌屋：NLP 技术博客，论文解读质量高
 
 > 本文中引用的外部课程 / 博客 / 开源项目等一手资源，已收录进站内「资源导航」页（`/resources`），技能文档页的「参考资源」区会自动展示与本文关联的条目。
+
+## 关联技能点
+
+→ `tf-attention`、`tf-pos`、`norm`、`tokenization`、`lm-objective`、`decode-strategy`

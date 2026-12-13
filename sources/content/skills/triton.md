@@ -95,4 +95,5 @@ def add(x, y):
 
 ## 关联技能点
 
-→ `cuda`（底层对比）、`simd`（CPU 向量化对比）、`tf-attention`（FlashAttention）、`quant`（量化 kernel）、`jetson`（边缘优化）、`llm-system`（推理 kernel）
+→ `cuda`、`simd`、`tf-attention`、`quant`、`jetson`、`llm-system`
+

@@ -134,4 +134,5 @@ def sac_update(actor, q1, q2, replay, alpha):
 
 ## 关联技能点
 
-→ `rl-pg`、`rl-mdp`、`dqn`、`a2c`、`rl-ppo`、`offline-rl`、`rl-lib`、`rl-robot`、`sparse-reward`
+→ `rl-pg`、`rl-mdp`、`dqn`、`a2c`、`rl-ppo`、`offline-rl`
+

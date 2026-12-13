@@ -84,4 +84,5 @@ flowchart TD
 
 ## 关联技能点
 
-`cascade`（级联推理）、`edge-infer`（端侧推理）、`cost-ctrl`（成本治理）、`agent-handoff`（版本失效）、`ad-guardrail`（安全降级）、`llm-system`（推理系统）、`quantization`（模型量化）、`a2a`（协作协议）。
+→ `cascade`、`edge-infer`、`cost-ctrl`、`agent-handoff`、`ad-guardrail`、`llm-system`
+

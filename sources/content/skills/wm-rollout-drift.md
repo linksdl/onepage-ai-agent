@@ -113,4 +113,5 @@ def rollout_with_reanchor(model, obs, actions, horizon, reanchor_every=3):
 
 ## 关联技能点
 
-→ `world-model`、`wfm`、`model-rl`、`s2r-gap`、`sim2real`、`closed-loop-eval`、`planning`、`physics-eval`
+→ `world-model`、`wfm`、`model-rl`、`s2r-gap`、`sim2real`、`closed-loop-eval`
+

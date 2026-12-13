@@ -116,4 +116,5 @@ def tactile_features(tactile_img, baseline):
 
 ## 关联技能点
 
-→ `contact-mech`、`grasp-6dof`、`dexterous`、`sensors`、`multisensor-calib`、`ro-control`、`teleop`、`sim2real`
+→ `contact-mech`、`grasp-6dof`、`dexterous`、`sensors`、`multisensor-calib`、`ro-control`
+

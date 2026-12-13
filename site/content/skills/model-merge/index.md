@@ -96,4 +96,5 @@ def task_arithmetic(base, models, lam=0.5):
 
 ## 关联技能点
 
-→ `lora`（LoRA 合并）、`sft`（微调来源）、`distill`（对比）、`llm-eval`（融合评估）、`hf-stack`（模型托管）、`slm`（小模型组合）
+→ `lora`、`sft`、`distill`、`llm-eval`、`hf-stack`、`slm`
+

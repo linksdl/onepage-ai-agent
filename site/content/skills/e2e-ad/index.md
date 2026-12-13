@@ -84,4 +84,5 @@ UniAD（Unified Autonomous Driving）是关键代表：
 
 ## 关联技能点
 
-`driving-fm`（驾驶基础模型）、`bev`（BEV 表征）、`det-3d`（3D 检测）、`traj-pred`（轨迹预测）、`occ-flow`（占据与光流）、`ad-trajopt`（轨迹规划）、`ad-guardrail`（安全护栏）、`closed-loop-eval`（闭环评估）、`cosmos`（世界基座模型）。
+→ `driving-fm`、`bev`、`det-3d`、`traj-pred`、`occ-flow`、`ad-trajopt`
+

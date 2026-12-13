@@ -91,4 +91,5 @@ flowchart TD
 
 ## 关联技能点
 
-`agent-framework`（Agent 框架工程）、`a2a`（协作协议）、`agent-eval`（Agent 评测）、`agent-product`（Agent 产品架构）、`tracing`（可观测性）、`mcp`（工具协议）、`3d-llm`（执行前重验思想）。
+→ `agent-framework`、`a2a`、`agent-eval`、`agent-product`、`tracing`、`mcp`
+

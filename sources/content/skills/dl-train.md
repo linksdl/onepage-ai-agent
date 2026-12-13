@@ -100,3 +100,7 @@ model.eval()    # 关闭 dropout，用训练模式下的缩放
 - [动手学深度学习：权重衰减（在线版）](https://zh.d2l.ai/chapter_multilayer-perceptrons/weight-decay.html)
 - [动手学深度学习：暂退法（在线版）](https://zh.d2l.ai/chapter_multilayer-perceptrons/dropout.html)
 - [Srivastava et al. 2014：Dropout 原始论文](https://www.cs.toronto.edu/~hinton/absps/JMLRdropout.pdf)
+
+## 关联技能点
+
+→ `math-prob`、`dl-cnn`、`dl-rnn`、`transformer`、`pt-autograd`、`norm`

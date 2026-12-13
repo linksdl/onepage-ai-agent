@@ -98,4 +98,5 @@ $$
 
 ## 关联技能点
 
-→ `cv-feature`（特征匹配/RANSAC/单应性）、`ad-localization`（自动驾驶定位）、`ro-probopt`（概率机器人）、`ad-filter`（滤波）、`sfm`（三维重建）
+→ `cv-feature`、`ad-localization`、`ro-probopt`、`ad-filter`、`behavior-pred`
+

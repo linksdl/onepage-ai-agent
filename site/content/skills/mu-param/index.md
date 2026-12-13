@@ -77,3 +77,4 @@ def mup_lr(base_lr, width, is_matrix=True):
 ## 关联技能点
 
 → `init`、`dl-opt`、`scaling-law`、`train-stability`、`pt-amp`、`tuning`
+

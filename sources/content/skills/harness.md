@@ -144,4 +144,5 @@ UNKNOWN 是最危险的状态：模型常把它当成成功或失败继续推进
 
 ## 关联技能点
 
-`agent-framework`（Agent 框架）、`agentops`（Agent 运维）、`agent-handoff`（任务交接）、`agent-eval`（Agent 评测）、`guardrails`（护栏设计）、`hitl`（人工确认门）、`tracing`（追踪）、`agent-skills`（技能封装）。
+→ `agent-framework`、`agentops`、`agent-handoff`、`agent-eval`、`guardrails`、`hitl`
+

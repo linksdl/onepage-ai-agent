@@ -90,4 +90,5 @@ flowchart TD
 
 ## 关联技能点
 
-`algo-dp`（动态规划）、`algo-graph`（Dijkstra/MST）、`algo-adv`（优先队列/并查集）、`algo-sort`（排序）、`algo-complexity`（复杂度分析）。
+→ `algo-dp`、`algo-graph`、`algo-adv`、`algo-sort`、`algo-complexity`
+

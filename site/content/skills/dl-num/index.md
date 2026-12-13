@@ -89,4 +89,5 @@ flowchart TD
 
 ## 关联技能点
 
-`quantization`（模型量化）、`dl-tensor`（张量运算与矩阵分解）、`train-framework`（训练框架）、`edge-infer`（端侧推理）、`llm-system`（推理系统）、`cpp`（内存布局）、`simd`（向量化）、`dl-gen`（生成模型数学）。
+→ `dl-tensor`、`train-framework`、`edge-infer`、`llm-system`、`cpp`、`simd`
+

@@ -132,4 +132,5 @@ Java/JVM 在大数据基础设施中仍占重要位置：
 
 ## 关联技能点
 
-`docker`（容器化）、`k8s`（容器编排）、`linux`（系统基础）、`git`（版本控制）、`tracing`（追踪）、`data-pipeline`（数据管线）、`latency-tuning`（延迟优化）。
+→ `docker`、`k8s`、`linux`、`git`、`tracing`、`data-pipeline`
+

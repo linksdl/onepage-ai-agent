@@ -91,4 +91,5 @@ $$\text{平均成本} \approx \alpha c_s + (1-\alpha)c_l$$
 
 ## 关联技能点
 
-`cloud-edge`（端云协同）、`cost-ctrl`（成本治理）、`llm-system`（推理系统）、`latency-tuning`（时延吞吐调优）、`routing`（模型路由）、`moe`（混合专家）、`eval-protocol`（评测协议）、`slm`（小语言模型）。
+→ `cloud-edge`、`cost-ctrl`、`llm-system`、`latency-tuning`、`moe`、`eval-protocol`
+

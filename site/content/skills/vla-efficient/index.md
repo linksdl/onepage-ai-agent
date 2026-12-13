@@ -115,4 +115,5 @@ def streaming_control(obs, instruction, model, controller):
 
 ## 关联技能点
 
-→ `vla`、`e2e-vla`、`vla-frontier`、`policy-iface`、`spec-decode`、`quant`、`edge-infer`、`unified-action`
+→ `vla`、`e2e-vla`、`vla-frontier`、`policy-iface`、`spec-decode`、`quant`
+

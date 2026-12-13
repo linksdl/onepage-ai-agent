@@ -96,4 +96,5 @@ class ActionInterface:
 
 ## 关联技能点
 
-→ `robot-sdk`（本体控制接口）、`lerobot`（策略模型）、`il`（模仿学习）、`ad-control`（控制基础）、`proprio-fusion`（状态感知）、`anomaly-det`（异常检测）
+→ `robot-sdk`、`lerobot`、`il`、`ad-control`、`proprio-fusion`、`anomaly-det`
+

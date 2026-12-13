@@ -89,4 +89,5 @@ def imagine_train(world_model, actor, critic, h0, horizon=15, gamma=0.99):
 
 ## 关联技能点
 
-→ `rl-mdp`（MDP 基础）、`embodied-world-model`（具身世界模型）、`world-model`（视频生成式世界模型）、`rl-ppo`（对照 model-free）、`mc-td`（价值估计基础）、`planning`（规划）、`mpc`（模型预测控制）
+→ `rl-mdp`、`embodied-world-model`、`world-model`、`rl-ppo`、`mc-td`、`planning`
+

@@ -90,4 +90,5 @@ flowchart TD
 
 ## 关联技能点
 
-→ `lerobot`（数据格式）、`il`（模仿学习）、`data-synth`（数据合成）、`anomaly-det`（异常检测）、`feat-eng`（特征处理）、`metrics`（评估指标）
+→ `lerobot`、`il`、`synthetic-data`、`anomaly-det`、`feat-eng`、`metrics`
+

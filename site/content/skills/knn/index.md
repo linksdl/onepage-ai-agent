@@ -139,4 +139,5 @@ KNN 的决策边界是局部的、非线性的：
 
 ## 关联技能点
 
-`algo-search`（搜索算法）、`geo-compute`（空间索引）、`imbalanced`（不平衡学习）、`eval-ml`（评测）、`rec-system`（推荐系统）、`data-quality`（数据质量）、`contrastive`（对比学习）。
+→ `algo-search`、`geo-compute`、`imbalanced`、`eval-ml`、`rec-system`、`data-quality`
+

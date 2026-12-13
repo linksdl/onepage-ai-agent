@@ -101,4 +101,5 @@ print(proc.batch_decode(out, skip_special_tokens=True)[0])
 
 ## 关联技能点
 
-→ `embedding`（CLIP 对齐）、`llava`/`vla`（视觉语言动作）、`sft`/`dpo`（对齐）、`video-underst`（时序）、`asr`/`tts`（音频模态）、`mm-fusion`（传感器级融合）
+→ `embedding`、`vlm`、`vla`、`sft`、`dpo`、`video-underst`
+

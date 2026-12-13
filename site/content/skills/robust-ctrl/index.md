@@ -123,4 +123,5 @@ def sliding_mode_control(e, de, model, k=2.0, phi=0.1):
 
 ## 关联技能点
 
-→ `ro-control`、`ro-probopt`、`math-opt`、`ad-control`、`rl-robot`、`quadruped-rl`、`sim2real`、`safety-layer`、`model-rl`
+→ `ro-control`、`ro-probopt`、`math-opt`、`ad-control`、`rl-robot`、`quadruped-rl`
+

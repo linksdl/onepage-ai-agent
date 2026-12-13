@@ -87,4 +87,5 @@ $$\min_{\{R_i,t_i\},\{X_j\}}\sum_{i,j}\rho\left(\left\|u_{ij}-\pi(R_i,t_i,X_j)\r
 
 ## 关联技能点
 
-`ad-localization`（高精度定位）、`ad-filter`（状态估计）、`slam`（SLAM）、`cv-feature`（视觉特征）、`bev`（BEV 表征）、`ad-percep-lib`（感知框架）、`coord`（坐标变换）。
+→ `ad-localization`、`ad-filter`、`slam`、`cv-feature`、`bev`、`ad-percep-lib`
+

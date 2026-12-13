@@ -124,4 +124,5 @@ def rlhf_step(policy, reward_model, ref_policy, rollouts):
 
 ## 关联技能点
 
-→ `rlhf`、`dpo`、`il`、`gail`、`dagger`、`rl-ppo`、`rl-robot`、`embodied-data`、`safety-align`、`hri-safety`
+→ `rlhf`、`dpo`、`il`、`gail`、`dagger`、`rl-ppo`
+

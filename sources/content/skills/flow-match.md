@@ -76,4 +76,5 @@ flowchart TD
 
 ## 关联技能点
 
-`dl-gen`（生成模型数学）、`dp`（Diffusion Policy）、`diffusion-rl`（扩散策略 RL 微调）、`vlm`（视觉语言模型）、`cross-embod`（跨本体混训）、`deploy-codesign`（部署共设计）、`fast-token`（动作 token 化）、`dl-num`（数值方法）。
+→ `dl-gen`、`dp`、`diffusion-rl`、`vlm`、`cross-embod`、`deploy-codesign`
+

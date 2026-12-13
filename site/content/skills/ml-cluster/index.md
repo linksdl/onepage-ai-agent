@@ -109,4 +109,5 @@ Z = PCA(n_components=2).fit_transform(X)       # 线性降到2维
 
 ## 关联技能点
 
-→ `feat-eng`（标准化与特征预处理）、`metrics`（聚类评估指标）、`ml-cluster`→`distribution-shift`（分布变化对聚类的破坏）、`anomaly-det`（DBSCAN 噪声点即异常检测）
+→ `feat-eng`、`metrics`、`distribution-shift`、`anomaly-det`
+

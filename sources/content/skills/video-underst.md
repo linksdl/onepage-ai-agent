@@ -93,4 +93,5 @@ class VideoCls(nn.Module):
 
 ## 关联技能点
 
-→ `cv-det`（视觉基础）、`tf-attention`（注意力机制）、`t2v`（视频生成）、`omni`（多模态大模型）、`anomaly-det`（异常行为）、`mm-fusion`（多模态融合）
+→ `cv-det`、`tf-attention`、`t2v`、`omni`、`anomaly-det`、`mm-fusion`
+

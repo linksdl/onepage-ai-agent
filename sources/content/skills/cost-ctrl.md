@@ -80,4 +80,5 @@ flowchart TD
 
 ## 关联技能点
 
-→ `llm-system`（推理系统）、`tracing`（用例归因）、`slm`（模型分级）、`rag`（检索缓存）、`embedding`（语义缓存）、`llm-eval`（质量-成本权衡）
+→ `llm-system`、`tracing`、`slm`、`rag`、`embedding`、`llm-eval`
+

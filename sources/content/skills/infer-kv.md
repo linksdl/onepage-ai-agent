@@ -140,4 +140,5 @@ KV Cache 大小可近似写成：
 
 ## 关联技能点
 
-`fast-token`（高效推理）、`long-ctx`（长上下文）、`latency-tuning`（延迟优化）、`dist-train`（分布式训练）、`triton`（GPU 内核）、`simd`（并行计算）、`llm-system`（大模型系统）。
+→ `fast-token`、`long-ctx`、`latency-tuning`、`dist-train`、`triton`、`simd`
+

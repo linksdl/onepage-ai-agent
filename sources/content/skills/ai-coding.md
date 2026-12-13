@@ -93,4 +93,5 @@ flowchart TD
 
 ## 关联技能点
 
-`prompt-eng`（提示词工程）、`agent-skills`（Agent Skills）、`agent-framework`（Agent 框架工程）、`tracing`（可观测性）、`algo-complexity`（复杂度分析）、`mlops`（MLOps）、`agent-eval`（Agent 评测）。
+→ `prompt-eng`、`agent-skills`、`agent-framework`、`tracing`、`algo-complexity`、`mlops`
+

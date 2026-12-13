@@ -93,4 +93,5 @@ def a2c_step(log_probs, values, rewards, dones, gamma=0.99, lam=0.95):
 
 ## 关联技能点
 
-→ `rl-ppo`（PPO 改进）、`rl-mdp`（MDP 基础）、`rl-pg`（策略梯度）、`dqn`/`sac`（off-policy 对比）、`rl-lib`（框架实现）
+→ `rl-ppo`、`rl-mdp`、`rl-pg`、`dqn`、`sac`、`rl-lib`
+

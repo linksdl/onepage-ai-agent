@@ -78,3 +78,7 @@ class SentimentRNN(nn.Module):
 - [动手学深度学习：情感分析（在线版）](https://zh.d2l.ai/chapter_natural-language-processing-applications/sentiment-analysis-rnn.html)
 - [Stanford CS224n NLP](https://web.stanford.edu/class/cs224n/)
 - [Hugging Face NLP Course](https://huggingface.co/learn/nlp-course/)
+
+## 关联技能点
+
+→ `embedding`、`nlp-cls`、`tokenization`、`transformer`、`llm`

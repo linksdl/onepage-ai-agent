@@ -97,4 +97,5 @@ def reflection_loop(task, llm, critic, max_rounds=3):
 
 ## 关联技能点
 
-→ `cot`（思维链推理）、`agent-memory`（记忆）、`llm-eval`（评估反馈）、`cost-ctrl`（成本权衡）、`multi-agent`（评审角色）、`func-call`（工具反馈）
+→ `cot`、`memory`、`llm-eval`、`cost-ctrl`、`multi-agent`、`func-call`
+

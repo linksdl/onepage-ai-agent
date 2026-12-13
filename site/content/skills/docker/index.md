@@ -101,4 +101,5 @@ CMD ["python", "app.py"]
 
 ## 关联技能点
 
-`k8s`（容器编排）、`linux`（系统基础）、`cuda`（GPU 编程）、`mlops`（MLOps）、`llm-system`（推理系统）、`dist-train`（分布式训练）、`agentops`（Agent 运维）、`edge-infer`（端侧推理）。
+→ `k8s`、`linux`、`cuda`、`mlops`、`llm-system`、`dist-train`
+

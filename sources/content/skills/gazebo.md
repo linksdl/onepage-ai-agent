@@ -83,4 +83,5 @@ Gazebo 用 ODE/Bullet 等物理引擎，参数（质量、摩擦、阻尼、关�
 
 ## 关联技能点
 
-→ `robot-sdk`（ROS2 控制）、`isaac`（GPU 仿真对比）、`slam`（定位建图验证）、`sensors`（传感器模型）、`carla`（自动驾驶仿真）
+→ `robot-sdk`、`isaac`、`slam`、`sensors`、`carla`
+

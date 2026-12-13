@@ -92,4 +92,5 @@ $$\min_{\mathbf{x}}\sum_i \|\mathbf{r}_i(\mathbf{x})\|^2_{\Sigma_i}$$
 
 ## 关联技能点
 
-`slam`（SLAM）、`ad-control`（车辆控制）、`coord`（坐标变换）、`proprio-fusion`（本体感受融合）、`radar`（毫米波雷达）、`ad-percep-lib`（3D 感知）、`ros`（机器人系统）。
+→ `slam`、`ad-control`、`coord`、`proprio-fusion`、`radar`、`ad-percep-lib`
+

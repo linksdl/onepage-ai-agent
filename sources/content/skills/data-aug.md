@@ -87,3 +87,7 @@ def mixup(x, y, alpha=0.2):
 - [Mixup 论文 (arXiv:1710.09412)](https://arxiv.org/abs/1710.09412)
 - [CutMix 论文 (arXiv:1905.04899)](https://arxiv.org/abs/1905.04899)
 - [RandAugment 论文 (arXiv:1909.13719)](https://arxiv.org/abs/1909.13719)
+
+## 关联技能点
+
+→ `ml-linear`、`ml-svm`、`ml-tree`、`ml-cluster`、`metrics`

@@ -108,4 +108,5 @@ cudaDeviceSynchronize();
 
 ## 关联技能点
 
-→ `simd`（CPU 向量化对比）、`jetson`（边缘 GPU）、`dist-train`（多卡通信）、`tensorflow`/`pytorch`（框架的底层算子）、`llm-system`（推理 kernel 优化）
+→ `simd`、`jetson`、`dist-train`、`tensorflow`、`pytorch`、`llm-system`
+

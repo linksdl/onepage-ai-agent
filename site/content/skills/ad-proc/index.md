@@ -92,4 +92,5 @@ $$bel(x_t)=\eta\ p(z_t\mid x_t)\int p(x_t\mid x_{t-1},u_t)\,bel(x_{t-1})\,dx_{t-
 
 ## 关联技能点
 
-`ad-filter`（状态估计）、`slam`（SLAM）、`ad-control`（车辆控制）、`traj-pred`（轨迹预测）、`diffusion-policy`（扩散策略）、`ml-math`（数学基础）、`distribution-shift`（分布偏移）。
+→ `ad-filter`、`slam`、`ad-control`、`traj-pred`、`distribution-shift`
+

@@ -108,4 +108,5 @@ flowchart TD
 
 ## 关联技能点
 
-`generalist-policy`（通用策略基座）、`blackboard`（黑板架构）、`code-as-action`（代码化动作）、`decision`（决策建模）、`rl-agent`（RL for Agent）、`policy-iface`（策略接口）、`harness`（Agent Harness 工程）、`guardrails`（护栏设计）。
+→ `generalist-policy`、`blackboard`、`code-as-action`、`decision`、`rl-agent`、`policy-iface`
+

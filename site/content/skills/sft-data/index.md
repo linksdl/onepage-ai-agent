@@ -135,4 +135,5 @@ def synthesize_sft(seed_tasks, generator, reflector, judge, filters):
 
 ## 关联技能点
 
-→ `sft`、`llm`、`data-quality`、`data-pipeline`、`prompt-eng`、`distill`、`safety-align`、`llm-eval`
+→ `sft`、`llm`、`data-quality`、`data-pipeline`、`prompt-eng`、`distill`
+

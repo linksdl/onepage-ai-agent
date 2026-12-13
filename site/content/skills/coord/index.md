@@ -92,4 +92,5 @@ def nms(boxes, scores, iou_thr=0.5):
 
 ## 关联技能点
 
-→ `ad-geo`（旋转李群）、`cv-det`（3D 检测）、`sensors`（外参标定）、`bev`（鸟瞰坐标）、`slam`（位姿变换）、`coord`→`can-tools`（车体信号）
+→ `ad-geo`、`cv-det`、`sensors`、`bev`、`slam`、`can-tools`
+

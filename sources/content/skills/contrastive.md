@@ -99,4 +99,5 @@ def info_nce(z1, z2, tau=0.2):
 
 ## 关联技能点
 
-→ `embedding`（表征学习）、`omni`（CLIP 对齐）、`ml-cluster`（聚类评估）、`cv-det`（预训练 backbone）、`augmentation`（数据增强）
+→ `embedding`、`omni`、`ml-cluster`、`cv-det`、`data-aug`
+

@@ -139,4 +139,5 @@ def planning_stage(q):
 
 ## 关联技能点
 
-→ `rt-loop`、`ros2`、`latency-tuning`、`edge-infer`、`observability`、`ad-percep-lib`、`traj-pred`、`planning`、`ad-control`、`eval-protocol`
+→ `rt-loop`、`ros2`、`latency-tuning`、`edge-infer`、`observability`、`ad-percep-lib`
+

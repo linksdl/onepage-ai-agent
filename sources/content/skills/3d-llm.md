@@ -78,4 +78,5 @@ flowchart TD
 
 ## 关联技能点
 
-`3d-gen`（三维生成）、`vlm`（视觉语言模型）、`slam`（SLAM）、`kg`（知识图谱）、`lam`（潜在动作模型）、`ad-guardrail`（安全兜底）、`eval-protocol`（评测协议）、`simd`（仿真）。
+→ `3d-gen`、`vlm`、`slam`、`kg`、`lam`、`ad-guardrail`
+

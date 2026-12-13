@@ -82,4 +82,5 @@ flowchart TD
 
 ## 关联技能点
 
-→ `func-call`（工具调用机理）、`rag`（检索增强）、`multi-agent`（多 Agent 协作）、`tracing`（可观测）、`prompt-eng`（提示词工程）、`mcp`（工具协议）
+→ `func-call`、`rag`、`multi-agent`、`tracing`、`prompt-eng`、`mcp`
+

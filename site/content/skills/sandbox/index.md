@@ -123,4 +123,5 @@ docker run --rm \
 
 ## 关联技能点
 
-→ `linux`、`docker`、`k8s`、`code-as-action`、`agent-safety`、`agentops`、`policy-iface`、`observability`
+→ `linux`、`docker`、`k8s`、`code-as-action`、`agent-safety`、`agentops`
+

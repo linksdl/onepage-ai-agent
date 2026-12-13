@@ -112,4 +112,5 @@ x = spsolve(A, b)
 
 ## 关联技能点
 
-→ `numpy`、`math-opt`、`math-prob`、`ml-linear`、`slam`、`path-planning`、`robot-numopt`、`data-pipeline`
+→ `numpy`、`math-opt`、`math-prob`、`ml-linear`、`slam`、`path-planning`
+

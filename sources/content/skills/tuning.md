@@ -110,4 +110,5 @@ def diagnose(history):
 
 ## 关联技能点
 
-→ `dl-opt`、`init`、`norm`、`pt-amp`、`train-stability`、`eval-ml`、`metrics`、`mu-param`、`data-quality`
+→ `dl-opt`、`init`、`norm`、`pt-amp`、`train-stability`、`eval-ml`
+

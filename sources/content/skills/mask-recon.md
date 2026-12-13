@@ -109,4 +109,5 @@ MAE 的关键设计：
 
 ## 关联技能点
 
-`jepa`（JEPA）、`contrastive`（对比学习）、`dl-gen`（生成模型）、`gan-vae`（生成对抗与变分自编码）、`eval-ml`（机器学习评测）、`dl-tensor`（张量训练基础）、`vlm`（视觉语言模型）。
+→ `jepa`、`contrastive`、`dl-gen`、`gan-vae`、`eval-ml`、`dl-tensor`
+

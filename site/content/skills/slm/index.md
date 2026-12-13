@@ -101,4 +101,5 @@ print(tok.decode(out[0][inp.shape[-1]:], skip_special_tokens=True))
 
 ## 关联技能点
 
-→ `distill`（知识蒸馏）、`quant`（量化压缩）、`lora`（高效微调）、`sft`（指令微调）、`jetson`（端侧部署）、`rag`（外挂知识）、`llm-eval`（评估）
+→ `distill`、`quant`、`lora`、`sft`、`jetson`、`rag`
+

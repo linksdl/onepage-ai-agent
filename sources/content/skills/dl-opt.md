@@ -115,3 +115,7 @@ def adam_step(x, g, v, s, t, lr=1e-3, b1=0.9, b2=0.999, eps=1e-8):
 - [Adam 论文 (arXiv:1412.6980)](https://arxiv.org/abs/1412.6980)
 - [AdamW 论文 (arXiv:1711.05101)](https://arxiv.org/abs/1711.05101)
 - [Boyd《Convex Optimization》](https://web.stanford.edu/~boyd/cvxbook/)
+
+## 关联技能点
+
+→ `norm`、`math-linear`、`math-prob`、`math-opt`、`math-info`、`math-calc`

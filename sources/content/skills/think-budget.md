@@ -123,4 +123,5 @@ def answer_with_budget(query, router, models, verifier):
 
 ## 关联技能点
 
-→ `reasoning-train`、`prompt-eng`、`llm-system`、`llm-eval`、`agent-eval`、`vllm`、`spec-decode`、`fast-token`、`cost-ctrl`
+→ `reasoning-train`、`prompt-eng`、`llm-system`、`llm-eval`、`agent-eval`、`vllm`
+

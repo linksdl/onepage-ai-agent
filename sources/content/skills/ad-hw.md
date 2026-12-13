@@ -75,4 +75,5 @@ flowchart TD
 
 ## 关联技能点
 
-`jetson`（边缘 GPU）、`edge-infer`（端侧推理）、`latency-tuning`（时延吞吐调优）、`can-tools`（车载总线）、`ad-control`（车辆控制）、`ad-guardrail`（安全护栏）、`cuda`（GPU 编程）。
+→ `jetson`、`edge-infer`、`latency-tuning`、`can-tools`、`ad-control`、`ad-guardrail`
+

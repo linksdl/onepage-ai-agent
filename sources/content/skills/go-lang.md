@@ -99,4 +99,5 @@ case <-ctx.Done():
 
 ## 关联技能点
 
-`k8s`（容器编排）、`llm-system`（推理系统）、`latency-tuning`（时延吞吐调优）、`tracing`（可观测性）、`cpp-perf`（性能调优）、`agent-lowcode`（服务编排）。
+→ `k8s`、`llm-system`、`latency-tuning`、`tracing`、`cpp-perf`、`agent-lowcode`
+

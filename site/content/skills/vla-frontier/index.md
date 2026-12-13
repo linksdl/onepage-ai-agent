@@ -80,4 +80,5 @@ for name, head in ACTION_HEADS.items():
 
 ## 关联技能点
 
-→ `vla`（基础 VLA 谱系）、`vla-rl`（VLA 强化学习）、`vla-efficient`（高效 VLA）、`dp`（Diffusion Policy）、`tactile`（触觉传感）、`contact-mech`（接触力学）、`distill`（蒸馏）
+→ `vla`、`vla-rl`、`vla-efficient`、`dp`、`tactile`、`contact-mech`
+

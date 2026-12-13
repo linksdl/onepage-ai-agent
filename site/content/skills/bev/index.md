@@ -95,4 +95,5 @@ print("LIFT-SPLAT：图像特征 × 深度分布 → 3D 视锥 → BEV 聚合")
 
 ## 关联技能点
 
-→ `cv-det`（3D 检测）、`ad-geo`（坐标变换）、`slam`（位姿）、`e2e-ad`（端到端驾驶）、`mm-fusion`（多模态融合）、`sensors`（多相机标定）
+→ `cv-det`、`ad-geo`、`slam`、`e2e-ad`、`mm-fusion`、`sensors`
+

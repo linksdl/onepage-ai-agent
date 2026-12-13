@@ -126,4 +126,5 @@ flowchart TD
 
 ## 关联技能点
 
-`t2i`（文生图）、`dl-gen`（生成模型）、`gan-vae`（生成对抗与变分自编码）、`cv-feature`（视觉特征）、`contrastive`（对比学习）、`eval-ml`（机器学习评测）、`guardrails`（护栏设计）。
+→ `t2i`、`dl-gen`、`gan-vae`、`cv-feature`、`contrastive`、`eval-ml`
+

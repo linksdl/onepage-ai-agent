@@ -129,4 +129,5 @@ def safe_generate(user_text, context, policy):
 
 ## 关联技能点
 
-→ `rlhf`、`dpo`、`guardrails`、`safety-layer`、`agent-safety`、`ad-safety`、`llm-eval`、`agent-eval`、`eval-protocol`
+→ `rlhf`、`dpo`、`guardrails`、`safety-layer`、`agent-safety`、`ad-safety`
+

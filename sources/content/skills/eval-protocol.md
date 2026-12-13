@@ -78,4 +78,5 @@ flowchart TD
 
 ## 关联技能点
 
-`llm-system`（推理系统）、`tracing`（可观测性）、`mlops`（MLOps）、`data-quality`（数据质量）、`ad-percep-lib`（3D 感知框架）、`rl-agent`（RL for Agent）。
+→ `llm-system`、`tracing`、`mlops`、`data-quality`、`ad-percep-lib`、`rl-agent`
+

@@ -105,4 +105,5 @@ print(associate(ego, rsu))   # 车端0 与路侧0 关联成同一目标 → 扩�
 
 ## 关联技能点
 
-→ `ad-overview`（自动驾驶系统概述）、`sensors`（传感器硬件）、`ad-localization`（定位与 RTK）、`cv-det`（感知融合）、`e2e-ad`（端到端驾驶）、`decision`（决策规划）
+→ `ad-overview`、`sensors`、`ad-localization`、`cv-det`、`e2e-ad`、`decision`
+

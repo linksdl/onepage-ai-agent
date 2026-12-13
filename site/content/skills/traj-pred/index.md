@@ -95,4 +95,5 @@ def gaussian_mixture_nll(pred_trajs, probs, gt, sigma=1.0):
 
 ## 关联技能点
 
-→ `hd-map`（地图先验）、`gnn`（交互建模）、`tf-attention`（时空注意力）、`diffusion`（多模态生成）、`decision`/`path-planning`（规划）、`bev`（感知表征）
+→ `hd-map`、`gnn`、`tf-attention`、`diffusion`、`decision`、`path-planning`
+

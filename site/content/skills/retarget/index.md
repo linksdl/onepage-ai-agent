@@ -126,4 +126,5 @@ def retarget_traj(human_traj, robot_model, controller):
 
 ## 关联技能点
 
-→ `kinematics`、`coord`、`humanoid`、`humanoid-wholebody`、`motion-control`、`dexterous`、`contact-mech`、`sim2real`
+→ `kinematics`、`coord`、`humanoid`、`humanoid-wholebody`、`motion-control`、`dexterous`
+

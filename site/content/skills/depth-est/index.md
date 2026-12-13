@@ -84,4 +84,5 @@ flowchart TD
 
 ## 关联技能点
 
-`ad-projgeo`（射影几何）、`det-3d`（3D 检测）、`bev`（BEV 表征）、`slam`（SLAM）、`3d-gen`（三维生成）、`ad-localization`（定位）、`simd`（仿真）、`edge-infer`（端侧推理）。
+→ `ad-projgeo`、`det-3d`、`bev`、`slam`、`3d-gen`、`ad-localization`
+

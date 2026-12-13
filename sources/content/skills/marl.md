@@ -97,4 +97,5 @@ def qmix(q_i, state, hyper_net):
 
 ## 关联技能点
 
-→ `rl-ppo`（PPO 基础）、`a2c`（Actor-Critic）、`rl-mdp`（MDP）、`rl-lib`（框架）、`multi-agent`（LLM 多 Agent 对比）
+→ `rl-ppo`、`a2c`、`rl-mdp`、`rl-lib`、`multi-agent`
+

@@ -88,4 +88,5 @@ flowchart TD
 
 ## 关联技能点
 
-→ `isaac`（GPU 仿真）、`rl-robot`（机器人 RL）、`carla`（仿真）、`data-aug`（数据增强）、`mm-fusion`（感知鲁棒）、`il`（模仿学习）
+→ `isaac`、`rl-robot`、`carla`、`data-aug`、`mm-fusion`、`il`
+

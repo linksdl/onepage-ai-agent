@@ -82,4 +82,5 @@ flowchart TD
 
 ## 关联技能点
 
-`3d-gen`（三维生成）、`ad-projgeo`（射影几何）、`slam`（SLAM）、`depth-est`（深度估计）、`det-3d`（3D 检测）、`bev`（BEV 表征）、`vit`（Vision Transformer）、`llm-system`（推理系统）。
+→ `3d-gen`、`ad-projgeo`、`slam`、`depth-est`、`det-3d`、`bev`
+

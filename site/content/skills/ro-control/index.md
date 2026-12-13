@@ -143,4 +143,5 @@ def admittance_step(x, dx, f_ext, mass, damping, stiffness, dt):
 
 ## 关联技能点
 
-→ `kinematics`、`motion-control`、`contact-mech`、`tactile`、`quadruped-rl`、`humanoid-wholebody`、`robot-numopt`、`sim2real`、`planning`
+→ `kinematics`、`motion-control`、`contact-mech`、`tactile`、`quadruped-rl`、`humanoid-wholebody`
+

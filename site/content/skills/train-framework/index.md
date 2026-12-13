@@ -96,4 +96,5 @@ flowchart TD
 
 ## 关联技能点
 
-`dist-train`（分布式训练）、`scaling-law`（缩放定律）、`moe`（混合专家）、`pt-ckpt`（checkpoint 与显存）、`ft-tools`（微调工具）、`cuda`（CUDA 编程）、`model-merge`（模型融合）。
+→ `dist-train`、`scaling-law`、`moe`、`pt-ckpt`、`ft-tools`、`cuda`
+

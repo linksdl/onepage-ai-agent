@@ -95,3 +95,7 @@ DDPM 的反向过程要一步步走完 $T$（常 1000 步）才能生成一张�
 - [DDIM 论文：Denoising Diffusion Implicit Models](https://arxiv.org/abs/2010.02507)
 - [Latent Diffusion 论文（Stable Diffusion）](https://arxiv.org/abs/2112.10752)
 - [DiT 论文：Scalable Diffusion Models with Transformers](https://arxiv.org/abs/2212.09748)
+
+## 关联技能点
+
+→ `dl-cnn`、`dl-rnn`、`transformer`、`pt-autograd`、`norm`

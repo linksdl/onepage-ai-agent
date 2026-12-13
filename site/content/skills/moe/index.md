@@ -102,4 +102,5 @@ def moe_route(x, router, experts, k=2):
 
 ## 关联技能点
 
-→ `scaling-law`（参数-算力关系）、`transformer`（FFN 替换）、`dist-train`（专家并行）、`llm-system`（推理部署）、`slm`（对比）
+→ `scaling-law`、`transformer`、`dist-train`、`llm-system`、`slm`
+

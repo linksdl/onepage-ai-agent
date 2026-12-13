@@ -94,3 +94,7 @@ $$
 - [Identity Mappings in Deep Residual Networks（Pre-Activation 分析）](https://arxiv.org/abs/1603.05027)
 - [DenseNet 论文](https://arxiv.org/abs/1608.06993)
 - [动手学深度学习：残差网络](https://zh.d2l.ai/chapter_convolutional-modern/resnet.html)
+
+## 关联技能点
+
+→ `dl-cnn`、`dl-rnn`、`transformer`、`pt-autograd`、`norm`

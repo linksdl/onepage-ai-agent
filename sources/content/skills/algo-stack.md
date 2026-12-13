@@ -96,4 +96,5 @@ for i, x in enumerate(nums):
 
 ## 关联技能点
 
-`algo-tree`（二叉堆）、`algo-adv`（优先队列）、`algo-graph`（BFS 队列、Dijkstra）、`algo-greedy`（哈夫曼）、`algo-array`（数组）、`cpp-stl`（C++ 标准库）。
+→ `algo-tree`、`algo-adv`、`algo-graph`、`algo-greedy`、`algo-array`
+

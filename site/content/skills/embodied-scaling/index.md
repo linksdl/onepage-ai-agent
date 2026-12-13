@@ -89,4 +89,5 @@ flowchart TD
 
 ## 关联技能点
 
-`scaling-law`（缩放定律）、`embodied-data`（具身数据体系）、`cross-embod`（跨本体混训）、`cosmos`（世界基座模型）、`openvla`（开源 VLA）、`bench-embodied`（具身评测基准）、`embodied-roadmap`（技术路线规划）、`simd`（仿真）。
+→ `scaling-law`、`embodied-data`、`cross-embod`、`cosmos`、`bench-embodied`、`embodied-roadmap`
+

@@ -80,4 +80,5 @@ FAST 特别适合**自回归 VLA**（把机器人动作当"语言 token"生成�
 
 ## 关联技能点
 
-`openvla`（开源 VLA）、`act`（动作分块）、`dp`（Diffusion Policy）、`vlm`（视觉语言模型）、`rt-2`（视觉语言动作）、`lam`（离散潜在动作）、`bench-embodied`（具身评测基准）、`dl-tensor`（矩阵分解）。
+→ `act`、`dp`、`vlm`、`lam`、`bench-embodied`、`dl-tensor`
+

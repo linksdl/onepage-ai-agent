@@ -141,4 +141,5 @@ SMOTE 在少数类近邻之间插值生成样本，但必须只在训练集内�
 
 ## 关联技能点
 
-`anomaly-det`（异常检测）、`ml-tree`（决策树与集成）、`ml-svm`（支持向量机）、`data-quality`（数据质量）、`eval-ml`（机器学习评测）、`eval-protocol`（评测协议）、`data-pipeline`（数据管线）。
+→ `anomaly-det`、`ml-tree`、`ml-svm`、`data-quality`、`eval-ml`、`eval-protocol`
+

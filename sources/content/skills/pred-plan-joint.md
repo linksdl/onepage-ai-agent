@@ -65,3 +65,4 @@ def joint_objective(ego_traj, pred_trajs, pred_probs, w):
 ## 关联技能点
 
 → `traj-pred`、`mpc`、`ad-control`、`e2e-ad`、`ad-trajopt`、`metrics`
+

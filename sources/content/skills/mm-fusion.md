@@ -107,4 +107,5 @@ def modality_dropout(f, p=0.1):
 
 ## 关联技能点
 
-→ `proprio-fusion`（本体感知融合）、`ad-geo`（坐标变换）、`slam`（定位）、`cv-det`（3D 检测）、`lerobot`（视触操作）、`omni`（多模态大模型）
+→ `proprio-fusion`、`ad-geo`、`slam`、`cv-det`、`lerobot`、`omni`
+

@@ -82,4 +82,5 @@ flowchart TD
 
 ## 关联技能点
 
-`algo-divide`（快排/归并的分治）、`algo-tree`（堆）、`algo-adv`（优先队列）、`algo-complexity`（复杂度分析）、`cpp-perf`（缓存与常数优化）、`cpp-stl`（std::sort）。
+→ `algo-divide`、`algo-tree`、`algo-adv`、`algo-complexity`、`cpp-perf`
+

@@ -95,4 +95,5 @@ with lf.trace(name="qa", user_id="u123") as trace:
 
 ## 关联技能点
 
-→ `llm-system`（系统架构）、`llm-eval`（评估）、`agent-memory`/`multi-agent`（Agent 链路）、`rag`（检索 span）、`observability`（可观测性）
+→ `llm-system`、`llm-eval`、`memory`、`multi-agent`、`rag`、`observability`
+

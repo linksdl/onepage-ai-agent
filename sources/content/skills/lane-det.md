@@ -79,4 +79,5 @@ print("系数:", coef, "拟合误差:", np.abs(pred-xs).mean())
 
 ## 关联技能点
 
-→ `bev`（鸟瞰感知）、`hd-map`（高精地图）、`cv-feature`（传统边缘/直线检测）、`cv-seg`（分割）、`path-planning`（规划）、`kalman`（时序平滑）
+→ `bev`、`hd-map`、`cv-feature`、`cv-seg`、`path-planning`、`slam`
+

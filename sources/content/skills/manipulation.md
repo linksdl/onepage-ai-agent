@@ -101,4 +101,5 @@ flowchart TD
 
 ## 关联技能点
 
-`grasp-6dof`（六自由度抓取）、`contact-mech`（接触力学）、`dexterous`（灵巧操作）、`kinematics`（运动学）、`proprio-fusion`（本体感知融合）、`il`（模仿学习）、`hri-safety`（人机共处安全）。
+→ `grasp-6dof`、`contact-mech`、`dexterous`、`kinematics`、`proprio-fusion`、`il`
+

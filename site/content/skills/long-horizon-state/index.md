@@ -123,4 +123,5 @@ flowchart TD
 
 ## 关联技能点
 
-`interactive-sim`（交互式世界仿真）、`cosmos`（世界模型）、`memory`（记忆系统）、`lt-memory`（长期记忆）、`decision`（决策建模）、`traj-pred`（轨迹预测）、`eval-protocol`（评测协议）。
+→ `interactive-sim`、`cosmos`、`memory`、`lt-memory`、`decision`、`traj-pred`
+

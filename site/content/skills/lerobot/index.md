@@ -84,4 +84,5 @@ policy = ACTPolicy(...)   # 或 DiffusionPolicy
 
 ## 关联技能点
 
-→ `il`（模仿学习）、`diffusion`（扩散模型）、`robot-sdk`（本体控制）、`carla`/`isaac`（仿真）、`jetson`（端侧部署）、`vla`（视觉语言动作模型）
+→ `il`、`diffusion`、`robot-sdk`、`carla`、`isaac`、`jetson`
+

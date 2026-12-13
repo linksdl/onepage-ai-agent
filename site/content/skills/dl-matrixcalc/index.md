@@ -141,3 +141,7 @@ print(hvp)                       # diag(6x)·v = [6*x0, 0, 0, 0]
 - [Dive into Deep Learning —— Automatic Differentiation](https://d2l.ai/chapter_preliminaries/autograd.html)
 - [PyTorch 官方文档 —— torch.autograd 工作原理](https://pytorch.org/docs/stable/notes/autograd.html)
 - [Jax Autodiff Cookbook（前向/反向模式与高阶导）](https://jax.readthedocs.io/en/latest/notebooks/autodiff_cookbook.html)
+
+## 关联技能点
+
+→ `math-linear`、`math-prob`、`math-opt`、`math-info`、`math-calc`

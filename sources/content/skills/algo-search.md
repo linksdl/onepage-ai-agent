@@ -83,4 +83,5 @@ A* 在 **Dijkstra**（已知代价 g）基础上加入**启发函数 h**（到�
 
 ## 关联技能点
 
-`algo-graph`（BFS/DFS/最短路）、`algo-array`（数组）、`algo-backtrack`（回溯）、`ad-trajopt`（轨迹规划）、`slam`（机器人导航）、`algo-complexity`（复杂度分析）。
+→ `algo-graph`、`algo-array`、`algo-backtrack`、`ad-trajopt`、`slam`、`algo-complexity`
+

@@ -79,4 +79,5 @@ print(f'左轮 {v_l:.2f} rad/s, 右轮 {v_r:.2f} rad/s')
 
 ## 关联技能点
 
-→ `path-planning`（路径规划）、`slam`（定位与建图）、`zmp`（双足平衡）、`mpc`（模型预测控制）、`quadruped-rl`（四足 RL）、`humanoid-wholebody`（人形全身控制）、`motion-control`（底层运动控制）
+→ `path-planning`、`slam`、`zmp`、`mpc`、`quadruped-rl`、`humanoid-wholebody`
+

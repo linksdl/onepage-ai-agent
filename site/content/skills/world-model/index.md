@@ -112,4 +112,5 @@ def world_model_plan(world, obs, candidate_actions, scorer, horizon=8):
 
 ## 关联技能点
 
-→ `wfm`、`cosmos`、`video-tokenizer`、`diffusion`、`planning`、`model-rl`、`embodied-world-model`、`sim2real`
+→ `wfm`、`cosmos`、`video-tokenizer`、`diffusion`、`planning`、`model-rl`
+

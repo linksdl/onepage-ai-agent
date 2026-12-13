@@ -127,4 +127,5 @@ flowchart TD
 
 ## 关联技能点
 
-`ner`（神经渲染）、`depth-est`（深度估计）、`bev`（鸟瞰图）、`slam`（同步定位与建图）、`occ-flow`（占用与流估计）、`3d-gen`（3D 生成）、`vlm`（视觉语言模型）、`simd`（并行计算）。
+→ `ner`、`depth-est`、`bev`、`slam`、`occ-flow`、`3d-gen`
+

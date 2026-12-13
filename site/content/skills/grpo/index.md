@@ -123,4 +123,5 @@ GRPO 对每个组内样本计算相对优势 `A_i`，用 `min(ratio * A, clip(ra
 
 ## 关联技能点
 
-`rl-agent`（强化学习对齐）、`dpo`（偏好优化）、`algo-adv`（策略梯度）、`distill`（蒸馏）、`eval-protocol`（评测协议）、`fast-token`（高效推理）、`rl-lib`（强化学习库）、`data-loop`（数据闭环）。
+→ `rl-agent`、`dpo`、`algo-adv`、`distill`、`eval-protocol`、`fast-token`
+

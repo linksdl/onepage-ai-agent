@@ -130,4 +130,5 @@ def cancel_goal_safely(client: ActionClient, goal_handle):
 
 ## 关联技能点
 
-→ `robot-sdk`、`moveit`、`gazebo`、`isaac`、`rt-loop`、`rt-pipeline`、`policy-iface`、`observability`、`docker`
+→ `robot-sdk`、`moveit`、`gazebo`、`isaac`、`rt-loop`、`rt-pipeline`
+

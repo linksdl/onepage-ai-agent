@@ -88,4 +88,5 @@ flowchart TD
 
 ## 关联技能点
 
-`llm-system`（推理系统）、`latency-tuning`（时延吞吐调优）、`quantization`（模型量化）、`triton`（kernel 优化）、`simd`（向量化）、`cost-ctrl`（成本治理）、`jetson`（边缘计算硬件）、`cpp-perf`（C++ 性能调优）。
+→ `llm-system`、`latency-tuning`、`triton`、`simd`、`cost-ctrl`、`jetson`
+

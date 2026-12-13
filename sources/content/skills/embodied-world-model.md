@@ -88,4 +88,5 @@ def world_model_loss(x_seq, a_seq, r_seq, enc, trans, dec, rew, beta=0.5):
 
 ## 关联技能点
 
-→ `world-model`（通用世界模型）、`cosmos`（世界基座模型）、`rl-mdp`（MDP 与值函数）、`rl-pg`（策略梯度）、`driving-fm`（驾驶基础模型）、`e2e-vla`（端到端 VLA 自驾）
+→ `world-model`、`cosmos`、`rl-mdp`、`rl-pg`、`driving-fm`、`e2e-vla`
+

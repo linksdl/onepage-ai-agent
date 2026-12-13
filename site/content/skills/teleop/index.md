@@ -130,4 +130,5 @@ def validate_episode(ep):
 
 ## 关联技能点
 
-→ `lerobot`、`embodied-data`、`data-pipeline`、`data-quality`、`retarget`、`tactile`、`grasp-6dof`、`safety-layer`、`il`
+→ `lerobot`、`embodied-data`、`data-pipeline`、`data-quality`、`retarget`、`tactile`
+

@@ -169,3 +169,7 @@ model = prepare_model_for_int8_training(model)  # LN/输出层保留 FP32 + 开�
 - [QLoRA 原论文：Efficient Finetuning of Quantized LLMs](https://arxiv.org/abs/2305.14314)
 - [Hugging Face PEFT 文档：LoRA](https://huggingface.co/docs/peft/conceptual_guides/lora)
 - [AdaLoRA 原论文](https://arxiv.org/abs/2303.10512)
+
+## 关联技能点
+
+→ `sft`、`rlhf`、`dpo`、`safety-align`、`rlvr`、`quant`

@@ -117,4 +117,5 @@ def vln_step(obs, instruction, memory, encoder, planner):
 
 ## 关联技能点
 
-→ `vlm`、`planning`、`path-planning`、`slam`、`spatial-reason`、`world-model`、`rl-robot`、`embodied-roadmap`
+→ `vlm`、`planning`、`path-planning`、`slam`、`spatial-reason`、`world-model`
+

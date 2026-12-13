@@ -97,4 +97,5 @@ A2A Task 状态覆盖从创建到终结的完整流程：
 
 ## 关联技能点
 
-`mcp`（工具协议）、`agent-lowcode`（低代码 Agent）、`tool-use`（工具调用）、`prompt-eng`（提示词工程）、`rl-agent`（RL for Agent）、`tracing`（可观测性）、`eval-protocol`（评测协议）。
+→ `mcp`、`agent-lowcode`、`prompt-eng`、`rl-agent`、`tracing`、`eval-protocol`
+

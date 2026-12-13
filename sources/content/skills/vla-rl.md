@@ -110,4 +110,5 @@ def vla_rl_group_update(policy, tasks, group_size=6):
 
 ## 关联技能点
 
-→ `vla`、`rlvr`、`grpo`、`rl-robot`、`teleop`、`safety-layer`、`digital-twin`、`scenario-gen`
+→ `vla`、`rlvr`、`grpo`、`rl-robot`、`teleop`、`safety-layer`
+

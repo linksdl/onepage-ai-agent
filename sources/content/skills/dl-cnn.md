@@ -114,3 +114,7 @@ print(net(x).shape)        # (2, 10)
 - [Stanford CS231n 计算机视觉与 CNN](https://cs231n.stanford.edu/)
 - [ResNet 论文 (arXiv:1512.03385)](https://arxiv.org/abs/1512.03385)
 - [VGG 论文 (arXiv:1409.1556)](https://arxiv.org/abs/1409.1556)
+
+## 关联技能点
+
+→ `residual`、`norm`、`dl-rnn`、`transformer`、`pt-autograd`

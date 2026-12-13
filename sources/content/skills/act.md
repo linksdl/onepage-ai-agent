@@ -82,4 +82,5 @@ flowchart TD
 
 ## 关联技能点
 
-`il`（模仿学习）、`diffusion-policy`（扩散策略）、`lam`（潜在动作模型）、`proprio-fusion`（本体感受融合）、`domain-rand`（域随机化）、`dexterous`（灵巧手）、`rl-robot`（机器人 RL）。
+→ `il`、`lam`、`proprio-fusion`、`domain-rand`、`dexterous`、`rl-robot`
+

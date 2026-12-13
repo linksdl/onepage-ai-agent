@@ -82,4 +82,5 @@ HD Map 记录厘米级元素：车道中心线/边界、车道连接拓扑、路
 
 ## 关联技能点
 
-→ `ad-localization`（定位）、`slam`（建图匹配）、`bev`（BEV 感知）、`lane-det`（车道线）、`decision`/`path-planning`（规划）、`sensors`（采集）
+→ `ad-localization`、`slam`、`bev`、`lane-det`、`decision`、`path-planning`
+

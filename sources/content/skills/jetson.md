@@ -110,4 +110,5 @@ stream = cuda.Stream()
 
 ## 关联技能点
 
-→ `cuda`（GPU 计算基础）、`robot-sdk`（机器人本体控制）、`carla`（仿真验证）、`t2i`/`cv-det`（端侧推理的模型来源）、`mlops`（模型部署流水线）
+→ `cuda`、`robot-sdk`、`carla`、`t2i`、`cv-det`、`mlops`
+

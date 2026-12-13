@@ -112,4 +112,5 @@ flowchart TD
 
 ## 关联技能点
 
-`cross-embod`（跨本体）、`embodied-roadmap`（具身智能路线图）、`embodied-scaling`（具身规模化）、`vlm`（视觉语言模型）、`flow-match`（流匹配）、`il`（模仿学习）、`data-pipeline`（数据管线）、`eval-protocol`（评测协议）、`edge-infer`（边缘推理）。
+→ `cross-embod`、`embodied-roadmap`、`embodied-scaling`、`vlm`、`flow-match`、`il`
+

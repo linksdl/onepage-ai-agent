@@ -91,4 +91,5 @@ flowchart TD
 
 ## 关联技能点
 
-`data-system`（数据方法论）、`data-pipeline`（数据工程）、`eval-ml`（模型评测与 A/B）、`data-quality`（数据质量）、`rec-system`（推荐系统）、`mlops`（MLOps）、`ad-interpret`（特征归因）、`algo-arch`（算法选型）。
+→ `data-system`、`data-pipeline`、`eval-ml`、`data-quality`、`rec-system`、`mlops`
+

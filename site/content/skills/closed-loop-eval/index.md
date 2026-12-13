@@ -88,4 +88,5 @@ flowchart TD
 
 ## 关联技能点
 
-`ad-datasets`（数据集与仿真）、`simd`（仿真）、`domain-rand`（域随机化）、`behavior-pred`（行为预测）、`distribution-shift`（分布偏移）、`eval-protocol`（评测协议）、`bench-embodied`（具身评测基准）、`3d-gen`（三维生成）。
+→ `ad-datasets`、`simd`、`domain-rand`、`behavior-pred`、`distribution-shift`、`eval-protocol`
+

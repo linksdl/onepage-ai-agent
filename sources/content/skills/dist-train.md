@@ -111,4 +111,5 @@ for ep in range(epochs):
 
 ## 关联技能点
 
-→ `cuda`（GPU 计算）、`llm-system`（系统架构）、`init`（初始化）、`dl-opt`（优化器）、`quant`（量化省显存）、`mlops`（训练平台）
+→ `cuda`、`llm-system`、`init`、`dl-opt`、`quant`、`mlops`
+

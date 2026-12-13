@@ -77,4 +77,5 @@ else:
 
 ## 关联技能点
 
-→ `path-planning`（路径规划）、`geo-compute`（碰撞检测与空间索引）、`ro-kin`（运动学与 IK）、`motion-control`（底层控制）、`manipulation`（机械臂操作）、`ros2`（机器人中间件）
+→ `path-planning`、`geo-compute`、`ro-kin`、`motion-control`、`manipulation`、`ros2`
+

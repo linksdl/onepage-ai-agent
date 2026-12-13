@@ -94,4 +94,5 @@ def wholebody_tracking_reward(obs, ref, action):
 
 ## 关联技能点
 
-→ `zmp`（双足平衡）、`mobile-robots`（移动机器人）、`il`（模仿学习）、`quadruped-rl`（四足 RL）、`ro-control`（机器人控制）、`hier-policy`（分层策略）、`distill`（蒸馏）
+→ `zmp`、`mobile-robots`、`il`、`quadruped-rl`、`ro-control`、`hier-policy`
+

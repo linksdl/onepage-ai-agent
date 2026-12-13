@@ -82,4 +82,5 @@ flowchart TD
 
 ## 关联技能点
 
-`domain-rand`（域随机化）、`dagger`（数据集聚合）、`cross-embod`（跨本体混训）、`il`（模仿学习）、`data-system`（数据方法论）、`active-percep`（主动感知）、`3d-gen`（视角生成）、`simd`（仿真）。
+→ `domain-rand`、`dagger`、`cross-embod`、`il`、`data-system`、`active-percep`
+

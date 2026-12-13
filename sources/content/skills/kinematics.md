@@ -145,4 +145,5 @@ IK 求 `q` 使末端位姿接近目标 `T*`。方法：
 
 ## 关联技能点
 
-`coord`（坐标系）、`pose-6dof`（六自由度位姿）、`geo-compute`（计算几何）、`grasp-6dof`（六自由度抓取）、`hri-safety`（人机共处安全）、`ilqr`（轨迹优化）、`policy-iface`（策略接口）。
+→ `coord`、`geo-compute`、`grasp-6dof`、`hri-safety`、`ilqr`、`policy-iface`
+

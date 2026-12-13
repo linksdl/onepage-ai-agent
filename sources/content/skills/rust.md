@@ -109,4 +109,5 @@ fn infer(input: &[f32], weight: &Tensor) -> anyhow::Result<Tensor> {
 
 ## 关联技能点
 
-→ `cpp`、`python`、`cuda`、`simd`、`edge-infer`、`vllm`、`onnx-trt`、`docker`
+→ `cpp`、`python`、`cuda`、`simd`、`edge-infer`、`vllm`
+

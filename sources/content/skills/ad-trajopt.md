@@ -79,4 +79,5 @@ QP 标准形：$\min_x \frac{1}{2}x^TQx+c^Tx$ s.t. $Ax\le b$。规划把"平滑�
 
 ## 关联技能点
 
-`ad-control`（车辆控制）、`ad-filter`（状态估计）、`ad-guardrail`（安全护栏）、`ad-proc`（概率与随机过程）、`traj-pred`（轨迹预测）、`slam`（定位）、`ad-localization`（高精度定位）。
+→ `ad-control`、`ad-filter`、`ad-guardrail`、`ad-proc`、`traj-pred`、`slam`
+

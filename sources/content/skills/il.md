@@ -110,4 +110,5 @@ $$
 
 ## 关联技能点
 
-→ `dagger`（DAgger 交互纠错）、`gail`（对抗模仿）、`rl-pg`（策略梯度）、`vla`（视觉-语言-动作模型）、`offline-rl`（离线数据学习）、`distribution-shift`（协变量偏移）
+→ `dagger`、`gail`、`rl-pg`、`vla`、`offline-rl`、`distribution-shift`
+

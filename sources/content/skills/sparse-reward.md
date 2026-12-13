@@ -130,4 +130,5 @@ def her_relabel(transition, achieved_goal_fn, strategy="final"):
 
 ## 关联技能点
 
-→ `rl-mdp`、`rl-ppo`、`dqn`、`sac`、`offline-rl`、`il`、`rl-agent`、`rl-robot`、`meta-learn`
+→ `rl-mdp`、`rl-ppo`、`dqn`、`sac`、`offline-rl`、`il`
+

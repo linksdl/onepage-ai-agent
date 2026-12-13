@@ -110,4 +110,5 @@ def synthesize(text, speaker=None, style="neutral"):
 
 ## 关联技能点
 
-→ `asr`、`audio-lm`、`llm`、`edge-infer`、`vllm`、`prompt-eng`、`quant`、`eval-ml`
+→ `asr`、`audio-lm`、`llm`、`edge-infer`、`vllm`、`prompt-eng`
+

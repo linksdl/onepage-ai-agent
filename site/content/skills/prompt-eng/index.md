@@ -104,4 +104,5 @@ flowchart TD
 
 ## 关联技能点
 
-`rl-agent`（RL for Agent）、`agent-lowcode`（低代码 Agent）、`llm-system`（推理系统）、`eval-protocol`（评测协议）、`vlm`（视觉语言模型）、`tool-use`（工具调用）。
+→ `rl-agent`、`agent-lowcode`、`llm-system`、`eval-protocol`、`vlm`
+

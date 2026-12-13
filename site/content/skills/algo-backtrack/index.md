@@ -120,4 +120,5 @@ def solve(n):
 
 ## 关联技能点
 
-`algo-complexity`（复杂度分析）、`algo-array`（数组与双指针）、`algo-divide`（分治）、`algo-adv`（高级数据结构）、`cpp-stl`（C++ 标准库）。
+→ `algo-complexity`、`algo-array`、`algo-divide`、`algo-adv`
+

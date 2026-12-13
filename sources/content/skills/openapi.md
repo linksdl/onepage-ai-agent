@@ -78,3 +78,4 @@ def openapi_to_tools(spec_path):
 ## 关联技能点
 
 → `mcp`、`func-call`、`tool-routing`、`struct-out`
+

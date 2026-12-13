@@ -92,3 +92,7 @@ def mlm_loss(logits, tokens, mask):
 - [BERT 论文 (arXiv:1810.04805)](https://arxiv.org/abs/1810.04805)
 - [GPT-2 / Language Models are Unsupervised Multitask Learners](https://www.cs.ubc.ca/~amuham01/LING530/papers/radford2018improving.pdf)
 - [DeepSeek-V3 技术报告 (arXiv:2412.19437)](https://arxiv.org/abs/2412.19437)
+
+## 关联技能点
+
+→ `embedding`

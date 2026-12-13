@@ -86,4 +86,5 @@ class PointNetCls(nn.Module):
 
 ## 关联技能点
 
-→ `gs`、`nerf`、`det-3d`、`sensors`、`coord`、`depth-est`、`slam`
+→ `gs`、`nerf`、`det-3d`、`sensors`、`coord`、`depth-est`
+

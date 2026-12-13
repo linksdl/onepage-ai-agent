@@ -126,4 +126,5 @@ def fixmatch_loss(model, x_l, y_l, x_u, tau=0.95):
 
 ## 关联技能点
 
-→ `data-quality`、`data-aug`、`metrics`、`eval-ml`、`train-stability`、`pt-data`、`distill`、`active-percep`
+→ `data-quality`、`data-aug`、`metrics`、`eval-ml`、`train-stability`、`pt-data`
+

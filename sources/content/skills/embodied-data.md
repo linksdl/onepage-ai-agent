@@ -79,4 +79,5 @@ flowchart TD
 
 ## 关联技能点
 
-`cross-embod`（跨本体混训）、`ego-data`（第一人称数据管线）、`simd`（仿真）、`domain-rand`（域随机化）、`lam`（潜在动作模型）、`data-system`（数据方法论）、`data-loop`（数据闭环）、`cosmos`（世界基座模型）、`data-quality`（数据质量）。
+→ `cross-embod`、`ego-data`、`simd`、`domain-rand`、`lam`、`data-system`
+

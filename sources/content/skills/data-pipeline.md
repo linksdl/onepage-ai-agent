@@ -81,4 +81,5 @@ Llama3、OLMo2、Qwen3 等的实践：在预训练**后期**（学习率annealin
 
 ## 关联技能点
 
-`data-quality`（数据质量）、`scaling-law`（缩放定律）、`cpt`（继续预训练）、`data-system`（数据方法论）、`eval-protocol`（评测协议）、`cosmos`（世界基座模型）、`mlops`（MLOps）、`train-framework`（训练框架）。
+→ `data-quality`、`scaling-law`、`cpt`、`data-system`、`eval-protocol`、`cosmos`
+

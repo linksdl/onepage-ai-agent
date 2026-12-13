@@ -84,4 +84,5 @@ flowchart TD
 
 ## 关联技能点
 
-→ `dist-train`（训练侧）、`quant`（量化）、`tracing`（可观测）、`slm`（模型分级）、`kv`/`tf-attention`（注意力与缓存）、`mlops`（MLOps 平台）
+→ `dist-train`、`quant`、`tracing`、`slm`、`tf-attention`、`mlops`
+

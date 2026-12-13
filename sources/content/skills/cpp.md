@@ -86,4 +86,5 @@ flowchart TD
 
 ## 关联技能点
 
-`cpp-perf`（C++ 性能调优）、`simd`（向量化）、`algo-stl`/`cpp-stl`（标准库）、`go-lang`（并发模型对比）、`cuda`（GPU 编程）、`algo-hash`（unordered_map）、`algo-sort`（std::sort）。
+→ `cpp-perf`、`simd`、`go-lang`、`cuda`、`algo-hash`、`algo-sort`
+

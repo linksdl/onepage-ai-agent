@@ -88,4 +88,5 @@ flowchart TD
 
 ## 关联技能点
 
-`ad-proc`（概率与高斯过程）、`eval-protocol`（评测协议）、`mlops`（MLOps）、`scaling-law`（缩放定律）、`tracing`（实验追踪）、`data-quality`（数据质量）。
+→ `ad-proc`、`eval-protocol`、`mlops`、`scaling-law`、`tracing`、`data-quality`
+

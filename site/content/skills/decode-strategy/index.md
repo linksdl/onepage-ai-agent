@@ -89,4 +89,5 @@ flowchart TD
 
 ## 关联技能点
 
-`llm-system`（推理系统）、`prompt-eng`（提示词工程）、`latency-tuning`（时延吞吐调优）、`eval-protocol`（评测协议）、`cost-ctrl`（成本治理）、`triton`（kernel 优化）。
+→ `llm-system`、`prompt-eng`、`latency-tuning`、`eval-protocol`、`cost-ctrl`、`triton`
+

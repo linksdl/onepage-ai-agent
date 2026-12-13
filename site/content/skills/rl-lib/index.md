@@ -96,4 +96,5 @@ model.save("ppo_model")
 
 ## 关联技能点
 
-→ `rl-ppo`（PPO 算法）、`dqn`/`sac`（其他算法）、`isaac`（GPU 仿真）、`gazebo`（CPU 仿真）、`ft-tools`（LLM RL 对齐）、`policy-iface`（部署接口）
+→ `rl-ppo`、`dqn`、`sac`、`isaac`、`gazebo`、`ft-tools`
+

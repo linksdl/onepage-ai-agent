@@ -120,4 +120,5 @@ RoPE 通过旋转编码相对位置，但训练长度之外的位置会出现分
 
 ## 关联技能点
 
-`infer-kv`（KV 优化）、`llm`（大模型流程）、`memory`（记忆系统）、`lt-memory`（长期记忆）、`dist-train`（分布式训练）、`llm-eval`（评测）、`prompt-eng`（提示工程）。
+→ `infer-kv`、`llm`、`memory`、`lt-memory`、`dist-train`、`llm-eval`
+

@@ -93,4 +93,5 @@ reprojection_err = np.linalg.norm(projected_uv - observed_uv, axis=1).mean()
 
 ## 关联技能点
 
-→ `sensors`（传感器特性）、`ad-projgeo`（射影几何与 PnP）、`coord`（坐标变换）、`hand-eye-calib`（手眼标定）、`mm-fusion`（多模态融合）、`ad-localization`（组合导航）
+→ `sensors`、`ad-projgeo`、`coord`、`hand-eye-calib`、`mm-fusion`、`ad-localization`
+

@@ -94,4 +94,5 @@ def adjust_grasp(force, tactile, slip_threshold=0.3):
 
 ## 关联技能点
 
-→ `il`（模仿学习）、`isaac`（仿真训练）、`lerobot`（数据管线）、`pose-6d`（位姿估计）、`mm-fusion`（视触融合）、`policy-iface`（控制接口）、`rl-robot`（机器人 RL）
+→ `il`、`isaac`、`lerobot`、`pose-6d`、`mm-fusion`、`policy-iface`
+

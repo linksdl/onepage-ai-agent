@@ -106,4 +106,5 @@ flowchart TD
 
 ## 关联技能点
 
-`coord`（坐标系）、`pose-6dof`（六自由度位姿）、`slam`（同步定位与建图）、`hd-map`（高精地图）、`bev`（鸟瞰图）、`ad-localization`（自动驾驶定位）、`traj-pred`（轨迹预测）、`ad-trajopt`（轨迹优化）。
+→ `coord`、`slam`、`hd-map`、`bev`、`ad-localization`、`traj-pred`
+

@@ -77,4 +77,5 @@ flowchart TD
 
 ## 关联技能点
 
-`mot`（多目标跟踪）、`cv-feature`（视觉特征）、`behavior-pred`（行为预测）、`ad-percep-lib`（感知框架）、`bev`（BEV 表征）、`slam`（定位）、`cv-basic`（视觉基础）。
+→ `mot`、`cv-feature`、`behavior-pred`、`ad-percep-lib`、`bev`、`slam`
+

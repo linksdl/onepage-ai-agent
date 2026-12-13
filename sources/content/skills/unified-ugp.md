@@ -110,4 +110,5 @@ def forward_unified(batch):
 
 ## 关联技能点
 
-→ `world-model`、`embodied-world-model`、`cosmos`、`vlm`、`video-underst`、`t2v`、`diffusion`、`planning`
+→ `world-model`、`embodied-world-model`、`cosmos`、`vlm`、`video-underst`、`t2v`
+

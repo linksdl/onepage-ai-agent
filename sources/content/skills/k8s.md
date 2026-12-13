@@ -93,4 +93,5 @@ spec:
 
 ## 关联技能点
 
-→ `llm-system`（推理服务）、`mlops`（模型部署管线）、`dist-train`（训练编排）、`cuda`（GPU）、`tracing`（可观测）、`cost-ctrl`（成本治理）
+→ `llm-system`、`mlops`、`dist-train`、`cuda`、`tracing`、`cost-ctrl`
+

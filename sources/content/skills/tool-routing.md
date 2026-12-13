@@ -119,4 +119,5 @@ def route_tool(query, ctx, registry):
 
 ## 关联技能点
 
-→ `agent-framework`、`agent-skills`、`a2a`、`subagent-dispatch`、`policy-iface`、`llm`、`embedding`、`sandbox`、`observability`
+→ `agent-framework`、`agent-skills`、`a2a`、`subagent-dispatch`、`policy-iface`、`llm`
+

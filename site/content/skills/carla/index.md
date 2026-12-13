@@ -119,4 +119,5 @@ cam.destroy(); ego.destroy()
 
 ## 关联技能点
 
-→ `sensors`（传感器硬件）、`e2e-ad`（端到端驾驶）、`cv-det`（感知）、`ad-safety`（功能安全）、`ad-datasets`（数据集）、`data-aug`（域随机化/数据增强）
+→ `sensors`、`e2e-ad`、`cv-det`、`ad-safety`、`ad-datasets`、`data-aug`
+

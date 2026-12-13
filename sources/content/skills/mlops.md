@@ -94,4 +94,5 @@ with mlflow.start_run(run_name="gbdt-v2"):
 
 ## 关联技能点
 
-→ `dist-train`（分布式训练）、`tracing`（LLM 可观测）、`llm-system`（推理系统）、`distribution-shift`（漂移监控）、`hf-stack`（模型托管）
+→ `dist-train`、`tracing`、`llm-system`、`distribution-shift`、`hf-stack`
+

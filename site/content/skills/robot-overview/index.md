@@ -112,4 +112,5 @@ def robot_loop(robot):
 
 ## 关联技能点
 
-→ `robot-sdk`、`ros2`、`coord`、`kinematics`、`ro-kin`、`ro-dyn`、`planning`、`moveit`、`lerobot`
+→ `robot-sdk`、`ros2`、`coord`、`kinematics`、`ro-kin`、`ro-dyn`
+

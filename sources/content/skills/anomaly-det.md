@@ -102,4 +102,5 @@ print("OCSVM 异常数:", (ocs.predict(X) == -1).sum())
 
 ## 关联技能点
 
-→ `ml-cluster`（DBSCAN 噪声点）、`distribution-shift`（分布偏移）、`metrics`（PR-AUC/Recall@K）、`gan-vae`（自编码器重构）、`dl-train`（置信度校准/温度缩放）
+→ `ml-cluster`、`distribution-shift`、`metrics`、`gan-vae`、`dl-train`
+

@@ -201,3 +201,7 @@ print(np.allclose(num_grad, ana_grad, atol=1e-4))  # True
 - [MIT OCW：多元微积分 18.02](https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/)
 - [动手学深度学习：微积分（在线版）](https://zh.d2l.ai/chapter_preliminaries/calculus.html)
 - [Khan Academy：多元微积分](https://www.khanacademy.org/math/multivariable-calculus)
+
+## 关联技能点
+
+→ `math-linear`、`math-prob`、`math-opt`、`math-info`

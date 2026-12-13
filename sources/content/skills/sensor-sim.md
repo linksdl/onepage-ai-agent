@@ -118,4 +118,5 @@ def simulate_lidar(scene, lidar_pose, rays):
 
 ## 关联技能点
 
-→ `sensors`、`sim2real`、`domain-rand`、`synthetic-data`、`s2r-gap`、`cv-feature`、`pointcloud`、`isaac`
+→ `sensors`、`sim2real`、`domain-rand`、`synthetic-data`、`s2r-gap`、`cv-feature`
+

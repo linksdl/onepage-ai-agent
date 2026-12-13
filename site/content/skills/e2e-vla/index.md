@@ -78,4 +78,5 @@ loss = traj_l2(pred, expert) + collision_penalty + comfort_reg
 
 ## 关联技能点
 
-→ `e2e-ad`（端到端自驾基础）、`driving-fm`（驾驶基础模型）、`vla`（VLA 范式）、`world-model`（世界模型）、`traj-pred`（轨迹预测）、`ad-control`（车辆控制）、`ad-datasets`（数据集与闭环评测）
+→ `e2e-ad`、`driving-fm`、`vla`、`world-model`、`traj-pred`、`ad-control`
+

@@ -107,4 +107,5 @@ flowchart TD
 
 ## 关联技能点
 
-`genesis`（生成式仿真）、`isaac`（Isaac 仿真）、`domain-rand`（域随机化）、`ilqr`（轨迹优化）、`rl-lib`（强化学习库）、`generalist-policy`（通用策略基座）、`proprio-fusion`（本体感知融合）、`hri-safety`（人机共处安全）。
+→ `genesis`、`isaac`、`domain-rand`、`ilqr`、`rl-lib`、`generalist-policy`
+

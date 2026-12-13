@@ -162,4 +162,5 @@ $\|\cdot\|_{\mathcal{O}}$ 表示**训练时只考虑已知评分**，只有与�
 
 ## 关联技能点
 
-→ `embedding`（用户/物品向量表示）、`ml-linear`（FM 的线性回归基础）、`loss-func`（MSE/交叉熵/BPR）、`feat-eng`（CTR 特征处理）、`contrastive`（向量召回）
+→ `embedding`、`ml-linear`、`loss-func`、`feat-eng`、`contrastive`
+

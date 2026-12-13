@@ -120,4 +120,5 @@ def decode_action(uniform_action, target_spec):
 
 ## 关联技能点
 
-→ `vla`、`e2e-vla`、`policy-iface`、`retarget`、`dexterous`、`tactile`、`embodied-data`
+→ `vla`、`e2e-vla`、`policy-iface`、`retarget`、`dexterous`、`tactile`
+

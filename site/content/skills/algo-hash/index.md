@@ -83,4 +83,5 @@ flowchart TD
 
 ## 关联技能点
 
-`algo-adv`（LRU/LFU）、`algo-array`（数组）、`algo-complexity`（均摊分析）、`cpp-perf`（缓存与空间）、`data-quality`（去重）、`algo-tree`（红黑树）。
+→ `algo-adv`、`algo-array`、`algo-complexity`、`cpp-perf`、`data-quality`、`algo-tree`
+

@@ -87,3 +87,7 @@ class SegHead(nn.Module):
 - [FCN 论文 (arXiv:1411.4003)](https://arxiv.org/abs/1411.0406)
 - [U-Net 论文 (arXiv:1505.04597)](https://arxiv.org/abs/1505.04597)
 - [Segment Anything (arXiv:2304.02643)](https://arxiv.org/abs/2304.02643)
+
+## 关联技能点
+
+→ `cv-det`、`cv-feature`、`cv-track`、`ocr`、`pointcloud`、`bev`

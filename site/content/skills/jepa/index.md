@@ -94,4 +94,5 @@ flowchart TD
 
 ## 关联技能点
 
-`contrastive`（对比学习）、`dl-gen`（生成模型）、`interactive-sim`（交互式世界仿真）、`vlm`（视觉语言模型）、`generalist-policy`（通用策略基座）、`eval-ml`（机器学习评测）、`dl-tensor`（张量训练基础）。
+→ `contrastive`、`dl-gen`、`interactive-sim`、`vlm`、`generalist-policy`、`eval-ml`
+

@@ -98,4 +98,5 @@ print("NER: BERT 编码 → CRF 约束 → Viterbi 解码")
 
 ## 关联技能点
 
-→ `kg`（知识图谱抽取）、`ie`（信息抽取）、`bert`/`embedding`（预训练表示）、`llm-eval`（评估）、`mt`（序列标注对比）
+→ `kg`、`ie`、`transformer`、`embedding`、`llm-eval`、`mt`
+

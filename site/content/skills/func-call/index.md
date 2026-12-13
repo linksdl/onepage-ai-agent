@@ -132,3 +132,7 @@ Function Calling 提供的是"调用工具"这个原子能力，而 ReAct 把它
 - [ReAct 论文](https://arxiv.org/abs/2210.03629)
 - [LangGraph 官方文档](https://langchain-ai.github.io/langgraph/)
 - [LlamaIndex Agents 文档](https://docs.llamaindex.ai/en/stable/module_guides/delegating/)
+
+## 关联技能点
+
+→ `agent-skills`、`tool-routing`、`sandbox`、`a2a`、`struct-out`、`embedding`

@@ -109,3 +109,7 @@ def nms(boxes, scores, iou_thresh=0.5):
 - [Faster R-CNN 论文 (arXiv:1506.01497)](https://arxiv.org/abs/1506.01497)
 - [SSD 论文 (arXiv:1512.02325)](https://arxiv.org/abs/1512.02325)
 - [DETR 论文 (arXiv:2005.12872)](https://arxiv.org/abs/2005.12872)
+
+## 关联技能点
+
+→ `cv-feature`、`cv-track`、`pointcloud`、`bev`、`depth-est`、`cv-seg`

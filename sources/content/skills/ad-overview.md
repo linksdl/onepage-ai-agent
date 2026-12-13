@@ -500,3 +500,7 @@ V2X（Vehicle-to-Everything）是指车辆与一切事物的通信，包括：
 - [CARLA 仿真器文档](https://carla.readthedocs.io/)
 - [Baidu Apollo 开源平台](https://apollo.auto/)
 - [nuScenes 数据集](https://www.nuscenes.org/)
+
+## 关联技能点
+
+→ `cv-det`、`bev`、`det-3d`、`mot`、`occupancy`、`ad-localization`

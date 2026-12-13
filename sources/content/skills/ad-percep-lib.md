@@ -101,4 +101,5 @@ OpenPCDet 同样用 yaml 配置（`cfgs/`），detectron2 用 `CfgNode` + `@conf
 
 ## 关联技能点
 
-`bev`（BEV 表征）、`lane-det`（车道线检测）、`hd-map`（高精地图）、`radar`（毫米波雷达）、`occ-flow`（占用与光流）、`eval-protocol`（评测协议）、`model-merge`（模型融合）、`latency-tuning`（时延吞吐调优）。
+→ `bev`、`lane-det`、`hd-map`、`radar`、`occ-flow`、`eval-protocol`
+

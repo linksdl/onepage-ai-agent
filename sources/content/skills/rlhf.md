@@ -148,3 +148,7 @@ DeepSeek-R1 的训练流程是这条线的最新注脚：base 模型 → 冷启�
 - [DeepSeek-R1 论文（GRPO + 纯 RL）](https://arxiv.org/abs/2501.12948)
 - [Hugging Face RLHF 教程](https://huggingface.co/learn/llm-course/chapter12/1)
 - [Constitutional AI 论文](https://arxiv.org/abs/2212.08073)
+
+## 关联技能点
+
+→ `sft`、`dpo`、`safety-align`、`rlvr`

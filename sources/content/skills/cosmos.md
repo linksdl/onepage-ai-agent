@@ -84,4 +84,5 @@ flowchart TD
 
 ## 关联技能点
 
-`world-model`（世界模型）、`t2v`（视频生成）、`simd`（仿真）、`domain-rand`（域随机化）、`corner-case`（长尾挖掘）、`closed-loop-eval`（闭环评估）、`3d-gen`（三维生成）、`cpt`（继续预训练）、`train-framework`（训练框架）。
+→ `world-model`、`t2v`、`simd`、`domain-rand`、`corner-case`、`closed-loop-eval`
+

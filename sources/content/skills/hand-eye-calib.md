@@ -99,4 +99,5 @@ print("相机系 → 末端系变换:\n", X)
 
 ## 关联技能点
 
-→ `pose-6d`（6D 位姿估计提供 target2cam）、`ad-projgeo`（针孔模型与 PnP）、`coord`（坐标变换与四元数）、`grasp-6dof`（抓取位姿定位）、`manipulation`（机械臂操作）
+→ `pose-6d`、`ad-projgeo`、`coord`、`grasp-6dof`、`manipulation`
+

@@ -80,4 +80,5 @@ $$L=\alpha\,T^2\,\mathrm{KL}(p_{teacher}\|p_{student})+(1-\alpha)\,\mathrm{CE}(y
 
 ## 关联技能点
 
-`quantization`（模型量化）、`slm`（小语言模型）、`rl-agent`（RL for Agent）、`prompt-eng`（CoT）、`decode-strategy`（temperature）、`cpt`（继续预训练）、`llm-system`（推理系统）、`latency-tuning`（时延吞吐调优）。
+→ `slm`、`rl-agent`、`prompt-eng`、`decode-strategy`、`cpt`、`llm-system`
+

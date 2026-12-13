@@ -117,4 +117,5 @@ flowchart TD
 
 ## 关联技能点
 
-`math-opt`（优化理论）、`gan-vae`（变分自编码）、`rl-agent`（强化学习对齐）、`grpo`（策略优化）、`distill`（知识蒸馏）、`contrastive`（对比学习）、`eval-ml`（机器学习评测）。
+→ `math-opt`、`gan-vae`、`rl-agent`、`grpo`、`distill`、`contrastive`
+

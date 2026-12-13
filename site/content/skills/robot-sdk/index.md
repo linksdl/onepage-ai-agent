@@ -102,4 +102,5 @@ rclpy.init(); rclpy.spin(CmdNode())
 
 ## 关联技能点
 
-→ `jetson`（边缘计算平台）、`isaac`（仿真）、`slam`（定位建图）、`proprio-fusion`（本体感知融合）、`ad-control`（控制基础）、`rlhf-robot`（机器人学习）
+→ `jetson`、`isaac`、`slam`、`proprio-fusion`、`ad-control`、`rlhf-robot`
+

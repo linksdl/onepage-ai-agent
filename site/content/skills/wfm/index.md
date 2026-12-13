@@ -118,4 +118,5 @@ def wfm_rollout(wfm, initial_frame, actions, horizon):
 
 ## 关联技能点
 
-→ `cosmos`、`world-model`、`unified-ugp`、`video-tokenizer`、`synthetic-data`、`sim2real`、`planning`
+→ `cosmos`、`world-model`、`unified-ugp`、`video-tokenizer`、`synthetic-data`、`sim2real`
+

@@ -90,4 +90,5 @@ print(dyn)
 
 ## 关联技能点
 
-→ `mm-fusion`（多模态融合）、`cv-det`（检测）、`cv-track`（跟踪）、`kalman`（滤波）、`sensors`（传感器）、`ad-localization`（定位）
+→ `mm-fusion`、`cv-det`、`cv-track`、`slam`、`sensors`、`ad-localization`
+

@@ -120,4 +120,5 @@ Trainer(model=model, args=args, train_dataset=ds).train()
 
 ## 关联技能点
 
-→ `lora`（LoRA 原理）、`dpo`（偏好对齐）、`rlhf`（RLHF）、`dist-train`（分布式）、`sft`（指令微调）、`vla`/`llm-eval`（模型来源与评估）
+→ `lora`、`dpo`、`rlhf`、`dist-train`、`sft`、`vla`
+

@@ -87,4 +87,5 @@ def ngram_precision(cand, ref, n=4):
 
 ## 关联技能点
 
-→ `tf-attention`（注意力机制）、`transformer`（Transformer 架构）、`decode-strategy`（Beam Search）、`tokenization`（分词与词表）、`summ`（摘要对照）、`metrics`（评估指标）
+→ `tf-attention`、`transformer`、`decode-strategy`、`tokenization`、`summ`、`metrics`
+

@@ -135,4 +135,5 @@ flowchart TD
 
 ## 关联技能点
 
-`guardrails`（护栏设计）、`prompt-eng`（提示工程）、`eval-protocol`（评测协议）、`agent-eval`（Agent 评测）、`hitl`（人工确认门）、`data-quality`（数据质量）、`tracing`（追踪）。
+→ `guardrails`、`prompt-eng`、`eval-protocol`、`agent-eval`、`hitl`、`data-quality`
+

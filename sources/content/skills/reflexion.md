@@ -114,4 +114,5 @@ def solve_with_reflexion(task, max_trials=3):
 
 ## 关联技能点
 
-→ `react`、`memory`、`agent-framework`、`agent-eval`、`agent-skills`、`rl-agent`、`prompt-eng`、`llm`、`code-as-action`
+→ `react`、`memory`、`agent-framework`、`agent-eval`、`agent-skills`、`rl-agent`
+

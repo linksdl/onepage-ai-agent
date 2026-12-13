@@ -115,4 +115,5 @@ cat "$OUT/summary.txt"
 
 ## 关联技能点
 
-→ `linux`、`python`、`git`、`docker`、`k8s`、`observability`、`sandbox`、`data-pipeline`
+→ `linux`、`python`、`git`、`docker`、`k8s`、`observability`
+

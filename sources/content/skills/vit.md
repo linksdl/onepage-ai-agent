@@ -100,4 +100,5 @@ class PatchEmbed(nn.Module):
 
 ## 关联技能点
 
-→ `tf-attention`（注意力机制）、`tf-pos`（位置编码）、`conv`/`dl-cnn`（CNN 对比）、`vlm`/`omni`（视觉编码器）、`cv-det`/`cv-seg`（下游任务）、`contrastive`（自监督）
+→ `tf-attention`、`tf-pos`、`dl-cnn`、`vlm`、`omni`、`cv-det`
+

@@ -86,4 +86,5 @@ flowchart TD
 
 ## 关联技能点
 
-`agent-product`（Agent 产品架构）、`ad-safety`（功能安全与法规）、`algo-arch`（算法选型）、`bench-embodied`（具身评测基准）、`cross-embod`（跨本体混训）、`embodied-scaling`（具身缩放）、`ad-guardrail`（安全护栏）、`data-loop`（数据闭环）、`contact-mech`（接触力学）。
+→ `agent-product`、`ad-safety`、`algo-arch`、`bench-embodied`、`cross-embod`、`embodied-scaling`
+

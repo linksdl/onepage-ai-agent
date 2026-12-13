@@ -129,4 +129,5 @@ def inside_support_polygon(zmp, foot_polygon, margin=0.02):
 
 ## 关联技能点
 
-→ `humanoid`、`humanoid-wholebody`、`motion-control`、`ro-control`、`contact-mech`、`planning`、`kinematics`、`sim2real`
+→ `humanoid`、`humanoid-wholebody`、`motion-control`、`ro-control`、`contact-mech`、`planning`
+

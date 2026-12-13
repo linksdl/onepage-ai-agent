@@ -384,3 +384,7 @@ ruff + pytest + pre-commit，从"会写"到"能交付"）**。
 - [Python 官方文档](https://docs.python.org/3/)
 - [cppreference](https://en.cppreference.com/)
 - [Rust 官方教材](https://doc.rust-lang.org/book/)
+
+## 关联技能点
+
+→ `pt-data`、`cpp`、`pt-autograd`、`pt-amp`、`pt-ckpt`、`pytorch`

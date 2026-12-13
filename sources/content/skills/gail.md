@@ -118,4 +118,5 @@ flowchart TD
 
 ## 关联技能点
 
-`il`（模仿学习）、`dagger`（DAgger）、`rl-agent`（RL for Agent）、`algo-adv`（策略梯度）、`decision`（决策建模）、`demo-aug`（演示增广）、`offline-rl`（离线强化学习）、`eval-protocol`（评测协议）。
+→ `il`、`dagger`、`rl-agent`、`algo-adv`、`decision`、`demo-aug`
+

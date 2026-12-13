@@ -78,4 +78,5 @@ flowchart TD
 
 ## 关联技能点
 
-`ros`（机器人系统）、`ad-control`（车辆/运动控制）、`ad-hw`（硬件平台）、`can-tools`（车载总线）、`proprio-fusion`（本体感受融合）、`coord`（坐标变换）、`deploy-codesign`（部署共设计）、`isaac`（机器人仿真）。
+→ `ad-control`、`ad-hw`、`can-tools`、`proprio-fusion`、`coord`、`deploy-codesign`
+

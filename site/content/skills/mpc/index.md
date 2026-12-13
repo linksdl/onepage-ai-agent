@@ -56,3 +56,7 @@ Outline
 
 - [Modern Robotics 控制章节](https://modernrobotics.northwestern.edu/)
 - [MPC 综述 (arXiv:1907.06709)](https://arxiv.org/abs/1907.06709)
+
+## 关联技能点
+
+→ `motion-control`、`ro-control`、`contact-mech`、`planning`、`retarget`

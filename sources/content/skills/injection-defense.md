@@ -127,4 +127,5 @@ flowchart TD
 
 ## 关联技能点
 
-`guardrails`（护栏设计）、`agent-safety`（Agent 安全）、`prompt-eng`（提示工程）、`hallucination`（幻觉抑制）、`hitl`（人工确认门）、`harness`（Agent Harness 工程）、`data-quality`（数据质量）。
+→ `guardrails`、`agent-safety`、`prompt-eng`、`hallucination`、`hitl`、`harness`
+

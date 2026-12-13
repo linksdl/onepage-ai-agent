@@ -112,4 +112,5 @@ VAE 假设数据由隐变量生成：`z ~ p(z)`，`x ~ p(x|z)`。由于真实后
 
 ## 关联技能点
 
-`dl-gen`（生成模型）、`flow-match`（流匹配）、`t2i`（文生图）、`video-underst`（视频理解）、`contrastive`（对比学习）、`eval-ml`（机器学习评测）、`dl-tensor`（张量与训练基础）。
+→ `dl-gen`、`flow-match`、`t2i`、`video-underst`、`contrastive`、`eval-ml`
+

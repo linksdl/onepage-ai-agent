@@ -82,4 +82,5 @@ def deep_research(question, max_rounds=8):
 
 ## 关联技能点
 
-→ `planning`（任务分解）、`reflection`（反思循环）、`rag`（检索增强）、`multi-agent`（多 Agent 协作）、`ctx-window`（上下文管理）、`tracing`（全链路追踪）、`agent-eval`（Agent 评测）
+→ `planning`、`reflection`、`rag`、`multi-agent`、`ctx-window`、`tracing`
+

@@ -91,4 +91,5 @@ flowchart TD
 
 ## 关联技能点
 
-`consensus`（一致性裁决）、`agent-framework`（Agent 框架工程）、`agent-handoff`（任务交接）、`a2a`（协作协议）、`tracing`（可观测性）、`agent-safety`（Agent 安全）、`3d-llm`（执行前重验）。
+→ `consensus`、`agent-framework`、`agent-handoff`、`a2a`、`tracing`、`agent-safety`
+

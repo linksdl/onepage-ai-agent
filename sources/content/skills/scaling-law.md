@@ -92,4 +92,5 @@ print(f"参数约 {N:.2e}, token 约 {D:.2e}")
 
 ## 关联技能点
 
-→ `dist-train`（分布式训练）、`data-quality`（数据质量）、`data-synth`（合成数据）、`slm`（小模型）、`llm-system`（推理成本）、`pretrain`（预训练）
+→ `dist-train`、`data-quality`、`synthetic-data`、`slm`、`llm-system`、`pt-data`
+

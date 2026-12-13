@@ -112,4 +112,5 @@ def spearman_from_scores(sim_scores, real_scores):
 
 ## 关联技能点
 
-→ `sim2real`、`domain-rand`、`sensor-sim`、`synthetic-data`、`physics-eval`、`eval-protocol`、`closed-loop-eval`、`mujoco`
+→ `sim2real`、`domain-rand`、`sensor-sim`、`synthetic-data`、`physics-eval`、`eval-protocol`
+

@@ -81,4 +81,5 @@ DST 维护对话的**信念状态**（belief state）：用户意图 + 槽位-�
 
 ## 关联技能点
 
-`ctx-window`（上下文窗口管理）、`ctx-compress`（上下文压缩）、`agent-framework`（Agent 框架工程）、`agent-handoff`（任务交接）、`prompt-eng`（提示词工程）、`mcp`（工具协议）、`decode-strategy`（解码策略）、`tracing`（可观测性）。
+→ `ctx-window`、`ctx-compress`、`agent-framework`、`agent-handoff`、`prompt-eng`、`mcp`
+

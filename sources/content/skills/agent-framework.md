@@ -83,4 +83,5 @@ flowchart TD
 
 ## 关联技能点
 
-`agent-handoff`（任务交接）、`agent-eval`（Agent 评测）、`agent-product`（Agent 产品架构）、`a2a`（协作协议）、`mcp`（工具协议）、`tracing`（可观测性）、`prompt-eng`（提示词工程）。
+→ `agent-handoff`、`agent-eval`、`agent-product`、`a2a`、`mcp`、`tracing`
+

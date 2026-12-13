@@ -91,4 +91,5 @@ $$d_{des}=d_0+T\cdot v$$
 
 ## 关联技能点
 
-`ad-filter`（状态估计）、`slam`（定位）、`ad-control` 之外见 `ad-guardrail`（安全兜底）、`ad-hw`（线控执行）、`ad-percep-lib`（感知）、`ros`（机器人系统）、`mpc`（模型预测控制）。
+→ `ad-filter`、`slam`、`ad-guardrail`、`ad-hw`、`ad-percep-lib`、`mpc`
+

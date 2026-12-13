@@ -85,4 +85,5 @@ flowchart TD
 
 ## 关联技能点
 
-`lam`（潜在动作模型）、`cross-embod`（跨本体混训）、`embodied-data`（具身数据体系）、`pose-6dof`（位姿估计）、`depth-est`（深度估计）、`demo-aug`（演示增广）、`dexterous`（灵巧手）、`data-quality`（数据质量）。
+→ `lam`、`cross-embod`、`embodied-data`、`depth-est`、`demo-aug`、`dexterous`
+

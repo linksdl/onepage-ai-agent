@@ -71,3 +71,4 @@ def pick_nav_goal(target_obj, candidates, arm_reach=0.8):
 ## 关联技能点
 
 → `mobile-robots`、`manipulation`、`path-planning`、`slam`、`motion-control`、`teleop`
+

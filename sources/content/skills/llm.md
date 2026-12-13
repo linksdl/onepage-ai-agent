@@ -107,4 +107,5 @@ RT-2/OpenVLA 一类工作说明，VLM 预训练语义可迁移到机器人控制
 
 ## 关联技能点
 
-`llm-eval`（大模型评测）、`llm-system`（大模型系统）、`ft-tools`（微调工具）、`dpo`（偏好优化）、`grpo`（策略优化）、`vlm`（视觉语言模型）、`generalist-policy`（通用策略基座）、`agent-framework`（Agent 框架）。
+→ `llm-eval`、`llm-system`、`ft-tools`、`dpo`、`grpo`、`vlm`
+

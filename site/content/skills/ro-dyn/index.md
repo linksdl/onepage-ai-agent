@@ -133,4 +133,5 @@ def contact_dynamics(robot, q, dq, tau, Jc, lambda_c):
 
 ## 关联技能点
 
-→ `math-calc`、`ro-diffgeo`、`ro-kin`、`ro-control`、`contact-mech`、`robot-numopt`、`physics-eval`、`sim2real`
+→ `math-calc`、`ro-diffgeo`、`ro-kin`、`ro-control`、`contact-mech`、`robot-numopt`
+

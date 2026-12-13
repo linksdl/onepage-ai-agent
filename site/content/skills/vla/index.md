@@ -107,3 +107,7 @@ $$
 - [OpenVLA 论文](https://arxiv.org/abs/2406.09246)
 - [π0 / Flow Matching 策略论文](https://arxiv.org/abs/2412.02637)
 - [SmolVLA 论文](https://arxiv.org/abs/2506.01844)
+
+## 关联技能点
+
+→ `il`、`rl-robot`、`embodied-data`、`e2e-vla`、`world-model`、`e2e-ad`

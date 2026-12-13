@@ -88,4 +88,5 @@ def cascade_route(query, cache, small, large, conf_threshold=0.8, budget=1.0):
 
 ## 关联技能点
 
-→ `semantic-cache`（语义缓存）、`llm-eval`（评测）、`observability`（可观测性）、`tracing`（全链路追踪）、`vllm`（推理服务）、`think-budget`（思考预算）、`cost-ctrl`（成本控制）
+→ `semantic-cache`、`llm-eval`、`observability`、`tracing`、`vllm`、`think-budget`
+

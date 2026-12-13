@@ -96,4 +96,5 @@ success = check_lift_and_force()             # 抬起 + 力反馈确认
 
 ## 关联技能点
 
-`pose-6dof`（位姿估计）、`dexterous`（灵巧手）、`coord`（坐标变换）、`domain-rand`（域随机化）、`il`（模仿学习）、`rl-robot`（机器人 RL）、`proprio-fusion`（本体感受融合）。
+→ `dexterous`、`coord`、`domain-rand`、`il`、`rl-robot`、`proprio-fusion`
+

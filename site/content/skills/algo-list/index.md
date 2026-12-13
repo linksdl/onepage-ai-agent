@@ -100,4 +100,5 @@ def reverse(head):
 
 ## 关联技能点
 
-`algo-array`（数组）、`algo-adv`（LRU/LFU、跳表思想）、`algo-tree`（红黑树对比）、`algo-stack`（栈/队列）、`algo-complexity`（复杂度分析）、`cpp-stl`（C++ 标准库）。
+→ `algo-array`、`algo-adv`、`algo-tree`、`algo-stack`、`algo-complexity`
+

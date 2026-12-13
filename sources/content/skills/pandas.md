@@ -95,3 +95,7 @@ avg_price = data.groupby('Alley')['Price'].mean()
 - [Pandas 官方文档](https://pandas.pydata.org/docs/)
 - [动手学深度学习：数据预处理（在线版）](https://zh.d2l.ai/chapter_preliminaries/pandas.html)
 - [scikit-learn 官方文档 —— 数据预处理](https://scikit-learn.org/stable/modules/preprocessing.html)
+
+## 关联技能点
+
+→ `linux`、`shell`、`python`、`numpy`、`docker`

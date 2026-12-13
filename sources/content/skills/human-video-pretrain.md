@@ -101,4 +101,5 @@ flowchart TD
 
 ## 关联技能点
 
-`embodied-data`（具身数据）、`cross-embod`（跨本体学习）、`il`（模仿学习）、`vlm`（视觉语言模型）、`data-pipeline`（数据管线）、`generalist-policy`（通用策略基座）、`humanoid`（人形机器人）、`data-quality`（数据质量）。
+→ `embodied-data`、`cross-embod`、`il`、`vlm`、`data-pipeline`、`generalist-policy`
+

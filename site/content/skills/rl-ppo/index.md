@@ -125,4 +125,5 @@ def ppo_clip_loss(logp, old_logp, adv, eps=0.2, vf_coef=0.5, ent_coef=0.01):
 
 ## 关联技能点
 
-→ `rl-pg`、`rl-mdp`、`a2c`、`rl-lib`、`rl-agent`、`dpo`、`grpo`、`rlhf`、`model-rl`
+→ `rl-pg`、`rl-mdp`、`a2c`、`rl-lib`、`rl-agent`、`dpo`
+

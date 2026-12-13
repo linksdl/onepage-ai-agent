@@ -118,4 +118,5 @@ def project_to_constraint(qdot, A):
 
 ## 关联技能点
 
-→ `math-linear`、`math-calc`、`coord`、`ro-lie`、`ro-kin`、`ro-dyn`、`kinematics`、`robot-numopt`
+→ `math-linear`、`math-calc`、`coord`、`ro-lie`、`ro-kin`、`ro-dyn`
+

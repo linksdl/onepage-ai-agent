@@ -87,4 +87,5 @@ VLA 模型（如 RT-2、OpenVLA）把视觉-语言预训练知识迁移到机器
 
 ## 关联技能点
 
-`openvla`（开源 VLA）、`rt-2`（视觉语言动作）、`vlm`（视觉语言模型）、`lam`（潜在动作模型）、`il`（模仿学习）、`act`（动作分块）、`lerobot`（机器人工具库）、`proprio-fusion`（本体感受融合）、`bench-embodied`（具身评测基准）。
+→ `vlm`、`lam`、`il`、`act`、`lerobot`、`proprio-fusion`
+

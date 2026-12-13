@@ -89,4 +89,5 @@ flowchart TD
 
 ## 关联技能点
 
-`eval-protocol`（评测协议）、`agent-framework`（Agent 框架工程）、`tracing`（可观测性）、`agent-product`（Agent 产品架构）、`rl-agent`（RL for Agent）、`llm-system`（推理系统）、`cost-ctrl`（成本治理）。
+→ `eval-protocol`、`agent-framework`、`tracing`、`agent-product`、`rl-agent`、`llm-system`
+

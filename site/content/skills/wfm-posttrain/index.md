@@ -115,4 +115,5 @@ def posttrain_wfm(base_wfm, data, adapter="lora"):
 
 ## 关联技能点
 
-→ `wfm`、`wfm-native-pretrain`、`cosmos`、`world-model`、`sft-data`、`synthetic-data`、`sim2real`、`eval-protocol`
+→ `wfm`、`wfm-native-pretrain`、`cosmos`、`world-model`、`sft-data`、`synthetic-data`
+

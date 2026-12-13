@@ -140,3 +140,7 @@ with torch.inference_mode():
 - [PyTorch 官方教程 —— AUTOMATIC DIFFERENTIATION](https://pytorch.org/tutorials/beginner/blitz/autograd_tutorial.html)
 - [PyTorch 官方文档 —— torch.autograd](https://pytorch.org/docs/stable/autograd.html)
 - [动手学深度学习 —— 自动微分](https://d2l.ai/chapter_preliminaries/autograd.html)
+
+## 关联技能点
+
+→ `dl-matrixcalc`、`dl-cnn`、`dl-rnn`、`transformer`、`norm`

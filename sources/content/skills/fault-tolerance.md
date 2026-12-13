@@ -83,4 +83,5 @@ flowchart TD
 
 ## 关联技能点
 
-`fault-recovery`（故障恢复与重试）、`ethercat`（实时总线）、`ad-hw`（硬件平台）、`ad-safety`（功能安全）、`agent-handoff`（幂等状态迁移）、`a2a`（幂等交接）、`tracing`（可观测性）、`go-lang`（并发服务实践）。
+→ `fault-recovery`、`ethercat`、`ad-hw`、`ad-safety`、`agent-handoff`、`a2a`
+

@@ -75,4 +75,5 @@ flowchart TD
 
 ## 关联技能点
 
-→ `data-quality`（质量评估）、`slam`（位姿配准）、`cv-det`（检测）、`vlm`（打标模型）、`distill`（蒸馏）、`semi-sup`（半监督）、`data-synth`（数据合成）
+→ `data-quality`、`slam`、`cv-det`、`vlm`、`distill`、`semi-sup`
+

@@ -124,4 +124,5 @@ def dispatch(task, worker_pool, budget):
 
 ## 关联技能点
 
-→ `agent-framework`、`agent-handoff`、`multi-agent`、`state-machine`、`sandbox`、`tool-routing`、`observability`、`a2a`
+→ `agent-framework`、`agent-handoff`、`multi-agent`、`state-machine`、`sandbox`、`tool-routing`
+

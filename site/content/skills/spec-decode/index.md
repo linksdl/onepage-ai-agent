@@ -133,4 +133,5 @@ def speculative_step(prefix, draft_model, target_model, gamma=5, rng=None):
 
 ## 关联技能点
 
-→ `llm`、`vllm`、`quant`、`onnx-trt`、`triton`、`fast-token`、`decode-strategy`、`edge-infer`
+→ `llm`、`vllm`、`quant`、`onnx-trt`、`triton`、`fast-token`
+

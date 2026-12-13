@@ -94,4 +94,5 @@ $$\min_G\max_D\ \mathbb{E}_{x\sim p_{data}}[\log D(x)]+\mathbb{E}_{z\sim p(z)}[\
 
 ## 关联技能点
 
-`dp`（Diffusion Policy）、`diffusion-rl`（扩散策略 RL 微调）、`t2i`（文生图）、`t2v`（视频生成）、`dl-num`（数值方法）、`dl-tensor`（张量运算）、`ad-proc`（概率与随机过程）、`distill`（知识蒸馏）。
+→ `dp`、`diffusion-rl`、`t2i`、`t2v`、`dl-num`、`dl-tensor`
+

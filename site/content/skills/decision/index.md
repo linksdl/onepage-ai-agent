@@ -83,4 +83,5 @@ POMDP $\langle S,A,O,T,Z,R,\gamma\rangle$：状态、动作、观测、转移、
 
 ## 关联技能点
 
-`ad-trajopt`（轨迹规划）、`behavior-pred`（行为预测）、`ad-proc`（概率与随机过程）、`ad-guardrail`（安全护栏）、`ad-interpret`（可解释性）、`rl-agent`（RL for Agent）、`closed-loop-eval`（闭环评估）、`deploy-codesign`（部署共设计）。
+→ `ad-trajopt`、`behavior-pred`、`ad-proc`、`ad-guardrail`、`ad-interpret`、`rl-agent`
+

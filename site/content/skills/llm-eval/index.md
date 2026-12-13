@@ -160,4 +160,5 @@ flowchart TD
 
 ## 关联技能点
 
-`eval-ml`（机器学习评测）、`eval-protocol`（评测协议）、`agent-eval`（Agent 评测）、`hallucination`（幻觉抑制）、`llm-system`（大模型系统）、`data-quality`（数据质量）、`grpo`（策略优化）。
+→ `eval-ml`、`eval-protocol`、`agent-eval`、`hallucination`、`llm-system`、`data-quality`
+

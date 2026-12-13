@@ -93,4 +93,5 @@ flowchart TD
 
 ## 关联技能点
 
-`algo-array`（数组与双指针）、`algo-divide`（分治）、`algo-backtrack`（回溯）、`algo-adv`（高级数据结构）、`cpp-perf`（C++ 性能调优）、`ml-math`（数学基础）。
+→ `algo-array`、`algo-divide`、`algo-backtrack`、`algo-adv`、`cpp-perf`
+

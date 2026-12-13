@@ -139,4 +139,5 @@ flowchart TD
 
 ## 关联技能点
 
-`data-quality`（数据质量）、`prompt-eng`（提示工程）、`ft-tools`（微调工具）、`domain-llm`（领域大模型）、`eval-ml`（机器学习评测）、`data-pipeline`（数据管线）、`hallucination`（幻觉抑制）。
+→ `data-quality`、`prompt-eng`、`ft-tools`、`domain-llm`、`eval-ml`、`data-pipeline`
+

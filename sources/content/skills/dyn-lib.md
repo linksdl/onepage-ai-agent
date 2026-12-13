@@ -89,4 +89,5 @@ print(tau)
 
 ## 关联技能点
 
-→ `ad-geo`（旋转/坐标）、`robot-sdk`（本体控制）、`isaac`/`gazebo`（仿真）、`ad-control`（控制）、`rl-robot`（机器人 RL）、`policy-iface`（控制接口）
+→ `ad-geo`、`robot-sdk`、`isaac`、`gazebo`、`ad-control`、`rl-robot`
+

@@ -84,4 +84,5 @@ flowchart TD
 
 ## 关联技能点
 
-`prompt-eng`（提示词工程）、`offline-rl`（离线 RL）、`a2c`（Actor-Critic）、`dqn`（DQN）、`agent-lowcode`（低代码 Agent）、`eval-protocol`（评测协议）、`tracing`（可观测性）、`tool-use`（工具调用）。
+→ `prompt-eng`、`offline-rl`、`a2c`、`dqn`、`agent-lowcode`、`eval-protocol`
+

@@ -105,4 +105,5 @@ def sarsa_update(Q, s, a, r, s_next, a_next, alpha=0.1, gamma=0.99):
 
 ## 关联技能点
 
-→ `rl-mdp`（MDP 与 Bellman 方程）、`rl-pg`（策略梯度与 GAE）、`dqn`（Q-learning 与 DQN）、`rl-ppo`（PPO）、`ad-filter`（贝叶斯滤波对照）
+→ `rl-mdp`、`rl-pg`、`dqn`、`rl-ppo`、`ad-filter`
+

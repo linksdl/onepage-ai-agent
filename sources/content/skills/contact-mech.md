@@ -75,4 +75,5 @@ flowchart TD
 
 ## 关联技能点
 
-`grasp-6dof`（6DoF 抓取）、`dexterous`（灵巧手）、`ad-control`（力控/柔顺）、`simd`（仿真）、`domain-rand`（域随机化）、`artic-obj`（铰接物体操作）、`proprio-fusion`（触觉/本体感受融合）、`ad-trajopt`（力分配优化）。
+→ `grasp-6dof`、`dexterous`、`ad-control`、`simd`、`domain-rand`、`artic-obj`
+

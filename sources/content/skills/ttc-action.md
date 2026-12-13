@@ -120,4 +120,5 @@ def best_of_n_actions(policy, value_fn, verifier, obs, n=8):
 
 ## 关联技能点
 
-→ `think-budget`、`reasoning-train`、`vla`、`policy-iface`、`safety-layer`、`rl-robot`、`sim2real`、`eval-protocol`
+→ `think-budget`、`reasoning-train`、`vla`、`policy-iface`、`safety-layer`、`rl-robot`
+

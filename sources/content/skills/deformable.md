@@ -75,4 +75,5 @@ flowchart TD
 
 ## 关联技能点
 
-`grasp-6dof`（6DoF 抓取）、`artic-obj`（铰接物体操作）、`gnn`（图神经网络）、`simd`（仿真）、`domain-rand`（域随机化）、`act`（动作分块）、`bench-embodied`（具身评测基准）、`cv-feature`（视觉特征）。
+→ `grasp-6dof`、`artic-obj`、`gnn`、`simd`、`domain-rand`、`act`
+

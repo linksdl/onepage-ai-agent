@@ -88,4 +88,5 @@ def compute_reward(obs, action, cmd, dt):
 
 ## 关联技能点
 
-→ `rl-ppo`（PPO 训练核心）、`domain-rand`（域随机化）、`sysid`（系统辨识）、`mobile-robots`（四足步态与 WBC）、`ro-dyn`（动力学建模）、`digital-twin`（Sim2Real 数字孪生）
+→ `rl-ppo`、`domain-rand`、`sysid`、`mobile-robots`、`ro-dyn`、`digital-twin`
+

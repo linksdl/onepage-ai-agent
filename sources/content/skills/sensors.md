@@ -110,4 +110,5 @@ def reprojection_error(points_3d, pixels, K, T_cam_base, dist_coeff):
 
 ## 关联技能点
 
-→ `coord`、`multisensor-calib`、`sensor-sim`、`bev`、`radar`、`pointcloud`、`depth-est`、`ad-percep-lib`
+→ `coord`、`multisensor-calib`、`sensor-sim`、`bev`、`radar`、`pointcloud`
+

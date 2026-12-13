@@ -79,4 +79,5 @@ flowchart TD
 
 ## 关联技能点
 
-`grasp-6dof`（6DoF 抓取）、`pose-6dof`（位姿估计）、`coord`（坐标变换）、`domain-rand`（域随机化）、`simd`（仿真）、`dexterous`（灵巧手）、`bench-embodied`（具身评测基准）、`ros`（机器人系统）。
+→ `grasp-6dof`、`coord`、`domain-rand`、`simd`、`dexterous`、`bench-embodied`
+

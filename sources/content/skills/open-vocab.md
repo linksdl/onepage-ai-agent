@@ -72,3 +72,4 @@ pred = labels[probs.argmax()]
 ## 关联技能点
 
 → `vlm`、`cv-det`、`cv-seg`、`embedding`、`transformer`
+

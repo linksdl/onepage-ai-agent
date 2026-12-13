@@ -83,4 +83,5 @@ flowchart TD
 
 ## 关联技能点
 
-`data-quality`（数据质量）、`active-percep`（主动感知）、`distribution-shift`（分布偏移）、`simd`（仿真）、`domain-rand`（域随机化）、`closed-loop-eval`（闭环评估）、`auto-labeling`（自动标注）、`eval-protocol`（评测协议）。
+→ `data-quality`、`active-percep`、`distribution-shift`、`simd`、`domain-rand`、`closed-loop-eval`
+

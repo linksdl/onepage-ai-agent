@@ -123,4 +123,5 @@ def safety_filter(action, state, limits):
 
 ## 关联技能点
 
-→ `risk-pred`、`rt-loop`、`ros2`、`motion-control`、`ro-control`、`ad-control`、`hri-safety`、`safety-align`、`policy-iface`
+→ `risk-pred`、`rt-loop`、`ros2`、`motion-control`、`ro-control`、`ad-control`
+

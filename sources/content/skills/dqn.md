@@ -95,4 +95,5 @@ def dqn_loss(q_net, target_net, batch, gamma=0.99):
 
 ## 关联技能点
 
-→ `rl-mdp`（MDP 基础）、`a2c`（策略梯度对比）、`sac`（连续动作）、`rl-lib`（框架）、`dqn`→`q-learning`（表格方法）
+→ `rl-mdp`、`a2c`、`sac`、`rl-lib`
+

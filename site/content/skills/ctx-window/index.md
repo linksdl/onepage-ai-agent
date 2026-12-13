@@ -88,4 +88,5 @@ flowchart TD
 
 ## 关联技能点
 
-`ctx-compress`（上下文压缩）、`prompt-eng`（提示词工程）、`agent-handoff`（任务交接）、`agent-safety`（注入防护）、`agent-skills`（渐进式披露）、`llm-system`（检索增强）、`tracing`（可观测性）。
+→ `ctx-compress`、`prompt-eng`、`agent-handoff`、`agent-safety`、`agent-skills`、`llm-system`
+

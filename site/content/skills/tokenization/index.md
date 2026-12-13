@@ -115,4 +115,5 @@ print([tok.decode([i]) for i in ids])
 
 ## 关联技能点
 
-→ `llm`、`transformer`、`embedding`、`prompt-eng`、`quant`、`pt-data`、`scaling-law`、`vllm`
+→ `llm`、`transformer`、`embedding`、`prompt-eng`、`quant`、`pt-data`
+

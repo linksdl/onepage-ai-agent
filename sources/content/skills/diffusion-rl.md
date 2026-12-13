@@ -71,4 +71,5 @@ PPO 等策略梯度需要策略的**可计算对数概率** $\log \pi_\theta(a|s
 
 ## 关联技能点
 
-`dp`（Diffusion Policy）、`diffusion-policy`（扩散策略）、`rl-agent`（RL for Agent）、`a2c`（Actor-Critic/PPO）、`offline-rl`（离线 RL）、`il`（模仿学习）、`eval-protocol`（评测协议）、`dl-gen`（生成模型数学）。
+→ `dp`、`rl-agent`、`a2c`、`offline-rl`、`il`、`eval-protocol`
+

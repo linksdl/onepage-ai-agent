@@ -104,4 +104,5 @@ for i, batch in enumerate(loader):
 
 ## 关联技能点
 
-→ `dist-train`（分布式/分片）、`cuda`（GPU 显存模型）、`quant`（量化省显存）、`init`（初始化）、`mlops`（checkpoint 管理）、`llm-system`（推理显存）
+→ `dist-train`、`cuda`、`quant`、`init`、`mlops`、`llm-system`
+

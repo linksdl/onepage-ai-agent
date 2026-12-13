@@ -81,4 +81,5 @@ flowchart TD
 
 ## 关联技能点
 
-`data-loop`（数据闭环体系）、`data-quality`（数据质量）、`data-pipeline`（预训练数据工程）、`corner-case`（长尾挖掘）、`distribution-shift`（分布偏移）、`eval-protocol`（评测协议）、`active-percep`（主动感知）、`algo-arch`（算法选型）。
+→ `data-loop`、`data-quality`、`data-pipeline`、`corner-case`、`distribution-shift`、`eval-protocol`
+

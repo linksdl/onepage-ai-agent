@@ -86,4 +86,5 @@ flowchart TD
 
 ## 关联技能点
 
-`traj-pred`（轨迹预测）、`ad-trajopt`（轨迹规划）、`ad-proc`（概率与随机过程）、`hd-map`（高精地图）、`ad-percep-lib`（感知框架）、`ad-guardrail`（安全护栏）、`gnn`（图神经网络）、`diffusion-policy`（扩散策略）。
+→ `traj-pred`、`ad-trajopt`、`ad-proc`、`hd-map`、`ad-percep-lib`、`ad-guardrail`
+

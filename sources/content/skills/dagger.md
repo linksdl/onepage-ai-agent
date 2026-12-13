@@ -95,4 +95,5 @@ DAgger 与 ACT 从不同角度缓解 BC 问题，可结合。
 
 ## 关联技能点
 
-`il`（模仿学习）、`act`（动作分块）、`offline-rl`（离线 RL）、`simd`（仿真）、`domain-rand`（域随机化）、`agent-safety`（安全探索）、`data-quality`（数据质量）、`lam`（潜在动作模型）。
+→ `il`、`act`、`offline-rl`、`simd`、`domain-rand`、`agent-safety`
+

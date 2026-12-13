@@ -108,4 +108,5 @@ def encode_video(frames, encoder, quantizer=None):
 
 ## 关联技能点
 
-→ `video-underst`、`vis-token`、`cosmos`、`transformer`、`quant`、`embedding`、`diffusion`、`video-curation`
+→ `video-underst`、`vis-token`、`cosmos`、`transformer`、`quant`、`embedding`
+

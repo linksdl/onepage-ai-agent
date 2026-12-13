@@ -104,4 +104,5 @@ video = vae.decode(z)                   # 时空VAE解码回像素 [B,T,3,H,W]
 
 ## 关联技能点
 
-→ `diffusion`（扩散基础）、`t2i`（文生图）、`gan-vae`（VAE 压缩）、`tf-attention`（注意力机制）、`video-underst`（视频理解）、`data-synth`（数据合成）
+→ `diffusion`、`t2i`、`gan-vae`、`tf-attention`、`video-underst`、`synthetic-data`
+

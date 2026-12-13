@@ -98,4 +98,5 @@ def maml_step(model, tasks, inner_lr=0.01, meta_lr=1e-3):
 
 ## 关联技能点
 
-→ `rl-mdp`（任务分布视角）、`sft-data`（数据构造）、`prompt-eng`（上下文学习对照）、`llm`（预训练初始化对照）、`distribution-shift`（分布偏移与域适应）
+→ `rl-mdp`、`sft-data`、`prompt-eng`、`llm`、`distribution-shift`
+

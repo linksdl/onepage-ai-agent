@@ -119,4 +119,5 @@ Mamba 不直接“优于”Transformer。对于需要精确回溯、复杂推理
 
 ## 关联技能点
 
-`llm`（大模型流程）、`long-ctx`（长上下文）、`infer-kv`（KV 优化）、`fast-token`（高效推理）、`dl-tensor`（张量训练基础）、`simd`（并行计算）、`llm-system`（大模型系统）。
+→ `llm`、`long-ctx`、`infer-kv`、`fast-token`、`dl-tensor`、`simd`
+
