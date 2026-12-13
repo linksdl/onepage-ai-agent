@@ -77,7 +77,6 @@ def main():
     pending_courses = [
         ("《深度学习》花书 12 章 PDF", "AI Basics/DeepLearning-master", "已读，未 1:1 进技能正文"),
         ("《强化学习》RLbook2020", "RL Books/RLbook2020.pdf", "未处理"),
-        ("吴恩达 LLM 系列课程", "Learning/LLMs-Interview/课程 与 LLMs/llm-cookbook", "未进技能正文"),
         ("自动驾驶课程库", "AutoDrive/*", "未处理"),
         ("深蓝学院 /具身课程讲义", "PhyAI-shenlan 与 PhyAIs/*", "未处理"),
     ]
@@ -128,6 +127,12 @@ def main():
     d2l_st = "已完成" if d2l_done >= d2l_total else "进行中"
     d2l_note = f"正文块 {d2l_done} 个；重跑只校验落点 |" if d2l_done >= d2l_total else f"正文块 {d2l_done} 个（已迁移 {d2l_done}/{d2l_total} 节，其余待后续批次） |"
     L.append(f"| 《动手学深度学习》李沐版 | {d2l_total} | {d2l_st} | {d2l_note}")
+    # 吴恩达 LLM 系列课程（Datawhale llm-cookbook 中文版）：按课时 notebook 计进度
+    llm_total = len([1 for _ in glob.glob(os.path.join("/Users/shengdaolin/Techs/Learning/LLMs/llm-cookbook/content/*/*.ipynb"))])
+    llm_done = mk.get("llm-cookbook", 0)
+    llm_st = "已完成" if llm_done >= llm_total else "进行中"
+    llm_note = f"正文块 {llm_done} 个；重跑只校验落点 |" if llm_done >= llm_total else f"正文块 {llm_done} 个（已迁移 {llm_done}/{llm_total} 课时，其余待后续批次） |"
+    L.append(f"| 吴恩达 LLM 系列课程（llm-cookbook） | {llm_total} | {llm_st} | {llm_note}")
     for name, path, note in pending_courses:
         L.append(f"| {name} | — | 未完成 | {note}（`{path}`） |")
     L += ["", "## B · 面试题 → 面试导航", "", "| 题库 | 题数 | 已挂技能点 | 状态 |", "|---|---|---|---|"]

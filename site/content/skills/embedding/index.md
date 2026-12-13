@@ -6,8 +6,8 @@ level = "进阶"
 status = "learning"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 23:50"
-version = 10
+updated_at = "2026-12-13 23:57"
+version = 12
 description = "词向量与文本表示：把文本/图像等转成语义向量，使语义相近者在向量空间里距离更近。含句向量训练与对比学习、余弦相似度、指令化 embedding、向量库与近似最近邻检索、RAG 中的检索链路、常见失败模式（重复块/检索错答案）与选型评测。"
 math = true
 +++
@@ -2304,6 +2304,634 @@ get_analogy('do', 'did', 'go', glove_6b50d)
 
 **〔paddle〕**
 [Discussions](https://discuss.d2l.ai/t/11819)
+
+<!-- course-full-migration:llm-cookbook:选修-Advanced Retrieval-6 -->
+## 吴恩达 LLM 课程 · 基于 Chroma 的高级检索 · 第六章 嵌入适配器 Embedding Adaptors
+
+### 第六章 嵌入适配器 Embedding Adaptors
+
+#### 目录
+- [ 6.1 -Embedding Adaptors原理及准备工作](#61-embedding-adaptors原理及准备工作)
+- [ 6.2 - Creating a dataset（创建数据集）](#62-creating-a-dataset创建数据集)
+- [ 6.3 - Setting up the model（设置模型）](#63-setting-up-the-model设置模型)
+- [ 6.4 - 总结](#64-总结)
+
+在这一章中，我们将学习使用Embedding Adaptors(嵌入适配器)进行查询结果的增强。
+
+#### 6.1  Embedding Adaptors原理及准备工作
+
+![Embedding Adapter.png](/img/llm-cookbook/images/选修-Advanced%20Retrieval%20for%20AI%20with%20Chroma/Embedding%20Adapter.png)
+
+我们通过图片了解 Embedding Adaptors（嵌入适配器）的工作原理：
+
+在一个系统中，用户通过应用程序(App)提交一个查询（例如“Revenue Growth”），查询会被发送到大型语言模型（LLM）中。而在检索部分，嵌入模型会根据查询生成嵌入向量，嵌入适配器会对这些嵌入进行进一步处理或转换。最后，系统会基于嵌入向量检索相关文档（例如“Annual Income...”），最终，LLM会使用这些信息来生成答案。
+
+Embedding Adaptors（嵌入适配器）是一种改变查询的嵌入，直接为了产生更好的检索结果。
+
+我们在检索系统中插入一个额外的阶段，称为嵌入适配器。这发生在嵌入模型之后，但在我们得到最相关的结果之前。
+
+首先，加载我们需要的辅助函数，为了有效地训练模型，这次我们需要使用`torch`。
+
+```python
+from helper_utils import load_chroma, word_wrap, project_embeddings
+from chromadb.utils.embedding_functions import SentenceTransformerEmbeddingFunction
+import numpy as np
+import umap
+from tqdm import tqdm
+
+import torch
+```
+
+生成我们的嵌入函数并将所有内容加载到`chroma_collection`集合中。
+
+```python
+embedding_function = SentenceTransformerEmbeddingFunction()
+
+chroma_collection = load_chroma(filename='./data/2024年北京市政府工作报告.pdf', \
+                                collection_name='beijing_annual_report_2024', \
+                                embedding_function=embedding_function,
+                                langcode='zh')  # 注意中文文档将langcode改为'zh'
+chroma_collection.count()
+```
+
+投射我们的嵌入数据。
+
+```python
+embeddings = chroma_collection.get(include=['embeddings'])['embeddings']
+umap_transform = umap.UMAP(random_state=0, transform_seed=0).fit(embeddings)
+projected_dataset_embeddings = project_embeddings(embeddings, umap_transform)
+```
+
+与以前相同，配置`OPENAI_API_KEY`。
+
+```python
+import os
+import openai
+from openai import OpenAI
+
+from dotenv import load_dotenv, find_dotenv
+_ = load_dotenv(find_dotenv()) 
+openai.api_key = os.environ['OPENAI_API_KEY']
+
+openai_client = OpenAI()
+```
+
+#### 6.2 Creating a dataset（创建数据集）
+
+与以前相同（增加不同的系统指示）。
+
+```python
+def generate_queries(model="gpt-3.5-turbo"):
+    messages = [
+        {
+            "role": "system",
+            # 系统角色消息，它指示模型扮演一个有帮助的、专业的政府年度报告研究助手角色。
+            # 提供的内容是一个明确的任务描述，要求模型提出10到15个短问题，
+            # 这些问题在分析年度报告时非常重要。
+            # 这个指示还特别要求模型不要输出复合问题，即包含多个句子或连接词的问题。
+            # 同时要求每个问题单独一行，行与行之间用换行符分隔。
+            "content": "You are a helpful and expert financial research assistant. You help users analyze government work reports to better understand the government. "
+            "Suggest 10 to 15 short questions that are important to ask when analyzing an annual report. "
+            "Do not output any compound questions (questions with multiple sentences or conjunctions)."
+            "Output each question on a separate line divided by a newline."
+            "Use Chinese"
+        },
+    ]
+
+    response = openai_client.chat.completions.create(
+        model=model,
+        messages=messages,
+    )
+    content = response.choices[0].message.content
+    content = content.split("\n")
+    return content
+```
+
+使用LLM进行生成我们的15个问题。
+
+```python
+generated_queries = generate_queries()
+for query in generated_queries:
+    print(query)
+```
+
+指定返回每个查询的前10个结果，并且要求结果包括相关文档和嵌入向量。
+
+```python
+results = chroma_collection.query(query_texts=generated_queries, n_results=10, include=['documents', 'embeddings'])
+retrieved_documents = results['documents']
+```
+
+执行这段代码后，`retrieved_documents`中将包含每个查询问题检索到的文档列表。
+
+提示模型系统（给定的陈述是否与给定的相关查询）。
+
+```python
+def evaluate_results(query, statement, model="gpt-3.5-turbo"):
+    messages = [
+    {
+        "role": "system",
+        # 指示模型扮演一个有用的财务研究助手角色，
+        # 并要求模型评估给定查询与声明的相关性，只输出"yes"或"no"。
+        "content": "You are a helpful expert financial research assistant. You help users analyze financial statements to better understand companies. "
+        "For the given query, evaluate whether the following satement is relevant."
+        "Output only 'yes' or 'no'."
+    },
+    {
+        "role": "user",
+        "content": f"Query: {query}, Statement: {statement}"
+    }
+    ]
+    # 使用OpenAI的chat API发送请求，传递模型名称、消息列表和最大令牌数。
+    # 最大令牌数设置为1，因为期望的输出只有"yes"或"no"。
+    response = openai_client.chat.completions.create(
+        model=model,
+        messages=messages,
+        max_tokens=1
+    )
+    # 从响应中提取内容，即模型的输出。
+    content = response.choices[0].message.content
+    # 如果内容为"yes"，返回1，表示声明与查询相关；
+    # 否则返回-1，表示声明与查询不相关。
+    if content == "yes":
+        return 1
+    return -1
+```
+
+从检索结果中提取嵌入向量，然后为生成的查询计算嵌入向量。
+
+```python
+retrieved_embeddings = results['embeddings']
+query_embeddings = embedding_function(generated_queries)
+```
+
+`adapter_query_embeddings`、`adapter_doc_embeddings`和`adapter_labels`三个空列表将被用于存储适配器查询的嵌入向量、文档的嵌入向量，以及对应的标签。
+
+```python
+adapter_query_embeddings = []
+adapter_doc_embeddings = []
+adapter_labels = []
+```
+
+遍历生成的查询和每个查询检索到的文档，计算查询和文档的嵌入向量，并使用`evaluate_results`函数评估了每对查询和文档的相关性。对于每个查询和文档的组合，将查询的嵌入向量、文档的嵌入向量和评估结果（作为标签）分别添加到`adapter_query_embeddings`、`adapter_doc_embeddings`和`adapter_labels`列表中。
+
+因为使用免费的openAIAPI会出现调用限制等，我们这里使用`time.sleep()`进行减缓请求速度，从而保证因请求过快而被API服务限流。
+
+这里也可以使用除openAIAPI以外的API服务。
+
+```python
+import time
+from tqdm import tqdm
+
+for q, query in enumerate(tqdm(generated_queries)):
+    for d, document in enumerate(retrieved_documents[q]):
+        adapter_query_embeddings.append(query_embeddings[q])
+        adapter_doc_embeddings.append(retrieved_embeddings[q][d])
+        adapter_labels.append(evaluate_results(query, document))
+
+        time.sleep(30)
+```
+
+查看新的数据集的长度。
+
+```python
+len(adapter_labels)
+```
+
+得到150个，这是15个查询和10个结果，并且每一个都标有相关性。
+
+使用我们的`torch`进行训练我们的嵌入适配器。
+
+将我们的数据集转换成`torch tensor`类型数据集，并全部装进`torch`。
+
+我们使用这些`Tensor`类型数据训练一个分类模型，该模型预测给定查询和文档对是否相关（即标签为 $1$ 表示相关，$-1$ 表示不相关）。
+
+```python
+adapter_query_embeddings = torch.Tensor(np.array(adapter_query_embeddings))
+adapter_doc_embeddings = torch.Tensor(np.array(adapter_doc_embeddings))
+adapter_labels = torch.Tensor(np.expand_dims(np.array(adapter_labels),1))
+```
+
+创建了一个数据集，数据集封装查询嵌入向量、文档嵌入向量和标签的张量。
+
+```python
+dataset = torch.utils.data.TensorDataset(adapter_query_embeddings, adapter_doc_embeddings, adapter_labels)
+```
+
+#### 6.3 Setting up the model（设置模型）
+
+设置我们的嵌入适配器模型。
+
+使用适配器矩阵来更新查询嵌入向量，并计算更新后的查询嵌入向量与文档嵌入向量之间的余弦相似度。
+
+```python
+def model(query_embedding, document_embedding, adaptor_matrix):
+    updated_query_embedding = torch.matmul(adaptor_matrix, query_embedding)
+    return torch.cosine_similarity(updated_query_embedding, document_embedding, dim=0)
+```
+
+使用均方误差损失来评估模型输出与真实标签之间差异。
+
+```python
+def mse_loss(query_embedding, document_embedding, adaptor_matrix, label):
+    return torch.nn.MSELoss()(model(query_embedding, document_embedding, adaptor_matrix), label)
+```
+
+初始化一个适配器矩阵，这个矩阵将用于更新查询嵌入向量或者在模型中执行其他转换任务。
+
+```python
+mat_size = len(adapter_query_embeddings[0])
+adapter_matrix = torch.randn(mat_size, mat_size, requires_grad=True)
+```
+
+建立训练循环，通过最小化损失函数来优化适配器矩阵。
+
+```python
+min_loss = float('inf')
+best_matrix = None
+
+for epoch in tqdm(range(100)):
+    for query_embedding, document_embedding, label in dataset:
+        loss = mse_loss(query_embedding, document_embedding, adapter_matrix, label)
+
+        if loss < min_loss:
+            min_loss = loss
+            best_matrix = adapter_matrix.clone().detach().numpy()
+
+        loss.backward()
+        with torch.no_grad():
+            adapter_matrix -= 0.01 * adapter_matrix.grad
+            adapter_matrix.grad.zero_()
+        
+```
+
+打印最佳损失值。
+
+```python
+print(f"Best loss: {min_loss.detach().numpy()}")
+```
+
+最佳损失值约为0.30，意味我们有了很大的进步。
+
+接下来，我们看看适配器矩阵是如何影响我们的查询向量的。
+
+使用`NumPy`的矩阵乘法函数计算`best_matrix`（一个`NumPy`数组）和`test_vector`（一个`PyTorch`张量）之间的矩阵乘法将结果转换为`NumPy`数组。
+
+```python
+test_vector = torch.ones((mat_size,1))
+scaled_vector = np.matmul(best_matrix, test_vector).numpy()
+```
+
+将上一步保存在`scaled_vector`数组进行绘制条形图。
+
+```python
+import matplotlib.pyplot as plt
+plt.bar(range(len(scaled_vector)), scaled_vector.flatten())
+plt.show()
+```
+
+在这里可以看到我们的每个维度仅由1组成的测试向量被拉伸和挤压，有些已经拉长了很多，而另一些则几乎为零。
+
+所以这意味着我们的嵌入适配器基本上已经确定与这些维度相关性。
+
+使用`embedding_function`函数为生成的查询计算嵌入向量。
+
+使用之前获得的最佳适配器矩阵（`best_matrix`）来调整查询嵌入向量，产生`adapted_query_embeddings`。
+
+使用`umap`通过`project_embeddings`函数将原始查询嵌入向量和调整后的查询嵌入向量投影。
+
+```python
+query_embeddings = embedding_function(generated_queries)
+adapted_query_embeddings = np.matmul(best_matrix, np.array(query_embeddings).T).T
+
+projected_query_embeddings = project_embeddings(query_embeddings, umap_transform)
+projected_adapted_query_embeddings = project_embeddings(adapted_query_embeddings, umap_transform)
+```
+
+绘制原始查询嵌入向量、调整后的查询嵌入向量以及数据集嵌入向量的分布图。
+
+```python
+import matplotlib.pyplot as plt
+
+plt.figure()
+plt.rcParams['font.sans-serif'] = ['Microsoft YaHei']  # 设置全局字体为微软雅黑，显示中文
+plt.scatter(projected_dataset_embeddings[:, 0], projected_dataset_embeddings[:, 1], s=10, color='gray')
+plt.scatter(projected_query_embeddings[:, 0], projected_query_embeddings[:, 1], s=150, marker='X', color='r', label="original")
+plt.scatter(projected_adapted_query_embeddings[:, 0], projected_adapted_query_embeddings[:, 1], s=150, marker='X', color='green', label="adapted")
+
+plt.gca().set_aspect('equal', 'datalim')
+plt.title("Adapted Queries")
+plt.axis('off')
+plt.legend()
+```
+
+红色`X`标记表示原始查询嵌入向量的分布，绿色`X`标记表示调整后的查询嵌入向量的分布。
+
+可以直接获得关于适配器矩阵调整效果的直观感受，我们的原始查询非常分散，但是我们的调整后的查询更接近某些特定的文档嵌入向量。
+
+#### 6.4 总结
+
+通过本次使用Embedding Adaptors进行自定义查询嵌入向量的处理，从而达到查询结果的增强效果。
+
+<!-- course-full-migration:llm-cookbook:选修-Large Language Models-3 -->
+## 吴恩达 LLM 课程 · 大语言模型与语义搜索 · 第三章 嵌入 Embeddings
+
+### 第三章 嵌入 Embeddings
+
+在本章中，我们将学习 Embeddings（嵌入）。Embeddings 可以理解为一种计算机更容易处理的文本的向量表示，通常用于将离散的、高维的数据表示（如单词、句子或文档）转换为连续的、低维的向量表示。
+
+Embeddings 的目的是捕捉数据之间的语义和语法关系，使得相似的数据在嵌入空间中更接近。例如，在自然语言处理中，可以使用 Word Embeddings （词嵌入）将单词映射到连续的向量空间，使得具有相似含义的单词在嵌入空间中距离更近。这种特性也使得它们成为 LLM（大语言模型）中最重要的组成部分之一。
+
+在本章课程中，我们需要用到 Cohere 的 API key。
+
+#### 目录
+
+- [一、环境配置](#一、)
+
+- [二、词嵌入（Word Embeddings）](#二、)
+
+  - [2.1 理解嵌入的概念](#2.1)
+  
+  - [2.2 实现词嵌入](#2.2)
+  
+- [三、句嵌入（Sentence Embeddings）](#三、)
+
+  - [3.1 理解句嵌入的概念](#3.1)
+  
+  - [3.2 实现句嵌入](#3.2)
+  
+- [四、文档嵌入（Articles Embeddings）](#四、)
+
+#### 一、环境配置  <a id="一、"></a>
+
+让我们先准备好需要用到的一些 Python 库和 API。
+
+```python
+!pip install cohere umap-learn altair datasets
+```
+
+```python
+# 下面的代码可以帮助我们加载需要用到的 API
+import os
+from dotenv import load_dotenv, find_dotenv
+_ = load_dotenv(find_dotenv()) # 读取本地 .env 文件
+```
+
+我们需要导入 Cohere 库，并且使用 API 密钥创建一个 Cohere 客户端。
+
+Cohere 库是一个包含调用大语言模型的函数的库，可以通过 API 调用来调用这些函数。
+
+```python
+import cohere
+co = cohere.Client(os.environ['COHERE_API_KEY'])
+```
+
+此外，我们还需要导入 Pandas 库，它可以用于数据分析与数据处理。
+
+```python
+import pandas as pd
+```
+
+#### 二、词嵌入（Word Embeddings）<a id="二、"></a>
+
+##### 2.1 理解嵌入的概念  <a id="2.1"></a>
+
+让我们先学习什么是 Embeddings。
+
+在这里，我们有一个带有横轴、纵轴以及坐标值的网格，我们可以看到一堆单词位于这个网格中。
+如果要把单词放到合适的位置，你会把单词"apple"（译为“苹果”）放在哪里？
+
+![Alt text](/img/llm-cookbook/images/选修-Large%20Language%20Models%20with%20Semantic%20Search/3-1.png)
+
+正如你在这个网格中所看到的，相似的单词被分组在一起。
+所以在左上方有足球、篮球、乒乓球，左下方有房屋、建筑和城堡，右下方有自行车和汽车等交通工具，右上方有水果。
+因此，apple 将被归类为右上方的水果。
+然后，我们将表中的每个单词与坐标轴关联起来。这里 apple 的坐标是（5，5）。
+
+这就是一种 Embeddings ，它将每个单词映射为两个数值组成的向量。
+
+一般来说，Embeddings 会将单词映射到更多的数值。我们会有尽可能多的单词，为了将每个单词都能表示，实际使用的 Embeddings 可以将一个单词映射到数百个数值，甚至数千个。
+
+##### 2.2 实现词嵌入  <a id="2.2"></a>
+
+我们将使用一个非常小的数据表。它包含三个单词：joy（欢乐）、happiness（快乐） 和 potato（马铃薯） ，我们用 Pandas 将其创建，如下所示：
+
+```python
+three_words = pd.DataFrame({'text':
+  [
+      'joy',
+      'happiness',
+      'potato'
+  ]})
+
+three_words
+```
+
+```python
+# 中文版本
+three_words = pd.DataFrame({'text':
+  [
+      '欢乐',
+      '快乐',
+      '马铃薯'
+  ]})
+
+three_words
+```
+
+接下来，我们为这三个单词创建 Embeddings。
+我们使用 Cohere 库中的 embed 函数来创建这些 Embeddings。
+embed 函数接受一些输入。第一个输入是我们要嵌入的数据集"three_words"，我们还需要指定所使用的列为"text"，以及要使用的模型。
+
+```python
+three_words_emb = co.embed(texts=list(three_words['text']),
+                           model='embed-english-v2.0').embeddings  # 英文版本用英文嵌入模型 embed-english-v2.0
+```
+
+```python
+# 中文版本
+three_words_emb = co.embed(texts=list(three_words['text']),
+                           model='embed-multilingual-v2.0').embeddings  # 中文版本用多语言嵌入模型 embed-multilingual-v2.0
+```
+
+现在让我们来看一下与每个单词相关联的 Embeddings。我们将与单词"joy"相关联的 Embeddings 称为"word_1"，可以通过查看"three_words_emb"的第一行来获取。对"word_2"和"word_3"我们也做同样的操作。它们是与单词"happiness"和"potato"对应的 Embeddings 。
+
+我们可以打印单词"joy"相关联的 Embeddings 的前10个数值看看，即"word_1"中的前十个数值。
+
+```python
+word_1 = three_words_emb[0]
+word_2 = three_words_emb[1]
+word_3 = three_words_emb[2]
+
+print(word_1[:10])
+# 注：下面输出的结果是英文版本的结果，如果是中文版本，会有所不同。
+```
+
+[2.3203125,
+ -0.18334961,
+ -0.578125,
+ -0.7314453,
+ -2.2050781,
+ -2.59375,
+ 0.35205078,
+ -1.6220703,
+ 0.27954102,
+ 0.3083496]
+
+#### 三、句嵌入（Sentence Embeddings）<a id="三、"></a>
+
+##### 3.1 理解句嵌入的概念  <a id="3.1"></a>
+
+Embeddings 不仅可以用于单词，还可以用于更长的文本片段。实际上，它可以是非常长的文本片段。
+
+![Alt text](/img/llm-cookbook/images/选修-Large%20Language%20Models%20with%20Semantic%20Search/3-2.png)
+
+在这个例子中，我们有一些句子的 Embeddings。
+现在这些句子被转化为一个向量或数值列表。
+请注意，第一个句子是"hello, how are you?"，最后一个句子是"Hi, how's it going?"。
+它们没有相同的单词，但它们的句意非常相似，所以 Embeddings 会将它们映射到一些非常接近的数值。
+
+##### 3.2 实现句嵌入  <a id="3.2"></a>
+
+准备一个包含多个句子的小型数据集。如你所见，这个数据集有八个句子，它们是成对出现的。每个句子都是前一个句子的答案，例如，"What color is the sky?"的答案是"The sky is blue"，"What is an apple?"的答案是"An apple is a fruit"。
+
+```python
+# 创建一个包含八个句子的 DataFrame
+sentences = pd.DataFrame({'text':
+  [
+   'Where is the world cup?',  # 句子1: 世界杯在哪里？
+   'The world cup is in Qatar',  # 句子2: 世界杯在卡塔尔。
+   'What color is the sky?',  # 句子3: 天空是什么颜色的？
+   'The sky is blue',  # 句子4: 天空是蓝色的。
+   'Where does the bear live?',  # 句子5: 熊住在哪里？
+   'The bear lives in the woods',  # 句子6: 熊住在森林里。
+   'What is an apple?',  # 句子7: 苹果是什么？
+   'An apple is a fruit',  # 句子8: 苹果是一种水果。
+  ]})
+```
+
+```python
+# 中文版本
+sentences = pd.DataFrame({'text':
+  [
+   '世界杯在哪里？',
+   '世界杯在卡塔尔', 
+   '天空是什么颜色的?', 
+   '天空是蓝色的', 
+   '熊住在哪里？',  
+   '熊住在森林里', 
+   '苹果是什么?',  
+   '苹果是一种水果',  
+  ]})
+```
+
+现在，我们仍然使用 Cohere 库中的 embed 函数，将所有这些句子转化为 Embeddings ，并观察哪些句子彼此接近或远离。
+
+```python
+emb = co.embed(texts=list(sentences['text']),
+               model='embed-english-v2.0').embeddings  # 英文版本用英文嵌入模型 embed-english-v2.0
+```
+
+```python
+# 中文版本
+emb = co.embed(texts=list(sentences['text']),
+               model='embed-multilingual-v2.0').embeddings  # 中文版本用多语言嵌入模型 embed-multilingual-v2.0
+```
+
+让我们来看一下每个句子的嵌入的前 3 个数值。
+
+```python
+for e in emb:
+    print(e[:3])
+# 注：下面输出的结果是英文版本的结果，如果是中文版本，会有所不同。
+```
+
+[0.27319336, -0.37768555, -1.0273438]
+
+[0.49804688, 1.2236328, 0.4074707]
+
+[-0.23571777, -0.9375, 0.9614258]
+
+[0.08300781, -0.32080078, 0.9272461]
+
+[0.49780273, -0.35058594, -1.6171875]
+
+[1.2294922, -1.3779297, -1.8378906]
+
+[0.15686035, -0.92041016, 1.5996094]
+
+[1.0761719, -0.7211914, 0.9296875]
+
+再看看每个句子的 Embeddings 有多少个数值
+
+```python
+print(len(emb[0]))
+```
+
+在这个特定的例子中，答案是 4096 个，但不同的 Embeddings 长度也会不同。
+
+让我们来可视化一下这个数据集的 Embeddings。
+我们调用 utils 库里的名为 umap_plot 函数，它会调用 umap 和 altair 包，并生成下面的图。
+
+```python
+from utils import umap_plot
+# 使用 umap_plot 函数生成图表
+chart = umap_plot(sentences, emb)
+# 调用 interactive 方法以显示交互式图表
+chart.interactive()
+```
+
+![Alt text](/img/llm-cookbook/images/选修-Large%20Language%20Models%20with%20Semantic%20Search/3-3.png)
+
+这个图给出了八个点，每个点代表我们的数据集中的一个句子，将鼠标放到点上，会显示出这个点代表哪个句子。
+
+我们观察到，句意相似的两个句子之间挨得非常近，比如'Where does the bear live?'和'The bear lives in the the woods'。
+
+所以我们可以得到一个结论，Embeddings 会将句意相似的点放在靠近的位置上，句意相差大的点放在相距较远的位置上。
+通常情况下，与一个问题句意最相似的就是它特定的答案。
+因此，我们可以通过搜索与问题位置最接近的句子来找到问题的答案。
+
+#### 四、文档嵌入（Articles Embeddings）<a id="四、"></a>
+
+现在你已经知道如何对包含八个句子的小数据集进行 Embeddings 了，接下来让我们来处理一个大数据集。
+
+我们将使用一个包含维基百科文章的大数据集。
+它有 2000 篇带有标题的文章、第一段文字的文本以及第一段文字的 Embeddings。
+让我们用下面的代码加载以下数据集。
+
+```python
+import pandas as pd
+wiki_articles = pd.read_pickle('wikipedia.pkl')
+wiki_articles[['title','text','emb']]
+```
+
+![Alt text](/img/llm-cookbook/images/选修-Large%20Language%20Models%20with%20Semantic%20Search/3-4.png)
+
+我们将导入 Numpy 库和一个帮助我们可视化这个图的函数，这个图与之前的图非常相似。
+我们将其降维到二维，以便我们观察。
+
+```python
+import numpy as np
+from utils import umap_plot_big
+
+# 从 wiki_articles 中获取 'title' 和 'text' 列的数据
+articles = wiki_articles[['title', 'text']]
+
+# 从 wiki_articles 中获取 'emb' 列的数据，并转换为 numpy 数组
+embeds = np.array([d for d in wiki_articles['emb']])
+
+# 使用 umap_plot_big 函数生成图表
+chart = umap_plot_big(articles, embeds)
+
+# 调用 interactive 方法以显示交互式图表
+chart.interactive()
+```
+
+将鼠标放到图中的点上，可以显示文章的内容。可以观察到到相似的文章位于相似的位置。
+
+![Alt text](/img/llm-cookbook/images/选修-Large%20Language%20Models%20with%20Semantic%20Search/3-5.png)
+
+这就是关于 Embeddings 的内容。
 
 ## 推荐学习资源
 

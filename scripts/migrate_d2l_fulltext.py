@@ -261,6 +261,26 @@ def migrate(key, rel):
     return f"{mark_of(key)}\n## {title}\n\n{t}\n", None
 
 
+def next_boundary(t, start):
+    """从 start 起找下一个正文块边界（迁移标记或二级标题），按 CommonMark 规则跳过代码围栏内的行：
+    开栏 = 以 ```/~~~ 开头（可带语言标注）；闭栏 = 仅由同种、不短于开栏的围栏字符组成。"""
+    fence = None
+    pos = start
+    for ln in t[start:].split('\n'):
+        if fence is None:
+            m = re.match(r'^\s*(`{3,}|~{3,})', ln)
+            if m:
+                fence = (m.group(1)[0], len(m.group(1)))
+            elif ln.startswith('<!-- course-full-migration:') or ln.startswith('## '):
+                return pos
+        else:
+            m = re.match(r'^\s*(`{3,}|~{3,})\s*$', ln)
+            if m and m.group(1)[0] == fence[0] and len(m.group(1)) >= fence[1]:
+                fence = None
+        pos += len(ln) + 1
+    return -1
+
+
 def apply(sid, sec, key, course="d2l"):
     """把一节正文插到技能文档「推荐学习资源」前（已有同键标记则整节替换）。其它课程复用时传 course。"""
     mark = f"<!-- course-full-migration:{course}:{key} -->"
@@ -271,8 +291,8 @@ def apply(sid, sec, key, course="d2l"):
     start = t.find(mark)
     if start >= 0:                                       # 幂等：替换本章节已有的整节
         head_end = t.index('\n', start) + 1          # 跳过本节自己的节标题行
-        nxt = re.compile(r'(?m)^<!-- course-full-migration:|^## ').search(t, t.index('\n', head_end) + 1)
-        end = nxt.start() if nxt else len(t)
+        nb = next_boundary(t, t.index('\n', head_end) + 1)
+        end = nb if nb >= 0 else len(t)
         new = t[:start] + sec + '\n' + t[end:]
     else:
         m = RES_HEADS.search(t)

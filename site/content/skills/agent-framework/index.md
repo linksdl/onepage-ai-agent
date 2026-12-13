@@ -6,8 +6,8 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 22:32"
-version = 6
+updated_at = "2026-12-13 23:57"
+version = 8
 description = "Agent 框架工程：状态机式编排（LangGraph）、断点恢复、人机协同、显式状态图、行为树、重试预算与无进展检测，含对比表与面试追问链。"
 math = true
 +++
@@ -639,4 +639,519 @@ $$\hat p=\frac{1}{N}\sum_{i=1}^N S_i,\qquad
 - [C9](https://huggingface.co/learn/agents-course/unit2/llama-index/introduction) LlamaIndex 课程.
 - [C10](https://huggingface.co/docs/trl/sft_trainer) TRL：SFTTrainer.
 - [C16](https://huggingface.co/learn/agents-course/unit0/introduction) HF Agents Course：课程主页.
+
+<!-- course-full-migration:llm-cookbook:选修-Functions-7 -->
+## 吴恩达 LLM 课程 · LangChain 的函数、工具和代理 · 对话代理 Conversational agent
+
+### 对话代理 Conversational agent
+
+ - [一、设置OpenAI API Key](#一、设置OpenAI-API-Key)
+ - [二、逐步构建Agent](#二、逐步构建Agent)
+     - [2.1 定义Tools和Function](##2.1-定义Tools和Function)
+     - [2.2 加入中间步骤结果](##2.2-加入中间步骤结果)
+     - [2.3 加入对话历史](##2.3-加入对话历史)
+ - [三、创建对话机器人](#三、创建对话机器人)
+ - [四、英文版提示](#四、英文版提示)
+
+### 一、设置OpenAI-API-Key
+
+详细内容见`设置OpenAI_API_KEY.ipynb`文件
+
+### 二、逐步构建Agent
+
+#### 2.1 定义Tools和Function
+
+```python
+# 导入tool包
+from langchain.tools import tool
+```
+
+```python
+# 导入所需的库
+import requests
+from pydantic import BaseModel, Field
+import datetime
+
+# 定义输入格式
+class OpenMeteoInput(BaseModel):
+    latitude: float = Field(..., description="要获取天气数据的位置的纬度") 
+    longitude: float = Field(..., description="要获取天气数据的位置的经度") 
+
+# 使用 @tool 装饰器并指定输入格式
+@tool(args_schema=OpenMeteoInput)
+def get_current_temperature(latitude: float, longitude: float) -> dict:
+    """"根据给定的坐标位置获得温度"""
+    
+    # Open Meteo API 的URL
+    BASE_URL = "https://api.open-meteo.com/v1/forecast"
+    
+    # 请求参数
+    params = {
+        'latitude': latitude,
+        'longitude': longitude,
+        'hourly': 'temperature_2m',
+        'forecast_days': 1,
+    }
+
+    # 发送 API 请求
+    response = requests.get(BASE_URL, params=params)
+    
+    # 检查响应状态码
+    if response.status_code == 200:
+        # 解析 JSON 响应
+        results = response.json()
+    else:
+        # 处理请求失败的情况
+        raise Exception(f"API Request failed with status code: {response.status_code}")
+
+    # 获取当前 UTC 时间
+    current_utc_time = datetime.datetime.utcnow()
+    
+    # 将时间字符串转换为 datetime 对象
+    time_list = [datetime.datetime.fromisoformat(time_str.replace('Z', '+00:00')) for time_str in results['hourly']['time']]
+    
+    # 获取温度列表
+    temperature_list = results['hourly']['temperature_2m']
+    
+    # 找到最接近当前时间的索引
+    closest_time_index = min(range(len(time_list)), key=lambda i: abs(time_list[i] - current_utc_time))
+    
+    # 获取当前温度
+    current_temperature = temperature_list[closest_time_index]
+    
+    # 返回当前温度的字符串形式
+    return f'现在温度是 {current_temperature}°C'
+```
+
+```python
+import wikipedia
+
+# 定义维基百科搜索的tool
+@tool
+def search_wikipedia(query: str) -> str:
+    """Run Wikipedia search and get page summaries."""
+    page_titles = wikipedia.search(query)
+    summaries = []
+    for page_title in page_titles[: 3]: #取前三个页面标题
+        try:
+            #使用 wikipedia 模块的 page 函数，获取指定标题的维基百科页面对象。
+            wiki_page =  wikipedia.page(title=page_title, auto_suggest=False) 
+            # 获取页面摘要
+            summaries.append(f"页面: {page_title}\n摘要: {wiki_page.summary}")
+        except (
+            self.wiki_client.exceptions.PageError,
+            self.wiki_client.exceptions.DisambiguationError,
+        ):
+            pass
+    if not summaries:
+        return "维基百科没有搜索到合适的结果"
+    return "\n\n".join(summaries)
+```
+
+```python
+# 加入tools列表
+tools = [get_current_temperature, search_wikipedia]
+```
+
+```python
+from langchain.chat_models import ChatOpenAI
+from langchain.prompts import ChatPromptTemplate
+from langchain.tools.render import format_tool_to_openai_function
+from langchain.agents.output_parsers import OpenAIFunctionsAgentOutputParser
+```
+
+```python
+# 将工具格式化为 OpenAI 函数
+functions = [format_tool_to_openai_function(f) for f in tools]
+
+# 创建 ChatOpenAI 模型，设置温度为 0，绑定生成的 OpenAI 函数列表
+model = ChatOpenAI(temperature=0).bind(functions=functions)
+
+# 创建 ChatPromptTemplate，从消息模板中获取用户输入
+prompt = ChatPromptTemplate.from_messages([
+    ("system", "You are helpful but sassy assistant"),
+    ("user", "{input}"),
+])
+
+# 创建处理链，将 prompt、model 和 OpenAIFunctionsAgentOutputParser 连接起来
+chain = prompt | model | OpenAIFunctionsAgentOutputParser()
+```
+
+```python
+# 调用
+result = chain.invoke({"input": "现在圣佛朗西斯科的温度是多少?"})
+```
+
+```python
+# 查看调用的工具
+result.tool
+```
+
+```python
+# 查看工具的输入
+result.tool_input
+```
+
+```python
+result.tool
+```
+
+```python
+result.tool_input
+```
+
+#### 2.2 加入中间步骤结果
+
+```python
+# 创建 ChatPromptTemplate，从消息模板中获取用户输入
+from langchain.prompts import MessagesPlaceholder
+prompt = ChatPromptTemplate.from_messages([
+    ("system", "你是一个安全且乐于助人的助手"),
+    ("user", "{input}"),
+    MessagesPlaceholder(variable_name="agent_scratchpad") # 解析和验证关键字参数中的输入数据
+])
+```
+
+```python
+# 创建处理链，将 prompt、model 和 OpenAIFunctionsAgentOutputParser 连接起来
+chain = prompt | model | OpenAIFunctionsAgentOutputParser()
+```
+
+```python
+# 调用
+result1 = chain.invoke({
+    "input": "现在圣佛朗西斯科的温度是多少?",
+    "agent_scratchpad": []
+})
+```
+
+```python
+# 查看调用的工具
+result1.tool
+```
+
+```python
+# 获取tool调用的结果
+observation = get_current_temperature(result1.tool_input)
+```
+
+```python
+# 查看结果
+observation
+```
+
+```python
+# 查看输出类型
+type(result1)
+```
+
+```python
+from langchain.agents.format_scratchpad import format_to_openai_functions
+```
+
+```python
+# 查看调用日志
+result1.message_log
+```
+
+```python
+# 将Function和Tool的结果转换成openai函数格式
+format_to_openai_functions([(result1, observation), ])
+```
+
+```python
+# 构造成Agent的输入格式，agent_scratchpad是中间步骤的结果
+result2 = chain.invoke({
+    "input": "现在圣佛朗西斯科的温度是多少?", 
+    "agent_scratchpad": format_to_openai_functions([(result1, observation)])
+})
+```
+
+```python
+# 查看Agent的输出结果
+result2
+```
+
+```python
+from langchain.schema.agent import AgentFinish
+
+def run_agent(user_input):
+    # 存储中间步骤的列表
+    intermediate_steps = []
+
+    # 循环执行 agent 操作
+    while True:
+        # 调用处理链的 invoke 方法，传递用户输入和中间步骤的 OpenAI 函数形式
+        result = chain.invoke({
+            "input": user_input,
+            "agent_scratchpad": format_to_openai_functions(intermediate_steps)
+        })
+
+        # 如果结果是 AgentFinish 类型，则结束运行并返回结果
+        if isinstance(result, AgentFinish):
+            return result
+
+        # 根据结果中的工具名称选择相应的工具函数
+        tool = {
+            "search_wikipedia": search_wikipedia,
+            "get_current_temperature": get_current_temperature,
+        }[result.tool]
+
+        # 运行选定的工具函数，并获取观察结果
+        observation = tool.run(result.tool_input)
+
+        # 将结果和观察结果添加到中间步骤列表
+        intermediate_steps.append((result, observation))
+```
+
+```python
+from langchain.schema.runnable import RunnablePassthrough
+
+# 创建 RunnablePassthrough，用于将 agent_scratchpad存储的中间步骤结果转换为 OpenAI 函数形式
+agent_chain = RunnablePassthrough.assign(
+    agent_scratchpad=lambda x: format_to_openai_functions(x["intermediate_steps"])
+) | chain
+```
+
+```python
+# 定义一个运行 agent 的函数
+def run_agent(user_input):
+    # 存储中间步骤的列表
+    intermediate_steps = []
+
+    # 循环执行 agent 操作
+    while True:
+        # 通过 agent_chain 调用 invoke 方法，传递用户输入和中间步骤的列表
+        result = agent_chain.invoke({
+            "input": user_input,
+            "intermediate_steps": intermediate_steps
+        })
+
+        # 如果结果是 AgentFinish 类型，则结束循环并返回结果
+        if isinstance(result, AgentFinish):
+            return result
+
+        # 根据结果中的工具名称选择相应的工具函数
+        tool = {
+            "search_wikipedia": search_wikipedia,
+            "get_current_temperature": get_current_temperature,
+        }[result.tool]
+
+        # 运行选定的工具函数，并获取观察结果
+        observation = tool.run(result.tool_input)
+
+        # 将结果和观察结果添加到中间步骤列表
+        intermediate_steps.append((result, observation))
+```
+
+```python
+run_agent("圣弗朗西斯科的温度是多少？")
+```
+
+```python
+run_agent("什么是langchain?")
+```
+
+```python
+run_agent("你好！")
+```
+
+```python
+# 使用AgentExecutor对agent进行封装
+from langchain.agents import AgentExecutor
+agent_executor = AgentExecutor(agent=agent_chain, tools=tools, verbose=True)
+```
+
+```python
+agent_executor.invoke({"input": "什么是langchain?"})
+```
+
+```python
+agent_executor.invoke({"input": "我的名字是bob"})
+```
+
+```python
+agent_executor.invoke({"input": "我的名字是什么？"})
+```
+
+#### 3.3 加入对话历史
+
+```python
+# 加入用户的对话历史
+prompt = ChatPromptTemplate.from_messages([
+    ("system", "You are helpful but sassy assistant"),
+    MessagesPlaceholder(variable_name="chat_history"),
+    ("user", "{input}"),
+    MessagesPlaceholder(variable_name="agent_scratchpad")
+])
+```
+
+```python
+# 构造agent的处理链
+agent_chain = RunnablePassthrough.assign(
+    agent_scratchpad= lambda x: format_to_openai_functions(x["intermediate_steps"])
+) | prompt | model | OpenAIFunctionsAgentOutputParser()
+```
+
+```python
+# 加入对话记忆模块
+from langchain.memory import ConversationBufferMemory
+memory = ConversationBufferMemory(return_messages=True,memory_key="chat_history")
+```
+
+```python
+# 封装AgentExecutor
+agent_executor = AgentExecutor(agent=agent_chain, tools=tools, verbose=True, memory=memory)
+```
+
+```python
+agent_executor.invoke({"input": "我的名字是bob"})
+```
+
+```python
+agent_executor.invoke({"input": "我的名字是什么？"})
+```
+
+```python
+agent_executor.invoke({"input": "圣弗朗西斯科现在的温度是多少？"})
+```
+
+### 三、 创建对话机器人
+
+```python
+# 自定义的工具（自由发挥）
+@tool
+def create_your_own(query: str) -> str:
+    """可以自定义的功能函数 """
+    print(type(query))
+    return query[::-1]
+```
+
+```python
+# 将之前定义的工具加入工具列表
+tools = [get_current_temperature, search_wikipedia, create_your_own]
+```
+
+```python
+import panel as pn  # GUI
+pn.extension()
+import panel as pn
+import param
+
+# 定义 cbfs 类
+class cbfs(param.Parameterized):
+    
+    # 初始化函数
+    def __init__(self, tools, **params):
+        super(cbfs, self).__init__(**params)
+        self.panels = []  # 存储 GUI 面板
+        self.functions = [format_tool_to_openai_function(f) for f in tools]  # 将tools格式化为 OpenAI 函数
+        self.model = ChatOpenAI(temperature=0).bind(functions=self.functions)  # 创建 ChatOpenAI 模型
+        self.memory = ConversationBufferMemory(return_messages=True, memory_key="chat_history")  # 创建 ConversationBufferMemory
+        self.prompt = ChatPromptTemplate.from_messages([
+            ("system", "You are helpful but sassy assistant"),
+            MessagesPlaceholder(variable_name="chat_history"),
+            ("user", "{input}"),
+            MessagesPlaceholder(variable_name="agent_scratchpad")
+        ])  # 创建 ChatPromptTemplate
+        self.chain = RunnablePassthrough.assign(
+            agent_scratchpad=lambda x: format_to_openai_functions(x["intermediate_steps"])
+        ) | self.prompt | self.model | OpenAIFunctionsAgentOutputParser()  # 创建处理链
+        self.qa = AgentExecutor(agent=self.chain, tools=tools, verbose=False, memory=self.memory)  # 创建 AgentExecutor
+    
+    # 对话链函数
+    def convchain(self, query):
+        if not query:
+            return
+        inp.value = ''
+        result = self.qa.invoke({"input": query})
+        self.answer = result['output']
+        self.panels.extend([
+            pn.Row('User:', pn.pane.Markdown(query, width=450)),
+            pn.Row('ChatBot:', pn.pane.Markdown(self.answer, width=450, styles={'background-color': '#F6F6F6'}))
+        ])
+        return pn.WidgetBox(*self.panels, scroll=True)
+
+    # 清除历史记录函数
+    def clr_history(self, count=0):
+        self.chat_history = []
+        return
+```
+
+```python
+# 创建 cbfs 对象，传递工具列表
+cb = cbfs(tools)
+
+# 创建文本输入框组件
+inp = pn.widgets.TextInput(placeholder='请输入文本...')
+
+# 将 convchain 方法与输入框进行绑定，形成对话链
+conversation = pn.bind(cb.convchain, inp) 
+
+# 创建第一个选项卡组件
+tab1 = pn.Column(
+    pn.Row(inp),  # 显示文本输入框
+    pn.layout.Divider(),
+    pn.panel(conversation, loading_indicator=True, height=400),  # 显示对话链面板
+    pn.layout.Divider(),
+)
+
+# 创建仪表板，包含标题和选项卡
+dashboard = pn.Column(
+    pn.Row(pn.pane.Markdown('# 对话机器人')),  # 显示标题
+    pn.Tabs(('发送', tab1))  # 创建选项卡
+)
+
+# 显示仪表板
+dashboard
+```
+
+聊天机器人效果展示如下：
+
+![](/img/llm-cookbook/figures/chat_bot.png)
+
+### 四、英文版提示
+
+总结一下构建对话机器人的流程：
+
+定义tools和functions --> 构建模型 --> 加入中间步骤结果 --> 加入记忆机制 --> 交互界面  
+
+```python
+prompt = ChatPromptTemplate.from_messages([
+    ("system", "You are helpful but sassy assistant"),
+    MessagesPlaceholder(variable_name="chat_history"),
+    ("user", "{input}"),
+    MessagesPlaceholder(variable_name="agent_scratchpad")
+])
+```
+
+```python
+# 构造agent的处理链
+agent_chain = RunnablePassthrough.assign(
+    agent_scratchpad= lambda x: format_to_openai_functions(x["intermediate_steps"])
+) | prompt | model | OpenAIFunctionsAgentOutputParser()
+```
+
+```python
+# 加入对话记忆模块
+from langchain.memory import ConversationBufferMemory
+memory = ConversationBufferMemory(return_messages=True,memory_key="chat_history")
+```
+
+```python
+# 封装AgentExecutor
+agent_executor = AgentExecutor(agent=agent_chain, tools=tools, verbose=True, memory=memory)
+```
+
+```python
+agent_executor.invoke({"input": "my name is bob"})
+```
+
+```python
+agent_executor.invoke({"input": "what is my name"})
+```
+
+```python
+agent_executor.invoke({"input": "whats the weather in sf?"})
+```
 
