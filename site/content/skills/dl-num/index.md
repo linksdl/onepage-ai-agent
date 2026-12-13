@@ -5,9 +5,9 @@ skill_id = "dl-num"
 level = "进阶"
 status = "planned"
 date = "2026-12-13"
-updated = "2026-12-13"
-updated_at = "2026-12-13 20:30"
-version = 2
+updated = "2026-12-14"
+updated_at = "2026-12-14 00:01"
+version = 4
 description = "数值方法：FP16/BF16/FP32 浮点格式、Loss Scaling、LogSumExp 稳定性、PTQ/QAT 量化数学，含对比表与面试追问链。"
 math = false
 +++
@@ -80,6 +80,198 @@ flowchart TD
    **A**：计算 $e^{x_i}$ 前减去 $\max(x)$——$e^{x_i-\max}\in(0,1]$ 不会溢出，而 softmax 对平移不变，结果相同。交叉熵配合 log-softmax 避免 $\log 0$。
 4. **Q**：PTQ 和 QAT 的区别？
    **A**：PTQ 训练后用校准数据直接确定量化参数，快速但精度可能下降；QAT 在训练中模拟量化让模型适应低精度，精度更高但需重新训练/微调。
+
+<!-- course-full-migration:dl-notes:ch4 -->
+## 《深度学习：原理与代码实现》 · 第4章 数值计算
+
+### 1 上溢和下溢
+
+下溢(Underflow):当接近零的数被四舍五入为零时发生下溢。
+上溢(Overflow):当大量级的数被近似为 ∞ 或 −∞ 时发生上溢。
+必须对上溢和下溢进行数值稳定的一个例子是 softmax 函数。softmax 函数经常用于预测与范畴分布相关联的概率,定义为:
+softmax(x)i = exp(xi)∑n
+j=1 exp(xj ) (1)
+```python
+import numpy as np
+import numpy.linalg as la
+```
+
+```python
+x = np.array([1e7, 1e8, 2e5, 2e7])
+y = np.exp(x)/sum(np.exp(x))
+print("上溢:", y)
+x = x - np.max(x) # 减去最大值
+y = np.exp(x)/sum(np.exp(x))
+print("上溢处理:", y)
+上溢: [nan nan nan nan]
+上溢处理: [0. 1. 0. 0.]
+```
+
+```python
+x = np.array([-1e10, -1e9, -2e10, -1e10])
+y = np.exp(x)/sum(np.exp(x))
+print("下溢:", y)
+x = x - np.max(x) # 减去最大值
+y = np.exp(x)/sum(np.exp(x))
+print("下溢处理:", y)
+print("log softmax(x):", np.log(y))
+# 对 log softmax 下溢的处理:
+def logsoftmax(x):
+y = x - np.log(sum(np.exp(x)))
+return y
+print("logsoftmax(x):", logsoftmax(x))
+下溢: [nan nan nan nan]
+下溢处理: [0. 1. 0. 0.]
+log softmax(x): [-inf 0. -inf -inf]
+logsoftmax(x): [-9.0e+09 0.0e+00 -1.9e+10 -9.0e+09]
+```
+
+### 2 优化方法
+
+#### 2.1 梯度下降法
+
+梯度下降法 (Gradient Descent) 或最速下降法 (Method of Steepest Descent) 的目标函数是最小化具有多维输入的函数:f : Rn → R。梯度下
+降法建议新的点为:
+x′ = x − ε∇xf (x) (2)
+其中 ε 为学习率 (learning rate),是一个确定步长大小的正标量。
+这里引入实例 (线性最小二乘):
+f (x) = 1 2 ∥Ax − b∥2 2 (3)
+假设我们希望找到最小化该式的 x 值。
+可以计算梯度得到:
+∇xf (x) = A⊤(Ax − b) = A⊤Ax − A⊤b (4)
+实例:线性最小二乘
+```python
+x0 = np.array([1.0, 1.0, 1.0])
+A = np.array([[1.0, -2.0, 1.0], [0.0, 2.0, -8.0], [-4.0, 5.0, 9.0]])
+b = np.array([0.0, 8.0, -9.0])
+epsilon = 0.001
+delta = 1e-3
+# 给定 A,b,真正的解 x 为 [29, 16, 3]
+```
+
+```python
+"""
+梯度下降法
+"""
+def matmul_chain(*args):
+if len(args) == 0: return np.nan
+result = args[0]
+for x in args[1:]:
+result = result@x
+return result
+def gradient_decent(x, A, b, epsilon, delta):
+while la.norm(matmul_chain(A.T, A, x)-matmul_chain(A.T, b)) > delta:
+x -= epsilon*(matmul_chain(A.T, A, x)-matmul_chain(A.T, b))
+return x
+gradient_decent(x0, A, b, epsilon, delta)
+```
+
+```python
+array([27.82277014, 15.34731055, 2.83848939])
+```
+
+#### 2.2 牛顿法
+
+牛顿法 (Newton's Method) 基于一个二阶泰勒展开来近似 x(0) 附近的 f (x) :
+f (x) ≈ f (x(0)) + (x − x(0))⊤∇xf (x(0)) + 1 2 (x − x(0))⊤H(x(0))(x − x(0)) (5)
+接着通过计算,我们可以得到这个函数的临界点:
+x∗ = x(0) − H(x(0))−1∇xf (x(0)) (6)
+牛顿法迭代地更新近似函数和跳到近似函数的最小点可以比梯度下降法更快地到达临界点。这在接近全局极小时是一个特别有用的性质,但是在鞍
+点附近是有害的。
+针对上述实例,计算得到:H = A⊤A
+进一步计算得到最优解:
+x∗ = x(0) − (A⊤A)−1(A⊤Ax(0) − A⊤b) = (A⊤A)−1A⊤b (7)
+```python
+"""
+牛顿法
+"""
+def matmul_chain(*args):
+if len(args) == 0: return np.nan
+result = args[0]
+for x in args[1:]:
+result = result@x
+return result
+def newton(x, A, b, delta):
+2
+```
+
+x = matmul_chain(np.linalg.inv(matmul_chain(A.T, A)), A.T, b)
+return x
+newton(x0, A, b, delta)
+```python
+array([29., 16., 3.])
+```
+
+#### 2.3 约束优化
+
+我们希望通过 m 个函数 g(i) 和 n 个函数 h(j) 描述 S ,那么 S 可以表示为 S = {x | ∀i, g(i)(x) = 0 and ∀j, h(j)(x) ≤ 0}。其中涉及 g(i) 的等式称为
+等式约束,涉及 h(j) 的不等式称为不等式约束。
+我们为每个约束引入新的变量 λi 和 αj ,这些新变量被称为 KKT 乘子。广义拉格朗日式可以如下定义:
+L(x, λ, α) = f (x) +
+∑
+i
+λig(i)(x) + ∑
+j
+αj h(j)(x) (8)
+可以通过优化无约束的广义拉格朗日式解决约束最小化问题:
+min
+x
+max
+λ
+max
+α,α≥0
+L(x, λ, α) (9)
+优化该式与下式等价:
+min
+x∈S
+f (x) (10)
+针对上述实例,约束优化: x⊤x ≤ 1
+引入广义拉格朗日式:
+L(x, λ) = f (x) + λ(x⊤x − 1) (11)
+解决以下问题:
+min
+x
+max
+λ,λ≥0
+L(x, λ) (12)
+关于 x 对 Lagrangian 微分,我们得到方程:
+A⊤Ax − A⊤b + 2λx = 0 (13)
+得到解的形式是:
+x = (A⊤A + 2λI)−1A⊤b (14)
+λ 的选择必须使结果服从约束,可以对 λ 梯度上升找到这个值:
+∂
+∂λ L(x, λ) = x⊤x − 1 (15)
+```python
+"""
+约束优化,约束解的大小
+"""
+def matmul_chain(*args):
+if len(args) == 0: return np.nan
+result = args[0]
+for x in args[1:]:
+result = result@x
+return result
+def constrain_opti(x, A, b, delta):
+k = len(x)
+lamb = 0
+while np.abs(np.dot(x.T, x)-1) > 5e-2: # delta 设为 5e-2,最优设为 0
+x = matmul_chain(np.linalg.inv(matmul_chain(A.T, A)+2*lamb*np.identity(k)), A.T, b)
+lamb += np.dot(x.T, x)-1
+return x
+constrain_opti(x0, A, b, delta)
+```
+
+```python
+array([ 0.23637902, 0.05135858, -0.94463626])
+3
+```
+
+```python
+import numpy
+print("numpy:", numpy.__version__)
+numpy: 1.14.5
+4
+```
 
 ## 推荐学习资源
 

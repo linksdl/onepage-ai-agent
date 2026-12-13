@@ -75,7 +75,6 @@ def main():
           "动手学强化学习": ["hrl", "hrl-code"], "动手学计算机视觉": ["hcv"], "动手学自然语言处理": ["hnlp"],
           "动手学深度学习": ["wu-dl"], "动手学数据结构与算法": ["hods-code"]}
     pending_courses = [
-        ("《深度学习》花书 12 章 PDF", "AI Basics/DeepLearning-master", "已读，未 1:1 进技能正文"),
         ("《强化学习》RLbook2020", "RL Books/RLbook2020.pdf", "未处理"),
         ("自动驾驶课程库", "AutoDrive/*", "未处理"),
         ("深蓝学院 /具身课程讲义", "PhyAI-shenlan 与 PhyAIs/*", "未处理"),
@@ -133,6 +132,13 @@ def main():
     llm_st = "已完成" if llm_done >= llm_total else "进行中"
     llm_note = f"正文块 {llm_done} 个；重跑只校验落点 |" if llm_done >= llm_total else f"正文块 {llm_done} 个（已迁移 {llm_done}/{llm_total} 课时，其余待后续批次） |"
     L.append(f"| 吴恩达 LLM 系列课程（llm-cookbook） | {llm_total} | {llm_st} | {llm_note}")
+    # 《深度学习：原理与代码实现》（MingchaoZhu/DeepLearning，基于花书重述 + numpy 复现；本地为分章 PDF）
+    dl_total = len(glob.glob(os.path.join("/Users/shengdaolin/Techs/AI Basics/DeepLearning-master/[0-9]*.pdf")))
+    dl_done = sum(len(re.findall(r"<!-- course-full-migration:dl-notes:ch\d+ -->", open(f, encoding="utf-8").read()))
+                  for f in glob.glob(os.path.join(SKILLS, "*.md")))   # 只数章节正文块（配套源码块另计）
+    dl_st = "已完成" if dl_done >= dl_total else "进行中"
+    dl_note = f"正文块 {mk.get('dl-notes', 0)} 个（{dl_done}/{dl_total} 章，PDF 文本抽取，公式为线性化文本）；重跑只校验落点 |" if dl_done >= dl_total else f"正文块 {mk.get('dl-notes', 0)} 个（已迁移 {dl_done}/{dl_total} 章） |"
+    L.append(f"| 《深度学习》花书（原理与代码实现） | {dl_total} | {dl_st} | {dl_note}")
     for name, path, note in pending_courses:
         L.append(f"| {name} | — | 未完成 | {note}（`{path}`） |")
     L += ["", "## B · 面试题 → 面试导航", "", "| 题库 | 题数 | 已挂技能点 | 状态 |", "|---|---|---|---|"]
