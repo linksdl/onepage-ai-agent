@@ -177,8 +177,11 @@ v{version} + updated + 修订规则一句（partials/doc_meta.html）。
   实际改动的 sources/content/skills/<id>.md + site/content/skills/<id>/index.md
   + 对应 sources/history/ 快照；.workbuddy/ 绝不 add。
   坑：zsh 下 `for id in $str` 不按空格拆分，须用数组 `ids=(a b c)` 遍历。
-  **自动提交（用户 2026-12-13 再定，覆盖下文「需人确认」旧约定）**：完成一步/一批后
-  直接 commit+push，无需再等用户确认，也不要再问「要我提交吗」。
+  **端到端自主流程（用户 2026-12-13 明确，覆盖全文所有「需人确认」旧约定）**：
+  用户的标准工作流 = 投喂信息源 → Agent 解析并上线 → commit+push → 通知结果。
+  中间**全程自主执行，不再等用户确认**：不要问「要我提交吗」「要不要做」「要哪个方案」，
+  能自己判断的自己定（含缺图/坏文件补全、方案取舍、批次划分）。
+  唯一交付语言是**结果通知**（做了什么 + 提交号 + 验证结论），不是征求同意。
 - Hugo 二进制：`~/.go/bin/hugo`（软链 `~/.local/bin/hugo`，已在 PATH）
 - 若 hugo 丢失，重装方式：`mirrors.aliyun.com/golang` 下载 Go →
   `GOPROXY=https://goproxy.cn,direct go install github.com/gohugoio/hugo@latest`
