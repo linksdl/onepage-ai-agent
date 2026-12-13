@@ -12,7 +12,7 @@
 6. 把该文档 key 写入 `docs-reading-state.json` 值为 `已读`，刷新本清单。
 7. 按课程主题批量推进；每 10 个技能一批校验、构建、提交、推送。
 
-## 进度：476/1826 篇文档已读
+## 进度：587/1826 篇文档已读
 
 
 ## 动手学深度学习 d2l（129/146）
@@ -864,72 +864,72 @@
 | `第六章ppt.pdf` | 第六章ppt | ⬜ 待读 |
 | `第四章ppt.pdf` | 第四章ppt | ⬜ 待读 |
 
-## LLM Cookbook（0/127）
+## LLM Cookbook（111/127）
 
 
 ### content
 
 | 文档 | 标题/主题 | 状态 |
 |---|---|---|
-| `1. 简介.md` | 第一章 简介 | ⬜ 待读 |
-| `9. 总结.md` |  | ⬜ 待读 |
-| `1.简介 Introduction.md` | 第一章 简介 | ⬜ 待读 |
-| `8.总结 Conclusion.md` | 第八章 总结 | ⬜ 待读 |
-| `1.简介 Introduction.md` | 使用 ChatGPT API 搭建系统 | ⬜ 待读 |
-| `11.总结 conclusion.md` | 第十一章、吴恩达《用 ChatGPT API 构建系统》总结篇 | ⬜ 待读 |
-| `1.简介 Introduction.md` | 第一章 简介 | ⬜ 待读 |
-| `8.总结 summary.md` | 第八章、总结 | ⬜ 待读 |
-| `#letstalkaboutstress 64040a0733074994976118bbe0acc7fb.md` | #letstalkaboutstress | ⬜ 待读 |
-| `Good reads e817491d84d549f886af972e0668192e.md` | Good reads | ⬜ 待读 |
-| `Intro two things you should know b5fd0c5393a9498b93396e79fe71e8bf.md` | Intro: two things you should know | ⬜ 待读 |
-| `What can Blendle do 618ab89df4a647bf96e7b432af82779f.md` | What can Blendle do? | ⬜ 待读 |
-| `What can I do 09c1b13703ef42d4a889e2059c5b25fe.md` | What can I do | ⬜ 待读 |
-| `What is stress b198b685ed6a474ab14f6fafff7004b6.md` | What is stress | ⬜ 待读 |
-| `When is there too much stress dc135b9a86a843cbafd115aa128c5c90.md` | When is there too much stress? | ⬜ 待读 |
-| `About this document and the author 76a144f94cbd4d779f0098fe25b7ec74.md` | About this document and the author | ⬜ 待读 |
-| `Blendle Social Code 33b085aa2d4d430185fe2bb9a63027e6.md` | Blendle Social Code | ⬜ 待读 |
-| `Addressing harassment 4605ba2f211445c19ef7f0ba79b4768c.md` | Addressing harassment | ⬜ 待读 |
-| `General disciplinary measures 99aa3536e14f4055b7563101d1ec38e1.md` | General disciplinary measures | ⬜ 待读 |
-| `Sexual harassment ad537dbaafd74442a86785d41b5df204.md` | Sexual harassment | ⬜ 待读 |
-| `Blendle library a8ce7db8587a4ae5bf786446454bf45e.md` | Blendle library | ⬜ 待读 |
-| `Blendle's Employee Handbook d331da39bd0341ed8d5ee2942fecf17a.md` | Blendle's Employee Handbook | ⬜ 待读 |
-| `Calling in sick better 9219eaa9dabc456bb1b49f2e9decbc1a.md` | Calling in sick/better | ⬜ 待读 |
-| `DNA & culture 237e15b3264d46adb866936cd13f6dd3.md` | DNA & culture | ⬜ 待读 |
-| `Diversity and inclusion 460f5e9759fd439bb7bccceae81c21ff.md` | Diversity and inclusion | ⬜ 待读 |
-| `Feedback cycle 76db1b6873c9447780fc41d81a69441b.md` | Feedback cycle | ⬜ 待读 |
-| `Firing d930cdc39090418ea504f297425c97d7.md` | Firing | ⬜ 待读 |
-| `General & practical 437c608f7c4e4cfeabf76af7b831a441.md` | General & practical | ⬜ 待读 |
-| `Tools and tips 3a39f08a1bf04e659a4d91e15bc5c8de.md` | Tools and tips | ⬜ 待读 |
-| `Getting people in (branding&sourcing) 3c64133079924ff6820b3b7631074a83.md` | Getting people in (branding&sourcing) | ⬜ 待读 |
-| `Goals 96276a9614204d1ea000613c432d5724.md` | Goals | ⬜ 待读 |
-| `Highly Skilled Migrants and relocation ddf512ef9032450f9d4b2ad8a2221bea.md` | Highly Skilled Migrants and relocation | ⬜ 待读 |
-| `Hiring 553b27f441d44be6bc98653afbe0dd61.md` | Hiring | ⬜ 待读 |
-| `Hiring process 21b759ccebb1488bb11de2cc783fe418.md` | Hiring process | ⬜ 待读 |
-| `Interviewing 9e084758ad2a4922a2cbc86a6d01b3d4.md` | Interviewing | ⬜ 待读 |
-| `Opening up a new job df2ca8fd3d4e4e1ab62a0c97618141a8.md` | Opening up a new job | ⬜ 待读 |
-| `History 73f3f1512c1949079eed545034c25739.md` | History | ⬜ 待读 |
-| `Holidays b309d1e278d2418f828a0f85b733c5d1.md` | Holidays | ⬜ 待读 |
-| `How to lead at Blendle 08d66c91017c4a3c85da0601bf9fe150.md` | How to lead at Blendle | ⬜ 待读 |
-| `Leading Feedback 304a48f9a954482bb434e75cc581f04b.md` | Leading Feedback | ⬜ 待读 |
-| `Office aa9cf6e6bdfa4277932056d700608387.md` | Office | ⬜ 待读 |
-| `Parenthood 909ce46f34174854a7b011778689ff56.md` | Parenthood | ⬜ 待读 |
-| `Party and study budget 93163720d55940beb0a1e70c7f121a96.md` | Party and study budget | ⬜ 待读 |
-| `Perks and benefits 2f1a58f0a86d4c4d88c178e131dde968.md` | Perks and benefits | ⬜ 待读 |
-| `Fitness subscription with discount 6d96d6b1bc3647b6a415c170e666bd57.md` | Fitness subscription with discount | ⬜ 待读 |
-| `Headspace Things 2f805b807f734860858677534b7c0c45.md` | Headspace/Things | ⬜ 待读 |
-| `Personal User Guide c4cfa4e0683144aabf09ff955a5177be.md` | Personal User Guide | ⬜ 待读 |
-| `Alexander's personal user guide e12c70a9ad9e4450924c012213e036c5.md` | Alexander's personal user guide | ⬜ 待读 |
-| `Rating systems 53c7d4de5be4490f8277a30f4019c805.md` | Rating systems | ⬜ 待读 |
-| `Salary talks 9878e565393348189d8816689013b4f1.md` | Salary talks | ⬜ 待读 |
-| `Sickness absence 2a1d61a941c940068ecbb1e4521a90b2.md` | Sickness absence | ⬜ 待读 |
-| `When is there too much stress a4f312be82cd46d8a8660be180f29fb8.md` | When is there too much stress? | ⬜ 待读 |
-| `Soft shizzle 7fa3bb0ec8114b34b18fd6143cd17171.md` | Soft shizzle | ⬜ 待读 |
-| `The Matrix™ (job profiles) 215d09c0ccc84239ab64f7a16d7c0f7c.md` | The Matrix™ (job profiles) | ⬜ 待读 |
-| `Time off holidays and national holidays dc2d206a3096412abe58e1db0ac79450.md` | Time off: holidays and national holidays | ⬜ 待读 |
-| `To Do Read in your first week 3b93655c75fc4b0db0f20d09be26ab1d.md` | To Do/Read in your first week | ⬜ 待读 |
-| `Travel costs and reimbursements 0fbe38e2e708470b8079e33ec39205a0.md` | Travel costs and reimbursements | ⬜ 待读 |
-| `Your 1st month eef9b2e7b3a54d11ae0aa7d64e77e30f.md` | Your 1st month | ⬜ 待读 |
-| `Your check-list 6928b6412e4a4026a25bb9003661dcab.md` | Your check-list | ⬜ 待读 |
+| `1. 简介.md` | 第一章 简介 | ✅ 已读 |
+| `9. 总结.md` |  | ✅ 已读 |
+| `1.简介 Introduction.md` | 第一章 简介 | ✅ 已读 |
+| `8.总结 Conclusion.md` | 第八章 总结 | ✅ 已读 |
+| `1.简介 Introduction.md` | 使用 ChatGPT API 搭建系统 | ✅ 已读 |
+| `11.总结 conclusion.md` | 第十一章、吴恩达《用 ChatGPT API 构建系统》总结篇 | ✅ 已读 |
+| `1.简介 Introduction.md` | 第一章 简介 | ✅ 已读 |
+| `8.总结 summary.md` | 第八章、总结 | ✅ 已读 |
+| `#letstalkaboutstress 64040a0733074994976118bbe0acc7fb.md` | #letstalkaboutstress | ✅ 已读 |
+| `Good reads e817491d84d549f886af972e0668192e.md` | Good reads | ✅ 已读 |
+| `Intro two things you should know b5fd0c5393a9498b93396e79fe71e8bf.md` | Intro: two things you should know | ✅ 已读 |
+| `What can Blendle do 618ab89df4a647bf96e7b432af82779f.md` | What can Blendle do? | ✅ 已读 |
+| `What can I do 09c1b13703ef42d4a889e2059c5b25fe.md` | What can I do | ✅ 已读 |
+| `What is stress b198b685ed6a474ab14f6fafff7004b6.md` | What is stress | ✅ 已读 |
+| `When is there too much stress dc135b9a86a843cbafd115aa128c5c90.md` | When is there too much stress? | ✅ 已读 |
+| `About this document and the author 76a144f94cbd4d779f0098fe25b7ec74.md` | About this document and the author | ✅ 已读 |
+| `Blendle Social Code 33b085aa2d4d430185fe2bb9a63027e6.md` | Blendle Social Code | ✅ 已读 |
+| `Addressing harassment 4605ba2f211445c19ef7f0ba79b4768c.md` | Addressing harassment | ✅ 已读 |
+| `General disciplinary measures 99aa3536e14f4055b7563101d1ec38e1.md` | General disciplinary measures | ✅ 已读 |
+| `Sexual harassment ad537dbaafd74442a86785d41b5df204.md` | Sexual harassment | ✅ 已读 |
+| `Blendle library a8ce7db8587a4ae5bf786446454bf45e.md` | Blendle library | ✅ 已读 |
+| `Blendle's Employee Handbook d331da39bd0341ed8d5ee2942fecf17a.md` | Blendle's Employee Handbook | ✅ 已读 |
+| `Calling in sick better 9219eaa9dabc456bb1b49f2e9decbc1a.md` | Calling in sick/better | ✅ 已读 |
+| `DNA & culture 237e15b3264d46adb866936cd13f6dd3.md` | DNA & culture | ✅ 已读 |
+| `Diversity and inclusion 460f5e9759fd439bb7bccceae81c21ff.md` | Diversity and inclusion | ✅ 已读 |
+| `Feedback cycle 76db1b6873c9447780fc41d81a69441b.md` | Feedback cycle | ✅ 已读 |
+| `Firing d930cdc39090418ea504f297425c97d7.md` | Firing | ✅ 已读 |
+| `General & practical 437c608f7c4e4cfeabf76af7b831a441.md` | General & practical | ✅ 已读 |
+| `Tools and tips 3a39f08a1bf04e659a4d91e15bc5c8de.md` | Tools and tips | ✅ 已读 |
+| `Getting people in (branding&sourcing) 3c64133079924ff6820b3b7631074a83.md` | Getting people in (branding&sourcing) | ✅ 已读 |
+| `Goals 96276a9614204d1ea000613c432d5724.md` | Goals | ✅ 已读 |
+| `Highly Skilled Migrants and relocation ddf512ef9032450f9d4b2ad8a2221bea.md` | Highly Skilled Migrants and relocation | ✅ 已读 |
+| `Hiring 553b27f441d44be6bc98653afbe0dd61.md` | Hiring | ✅ 已读 |
+| `Hiring process 21b759ccebb1488bb11de2cc783fe418.md` | Hiring process | ✅ 已读 |
+| `Interviewing 9e084758ad2a4922a2cbc86a6d01b3d4.md` | Interviewing | ✅ 已读 |
+| `Opening up a new job df2ca8fd3d4e4e1ab62a0c97618141a8.md` | Opening up a new job | ✅ 已读 |
+| `History 73f3f1512c1949079eed545034c25739.md` | History | ✅ 已读 |
+| `Holidays b309d1e278d2418f828a0f85b733c5d1.md` | Holidays | ✅ 已读 |
+| `How to lead at Blendle 08d66c91017c4a3c85da0601bf9fe150.md` | How to lead at Blendle | ✅ 已读 |
+| `Leading Feedback 304a48f9a954482bb434e75cc581f04b.md` | Leading Feedback | ✅ 已读 |
+| `Office aa9cf6e6bdfa4277932056d700608387.md` | Office | ✅ 已读 |
+| `Parenthood 909ce46f34174854a7b011778689ff56.md` | Parenthood | ✅ 已读 |
+| `Party and study budget 93163720d55940beb0a1e70c7f121a96.md` | Party and study budget | ✅ 已读 |
+| `Perks and benefits 2f1a58f0a86d4c4d88c178e131dde968.md` | Perks and benefits | ✅ 已读 |
+| `Fitness subscription with discount 6d96d6b1bc3647b6a415c170e666bd57.md` | Fitness subscription with discount | ✅ 已读 |
+| `Headspace Things 2f805b807f734860858677534b7c0c45.md` | Headspace/Things | ✅ 已读 |
+| `Personal User Guide c4cfa4e0683144aabf09ff955a5177be.md` | Personal User Guide | ✅ 已读 |
+| `Alexander's personal user guide e12c70a9ad9e4450924c012213e036c5.md` | Alexander's personal user guide | ✅ 已读 |
+| `Rating systems 53c7d4de5be4490f8277a30f4019c805.md` | Rating systems | ✅ 已读 |
+| `Salary talks 9878e565393348189d8816689013b4f1.md` | Salary talks | ✅ 已读 |
+| `Sickness absence 2a1d61a941c940068ecbb1e4521a90b2.md` | Sickness absence | ✅ 已读 |
+| `When is there too much stress a4f312be82cd46d8a8660be180f29fb8.md` | When is there too much stress? | ✅ 已读 |
+| `Soft shizzle 7fa3bb0ec8114b34b18fd6143cd17171.md` | Soft shizzle | ✅ 已读 |
+| `The Matrix™ (job profiles) 215d09c0ccc84239ab64f7a16d7c0f7c.md` | The Matrix™ (job profiles) | ✅ 已读 |
+| `Time off holidays and national holidays dc2d206a3096412abe58e1db0ac79450.md` | Time off: holidays and national holidays | ✅ 已读 |
+| `To Do Read in your first week 3b93655c75fc4b0db0f20d09be26ab1d.md` | To Do/Read in your first week | ✅ 已读 |
+| `Travel costs and reimbursements 0fbe38e2e708470b8079e33ec39205a0.md` | Travel costs and reimbursements | ✅ 已读 |
+| `Your 1st month eef9b2e7b3a54d11ae0aa7d64e77e30f.md` | Your 1st month | ✅ 已读 |
+| `Your check-list 6928b6412e4a4026a25bb9003661dcab.md` | Your check-list | ✅ 已读 |
 | `MachineLearning-Lecture01.pdf` | MachineLearning-Lecture01 | ⬜ 待读 |
 | `MachineLearning-Lecture02.pdf` | MachineLearning-Lecture02 | ⬜ 待读 |
 | `MachineLearning-Lecture03.pdf` | MachineLearning-Lecture03 | ⬜ 待读 |
@@ -937,72 +937,72 @@
 | `第一回：Matplotlib初相识.pdf` | 第一回：Matplotlib初相识 | ⬜ 待读 |
 | `第三回：布局格式定方圆.pdf` | 第三回：布局格式定方圆 | ⬜ 待读 |
 | `第二回：艺术画笔见乾坤.pdf` | 第二回：艺术画笔见乾坤 | ⬜ 待读 |
-| `1. 简介 Introduction.md` |  | ⬜ 待读 |
-| `1. 简介 Introduction.md` | 基于Chroma的高级检索技术 | ⬜ 待读 |
+| `1. 简介 Introduction.md` |  | ✅ 已读 |
+| `1. 简介 Introduction.md` | 基于Chroma的高级检索技术 | ✅ 已读 |
 | `7. 其他技术 Other techniques.md` | 7. 其他技术 | ⬜ 待读 |
 | `2024年北京市政府工作报告.pdf` | 2024年北京市政府工作报告 | ⬜ 待读 |
 | `microsoft_annual_report_2022.pdf` | microsoft_annual_report_2022 | ⬜ 待读 |
-| `1. 简介 Introduction.md` | 第一章 简介 | ⬜ 待读 |
+| `1. 简介 Introduction.md` | 第一章 简介 | ✅ 已读 |
 | `7. 总结 Conclusion.md` | 第七章 总结 | ⬜ 待读 |
-| `1. 简介 Introduction.md` | 第一章 简介 | ⬜ 待读 |
-| `6.总结 conclusion.md` | 第六章 结课与展望 | ⬜ 待读 |
+| `1. 简介 Introduction.md` | 第一章 简介 | ✅ 已读 |
+| `6.总结 conclusion.md` | 第六章 结课与展望 | ✅ 已读 |
 | `eBook-How-to-Build-a-Career-in-AI.pdf` | eBook-How-to-Build-a-Career-in-AI | ⬜ 待读 |
 | `人工智能.pdf` | 人工智能 | ⬜ 待读 |
-| `1.简介 Introduction.md` | 评估和调试生成式 AI | ⬜ 待读 |
-| `7.总结 Conclusion.md` |  | ⬜ 待读 |
-| `1. 简介 Introduction.md` | 第一章 简介 | ⬜ 待读 |
-| `8. 入门注意事项 Consideration on getting started now.md` | 第八章 入门注意事项 | ⬜ 待读 |
+| `1.简介 Introduction.md` | 评估和调试生成式 AI | ✅ 已读 |
+| `7.总结 Conclusion.md` |  | ✅ 已读 |
+| `1. 简介 Introduction.md` | 第一章 简介 | ✅ 已读 |
+| `8. 入门注意事项 Consideration on getting started now.md` | 第八章 入门注意事项 | ✅ 已读 |
 | `9. 总结 Conclusion.md` | 第九章 总结 | ⬜ 待读 |
-| `lamini安装使用教程.md` |  | ⬜ 待读 |
+| `lamini安装使用教程.md` |  | ✅ 已读 |
 | `lamini安装使用教程.pdf` | lamini安装使用教程 | ⬜ 待读 |
-| `1. 简介 Introduction.md` | 第一章 简介 | ⬜ 待读 |
+| `1. 简介 Introduction.md` | 第一章 简介 | ✅ 已读 |
 | `8. 总结 Conclusion.md` | 第八章 总结 | ⬜ 待读 |
-| `1.简介 introduction.md` | 第一章、简介 | ⬜ 待读 |
-| `8.总结 summary.md` | 第八章、总结 | ⬜ 待读 |
+| `1.简介 introduction.md` | 第一章、简介 | ✅ 已读 |
+| `8.总结 summary.md` | 第八章、总结 | ✅ 已读 |
 
 ### docs
 
 | 文档 | 标题/主题 | 状态 |
 |---|---|---|
-| `1. 简介 Introduction.md` | 第一章 简介 | ⬜ 待读 |
-| `2. 提示原则 Guidelines.md` | 第二章 提示原则 | ⬜ 待读 |
-| `3. 迭代优化 Iterative.md` | 第三章 迭代优化 | ⬜ 待读 |
-| `4. 文本概括 Summarizing.md` | 第四章 文本概括 | ⬜ 待读 |
-| `5. 推断 Inferring.md` | 第五章 推断 | ⬜ 待读 |
-| `6. 文本转换 Transforming.md` | 第六章 文本转换 | ⬜ 待读 |
-| `7. 文本扩展 Expanding.md` | 第七章 文本扩展 | ⬜ 待读 |
-| `8. 聊天机器人 Chatbot.md` | 第八章 聊天机器人 | ⬜ 待读 |
-| `9. 总结 Summary.md` | 第九章 总结 | ⬜ 待读 |
-| `1. 简介 Introduction.md` | 第一章 简介 | ⬜ 待读 |
-| `10. 评估（下）Evaluation-part2.md` | 第十章 评估（下）——当不存在一个简单的正确答案时 | ⬜ 待读 |
-| `11.总结 conclusion.md` | 第十一章 总结 | ⬜ 待读 |
-| `2. 语言模型，提问范式与 Token Language Models, the Chat Format and Tokens.md` | 第二章 语言模型，提问范式与 Token | ⬜ 待读 |
-| `3. 评估输入-分类 Classification.md` | 第三章 评估输入——分类 | ⬜ 待读 |
-| `4. 检查输入-监督 Moderation.md` | 第四章 检查输入 - 审核 | ⬜ 待读 |
-| `5. 处理输入-思维链推理 Chain of Thought Reasoning.md` | 第五章 处理输入-思维链推理 | ⬜ 待读 |
-| `6. 处理输入-链式 Prompt Chaining Prompts.md` | 第六章 处理输入-链式 | ⬜ 待读 |
-| `7. 检查结果 Check Outputs.md` | 第七章 检查结果 | ⬜ 待读 |
-| `8. 搭建一个带评估的端到端问答系统 Evaluation.md` | 第八章 搭建一个带评估的端到端问答系统 | ⬜ 待读 |
-| `9. 评估（上） Evaluation-part1.md` | 第九章 评估（上）——存在一个简单的正确答案时 | ⬜ 待读 |
-| `1. 简介 Introduction.md` | 第一章 简介 | ⬜ 待读 |
-| `2. 模型、提示和解析器 Models, Prompts and Output Parsers.md` | 第二章 模型，提示和输出解释器 | ⬜ 待读 |
-| `3. 储存 Memory.md` | 第三章 储存 | ⬜ 待读 |
-| `4. 模型链 Chains.md` | 第四章 模型链 | ⬜ 待读 |
-| `5. 基于文档的问答 Question and Answer.md` | 第五章 基于文档的问答 | ⬜ 待读 |
-| `6. 评估 Evaluation.md` | 第六章 评估 | ⬜ 待读 |
-| `7. 代理 Agent.md` | 第七章 代理 | ⬜ 待读 |
-| `8. 总结 Conclusion.md` | 第八章 总结 | ⬜ 待读 |
-| `1. 简介 Introduction.md` | 第一章 简介 | ⬜ 待读 |
-| `2. 文档加载 Document Loading.md` | 第二章 文档加载 | ⬜ 待读 |
-| `3. 文档分割 Splitting.md` | 第三章 文档分割 | ⬜ 待读 |
-| `4. 向量数据库与词向量 Vectorstores and Embeddings.md` | 第四章 向量数据库与词向量(Vectorstores and Embedding | ⬜ 待读 |
-| `5. 检索 Retrieval.md` | 第五章 检索(Retrieval) | ⬜ 待读 |
-| `6. 问答 Question Answering.md` | 第六章 问答 | ⬜ 待读 |
-| `7. 聊天 Chat.md` | 第七章、聊天 Chat | ⬜ 待读 |
-| `8. 总结 Summary.md` | 第八章、总结 | ⬜ 待读 |
-| `_sidebar.md` |  | ⬜ 待读 |
-| `前言.md` |  | ⬜ 待读 |
-| `环境配置.md` | 环境配置 | ⬜ 待读 |
+| `1. 简介 Introduction.md` | 第一章 简介 | ✅ 已读 |
+| `2. 提示原则 Guidelines.md` | 第二章 提示原则 | ✅ 已读 |
+| `3. 迭代优化 Iterative.md` | 第三章 迭代优化 | ✅ 已读 |
+| `4. 文本概括 Summarizing.md` | 第四章 文本概括 | ✅ 已读 |
+| `5. 推断 Inferring.md` | 第五章 推断 | ✅ 已读 |
+| `6. 文本转换 Transforming.md` | 第六章 文本转换 | ✅ 已读 |
+| `7. 文本扩展 Expanding.md` | 第七章 文本扩展 | ✅ 已读 |
+| `8. 聊天机器人 Chatbot.md` | 第八章 聊天机器人 | ✅ 已读 |
+| `9. 总结 Summary.md` | 第九章 总结 | ✅ 已读 |
+| `1. 简介 Introduction.md` | 第一章 简介 | ✅ 已读 |
+| `10. 评估（下）Evaluation-part2.md` | 第十章 评估（下）——当不存在一个简单的正确答案时 | ✅ 已读 |
+| `11.总结 conclusion.md` | 第十一章 总结 | ✅ 已读 |
+| `2. 语言模型，提问范式与 Token Language Models, the Chat Format and Tokens.md` | 第二章 语言模型，提问范式与 Token | ✅ 已读 |
+| `3. 评估输入-分类 Classification.md` | 第三章 评估输入——分类 | ✅ 已读 |
+| `4. 检查输入-监督 Moderation.md` | 第四章 检查输入 - 审核 | ✅ 已读 |
+| `5. 处理输入-思维链推理 Chain of Thought Reasoning.md` | 第五章 处理输入-思维链推理 | ✅ 已读 |
+| `6. 处理输入-链式 Prompt Chaining Prompts.md` | 第六章 处理输入-链式 | ✅ 已读 |
+| `7. 检查结果 Check Outputs.md` | 第七章 检查结果 | ✅ 已读 |
+| `8. 搭建一个带评估的端到端问答系统 Evaluation.md` | 第八章 搭建一个带评估的端到端问答系统 | ✅ 已读 |
+| `9. 评估（上） Evaluation-part1.md` | 第九章 评估（上）——存在一个简单的正确答案时 | ✅ 已读 |
+| `1. 简介 Introduction.md` | 第一章 简介 | ✅ 已读 |
+| `2. 模型、提示和解析器 Models, Prompts and Output Parsers.md` | 第二章 模型，提示和输出解释器 | ✅ 已读 |
+| `3. 储存 Memory.md` | 第三章 储存 | ✅ 已读 |
+| `4. 模型链 Chains.md` | 第四章 模型链 | ✅ 已读 |
+| `5. 基于文档的问答 Question and Answer.md` | 第五章 基于文档的问答 | ✅ 已读 |
+| `6. 评估 Evaluation.md` | 第六章 评估 | ✅ 已读 |
+| `7. 代理 Agent.md` | 第七章 代理 | ✅ 已读 |
+| `8. 总结 Conclusion.md` | 第八章 总结 | ✅ 已读 |
+| `1. 简介 Introduction.md` | 第一章 简介 | ✅ 已读 |
+| `2. 文档加载 Document Loading.md` | 第二章 文档加载 | ✅ 已读 |
+| `3. 文档分割 Splitting.md` | 第三章 文档分割 | ✅ 已读 |
+| `4. 向量数据库与词向量 Vectorstores and Embeddings.md` | 第四章 向量数据库与词向量(Vectorstores and Embedding | ✅ 已读 |
+| `5. 检索 Retrieval.md` | 第五章 检索(Retrieval) | ✅ 已读 |
+| `6. 问答 Question Answering.md` | 第六章 问答 | ✅ 已读 |
+| `7. 聊天 Chat.md` | 第七章、聊天 Chat | ✅ 已读 |
+| `8. 总结 Summary.md` | 第八章、总结 | ✅ 已读 |
+| `_sidebar.md` |  | ✅ 已读 |
+| `前言.md` |  | ✅ 已读 |
+| `环境配置.md` | 环境配置 | ✅ 已读 |
 
 ## 大模型专题与面试题（0/197）
 
