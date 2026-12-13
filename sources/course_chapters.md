@@ -132,3 +132,33 @@
 | 具身智能基础（Foundation of Embodied AI） | 22 | 具身 Agent：统一机器人架构 | `robot-overview`; `agent-framework`; `planning`; `multi-agent`; `cross-embod` |
 | 具身智能基础（Foundation of Embodied AI） | 23 | 具身 Agent：后训练 | `rlhf-robot`; `sft-data`; `vla-rl`; `grpo`; `data-loop` |
 | 具身智能基础（Foundation of Embodied AI） | 24 | 推理与部署 | `spec-decode`; `infer-kv`; `edge-infer`; `sim2real`; `closed-loop-eval`; `bench-embodied` |
+
+| 机器学习（西瓜书） | 1 | 绪论 | `metrics` |
+| 机器学习（西瓜书） | 2 | 模型评估与选择 | `eval-ml` |
+| 机器学习（西瓜书） | 3 | 线性模型 | `ml-linear` |
+| 机器学习（西瓜书） | 4 | 决策树 | `ml-tree` |
+| 机器学习（西瓜书） | 5 | 神经网络 | `dl-tensor` |
+| 机器学习（西瓜书） | 6 | 支持向量机 | `ml-svm` |
+| 机器学习（西瓜书） | 7 | 贝叶斯分类器 | `naive-bayes` |
+| 机器学习（西瓜书） | 8 | 集成学习 | `ml-tree` |
+| 机器学习（西瓜书） | 9 | 聚类 | `ml-cluster` |
+| 机器学习（西瓜书） | 10 | 降维与度量学习 | `ml-cluster` |
+| 机器学习（西瓜书） | 11 | 特征选择与稀疏学习 | `feat-eng` |
+| 机器学习（西瓜书） | 12 | 计算学习理论 | `math-prob` |
+| 机器学习（西瓜书） | 13 | 半监督学习 | `semi-sup` |
+| 机器学习（西瓜书） | 14 | 概率图模型 | `pgm-em` |
+| 机器学习（西瓜书） | 15 | 规则学习 | `ml-tree` |
+| 机器学习（西瓜书） | 16 | 强化学习 | `rl-robot` |
+| 吴恩达机器学习 | 1 | 单变量线性回归 | `ml-linear` |
+| 吴恩达机器学习 | 2 | 多变量线性回归与 Octave | `ml-linear` |
+| 吴恩达机器学习 | 3 | 逻辑回归与正则化 | `loss-func` |
+| 吴恩达机器学习 | 4 | 神经网络：表述 | `dl-tensor` |
+| 吴恩达机器学习 | 5 | 神经网络的学习 | `dl-train` |
+| 吴恩达机器学习 | 6 | 应用机器学习的建议 | `eval-ml` |
+| 吴恩达机器学习 | 7 | 支持向量机 | `ml-svm` |
+| 吴恩达机器学习 | 8 | 聚类与降维 | `ml-cluster` |
+| 吴恩达机器学习 | 9 | 异常检测与推荐系统 | `anomaly-det` |
+| 吴恩达机器学习 | 10 | 大规模机器学习 | `slm` |
+| 吴恩达机器学习 | 11 | CS229 线性代数复习 | `math-linear` |
+| 吴恩达机器学习 | 12 | CS229 概率论复习 | `math-prob` |
+| 吴恩达机器学习 | 13 | 机器学习数学基础 | `math-opt` |

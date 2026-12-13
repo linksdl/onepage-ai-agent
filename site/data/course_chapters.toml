@@ -599,3 +599,156 @@ skills = ["rlhf-robot", "sft-data", "vla-rl", "grpo", "data-loop"]
 no = 24
 title = "推理与部署"
 skills = ["spec-decode", "infer-kv", "edge-infer", "sim2real", "closed-loop-eval", "bench-embodied"]
+
+[[course]]
+name = "机器学习（西瓜书）"
+chapter_count = 16
+
+[[course.chapters]]
+no = 1
+title = "绪论"
+skills = ["metrics"]
+
+[[course.chapters]]
+no = 2
+title = "模型评估与选择"
+skills = ["eval-ml"]
+
+[[course.chapters]]
+no = 3
+title = "线性模型"
+skills = ["ml-linear"]
+
+[[course.chapters]]
+no = 4
+title = "决策树"
+skills = ["ml-tree"]
+
+[[course.chapters]]
+no = 5
+title = "神经网络"
+skills = ["dl-tensor"]
+
+[[course.chapters]]
+no = 6
+title = "支持向量机"
+skills = ["ml-svm"]
+
+[[course.chapters]]
+no = 7
+title = "贝叶斯分类器"
+skills = ["naive-bayes"]
+
+[[course.chapters]]
+no = 8
+title = "集成学习"
+skills = ["ml-tree"]
+
+[[course.chapters]]
+no = 9
+title = "聚类"
+skills = ["ml-cluster"]
+
+[[course.chapters]]
+no = 10
+title = "降维与度量学习"
+skills = ["ml-cluster"]
+
+[[course.chapters]]
+no = 11
+title = "特征选择与稀疏学习"
+skills = ["feat-eng"]
+
+[[course.chapters]]
+no = 12
+title = "计算学习理论"
+skills = ["math-prob"]
+
+[[course.chapters]]
+no = 13
+title = "半监督学习"
+skills = ["semi-sup"]
+
+[[course.chapters]]
+no = 14
+title = "概率图模型"
+skills = ["pgm-em"]
+
+[[course.chapters]]
+no = 15
+title = "规则学习"
+skills = ["ml-tree"]
+
+[[course.chapters]]
+no = 16
+title = "强化学习"
+skills = ["rl-robot"]
+
+[[course]]
+name = "吴恩达机器学习"
+chapter_count = 13
+
+[[course.chapters]]
+no = 1
+title = "单变量线性回归"
+skills = ["ml-linear"]
+
+[[course.chapters]]
+no = 2
+title = "多变量线性回归与 Octave"
+skills = ["ml-linear"]
+
+[[course.chapters]]
+no = 3
+title = "逻辑回归与正则化"
+skills = ["loss-func"]
+
+[[course.chapters]]
+no = 4
+title = "神经网络：表述"
+skills = ["dl-tensor"]
+
+[[course.chapters]]
+no = 5
+title = "神经网络的学习"
+skills = ["dl-train"]
+
+[[course.chapters]]
+no = 6
+title = "应用机器学习的建议"
+skills = ["eval-ml"]
+
+[[course.chapters]]
+no = 7
+title = "支持向量机"
+skills = ["ml-svm"]
+
+[[course.chapters]]
+no = 8
+title = "聚类与降维"
+skills = ["ml-cluster"]
+
+[[course.chapters]]
+no = 9
+title = "异常检测与推荐系统"
+skills = ["anomaly-det"]
+
+[[course.chapters]]
+no = 10
+title = "大规模机器学习"
+skills = ["slm"]
+
+[[course.chapters]]
+no = 11
+title = "CS229 线性代数复习"
+skills = ["math-linear"]
+
+[[course.chapters]]
+no = 12
+title = "CS229 概率论复习"
+skills = ["math-prob"]
+
+[[course.chapters]]
+no = 13
+title = "机器学习数学基础"
+skills = ["math-opt"]
