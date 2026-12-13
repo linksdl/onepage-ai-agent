@@ -29,7 +29,7 @@
 - **调归属/子领域/领域**：技能点归属改「所属子领域」列；子领域定义与跨领域
   归属改文末「子领域」表；领域本身改「领域」表（领域技能成员自动聚合，无需手填）
 
-当前共 **393** 个技能点（已点亮 16 / 学习中 38 / 待攻克 339）。
+当前共 **394** 个技能点（已点亮 16 / 学习中 38 / 待攻克 340）。
 
 ## 入门（19）
 
@@ -74,6 +74,7 @@
 | `math-info` | 信息论 | 熵、条件熵/互信息、交叉熵、KL 散度、Jensen 不等式、最大熵 | 已点亮 | — | — | 数学基础 | 建库 |
 | `ml-tree` | 树模型与集成 | 决策树、随机森林、GBDT/XGBoost/LightGBM | 学习中 | — | — | 机器学习 | 建库 |
 | `ml-svm` | 支持向量机 | 间隔最大化、对偶、核技巧、SVM 推导 | 学习中 | — | — | 机器学习 | 建库 |
+| `pgm-em` | 概率图模型与 EM | 贝叶斯网络/MRF、朴素贝叶斯、Ising/ICM、GMM+EM、Jensen 下界 | 待攻克 | — | — | 机器学习 | 动手学机器学习 2026-12-13 |
 | `ml-cluster` | 聚类与降维 | KMeans/GMM/EM、文本聚类TF-IDF L2归一化、PCA/t-SNE/UMAP | 待攻克 | — | — | 自然语言处理;机器学习 | 建库 |
 | `knn` | K 近邻 | 距离度量与 K 选择、决策边界、维数灾难 | 待攻克 | — | — | 机器学习 | ML 综述 2026-11-25 |
 | `naive-bayes` | 朴素贝叶斯 | 条件独立假设、拉普拉斯平滑、文本分类应用 | 待攻克 | — | — | 机器学习 | ML 综述 2026-11-25 |
@@ -462,7 +463,7 @@
 | L1-机器人学入门核心 | 概述 → 运动学 → 动力学 → 控制 → 规划 → 感知 → SLAM → 操作 → 移动机器人 → RL → ROS | robot-overview → kinematics → ro-dyn → ro-control → path-planning → sensors → slam → manipulation → mobile-robots → il → rl-robot → ros2 |
 | L1-自动驾驶入门核心 | 概述 → 传感器硬件 → 感知 → 定位地图 → 预测 → 规划决策 → 控制 → 数据集 → 端到端 → V2X → 功能安全 | ad-overview → ad-hw → sensors → cv-det → bev → det-3d → mot → occupancy → ad-localization → hd-map → traj-pred → decision → path-planning → ad-control → ad-datasets → e2e-ad → v2x → ad-safety |
 | 学习路线·AI①数学与工具地基 | 线性代数 → 概率统计 → 微积分 → 信息论 → 优化理论；配套 Python/NumPy/Pandas/PyTorch | math-linear → math-prob → math-calc → math-info → math-opt → python → numpy → pandas → pytorch |
-| 学习路线·AI②机器学习基础 | 线性回归(损失/评估) → 特征工程 → KNN/朴素贝叶斯/HMM → 树模型/SVM/聚类 → 推荐系统 → 数据增强 → 不平衡 → 分布偏移 → 半监督 | ml-linear → loss-func → metrics → feat-eng → knn → naive-bayes → hmm → ml-tree → ml-svm → ml-cluster → rec-system → data-aug → imbalanced → distribution-shift → semi-sup |
+| 学习路线·AI②机器学习基础 | kNN → 线性回归/逻辑斯谛 → 特征工程 → 树模型/SVM → KMeans/PCA → 概率图模型/EM → 双线性模型(MF/FM) → 数据增强 → 不平衡 → 分布偏移 → 半监督 | knn → ml-linear → feat-eng → ml-tree → ml-svm → ml-cluster → pgm-em → rec-system → data-aug → imbalanced → distribution-shift → semi-sup |
 | 学习路线·AI③神经网络核心 | 张量/矩阵微分 → 激活函数 → 归一化 → 初始化 → 训练范式 → 优化器 → 残差连接 → CNN → RNN | dl-tensor → dl-matrixcalc → activation → norm → init → dl-train → dl-opt → residual → dl-cnn → dl-rnn |
 | 学习路线·AI④注意力与 Transformer | 注意力机制 → 位置编码 → Transformer → 词嵌入/对比学习 → 掩码重建 | tf-attention → tf-pos → transformer → embedding → contrastive → mask-recon |
 | 学习路线·AI⑤自然语言处理 | 分词与词表 → 词向量表示 → 文本分类 → 文本聚类 → 语言模型 → 序列标注 → 句法分析 → 篇章语义 → 信息抽取 → 机器翻译 → 文本摘要 | tokenization → embedding → nlp-cls → ml-cluster → dl-rnn → hmm → syn-parse → coref → ie → mt → summ |

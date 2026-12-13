@@ -125,7 +125,7 @@ questions = [
 
 [[link]]
 id = "ml-linear"
-neighbors = ["metrics", "ml-tree", "ml-svm", "ml-cluster", "knn", "naive-bayes", "hmm", "data-aug"]
+neighbors = ["metrics", "ml-tree", "ml-svm", "pgm-em", "ml-cluster", "knn", "naive-bayes", "hmm"]
 positions = [
   { name = "机器学习算法工程师", domain = "人工智能", salary = "42-70", note = "经典 ML 建模与特征工程 · NLP/扩散/GNN 与系统化实验复现（猎聘 JD 30-50K·14薪）" },
 ]
@@ -134,7 +134,7 @@ questions = [
 
 [[link]]
 id = "metrics"
-neighbors = ["ml-linear", "ml-tree", "ml-svm", "ml-cluster", "knn", "naive-bayes", "hmm", "data-aug"]
+neighbors = ["ml-linear", "ml-tree", "ml-svm", "pgm-em", "ml-cluster", "knn", "naive-bayes", "hmm"]
 positions = [
   { name = "Agent 评测工程师", domain = "AI Agent", salary = "40-75", note = "评测集/可观测/安全护栏 · Bad Case 分析与 Agent 效果评估 · LLM 全链路追踪 · 提示注入防御与" },
 ]
@@ -349,7 +349,7 @@ questions = [
 
 [[link]]
 id = "ml-tree"
-neighbors = ["ml-linear", "metrics", "ml-svm", "ml-cluster", "knn", "naive-bayes", "hmm", "data-aug"]
+neighbors = ["ml-linear", "metrics", "ml-svm", "pgm-em", "ml-cluster", "knn", "naive-bayes", "hmm"]
 positions = [
   { name = "机器学习算法工程师", domain = "人工智能", salary = "42-70", note = "经典 ML 建模与特征工程 · NLP/扩散/GNN 与系统化实验复现（猎聘 JD 30-50K·14薪）" },
 ]
@@ -361,7 +361,7 @@ questions = [
 
 [[link]]
 id = "ml-svm"
-neighbors = ["ml-linear", "metrics", "ml-tree", "ml-cluster", "knn", "naive-bayes", "hmm", "data-aug"]
+neighbors = ["ml-linear", "metrics", "ml-tree", "pgm-em", "ml-cluster", "knn", "naive-bayes", "hmm"]
 positions = [
   { name = "机器学习算法工程师", domain = "人工智能", salary = "42-70", note = "经典 ML 建模与特征工程 · NLP/扩散/GNN 与系统化实验复现（猎聘 JD 30-50K·14薪）" },
 ]
@@ -371,6 +371,14 @@ questions = [
   { title = "如何理解SVM中的对偶问题", slug = "2026-12-12-dl500-2-2-1-34-230a79", position = "机器学习算法工程师" },
   { title = "生成模型和判别模型的区别", slug = "2026-12-12-dl500-2-2-1-4-5606ff", position = "机器学习算法工程师" },
   { title = "SVM 的优化函数公式怎么写，代价函数是什么？", slug = "2026-12-12-llm-14-14-1-45-9c7d1d", position = "大模型算法工程师" },
+]
+
+[[link]]
+id = "pgm-em"
+neighbors = ["ml-linear", "metrics", "ml-tree", "ml-svm", "ml-cluster", "knn", "naive-bayes", "hmm"]
+positions = [
+]
+questions = [
 ]
 
 [[link]]
@@ -384,7 +392,7 @@ questions = [
 
 [[link]]
 id = "knn"
-neighbors = ["ml-linear", "metrics", "ml-tree", "ml-svm", "ml-cluster", "naive-bayes", "hmm", "data-aug"]
+neighbors = ["ml-linear", "metrics", "ml-tree", "ml-svm", "pgm-em", "ml-cluster", "naive-bayes", "hmm"]
 positions = [
 ]
 questions = [
@@ -394,7 +402,7 @@ questions = [
 
 [[link]]
 id = "naive-bayes"
-neighbors = ["ml-linear", "metrics", "ml-tree", "ml-svm", "ml-cluster", "knn", "hmm", "data-aug"]
+neighbors = ["ml-linear", "metrics", "ml-tree", "ml-svm", "pgm-em", "ml-cluster", "knn", "hmm"]
 positions = [
 ]
 questions = [
@@ -960,7 +968,7 @@ questions = [
 
 [[link]]
 id = "data-aug"
-neighbors = ["ml-linear", "metrics", "ml-tree", "ml-svm", "ml-cluster", "knn", "naive-bayes", "hmm"]
+neighbors = ["ml-linear", "metrics", "ml-tree", "ml-svm", "pgm-em", "ml-cluster", "knn", "naive-bayes"]
 positions = [
   { name = "计算机视觉算法工程师", domain = "人工智能", salary = "28-56", note = "图像增强/分类/检测/OCR · 训练调优与压缩量化（猎聘 JD 20-40K·14薪）" },
   { name = "一段式端到端算法工程师", domain = "自动驾驶", salary = "60-105", note = "One Model 统一多任务端到端 · 数据驱动迭代 · 车端嵌入式部署（40-70K/月 ×15薪）" },
@@ -976,7 +984,7 @@ questions = [
 
 [[link]]
 id = "distribution-shift"
-neighbors = ["ml-linear", "metrics", "ml-tree", "ml-svm", "ml-cluster", "knn", "naive-bayes", "hmm"]
+neighbors = ["ml-linear", "metrics", "ml-tree", "ml-svm", "pgm-em", "ml-cluster", "knn", "naive-bayes"]
 positions = [
 ]
 questions = [
@@ -2297,7 +2305,7 @@ questions = [
 
 [[link]]
 id = "feat-eng"
-neighbors = ["ml-linear", "metrics", "ml-tree", "ml-svm", "ml-cluster", "knn", "naive-bayes", "hmm"]
+neighbors = ["ml-linear", "metrics", "ml-tree", "ml-svm", "pgm-em", "ml-cluster", "knn", "naive-bayes"]
 positions = [
 ]
 questions = [
@@ -2310,7 +2318,7 @@ questions = [
 
 [[link]]
 id = "imbalanced"
-neighbors = ["ml-linear", "metrics", "ml-tree", "ml-svm", "ml-cluster", "knn", "naive-bayes", "hmm"]
+neighbors = ["ml-linear", "metrics", "ml-tree", "ml-svm", "pgm-em", "ml-cluster", "knn", "naive-bayes"]
 positions = [
 ]
 questions = [
@@ -2629,7 +2637,7 @@ questions = [
 
 [[link]]
 id = "semi-sup"
-neighbors = ["ml-linear", "metrics", "ml-tree", "ml-svm", "ml-cluster", "knn", "naive-bayes", "hmm"]
+neighbors = ["ml-linear", "metrics", "ml-tree", "ml-svm", "pgm-em", "ml-cluster", "knn", "naive-bayes"]
 positions = [
   { name = "具身智能大模型算法专家", domain = "具身智能", salary = "75-120", note = "VLA/世界模型体系设计 · Sim2Real/具身 RL · 从 0 到 1 搭建" },
 ]
@@ -2762,7 +2770,7 @@ questions = [
 
 [[link]]
 id = "rec-system"
-neighbors = ["ml-linear", "metrics", "ml-tree", "ml-svm", "ml-cluster", "knn", "naive-bayes", "hmm"]
+neighbors = ["ml-linear", "metrics", "ml-tree", "ml-svm", "pgm-em", "ml-cluster", "knn", "naive-bayes"]
 positions = [
 ]
 questions = [
@@ -4062,7 +4070,7 @@ questions = [
 
 [[link]]
 id = "automl"
-neighbors = ["ml-linear", "metrics", "ml-tree", "ml-svm", "ml-cluster", "knn", "naive-bayes", "hmm"]
+neighbors = ["ml-linear", "metrics", "ml-tree", "ml-svm", "pgm-em", "ml-cluster", "knn", "naive-bayes"]
 positions = [
   { name = "机器学习算法工程师", domain = "人工智能", salary = "42-70", note = "经典 ML 建模与特征工程 · NLP/扩散/GNN 与系统化实验复现（猎聘 JD 30-50K·14薪）" },
 ]
@@ -4074,7 +4082,7 @@ questions = [
 
 [[link]]
 id = "meta-learn"
-neighbors = ["ml-linear", "metrics", "ml-tree", "ml-svm", "ml-cluster", "knn", "naive-bayes", "hmm"]
+neighbors = ["ml-linear", "metrics", "ml-tree", "ml-svm", "pgm-em", "ml-cluster", "knn", "naive-bayes"]
 positions = [
   { name = "具身智能算法工程师", domain = "具身智能", salary = "80-128", note = "Embodied VLM/VLA/VLN/世界模型 · 训练微调部署" },
   { name = "具身算法工程师（VLA）", domain = "具身智能", salary = "52-91", note = "端到端 VLA 训练/推理框架 · 机械臂压缩部署" },
@@ -4090,7 +4098,7 @@ questions = [
 
 [[link]]
 id = "fed-learn"
-neighbors = ["ml-linear", "metrics", "ml-tree", "ml-svm", "ml-cluster", "knn", "naive-bayes", "hmm"]
+neighbors = ["ml-linear", "metrics", "ml-tree", "ml-svm", "pgm-em", "ml-cluster", "knn", "naive-bayes"]
 positions = [
 ]
 questions = [
@@ -4319,7 +4327,7 @@ questions = [
 
 [[link]]
 id = "data-system"
-neighbors = ["ml-linear", "metrics", "ml-tree", "ml-svm", "ml-cluster", "knn", "naive-bayes", "hmm"]
+neighbors = ["ml-linear", "metrics", "ml-tree", "ml-svm", "pgm-em", "ml-cluster", "knn", "naive-bayes"]
 positions = [
   { name = "平台基建工程师", domain = "工具平台", salary = "56-88", note = "CI/CD 与 PaaS · K8s 集群 · Metrics/Trace/Log/Profile 可观测（猎聘 JD " },
 ]
