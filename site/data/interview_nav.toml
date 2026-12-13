@@ -3780,11 +3780,11 @@ count = 450
 
 [[position]]
 name = "大模型算法工程师"
-count = 1015
+count = 1025
 
   [[position.chapter]]
   name = "L1-基础概念"
-  count = 49
+  count = 54
 
     [[position.chapter.question]]
     num = "1.1.1"
@@ -4079,6 +4079,36 @@ count = 1015
     title = "半精度的理论原理是什么？"
     slug = "2026-12-12-llm-1-1-1-49-5f26c9"
     tags = ["llm", "transformer", "sft"]
+
+    [[position.chapter.question]]
+    num = "1.2.1"
+    title = "为什么大模型训练用 bf16 而不是 fp16？"
+    slug = "2026-12-13-llm-supp-1-2-1"
+    tags = ["dl-num", "transformer", "pt-ckpt"]
+
+    [[position.chapter.question]]
+    num = "1.2.2"
+    title = "困惑度（PPL）与交叉熵的关系是什么？"
+    slug = "2026-12-13-llm-supp-1-2-2"
+    tags = ["math-prob", "transformer", "eval-protocol"]
+
+    [[position.chapter.question]]
+    num = "1.2.3"
+    title = "softmax 的 e 次方超过 float 范围怎么办？"
+    slug = "2026-12-13-llm-supp-1-2-3"
+    tags = ["dl-num", "python", "transformer"]
+
+    [[position.chapter.question]]
+    num = "1.2.4"
+    title = "分类问题为什么用交叉熵而不是均方误差？"
+    slug = "2026-12-13-llm-supp-1-2-4"
+    tags = ["math-prob", "metrics", "transformer"]
+
+    [[position.chapter.question]]
+    num = "1.2.5"
+    title = "多任务学习各 loss 差异过大如何处理？"
+    slug = "2026-12-13-llm-supp-1-2-5"
+    tags = ["train-stability", "transformer", "metrics"]
 
   [[position.chapter]]
   name = "2-综述与调研"
@@ -7926,7 +7956,7 @@ count = 1015
 
   [[position.chapter]]
   name = "L5-推理与部署"
-  count = 79
+  count = 84
 
     [[position.chapter.question]]
     num = "5.1.1"
@@ -8401,6 +8431,36 @@ count = 1015
     title = "常见测试集有多少比例的数据泄露？"
     slug = "2026-12-12-llm-5-5-1-79-c217d1"
     tags = ["llm"]
+
+    [[position.chapter.question]]
+    num = "5.2.1"
+    title = "什么是投机解码（Speculative Decoding），为什么无"
+    slug = "2026-12-13-llm-supp-5-2-1"
+    tags = ["spec-decode", "decode-strategy", "vllm"]
+
+    [[position.chapter.question]]
+    num = "5.2.2"
+    title = "大模型量化推理：GPTQ、AWQ 与 LLM.int8() 有何区别"
+    slug = "2026-12-13-llm-supp-5-2-2"
+    tags = ["quant", "onnx-trt", "edge-infer"]
+
+    [[position.chapter.question]]
+    num = "5.2.3"
+    title = "解码策略：temperature、top-k、top-p 分别起什么"
+    slug = "2026-12-13-llm-supp-5-2-3"
+    tags = ["decode-strategy", "spec-decode", "transformer"]
+
+    [[position.chapter.question]]
+    num = "5.2.4"
+    title = "如何估算 7B 模型 4K 序列的 KV Cache 显存？"
+    slug = "2026-12-13-llm-supp-5-2-4"
+    tags = ["vllm", "transformer", "dl-num"]
+
+    [[position.chapter.question]]
+    num = "5.2.5"
+    title = "StreamingLLM 为什么能实现无限长流式生成？"
+    slug = "2026-12-13-llm-supp-5-2-5"
+    tags = ["transformer", "vllm", "decode-strategy"]
 
   [[position.chapter]]
   name = "L6-应用与前沿"
