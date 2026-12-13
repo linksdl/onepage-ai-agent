@@ -6,8 +6,8 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
-version = 2
+updated_at = "2026-12-13 17:18"
+version = 3
 description = "手眼标定：eye-in-hand/eye-to-hand 两种构型、AX=XB 方程、Tsai/Rodriguez 等解法、标定精度评估，以及与 6D 抓取定位的衔接，含推导、对比表、代码与面试追问链。"
 math = true
 +++
@@ -98,6 +98,15 @@ print("相机系 → 末端系变换:\n", X)
 - **Q：Tsai 两步法和非线性优化怎么选？** → 闭式法快、给初值；优化法精度高但依赖初值与良好激励，工程上两者结合。
 - **Q：手眼标定和相机标定的区别？** → 相机标定求内参/畸变与 target2cam 位姿；手眼标定在此之上求相机与外部坐标系的固定变换。
 
+
+<!-- course-integrated:foundation-of-embodied-ai -->
+## 课程拓展：相机标定（整合自《具身智能基础》）
+> 本节整合公开课程《具身智能基础》主题 15「相机标定」的独到讲解脉络，与上文基础讲解互补；来源见文末资源。
+**讲义知识脉络**（课程展开顺序，可作为深入学习的路线）：
+`机器人学习中的相机标定教程`、`一、相机标定的分类与用途`、`二、最重要的数学概念与坐标系`、`2.1 坐标系约定`、`2.2 机器人坐标系与相机 Optical Frame`、`三、相机内参标定（Intrinsic Calibration）`、`3.1 相机矩阵和畸变`、`3.2 内参有什么用？`、`3.3 标定板选择`、`3.4 内参标定实际流程`、`四、相机外参标定（Extrinsic Calibration）`、`4.1 外参到底是什么？`、`4.2 已知标定板位姿时：PnP + 坐标变换`、`N×3 的标定板三维角点，单位：m`、`对应的 N×2 图像角点，单位：pixel`、`必须来自独立测量，而不是凭空假设`、`五、手眼标定（Hand-Eye Calibration）`、`5.1 两种常见布局`、`5.2 Eye-in-Hand：腕部相机`、`5.3 Eye-to-Hand：固定相机、末端标定板`、`六、Tron2 头部与腕部相机的特殊情况`、`6.1 可转动头部相机`、`yaw/pitch 旋转轴不相交时`、`6.2 腕部相机`
+
+完整推导、公式与案例见课程原文：[相机标定 · 课程主页](https://github.com/zengxiong111/Foundation_of_Embodied_AI)（CC BY 4.0 · Xiong Zeng and contributors）。
+
 ## 推荐学习资源
 
 - [OpenCV 手眼标定文档](https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html#gaebfc1c9f94383802aefe08d25f6ad6b)
@@ -107,4 +116,3 @@ print("相机系 → 末端系变换:\n", X)
 ## 关联技能点
 
 → `pose-6d`、`ad-projgeo`、`coord`、`grasp-6dof`、`manipulation`
-

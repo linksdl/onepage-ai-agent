@@ -6,8 +6,8 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
-version = 2
+updated_at = "2026-12-13 17:18"
+version = 3
 description = "VLA 高效训练与推理：动作分块、流式推理、量化裁剪与机上部署。"
 math = false
 +++
@@ -107,6 +107,15 @@ def streaming_control(obs, instruction, model, controller):
 - **Q：如何测量部署效果？** → 看端到端延迟、成功率、动作平滑度和安全事件。
 - **Q：机上部署为什么不能让模型直接驱动电机？** → 模型输出有延迟和不确定性，必须经控制器与安全过滤。
 
+
+<!-- course-integrated:foundation-of-embodied-ai -->
+## 课程拓展：高效训练与实时推理（整合自《具身智能基础》）
+> 本节整合公开课程《具身智能基础》主题 18「高效训练与实时推理」的独到讲解脉络，与上文基础讲解互补；来源见文末资源。
+**讲义知识脉络**（课程展开顺序，可作为深入学习的路线）：
+`具身基础模型的高效训练与实时推理`、`1. 先分清三个优化目标`、`2. 为什么 Transformer 与 WAM 训练昂贵？`、`2.1 Attention 的计算与显存`、`2.2 视频 Token 为什么可能成为 WAM 的独立瓶颈？`、`2.3 训练显存与数据管线`、`3. FlashAttention：高效而精确的 Attention`、`3.1 问题源自中间矩阵与 HBM 访存`、`3.2 Tiling 与 Online Softmax`、`4. 高效训练：VLA 与 WAM 分别优化什么？`、`4.1 VLA：分清视觉前缀与动作专家`、`4.2 WAM：把“视频计算成本”单独列账`、`5. KV Cache 与 DiT Caching：复用的边界`、`5.1 KV Cache 的内存与有效性`、`5.2 π0 / π0.5：固定前缀与可变动作`、`5.3 WAM：自回归上下文缓存不等于冻结未来视频`、`6. Flow Matching 与 WAM 少步推理`、`6.1 先辨认两种不同的推理开销`、`6.2 DreamZero：系统、实现、模型三级优化`、`6.3 DreamZero-Flash：为什么不能直接把四步砍成一步？`、`7. 实时机器人：异步推理与闭环执行`、`7.1 高频控制与动作块覆盖时间`、`7.2 WAM：真实观测重置与异步生成`、`7.3 云端 WAM 的特殊问题`
+
+完整推导、公式与案例见课程原文：[高效训练与实时推理 · 课程主页](https://github.com/zengxiong111/Foundation_of_Embodied_AI)（CC BY 4.0 · Xiong Zeng and contributors）。
+
 ## 推荐学习资源
 
 - [OpenVLA: An Open-Source Vision-Language-Action Model (arXiv:2406.09246)](https://arxiv.org/abs/2406.09246)
@@ -117,4 +126,3 @@ def streaming_control(obs, instruction, model, controller):
 ## 关联技能点
 
 → `vla`、`e2e-vla`、`vla-frontier`、`policy-iface`、`spec-decode`、`quant`
-

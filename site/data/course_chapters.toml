@@ -478,89 +478,124 @@ skills = ["algo-backtrack", "algo-dp"]
 
 [[course]]
 name = "具身智能基础（Foundation of Embodied AI）"
-chapter_count = 17
+chapter_count = 24
 
 [[course.chapters]]
 no = 1
+title = "深度学习基础"
+skills = ["dl-tensor", "activation", "pt-autograd", "dl-train", "vit", "tf-attention", "transformer", "vla"]
+
+[[course.chapters]]
+no = 2
+title = "视觉基础模型"
+skills = ["vit", "cv-feature", "cv-seg", "depth-est", "3d-gen", "pose-6d"]
+
+[[course.chapters]]
+no = 3
+title = "机器人动力学"
+skills = ["ro-dyn", "kinematics", "ro-kin", "mujoco", "isaac"]
+
+[[course.chapters]]
+no = 4
+title = "底层控制"
+skills = ["ro-control", "motion-control", "robot-numopt", "policy-iface"]
+
+[[course.chapters]]
+no = 5
+title = "PPO / 行动者–评论家"
+skills = ["rl-ppo", "rl-pg", "a2c", "rl-mdp", "sparse-reward"]
+
+[[course.chapters]]
+no = 6
+title = "Q 学习 / SAC"
+skills = ["dqn", "sac", "mc-td", "rlhf-robot", "vla-rl"]
+
+[[course.chapters]]
+no = 7
+title = "基于模型的强化学习"
+skills = ["model-rl", "world-model", "embodied-world-model", "diffusion-rl"]
+
+[[course.chapters]]
+no = 8
+title = "模仿学习和 VLA"
+skills = ["il", "vla", "teleop", "rt-loop", "vla-frontier"]
+
+[[course.chapters]]
+no = 9
+title = "流匹配"
+skills = ["flow-match", "diffusion-rl"]
+
+[[course.chapters]]
+no = 10
+title = "GR00T 与 SONIC"
+skills = ["humanoid-wholebody", "vla", "motion-control", "humanoid"]
+
+[[course.chapters]]
+no = 11
+title = "世界动作模型"
+skills = ["embodied-world-model", "world-model", "cross-embod", "vla"]
+
+[[course.chapters]]
+no = 12
+title = "VLA 和 WAM 的后训练"
+skills = ["vla-rl", "wfm-posttrain", "rlhf-robot", "sft", "grpo"]
+
+[[course.chapters]]
+no = 13
 title = "Git 基础"
 skills = ["git"]
 
 [[course.chapters]]
-no = 2
-title = "ROS 2 基础"
-skills = ["ros2", "ipc"]
-
-[[course.chapters]]
-no = 3
-title = "相机标定"
-skills = ["hand-eye-calib", "multisensor-calib"]
-
-[[course.chapters]]
-no = 4
-title = "深度学习基础"
-skills = ["dl-tensor", "dl-train"]
-
-[[course.chapters]]
-no = 5
-title = "视觉基础模型"
-skills = ["vit", "cv-feature"]
-
-[[course.chapters]]
-no = 6
-title = "机器人动力学"
-skills = ["ro-dyn", "kinematics"]
-
-[[course.chapters]]
-no = 7
-title = "Isaac / MuJoCo 仿真"
-skills = ["isaac", "mujoco"]
-
-[[course.chapters]]
-no = 8
-title = "运动控制强化学习"
-skills = ["quadruped-rl", "rl-robot"]
-
-[[course.chapters]]
-no = 9
-title = "PPO / Actor-Critic"
-skills = ["rl-ppo", "a2c"]
-
-[[course.chapters]]
-no = 10
-title = "Q 学习 / SAC"
-skills = ["dqn", "sac"]
-
-[[course.chapters]]
-no = 11
-title = "模仿学习"
-skills = ["il", "teleop"]
-
-[[course.chapters]]
-no = 12
-title = "Flow Matching"
-skills = ["flow-match"]
-
-[[course.chapters]]
-no = 13
-title = "GR00T 与 SONIC"
-skills = ["vla", "vla-frontier"]
-
-[[course.chapters]]
 no = 14
-title = "世界动作模型"
-skills = ["world-model", "embodied-world-model"]
+title = "ROS 2 基础"
+skills = ["ros2", "ipc", "moveit", "robot-sdk"]
 
 [[course.chapters]]
 no = 15
-title = "高效训练与实时推理"
-skills = ["vla-efficient", "edge-infer"]
+title = "相机标定"
+skills = ["hand-eye-calib", "multisensor-calib", "sensors", "coord"]
 
 [[course.chapters]]
 no = 16
-title = "后训练"
-skills = ["rlhf-robot", "sft"]
+title = "仿真与强化学习"
+skills = ["isaac", "mujoco", "genesis", "sim2real", "domain-rand", "rl-lib"]
 
 [[course.chapters]]
 no = 17
-title = "机器人智能体"
-skills = ["agent-framework", "rt-loop"]
+title = "运动控制强化学习"
+skills = ["quadruped-rl", "rl-robot", "humanoid-wholebody", "sim2real", "motion-control"]
+
+[[course.chapters]]
+no = 18
+title = "高效训练与实时推理"
+skills = ["vla-efficient", "vllm", "infer-kv", "spec-decode", "edge-infer", "latency-tuning"]
+
+[[course.chapters]]
+no = 19
+title = "通信与实时系统"
+skills = ["ethercat", "ros2", "rt-loop", "ipc", "rt-pipeline", "fault-recovery"]
+
+[[course.chapters]]
+no = 20
+title = "通用 Agent：原理与实现"
+skills = ["agent-framework", "harness", "func-call", "cot", "react", "agent-skills"]
+
+[[course.chapters]]
+no = 21
+title = "通用 Agent：训练原理与系统"
+skills = ["sft", "lora", "distill", "grpo", "agent-framework", "multi-agent"]
+
+[[course.chapters]]
+no = 22
+title = "具身 Agent：统一机器人架构"
+skills = ["robot-overview", "agent-framework", "planning", "multi-agent", "cross-embod"]
+
+[[course.chapters]]
+no = 23
+title = "具身 Agent：后训练"
+skills = ["rlhf-robot", "sft-data", "vla-rl", "grpo", "data-loop"]
+
+[[course.chapters]]
+no = 24
+title = "推理与部署"
+skills = ["spec-decode", "infer-kv", "edge-infer", "sim2real", "closed-loop-eval", "bench-embodied"]

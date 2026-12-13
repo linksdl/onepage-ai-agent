@@ -1,6 +1,6 @@
 +++
 description = "四足强化学习运动控制：浮动基座建模与系统辨识、PPO 步态奖励设计、地形适应与课程学习、教师-学生 Sim2Real 迁移，含统一框架、对比表、代码与面试追问链。"
-version = 2
+version = 3
 updated = "2026-12-13"
 math = true
 +++
@@ -80,6 +80,18 @@ def compute_reward(obs, action, cmd, dt):
 - **Q：域随机化和课程学习怎么配合？** → 课程从易到稳定训练基础步态，域随机化在后期扩大参数分布逼鲁棒性；顺序/混合比例影响收敛。
 - **Q：教师-学生蒸馏为什么能跨 Sim2Real？** → 教师用仿真特权信息学到"接近最优"的行为，学生模仿其行为而非奖励，避免在真机上从零探索；学生只用可观测信息，可部署。
 
+
+<!-- course-integrated:foundation-of-embodied-ai -->
+## 课程拓展：运动控制强化学习（整合自《具身智能基础》）
+> 本节整合公开课程《具身智能基础》主题 17「运动控制强化学习」的独到讲解脉络，与上文基础讲解互补；来源见文末资源。
+**讲义知识脉络**（课程展开顺序，可作为深入学习的路线）：
+`具身智能运动控制强化学习`、`1. 什么是运动控制强化学习？`、`1.1 运动控制 RL 在机器人系统中的位置`、`1.2 与具身基础模型 RL 后训练的区别`、`1.3 用两类任务贯穿全文`、`2. 如何定义一个运动控制 RL 任务？`、`2.1 Observation：策略真正知道什么？`、`2.2 Action：策略输出什么？`、`2.3 Reward：如何定义“做得好”？`、`2.4 Reset 与 Termination：从哪里学习，何时结束？`、`3. 如何训练运动控制策略？`、`3.1 首先区分三种不同的“选择”`、`3.2 从零学习、Motion Tracking 与 Residual RL`、`3.3 PPO、SAC 与 Model-Based RL 分别适合什么？`、`3.4 一条合理的学习路线`、`4. 如何从人类动作学习机器人运动？`、`4.1 从演示到可执行的参考运动`、`4.2 Behavior Cloning 不是 Motion Tracking RL`、`4.3 如何设计跟踪奖励与参考条件？`、`4.4 DeepMimic、AMP 与 RSI 解决不同问题`、`4.5 SuperMimic：改变的是优化效率，不是任务定义`、`5. 如何从单一动作扩展到通用运动控制？`、`5.1 通用性的核心是命令空间与训练覆盖`、`5.2 三个代表性方向`
+
+**讲义核心判断**：
+- 这里不重复 PPO、GAE、SAC 或 Q-learning 的数学推导。选型原则：先检查任务是否可被探索、数据如何获得、能否可靠批量仿真，再决定优化器；并行程度并不自动决定最终策略的好坏。
+
+完整推导、公式与案例见课程原文：[运动控制强化学习 · 课程主页](https://github.com/zengxiong111/Foundation_of_Embodied_AI)（CC BY 4.0 · Xiong Zeng and contributors）。
+
 ## 推荐学习资源
 
 - [深度强化学习实验室·四足机器人课程（潘为）](https://github.com/zsibot)
@@ -89,4 +101,3 @@ def compute_reward(obs, action, cmd, dt):
 ## 关联技能点
 
 → `rl-ppo`、`domain-rand`、`sysid`、`mobile-robots`、`ro-dyn`、`digital-twin`
-

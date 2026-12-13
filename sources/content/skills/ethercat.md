@@ -1,6 +1,6 @@
 +++
 description = "实时总线：EtherCAT/CANopen 实时通信原理、伺服驱动集成与运动控制，含对比表与面试追问链。"
-version = 2
+version = 3
 updated = "2026-12-13"
 math = false
 +++
@@ -69,6 +69,15 @@ flowchart TD
 4. **Q**：伺服三环是什么？
    **A**：位置环→速度环→力矩环（由外到内）。上层给位置目标，位置环算速度目标，速度环算力矩目标，力矩环驱动电机；内环带宽最高。分层让控制稳定、响应快（见 `ad-control` 的 PID）。
 
+
+<!-- course-integrated:foundation-of-embodied-ai -->
+## 课程拓展：通信与实时系统（整合自《具身智能基础》）
+> 本节整合公开课程《具身智能基础》主题 19「通信与实时系统」的独到讲解脉络，与上文基础讲解互补；来源见文末资源。
+**讲义知识脉络**（课程展开顺序，可作为深入学习的路线）：
+`机器人通信与实时系统：从 ROS 2 到电机驱动`、`1. 为什么需要单独学习机器人通信`、`2. 通信栈：ROS、SDK 与物理总线`、`3. CAN / CAN-FD 与 EtherCAT`、`3.1 核心比较`、`3.2 粗略带宽预算`、`3.3 什么时候研究协议细节`、`4. ROS 2、DDS、QoS 与 ros2_control`、`5. 时间同步、观测新鲜度与数据对齐`、`6. 实时调度：频率不等于确定性`、`7. 多频率闭环与异步策略推理`、`8. 通信故障与独立安全机制`、`9. 可复现的验证任务与自测`
+
+完整推导、公式与案例见课程原文：[通信与实时系统 · 课程主页](https://github.com/zengxiong111/Foundation_of_Embodied_AI)（CC BY 4.0 · Xiong Zeng and contributors）。
+
 ## 推荐学习资源
 
 - [EtherCAT 技术协会官网](https://www.ethercat.org/)
@@ -79,4 +88,3 @@ flowchart TD
 ## 关联技能点
 
 → `ad-control`、`ad-hw`、`can-tools`、`proprio-fusion`、`coord`、`deploy-codesign`
-

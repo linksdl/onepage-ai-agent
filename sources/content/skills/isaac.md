@@ -1,6 +1,6 @@
 +++
 description = "Isaac Sim/Gym：NVIDIA GPU 并行物理仿真、Isaac Lab RL 训练环境、域随机化与 Sim2Real，含代码与面试追问链。"
-version = 2
+version = 3
 updated = "2026-12-13"
 math = false
 +++
@@ -73,6 +73,19 @@ for step in range(max_steps):
 - **Q：Isaac 和 CARLA 怎么选？** → 通用机器人 RL/操作用 Isaac，自动驾驶城市场景用 CARLA。
 - **Q：仿真传感器为什么有价值？** → 自带精确真值（深度/分割/位姿），免费大规模生成感知训练数据。
 
+
+<!-- course-integrated:foundation-of-embodied-ai -->
+## 课程拓展：仿真与强化学习（整合自《具身智能基础》）
+> 本节整合公开课程《具身智能基础》主题 16「仿真与强化学习」的独到讲解脉络，与上文基础讲解互补；来源见文末资源。
+**讲义知识脉络**（课程展开顺序，可作为深入学习的路线）：
+`具身智能仿真与强化学习：从物理引擎到 Sim-to-Real`、`1. 认识平台：先理解层次，再选择工具`、`1.1 一张图理解完整学习栈`、`1.2 新平台分别是什么？`、`1.3 如何选择？从任务需求出发`、`2. 理解机器人仿真模型：为什么它会运动？`、`2.1 一个机器人，三种常见描述`、`2.2 六层模型：从形状到接触`、`2.3 “发送位置目标”不等于“瞬移关节”`、`3. 理解 RL 环境：策略怎样与仿真交互？`、`4. 统一 RL 训练流程：不同平台怎样接入？`、`4.1 所有路线共用八个步骤`、`4.2 五条路线的工程差异`、`4.3 PPO、SAC 与可微仿真分别处于哪里？`、`4.4 不要只比较峰值 FPS`、`5. 从仿真到真机：为什么训练成功还不够？`、`5.1 Sim-to-Real 的五类差异`、`5.2 真机部署必须保持“接口契约”一致`、`5.3 评估看成功和鲁棒性，不只看奖励`、`6. 常见问题与最佳实践`、`参考资料与后续学习`
+
+**讲义核心判断**：
+- 两处关键区分：（1）Newton 与 MJWarp 不是简单的同义词：Newton 可以通过自己的统一接口使用 MuJoCo Warp 求解器，也支持其他求解器；某个 Newton 求解器支持梯度不意味着使用 MJWarp 的所有场景都可微。（2）mjlab 使用 MuJoCo Warp，这不代表它自动支持 Newton 的其他求解器。上述接口关系以具体发行版本为准。
+- 比较不同仿真器之前，先让机器人结构、执行器语义、动作尺度、时间步及接触配置尽可能一致。
+
+完整推导、公式与案例见课程原文：[仿真与强化学习 · 课程主页](https://github.com/zengxiong111/Foundation_of_Embodied_AI)（CC BY 4.0 · Xiong Zeng and contributors）。
+
 ## 推荐学习资源
 
 - [NVIDIA Isaac Sim 文档](https://docs.nvidia.com/isaac-sim/)
@@ -82,4 +95,3 @@ for step in range(max_steps):
 ## 关联技能点
 
 → `carla`、`rl-ppo`、`lerobot`、`robot-sdk`、`jetson`、`synthetic-data`
-

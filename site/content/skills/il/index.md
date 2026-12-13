@@ -6,8 +6,8 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
-version = 2
+updated_at = "2026-12-13 17:18"
+version = 3
 description = "模仿学习（Imitation Learning）：行为克隆 BC、DAgger、逆强化学习 IRL、生成对抗模仿学习 GAIL、从观察模仿、第三视角/单样本模仿、Diffusion Policy。以经典论文与综述为主体，含方法对比、公式、面试追问链与公开资源。"
 math = true
 +++
@@ -119,3 +119,13 @@ $$
 
 → `dagger`、`gail`、`rl-pg`、`vla`、`offline-rl`、`distribution-shift`
 
+<!-- course-integrated:foundation-of-embodied-ai -->
+## 课程拓展：模仿学习和 VLA（整合自《具身智能基础》）
+> 本节整合公开课程《具身智能基础》主题 8「模仿学习和 VLA」的独到讲解脉络，与上文基础讲解互补；来源见文末资源。
+**讲义知识脉络**（课程展开顺序，可作为深入学习的路线）：
+`模仿学习和VLA`、`1. 模仿学习基础：BC 与 DAgger`、`1.1 一个统一的学习对象`、`1.2 Behavior Cloning：监督拟合及其边界`、`1.3 DAgger：在策略实际访问的状态上得到专家标签`、`1.4 人类干预式纠错：HG-DAgger、IWR 与 RaC`、`2. 动作块与生成式模仿学习`、`2.1 Action Chunking：预测长度并非执行长度`、`2.2 ACT：Transformer + 条件 VAE`、`2.3 Diffusion Policy 与 Flow Matching`、`2.4 RDP：动作块之外还需要高频接触反馈`、`3. 从模仿学习到视觉–语言–动作模型（VLA）`、`3.1 VLA 扩展了条件，并不取代 BC`、`3.2 两类常见动作头`、`3.3 数据与部署接口必须保持一致`、`4. 实时动作执行：从 RTC 到未来状态补偿`、`4.1 两种时间，三个长度`、`4.2 RTC 与 Training-Time RTC：先处理动作前缀`、`4.3 VLASH：执行时状态与预测时状态对齐`、`4.4 FutureRTC：进一步考虑未来视觉表征`、`4.5 RDP 与 RTR：不是所有实时问题都一样`、`4.6 实际系统怎样组合`、`参考文献与延伸阅读`
+
+**讲义核心判断**：
+- 本讲结论： 模仿学习不仅是“学会预测动作”。完整链路需要正确的监督分布、可表达多峰动作的生成器、对任务有条件的 VLA，以及能在机器人实际时钟下安全、及时执行的闭环系统。
+
+完整推导、公式与案例见课程原文：[模仿学习和 VLA · 课程主页](https://github.com/zengxiong111/Foundation_of_Embodied_AI)（CC BY 4.0 · Xiong Zeng and contributors）。

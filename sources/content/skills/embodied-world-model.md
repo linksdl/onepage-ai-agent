@@ -1,6 +1,6 @@
 +++
 description = "具身世界模型：潜在动态模型、Dreamer 潜想象、序列决策与观测模型、视频预测规划、世界模型中的 KL 散度与奖励预测，含公式、对比表、代码与面试追问链。"
-version = 2
+version = 3
 updated = "2026-12-13"
 math = true
 +++
@@ -80,6 +80,18 @@ def world_model_loss(x_seq, a_seq, r_seq, enc, trans, dec, rew, beta=0.5):
 - **Q：Dreamer 和 model-free RL 的区别？** → Dreamer 先用经验学模型，再在模型里用 Actor-Critic 学策略；model-free 直接从经验学策略/价值。
 - **Q：世界模型的局限？** → 模型误差在长程想象里累积（compounding error）、对分布外场景泛化差，需定期用真实数据校正。
 
+
+<!-- course-integrated:foundation-of-embodied-ai -->
+## 课程拓展：世界动作模型（整合自《具身智能基础》）
+> 本节整合公开课程《具身智能基础》主题 11「世界动作模型」的独到讲解脉络，与上文基础讲解互补；来源见文末资源。
+**讲义知识脉络**（课程展开顺序，可作为深入学习的路线）：
+`世界动作模型：从 DreamZero 到 Dream-1`、`1. 什么是世界动作模型？`、`1.1 从直接预测动作到利用未来信息`、`1.2 四种常见范式`、`1.3 三个不要混淆的概念`、`2. WAM 如何训练？`、`2.1 数据需要同时回答“看到了什么”和“执行了什么”`、`2.2 从视频先验到机器人动作`、`2.3 三种部署路径`、`3. DreamZero：联合生成与实时闭环`、`3.1 联合架构为什么不同于“先生成视频再运行 IK”？`、`3.2 数据规模、时间尺度与零样本结论`、`3.3 150 ms 与 7 Hz 如何实现？`、`4. Dream-1：零样本跨本体与能力边界`、`4.1 让不同机器人使用同一种动作语言`、`4.2 为什么视觉先验可能有助于跨本体？`、`4.3 Zero-shot 不等于不需要后训练`、`5. 高效 WAM：推理时究竟需要多少未来信息？`、`5.1 Fast-WAM：视频共训练，推理只保留动作`、`5.2 Faster-WAM（Ma 等）：轻量动作头`、`5.3 Faster-WAM（Zhao 等）：稀疏未来条件化`、`6. VLA 与 WAM：如何公平比较与选择？`、`6.1 先比较学习信号，不按名称贴标签`、`6.2 算力与延迟应该怎样核算？`
+
+**讲义核心判断**：
+- 机器人不仅要识别“现在有什么”，还要选择“做什么才会让场景按目标变化”。世界动作模型（World Action Model, WAM）把视频中的时序变化与可执行动作联系起来，学习从视觉、机器人状态和语言指令到动作的策略。本文将 WAM 视为机器人策略。
+
+完整推导、公式与案例见课程原文：[世界动作模型 · 课程主页](https://github.com/zengxiong111/Foundation_of_Embodied_AI)（CC BY 4.0 · Xiong Zeng and contributors）。
+
 ## 推荐学习资源
 
 - [DreamerV3: Mastering Diverse Domains through World Models](https://arxiv.org/abs/2301.04104)
@@ -89,4 +101,3 @@ def world_model_loss(x_seq, a_seq, r_seq, enc, trans, dec, rew, beta=0.5):
 ## 关联技能点
 
 → `world-model`、`cosmos`、`rl-mdp`、`rl-pg`、`driving-fm`、`e2e-vla`
-

@@ -6,8 +6,8 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
-version = 2
+updated_at = "2026-12-13 17:18"
+version = 3
 description = "PPO：重要性采样、裁剪目标、信任域直觉、KL 惩罚与多 epoch 离线复用。"
 math = true
 +++
@@ -117,6 +117,23 @@ def ppo_clip_loss(logp, old_logp, adv, eps=0.2, vf_coef=0.5, ent_coef=0.01):
 - **Q：PPO 在 LLM RLHF 里为什么常用？** → 它稳定、易实现、支持小批量更新，并能兼容奖励模型与 KL 到参考模型的约束。
 - **Q：clip fraction 很高说明什么？** → 新旧策略差异大或学习率过高，需要降低学习率、减少 epoch 或增大 clip 范围谨慎调整。
 
+
+<!-- course-integrated:foundation-of-embodied-ai -->
+## 课程拓展：PPO / 行动者–评论家（整合自《具身智能基础》）
+> 本节整合公开课程《具身智能基础》主题 5「PPO / 行动者–评论家」的独到讲解脉络，与上文基础讲解互补；来源见文末资源。
+**讲义知识脉络**（课程展开顺序，可作为深入学习的路线）：
+`PPO 完整推导与设计动机`、`第一部分　从预期回报到策略梯度`、`1. 定义强化学习优化问题`、`2. 利用 Log-Derivative Trick 推导 Policy Gradient`、`3. 因果性与 Reward-to-Go`、`第二部分　Baseline、Value 与 Advantage`、`4. 为什么可以减去 Baseline？`、`5. 为什么使用 Value Function 作为 Baseline？`、`第三部分　性能差分、Surrogate Objective 与重要性采样`、`6. 旧数据为什么不能无限重复使用？`、`7. Performance Difference Lemma 的逐步证明`、`8. 将真实性能改进近似为 Surrogate Objective`、`9. Importance Sampling 推导 Probability Ratio`、`第四部分　TRPO：用 Trust Region 控制更新`、`10. 直接最大化 CPI 为什么危险？`、`11. KL Divergence 与 TRPO 约束`、`12. TRPO 局部二阶近似与 Natural Gradient`、`第五部分　PPO-Clip 的核心推导`、`13. 从 KL Penalty 到 Clipped Surrogate`、`14. 正 Advantage：好动作不能无限被奖励`、`15. 负 Advantage：坏动作也不能无限被压低`、`16. 为什么一定要有 min，而不是只用 clip？`、`17. 从梯度看 PPO 在何处停止更新`、`18. PPO 不能保证 Ratio 或 KL 被硬性约束`
+
+**讲义核心判断**：
+- 阅读目标：逐步理解 PPO 为什么这样设计，而不仅仅是记住其损失函数。本文覆盖完整数学推导、各步骤的设计动机、数值示例、实现要点，以及在机器人连续控制与残差策略学习中的用法。
+- 提高好动作的概率、降低坏动作的概率，同时避免一次策略更新过大，使得根据旧策略数据建立的局部性能模型仍然可信。
+- 记号约定：主要考虑折扣无限时域 MDP，$\gamma\in[0,1)$；$J(\theta)$ 表示从初始状态分布出发的折扣回报。涉及实际 PPO 的时间步平均时，会明确说明与严格折扣占用分布之间的区别。$\hat A_t$ 是利用旧策略 Rollout 计算、在本轮策略更新中固定的 Advantage 估计。
+- 只有当 $\pi_\theta$ 不远离 $\pi_{\mathrm{old}}$ 时，这种状态分布替换才比较可信。这为后面的 Trust Region 和 Clipping 提供了动机。
+- “计算 GAE 的旧 Value”与“当前要训练的 $V_\phi$”是两个时间快照；PPO 一轮优化中，$\hat A_t$、$\hat R_t^\lambda$ 和旧动作 Log Probability 均固定，即使 Critic 参数已更新也不在同一轮内偷偷重算它们。
+- 研究层面的核心结论：PPO 并不是一个新的环境梯度计算方法。它使用 Policy Gradient 确定局部性能改进方向，用 Importance Sampling 在旧数据上构造代理目标，用 Clipping 抑制过度优化，并用 GAE 改善 Advantage 估计。GAE 主要解决梯度估计质量的问题；Clipping 主要解决策略更新稳定性的问题。二者功能不同、相互补充。
+
+完整推导、公式与案例见课程原文：[PPO / 行动者–评论家 · 课程主页](https://github.com/zengxiong111/Foundation_of_Embodied_AI)（CC BY 4.0 · Xiong Zeng and contributors）。
+
 ## 推荐学习资源
 
 - [Proximal Policy Optimization Algorithms (arXiv:1707.06347)](https://arxiv.org/abs/1707.06347)
@@ -127,4 +144,3 @@ def ppo_clip_loss(logp, old_logp, adv, eps=0.2, vf_coef=0.5, ent_coef=0.01):
 ## 关联技能点
 
 → `rl-pg`、`rl-mdp`、`a2c`、`rl-lib`、`rl-agent`、`dpo`
-

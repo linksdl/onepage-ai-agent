@@ -6,8 +6,8 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
-version = 2
+updated_at = "2026-12-13 17:18"
+version = 3
 description = "机器人控制：计算力矩法、阻抗/导纳控制、LQR、自适应控制与 Lyapunov 稳定性。"
 math = true
 +++
@@ -135,6 +135,15 @@ def admittance_step(x, dx, f_ext, mass, damping, stiffness, dt):
 - **Q：模型不准怎么办？** → 鲁棒控制、自适应控制、扰动观测器、在线辨识，或降低速度并加入保底反馈。
 - **Q：为什么接触任务不能只用位置控制？** → 微小位置误差会产生巨大接触力，必须调节力-运动关系或加入柔顺性。
 
+
+<!-- course-integrated:foundation-of-embodied-ai -->
+## 课程拓展：底层控制（整合自《具身智能基础》）
+> 本节整合公开课程《具身智能基础》主题 4「底层控制」的独到讲解脉络，与上文基础讲解互补；来源见文末资源。
+**讲义知识脉络**（课程展开顺序，可作为深入学习的路线）：
+`机器人底层控制：从电机伺服到柔顺接触`、`1. 为什么具身策略需要底层控制`、`2. 电机、传动与伺服环`、`2.1 从电流到关节力矩`、`2.2 典型伺服环层级`、`3. 位置、速度、力矩控制与 MIT Mode`、`3.1 三类基础命令`、`3.2 MIT Mode 究竟是什么`、`4. 阻抗、导纳与柔顺控制`、`4.1 先区分“柔顺”与“阻抗”`、`4.2 笛卡尔阻抗`、`4.3 导纳控制`、`5. 接触任务中的力/位混合控制`、`6. AI Policy 应该输出什么动作`、`7. 仿真执行器与真实硬件对齐`、`8. 案例：TRON2 与多指灵巧手`、`9. 调参与安全验证顺序`、`10. 自测题与关键结论`
+
+完整推导、公式与案例见课程原文：[底层控制 · 课程主页](https://github.com/zengxiong111/Foundation_of_Embodied_AI)（CC BY 4.0 · Xiong Zeng and contributors）。
+
 ## 推荐学习资源
 
 - [Modern Robotics: Mechanics, Planning, and Control](http://modernrobotics.us/)
@@ -145,4 +154,3 @@ def admittance_step(x, dx, f_ext, mass, damping, stiffness, dt):
 ## 关联技能点
 
 → `kinematics`、`motion-control`、`contact-mech`、`tactile`、`quadruped-rl`、`humanoid-wholebody`
-

@@ -1,6 +1,6 @@
 +++
 description = "机器人策略偏好对齐：成对轨迹反馈、奖励模型、PPO/GRPO 更新与安全约束。"
-version = 2
+version = 3
 updated = "2026-12-13"
 math = true
 +++
@@ -109,6 +109,15 @@ def rlhf_step(policy, reward_model, ref_policy, rollouts):
 - **Q：如何处理标注者不一致？** → 建模标注者置信度、多人投票、剔除低一致性样本，或分层奖励模型。
 - **Q：安全如何保证？** → 规则安全层、可达集屏蔽、人工接管和形式化约束必须独立于学习奖励存在。
 
+
+<!-- course-integrated:foundation-of-embodied-ai -->
+## 课程拓展：具身 Agent：后训练（整合自《具身智能基础》）
+> 本节整合公开课程《具身智能基础》主题 23「具身 Agent：后训练」的独到讲解脉络，与上文基础讲解互补；来源见文末资源。
+**讲义知识脉络**（课程展开顺序，可作为深入学习的路线）：
+`具身智能 Agent（四）：具身 Agent：后训练`、`Part IV. 具身 Agent：后训练`、`32. 具身 Agent 的完整训练 Pipeline`、`Fast-RUA 为什么需要模型后训练？`、`固定什么、训练什么？`、`HexaShell 与 Fast-RUA 的关系`、`33. Expert Agent Trajectory Collection`、`Teacher 真正运行环境，而不是直接生成一段标准答案`、`34. Robot-use SFT Dataset`、`和通用 SFT 完全对应，只是输入变成多模态`、`源码与实际入口`、`35. Concise Reasoning 与 Non-thinking SFT`、`为什么不能简单地关闭 Thinking Mode？`、`The measured target is valid. Approach from above.`、`Conceptual API only, not a real motion command.`、`36. VQA Co-training 与能力保持`、`一个模型为何要训练两类输出？`、`37. Online Robot Agent RL Environment`、`在线 RL 和专家数据生成有什么不同？`、`38. Episode Reward 与 Token-level Optimization`、`八次尝试怎样产生训练信号？`、`39. Group Filtering 与 Adaptive Sampling`、`Group Filtering 不是只保留成功轨迹`、`40. Distributed Rollout 与 GRPO Training`
+
+完整推导、公式与案例见课程原文：[具身 Agent：后训练 · 课程主页](https://github.com/zengxiong111/Foundation_of_Embodied_AI)（CC BY 4.0 · Xiong Zeng and contributors）。
+
 ## 推荐学习资源
 
 - [Deep Reinforcement Learning from Human Preferences (arXiv:1706.03741)](https://arxiv.org/abs/1706.03741)
@@ -119,4 +128,3 @@ def rlhf_step(policy, reward_model, ref_policy, rollouts):
 ## 关联技能点
 
 → `rlhf`、`dpo`、`il`、`gail`、`dagger`、`rl-ppo`
-

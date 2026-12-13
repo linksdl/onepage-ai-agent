@@ -6,8 +6,8 @@ level = "进阶"
 status = "learning"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
-version = 2
+updated_at = "2026-12-13 17:18"
+version = 3
 description = "VLA 视觉-语言-动作模型：把预训练 VLM 的视觉语义能力迁移为机器人动作策略。含 RT-1/RT-2/OpenVLA/π0 技术路线对比、动作专家与动作分块、flow matching 生成动作、残差 VLA（冻结骨干 + RL 残差修正）、效率优化与工程要点。"
 math = true
 +++
@@ -101,6 +101,15 @@ $$
 - **追问链**：VLA 是什么（VLM+动作）→ 为什么用 VLM 初始化（语义泛化）→ 动作怎么建模（离散 token / flow matching）→ 为什么要 action chunking（减累积误差、提频率）→ 怎么提速（层跳过、token 压缩、异步）→ 残差 VLA 解决什么（通用先验 + 任务精修）。
 - **概念辨析**：action chunking 一次出多步但要注意块内的因果依赖；流匹配比扩散采样步数少；冻结骨干是为了不破坏通用能力。
 - **落地要点**：高频控制要求推理速度，异步推理栈是工程关键；小模型 + 社区数据也能达到可用性能。
+
+
+<!-- course-integrated:foundation-of-embodied-ai -->
+## 课程拓展：GR00T 与 SONIC（整合自《具身智能基础》）
+> 本节整合公开课程《具身智能基础》主题 10「GR00T 与 SONIC」的独到讲解脉络，与上文基础讲解互补；来源见文末资源。
+**讲义知识脉络**（课程展开顺序，可作为深入学习的路线）：
+`人形机器人 System 1（VLA）与 System 0（全身运动控制）`、`1. 整体架构：两个系统分别解决什么问题`、`1.1 为什么不能只靠一个模型？`、`1.2 核心区别`、`1.3 两个闭环，而不是一个开环`、`2. System 1：GR00T 如何理解任务并生成动作`、`2.1 VLA 是什么？`、`2.2 GR00T 的两部分结构`、`2.3 为什么一次预测多个动作？`、`2.4 Flow Matching 的直觉解释`、`2.5 VLA 输出可以如何表示？`、`2.6 GR00T 的训练分为哪几步？`、`3. System 0：SONIC 如何学习全身运动控制`、`3.1 什么是全身运动控制（WBC）？`、`3.2 先认识一条常见替代路线：下半身 RL + 上半身 IK`、`3.3 SONIC 的核心任务：Motion Tracking`、`3.4 SONIC 的网络：编码器 + Motion Token + 控制解码器`、`3.5 SONIC 如何从 token 得到关节控制？`、`3.6 SONIC 的强化学习训练：PPO + 跟踪奖励`、`3.7 SONIC 学到的是什么，又没有学到什么？`、`4. 两个系统如何通过 Motion Token 连接`、`4.1 最关键的接口公式`、`4.2 官方实例中的准确维度`、`4.3 两种控制频率如何配合？`
+
+完整推导、公式与案例见课程原文：[GR00T 与 SONIC · 课程主页](https://github.com/zengxiong111/Foundation_of_Embodied_AI)（CC BY 4.0 · Xiong Zeng and contributors）。
 
 ## 推荐学习资源
 

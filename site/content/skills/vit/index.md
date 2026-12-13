@@ -6,8 +6,8 @@ level = "基础"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
-version = 2
+updated_at = "2026-12-13 17:18"
+version = 3
 description = "视觉 Transformer：ViT/Swin/ConvNeXt 骨干、MAE/DINOv2 自监督预训练、位置编码与注意力复杂度优化，含公式与面试追问链。"
 math = true
 +++
@@ -98,6 +98,18 @@ class PatchEmbed(nn.Module):
 - **Q：DINOv2 的自蒸馏怎么工作？** → 学生预测教师（动量更新）输出，无标签学出强视觉表征。
 - **Q：ViT 在 VLM 里的角色？** → 作视觉编码器把图像转视觉 token（见 `vlm`/`omni`）。
 
+
+<!-- course-integrated:foundation-of-embodied-ai -->
+## 课程拓展：视觉基础模型（整合自《具身智能基础》）
+> 本节整合公开课程《具身智能基础》主题 2「视觉基础模型」的独到讲解脉络，与上文基础讲解互补；来源见文末资源。
+**讲义知识脉络**（课程展开顺序，可作为深入学习的路线）：
+`机器人通用视觉基础模型：理解、比较与应用`、`1. 从机器人任务理解视觉模型`、`1.1 五种常见视觉输出`、`1.2 先问四个问题，再选择模型`、`2. 核心模型：从“能做什么”到“如何工作”`、`2.1 SAM 2：用提示确定目标，用视频记忆传播 Mask`、`2.2 SAM 3 / SAM 3.1：按概念发现目标，再分割和跟踪`、`2.3 FoundationPose：刚体物体的 6D 位姿初始化、细化与跟踪`、`2.4 FoundationStereo：用真实双目对应关系恢复深度`、`2.5 SAM 3D Objects：从单张图像生成物体形状先验`、`2.6 Depth Anything 3：单目和多视图的通用几何先验`、`2.7 SAM 3D Body：估计人体三维形状，不是估计接触力`、`2.8 Grounding DINO：可组合的文字目标检测器`、`3. 该选谁？关键模型差异与选型路径`、`3.1 最容易选错的五组模型`、`3.2 一个按问题依次做决定的选型树`、`4. 四类典型机器人工作流`、`4.1 工具抓取与定向：需要已知目标的 6D 位姿`、`4.2 双目机器人：没有 RGB-D 但想获得距离`、`4.3 未知物体：先获得候选形状，再决定是否能用于控制`、`4.4 人类演示与 VLA：不一定需要逐帧显式 6D 位姿`、`5. 实际使用：从模型输出到可靠系统`、`5.1 六个必须确认的接口条件`、`5.2 失败恢复比漂亮的单帧结果更重要`
+
+**讲义核心判断**：
+- 抓取方向需要 6D 位姿，不等于必须运行 SAM 3D；已有可靠 RGB-D，不等于还要运行 FoundationStereo；VLA 能直接消费图像，也不等于显式 FoundationPose 永远没有价值。模型应由任务输出和输入条件驱动。
+
+完整推导、公式与案例见课程原文：[视觉基础模型 · 课程主页](https://github.com/zengxiong111/Foundation_of_Embodied_AI)（CC BY 4.0 · Xiong Zeng and contributors）。
+
 ## 推荐学习资源
 
 - [ViT 论文](https://arxiv.org/abs/2010.11929)
@@ -108,4 +120,3 @@ class PatchEmbed(nn.Module):
 ## 关联技能点
 
 → `tf-attention`、`tf-pos`、`dl-cnn`、`vlm`、`omni`、`cv-det`
-

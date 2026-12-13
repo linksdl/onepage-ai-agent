@@ -1,6 +1,6 @@
 +++
 description = "监督微调 SFT：用高质量指令-回答对教大模型「如何遵循指令、如何对话」，学的是行为格式而非知识注入。含预训练与 SFT 的区别、指令数据构建、损失掩码、灾难性遗忘、Base/Chat 底座选型、超参配置与 loss spike 排查。"
-version = 2
+version = 3
 updated = "2026-12-13"
 math = true
 +++
@@ -146,6 +146,15 @@ $$
 - **领域数据"Only"**：不混通用数据、学习率过高，触发灾难性遗忘。
 - **只堆数据量**：LIMA 的 "Less is More" 表明 1K 条高质量数据即可对齐；质量远比数量重要。
 - **复读机问题**：模型重复生成同一字/句/章节，源于数据偏差、训练目标与 induction head 机制。可用 repetition penalty、no-repeat-ngram、temperature、Top-P 采样，或用 unlikelihood training / contrastive search 在训练与推理两端缓解。
+
+
+<!-- course-integrated:foundation-of-embodied-ai -->
+## 课程拓展：通用 Agent：训练原理与系统（整合自《具身智能基础》）
+> 本节整合公开课程《具身智能基础》主题 21「通用 Agent：训练原理与系统」的独到讲解脉络，与上文基础讲解互补；来源见文末资源。
+**讲义知识脉络**（课程展开顺序，可作为深入学习的路线）：
+`具身智能 Agent（二）：通用 Agent：训练原理与系统`、`Part II. 通用 Agent：训练原理与系统`、`12. Agent 的序列决策建模`、`从前面的 Agent Loop 到 Policy`、`任务、状态、观测、动作`、`改进 Agent 的两类变量`、`13. Agent Trajectory 与训练数据构建`、`一条 Trace 怎样变成多条训练样本？`、`Trace 与监督样本`、`数据产生与筛选`、`14. Supervised Fine-Tuning 与 Loss Mask`、`SFT 学会的是“看到什么时应该做什么”`、`15. LoRA 与参数高效微调`、`LoRA 解决的是如何更新参数，而不是用什么数据学习`、`SFT 训练入口（依赖 TRL、PEFT、Datasets）`、`16. Offline 与 On-policy Distillation`、`为什么蒸馏有 Offline 和 On-policy 两种？`、`离线蒸馏`、`On-policy Distillation`、`17. Reinforcement Learning 与 Policy Gradient`、`为什么不提供正确动作也能学习？`、`18. GRPO：从组内比较到策略更新`、`用四条轨迹理解整个 GRPO 过程`、`组内优势`
+
+完整推导、公式与案例见课程原文：[通用 Agent：训练原理与系统 · 课程主页](https://github.com/zengxiong111/Foundation_of_Embodied_AI)（CC BY 4.0 · Xiong Zeng and contributors）。
 
 ## 推荐学习资源
 

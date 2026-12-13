@@ -6,8 +6,8 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
-version = 2
+updated_at = "2026-12-13 17:18"
+version = 3
 description = "Agent 框架工程：状态机式编排（LangGraph）、断点恢复、人机协同、显式状态图、行为树、重试预算与无进展检测，含对比表与面试追问链。"
 math = false
 +++
@@ -81,6 +81,15 @@ flowchart TD
 4. **Q**：多 Agent 协作和状态图的关系？
    **A**：多 Agent 协作是状态图的一种特例——不同 Agent 作为节点，消息/委托作为边，共享或传递 State。用统一状态图建模比让 Agent 自由协商更可控。
 
+
+<!-- course-integrated:foundation-of-embodied-ai -->
+## 课程拓展：通用 Agent：原理与实现（整合自《具身智能基础》）
+> 本节整合公开课程《具身智能基础》主题 20「通用 Agent：原理与实现」的独到讲解脉络，与上文基础讲解互补；来源见文末资源。
+**讲义知识脉络**（课程展开顺序，可作为深入学习的路线）：
+`具身智能 Agent（一）：通用 Agent：原理与实现`、`Part I. 通用 Agent：原理与实现`、`1. 从 LLM 到 Agent`、`先看一个真正需要 Agent 的任务`、`模型不等于执行系统`、`同一请求的三种执行方式`、`2. 自回归模型、Token 与 Messages`、`先理解模型到底生成了什么`、`从文本到决策概率`、`Messages 与上下文窗口`、`3. Chat Template 与 Model Interface`、`为什么不能直接把一个 Python 字典交给模型？`、`Exact tool serialization depends on the model template.`、`4. Tools、Function Calling 与 CodeAct`、`一次 Function Calling 究竟怎样发生？`、`Runnable Python`、`Teaching dispatcher for a single trusted tool.`、`Example code action`、`工具契约`、`三种动作表示`、`A conceptual code action, not a tool implementation.`、`5. ReAct 与 Agent Loop`、`看一条有错误恢复的完整执行记录`、`6. 从零实现最小 Agent Harness`
+
+完整推导、公式与案例见课程原文：[通用 Agent：原理与实现 · 课程主页](https://github.com/zengxiong111/Foundation_of_Embodied_AI)（CC BY 4.0 · Xiong Zeng and contributors）。
+
 ## 推荐学习资源
 
 - [LangGraph 官方文档](https://langchain-ai.github.io/langgraph/)
@@ -91,4 +100,3 @@ flowchart TD
 ## 关联技能点
 
 → `agent-handoff`、`agent-eval`、`agent-product`、`a2a`、`mcp`、`tracing`
-

@@ -1,6 +1,6 @@
 +++
 description = "投机解码：小模型草稿、大模型并行验证、接受概率与吞吐加速。"
-version = 2
+version = 3
 updated = "2026-12-13"
 math = true
 +++
@@ -118,6 +118,15 @@ def speculative_step(prefix, draft_model, target_model, gamma=5, rng=None):
 - **Q：temperature 对接受率有什么影响？** → 温度越高分布越平，草稿与目标差异通常放大，接受率下降。
 - **Q：大 batch 场景收益为什么变小？** → 目标模型本来就能高效并行利用 GPU，草稿开销占比更高。
 
+
+<!-- course-integrated:foundation-of-embodied-ai -->
+## 课程拓展：推理与部署（整合自《具身智能基础》）
+> 本节整合公开课程《具身智能基础》主题 24「推理与部署」的独到讲解脉络，与上文基础讲解互补；来源见文末资源。
+**讲义知识脉络**（课程展开顺序，可作为深入学习的路线）：
+`具身智能 Agent（五）：推理与部署`、`Part V. 推理与部署`、`42. Agent Inference Latency`、`Fast-RUA 的“Fast”来自哪里？`、`43. KV Cache 与 Speculative Decoding`、`为什么多轮 Agent 特别适合缓存？`、`KV Cache 与多轮上下文`、`Speculative Decoding`、`44. Local VLM Serving`、`真正部署的不是一个孤立模型文件`、`45. Real2Sim 与 Sim2Real`、`Zero-shot 真机部署不等于什么都不用做`、`46. 真机集成、安全验证与结课总结`、`回到课程最开始的四个问题`、`部署流程`、`一套系统，两种优化方向`、`具身系统：HexaShell`、`具身训练与部署：Fast-RUA`
+
+完整推导、公式与案例见课程原文：[推理与部署 · 课程主页](https://github.com/zengxiong111/Foundation_of_Embodied_AI)（CC BY 4.0 · Xiong Zeng and contributors）。
+
 ## 推荐学习资源
 
 - [Fast Inference from Transformers via Speculative Decoding (arXiv:2211.17192)](https://arxiv.org/abs/2211.17192)
@@ -128,4 +137,3 @@ def speculative_step(prefix, draft_model, target_model, gamma=5, rng=None):
 ## 关联技能点
 
 → `llm`、`vllm`、`quant`、`onnx-trt`、`triton`、`fast-token`
-

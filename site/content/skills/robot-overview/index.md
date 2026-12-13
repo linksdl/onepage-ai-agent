@@ -6,8 +6,8 @@ level = "基础"
 status = "learning"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
-version = 2
+updated_at = "2026-12-13 17:18"
+version = 3
 description = "感知-决策-执行闭环、机器人分类、五大子系统与四大坐标系。"
 math = false
 +++
@@ -104,6 +104,15 @@ def robot_loop(robot):
 - **Q：坐标系约定为什么重要？** → 变换方向或旋转顺序错误会导致"看起来对、实际错"的隐蔽 bug。
 - **Q：如何设计可调试的机器人系统？** → 统一时间戳、结构化日志、可视化状态、录制回放与分级降级策略。
 
+
+<!-- course-integrated:foundation-of-embodied-ai -->
+## 课程拓展：具身 Agent：统一机器人架构（整合自《具身智能基础》）
+> 本节整合公开课程《具身智能基础》主题 22「具身 Agent：统一机器人架构」的独到讲解脉络，与上文基础讲解互补；来源见文末资源。
+**讲义知识脉络**（课程展开顺序，可作为深入学习的路线）：
+`具身智能 Agent（三）：具身 Agent：统一机器人架构`、`Part III. 具身 Agent：统一机器人架构`、`21. 从 General Agent 到 Embodied Agent`、`把已经学会的 Agent 模块换成机器人版本`、`与 VLA 的关系`、`22. 统一的 Embodied Agent Harness`、`如何理解 HexaShell 的设计动机？`、`23. Episode、Session 与 Robot API`、`一条具身 Episode 的开始与结束`、`任务协议`、`高层回合与底层控制步`、`24. CodeAct 与机器人代码运行时`、`从 robot.goto() 到环境反馈，逐层追踪`、`通用 Robot API`、`一次真实执行链的抽象`、`25. 视觉感知与 Spatial Grounding`、`把“看见一个物体”和“知道怎么移动”分开`、`26. 三维几何与 Perception Tools`、`反投影公式为什么这样写？`、`27. Motion Planning、IK 与底层控制`、`为什么高层 Agent 不应该代替 Controller？`、`从目标位姿到轨迹`、`28. Robot Adapter 与跨本体迁移`、`一套上层 API，多个底层实现`
+
+完整推导、公式与案例见课程原文：[具身 Agent：统一机器人架构 · 课程主页](https://github.com/zengxiong111/Foundation_of_Embodied_AI)（CC BY 4.0 · Xiong Zeng and contributors）。
+
 ## 推荐学习资源
 
 - [Modern Robotics: Mechanics, Planning, and Control](http://modernrobotics.us/)
@@ -114,4 +123,3 @@ def robot_loop(robot):
 ## 关联技能点
 
 → `robot-sdk`、`ros2`、`coord`、`kinematics`、`ro-kin`、`ro-dyn`
-

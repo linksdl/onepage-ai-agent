@@ -6,8 +6,8 @@ level = "高阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
-version = 2
+updated_at = "2026-12-13 17:18"
+version = 3
 description = "VLA 在线 RL 后训练：成功信号组内优势、Flow-Noise/SDE、专家干预与数字孪生抗过拟合。"
 math = true
 +++
@@ -108,6 +108,18 @@ def vla_rl_group_update(policy, tasks, group_size=6):
 - **Q：专家干预如何避免只学人类动作？** → 用干预点标记风险状态，并结合自主成功轨迹更新。
 - **Q：数字孪生会不会导致过拟合？** → 会，需要动力学随机化和真机 heldout 验证。
 
+
+<!-- course-integrated:foundation-of-embodied-ai -->
+## 课程拓展：VLA 和 WAM 的后训练（整合自《具身智能基础》）
+> 本节整合公开课程《具身智能基础》主题 12「VLA 和 WAM 的后训练」的独到讲解脉络，与上文基础讲解互补；来源见文末资源。
+**讲义知识脉络**（课程展开顺序，可作为深入学习的路线）：
+`VLA和WAM的后训练`、`1. 后训练究竟训练什么？`、`2. SFT 与 RL：目标函数及相互关系`、`2.1 监督微调：最大化示教或成功轨迹的可解释性`、`2.2 强化学习：用奖励决定“哪个动作更好”`、`3. VLA 的 SFT 后训练`、`3.1 模型和可训练层`、`3.2 怎样组织 SFT 数据`、`4. VLA 的 RL 后训练：保留原课程的六类路线`、`4.1 直接更新生成器 / Action Expert`、`4.2 冻结生成器，训练轻量模块`、`4.3 VLA 方法对照`、`5. WAM 的结构和 SFT 后训练`、`5.1 WAM 为什么不是“另一种 VLA Action Head”？`、`5.2 预训练后的 WAM SFT 有两个监督接口`、`5.3 为什么需要潜空间 KL 正则化？`、`6. WAM 的 RL 后训练：以 WAM-RL 为核心案例`、`6.1 奖励针对“想象是否被执行出来”`、`6.2 怎样把 Flow Action Model 接到策略梯度？`、`6.3 两部分怎样共同进步？`、`6.4 论文证据、对照和局限`、`7. VLA 与 WAM 后训练：系统比较`、`8. 两种模型共用的 Online RL 与 Actor–Critic 闭环`、`9. RLinf：保留原有 VLA 基础设施讨论，补充 WAM 边界`
+
+**讲义核心判断**：
+- SFT 解决“如何从高质量轨迹学习”，RL 解决“如何用反馈超越示教”；VLA 主要面向动作生成器及其接口，而 WAM-RL 面向未来预测和动作落地的双组件协同。是否需要 RL、哪部分可以冻结、以及训练成本如何，均取决于目标任务与模型架构，不能凭 VLA/WAM 名称一概而论。
+
+完整推导、公式与案例见课程原文：[VLA 和 WAM 的后训练 · 课程主页](https://github.com/zengxiong111/Foundation_of_Embodied_AI)（CC BY 4.0 · Xiong Zeng and contributors）。
+
 ## 推荐学习资源
 
 - [OpenVLA 论文 (arXiv:2406.09246)](https://arxiv.org/abs/2406.09246)
@@ -118,4 +130,3 @@ def vla_rl_group_update(policy, tasks, group_size=6):
 ## 关联技能点
 
 → `vla`、`rlvr`、`grpo`、`rl-robot`、`teleop`、`safety-layer`
-

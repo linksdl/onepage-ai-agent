@@ -1,6 +1,6 @@
 +++
 description = "Git 工程实践：对象模型、分支与 rebase/merge、冲突解决、PR 评审、reflog 恢复、submodule/worktree 与仓库协作规范。"
-version = 2
+version = 3
 updated = "2026-12-13"
 math = false
 +++
@@ -125,6 +125,20 @@ flowchart LR
 5. **Q**：submodule 为什么容易踩坑？
    **A**：主仓库只保存子模块 commit hash，不自动包含子模块内容；克隆、切换分支、更新远端都需要额外命令，忘记初始化会导致目录为空或版本不一致。
 
+
+<!-- course-integrated:foundation-of-embodied-ai -->
+## 课程拓展：Git 基础（整合自《具身智能基础》）
+> 本节整合公开课程《具身智能基础》主题 13「Git 基础」的独到讲解脉络，与上文基础讲解互补；来源见文末资源。
+**讲义知识脉络**（课程展开顺序，可作为深入学习的路线）：
+`Git 使用教程：30 分钟必学与科研进阶参考`、`第一部分：30 分钟必学`、`1. Git 是什么：四个区域与基本命令`、`1.1 Git 能解决哪些问题？`、`1.2 Git、GitHub、GitLab 和 VS Code`、`1.3 理解工作区、暂存区、本地仓库、远程仓库`、`1.4 最先记住的 10 个命令`、`2. 安装与最小配置`、`2.1 安装 Git`、`2.2 设置提交者身份`、`2.3 统一新仓库默认分支名`、`3. 唯一完整工作流：从 Clone 到 Pull Request`、`3.1 开始前确认`、`3.2 克隆、修改、检查、提交并发起 PR`、`第一次下载仓库（只执行一次）`、`从最新 main 开始一个独立任务`、`修改已有源码后，检查即将提交的内容`、`首次推送该功能分支`、`3.3 分清哪些步骤是本地的`、`4. 用 Status、Diff 与 Log 检查改动`、`4.1 查看工作区状态`、`4.2 比较代码`、`4.3 查看提交图`、`5. 更新远程代码与提交前安全检查`
+
+**讲义核心判断**：
+- 注意：在开源项目原仓库上通常没有推送权限。想提交自己的修改，可以先 Fork 到个人 GitHub，再克隆自己的 Fork，或者在团队仓库中通过授权分支发起 Pull Request。
+- 基本原则：本地未共享的历史可以谨慎 reset；共享历史优先 revert。
+- 重要：Commit ID 只标记已经提交的代码状态。如果实验启动时存在未提交修改，仅保存哈希并不能完整复现。正式运行前请检查 git status，必要时记录补丁或先建立实验提交。
+
+完整推导、公式与案例见课程原文：[Git 基础 · 课程主页](https://github.com/zengxiong111/Foundation_of_Embodied_AI)（CC BY 4.0 · Xiong Zeng and contributors）。
+
 ## 推荐学习资源
 
 - [Git 官方文档](https://git-scm.com/doc)
@@ -136,4 +150,3 @@ flowchart LR
 ## 关联技能点
 
 → `docker`、`k8s`、`mlops`、`tracing`、`eval-protocol`、`harness`
-

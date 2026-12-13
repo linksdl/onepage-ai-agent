@@ -6,8 +6,8 @@ level = "进阶"
 status = "planned"
 date = "2026-12-13"
 updated = "2026-12-13"
-updated_at = "2026-12-13 13:42"
-version = 2
+updated_at = "2026-12-13 17:18"
+version = 3
 description = "DDPG/TD3/SAC、最大熵框架、温度自动调节与大规模并行异策略强化学习。"
 math = true
 +++
@@ -126,6 +126,20 @@ def sac_update(actor, q1, q2, replay, alpha):
 - **Q：异策略算法为什么样本效率高？** → replay buffer 可重复利用旧样本，不需要每次更新都重新采样。
 - **Q：连续控制上 PPO 和 SAC 怎么选？** → PPO 稳定且易并行，SAC 样本效率与鲁棒性更好；机器人仿真并行充足时两者都可做基线。
 
+
+<!-- course-integrated:foundation-of-embodied-ai -->
+## 课程拓展：Q 学习 / SAC（整合自《具身智能基础》）
+> 本节整合公开课程《具身智能基础》主题 6「Q 学习 / SAC」的独到讲解脉络，与上文基础讲解互补；来源见文末资源。
+**讲义知识脉络**（课程展开顺序，可作为深入学习的路线）：
+`从 Q-learning 到 Soft Actor-Critic`、`1. 价值函数与 Bellman 方程`、`1.1 为什么需要 $Q(s,a)$？`、`1.2 Bellman Expectation：把长期问题化为一步`、`1.3 Bellman Optimality：从评估变成改进`、`1.4 一个两动作例子`、`2. TD Learning 与 Q-learning`、`2.1 Monte Carlo 与 Temporal-Difference`、`2.2 SARSA 与 Q-learning：下一动作来自哪里？`、`2.3 N-step Returns：终点奖励怎样传回早期动作？`、`2.4 Q-learning 的收敛条件与限制`、`3. 从 Fitted Q-Iteration 到 DQN`、`3.1 缺失的桥梁：Fitted Q-Iteration`、`3.2 DQN：经验回放与目标网络`、`3.3 为什么会高估？Double DQN 与 SAC 的双 Q 有何不同？`、`3.4 Update-to-Data Ratio：数据效率不等于训练速度`、`3.5 理解 Deadly Triad`、`4. 从离散 Q-learning 到连续动作 Actor–Critic`、`4.1 连续控制为何不直接使用 $\max_a Q(s,a)$？`、`4.2 DDPG、TD3 到 SAC 的设计动机`、`5. Soft Actor-Critic：最大熵、三类损失与算法闭环`、`5.1 为什么不是只最大化奖励？`、`5.2 Soft Bellman：价值中究竟包含哪一步的熵？`、`5.3 从最优 Soft Policy 到 Actor Loss`
+
+**讲义核心判断**：
+- 先修知识。 条件期望、概率分布、梯度下降、神经网络反向传播；建议先阅读本课程 PPO/Actor–Critic 讲义中关于 Policy Gradient 与 Advantage 的部分。
+- 参考范围。 本讲义为独立改写的原创教学表述，吸收  的价值学习组织方式与  的机器人应用视角；不是两门课的翻译或逐页整理。关键研究论文在文末列出。
+- 这叫 Fitted Q-Iteration（FQI）：以 Bellman Backup 生成标签，用监督学习拟合价值函数，然后用新网络重新生成标签。它揭示了深度 Q-learning 的一个核心事实：Critic 的训练从形式上是回归，但标签不是固定真值，而是网络自身的 Bootstrap 估计。
+
+完整推导、公式与案例见课程原文：[Q 学习 / SAC · 课程主页](https://github.com/zengxiong111/Foundation_of_Embodied_AI)（CC BY 4.0 · Xiong Zeng and contributors）。
+
 ## 推荐学习资源
 
 - [Soft Actor-Critic: Off-Policy Maximum Entropy Deep RL (arXiv:1801.01290)](https://arxiv.org/abs/1801.01290)
@@ -136,4 +150,3 @@ def sac_update(actor, q1, q2, replay, alpha):
 ## 关联技能点
 
 → `rl-pg`、`rl-mdp`、`dqn`、`a2c`、`rl-ppo`、`offline-rl`
-

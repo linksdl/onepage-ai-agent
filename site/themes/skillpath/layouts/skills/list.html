@@ -93,7 +93,7 @@
 
 <!-- ============ 视图 1b：按教材（Techs 课程真实章节顺序 → 技能点映射） ============ -->
 <div class="sk-view sk-view-textbook" data-sk-panel="textbook" hidden>
-  <p class="route-intro" data-i18n>按动手学系列教材的章节顺序映射技能点——每章按课程教学先后排列，点技能进入讲解文档。章节结构系统化整理自课程目录，沿一本教材从入门走到应用。</p>
+  <p class="route-intro" data-i18n>按课程教材的章节顺序映射技能点——每章按课程教学先后排列，点技能进入讲解文档。动手学系列 6 门沿教材从入门走到应用；具身智能基础按官方课程地图编号 1–24，分三部分：理论与算法（1–12）、工程与系统（13–19）、具身智能体（20–24）。</p>
   {{ range $ci, $c := hugo.Data.course_chapters.course }}
   <section class="tb-block" style="--rc: {{ index $palette (mod $ci (len $palette)) }}" id="tb-{{ anchorize $c.name }}">
     <div class="tb-head">
