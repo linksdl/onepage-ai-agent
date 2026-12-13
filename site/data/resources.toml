@@ -1095,6 +1095,818 @@ domain = "自动驾驶"
 color = "#ff9f43"
 
 
+[[resource]]
+id = "feai-course"
+name = "具身智能基础（Foundation of Embodied AI）"
+type = "课程"
+link = "https://github.com/zengxiong111/Foundation_of_Embodied_AI"
+note = "南科大 zengxiong 具身智能系统课程：24主题/理论-工程-Agent三部分，本站技能库按教材视图的骨架来源"
+[[resource.skill]]
+id = "vla"
+name = "VLA"
+level = "进阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+[[resource.skill]]
+id = "rl-ppo"
+name = "PPO 与 TRPO"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "sac"
+name = "连续控制强化学习"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "model-rl"
+name = "模型基强化学习"
+level = "高阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "agent-framework"
+name = "Agent 框架工程"
+level = "进阶"
+domain = "AI Agent"
+color = "#f472b6"
+
+
+[[resource]]
+id = "hf-trl"
+name = "TRL"
+type = "开源项目"
+link = "https://github.com/huggingface/trl"
+note = "HF 强化学习库：SFT/GRPO/DPO 等后训练算法官方实现"
+[[resource.skill]]
+id = "sft"
+name = "SFT"
+level = "进阶"
+domain = "大小模型"
+color = "#a78bfa"
+
+[[resource.skill]]
+id = "grpo"
+name = "GRPO"
+level = "进阶"
+domain = "大小模型"
+color = "#a78bfa"
+
+[[resource.skill]]
+id = "rlhf-robot"
+name = "RLHF 机器人策略对齐"
+level = "高阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+
+[[resource]]
+id = "hf-peft"
+name = "PEFT"
+type = "开源项目"
+link = "https://github.com/huggingface/peft"
+note = "HF 参数高效微调库：LoRA/QLoRA 等官方实现"
+[[resource.skill]]
+id = "lora"
+name = "LoRA / QLoRA"
+level = "进阶"
+domain = "大小模型"
+color = "#a78bfa"
+
+[[resource.skill]]
+id = "sft"
+name = "SFT"
+level = "进阶"
+domain = "大小模型"
+color = "#a78bfa"
+
+
+[[resource]]
+id = "hf-smolagents"
+name = "smolagents"
+type = "开源项目"
+link = "https://github.com/huggingface/smolagents"
+note = "HF 轻量 Agent 框架：代码智能体官方实现"
+[[resource.skill]]
+id = "agent-framework"
+name = "Agent 框架工程"
+level = "进阶"
+domain = "AI Agent"
+color = "#f472b6"
+
+[[resource.skill]]
+id = "harness"
+name = "Agent Harness 工程"
+level = "进阶"
+domain = "AI Agent"
+color = "#f472b6"
+
+
+[[resource]]
+id = "hf-agents-course"
+name = "HF Agents Course"
+type = "课程"
+link = "https://huggingface.co/learn/agents-course"
+note = "Hugging Face 官方智能体课程：从入门到 LangGraph/LlamaIndex"
+[[resource.skill]]
+id = "agent-framework"
+name = "Agent 框架工程"
+level = "进阶"
+domain = "AI Agent"
+color = "#f472b6"
+
+[[resource.skill]]
+id = "func-call"
+name = "Function Calling"
+level = "基础"
+domain = "AI Agent"
+color = "#f472b6"
+
+[[resource.skill]]
+id = "react"
+name = "ReAct"
+level = "基础"
+domain = "AI Agent"
+color = "#f472b6"
+
+
+[[resource]]
+id = "build-coding-agent"
+name = "Build a Coding Agent from Scratch"
+type = "课程"
+link = "https://building-a-coding-agent-from-scratch-course.decodingai.com/"
+note = "从零构建编码智能体的系统课程：Harness/工具/上下文工程"
+[[resource.skill]]
+id = "harness"
+name = "Agent Harness 工程"
+level = "进阶"
+domain = "AI Agent"
+color = "#f472b6"
+
+[[resource.skill]]
+id = "agent-skills"
+name = "Agent Skills"
+level = "进阶"
+domain = "AI Agent"
+color = "#f472b6"
+
+
+[[resource]]
+id = "vercel-agent-harness"
+name = "AI Agent Harness (Vercel)"
+type = "文档"
+link = "https://vercel.com/academy/build-ai-agent-harness"
+note = "Vercel Academy 智能体运行时框架教程"
+[[resource.skill]]
+id = "harness"
+name = "Agent Harness 工程"
+level = "进阶"
+domain = "AI Agent"
+color = "#f472b6"
+
+[[resource.skill]]
+id = "agent-framework"
+name = "Agent 框架工程"
+level = "进阶"
+domain = "AI Agent"
+color = "#f472b6"
+
+
+[[resource]]
+id = "hexashell"
+name = "HexaShell"
+type = "开源项目"
+link = "https://github.com/HexaFuture/HexaShell"
+note = "具身智能体统一机器人运行时框架（会话/运动/仿真/真机）"
+[[resource.skill]]
+id = "robot-overview"
+name = "机器人学概述"
+level = "基础"
+domain = "具身智能"
+color = "#00ff9d"
+
+[[resource.skill]]
+id = "rt-loop"
+name = "实时控制回路"
+level = "高阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+[[resource.skill]]
+id = "planning"
+name = "任务分解与规划"
+level = "进阶"
+domain = "AI Agent"
+color = "#f472b6"
+
+
+[[resource]]
+id = "fast-rua"
+name = "Fast-RUA"
+type = "开源项目"
+link = "https://github.com/roboterax/Fast-RUA"
+note = "机器人通用智能体框架：SFT/RL/真机部署全链路"
+[[resource.skill]]
+id = "agent-framework"
+name = "Agent 框架工程"
+level = "进阶"
+domain = "AI Agent"
+color = "#f472b6"
+
+[[resource.skill]]
+id = "rlhf-robot"
+name = "RLHF 机器人策略对齐"
+level = "高阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+[[resource.skill]]
+id = "teleop"
+name = "遥操作与数据采集"
+level = "进阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+
+[[resource]]
+id = "rlinf"
+name = "RLinf"
+type = "开源项目"
+link = "https://github.com/RLinf/RLinf"
+note = "具身强化学习框架：π0/SAC/扩散RL训练与RTC实时推理"
+[[resource.skill]]
+id = "vla-rl"
+name = "VLA 在线 RL 后训练"
+level = "高阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+[[resource.skill]]
+id = "sac"
+name = "连续控制强化学习"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "rt-loop"
+name = "实时控制回路"
+level = "高阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+
+[[resource]]
+id = "rlinf-docs"
+name = "RLinf 文档"
+type = "文档"
+link = "https://rlinf.readthedocs.io/"
+note = "RLinf 官方文档：RTC/真机/新机器人接入指南"
+[[resource.skill]]
+id = "vla-rl"
+name = "VLA 在线 RL 后训练"
+level = "高阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+[[resource.skill]]
+id = "rt-loop"
+name = "实时控制回路"
+level = "高阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+
+[[resource]]
+id = "mujoco-playground"
+name = "MuJoCo Playground"
+type = "开源项目"
+link = "https://github.com/google-deepmind/mujoco_playground"
+note = "DeepMind JAX 版机器人强化学习环境套件"
+[[resource.skill]]
+id = "mujoco"
+name = "MuJoCo"
+level = "基础"
+domain = "工具平台"
+color = "#facc15"
+
+[[resource.skill]]
+id = "rl-robot"
+name = "机器人强化学习"
+level = "高阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "quadruped-rl"
+name = "四足强化学习运动控制"
+level = "进阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+
+[[resource]]
+id = "mujoco-menagerie"
+name = "MuJoCo Menagerie"
+type = "开源项目"
+link = "https://github.com/google-deepmind/mujoco_menagerie"
+note = "DeepMind 高质量机器人模型资产库"
+[[resource.skill]]
+id = "mujoco"
+name = "MuJoCo"
+level = "基础"
+domain = "工具平台"
+color = "#facc15"
+
+[[resource.skill]]
+id = "ro-dyn"
+name = "动力学（拉格朗日/RNEA）"
+level = "进阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+
+[[resource]]
+id = "newton-physics"
+name = "Newton Physics"
+type = "开源项目"
+link = "https://github.com/Newton-Physics/newton"
+note = "NVIDIA 开源可微物理仿真引擎"
+[[resource.skill]]
+id = "sim2real"
+name = "Sim2Real"
+level = "高阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+[[resource.skill]]
+id = "ro-dyn"
+name = "动力学（拉格朗日/RNEA）"
+level = "进阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+[[resource.skill]]
+id = "genesis"
+name = "Genesis 生成式物理仿真"
+level = "进阶"
+domain = "工具平台"
+color = "#facc15"
+
+
+[[resource]]
+id = "isaac-lab-docs"
+name = "Isaac Lab 文档"
+type = "文档"
+link = "https://docs.nvidia.com/isaaclab/"
+note = "NVIDIA Isaac Lab 官方文档：物理后端/执行器/资产"
+[[resource.skill]]
+id = "isaac"
+name = "Isaac Sim/Gym"
+level = "进阶"
+domain = "工具平台"
+color = "#facc15"
+
+[[resource.skill]]
+id = "rl-robot"
+name = "机器人强化学习"
+level = "高阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+
+[[resource]]
+id = "rsl-rl"
+name = "RSL RL"
+type = "开源项目"
+link = "https://github.com/leggedrobotics/rsl_rl"
+note = "-legged robotics 足式机器人强化学习库"
+[[resource.skill]]
+id = "quadruped-rl"
+name = "四足强化学习运动控制"
+level = "进阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+[[resource.skill]]
+id = "rl-robot"
+name = "机器人强化学习"
+level = "高阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+
+[[resource]]
+id = "spinningup"
+name = "OpenAI Spinning Up"
+type = "课程"
+link = "https://spinningup.openai.com/"
+note = "OpenAI 强化学习教学项目：PPO/SAC 从推导到实现"
+[[resource.skill]]
+id = "rl-ppo"
+name = "PPO 与 TRPO"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "sac"
+name = "连续控制强化学习"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "rl-pg"
+name = "策略梯度"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+
+[[resource]]
+id = "berkeley-deeprl"
+name = "Berkeley Deep RL Course"
+type = "课程"
+link = "https://rail.eecs.berkeley.edu/deeprlcourse/"
+note = "Berkeley 深度强化学习公开课：价值学习/策略梯度讲义"
+[[resource.skill]]
+id = "rl-ppo"
+name = "PPO 与 TRPO"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "sac"
+name = "连续控制强化学习"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "dqn"
+name = "值函数强化学习"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+
+[[resource]]
+id = "cs224r"
+name = "Stanford CS224R"
+type = "课程"
+link = "https://cs224r.stanford.edu/"
+note = "Stanford 深度强化学习课程：off-policy/actor-critic/q-learning"
+[[resource.skill]]
+id = "a2c"
+name = "Actor-Critic"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "dqn"
+name = "值函数强化学习"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "rl-ppo"
+name = "PPO 与 TRPO"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+
+[[resource]]
+id = "modern-robotics"
+name = "Modern Robotics"
+type = "课程"
+link = "https://modernrobotics.northwestern.edu/"
+note = "Northwestern 现代机器人学公开课：运动学与动力学"
+[[resource.skill]]
+id = "ro-dyn"
+name = "动力学（拉格朗日/RNEA）"
+level = "进阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+[[resource.skill]]
+id = "kinematics"
+name = "运动学"
+level = "入门"
+domain = "具身智能"
+color = "#00ff9d"
+
+[[resource.skill]]
+id = "ro-control"
+name = "控制论（机器人）"
+level = "进阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+
+[[resource]]
+id = "underactuated"
+name = "Underactuated Robotics"
+type = "课程"
+link = "https://underactuated.mit.edu/"
+note = "MIT 欠驱动机器人公开课：多体动力学与最优控制"
+[[resource.skill]]
+id = "ro-dyn"
+name = "动力学（拉格朗日/RNEA）"
+level = "进阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+[[resource.skill]]
+id = "robot-numopt"
+name = "机器人数值优化"
+level = "进阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+[[resource.skill]]
+id = "motion-control"
+name = "运动控制"
+level = "高阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+
+[[resource]]
+id = "featherstone-spatial"
+name = "Spatial Vectrics (Featherstone)"
+type = "文档"
+link = "https://royfeatherstone.org/spatial/index.html"
+note = "Featherstone 空间矢量经典教材官网：机器人动力学权威参考"
+[[resource.skill]]
+id = "ro-dyn"
+name = "动力学（拉格朗日/RNEA）"
+level = "进阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+[[resource.skill]]
+id = "kinematics"
+name = "运动学"
+level = "入门"
+domain = "具身智能"
+color = "#00ff9d"
+
+
+[[resource]]
+id = "realtime-chunking"
+name = "Real-Time Chunking"
+type = "开源项目"
+link = "https://www.pi.website/research/real_time_chunking"
+note = "Physical Intelligence 实时动作分块项目主页"
+[[resource.skill]]
+id = "rt-loop"
+name = "实时控制回路"
+level = "高阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+[[resource.skill]]
+id = "vla-efficient"
+name = "VLA 高效训练与推理"
+level = "高阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+
+[[resource]]
+id = "moveit2"
+name = "MoveIt 2"
+type = "开源项目"
+link = "https://moveit.picknik.ai/"
+note = "ROS 2 运动规划框架官方文档"
+[[resource.skill]]
+id = "planning"
+name = "任务分解与规划"
+level = "进阶"
+domain = "AI Agent"
+color = "#f472b6"
+
+[[resource.skill]]
+id = "ros2"
+name = "ROS2"
+level = "基础"
+domain = "具身智能"
+color = "#00ff9d"
+
+[[resource.skill]]
+id = "moveit"
+name = "MoveIt2"
+level = "进阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+
+[[resource]]
+id = "easy-handeye"
+name = "easy_handeye2"
+type = "开源项目"
+link = "https://github.com/marcoesposito1988/easy_handeye2"
+note = "ROS 2 手眼标定开源工具"
+[[resource.skill]]
+id = "hand-eye-calib"
+name = "手眼标定"
+level = "进阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+
+[[resource]]
+id = "kalibr"
+name = "Kalibr"
+type = "开源项目"
+link = "https://github.com/ethz-asl/kalibr"
+note = "ETH 多传感器标定工具箱（相机-IMU/多相机）"
+[[resource.skill]]
+id = "multisensor-calib"
+name = "多传感器标定"
+level = "进阶"
+domain = "自动驾驶"
+color = "#ff9f43"
+
+[[resource.skill]]
+id = "hand-eye-calib"
+name = "手眼标定"
+level = "进阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+
+[[resource]]
+id = "ethercat"
+name = "EtherCAT"
+type = "文档"
+link = "https://www.ethercat.org/en/technology.html"
+note = "EtherCAT 工业实时总线官方技术介绍"
+[[resource.skill]]
+id = "ethercat"
+name = "实时总线"
+level = "进阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+[[resource.skill]]
+id = "rt-loop"
+name = "实时控制回路"
+level = "高阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+
+[[resource]]
+id = "git-pro"
+name = "Pro Git 中文版"
+type = "文档"
+link = "https://git-scm.com/book/zh/v2"
+note = "Pro Git 官方中文书：版本控制权威指南"
+[[resource.skill]]
+id = "git"
+name = "Git"
+level = "基础"
+domain = "工具平台"
+color = "#facc15"
+
+
+[[resource]]
+id = "opencv-calib"
+name = "OpenCV Calib3d"
+type = "文档"
+link = "https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html"
+note = "OpenCV 相机标定与三维重建官方文档"
+[[resource.skill]]
+id = "hand-eye-calib"
+name = "手眼标定"
+level = "进阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+[[resource.skill]]
+id = "cv-feature"
+name = "特征提取与匹配"
+level = "基础"
+domain = "人工智能"
+color = "#38bdf8"
+
+
+[[resource]]
+id = "sam2"
+name = "SAM 2"
+type = "开源项目"
+link = "https://github.com/facebookresearch/sam2"
+note = "Meta Segment Anything 2 官方实现：视频/图像分割"
+[[resource.skill]]
+id = "cv-seg"
+name = "图像分割"
+level = "基础"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "vit"
+name = "ViT"
+level = "基础"
+domain = "人工智能"
+color = "#38bdf8"
+
+
+[[resource]]
+id = "foundationpose"
+name = "FoundationPose"
+type = "开源项目"
+link = "https://github.com/NVlabs/FoundationPose"
+note = "NVIDIA 6D 位姿估计基础模型官方实现"
+[[resource.skill]]
+id = "pose-6d"
+name = "6D 位姿估计"
+level = "进阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+[[resource.skill]]
+id = "3d-gen"
+name = "三维生成与单图重建"
+level = "进阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+
+[[resource]]
+id = "groundingdino"
+name = "Grounding DINO"
+type = "开源项目"
+link = "https://github.com/IDEA-Research/GroundingDINO"
+note = "IDEA 开放词汇目标检测（文本驱动）官方实现"
+[[resource.skill]]
+id = "open-vocab"
+name = "开放词表感知"
+level = "高阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+[[resource.skill]]
+id = "cv-det"
+name = "2D 目标检测"
+level = "基础"
+domain = "自动驾驶"
+color = "#ff9f43"
+
+
+[[resource]]
+id = "gr00t-wbc"
+name = "GR00T WholeBodyControl"
+type = "开源项目"
+link = "https://github.com/NVlabs/GR00T-WholeBodyControl"
+note = "NVIDIA GR00T 人形机器人全身控制官方实现"
+[[resource.skill]]
+id = "humanoid-wholebody"
+name = "人形全身运动控制"
+level = "进阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+[[resource.skill]]
+id = "vla"
+name = "VLA"
+level = "进阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+
+[[resource]]
+id = "pi-openpi"
+name = "OpenPI (π0/π0.5)"
+type = "开源项目"
+link = "https://github.com/Physical-Intelligence/openpi"
+note = "Physical Intelligence 流匹配 VLA 官方实现（pi0/pi0.5）"
+[[resource.skill]]
+id = "vla"
+name = "VLA"
+level = "进阶"
+domain = "具身智能"
+color = "#00ff9d"
+
+[[resource.skill]]
+id = "flow-match"
+name = "Flow Matching"
+level = "高阶"
+domain = "人工智能"
+color = "#38bdf8"
+
+
 [[skill_resource]]
 id = "3d-gen"
 [[skill_resource.res]]
@@ -1105,6 +1917,10 @@ link = "https://tingdeliu.github.io/Spatial-Intelligence-Survey/"
 name = "空间智能论文精读"
 type = "专栏"
 link = "https://tingdeliu.github.io/Spatial-Intelligence-Papers/"
+[[skill_resource.res]]
+name = "FoundationPose"
+type = "开源项目"
+link = "https://github.com/NVlabs/FoundationPose"
 
 [[skill_resource]]
 id = "3d-llm"
@@ -1116,6 +1932,14 @@ link = "https://tingdeliu.github.io/Spatial-Intelligence-Survey/"
 name = "空间智能论文精读"
 type = "专栏"
 link = "https://tingdeliu.github.io/Spatial-Intelligence-Papers/"
+
+[[skill_resource]]
+id = "a2c"
+paper = ["arxiv:1506.02438", "arxiv:1502.05477"]
+[[skill_resource.res]]
+name = "Stanford CS224R"
+type = "课程"
+link = "https://cs224r.stanford.edu/"
 
 [[skill_resource]]
 id = "activation"
@@ -1148,10 +1972,34 @@ id = "agent-framework"
 name = "AI Agent综述"
 type = "专栏"
 link = "https://tingdeliu.github.io/AI-Agent-Survey/"
+[[skill_resource.res]]
+name = "具身智能基础（Foundation of Embodied AI）"
+type = "课程"
+link = "https://github.com/zengxiong111/Foundation_of_Embodied_AI"
+[[skill_resource.res]]
+name = "smolagents"
+type = "开源项目"
+link = "https://github.com/huggingface/smolagents"
+[[skill_resource.res]]
+name = "HF Agents Course"
+type = "课程"
+link = "https://huggingface.co/learn/agents-course"
+[[skill_resource.res]]
+name = "AI Agent Harness (Vercel)"
+type = "文档"
+link = "https://vercel.com/academy/build-ai-agent-harness"
+[[skill_resource.res]]
+name = "Fast-RUA"
+type = "开源项目"
+link = "https://github.com/roboterax/Fast-RUA"
 
 [[skill_resource]]
 id = "agent-skills"
 paper = ["Voyager"]
+[[skill_resource.res]]
+name = "Build a Coding Agent from Scratch"
+type = "课程"
+link = "https://building-a-coding-agent-from-scratch-course.decodingai.com/"
 
 [[skill_resource]]
 id = "carla"
@@ -1181,6 +2029,27 @@ id = "cross-embod"
 name = "Open X-Embodiment"
 type = "开源项目"
 link = "https://github.com/google-deepmind/open_x_embodiment"
+
+[[skill_resource]]
+id = "cv-det"
+[[skill_resource.res]]
+name = "Grounding DINO"
+type = "开源项目"
+link = "https://github.com/IDEA-Research/GroundingDINO"
+
+[[skill_resource]]
+id = "cv-feature"
+[[skill_resource.res]]
+name = "OpenCV Calib3d"
+type = "文档"
+link = "https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html"
+
+[[skill_resource]]
+id = "cv-seg"
+[[skill_resource.res]]
+name = "SAM 2"
+type = "开源项目"
+link = "https://github.com/facebookresearch/sam2"
 
 [[skill_resource]]
 id = "depth-est"
@@ -1238,6 +2107,18 @@ id = "dp"
 paper = ["Diffusion Policy"]
 
 [[skill_resource]]
+id = "dqn"
+paper = ["arxiv:2410.19113", "arxiv:2302.02948", "arxiv:1812.05905", "arxiv:1802.09477", "arxiv:1509.06461", "arxiv:1509.02971"]
+[[skill_resource.res]]
+name = "Berkeley Deep RL Course"
+type = "课程"
+link = "https://rail.eecs.berkeley.edu/deeprlcourse/"
+[[skill_resource.res]]
+name = "Stanford CS224R"
+type = "课程"
+link = "https://cs224r.stanford.edu/"
+
+[[skill_resource]]
 id = "e2e-ad"
 [[skill_resource.res]]
 name = "Apollo"
@@ -1266,6 +2147,13 @@ name = "具身智能数据集"
 type = "专栏"
 
 [[skill_resource]]
+id = "ethercat"
+[[skill_resource.res]]
+name = "EtherCAT"
+type = "文档"
+link = "https://www.ethercat.org/en/technology.html"
+
+[[skill_resource]]
 id = "fault-tolerance"
 [[skill_resource.res]]
 name = "Embodied Agent综述"
@@ -1285,15 +2173,62 @@ type = "专栏"
 link = "https://tingdeliu.github.io/Spatial-Intelligence-Papers/"
 
 [[skill_resource]]
+id = "flow-match"
+[[skill_resource.res]]
+name = "OpenPI (π0/π0.5)"
+type = "开源项目"
+link = "https://github.com/Physical-Intelligence/openpi"
+
+[[skill_resource]]
+id = "func-call"
+[[skill_resource.res]]
+name = "HF Agents Course"
+type = "课程"
+link = "https://huggingface.co/learn/agents-course"
+
+[[skill_resource]]
 id = "genesis"
 [[skill_resource.res]]
 name = "Genesis"
 type = "开源项目"
 link = "https://github.com/Genesis-Embodied-AI/Genesis"
+[[skill_resource.res]]
+name = "Newton Physics"
+type = "开源项目"
+link = "https://github.com/Newton-Physics/newton"
+
+[[skill_resource]]
+id = "git"
+[[skill_resource.res]]
+name = "Pro Git 中文版"
+type = "文档"
+link = "https://git-scm.com/book/zh/v2"
+
+[[skill_resource]]
+id = "grpo"
+[[skill_resource.res]]
+name = "TRL"
+type = "开源项目"
+link = "https://github.com/huggingface/trl"
 
 [[skill_resource]]
 id = "gs"
 paper = ["3DGS"]
+
+[[skill_resource]]
+id = "hand-eye-calib"
+[[skill_resource.res]]
+name = "easy_handeye2"
+type = "开源项目"
+link = "https://github.com/marcoesposito1988/easy_handeye2"
+[[skill_resource.res]]
+name = "Kalibr"
+type = "开源项目"
+link = "https://github.com/ethz-asl/kalibr"
+[[skill_resource.res]]
+name = "OpenCV Calib3d"
+type = "文档"
+link = "https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html"
 
 [[skill_resource]]
 id = "harness"
@@ -1310,6 +2245,18 @@ link = "https://tingdeliu.github.io/Embodied-Agent-Papers/"
 name = "Harness Engineering"
 type = "专栏"
 link = "https://tingdeliu.github.io/Harness-Engineering/"
+[[skill_resource.res]]
+name = "smolagents"
+type = "开源项目"
+link = "https://github.com/huggingface/smolagents"
+[[skill_resource.res]]
+name = "Build a Coding Agent from Scratch"
+type = "课程"
+link = "https://building-a-coding-agent-from-scratch-course.decodingai.com/"
+[[skill_resource.res]]
+name = "AI Agent Harness (Vercel)"
+type = "文档"
+link = "https://vercel.com/academy/build-ai-agent-harness"
 
 [[skill_resource]]
 id = "hf-stack"
@@ -1337,6 +2284,14 @@ type = "开源项目"
 link = "https://github.com/NVIDIA/Isaac-GR00T"
 
 [[skill_resource]]
+id = "humanoid-wholebody"
+paper = ["arxiv:2511.07820"]
+[[skill_resource.res]]
+name = "GR00T WholeBodyControl"
+type = "开源项目"
+link = "https://github.com/NVlabs/GR00T-WholeBodyControl"
+
+[[skill_resource]]
 id = "ipc"
 [[skill_resource.res]]
 name = "Embodied Agent综述"
@@ -1349,6 +2304,21 @@ id = "isaac"
 name = "Isaac Lab"
 type = "开源项目"
 link = "https://github.com/isaac-sim/IsaacLab"
+[[skill_resource.res]]
+name = "Isaac Lab 文档"
+type = "文档"
+link = "https://docs.nvidia.com/isaaclab/"
+
+[[skill_resource]]
+id = "kinematics"
+[[skill_resource.res]]
+name = "Modern Robotics"
+type = "课程"
+link = "https://modernrobotics.northwestern.edu/"
+[[skill_resource.res]]
+name = "Spatial Vectrics (Featherstone)"
+type = "文档"
+link = "https://royfeatherstone.org/spatial/index.html"
 
 [[skill_resource]]
 id = "knn"
@@ -1379,6 +2349,13 @@ type = "博客"
 link = "https://jalammar.github.io/illustrated-gpt2/"
 
 [[skill_resource]]
+id = "lora"
+[[skill_resource.res]]
+name = "PEFT"
+type = "开源项目"
+link = "https://github.com/huggingface/peft"
+
+[[skill_resource]]
 id = "loss-func"
 [[skill_resource.res]]
 name = "深度学习综述"
@@ -1393,11 +2370,47 @@ type = "开源项目"
 link = "https://github.com/state-spaces/mamba"
 
 [[skill_resource]]
+id = "model-rl"
+[[skill_resource.res]]
+name = "具身智能基础（Foundation of Embodied AI）"
+type = "课程"
+link = "https://github.com/zengxiong111/Foundation_of_Embodied_AI"
+
+[[skill_resource]]
+id = "motion-control"
+[[skill_resource.res]]
+name = "Underactuated Robotics"
+type = "课程"
+link = "https://underactuated.mit.edu/"
+
+[[skill_resource]]
+id = "moveit"
+[[skill_resource.res]]
+name = "MoveIt 2"
+type = "开源项目"
+link = "https://moveit.picknik.ai/"
+
+[[skill_resource]]
 id = "mujoco"
 [[skill_resource.res]]
 name = "MuJoCo"
 type = "开源项目"
 link = "https://github.com/google-deepmind/mujoco"
+[[skill_resource.res]]
+name = "MuJoCo Playground"
+type = "开源项目"
+link = "https://github.com/google-deepmind/mujoco_playground"
+[[skill_resource.res]]
+name = "MuJoCo Menagerie"
+type = "开源项目"
+link = "https://github.com/google-deepmind/mujoco_menagerie"
+
+[[skill_resource]]
+id = "multisensor-calib"
+[[skill_resource.res]]
+name = "Kalibr"
+type = "开源项目"
+link = "https://github.com/ethz-asl/kalibr"
 
 [[skill_resource]]
 id = "naive-bayes"
@@ -1405,6 +2418,13 @@ id = "naive-bayes"
 name = "机器学习综述"
 type = "专栏"
 link = "https://tingdeliu.github.io/Machine-Learning-Survey/"
+
+[[skill_resource]]
+id = "open-vocab"
+[[skill_resource.res]]
+name = "Grounding DINO"
+type = "开源项目"
+link = "https://github.com/IDEA-Research/GroundingDINO"
 
 [[skill_resource]]
 id = "path-planning"
@@ -1418,8 +2438,26 @@ type = "文档"
 link = "https://apollo.baidu.com"
 
 [[skill_resource]]
+id = "planning"
+[[skill_resource.res]]
+name = "HexaShell"
+type = "开源项目"
+link = "https://github.com/HexaFuture/HexaShell"
+[[skill_resource.res]]
+name = "MoveIt 2"
+type = "开源项目"
+link = "https://moveit.picknik.ai/"
+
+[[skill_resource]]
 id = "pointcloud"
 paper = ["VGGT"]
+
+[[skill_resource]]
+id = "pose-6d"
+[[skill_resource.res]]
+name = "FoundationPose"
+type = "开源项目"
+link = "https://github.com/NVlabs/FoundationPose"
 
 [[skill_resource]]
 id = "python"
@@ -1448,6 +2486,17 @@ type = "开源项目"
 link = "https://github.com/karpathy/nanoGPT"
 
 [[skill_resource]]
+id = "quadruped-rl"
+[[skill_resource.res]]
+name = "MuJoCo Playground"
+type = "开源项目"
+link = "https://github.com/google-deepmind/mujoco_playground"
+[[skill_resource.res]]
+name = "RSL RL"
+type = "开源项目"
+link = "https://github.com/leggedrobotics/rsl_rl"
+
+[[skill_resource]]
 id = "quant"
 [[skill_resource.res]]
 name = "llama.cpp"
@@ -1461,6 +2510,108 @@ paper = ["ReAct"]
 name = "AI Agent综述"
 type = "专栏"
 link = "https://tingdeliu.github.io/AI-Agent-Survey/"
+[[skill_resource.res]]
+name = "HF Agents Course"
+type = "课程"
+link = "https://huggingface.co/learn/agents-course"
+
+[[skill_resource]]
+id = "rl-pg"
+paper = ["arxiv:1506.02438", "arxiv:1502.05477"]
+[[skill_resource.res]]
+name = "OpenAI Spinning Up"
+type = "课程"
+link = "https://spinningup.openai.com/"
+
+[[skill_resource]]
+id = "rl-ppo"
+paper = ["arxiv:2410.19113", "arxiv:2302.02948", "arxiv:1812.05905", "arxiv:1802.09477", "arxiv:1509.06461", "arxiv:1509.02971", "arxiv:1506.02438", "arxiv:1502.05477"]
+[[skill_resource.res]]
+name = "具身智能基础（Foundation of Embodied AI）"
+type = "课程"
+link = "https://github.com/zengxiong111/Foundation_of_Embodied_AI"
+[[skill_resource.res]]
+name = "OpenAI Spinning Up"
+type = "课程"
+link = "https://spinningup.openai.com/"
+[[skill_resource.res]]
+name = "Berkeley Deep RL Course"
+type = "课程"
+link = "https://rail.eecs.berkeley.edu/deeprlcourse/"
+[[skill_resource.res]]
+name = "Stanford CS224R"
+type = "课程"
+link = "https://cs224r.stanford.edu/"
+
+[[skill_resource]]
+id = "rl-robot"
+[[skill_resource.res]]
+name = "MuJoCo Playground"
+type = "开源项目"
+link = "https://github.com/google-deepmind/mujoco_playground"
+[[skill_resource.res]]
+name = "Isaac Lab 文档"
+type = "文档"
+link = "https://docs.nvidia.com/isaaclab/"
+[[skill_resource.res]]
+name = "RSL RL"
+type = "开源项目"
+link = "https://github.com/leggedrobotics/rsl_rl"
+
+[[skill_resource]]
+id = "rlhf-robot"
+[[skill_resource.res]]
+name = "TRL"
+type = "开源项目"
+link = "https://github.com/huggingface/trl"
+[[skill_resource.res]]
+name = "Fast-RUA"
+type = "开源项目"
+link = "https://github.com/roboterax/Fast-RUA"
+
+[[skill_resource]]
+id = "ro-control"
+[[skill_resource.res]]
+name = "Modern Robotics"
+type = "课程"
+link = "https://modernrobotics.northwestern.edu/"
+
+[[skill_resource]]
+id = "ro-dyn"
+[[skill_resource.res]]
+name = "MuJoCo Menagerie"
+type = "开源项目"
+link = "https://github.com/google-deepmind/mujoco_menagerie"
+[[skill_resource.res]]
+name = "Newton Physics"
+type = "开源项目"
+link = "https://github.com/Newton-Physics/newton"
+[[skill_resource.res]]
+name = "Modern Robotics"
+type = "课程"
+link = "https://modernrobotics.northwestern.edu/"
+[[skill_resource.res]]
+name = "Underactuated Robotics"
+type = "课程"
+link = "https://underactuated.mit.edu/"
+[[skill_resource.res]]
+name = "Spatial Vectrics (Featherstone)"
+type = "文档"
+link = "https://royfeatherstone.org/spatial/index.html"
+
+[[skill_resource]]
+id = "robot-numopt"
+[[skill_resource.res]]
+name = "Underactuated Robotics"
+type = "课程"
+link = "https://underactuated.mit.edu/"
+
+[[skill_resource]]
+id = "robot-overview"
+[[skill_resource.res]]
+name = "HexaShell"
+type = "开源项目"
+link = "https://github.com/HexaFuture/HexaShell"
 
 [[skill_resource]]
 id = "ros2"
@@ -1476,6 +2627,71 @@ link = "https://tingdeliu.github.io/ROS2-Survey/"
 name = "Autoware"
 type = "文档"
 link = "https://autoware.org"
+[[skill_resource.res]]
+name = "MoveIt 2"
+type = "开源项目"
+link = "https://moveit.picknik.ai/"
+
+[[skill_resource]]
+id = "rt-loop"
+[[skill_resource.res]]
+name = "HexaShell"
+type = "开源项目"
+link = "https://github.com/HexaFuture/HexaShell"
+[[skill_resource.res]]
+name = "RLinf"
+type = "开源项目"
+link = "https://github.com/RLinf/RLinf"
+[[skill_resource.res]]
+name = "RLinf 文档"
+type = "文档"
+link = "https://rlinf.readthedocs.io/"
+[[skill_resource.res]]
+name = "Real-Time Chunking"
+type = "开源项目"
+link = "https://www.pi.website/research/real_time_chunking"
+[[skill_resource.res]]
+name = "EtherCAT"
+type = "文档"
+link = "https://www.ethercat.org/en/technology.html"
+
+[[skill_resource]]
+id = "sac"
+paper = ["arxiv:2410.19113", "arxiv:2302.02948", "arxiv:1812.05905", "arxiv:1802.09477", "arxiv:1509.06461", "arxiv:1509.02971"]
+[[skill_resource.res]]
+name = "具身智能基础（Foundation of Embodied AI）"
+type = "课程"
+link = "https://github.com/zengxiong111/Foundation_of_Embodied_AI"
+[[skill_resource.res]]
+name = "RLinf"
+type = "开源项目"
+link = "https://github.com/RLinf/RLinf"
+[[skill_resource.res]]
+name = "OpenAI Spinning Up"
+type = "课程"
+link = "https://spinningup.openai.com/"
+[[skill_resource.res]]
+name = "Berkeley Deep RL Course"
+type = "课程"
+link = "https://rail.eecs.berkeley.edu/deeprlcourse/"
+
+[[skill_resource]]
+id = "sft"
+[[skill_resource.res]]
+name = "TRL"
+type = "开源项目"
+link = "https://github.com/huggingface/trl"
+[[skill_resource.res]]
+name = "PEFT"
+type = "开源项目"
+link = "https://github.com/huggingface/peft"
+
+[[skill_resource]]
+id = "sim2real"
+[[skill_resource.res]]
+name = "Newton Physics"
+type = "开源项目"
+link = "https://github.com/Newton-Physics/newton"
 
 [[skill_resource]]
 id = "slam"
@@ -1497,6 +2713,13 @@ id = "spatial-reason"
 name = "空间智能综述"
 type = "专栏"
 link = "https://tingdeliu.github.io/Spatial-Intelligence-Survey/"
+
+[[skill_resource]]
+id = "teleop"
+[[skill_resource.res]]
+name = "Fast-RUA"
+type = "开源项目"
+link = "https://github.com/roboterax/Fast-RUA"
 
 [[skill_resource]]
 id = "tf-attention"
@@ -1575,8 +2798,15 @@ type = "开源项目"
 link = "https://github.com/facebookresearch/xformers"
 
 [[skill_resource]]
+id = "vit"
+[[skill_resource.res]]
+name = "SAM 2"
+type = "开源项目"
+link = "https://github.com/facebookresearch/sam2"
+
+[[skill_resource]]
 id = "vla"
-paper = ["OmniBrain-0"]
+paper = ["arxiv:2612.06021", "OmniBrain-0", "arxiv:2610.28480", "arxiv:2610.15625", "arxiv:2608.04404", "arxiv:2608.02365", "arxiv:2607.24008", "arxiv:2606.17906", "arxiv:2606.08015", "arxiv:2605.03065", "arxiv:2604.23073", "arxiv:2603.16666", "arxiv:2602.15922", "arxiv:2602.07837", "arxiv:2512.05964", "arxiv:2512.01031", "arxiv:2511.07820", "arxiv:2508.08241", "arxiv:2506.15799", "arxiv:2506.07339", "arxiv:2504.16054", "arxiv:2503.14734", "arxiv:2503.02881", "arxiv:2410.21229", "arxiv:2409.00588", "arxiv:2408.00714", "arxiv:2406.09246", "arxiv:2312.08344", "arxiv:2307.08691", "arxiv:2304.13705", "arxiv:2210.02747", "arxiv:2205.14135", "arxiv:2204.07137", "arxiv:2107.04034", "arxiv:2106.09685", "arxiv:2104.02180", "arxiv:2010.11929", "arxiv:1912.01603", "arxiv:1906.08253", "arxiv:1810.02890", "arxiv:1805.12114", "arxiv:1804.02717", "arxiv:1801.01290", "arxiv:1711.05101", "arxiv:1707.06347", "arxiv:1706.03762", "arxiv:1512.03385", "arxiv:1412.6980", "arxiv:1011.0686"]
 [[skill_resource.res]]
 name = "VLA综述"
 type = "专栏"
@@ -1585,6 +2815,25 @@ link = "https://tingdeliu.github.io/VLA-Survey/"
 name = "VLA论文精读"
 type = "专栏"
 link = "https://tingdeliu.github.io/VLA-Papers/"
+[[skill_resource.res]]
+name = "具身智能基础（Foundation of Embodied AI）"
+type = "课程"
+link = "https://github.com/zengxiong111/Foundation_of_Embodied_AI"
+[[skill_resource.res]]
+name = "GR00T WholeBodyControl"
+type = "开源项目"
+link = "https://github.com/NVlabs/GR00T-WholeBodyControl"
+[[skill_resource.res]]
+name = "OpenPI (π0/π0.5)"
+type = "开源项目"
+link = "https://github.com/Physical-Intelligence/openpi"
+
+[[skill_resource]]
+id = "vla-efficient"
+[[skill_resource.res]]
+name = "Real-Time Chunking"
+type = "开源项目"
+link = "https://www.pi.website/research/real_time_chunking"
 
 [[skill_resource]]
 id = "vla-rl"
@@ -1592,6 +2841,14 @@ id = "vla-rl"
 name = "强化学习综述"
 type = "专栏"
 link = "https://tingdeliu.github.io/Reinforcement-Learning-Survey/"
+[[skill_resource.res]]
+name = "RLinf"
+type = "开源项目"
+link = "https://github.com/RLinf/RLinf"
+[[skill_resource.res]]
+name = "RLinf 文档"
+type = "文档"
+link = "https://rlinf.readthedocs.io/"
 
 [[skill_resource]]
 id = "vllm"

@@ -100,3 +100,38 @@
 | openpilot | openpilot | 开源项目 | https://github.com/commaai/openpilot | Comma.ai 开源 L2 驾驶辅助，端到端工程实现参考 | e2e-ad |
 | carla-res | CARLA | 开源项目 | https://carla.org | 开源自动驾驶仿真平台（Unreal Engine，CARLA Leaderboard 评估） | carla;e2e-ad |
 | mit-sdcs | MIT 6.S094 | 课程 | https://selfdrivingcars.mit.edu | Lex Fridman 深度学习与自动驾驶公开课 | ad-overview |
+
+| feai-course | 具身智能基础（Foundation of Embodied AI） | 课程 | https://github.com/zengxiong111/Foundation_of_Embodied_AI | 南科大 zengxiong 具身智能系统课程：24主题/理论-工程-Agent三部分，本站技能库按教材视图的骨架来源 | vla;rl-ppo;sac;model-rl;agent-framework |
+| hf-trl | TRL | 开源项目 | https://github.com/huggingface/trl | HF 强化学习库：SFT/GRPO/DPO 等后训练算法官方实现 | sft;grpo;rlhf-robot |
+| hf-peft | PEFT | 开源项目 | https://github.com/huggingface/peft | HF 参数高效微调库：LoRA/QLoRA 等官方实现 | lora;sft |
+| hf-smolagents | smolagents | 开源项目 | https://github.com/huggingface/smolagents | HF 轻量 Agent 框架：代码智能体官方实现 | agent-framework;harness |
+| hf-agents-course | HF Agents Course | 课程 | https://huggingface.co/learn/agents-course | Hugging Face 官方智能体课程：从入门到 LangGraph/LlamaIndex | agent-framework;func-call;react |
+| build-coding-agent | Build a Coding Agent from Scratch | 课程 | https://building-a-coding-agent-from-scratch-course.decodingai.com/ | 从零构建编码智能体的系统课程：Harness/工具/上下文工程 | harness;agent-skills |
+| vercel-agent-harness | AI Agent Harness (Vercel) | 文档 | https://vercel.com/academy/build-ai-agent-harness | Vercel Academy 智能体运行时框架教程 | harness;agent-framework |
+| hexashell | HexaShell | 开源项目 | https://github.com/HexaFuture/HexaShell | 具身智能体统一机器人运行时框架（会话/运动/仿真/真机） | robot-overview;rt-loop;planning |
+| fast-rua | Fast-RUA | 开源项目 | https://github.com/roboterax/Fast-RUA | 机器人通用智能体框架：SFT/RL/真机部署全链路 | agent-framework;rlhf-robot;teleop |
+| rlinf | RLinf | 开源项目 | https://github.com/RLinf/RLinf | 具身强化学习框架：π0/SAC/扩散RL训练与RTC实时推理 | vla-rl;sac;rt-loop |
+| rlinf-docs | RLinf 文档 | 文档 | https://rlinf.readthedocs.io/ | RLinf 官方文档：RTC/真机/新机器人接入指南 | vla-rl;rt-loop |
+| mujoco-playground | MuJoCo Playground | 开源项目 | https://github.com/google-deepmind/mujoco_playground | DeepMind JAX 版机器人强化学习环境套件 | mujoco;rl-robot;quadruped-rl |
+| mujoco-menagerie | MuJoCo Menagerie | 开源项目 | https://github.com/google-deepmind/mujoco_menagerie | DeepMind 高质量机器人模型资产库 | mujoco;ro-dyn |
+| newton-physics | Newton Physics | 开源项目 | https://github.com/Newton-Physics/newton | NVIDIA 开源可微物理仿真引擎 | sim2real;ro-dyn;genesis |
+| isaac-lab-docs | Isaac Lab 文档 | 文档 | https://docs.nvidia.com/isaaclab/ | NVIDIA Isaac Lab 官方文档：物理后端/执行器/资产 | isaac;rl-robot |
+| rsl-rl | RSL RL | 开源项目 | https://github.com/leggedrobotics/rsl_rl | -legged robotics 足式机器人强化学习库 | quadruped-rl;rl-robot |
+| spinningup | OpenAI Spinning Up | 课程 | https://spinningup.openai.com/ | OpenAI 强化学习教学项目：PPO/SAC 从推导到实现 | rl-ppo;sac;rl-pg |
+| berkeley-deeprl | Berkeley Deep RL Course | 课程 | https://rail.eecs.berkeley.edu/deeprlcourse/ | Berkeley 深度强化学习公开课：价值学习/策略梯度讲义 | rl-ppo;sac;dqn |
+| cs224r | Stanford CS224R | 课程 | https://cs224r.stanford.edu/ | Stanford 深度强化学习课程：off-policy/actor-critic/q-learning | a2c;dqn;rl-ppo |
+| modern-robotics | Modern Robotics | 课程 | https://modernrobotics.northwestern.edu/ | Northwestern 现代机器人学公开课：运动学与动力学 | ro-dyn;kinematics;ro-control |
+| underactuated | Underactuated Robotics | 课程 | https://underactuated.mit.edu/ | MIT 欠驱动机器人公开课：多体动力学与最优控制 | ro-dyn;robot-numopt;motion-control |
+| featherstone-spatial | Spatial Vectrics (Featherstone) | 文档 | https://royfeatherstone.org/spatial/index.html | Featherstone 空间矢量经典教材官网：机器人动力学权威参考 | ro-dyn;kinematics |
+| realtime-chunking | Real-Time Chunking | 开源项目 | https://www.pi.website/research/real_time_chunking | Physical Intelligence 实时动作分块项目主页 | rt-loop;vla-efficient |
+| moveit2 | MoveIt 2 | 开源项目 | https://moveit.picknik.ai/ | ROS 2 运动规划框架官方文档 | planning;ros2;moveit |
+| easy-handeye | easy_handeye2 | 开源项目 | https://github.com/marcoesposito1988/easy_handeye2 | ROS 2 手眼标定开源工具 | hand-eye-calib |
+| kalibr | Kalibr | 开源项目 | https://github.com/ethz-asl/kalibr | ETH 多传感器标定工具箱（相机-IMU/多相机） | multisensor-calib;hand-eye-calib |
+| ethercat | EtherCAT | 文档 | https://www.ethercat.org/en/technology.html | EtherCAT 工业实时总线官方技术介绍 | ethercat;rt-loop |
+| git-pro | Pro Git 中文版 | 文档 | https://git-scm.com/book/zh/v2 | Pro Git 官方中文书：版本控制权威指南 | git |
+| opencv-calib | OpenCV Calib3d | 文档 | https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html | OpenCV 相机标定与三维重建官方文档 | hand-eye-calib;cv-feature |
+| sam2 | SAM 2 | 开源项目 | https://github.com/facebookresearch/sam2 | Meta Segment Anything 2 官方实现：视频/图像分割 | cv-seg;vit |
+| foundationpose | FoundationPose | 开源项目 | https://github.com/NVlabs/FoundationPose | NVIDIA 6D 位姿估计基础模型官方实现 | pose-6d;3d-gen |
+| groundingdino | Grounding DINO | 开源项目 | https://github.com/IDEA-Research/GroundingDINO | IDEA 开放词汇目标检测（文本驱动）官方实现 | open-vocab;cv-det |
+| gr00t-wbc | GR00T WholeBodyControl | 开源项目 | https://github.com/NVlabs/GR00T-WholeBodyControl | NVIDIA GR00T 人形机器人全身控制官方实现 | humanoid-wholebody;vla |
+| pi-openpi | OpenPI (π0/π0.5) | 开源项目 | https://github.com/Physical-Intelligence/openpi | Physical Intelligence 流匹配 VLA 官方实现（pi0/pi0.5） | vla;flow-match |
