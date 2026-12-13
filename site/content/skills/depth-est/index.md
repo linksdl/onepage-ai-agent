@@ -78,7 +78,7 @@ flowchart TD
 
 - [Depth Anything 论文 (arXiv:2401.10891)](https://arxiv.org/abs/2401.10891)
 - [Metric3D 论文 (arXiv:2305.10872)](https://arxiv.org/abs/2305.10872)
-- [DPT 论文 (arXiv:2101.13298)](https://arxiv.org/abs/2101.13298)
+- [DPT / Vision Transformers for Dense Prediction (arXiv:2103.13413)](https://arxiv.org/abs/2103.13413)
 - [Marigold 论文 (arXiv:2312.02175)](https://arxiv.org/abs/2312.02175)
 - [MiDaS 论文 (arXiv:1907.01341)](https://arxiv.org/abs/1907.01341)
 
