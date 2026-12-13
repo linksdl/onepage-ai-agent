@@ -3780,7 +3780,7 @@ count = 450
 
 [[position]]
 name = "大模型算法工程师"
-count = 1025
+count = 1031
 
   [[position.chapter]]
   name = "L1-基础概念"
@@ -6254,7 +6254,7 @@ count = 1025
 
   [[position.chapter]]
   name = "L3-训练与微调"
-  count = 235
+  count = 236
 
     [[position.chapter.question]]
     num = "3.1.1"
@@ -7666,6 +7666,12 @@ count = 1025
     slug = "2026-12-12-llm-3-3-1-235-508c42"
     tags = ["llm", "transformer", "sft"]
 
+    [[position.chapter.question]]
+    num = "3.2.1"
+    title = "增量预训练中 loss 上升是否正常？学习率如何设置？"
+    slug = "2026-12-13-llm-supp-3-2-1"
+    tags = ["pt-data", "train-stability", "sft"]
+
   [[position.chapter]]
   name = "transformer-architecture"
   count = 5
@@ -8464,7 +8470,7 @@ count = 1025
 
   [[position.chapter]]
   name = "L6-应用与前沿"
-  count = 225
+  count = 230
 
     [[position.chapter.question]]
     num = "6.1.1"
@@ -9815,6 +9821,36 @@ count = 1025
     title = "CRF的优缺点是什么？"
     slug = "2026-12-12-llm-6-6-1-225-179fb5"
     tags = ["llm", "transformer", "sft"]
+
+    [[position.chapter.question]]
+    num = "6.2.1"
+    title = "RAG 与 SFT 各适合解决什么问题，如何配合？"
+    slug = "2026-12-13-llm-supp-6-2-1"
+    tags = ["rec-system", "sft", "llm-system"]
+
+    [[position.chapter.question]]
+    num = "6.2.2"
+    title = "什么是查询转换（Query Transformation）？"
+    slug = "2026-12-13-llm-supp-6-2-2"
+    tags = ["rec-system", "prompt-eng", "embedding"]
+
+    [[position.chapter.question]]
+    num = "6.2.3"
+    title = "RAG 检索召回率低如何系统排查和优化？"
+    slug = "2026-12-13-llm-supp-6-2-3"
+    tags = ["rec-system", "rerank", "data-quality"]
+
+    [[position.chapter.question]]
+    num = "6.2.4"
+    title = "如何缓解大模型的幻觉？"
+    slug = "2026-12-13-llm-supp-6-2-4"
+    tags = ["llm-eval", "rlhf", "rec-system"]
+
+    [[position.chapter.question]]
+    num = "6.2.5"
+    title = "大模型怎么评测？有哪些评估方法和工具？"
+    slug = "2026-12-13-llm-supp-6-2-5"
+    tags = ["llm-eval", "eval-protocol", "metrics"]
 
   [[position.chapter]]
   name = "综合"
