@@ -1,7 +1,9 @@
 {{ define "main" }}
-{{/* 技能库：主视图=学习路线（按《动手学深度学习》教材章节顺序，从低阶到高阶排成连贯路径），
-     次视图=按等级横切（旧版，折叠保留）。2026-12-13 用户反馈旧版把同一领域技能撕碎到 5 个等级带，
-     改为按领域成块、块内一条学习路。锚点 id sk-* 保持不变（外部 /skills/#sk-xxx 仍有效）。 */}}
+{{/* 技能库：三套学习体系（2026-12-13 重构）——
+     视图1「按课程」：本地动手学教材章节顺序的课程线（module 表里 `课程·` 前缀）；
+     视图2「按领域」：8 大领域 → 子领域自动聚合（数据来自 skilltree.domain/subdomain）；
+     视图3「由浅到深」：入门→基础→进阶→高阶→资深按等级横切。
+     三套皆由 sources/skills.md 唯一数据源生成；锚点 id sk-* 保持在课程视图（外部 /skills/#sk-xxx 仍有效）。 */}}
 {{ $skills := dict }}
 {{ range hugo.Data.skilltree.skill }}{{ $skills = merge $skills (dict .id .) }}{{ end }}
 
@@ -34,23 +36,24 @@
 {{ $lvDesc := dict "入门" "原子级知识点" "基础" "基础技能" "进阶" "主流方法与框架" "高阶" "前沿方向与深度原理" "资深" "体系性决策与架构" }}
 {{ $palette := slice "#38bdf8" "#a78bfa" "#ff9f43" "#00ff9d" "#f472b6" "#facc15" "#60a5fa" "#7dd3fc" "#c084fc" }}
 
-{{/* 收集被学习路线覆盖的技能 id（含 L0/L1 旧序列，路线优先展示） */}}
+{{/* 收集课程线（module 表里 `课程·` 前缀），用于「按课程」视图；其余两视图直接读 domain/level 数据 */}}
 {{ $routes := slice }}
 {{ $inRoute := slice }}
 {{ range hugo.Data.skilltree.module }}
-  {{ if hasPrefix .name "学习路线·" }}{{ $routes = $routes | append . }}{{ end }}
+  {{ if hasPrefix .name "课程·" }}{{ $routes = $routes | append . }}{{ end }}
 {{ end }}
 {{ range $routes }}{{ range .skills }}{{ $inRoute = $inRoute | append . }}{{ end }}{{ end }}
 
-{{/* 视图切换 tab（内联 JS，无外部依赖） */}}
+{{/* 三套体系切换 tab（内联 JS，无外部依赖） */}}
 <div class="sk-view-tabs" role="tablist" aria-label="技能库视图">
-  <button class="sk-view-tab is-active" data-sk-view="route" role="tab" aria-selected="true" data-i18n>学习路线</button>
-  <button class="sk-view-tab" data-sk-view="level" role="tab" aria-selected="false" data-i18n>按等级</button>
+  <button class="sk-view-tab is-active" data-sk-view="course" role="tab" aria-selected="true" data-i18n>按课程</button>
+  <button class="sk-view-tab" data-sk-view="domain" role="tab" aria-selected="false" data-i18n>按领域</button>
+  <button class="sk-view-tab" data-sk-view="level" role="tab" aria-selected="false" data-i18n>由浅到深</button>
 </div>
 
-<!-- ============ 视图 1：学习路线（主） ============ -->
-<div class="sk-view sk-view-route is-active" data-sk-panel="route">
-  <p class="route-intro" data-i18n>按《动手学深度学习》教材章节顺序组织：每个技能只出现一次，沿一条路从低阶走到高阶。点节点进入技能点。</p>
+<!-- ============ 视图 1：按课程（本地教材章节顺序，主） ============ -->
+<div class="sk-view sk-view-course is-active" data-sk-panel="course">
+  <p class="route-intro" data-i18n>按本地「动手学」系列教材章节顺序组织：数学与编程地基 → 数据结构 → 机器学习 → 深度学习 → NLP / CV / RL，沿每门课从入门走到应用。点节点进入技能点。</p>
 
   {{ range $ri, $m := $routes }}
   <section class="route-block" style="--rc: {{ index $palette (mod $ri (len $palette)) }}">
@@ -82,27 +85,24 @@
   </section>
   {{ end }}
 
-  {{/* 未被任何学习路线覆盖的技能：按领域平铺，保证 379 个技能一个不丢 */}}
-  {{ $others := slice }}
-  {{ $seen := slice }}
-  {{ range hugo.Data.skilltree.skill }}{{ if not (in $inRoute .id) }}{{ $others = $others | append . }}{{ end }}{{ end }}
-  {{ with $others }}
-  <section class="route-block route-others" style="--rc: #94a3b8">
-    <div class="route-head">
-      <span class="route-idx">+</span>
-      <div class="route-head-txt">
-        <h2 class="route-name">其他技能 · 按领域</h2>
-        <p class="route-note">尚未纳入学习路线的技能（自动驾驶 / 机器人 / 大小模型 / 工程化等），按领域平铺，等待后续整理成路线。</p>
-      </div>
-      <span class="route-count">{{ len $others }} 项</span>
-    </div>
-    {{ $seenOther := slice }}
-    {{ range $i, $d := hugo.Data.skilltree.domain }}
-      {{ $inDomain := slice }}
-      {{ range $d.skills }}{{ with index $skills . }}{{ if and (not (in $inRoute .id)) (not (in $seenOther .id)) }}{{ $inDomain = $inDomain | append . }}{{ $seenOther = $seenOther | append .id }}{{ end }}{{ end }}{{ end }}
-      {{ with $inDomain }}
-      <div class="tag-domain-sec" style="--dcb: {{ $d.color | default (index $palette (mod $i (len $palette))) }}">
-        <h3 class="tag-domain-title">{{ $d.name }}<span class="tag-sec-count">{{ len $inDomain }}</span></h3>
+  {{/* 课程线之外的技能（自动驾驶/机器人/大小模型/Agent/工程化等）不在此平铺，
+       它们完整收录于「按领域」视图（8 大领域 × 子领域），保持课程视图清爽。
+       深链 #sk-xxx 由页面底部脚本按锚点所在视图自动切换。 */}}
+</div>
+
+<!-- ============ 视图 2：按领域（8 大领域 → 子领域，自动聚合） ============ -->
+<div class="sk-view sk-view-domain" data-sk-panel="domain" hidden>
+  <p class="route-intro" data-i18n>按 8 大领域逐域攻克：领域下按子领域成组，组内技能由台账「所属子领域」列自动聚合，跨领域技能在其声明的每个领域下都可见。</p>
+  {{ range $i, $d := hugo.Data.skilltree.domain }}
+  <section class="tag-domain-sec" style="--dcb: {{ $d.color | default (index $palette (mod $i (len $palette))) }}" id="dom-{{ anchorize $d.name }}">
+    <h3 class="tag-domain-title">{{ $d.name }}<span class="tag-sec-count">{{ len $d.skills }}</span></h3>
+    <p class="route-note">{{ $d.note }}</p>
+    {{ range $sd := hugo.Data.skilltree.subdomain }}
+      {{ $members := slice }}
+      {{ range $d.skills }}{{ with index $skills . }}{{ if in .subdomains $sd.name }}{{ $members = $members | append . }}{{ end }}{{ end }}{{ end }}
+      {{ with $members }}
+      <div class="tag-section">
+        <h4 class="tag-sec-title">{{ $sd.name }}<span class="tag-sec-count">{{ len . }}</span></h4>
         <div class="tag-cloud">
           {{ range . }}
           <a class="skill-tag st-{{ .status | default "planned" }}" href="{{ printf "/skills/%s" .id | relURL }}" id="sk-{{ .id }}" title="{{ .note }} · 等级：{{ .level }}">
@@ -119,9 +119,9 @@
   {{ end }}
 </div>
 
-<!-- ============ 视图 2：按等级（旧版，保留） ============ -->
+<!-- ============ 视图 3：由浅到深（入门→资深，按等级横切） ============ -->
 <div class="sk-view sk-view-level" data-sk-panel="level" hidden>
-  <p class="route-intro" data-i18n>旧版视图：按入门→资深自底向上分层，层内按领域 → 子领域分组。想系统学一个领域请用「学习路线」视图。</p>
+  <p class="route-intro" data-i18n>由浅到深：入门夯基 → 基础 → 进阶 → 高阶 → 资深封顶，自底向上分层，层内按领域 → 子领域分组。想按课系统学请用「按课程」视图。</p>
   {{ range $lv := $lvlOrder }}
     {{ $mine := where hugo.Data.skilltree.skill "level" $lv }}
     {{ with $mine }}
@@ -151,7 +151,7 @@
                   <h4 class="tag-sec-title">{{ $sd.name }}<span class="tag-sec-count">{{ len . }}</span></h4>
                   <div class="tag-cloud">
                     {{ range . }}
-                    <a class="skill-tag st-{{ .status | default "planned" }}" href="{{ printf "/skills/%s" .id | relURL }}" title="{{ .note }} · 等级：{{ .level }}">
+                    <a class="skill-tag st-{{ .status | default "planned" }}" href="{{ printf "/skills/%s" .id | relURL }}" id="sk-{{ .id }}" title="{{ .note }} · 等级：{{ .level }}">
                       <span class="sb-dot sb-{{ .status | default "planned" }}"></span>
                       <span class="tag-name">{{ .name }}</span>
                       <span class="tag-lv lv-{{ index $lvlMap .level | default "misc" }}">{{ index $lvChar .level | default "门" }}</span>
@@ -180,13 +180,25 @@
 (function(){
   var tabs = document.querySelectorAll('.sk-view-tab');
   var panels = document.querySelectorAll('.sk-view');
+  function activate(v){
+    tabs.forEach(function(x){ var on = x.getAttribute('data-sk-view')===v; x.classList.toggle('is-active',on); x.setAttribute('aria-selected', on?'true':'false'); });
+    panels.forEach(function(p){ var on = p.getAttribute('data-sk-panel')===v; p.classList.toggle('is-active',on); p.hidden = !on; });
+  }
   tabs.forEach(function(t){
-    t.addEventListener('click', function(){
-      var v = t.getAttribute('data-sk-view');
-      tabs.forEach(function(x){ var on = x===t; x.classList.toggle('is-active',on); x.setAttribute('aria-selected', on?'true':'false'); });
-      panels.forEach(function(p){ var on = p.getAttribute('data-sk-panel')===v; p.classList.toggle('is-active',on); p.hidden = !on; });
-    });
+    t.addEventListener('click', function(){ activate(t.getAttribute('data-sk-view')); });
   });
+  /* 深链：/skills/#sk-xxx 自动切到含该锚点的视图（同技能可能在多视图出现） */
+  function jumpToHash(){
+    var id = (location.hash||'').replace(/^#/,'');
+    if(!id || id.indexOf('sk-')!==0) return;
+    var el = document.getElementById(id);
+    if(!el) return;
+    var panel = el.closest('.sk-view');
+    if(panel){ var v = panel.getAttribute('data-sk-panel'); if(v) activate(v); }
+    setTimeout(function(){ el.scrollIntoView({block:'center'}); }, 60);
+  }
+  window.addEventListener('hashchange', jumpToHash);
+  jumpToHash();
 })();
 </script>
 {{ end }}

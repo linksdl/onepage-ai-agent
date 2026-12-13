@@ -55,7 +55,7 @@
 | `norm` | 归一化层 | BN/LN/RMSNorm、训练稳定性与分布对齐 | 待攻克 | — | — | 深度学习 | 人工智能 L0 2026-11-24 |
 | `activation` | 激活函数 | Sigmoid/Tanh/ReLU 家族、GELU/SiLU 选型、梯度消失视角 | 待攻克 | — | — | 深度学习 | DL 综述 2026-11-25 |
 
-## 基础（65）
+## 基础（66）
 
 | id | 技能 | 学习要点 | 状态 | 父节点 | 子节点 | 所属子领域 | 来源 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -126,7 +126,7 @@
 | `data-aug` | 数据增强 | Mixup/CutMix/RandAugment/AutoAugment、语义保持约束 | 待攻克 | — | — | 机器学习 | DL 综述 2026-11-25 |
 | `distribution-shift` | 分布偏移与域适应 | 协变量/标签/概念偏移、经验风险 vs 真实风险、重要性加权、在线学习与反馈循环 | 待攻克 | — | — | 机器学习 | 动手学深度学习·环境分布偏移 2026-12-13 |
 
-## 进阶（164）
+## 进阶（166）
 
 | id | 技能 | 学习要点 | 状态 | 父节点 | 子节点 | 所属子领域 | 来源 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -297,7 +297,7 @@
 | `deep-research` | 深度研究 Agent | 任务分解与反思、多轮检索-阅读-综合、证据溯源与引文、长报告生成、BrowseComp/DeepResearch 复现 | 待攻克 | — | — | 大模型应用与工程;多智能体编排 | 工业级 RAG 与 Agent 课程 2026-12-13 |
 | `mc-td` | 蒙特卡洛与时序差分 | MC 预测/控制、TD(0)/TD(λ)、Sarsa vs Q-learning、自举与采样、偏差-方差与收敛 | 待攻克 | — | — | 强化学习 | Sutton RL 教材 2026-12-13 |
 
-## 高阶（130）
+## 高阶（131）
 
 | id | 技能 | 学习要点 | 状态 | 父节点 | 子节点 | 所属子领域 | 来源 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -452,25 +452,19 @@
 
 ## 学习序列（module，技能序列按学习顺序用 → 分隔）
 
+> 三套体系：本表只维护**课程线**（`课程·`，按本地动手学教材章节顺序）；
+> **领域线**（8 大领域）由技能点表「所属子领域」自动聚合，**进阶线**（入门→资深）由技能点等级自动聚合，
+> 二者在站点技能库页自动生成视图，不在此重复登记。
+
 | 序列名 | 说明 | 技能序列 |
 | --- | --- | --- |
-| L0-编程基础 | 工程工具（Linux/Git/Docker）→ Python 语法与工程化 → C++ 底层与性能 → PyTorch 训练四件套 | linux → shell → git → docker → python → cpp → cpp-perf → pt-autograd → pt-data → pt-amp → pt-ckpt |
-| L1-数据结构与算法 | 复杂度分析 → 线性结构 → 树与图 → 排序搜索 → DP/贪心/分治/回溯 → 高级数据结构 | algo-complexity → algo-array → algo-string → algo-list → algo-stack → algo-hash → algo-tree → algo-graph → algo-sort → algo-search → algo-dp → algo-greedy → algo-divide → algo-backtrack → algo-adv |
-| L1-机器学习数学基础 | 线性代数 → 概率统计 → 多元微积分 → 优化理论 → 信息论 | math-linear → math-prob → math-calc → math-opt → math-info |
-| L2-深度学习数学基础 | 张量运算 → 矩阵微积分与自动微分 → 非凸优化 → 生成模型数学 → 数值方法 | dl-tensor → dl-matrixcalc → dl-opt → dl-gen → dl-num |
-| L3-自动驾驶数学基础 | 状态估计（KF/EKF/UKF/ESKF）→ 三维几何与射影几何 → QP/MPC 轨迹规划 → LQR/纯追踪控制 | ad-proc → ad-filter → ad-geo → ad-projgeo → ad-trajopt → ad-control |
-| 机器人数学基础 | 李群李代数与旋量 → 位形流形 → 拉格朗日动力学 → 控制论 → 概率与优化 | ro-lie → ro-diffgeo → ro-kin → ro-dyn → ro-control → ro-probopt |
-| L1-机器人学入门核心 | 概述 → 运动学 → 动力学 → 控制 → 规划 → 感知 → SLAM → 操作 → 移动机器人 → RL → ROS | robot-overview → kinematics → ro-dyn → ro-control → path-planning → sensors → slam → manipulation → mobile-robots → il → rl-robot → ros2 |
-| L1-自动驾驶入门核心 | 概述 → 传感器硬件 → 感知 → 定位地图 → 预测 → 规划决策 → 控制 → 数据集 → 端到端 → V2X → 功能安全 | ad-overview → ad-hw → sensors → cv-det → bev → det-3d → mot → occupancy → ad-localization → hd-map → traj-pred → decision → path-planning → ad-control → ad-datasets → e2e-ad → v2x → ad-safety |
-| 学习路线·AI①数学与工具地基 | 线性代数 → 概率统计 → 微积分 → 信息论 → 优化理论；配套 Python/NumPy/Pandas/PyTorch | math-linear → math-prob → math-calc → math-info → math-opt → python → numpy → pandas → pytorch |
-| 学习路线·AI②机器学习基础 | kNN → 线性回归/逻辑斯谛 → 特征工程 → 树模型/SVM → KMeans/PCA → 概率图模型/EM → 双线性模型(MF/FM) → 数据增强 → 不平衡 → 分布偏移 → 半监督 | knn → ml-linear → feat-eng → ml-tree → ml-svm → ml-cluster → pgm-em → rec-system → data-aug → imbalanced → distribution-shift → semi-sup |
-| 学习路线·AI③神经网络核心 | 张量/矩阵微分 → 激活函数 → 归一化 → 初始化 → 训练范式 → 优化器 → 残差连接 → CNN → RNN | dl-tensor → dl-matrixcalc → activation → norm → init → dl-train → dl-opt → residual → dl-cnn → dl-rnn |
-| 学习路线·AI④注意力与 Transformer | 注意力机制 → 位置编码 → Transformer → 词嵌入/对比学习 → 掩码重建 | tf-attention → tf-pos → transformer → embedding → contrastive → mask-recon |
-| 学习路线·AI⑤自然语言处理 | 分词与词表 → 词向量表示 → 文本分类 → 文本聚类 → 语言模型 → 序列标注 → 句法分析 → 篇章语义 → 信息抽取 → 机器翻译 → 文本摘要 | tokenization → embedding → nlp-cls → ml-cluster → dl-rnn → hmm → syn-parse → coref → ie → mt → summ |
-| 学习路线·AI⑥计算机视觉 | 图像处理基础 → 视觉词袋分类 → 视觉 Transformer → OCR → 图像编辑 → 开放词汇 → 目标检测 → 图像分割 | cv-feature → bovw → vit → ocr → img-edit → open-vocab → cv-det → cv-seg |
-| 学习路线·AI⑦生成模型与多模态 | GAN/VAE → 扩散模型 → 文生图 → 语音识别/合成 → 视频理解/生成 → 音频语言模型 → 全模态 | gan-vae → diffusion → t2i → asr → tts → video-underst → t2v → audio-lm → omni |
-| 学习路线·AI⑧强化学习 | 多臂老虎机/MDP → 动态规划 → MC/TD/Dyna-Q → DQN → 策略梯度/AC → TRPO/PPO → DDPG/SAC → 模仿学习 → 模型预测控制 → 离线RL → 目标导向 → 多智能体 | rl-mdp → mc-td → dqn → rl-pg → a2c → rl-ppo → sac → il → mpc → offline-rl → sparse-reward → marl |
-| 学习路线·AI⑨深度学习数学进阶 | 数值方法 → 生成模型数学 → 图神经网络 | dl-num → dl-gen → gnn |
+| 课程·编程与数学地基 | Linux/Git/Docker → Python/C++ → NumPy/Pandas → 线代/概率/微积分/优化/信息论 → PyTorch 与训练四件套 | `linux` → `shell` → `git` → `docker` → `python` → `cpp` → `numpy` → `pandas` → `math-linear` → `math-prob` → `math-calc` → `math-opt` → `math-info` → `pytorch` → `pt-autograd` → `pt-data` → `pt-amp` → `pt-ckpt` |
+| 课程·数据结构与算法 | 复杂度 → 线性结构 → 树与图 → 排序搜索 → DP/贪心/分治/回溯 → 高级结构（对应 Hands-on-DS） | `algo-complexity` → `algo-array` → `algo-string` → `algo-list` → `algo-stack` → `algo-hash` → `algo-tree` → `algo-graph` → `algo-sort` → `algo-search` → `algo-dp` → `algo-greedy` → `algo-divide` → `algo-backtrack` → `algo-adv` |
+| 课程·动手学机器学习 | kNN/线性回归/双线性 → MLP/CNN/RNN → SVM/树/集成 → 聚类降维 → 概率图/EM → 自编码器（教材第3-18章） | `knn` → `ml-linear` → `loss-func` → `rec-system` → `dl-tensor` → `activation` → `init` → `dl-train` → `dl-cnn` → `dl-rnn` → `ml-svm` → `ml-tree` → `ml-cluster` → `pgm-em` → `gan-vae` → `metrics` |
+| 课程·动手学深度学习 | 预备知识 → 线性网络 → MLP → 计算/自动微分 → 优化 → CNN → RNN → 注意力 → 预训练 → NLP 应用（d2l-zh 章节顺序） | `math-linear` → `math-prob` → `math-calc` → `dl-tensor` → `ml-linear` → `loss-func` → `activation` → `init` → `norm` → `dl-train` → `dl-matrixcalc` → `pt-autograd` → `pt-data` → `dl-opt` → `dl-cnn` → `residual` → `dl-rnn` → `tf-attention` → `tf-pos` → `transformer` → `embedding` → `lm-objective` → `contrastive` → `mask-recon` → `hf-stack` → `sentiment` → `nlp-cls` → `rec-system` |
+| 课程·动手学自然语言处理 | 文本规范化 → 表示 → 分类/聚类 → 语言模型 → seq2seq → 预训练 → 序列标注 → 句法/语义/篇章 → 抽取/翻译/摘要（第2-13章） | `tokenization` → `embedding` → `nlp-cls` → `ml-cluster` → `lm-objective` → `dl-rnn` → `mt` → `transformer` → `hf-stack` → `hmm` → `ner` → `syn-parse` → `coref` → `sentiment` → `ie` → `summ` |
+| 课程·动手学计算机视觉 | 卷积/滤波/特征 → 拼接/分割/分类 → 检测/实例分割 → 姿态/动作 → 标定/光流/双目 → 三维重建（第2-19章） | `dl-cnn` → `cv-feature` → `cv-seg` → `bovw` → `cv-det` → `video-underst` → `multisensor-calib` → `hand-eye-calib` → `depth-est` → `ad-projgeo` → `3d-gen` → `vit` → `ocr` → `open-vocab` |
+| 课程·动手学强化学习 | 多臂老虎机/MDP/DP → MC/TD/Dyna-Q → DQN → PG/AC → PPO → DDPG/SAC → 模仿/MPC/模型型 → 离线/目标导向/多智能体（第2-21章） | `rl-mdp` → `mc-td` → `dqn` → `rl-pg` → `a2c` → `rl-ppo` → `sac` → `il` → `mpc` → `model-rl` → `offline-rl` → `sparse-reward` → `marl` → `gail` → `rl-lib` |
 
 ## 子领域（subdomain，技能归属在技能点表「所属子领域」列维护）
 

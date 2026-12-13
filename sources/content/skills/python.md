@@ -362,7 +362,7 @@ freq = Counter(words).most_common(2)          # 词频 Top2
 （有真实 IO 并发需求再深入）→ 第 13 章工程化收口（uv 建项目 +
 ruff + pytest + pre-commit，从"会写"到"能交付"）**。
 
-之后沿 **L0-编程基础** 序列无缝衔接：`cpp`（底层与性能）→ pytorch
+之后沿「课程·编程与数学地基」线无缝衔接：`cpp`（底层与性能）→ pytorch
 四件套（`pt-autograd` → `pt-data` → `pt-amp` → `pt-ckpt`）——那四件
 套的所有工程载体都是本文的 Python 惯用法。
 
